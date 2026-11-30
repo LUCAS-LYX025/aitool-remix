@@ -504,6 +504,21 @@ body {
   }
 }
 
+/* Cards are anchors now (keyboard reachable); strip the default link styling. */
+a.card {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.card:focus-visible {
+  outline: 2px solid rgba(15, 124, 144, 0.65);
+  outline-offset: 2px;
+}
+
+.search-clear[hidden] {
+  display: none;
+}
+
 @media (max-width: 640px) {
   #app {
     padding: 14px 12px 28px;

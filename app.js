@@ -4,22 +4,23 @@
 
   if (!app) return;
 
+  const CATEGORY_TABS = ['AI工具', '软件测试工具', 'OpenClaw'];
   const state = {
     activeTab: (data.tabs && data.tabs[0]) || 'AI工具',
     search: '',
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
-      'knowledgePlanet',
-    selectedCategoryByTab: {
-      AI工具: '全部',
-      软件测试工具: '全部',
-      OpenClaw: '全部'
-    }
+      'knowledgePlanet'
   };
+  CATEGORY_TABS.forEach((tab) => {
+    state['category_' + tab] = state['category_' + tab] || '全部';
+  });
+
   let searchRenderTimer = null;
+  let composing = false;
 
   function escapeHtml(value) {
-    return String(value || '')
+    return String(value === undefined || value === null ? '' : value)
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
@@ -50,8 +51,34 @@
     return '';
   }
 
-  function faviconUrl(url) {
-    return `https://www.google.com/s2/favicons?sz=64&domain_url=${encodeURIComponent(url || '')}`;
+  function hostOf(url) {
+    const safe = sanitizeHttpUrl(url);
+    if (!safe) return '';
+    try {
+      return new URL(safe).hostname;
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function slugOf(host) {
+    return String(host || '')
+      .replace(/^www\./, '')
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+  }
+
+  // Icon priority: bundled local icon (exact name, then domain slug), the site's
+  // own favicon, DuckDuckGo, and finally a letter placeholder. The old build only
+  // ever used Google's favicon service and ignored the icons/ folder.
+  function iconSources(item) {
+    const overrides = data.iconOverrides || {};
+    const byStem = data.iconByStem || {};
+    const local = overrides[item.name] || byStem[slugOf(getDomain(item.url))] || '';
+    const host = hostOf(item.url);
+    const ownFavicon = host ? 'https://' + host + '/favicon.ico' : '';
+    const duckDuckGo = host ? 'https://icons.duckduckgo.com/ip3/' + encodeURIComponent(host) + '.ico' : '';
+    return { local: local, primary: ownFavicon, fallback: duckDuckGo };
   }
 
   function getTabPayload(tab) {
@@ -65,13 +92,28 @@
     return { items: [], categories: [] };
   }
 
-  function filterItems(items, search, category) {
-    const keyword = search.trim().toLowerCase();
-    return items.filter((item) => {
+  function itemSearchText(item) {
+    return (
+      (item.name || '') +
+      ' ' +
+      (item.description || '') +
+      ' ' +
+      (item.tags || []).join(' ') +
+      ' ' +
+      (item.category || '')
+    ).toLowerCase();
+  }
+
+  function filterByKeyword(items, keyword) {
+    const key = String(keyword || '').trim().toLowerCase();
+    if (!key) return items;
+    return items.filter((item) => itemSearchText(item).includes(key));
+  }
+
+  function filterItems(items, keyword, category) {
+    return filterByKeyword(items, keyword).filter((item) => {
       if (category && category !== '全部' && item.category !== category) return false;
-      if (!keyword) return true;
-      const text = `${item.name || ''} ${item.description || ''} ${(item.tags || []).join(' ')} ${item.category || ''}`.toLowerCase();
-      return text.includes(keyword);
+      return true;
     });
   }
 
@@ -79,12 +121,15 @@
     const map = { 全部: items.length };
     categories.forEach((category) => (map[category] = 0));
     items.forEach((item) => {
-      const category = item.category;
-      if (Object.prototype.hasOwnProperty.call(map, category)) {
-        map[category] += 1;
+      if (Object.prototype.hasOwnProperty.call(map, item.category)) {
+        map[item.category] += 1;
       }
     });
     return map;
+  }
+
+  function selectedCategory(tab) {
+    return state['category_' + tab] || '全部';
   }
 
   function renderTabs() {
@@ -102,22 +147,27 @@
     `;
   }
 
-  function renderCategorySidebar(categories, countMap) {
-    const selected = state.selectedCategoryByTab[state.activeTab] || '全部';
+  function categoryButtons(categories, countMap, selected, className, withAll) {
+    const entries = withAll ? ['全部'].concat(categories) : categories;
+    return entries
+      .map((category) => {
+        const count = countMap[category] || 0;
+        return (
+          `<button class="${className} ${selected === category ? 'active' : ''}" data-category="${escapeHtml(category)}">` +
+          `${escapeHtml(category)} (${count})` +
+          `</button>`
+        );
+      })
+      .join('');
+  }
+
+  function renderCategorySidebar(payload, countMap) {
+    const selected = selectedCategory(state.activeTab);
     return `
       <aside class="sidebar">
         <p class="side-title">快速筛选</p>
-        <div class="side-list">
-          <button class="side-item ${selected === '全部' ? 'active' : ''}" data-category="全部">全部 (${countMap['全部'] || 0})</button>
-          ${categories
-            .map(
-              (category) => `
-              <button class="side-item ${selected === category ? 'active' : ''}" data-category="${escapeHtml(category)}">
-                ${escapeHtml(category)} (${countMap[category] || 0})
-              </button>
-            `
-            )
-            .join('')}
+        <div class="side-list" data-side-list>
+          ${categoryButtons(payload.categories, countMap, selected, 'side-item', true)}
         </div>
       </aside>
     `;
@@ -143,36 +193,24 @@
     `;
   }
 
-  function renderSearchAndCategories(categories, countMap) {
-    const selected = state.selectedCategoryByTab[state.activeTab] || '全部';
+  function renderFilters(payload, countMap) {
+    const selected = selectedCategory(state.activeTab);
     return `
       <div class="filters">
         <div class="search-wrap">
           <input
             class="search-input"
             data-search-input
+            autocomplete="off"
             value="${escapeHtml(state.search)}"
             placeholder="搜索名称、描述或标签"
           />
-          ${
-            state.search
-              ? '<button class="search-clear" type="button" data-clear aria-label="清除搜索">×</button>'
-              : ''
-          }
+          <button class="search-clear" type="button" data-clear aria-label="清除搜索" ${state.search ? '' : 'hidden'}>×</button>
         </div>
         ${
-          categories.length
-            ? `<div class="category-row">
-                <button class="category-chip ${selected === '全部' ? 'active' : ''}" data-category="全部">全部 (${countMap['全部'] || 0})</button>
-                ${categories
-                  .map(
-                    (category) => `
-                  <button class="category-chip ${selected === category ? 'active' : ''}" data-category="${escapeHtml(category)}">
-                    ${escapeHtml(category)} (${countMap[category] || 0})
-                  </button>
-                `
-                  )
-                  .join('')}
+          payload.categories.length
+            ? `<div class="category-row" data-category-row>
+                ${categoryButtons(payload.categories, countMap, selected, 'category-chip', true)}
               </div>`
             : ''
         }
@@ -185,16 +223,24 @@
     const safeUrl = sanitizeHttpUrl(rawUrl);
     const name = escapeHtml(item.name || '未命名');
     const desc = escapeHtml(item.description || '暂无描述');
-    const url = escapeHtml(safeUrl);
     const domain = escapeHtml(getDomain(safeUrl || rawUrl || ''));
     const category = item.category ? `<span class="category-badge">${escapeHtml(item.category)}</span>` : '<span></span>';
     const tags = (item.tags || []).slice(0, 4);
     const firstLetter = escapeHtml(String(item.name || '?').trim().charAt(0) || '?');
+    const icons = iconSources(item);
+    const primary = icons.local || icons.primary || icons.fallback;
+
+    // A real <a> keeps cards keyboard reachable and lets the browser open a new
+    // tab (no window.open popup-blocker surprises). Invalid URLs stay inert.
+    const tag = safeUrl ? 'a' : 'article';
+    const hrefAttr = safeUrl ? ` href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"` : '';
 
     return `
-      <article class="card" data-open-url="${url}" style="--delay:${Math.min(index, 16) * 35}ms">
+      <${tag} class="card"${hrefAttr} style="--delay:${Math.min(index, 16) * 35}ms">
         <div class="card-top">
-          <img class="logo" src="${faviconUrl(safeUrl)}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='grid';" />
+          <img class="logo" src="${escapeHtml(primary)}" alt="" loading="lazy"
+            data-fallback1="${escapeHtml(icons.fallback)}"
+            onerror="if(this.dataset.step){this.style.display='none';this.nextElementSibling.style.display='grid';}else{this.dataset.step='1';this.src=this.dataset.fallback1;}" />
           <span class="logo-fallback" style="display:none">${firstLetter}</span>
           <div>
             <h3 class="card-title">${name}</h3>
@@ -204,38 +250,27 @@
         <p class="card-desc">${desc}</p>
         ${
           tags.length
-            ? `<div class="tag-row">${tags.map((tag) => `<span class="tag">${escapeHtml(tag)}</span>`).join('')}</div>`
+            ? `<div class="tag-row">${tags.map((tagText) => `<span class="tag">${escapeHtml(tagText)}</span>`).join('')}</div>`
             : ''
         }
         <div class="card-foot">
           ${category}
           <span class="open-hint">打开站点</span>
         </div>
-      </article>
+      </${tag}>
     `;
   }
 
-  function renderToolPanel(payload, countMap) {
-    const categories = payload.categories;
-    const selectedCategory = state.selectedCategoryByTab[state.activeTab] || '全部';
-    const filtered = filterItems(payload.items, state.search, selectedCategory);
+  function renderMeta(count, total) {
+    return `<span>当前栏目：${escapeHtml(state.activeTab)}</span><span>结果：${count} / ${total}</span>`;
+  }
 
-    return `
-      <section class="main-panel">
-        <div class="toolboard">
-          ${renderSearchAndCategories(categories, countMap)}
-          <div class="meta-row">
-            <span>当前栏目：${escapeHtml(state.activeTab)}</span>
-            <span>结果：${filtered.length} / ${payload.items.length}</span>
-          </div>
-          ${
-            filtered.length
-              ? `<div class="grid">${filtered.map((item, index) => renderCard(item, index)).join('')}</div>`
-              : '<div class="empty">没有匹配项，试试更短关键词或切换分类。</div>'
-          }
-        </div>
-      </section>
-    `;
+  function resultsHtml(payload) {
+    const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
+    const body = filtered.length
+      ? `<div class="grid">${filtered.map((item, index) => renderCard(item, index)).join('')}</div>`
+      : '<div class="empty">没有匹配项，试试更短关键词或切换分类。</div>';
+    return { html: body, count: filtered.length, total: payload.items.length };
   }
 
   function renderAnnouncementPanel() {
@@ -260,14 +295,16 @@
     `;
   }
 
-  function render(options) {
-    const preserveSearchFocus = options && options.preserveSearchFocus;
-    const caretPos = preserveSearchFocus ? state.search.length : 0;
+  function render() {
     const isAnnouncement = state.activeTab === '公告';
     const payload = getTabPayload(state.activeTab);
-    const countMap = payload.categories.length ? categoryCountMap(payload.items, payload.categories) : { 全部: payload.items.length };
+    const searched = filterByKeyword(payload.items, state.search);
+    const countMap = payload.categories.length
+      ? categoryCountMap(searched, payload.categories)
+      : { 全部: searched.length };
     const hasCategorySidebar = !isAnnouncement && payload.categories.length > 0;
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
+    const results = isAnnouncement ? null : resultsHtml(payload);
 
     app.innerHTML = `
       <header class="hero">
@@ -280,24 +317,52 @@
           isAnnouncement
             ? renderAnnouncementSidebar()
             : hasCategorySidebar
-            ? renderCategorySidebar(payload.categories, countMap)
+            ? renderCategorySidebar(payload, countMap)
             : ''
         }
-        ${isAnnouncement ? renderAnnouncementPanel() : renderToolPanel(payload, countMap)}
+        ${
+          isAnnouncement
+            ? renderAnnouncementPanel()
+            : `<section class="main-panel">
+                <div class="toolboard">
+                  ${renderFilters(payload, countMap)}
+                  <div class="meta-row" data-meta>${renderMeta(results.count, results.total)}</div>
+                  <div data-results>${results.html}</div>
+                </div>
+              </section>`
+        }
       </section>
     `;
+  }
 
-    if (preserveSearchFocus) {
-      const input = app.querySelector('[data-search-input]');
-      if (input) {
-        input.focus();
-        try {
-          input.setSelectionRange(caretPos, caretPos);
-        } catch (error) {
-          // ignore unsupported input APIs
-        }
-      }
-    }
+  // Update only the result area and counters. The search input is deliberately
+  // left in place so an in-progress IME composition and the caret survive.
+  function refreshResults() {
+    const payload = getTabPayload(state.activeTab);
+    const searched = filterByKeyword(payload.items, state.search);
+    const countMap = payload.categories.length
+      ? categoryCountMap(searched, payload.categories)
+      : { 全部: searched.length };
+    const selected = selectedCategory(state.activeTab);
+    const results = resultsHtml(payload);
+
+    const resultsHost = app.querySelector('[data-results]');
+    if (resultsHost) resultsHost.innerHTML = results.html;
+
+    const meta = app.querySelector('[data-meta]');
+    if (meta) meta.innerHTML = renderMeta(results.count, results.total);
+
+    const chips = app.querySelector('[data-category-row]');
+    if (chips) chips.innerHTML = categoryButtons(payload.categories, countMap, selected, 'category-chip', true);
+
+    const side = app.querySelector('[data-side-list]');
+    if (side) side.innerHTML = categoryButtons(payload.categories, countMap, selected, 'side-item', true);
+
+    const clearBtn = app.querySelector('[data-clear]');
+    if (clearBtn) clearBtn.hidden = !state.search;
+
+    const input = app.querySelector('[data-search-input]');
+    if (input && input.value !== state.search) input.value = state.search;
   }
 
   function cancelScheduledSearchRender() {
@@ -311,8 +376,7 @@
     const tabBtn = event.target.closest('[data-tab]');
     if (tabBtn) {
       cancelScheduledSearchRender();
-      const nextTab = tabBtn.getAttribute('data-tab');
-      state.activeTab = nextTab;
+      state.activeTab = tabBtn.getAttribute('data-tab');
       state.search = '';
       render();
       return;
@@ -321,8 +385,8 @@
     const categoryBtn = event.target.closest('[data-category]');
     if (categoryBtn) {
       cancelScheduledSearchRender();
-      state.selectedCategoryByTab[state.activeTab] = categoryBtn.getAttribute('data-category') || '全部';
-      render();
+      state['category_' + state.activeTab] = categoryBtn.getAttribute('data-category') || '全部';
+      refreshResults();
       return;
     }
 
@@ -338,27 +402,47 @@
     if (clearBtn) {
       cancelScheduledSearchRender();
       state.search = '';
-      render();
-      return;
-    }
-
-    const card = event.target.closest('[data-open-url]');
-    if (card) {
-      const url = sanitizeHttpUrl(card.getAttribute('data-open-url'));
-      if (url) {
-        window.open(url, '_blank', 'noopener');
+      const input = app.querySelector('[data-search-input]');
+      if (input) {
+        input.value = '';
+        input.focus();
       }
+      refreshResults();
     }
   });
 
+  // CJK input methods fire `input` on every pinyin keystroke; re-rendering then
+  // destroys the composition. Track composition and refresh only after commit.
+  app.addEventListener(
+    'compositionstart',
+    (event) => {
+      if (!event.target.matches || !event.target.matches('[data-search-input]')) return;
+      composing = true;
+      cancelScheduledSearchRender();
+    },
+    true
+  );
+
+  app.addEventListener(
+    'compositionend',
+    (event) => {
+      if (!event.target.matches || !event.target.matches('[data-search-input]')) return;
+      composing = false;
+      state.search = event.target.value || '';
+      refreshResults();
+    },
+    true
+  );
+
   app.addEventListener('input', (event) => {
     const input = event.target;
-    if (!input.matches('[data-search-input]')) return;
+    if (!input.matches || !input.matches('[data-search-input]')) return;
     state.search = input.value || '';
+    if (composing) return;
     cancelScheduledSearchRender();
     searchRenderTimer = window.setTimeout(() => {
       searchRenderTimer = null;
-      render({ preserveSearchFocus: true });
+      refreshResults();
     }, 120);
   });
 

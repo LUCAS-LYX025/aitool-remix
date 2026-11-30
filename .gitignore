@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.pytest_tmp*/
+
+# Runtime snapshots (regenerated on demand; never commit them)
+.cache/
+
+# IDE / OS noise
+.idea/
+.vscode/
+.DS_Store
+
+# Node (static frontend tests)
+node_modules/
+tests/node_modules/

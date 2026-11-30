@@ -17,90 +17,6 @@
   ],
   "aiUpcomingEvents": [
     {
-      "title": "Google I/O 2026 开幕（官方）",
-      "target_at": "2026-05-19T10:00:00-07:00",
-      "tag": "S级·官宣",
-      "url": "https://blog.google/innovation-and-ai/technology/developers-tools/io-2026-save-the-date/",
-      "window_hours": 960
-    },
-    {
-      "title": "Microsoft Build 2026 开幕（官方）",
-      "target_at": "2026-06-02T09:00:00-07:00",
-      "tag": "S级·官宣",
-      "url": "https://build.microsoft.com/en-US/home",
-      "window_hours": 1080
-    },
-    {
-      "title": "Apple WWDC26 开幕（官方）",
-      "target_at": "2026-06-08T10:00:00-07:00",
-      "tag": "S级·官宣",
-      "url": "https://www.apple.com/newsroom/2026/03/apples-worldwide-developers-conference-returns-the-week-of-june-8/",
-      "window_hours": 1200
-    },
-    {
-      "title": "WAICA 2026 论文提交截止（官方）",
-      "target_at": "2026-04-30T23:59:00+08:00",
-      "tag": "A级·国内学术",
-      "url": "https://waica2026.worldaic.com.cn/",
-      "window_hours": 720
-    },
-    {
-      "title": "WAICA 2026 录用通知发布（官方）",
-      "target_at": "2026-06-21T10:00:00+08:00",
-      "tag": "A级·国内学术",
-      "url": "https://waica2026.worldaic.com.cn/",
-      "window_hours": 960
-    },
-    {
-      "title": "WAICA 2026 终稿提交截止（官方）",
-      "target_at": "2026-06-30T23:59:00+08:00",
-      "tag": "A级·国内学术",
-      "url": "https://waica2026.worldaic.com.cn/",
-      "window_hours": 960
-    },
-    {
-      "title": "ICLR 2026 主会开幕（官方）",
-      "target_at": "2026-04-23T09:00:00-03:00",
-      "tag": "S级·国际顶会",
-      "url": "https://iclr.cc/",
-      "window_hours": 720
-    },
-    {
-      "title": "NeurIPS 2026 Abstract 截止（AoE）",
-      "target_at": "2026-05-05T19:59:00+08:00",
-      "tag": "S级·国际顶会",
-      "url": "https://neurips.cc/",
-      "window_hours": 840
-    },
-    {
-      "title": "NeurIPS 2026 Full Paper 截止（AoE）",
-      "target_at": "2026-05-07T19:59:00+08:00",
-      "tag": "S级·国际顶会",
-      "url": "https://neurips.cc/",
-      "window_hours": 900
-    },
-    {
-      "title": "CVPR 2026 主会开幕（官方）",
-      "target_at": "2026-06-03T09:00:00-06:00",
-      "tag": "S级·国际顶会",
-      "url": "https://cvpr.thecvf.com/",
-      "window_hours": 1020
-    },
-    {
-      "title": "CVPR 2026 主会开始（官方）",
-      "target_at": "2026-06-05T09:00:00-06:00",
-      "tag": "S级·国际顶会",
-      "url": "https://cvpr.thecvf.com/",
-      "window_hours": 1080
-    },
-    {
-      "title": "ICML 2026 主会开幕（官方）",
-      "target_at": "2026-07-06T09:00:00+09:00",
-      "tag": "S级·国际顶会",
-      "url": "https://icml.cc/",
-      "window_hours": 1260
-    },
-    {
       "title": "NeurIPS 2026 大会开幕（官方）",
       "target_at": "2026-12-06T09:00:00-05:00",
       "tag": "S级·国际顶会",
@@ -1113,7 +1029,8 @@
       "category": "AI视频",
       "tags": [
         "视频生成",
-        "AI"
+        "AI",
+        "文生视频"
       ],
       "compare": {
         "price": "免费+付费",
@@ -6027,7 +5944,18 @@
         "社区",
         "教程",
         "招聘"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "测试入门学习",
+          "社区问题交流",
+          "招聘与资源下载"
+        ]
+      }
     },
     {
       "id": "tr2",
@@ -6039,7 +5967,18 @@
         "实战",
         "教程",
         "工具分享"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "测试技术文章",
+          "社区交流",
+          "实践案例"
+        ]
+      }
     },
     {
       "id": "tr3",
@@ -6051,7 +5990,18 @@
         "技术资讯",
         "进阶",
         "深度文章"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "技术趋势",
+          "架构实践",
+          "行业资讯"
+        ]
+      }
     },
     {
       "id": "tr4",
@@ -6063,7 +6013,18 @@
         "安全测试",
         "权威指南",
         "标准"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "安全测试标准",
+          "漏洞参考",
+          "开源项目资料"
+        ]
+      }
     },
     {
       "id": "tr5",
@@ -6074,7 +6035,18 @@
         "学习资源",
         "问答社区",
         "技术问题"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "开发问题排查",
+          "测试代码问答",
+          "工具使用答疑"
+        ]
+      }
     },
     {
       "id": "tr6",
@@ -6086,7 +6058,18 @@
         "技术社区",
         "实战文章",
         "教程"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文技术文章",
+          "工程实践分享",
+          "工具测评"
+        ]
+      }
     },
     {
       "id": "tr7",
@@ -6098,7 +6081,18 @@
         "技术社区",
         "教程",
         "入门到进阶"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文技术教程",
+          "问题排查",
+          "学习资料检索"
+        ]
+      }
     },
     {
       "id": "tr8",
@@ -6110,7 +6104,18 @@
         "官方文档",
         "开源工具",
         "Apache"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "开源测试工具",
+          "官方文档",
+          "集成参考"
+        ]
+      }
     },
     {
       "id": "tr9",
@@ -6122,7 +6127,18 @@
         "测试社区",
         "实践文章",
         "职业发展"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "测试社区",
+          "线上活动",
+          "职业发展"
+        ]
+      }
     },
     {
       "id": "tr10",
@@ -6134,7 +6150,18 @@
         "自动化测试",
         "免费课程",
         "实战"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "自动化测试课程",
+          "工具入门",
+          "技能体系学习"
+        ]
+      }
     },
     {
       "id": "tr11",
@@ -6146,7 +6173,18 @@
         "教程",
         "工具评测",
         "进阶"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "测试教程",
+          "工具教程",
+          "面试准备"
+        ]
+      }
     },
     {
       "id": "tr12",
@@ -6158,7 +6196,18 @@
         "知识库",
         "教程",
         "基础"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "测试基础教程",
+          "工具分步实操",
+          "认证备考"
+        ]
+      }
     },
     {
       "id": "tr13",
@@ -6170,7 +6219,18 @@
         "官方文档",
         "Selenium",
         "最佳实践"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "WebDriver API 查阅",
+          "环境配置",
+          "版本迁移"
+        ]
+      }
     }
   ],
   "openClaw": [
