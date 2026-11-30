@@ -309,12 +309,26 @@ def specific_icon_override(
 def text_blob(item: dict) -> str:
     return " ".join(
         [
-            item.get("name", ""),
-            item.get("description", ""),
-            " ".join(item.get("tags", [])),
-            item.get("category", ""),
+            str(item.get("name", "")),
+            str(item.get("description", "")),
+            " ".join(str(x) for x in (item.get("tags", []) or [])),
+            str(item.get("category", "")),
         ]
     ).lower()
+
+
+def contains_term(blob: str, term: str) -> bool:
+    """Match a keyword inside a lowercase blob.
+
+    CJK terms are substrings, but latin terms must match on word boundaries:
+    a plain ``\"pro\" in blob`` test also fires on prompt / product / professional
+    and made the price fallback report "付费" for unrelated tools.
+    """
+    if not term:
+        return False
+    if re.search(r"[一-鿿]", term):
+        return term in blob
+    return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", blob) is not None
 
 
 def filter_items(items: list[dict], keyword: str, category: str | None) -> list[dict]:
@@ -351,13 +365,9 @@ def _first_query_value(value: object) -> str:
 
 
 def _get_query_params() -> dict[str, str]:
-    try:
-        raw = st.experimental_get_query_params()
-        if isinstance(raw, dict):
-            return {str(k): _first_query_value(v) for k, v in raw.items() if str(k).strip()}
-    except Exception:
-        pass
-
+    # st.query_params is available on every supported version. The old
+    # experimental API was removed in newer Streamlit releases, so it is only
+    # a fallback now (previously it was tried first and raised on every run).
     try:
         qp = st.query_params
         out: dict[str, str] = {}
@@ -368,7 +378,15 @@ def _get_query_params() -> dict[str, str]:
                 out[str(key)] = _first_query_value(qp[key])
         return {k: v for k, v in out.items() if k.strip()}
     except Exception:
-        return {}
+        pass
+
+    try:
+        raw = st.experimental_get_query_params()
+        if isinstance(raw, dict):
+            return {str(k): _first_query_value(v) for k, v in raw.items() if str(k).strip()}
+    except Exception:
+        pass
+    return {}
 
 
 def _hydrate_state_from_query(data: dict) -> None:
@@ -427,20 +445,20 @@ def _compare_price(item: dict) -> str:
         value = str(item.get(key, "")).strip()
         if value:
             return value
-    if any(x in tag_blob for x in ("免费", "free", "trial", "试用")):
-        if "试用" in tag_blob or "trial" in tag_blob:
+    if any(contains_term(tag_blob, x) for x in ("免费", "free", "trial", "试用")):
+        if "试用" in tag_blob or contains_term(tag_blob, "trial"):
             return "免费试用"
         return "免费"
-    if "开源" in tag_blob or "open source" in tag_blob or "opensource" in tag_blob:
+    if any(contains_term(tag_blob, x) for x in ("开源", "open source", "opensource")):
         return "免费/开源"
-    if any(x in tag_blob for x in ("付费", "收费", "订阅", "pro")):
+    if any(contains_term(tag_blob, x) for x in ("付费", "收费", "订阅", "pro")):
         return "付费"
     blob = text_blob(item)
-    if any(x in blob for x in ("免费试用", "trial", "free trial")):
+    if any(contains_term(blob, x) for x in ("免费试用", "trial", "free trial")):
         return "免费试用"
-    if any(x in blob for x in ("开源", "免费", "free", "opensource", "open source")):
+    if any(contains_term(blob, x) for x in ("开源", "免费", "free", "opensource", "open source")):
         return "免费/开源"
-    if any(x in blob for x in ("付费", "收费", "订阅", "pro", "subscription")):
+    if any(contains_term(blob, x) for x in ("付费", "收费", "订阅", "pro", "subscription")):
         return "付费"
     return "待补充"
 
@@ -480,15 +498,15 @@ def _compare_flag(
             return "部分"
         return str(raw).strip()
 
-    if any(k in tag_blob for k in positive):
+    if any(contains_term(tag_blob, k) for k in positive):
         return "是"
-    if any(k in tag_blob for k in negative):
+    if any(contains_term(tag_blob, k) for k in negative):
         return "否"
 
     blob = text_blob(item)
-    if any(k in blob for k in positive):
+    if any(contains_term(blob, k) for k in positive):
         return "是"
-    if any(k in blob for k in negative):
+    if any(contains_term(blob, k) for k in negative):
         return "否"
     return "待补充"
 
@@ -788,7 +806,9 @@ def _build_upcoming_events(data: dict | None = None) -> list[dict]:
             }
         )
     result.sort(key=lambda x: float(x.get("target_ts", 0)))
-    return result[:8]
+    # Do not silently truncate: expired entries are filtered above and kept out
+    # of data.json by scripts/validate_data.py, so every valid event is shown.
+    return result
 
 
 def _parse_github_repo(url: str) -> tuple[str, str] | None:
@@ -2742,6 +2762,36 @@ def render_skill_hotspots(data: dict) -> None:
         st.caption(f"自动采集提示：{len(fetch_errors)} 个仓库本轮拉取失败，已自动回退缓存/静态数据。")
 
 
+def _category_selector(label: str, options: list[str], key: str) -> str | None:
+    """Category pills with a fallback for the declared minimum Streamlit.
+
+    ``st.pills`` only landed in Streamlit 1.40, and ``width=`` even later,
+    while requirements.txt allows 1.37. On older releases the whole tools
+    section used to crash with AttributeError, so fall back to a horizontal
+    radio there. The widget state is pre-seeded in session_state under ``key``,
+    which is why no ``default``/``index`` argument is passed.
+    """
+    if hasattr(st, "pills"):
+        kwargs = {
+            "label": label,
+            "options": options,
+            "selection_mode": "single",
+            "key": key,
+            "label_visibility": "collapsed",
+        }
+        try:
+            return st.pills(width="stretch", **kwargs)
+        except TypeError:
+            return st.pills(**kwargs)
+    return st.radio(
+        label,
+        options,
+        key=key,
+        horizontal=True,
+        label_visibility="collapsed",
+    )
+
+
 def render_tools(data: dict, tab: str) -> None:
     items, categories = section_payload(data, tab)
 
@@ -2755,15 +2805,7 @@ def render_tools(data: dict, tab: str) -> None:
         category_key = f"category_{tab}"
         if category_key not in st.session_state or st.session_state[category_key] not in options:
             st.session_state[category_key] = default_category if default_category in options else "全部"
-        selected = st.pills(
-            f"{tab} 子标签",
-            options,
-            selection_mode="single",
-            default=st.session_state[category_key],
-            key=category_key,
-            label_visibility="collapsed",
-            width="stretch",
-        )
+        selected = _category_selector(f"{tab} 子标签", options, category_key)
         if selected is None:
             selected = "全部"
         st.session_state["category_by_tab"][tab] = selected
@@ -3193,11 +3235,22 @@ def main() -> None:
         st.error("数据缺失：tabs")
         return
 
-    active_tab = st.radio("栏目", tabs, horizontal=True, label_visibility="collapsed")
+    # Bind the radio to the same key that the URL hydration writes, otherwise a
+    # ?tab= deep link is silently overwritten by the first radio option.
+    active_tab = st.radio(
+        "栏目", tabs, key="active_tab", horizontal=True, label_visibility="collapsed"
+    )
 
-    if active_tab != st.session_state.get("active_tab"):
+    # Keep "switch section -> clear keyword" without clobbering a ?q= deep link
+    # on the very first run. Use a dedicated key: active_tab is now owned by the
+    # widget and already equals the new value at this point.
+    last_tab = st.session_state.get("_last_rendered_tab")
+    if last_tab is not None and active_tab != last_tab:
         st.session_state["search"] = ""
-    st.session_state["active_tab"] = active_tab
+    st.session_state["_last_rendered_tab"] = active_tab
+    # No st.session_state["active_tab"] = ... here: the radio owns that key now,
+    # and writing to it after widget instantiation raises
+    # StreamlitWidgetAlreadyInstantiatedError on recent versions.
     _sync_auto_refresh_scope(active_tab)
 
     if active_tab == "公告":

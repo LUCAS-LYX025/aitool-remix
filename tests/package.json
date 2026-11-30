@@ -1,0 +1,12 @@
+{
+  "name": "aitool-remix-static-tests",
+  "private": true,
+  "version": "1.0.0",
+  "description": "DOM regression tests for the static frontend",
+  "scripts": {
+    "test": "node --test static_frontend.test.js"
+  },
+  "devDependencies": {
+    "jsdom": "^31.0.0"
+  }
+}

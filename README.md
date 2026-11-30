@@ -49,7 +49,7 @@ AI 工具更新太快，问题从来不是「找不到工具」，而是：
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
 | 入口 | `app.py`（3217 行） | `index.html` + `app.js` |
-| 数据源 | `data.json`（全量） | `data.js`（精简快照） |
+| 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 10 个 | 8 个 |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
@@ -57,7 +57,7 @@ AI 工具更新太快，问题从来不是「找不到工具」，而是：
 | 分类筛选 / 搜索 | ✅ | ✅ |
 | 部署 | Streamlit Cloud | 任意静态托管 |
 
-静态版是从 Streamlit 版抽出来的轻量壳，适合直接扔到 GitHub Pages 或对象存储。代价是 `data.js` 是 `data.json` 某一时刻的手工快照，两边需要自己保持同步——这是目前比较糙的地方，见文末「已知问题」。
+静态版是从 Streamlit 版抽出来的轻量壳，适合直接扔到 GitHub Pages 或对象存储。`data.js` 不再是手工快照：它由 `scripts/build_static_data.py` 从 `data.json` 生成（连同图标映射一起打包），`tests/test_data.py` 会断言两者条目完全一致，漏跑生成脚本会直接测试失败。
 
 ## 界面
 
@@ -96,6 +96,8 @@ streamlit run app.py
 
 浏览器打开 `http://localhost:8501`。
 
+兼容 Streamlit 1.37 ~ 1.x：1.37 没有 `st.pills`，栏目分类会自动降级为横向 radio，不会因为版本低而崩页面。
+
 ### 纯静态版（无需装依赖）
 
 ```bash
@@ -116,7 +118,7 @@ python3 -m http.server 8080
 - 结果落盘到 `.cache/ai_news_snapshot.json`，快照 TTL 15 分钟
 - 源全挂时回退到陈旧快照，最长容忍 7 天
 - 页面默认每 30 分钟自动刷新一轮
-- `aiUpcomingEvents` 里的 13 个事件渲染成倒计时卡片（发布会、截稿节点等）
+- `aiUpcomingEvents` 里未过期的事件渲染成倒计时卡片（发布会、截稿节点等）；数量随时间窗口动态变化，过期条目会被 `scripts/validate_data.py` 拦下
 
 ### 工具对比（Beta）
 
@@ -146,15 +148,15 @@ python3 -m http.server 8080
 
 ### 图标
 
-卡片图标的加载顺序，逐级兜底：
+两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 158 个图标、156 条名称映射）
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 158 个图标、156 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
-3. `icon.horse`
+3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
 5. 全失败则显示文字占位块
 
-所以即使收录了一个冷门站点、本地也没有备图标，页面不会出现破图。
+静态版会把本地图标和映射一起打包进 `data.js`，不依赖 Google 的 favicon 服务；所以即使收录了一个冷门站点、本地也没有备图标，页面不会出现破图。
 
 ## 数据维护
 
@@ -181,7 +183,15 @@ python3 -m http.server 8080
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
 - 带分类的栏目（AI 工具 / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
 
-改完 Streamlit 版直接生效；静态版还需要同步改 `data.js`。
+改完 Streamlit 版直接生效；静态版需要重新生成一次数据：
+
+```bash
+python3 scripts/build_static_data.py          # 重新生成 data.js
+python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI 用）
+python3 scripts/validate_data.py              # 校验数据契约与倒计时时效
+```
+
+`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3\~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、倒计时事件未过期、`data.js` 与 `data.json` 条目一致。
 
 ### 加图标
 
@@ -194,7 +204,7 @@ python3 -m http.server 8080
 
 ### 加倒计时事件
 
-在 `data.json` 的 `aiUpcomingEvents` 里追加：
+在 `data.json` 的 `aiUpcomingEvents` 里追加（`target_at` 必须是未来时间，过期条目会让 `validate_data.py` 报错）： 
 
 ```json
 {
@@ -228,19 +238,28 @@ python3 -m http.server 8080
 
 ```text
 aitool-remix/
-├── app.py                      # Streamlit 主应用（3217 行）
-├── data.json                   # 全量导航数据：栏目、卡片、倒计时、热点、公告
+├── app.py                      # Streamlit 主应用
+├── data.json                   # 唯一数据源：栏目、卡片、倒计时、热点、公告
 ├── index.html                  # 纯静态版入口
 ├── app.js                      # 静态版渲染逻辑
-├── data.js                     # 静态版数据（data.json 的精简快照）
+├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
 ├── icons/                      # 158 个本地图标
 │   └── name_overrides.json     # 名称 → 图标文件名映射（156 条）
+├── scripts/
+│   ├── build_static_data.py    # data.json → data.js（含图标映射）
+│   └── validate_data.py       # 数据契约 + 倒计时时效校验
+├── tests/
+│   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）
+│   ├── test_app.py             # 纯函数 + AppTest 深链接 / 各栏目冒烟
+│   └── static_frontend.test.js # 静态版 DOM 行为（jsdom）
 ├── .icon_targets.tsv           # 图标抓取目标清单
-├── .cache/                     # 新闻 / 热点快照（运行期产物）
 ├── docs/screenshots/           # README 用的界面截图
-└── requirements.txt
+├── requirements.txt
+└── requirements-dev.txt
 ```
+
+`.cache/` 是运行期新闻 / 热点快照，已加入 `.gitignore`，不再进版本库。
 
 ## 部署
 
@@ -248,12 +267,24 @@ aitool-remix/
 
 **纯静态版**：把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 一起上传到 GitHub Pages / Vercel / 对象存储即可，不需要任何服务端。
 
+## 测试
+
+```bash
+# 数据契约 + Streamlit 应用（纯逻辑 / AppTest）
+pip install -r requirements-dev.txt
+python3 -m pytest tests/ -q
+
+# 静态版 DOM 行为（需要 Node 22+）
+cd tests && npm install && npm test
+```
+
+测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。
+
 ## 已知问题
 
-- `data.js` 是 `data.json` 的手工快照，两者不同步（当前 153 vs 159 个 AI 工具）。理想做法是写个脚本从 `data.json` 生成 `data.js`，还没做。
-- `.idea/` 和 `.cache/` 被一起提交了，前者是 IDE 配置、后者是运行期快照，都不该进版本库，后续会清掉。
 - 静态版没有对比、快照和热点能力，只保证「浏览 + 筛选 + 搜索」可用。
 - 新闻源和站点链接都可能失效。发现 404 欢迎提 issue，附上条目名称即可。
+- `.icon_targets.tsv` 和 `docs/screenshots/` 是维护工具产物，不影响运行。
 
 ## 说明
 

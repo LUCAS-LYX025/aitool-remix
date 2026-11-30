@@ -1,7 +1,7 @@
 window.APP_DATA = {
   "siteMeta": {
     "title": "Lucas 常用网站与工具导航",
-    "subtitle": "收录与珍藏好用的AI工具与日常网站。"
+    "subtitle": "收录前线 AI 快报与珍藏好用的 AI 工具、学习网站。"
   },
   "tabs": [
     "AI工具",
@@ -12,6 +12,15 @@ window.APP_DATA = {
     "软件测试工具",
     "软件测试学习网站",
     "公告"
+  ],
+  "aiUpcomingEvents": [
+    {
+      "title": "NeurIPS 2026 大会开幕（官方）",
+      "target_at": "2026-12-06T09:00:00-05:00",
+      "tag": "S级·国际顶会",
+      "url": "https://neurips.cc/",
+      "window_hours": 1800
+    }
   ],
   "aiTools": [
     {
@@ -25,7 +34,18 @@ window.APP_DATA = {
         "AI",
         "GPT",
         "多模态"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "通用问答",
+          "内容生成",
+          "代码辅助"
+        ]
+      }
     },
     {
       "id": "2",
@@ -38,7 +58,18 @@ window.APP_DATA = {
         "AI",
         "分析",
         "长文本"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "长文档分析",
+          "代码审阅",
+          "知识问答"
+        ]
+      }
     },
     {
       "id": "3",
@@ -51,7 +82,18 @@ window.APP_DATA = {
         "AI",
         "中文",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "中文写作",
+          "办公问答",
+          "代码生成"
+        ]
+      }
     },
     {
       "id": "4",
@@ -64,7 +106,18 @@ window.APP_DATA = {
         "AI",
         "电商",
         "企业"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "企业助手",
+          "问答写作",
+          "多模态交互"
+        ]
+      }
     },
     {
       "id": "5",
@@ -77,7 +130,18 @@ window.APP_DATA = {
         "AI",
         "Google",
         "多模态"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "多模态分析",
+          "实时检索",
+          "代码辅助"
+        ]
+      }
     },
     {
       "id": "6",
@@ -90,7 +154,18 @@ window.APP_DATA = {
         "AI",
         "办公",
         "中文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "中文对话",
+          "办公提效",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "7",
@@ -102,7 +177,18 @@ window.APP_DATA = {
         "对话",
         "AI",
         "长文本"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "长文本阅读",
+          "资料总结",
+          "问答检索"
+        ]
+      }
     },
     {
       "id": "8",
@@ -115,7 +201,18 @@ window.APP_DATA = {
         "AI",
         "推理",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "推理问答",
+          "代码生成",
+          "模型二次开发"
+        ]
+      }
     },
     {
       "id": "9",
@@ -127,7 +224,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "艺术"
-      ]
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "艺术插画",
+          "概念设计",
+          "创意出图"
+        ]
+      }
     },
     {
       "id": "10",
@@ -139,7 +247,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "本地生图",
+          "模型微调",
+          "工作流集成"
+        ]
+      }
     },
     {
       "id": "11",
@@ -151,7 +270,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "OpenAI"
-      ]
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "文本生图",
+          "营销配图",
+          "产品概念图"
+        ]
+      }
     },
     {
       "id": "12",
@@ -163,7 +293,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "电商"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "电商",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "13",
@@ -175,7 +316,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "创作",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "14",
@@ -187,7 +339,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "绘画"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "绘画",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "15",
@@ -199,7 +362,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "设计"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "设计",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "98",
@@ -211,7 +385,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "免费"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "视觉创作",
+          "素材制作"
+        ]
+      }
     },
     {
       "id": "99",
@@ -223,7 +408,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "工具集"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "图像生成",
+          "工具集",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "100",
@@ -235,7 +431,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "设计"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "设计",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "101",
@@ -247,7 +454,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "绘本"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "绘本",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "102",
@@ -259,7 +477,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "模型"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "模型",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "103",
@@ -271,7 +500,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "模型"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "模型",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "104",
@@ -283,7 +523,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "工具"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "视觉创作",
+          "素材制作"
+        ]
+      }
     },
     {
       "id": "105",
@@ -295,7 +546,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "ComfyUI"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "ComfyUI",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "106",
@@ -307,7 +569,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "创意"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "图像生成",
+          "创意",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "107",
@@ -319,7 +592,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "快手"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "快手",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "108",
@@ -331,7 +615,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "免费"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "视觉创作",
+          "素材制作"
+        ]
+      }
     },
     {
       "id": "109",
@@ -343,7 +638,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "美图"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "美图",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "110",
@@ -355,7 +661,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "AIGC"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "图像生成",
+          "AIGC",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "111",
@@ -367,7 +684,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "设计"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "设计",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "112",
@@ -379,7 +707,18 @@ window.APP_DATA = {
         "图像编辑",
         "AI",
         "在线"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像编辑",
+          "在线",
+          "图像生成"
+        ]
+      }
     },
     {
       "id": "113",
@@ -391,7 +730,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "图文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "图文",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "114",
@@ -403,7 +753,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "内容创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "内容创作",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "115",
@@ -415,7 +776,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "字节跳动"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "图像生成",
+          "字节跳动",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "116",
@@ -427,7 +799,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "实时"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "实时",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "117",
@@ -439,7 +822,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "编辑"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "编辑",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "118",
@@ -451,7 +845,18 @@ window.APP_DATA = {
         "图像编辑",
         "AI",
         "在线"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像编辑",
+          "在线",
+          "图像生成"
+        ]
+      }
     },
     {
       "id": "119",
@@ -463,7 +868,18 @@ window.APP_DATA = {
         "图像编辑",
         "AI",
         "免费"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像编辑",
+          "图像生成",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "120",
@@ -475,7 +891,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "工具集"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "图像生成",
+          "工具集",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "121",
@@ -487,7 +914,18 @@ window.APP_DATA = {
         "图像编辑",
         "AI",
         "专业"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像编辑",
+          "专业",
+          "图像生成"
+        ]
+      }
     },
     {
       "id": "122",
@@ -499,7 +937,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "绘画"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "绘画",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "16",
@@ -511,7 +960,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "编辑"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文生视频",
+          "图生视频",
+          "短视频创作"
+        ]
+      }
     },
     {
       "id": "17",
@@ -523,7 +983,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "数字人"
-      ]
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数字人视频",
+          "企业培训视频",
+          "多语言配音"
+        ]
+      }
     },
     {
       "id": "18",
@@ -535,7 +1006,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "3D"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "3D",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "19",
@@ -545,8 +1027,20 @@ window.APP_DATA = {
       "category": "AI视频",
       "tags": [
         "视频生成",
-        "AI"
-      ]
+        "AI",
+        "文生视频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "内容创作",
+          "短视频制作"
+        ]
+      }
     },
     {
       "id": "123",
@@ -558,7 +1052,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "图像"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "图像",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "124",
@@ -570,7 +1075,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "图像"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "图像",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "125",
@@ -582,7 +1098,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "工具"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "文生视频",
+          "图生视频",
+          "创意短片"
+        ]
+      }
     },
     {
       "id": "126",
@@ -594,7 +1121,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "免费"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "内容创作",
+          "短视频制作"
+        ]
+      }
     },
     {
       "id": "127",
@@ -606,7 +1144,18 @@ window.APP_DATA = {
         "视频编辑",
         "AI",
         "水印"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频编辑",
+          "水印",
+          "视频生成"
+        ]
+      }
     },
     {
       "id": "128",
@@ -618,7 +1167,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "创作",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "129",
@@ -630,7 +1190,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "图像"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "图像",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "130",
@@ -642,7 +1213,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "创作",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "131",
@@ -654,7 +1236,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "数字人"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "数字人",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "132",
@@ -666,7 +1259,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "数字人"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "数字人",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "133",
@@ -678,7 +1282,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "3D"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "3D",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "134",
@@ -690,7 +1305,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "工具"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "内容创作",
+          "短视频制作"
+        ]
+      }
     },
     {
       "id": "135",
@@ -702,7 +1328,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "数字人"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "数字人",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "136",
@@ -714,7 +1351,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "OpenAI"
-      ]
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "高质量文生视频",
+          "镜头级生成",
+          "创意视频制作"
+        ]
+      }
     },
     {
       "id": "137",
@@ -726,7 +1374,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "数字人"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "数字人",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "138",
@@ -738,7 +1397,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "内容创作",
+          "短视频制作"
+        ]
+      }
     },
     {
       "id": "139",
@@ -750,7 +1420,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "动画"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "动画",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "140",
@@ -762,7 +1443,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "编辑"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "编辑",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "141",
@@ -774,7 +1466,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "腾讯"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "视频生成",
+          "腾讯",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "142",
@@ -786,7 +1489,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "通义"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "通义",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "143",
@@ -799,7 +1513,18 @@ window.APP_DATA = {
         "AI",
         "开源",
         "免费"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "内容创作",
+          "短视频制作"
+        ]
+      }
     },
     {
       "id": "144",
@@ -811,7 +1536,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "社区"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "内容创作",
+          "短视频制作"
+        ]
+      }
     },
     {
       "id": "145",
@@ -823,7 +1559,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "B站"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "B站",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "146",
@@ -835,7 +1582,18 @@ window.APP_DATA = {
         "视频编辑",
         "AI",
         "翻译"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频编辑",
+          "翻译",
+          "视频生成"
+        ]
+      }
     },
     {
       "id": "147",
@@ -847,7 +1605,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "ACG"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "ACG",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "148",
@@ -859,7 +1628,18 @@ window.APP_DATA = {
         "视频生成",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "视频生成",
+          "创作",
+          "内容创作"
+        ]
+      }
     },
     {
       "id": "20",
@@ -871,7 +1651,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "小说"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "小说",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "21",
@@ -883,7 +1674,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "原创"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "写作",
+          "原创",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "22",
@@ -895,7 +1697,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "论文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "论文",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "23",
@@ -907,10 +1720,21 @@ window.APP_DATA = {
         "写作",
         "AI",
         "文案"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "文案",
+          "文案写作"
+        ]
+      }
     },
     {
-      "id": "73",
+      "id": "154",
       "name": "新华妙笔",
       "url": "https://www.xinhua-miaobi.com",
       "description": "新华社推出的AI写作系统，专业新闻写作",
@@ -919,10 +1743,21 @@ window.APP_DATA = {
         "写作",
         "AI",
         "新闻"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "新闻",
+          "文案写作"
+        ]
+      }
     },
     {
-      "id": "74",
+      "id": "155",
       "name": "笔灵AI小说",
       "url": "https://www.bilingai.com/novel",
       "description": "一键生成完整小说，AI小说创作工具",
@@ -931,10 +1766,21 @@ window.APP_DATA = {
         "写作",
         "AI",
         "小说"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "小说",
+          "文案写作"
+        ]
+      }
     },
     {
-      "id": "75",
+      "id": "156",
       "name": "Paperpal",
       "url": "https://www.paperpal.com",
       "description": "英文论文写作助手，学术写作专业工具",
@@ -944,10 +1790,21 @@ window.APP_DATA = {
         "AI",
         "论文",
         "英文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "写作",
+          "论文",
+          "英文"
+        ]
+      }
     },
     {
-      "id": "76",
+      "id": "157",
       "name": "笔目鱼",
       "url": "https://www.bimuyu.com",
       "description": "专业英文论文写作工具，学术写作助手",
@@ -957,10 +1814,21 @@ window.APP_DATA = {
         "AI",
         "论文",
         "英文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "写作",
+          "论文",
+          "英文"
+        ]
+      }
     },
     {
-      "id": "77",
+      "id": "158",
       "name": "稿易AI论文",
       "url": "https://www.gaoyiai.com",
       "description": "AI论文写作助手，快速生成学术论文",
@@ -969,10 +1837,21 @@ window.APP_DATA = {
         "写作",
         "AI",
         "论文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "论文",
+          "文案写作"
+        ]
+      }
     },
     {
-      "id": "78",
+      "id": "159",
       "name": "千笔AI论文",
       "url": "https://www.qianbi.ai",
       "description": "全网首款不限量论文工具，AI论文生成",
@@ -981,7 +1860,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "论文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "论文",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "79",
@@ -993,7 +1883,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "论文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "论文",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "80",
@@ -1005,7 +1906,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "科研"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "科研",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "81",
@@ -1017,7 +1929,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "学术"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "学术",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "82",
@@ -1029,7 +1952,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "论文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "论文",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "83",
@@ -1041,7 +1975,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "创作",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "84",
@@ -1053,7 +1998,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "PPT"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "PPT",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "85",
@@ -1065,7 +2021,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "创作",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "86",
@@ -1077,7 +2044,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "快速"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "快速",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "87",
@@ -1089,7 +2067,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "创作",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "88",
@@ -1101,7 +2090,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "文秘"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "文秘",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "89",
@@ -1113,7 +2113,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "小说"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "小说",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "90",
@@ -1125,7 +2136,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "代码"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "代码",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "91",
@@ -1137,7 +2159,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "小说"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "小说",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "92",
@@ -1149,7 +2182,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "阅读"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "阅读",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "93",
@@ -1161,7 +2205,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "平台"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "文案写作",
+          "内容润色"
+        ]
+      }
     },
     {
       "id": "94",
@@ -1173,7 +2228,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "小说"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "小说",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "95",
@@ -1185,7 +2251,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "科研"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "科研",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "96",
@@ -1197,7 +2274,18 @@ window.APP_DATA = {
         "写作",
         "AI",
         "学术"
-      ]
+      ],
+      "compare": {
+        "price": "免费试用",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "写作",
+          "学术",
+          "文案写作"
+        ]
+      }
     },
     {
       "id": "97",
@@ -1210,7 +2298,18 @@ window.APP_DATA = {
         "AI",
         "润色",
         "英文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "写作",
+          "润色",
+          "英文"
+        ]
+      }
     },
     {
       "id": "24",
@@ -1222,7 +2321,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "代码助手"
-      ]
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "IDE补全",
+          "代码解释",
+          "测试生成"
+        ]
+      }
     },
     {
       "id": "25",
@@ -1234,7 +2344,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "本地代码生成",
+          "模型微调",
+          "离线开发辅助"
+        ]
+      }
     },
     {
       "id": "26",
@@ -1246,7 +2367,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "编辑器"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "AI代码编辑",
+          "仓库级改代码",
+          "重构提效"
+        ]
+      }
     },
     {
       "id": "27",
@@ -1258,7 +2390,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "UI"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "UI生成",
+          "前端原型",
+          "组件草稿"
+        ]
+      }
     },
     {
       "id": "28",
@@ -1270,7 +2413,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "代码补全"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "代码补全",
+          "本地化部署",
+          "企业代码助手"
+        ]
+      }
     },
     {
       "id": "29",
@@ -1282,7 +2436,18 @@ window.APP_DATA = {
         "语音识别",
         "AI",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "语音转写",
+          "多语识别",
+          "字幕生成"
+        ]
+      }
     },
     {
       "id": "30",
@@ -1294,7 +2459,18 @@ window.APP_DATA = {
         "语音合成",
         "AI",
         "配音"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "语音合成",
+          "配音制作",
+          "声音克隆"
+        ]
+      }
     },
     {
       "id": "31",
@@ -1306,7 +2482,18 @@ window.APP_DATA = {
         "语音识别",
         "AI",
         "翻译"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "语音识别",
+          "翻译",
+          "语音转写"
+        ]
+      }
     },
     {
       "id": "32",
@@ -1318,7 +2505,18 @@ window.APP_DATA = {
         "语音编辑",
         "AI",
         "视频"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "语音编辑",
+          "视频",
+          "语音转写"
+        ]
+      }
     },
     {
       "id": "33",
@@ -1330,7 +2528,18 @@ window.APP_DATA = {
         "音乐生成",
         "AI",
         "中文"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "音乐生成",
+          "中文",
+          "语音转写"
+        ]
+      }
     },
     {
       "id": "34",
@@ -1342,7 +2551,18 @@ window.APP_DATA = {
         "降噪",
         "AI",
         "会议"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "降噪",
+          "会议",
+          "语音转写"
+        ]
+      }
     },
     {
       "id": "35",
@@ -1354,7 +2574,18 @@ window.APP_DATA = {
         "数据分析",
         "AI",
         "可视化"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据分析",
+          "可视化",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "36",
@@ -1366,7 +2597,18 @@ window.APP_DATA = {
         "文档分析",
         "AI",
         "PDF"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文档分析",
+          "PDF",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "37",
@@ -1378,7 +2620,18 @@ window.APP_DATA = {
         "数据分析",
         "AI",
         "企业"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "数据分析",
+          "企业",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "38",
@@ -1390,7 +2643,18 @@ window.APP_DATA = {
         "数据分析",
         "AI",
         "报表"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据分析",
+          "报表",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "39",
@@ -1402,7 +2666,18 @@ window.APP_DATA = {
         "数据分析",
         "AI",
         "大数据"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "数据分析",
+          "大数据",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "40",
@@ -1414,7 +2689,18 @@ window.APP_DATA = {
         "文献管理",
         "AI",
         "学术"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文献管理",
+          "学术",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "41",
@@ -1426,7 +2712,18 @@ window.APP_DATA = {
         "本地部署",
         "AI",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "本地部署",
+          "效率提升",
+          "场景实践"
+        ]
+      }
     },
     {
       "id": "42",
@@ -1438,7 +2735,18 @@ window.APP_DATA = {
         "本地部署",
         "AI",
         "管理"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "本地部署",
+          "管理",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "43",
@@ -1450,7 +2758,18 @@ window.APP_DATA = {
         "本地部署",
         "AI",
         "推理"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "本地部署",
+          "推理",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "44",
@@ -1462,7 +2781,18 @@ window.APP_DATA = {
         "智能体",
         "AI",
         "开发框架"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "智能体",
+          "开发框架",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "45",
@@ -1474,7 +2804,18 @@ window.APP_DATA = {
         "工作流",
         "AI",
         "自动化"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "工作流",
+          "自动化",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "46",
@@ -1486,7 +2827,18 @@ window.APP_DATA = {
         "工作流",
         "AI",
         "可视化"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "工作流",
+          "可视化",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "47",
@@ -1498,7 +2850,18 @@ window.APP_DATA = {
         "办公",
         "AI",
         "Office"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "办公",
+          "Office",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "48",
@@ -1510,7 +2873,18 @@ window.APP_DATA = {
         "办公",
         "AI",
         "协作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "办公",
+          "协作",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "49",
@@ -1522,7 +2896,18 @@ window.APP_DATA = {
         "办公",
         "AI",
         "企业"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "办公",
+          "企业",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "50",
@@ -1534,7 +2919,18 @@ window.APP_DATA = {
         "笔记",
         "AI",
         "协作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "笔记",
+          "协作",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "51",
@@ -1546,7 +2942,18 @@ window.APP_DATA = {
         "PPT",
         "AI",
         "演示"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT",
+          "演示",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "149",
@@ -1558,7 +2965,18 @@ window.APP_DATA = {
         "PPT",
         "AI",
         "演示"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT",
+          "演示",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "150",
@@ -1570,7 +2988,18 @@ window.APP_DATA = {
         "PPT",
         "AI",
         "演示"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT",
+          "演示",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "151",
@@ -1582,7 +3011,18 @@ window.APP_DATA = {
         "PPT",
         "AI",
         "文档"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT",
+          "文档",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "152",
@@ -1594,7 +3034,18 @@ window.APP_DATA = {
         "PPT",
         "AI",
         "专业"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT",
+          "专业",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "153",
@@ -1606,7 +3057,18 @@ window.APP_DATA = {
         "PPT",
         "AI",
         "演示"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT",
+          "演示",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "52",
@@ -1618,7 +3080,18 @@ window.APP_DATA = {
         "搜索",
         "AI",
         "无广告"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "搜索",
+          "无广告",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "53",
@@ -1630,7 +3103,18 @@ window.APP_DATA = {
         "数据分析",
         "AI",
         "办公"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据分析",
+          "办公",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "54",
@@ -1642,7 +3126,18 @@ window.APP_DATA = {
         "内容审核",
         "AI",
         "安全"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "内容审核",
+          "安全",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "55",
@@ -1654,7 +3149,18 @@ window.APP_DATA = {
         "内容审核",
         "AI",
         "合规"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "内容审核",
+          "合规",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "56",
@@ -1666,7 +3172,18 @@ window.APP_DATA = {
         "安全检测",
         "AI",
         "防伪"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全检测",
+          "防伪",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "57",
@@ -1678,7 +3195,18 @@ window.APP_DATA = {
         "编辑器",
         "开发",
         "IDE"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "编辑器",
+          "开发",
+          "IDE"
+        ]
+      }
     },
     {
       "id": "58",
@@ -1690,7 +3218,18 @@ window.APP_DATA = {
         "构建工具",
         "前端",
         "Vite"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "构建工具",
+          "前端",
+          "Vite"
+        ]
+      }
     },
     {
       "id": "59",
@@ -1702,7 +3241,18 @@ window.APP_DATA = {
         "部署",
         "前端",
         "托管"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "部署",
+          "前端",
+          "托管"
+        ]
+      }
     },
     {
       "id": "60",
@@ -1714,7 +3264,18 @@ window.APP_DATA = {
         "代码托管",
         "Git",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "代码托管",
+          "Git",
+          "应用开发"
+        ]
+      }
     },
     {
       "id": "61",
@@ -1726,7 +3287,18 @@ window.APP_DATA = {
         "设计",
         "UI",
         "协作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "设计",
+          "UI",
+          "协作"
+        ]
+      }
     },
     {
       "id": "62",
@@ -1738,7 +3310,18 @@ window.APP_DATA = {
         "设计",
         "白板",
         "绘图"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "设计",
+          "白板",
+          "绘图"
+        ]
+      }
     },
     {
       "id": "63",
@@ -1750,7 +3333,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "IDE"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "编程",
+          "IDE",
+          "代码生成"
+        ]
+      }
     },
     {
       "id": "64",
@@ -1762,7 +3356,18 @@ window.APP_DATA = {
         "无代码",
         "AI",
         "应用开发"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "无代码",
+          "应用开发",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "65",
@@ -1774,7 +3379,18 @@ window.APP_DATA = {
         "零代码",
         "AI",
         "应用开发"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "零代码",
+          "应用开发",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "66",
@@ -1786,7 +3402,18 @@ window.APP_DATA = {
         "对话",
         "AI",
         "Gemini"
-      ]
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "对话",
+          "Gemini",
+          "效率提升"
+        ]
+      }
     },
     {
       "id": "67",
@@ -1798,7 +3425,18 @@ window.APP_DATA = {
         "研究",
         "AI",
         "文献"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "研究",
+          "文献",
+          "文档问答"
+        ]
+      }
     },
     {
       "id": "68",
@@ -1810,7 +3448,18 @@ window.APP_DATA = {
         "图像生成",
         "AI",
         "创作"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图像生成",
+          "创作",
+          "视觉创作"
+        ]
+      }
     },
     {
       "id": "69",
@@ -1822,7 +3471,18 @@ window.APP_DATA = {
         "法律",
         "AI",
         "案例检索"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "法律",
+          "案例检索",
+          "办公提效"
+        ]
+      }
     },
     {
       "id": "70",
@@ -1834,7 +3494,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "开源"
-      ]
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "编程",
+          "代码生成",
+          "代码补全"
+        ]
+      }
     },
     {
       "id": "71",
@@ -1846,7 +3517,18 @@ window.APP_DATA = {
         "编程",
         "AI",
         "社区"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "编程",
+          "代码生成",
+          "代码补全"
+        ]
+      }
     },
     {
       "id": "72",
@@ -1858,7 +3540,2989 @@ window.APP_DATA = {
         "语音识别",
         "AI",
         "转文字"
-      ]
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "语音识别",
+          "转文字",
+          "语音转写"
+        ]
+      }
+    },
+    {
+      "id": "73",
+      "name": "Perplexity",
+      "url": "https://www.perplexity.ai/",
+      "description": "主打实时检索与引用溯源的AI答案引擎，适合研究与快速事实核查",
+      "category": "AI工具",
+      "tags": [
+        "对话",
+        "AI",
+        "检索",
+        "引用"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "检索问答",
+          "事实核查",
+          "研究调研"
+        ]
+      }
+    },
+    {
+      "id": "74",
+      "name": "NotebookLM",
+      "url": "https://notebooklm.google.com/",
+      "description": "Google 的资料驱动型AI笔记与研究助手，可基于上传资料问答与总结",
+      "category": "数据文档",
+      "tags": [
+        "笔记",
+        "AI",
+        "资料分析",
+        "总结"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "资料问答",
+          "文档总结",
+          "研究整理"
+        ]
+      }
+    },
+    {
+      "id": "75",
+      "name": "OpenRouter",
+      "url": "https://openrouter.ai/",
+      "description": "聚合多模型API路由平台，统一接口调用主流大模型并支持成本监控",
+      "category": "开发工具",
+      "tags": [
+        "API",
+        "多模型",
+        "路由",
+        "开发"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "多模型路由",
+          "成本控制",
+          "模型切换"
+        ]
+      }
+    },
+    {
+      "id": "76",
+      "name": "fal.ai",
+      "url": "https://fal.ai/",
+      "description": "面向生成式AI应用的推理与部署平台，提供高性能模型API与实时推理",
+      "category": "开发工具",
+      "tags": [
+        "推理",
+        "API",
+        "部署",
+        "生成式AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "推理",
+          "API",
+          "部署"
+        ]
+      }
+    },
+    {
+      "id": "77",
+      "name": "Hugging Face Spaces",
+      "url": "https://huggingface.co/spaces",
+      "description": "Hugging Face 的模型应用展示与托管平台，便于体验和分享AI应用",
+      "category": "开发工具",
+      "tags": [
+        "模型",
+        "应用托管",
+        "社区",
+        "演示"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "模型",
+          "应用托管",
+          "演示"
+        ]
+      }
+    },
+    {
+      "id": "78",
+      "name": "Poe",
+      "url": "https://poe.com/",
+      "description": "聚合多家大模型的对话平台，支持机器人商店与多模型切换",
+      "category": "AI工具",
+      "tags": [
+        "对话",
+        "AI",
+        "多模型",
+        "平台"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "多模型对话",
+          "机器人市场",
+          "模型体验"
+        ]
+      }
+    }
+  ],
+  "prompts": [
+    {
+      "id": "p1",
+      "name": "PromptBase",
+      "url": "https://www.promptbase.com",
+      "description": "提示词交易市场，覆盖多模型，可购买高质量prompt，支持定制化需求",
+      "tags": [
+        "Prompt",
+        "市场",
+        "交易",
+        "定制"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "市场",
+          "交易",
+          "定制"
+        ]
+      }
+    },
+    {
+      "id": "p2",
+      "name": "FlowGPT",
+      "url": "https://flowgpt.com",
+      "description": "文本提示词社区，200+场景模板，支持中文，社区投票筛选优质prompt，免费共享",
+      "tags": [
+        "Prompt",
+        "社区",
+        "中文",
+        "模板",
+        "免费"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文",
+          "模板",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p3",
+      "name": "PromptHero",
+      "url": "https://prompthero.com",
+      "description": "综合提示词社区，支持多模型（SD/MJ/ChatGPT），图文对照+参数，可按风格/艺术家筛选",
+      "tags": [
+        "Prompt",
+        "社区",
+        "多模型",
+        "图文对照",
+        "筛选"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "多模型",
+          "图文对照",
+          "筛选"
+        ]
+      }
+    },
+    {
+      "id": "p4",
+      "name": "PromptPerfect",
+      "url": "https://promptperfect.jina.ai",
+      "description": "提示词优化工具，将简单需求升级为精准prompt，适配ChatGPT/LLaMA等",
+      "tags": [
+        "Prompt",
+        "优化",
+        "工具",
+        "ChatGPT",
+        "LLaMA"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "优化",
+          "ChatGPT",
+          "LLaMA"
+        ]
+      }
+    },
+    {
+      "id": "p5",
+      "name": "Awesome ChatGPT Prompts",
+      "url": "https://github.com/f/awesome-chatgpt-prompts",
+      "description": "GitHub上最受欢迎的ChatGPT Prompt集合",
+      "tags": [
+        "Prompt",
+        "ChatGPT",
+        "GitHub"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "ChatGPT",
+          "效率提升",
+          "场景实践"
+        ]
+      }
+    },
+    {
+      "id": "p6",
+      "name": "PromptVine",
+      "url": "https://www.promptvine.com",
+      "description": "精选的AI Prompt集合，按类别组织",
+      "tags": [
+        "Prompt",
+        "集合",
+        "分类"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "集合",
+          "分类",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p7",
+      "name": "Snack Prompt",
+      "url": "https://snackprompt.com",
+      "description": "每日更新的AI Prompt库，包含各种实用场景",
+      "tags": [
+        "Prompt",
+        "每日更新",
+        "实用"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "每日更新",
+          "实用",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p8",
+      "name": "Public Prompts",
+      "url": "https://publicprompts.art",
+      "description": "免费开源的AI艺术Prompt集合",
+      "tags": [
+        "Prompt",
+        "艺术",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "艺术",
+          "效率提升",
+          "场景实践"
+        ]
+      }
+    },
+    {
+      "id": "p9",
+      "name": "Prompt Engineering Guide",
+      "url": "https://www.promptingguide.ai",
+      "description": "Prompt工程完整指南，学习如何编写有效的Prompt",
+      "tags": [
+        "Prompt",
+        "教程",
+        "指南"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "教程",
+          "指南",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p10",
+      "name": "Learn Prompting",
+      "url": "https://learnprompting.org",
+      "description": "免费的Prompt工程课程，从入门到高级",
+      "tags": [
+        "Prompt",
+        "课程",
+        "学习"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "课程",
+          "学习",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p11",
+      "name": "PromptGenius",
+      "url": "https://promptgenius.ai",
+      "description": "AI Prompt生成器，帮助你创建更好的Prompt",
+      "tags": [
+        "Prompt",
+        "生成器",
+        "工具"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "生成器",
+          "效率提升",
+          "场景实践"
+        ]
+      }
+    },
+    {
+      "id": "p12",
+      "name": "ChatX",
+      "url": "https://chatx.ai",
+      "description": "ChatGPT Prompt模板库，包含各种场景的预设Prompt",
+      "tags": [
+        "Prompt",
+        "ChatGPT",
+        "模板"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "ChatGPT",
+          "模板",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p13",
+      "name": "Lexica",
+      "url": "https://lexica.art",
+      "description": "SD图像提示词解析，Stable Diffusion专属，海量图片-提示词对照，免费高清图下载",
+      "tags": [
+        "Prompt",
+        "Stable Diffusion",
+        "图像",
+        "免费",
+        "下载"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Stable Diffusion",
+          "图像",
+          "下载"
+        ]
+      }
+    },
+    {
+      "id": "p14",
+      "name": "AiShort（快捷指令）",
+      "url": "https://www.aishort.top",
+      "description": "中文提示词工具集，简洁分类，支持搜索/筛选，适配国内常用模型，一键复制",
+      "tags": [
+        "Prompt",
+        "中文",
+        "工具集",
+        "一键复制",
+        "国内模型"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文",
+          "工具集",
+          "一键复制"
+        ]
+      }
+    },
+    {
+      "id": "p15",
+      "name": "Anthropic Prompt Library",
+      "url": "https://docs.anthropic.com/claude/prompt-library",
+      "description": "Claude专属提示库，官方定制，覆盖多场景，适配Claude技能开发",
+      "tags": [
+        "Prompt",
+        "Claude",
+        "官方",
+        "技能开发"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "技能开发",
+          "效率提升",
+          "场景实践"
+        ]
+      }
+    },
+    {
+      "id": "p16",
+      "name": "PromptMinder",
+      "url": "https://www.prompt-minder.com",
+      "description": "团队提示词管理，类Git版本控制，权限管理，支持私有部署",
+      "tags": [
+        "Prompt",
+        "团队",
+        "版本控制",
+        "权限管理",
+        "私有部署"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "团队",
+          "版本控制",
+          "权限管理"
+        ]
+      }
+    },
+    {
+      "id": "p17",
+      "name": "PromptoMANIA",
+      "url": "https://promptomania.com",
+      "description": "图像提示词生成器，可视化构建prompt，支持参数微调，适配SD/MJ",
+      "tags": [
+        "Prompt",
+        "生成器",
+        "可视化",
+        "参数微调",
+        "SD",
+        "MJ"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "生成器",
+          "可视化",
+          "参数微调"
+        ]
+      }
+    },
+    {
+      "id": "p18",
+      "name": "Krea.ai",
+      "url": "https://krea.ai",
+      "description": "设计师灵感平台，视觉化界面，分类浏览，支持专业领域提示词",
+      "tags": [
+        "Prompt",
+        "设计师",
+        "灵感",
+        "视觉化",
+        "专业领域"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "设计师",
+          "灵感",
+          "视觉化"
+        ]
+      }
+    },
+    {
+      "id": "p19",
+      "name": "OpenAI Prompt Engineering Guide",
+      "url": "https://platform.openai.com/docs/guides/prompt-engineering",
+      "description": "OpenAI 官方提示词工程指南，覆盖结构化提示、约束设置与评估建议",
+      "tags": [
+        "Prompt",
+        "OpenAI",
+        "官方",
+        "指南"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "OpenAI",
+          "指南",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p20",
+      "name": "OpenAI Cookbook GPT-5 Prompting Guide",
+      "url": "https://cookbook.openai.com/examples/gpt-5/gpt-5_prompting_guide",
+      "description": "GPT-5 系列模型提示词实践与案例，包含结构化输出与工具调用模式",
+      "tags": [
+        "Prompt",
+        "OpenAI",
+        "GPT-5",
+        "实战"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "OpenAI",
+          "GPT-5",
+          "实战"
+        ]
+      }
+    },
+    {
+      "id": "p21",
+      "name": "Gemini Prompting Strategies",
+      "url": "https://ai.google.dev/gemini-api/docs/prompting-strategies",
+      "description": "Google 官方 Gemini 提示设计策略，涵盖指令编排与任务分解方法",
+      "tags": [
+        "Prompt",
+        "Gemini",
+        "Google",
+        "官方"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "Gemini",
+          "Google",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p22",
+      "name": "Anthropic Prompt Engineering Interactive Tutorial",
+      "url": "https://github.com/anthropics/prompt-eng-interactive-tutorial",
+      "description": "Anthropic 交互式提示词教程仓库，适合系统化学习与上手实践",
+      "tags": [
+        "Prompt",
+        "Anthropic",
+        "教程",
+        "GitHub"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Anthropic",
+          "教程",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "p23",
+      "name": "Promptfoo",
+      "url": "https://www.promptfoo.dev/docs/intro/",
+      "description": "面向提示词与模型输出的评测框架，支持回归测试、红队测试和自动化评估",
+      "tags": [
+        "Prompt",
+        "评测",
+        "红队",
+        "自动化"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "评测",
+          "红队",
+          "自动化"
+        ]
+      }
+    }
+  ],
+  "skills": [
+    {
+      "id": "s11",
+      "name": "Anthropic Skills GitHub",
+      "url": "https://github.com/anthropics/skills",
+      "description": "官方标准与最佳实践，代码质量高、文档完整、兼容性强，16+官方示例，持续维护",
+      "tags": [
+        "Skill",
+        "Claude",
+        "官方",
+        "GitHub",
+        "开发",
+        "最佳实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "开发",
+          "最佳实践",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "s12",
+      "name": "SkillsMP",
+      "url": "https://skillsmp.com",
+      "description": "最大技能市场，语义搜索、多平台兼容、SKILL.md标准，80,000+技能，每日更新",
+      "tags": [
+        "Skill",
+        "Claude",
+        "市场",
+        "搜索",
+        "标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "市场",
+          "搜索",
+          "标准"
+        ]
+      }
+    },
+    {
+      "id": "s13",
+      "name": "活水插件",
+      "url": "https://42plugin.com",
+      "description": "专为Claude设计的插件平台，提供丰富的外部工具集成，扩展AI能力边界",
+      "tags": [
+        "Skill",
+        "Claude",
+        "插件",
+        "平台",
+        "集成"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "插件",
+          "集成",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "s14",
+      "name": "awesome-claude-skills",
+      "url": "https://github.com/travisvn/awesome-claude-skills",
+      "description": "社区整理的Claude Skills精选集合，汇总优质技能和资源，方便探索使用",
+      "tags": [
+        "Skill",
+        "Claude",
+        "GitHub",
+        "社区",
+        "精选"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "精选",
+          "效率提升",
+          "场景实践"
+        ]
+      }
+    },
+    {
+      "id": "s16",
+      "name": "ComposioHQ awesome-claude-skills",
+      "url": "https://github.com/composiohq/awesome-claude-skills",
+      "description": "社区标杆，覆盖生产力、开发、创作等全场景，16.5k+ star，高频更新",
+      "tags": [
+        "Skill",
+        "Claude",
+        "GitHub",
+        "社区",
+        "标杆"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "标杆",
+          "效率提升",
+          "场景实践"
+        ]
+      }
+    },
+    {
+      "id": "s15",
+      "name": "Claude Skills API文档",
+      "url": "https://code.claude.com/docs/zh-CN/skills#%E9%85%8D%E7%BD%AE-skills",
+      "description": "Anthropic官方的Skills API技术文档，详细说明技能配置与开发接口",
+      "tags": [
+        "Skill",
+        "Claude",
+        "官方",
+        "文档",
+        "API"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "文档",
+          "API",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "s17",
+      "name": "AITMPL Skills",
+      "url": "https://aitmpl.com/skills",
+      "description": "场景化模板，即用型工作流，适合快速落地，批量报告、数据整理等场景化需求",
+      "tags": [
+        "Skill",
+        "Claude",
+        "模板",
+        "工作流",
+        "场景化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "模板",
+          "工作流",
+          "场景化"
+        ]
+      }
+    },
+    {
+      "id": "s18",
+      "name": "Claude Marketplaces",
+      "url": "https://claudemarketplaces.com",
+      "description": "聚合全网技能，发现新兴资源，热度追踪，探索新技能、趋势分析，每日更新",
+      "tags": [
+        "Skill",
+        "Claude",
+        "聚合",
+        "市场",
+        "趋势"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "聚合",
+          "市场",
+          "趋势"
+        ]
+      }
+    },
+    {
+      "id": "s19",
+      "name": "SkillHub",
+      "url": "https://www.skillhub.club",
+      "description": "AI评估评分，质量筛选，按评分/热度排序，追求高质量、低筛选成本，7,000+精选技能",
+      "tags": [
+        "Skill",
+        "Claude",
+        "评估",
+        "质量",
+        "评分"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "评估",
+          "质量",
+          "评分"
+        ]
+      }
+    },
+    {
+      "id": "s20",
+      "name": "Agent-Skills.md",
+      "url": "https://agent-skills.md",
+      "description": "结构化技能市场，SKILL.md标准，下载即用，标准化技能管理、跨平台复用",
+      "tags": [
+        "Skill",
+        "Claude",
+        "结构化",
+        "标准",
+        "管理"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "结构化",
+          "标准",
+          "管理"
+        ]
+      }
+    },
+    {
+      "id": "s21",
+      "name": "Anthropic Courses",
+      "url": "https://github.com/anthropics/courses",
+      "description": "Anthropic 官方课程仓库，覆盖代理、评测与应用开发实践",
+      "tags": [
+        "Skill",
+        "Claude",
+        "官方",
+        "课程",
+        "实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "课程",
+          "实践",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "s22",
+      "name": "Anthropic Claude Cookbooks",
+      "url": "https://github.com/anthropics/claude-cookbooks",
+      "description": "Claude 官方 cookbook 示例集合，按场景提供可运行模板",
+      "tags": [
+        "Skill",
+        "Claude",
+        "官方",
+        "Cookbook",
+        "模板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "Cookbook",
+          "模板",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "s23",
+      "name": "Claude Code 官方文档",
+      "url": "https://docs.anthropic.com/en/docs/claude-code/overview",
+      "description": "Claude Code 使用与工作流文档，覆盖命令、权限与集成方式",
+      "tags": [
+        "Skill",
+        "Claude Code",
+        "官方",
+        "文档",
+        "工作流"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "Claude Code",
+          "文档",
+          "工作流"
+        ]
+      }
+    },
+    {
+      "id": "s24",
+      "name": "Claude Plugins Official Directory",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "description": "Anthropic 官方插件目录，集中管理可用插件与安装说明",
+      "tags": [
+        "Skill",
+        "Claude",
+        "插件",
+        "官方",
+        "目录"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "插件",
+          "目录",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "s25",
+      "name": "Awesome Claude Code",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "description": "社区维护的 Claude Code 生态清单，汇总工具、模板与最佳实践",
+      "tags": [
+        "Skill",
+        "Claude Code",
+        "社区",
+        "清单",
+        "实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Claude Code",
+          "清单",
+          "实践"
+        ]
+      }
+    }
+  ],
+  "mcps": [
+    {
+      "id": "m1",
+      "name": "MCP 官方仓库",
+      "url": "https://github.com/modelcontextprotocol/servers",
+      "description": "官方服务器列表、规范文档、示例代码，获取权威标准与官方示例",
+      "tags": [
+        "MCP",
+        "官方",
+        "GitHub",
+        "服务器",
+        "规范"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "服务器",
+          "规范",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "m2",
+      "name": "Smithery",
+      "url": "https://smithery.ai",
+      "description": "4000+ MCP服务器注册表，按功能分类检索，快速找工具、复制安装命令",
+      "tags": [
+        "MCP",
+        "注册表",
+        "检索",
+        "分类",
+        "安装"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "注册表",
+          "检索",
+          "分类"
+        ]
+      }
+    },
+    {
+      "id": "m3",
+      "name": "Cursor Directory",
+      "url": "https://cursor.directory",
+      "description": "面向Cursor编辑器的MCP服务器专区，无缝集成IDE",
+      "tags": [
+        "MCP",
+        "Cursor",
+        "编辑器",
+        "IDE",
+        "集成"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "Cursor",
+          "编辑器",
+          "IDE"
+        ]
+      }
+    },
+    {
+      "id": "m4",
+      "name": "Glama MCP",
+      "url": "https://glama.ai/mcp/servers",
+      "description": "多模型兼容MCP平台，3500+服务器，统一账号、权限管理",
+      "tags": [
+        "MCP",
+        "平台",
+        "多模型",
+        "企业",
+        "权限"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "多模型",
+          "企业",
+          "权限"
+        ]
+      }
+    },
+    {
+      "id": "m5",
+      "name": "mcp.so",
+      "url": "https://mcp.so",
+      "description": "全球MCP资源聚合平台，分类导航，一站式发现优质服务器",
+      "tags": [
+        "MCP",
+        "聚合",
+        "导航",
+        "资源",
+        "平台"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "聚合",
+          "导航",
+          "资源"
+        ]
+      }
+    },
+    {
+      "id": "m6",
+      "name": "Reddit r/MCP",
+      "url": "https://www.reddit.com/r/mcp",
+      "description": "社区讨论、新工具分享、问题求助，获取最新动态",
+      "tags": [
+        "MCP",
+        "社区",
+        "讨论",
+        "Reddit",
+        "分享"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "讨论",
+          "Reddit",
+          "分享"
+        ]
+      }
+    },
+    {
+      "id": "m7",
+      "name": "MCP 导航站",
+      "url": "https://mcpzone.org",
+      "description": "汇总主流MCP平台链接，快速跳转，生态入口",
+      "tags": [
+        "MCP",
+        "导航",
+        "平台",
+        "链接",
+        "生态"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "导航",
+          "链接",
+          "生态"
+        ]
+      }
+    },
+    {
+      "id": "m8",
+      "name": "mcp.run",
+      "url": "https://mcp.run",
+      "description": "云端部署MCP服务器，无需本地环境，快速原型验证",
+      "tags": [
+        "MCP",
+        "云端",
+        "部署",
+        "服务器",
+        "原型"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "云端",
+          "部署",
+          "服务器"
+        ]
+      }
+    },
+    {
+      "id": "m9",
+      "name": "MCP 官方文档",
+      "url": "https://modelcontextprotocol.io/docs/getting-started/intro",
+      "description": "MCP 官方入门文档，系统介绍协议概念、架构与接入方式",
+      "tags": [
+        "MCP",
+        "官方",
+        "文档",
+        "入门",
+        "架构"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "文档",
+          "入门",
+          "架构"
+        ]
+      }
+    },
+    {
+      "id": "m10",
+      "name": "MCP 规范页",
+      "url": "https://modelcontextprotocol.io/specification/2025-11-25",
+      "description": "MCP 协议规范页面，定义传输、能力声明与工具调用标准",
+      "tags": [
+        "MCP",
+        "规范",
+        "协议",
+        "官方",
+        "标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "规范",
+          "协议",
+          "标准"
+        ]
+      }
+    },
+    {
+      "id": "m11",
+      "name": "MCP Registry",
+      "url": "https://registry.modelcontextprotocol.io/",
+      "description": "官方 MCP Registry，检索和发现可用服务与生态组件",
+      "tags": [
+        "MCP",
+        "Registry",
+        "发现",
+        "生态",
+        "官方"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "Registry",
+          "发现",
+          "生态"
+        ]
+      }
+    },
+    {
+      "id": "m12",
+      "name": "MCP Inspector",
+      "url": "https://github.com/modelcontextprotocol/inspector",
+      "description": "MCP Inspector 调试工具，用于检查会话、请求与服务能力",
+      "tags": [
+        "MCP",
+        "调试",
+        "Inspector",
+        "开发",
+        "GitHub"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "调试",
+          "Inspector",
+          "开发"
+        ]
+      }
+    },
+    {
+      "id": "m13",
+      "name": "MCP TypeScript SDK",
+      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
+      "description": "MCP TypeScript SDK，快速构建客户端/服务端并接入工具链",
+      "tags": [
+        "MCP",
+        "TypeScript",
+        "SDK",
+        "开发",
+        "官方"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "TypeScript",
+          "SDK",
+          "开发"
+        ]
+      }
+    }
+  ],
+  "testTools": [
+    {
+      "id": "tt1",
+      "name": "Postman",
+      "url": "https://www.postman.com",
+      "description": "接口调试入门神器，支持请求编写、集合管理、Mock，可导出用例做自动化基础，生态完善",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "自动化",
+        "Mock",
+        "调试"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口调试",
+          "接口自动化",
+          "团队协作"
+        ]
+      }
+    },
+    {
+      "id": "tt2",
+      "name": "JMeter",
+      "url": "https://jmeter.apache.org",
+      "description": "Apache开源，多协议适配（HTTP/HTTPS/JDBC/MQ），兼顾接口自动化+性能测试，易二次开发",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "性能测试",
+        "开源",
+        "多协议"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "性能压测",
+          "协议测试",
+          "持续压测"
+        ]
+      }
+    },
+    {
+      "id": "tt3",
+      "name": "Playwright",
+      "url": "https://playwright.dev",
+      "description": "微软开源，跨浏览器自动化（Chrome/Firefox/Edge），API+UI一体化测试，多语言支持，稳定性远超Selenium，AI测试落地首选UI框架",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "UI自动化",
+        "跨浏览器",
+        "API测试",
+        "微软",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "UI自动化",
+          "跨浏览器回归",
+          "端到端测试"
+        ]
+      }
+    },
+    {
+      "id": "tt4",
+      "name": "RestAssured",
+      "url": "https://rest-assured.io",
+      "description": "Java系接口自动化框架，语法简洁，无缝适配JUnit/TestNG，适合集成到测试平台做接口自动化引擎",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "Java",
+        "自动化框架",
+        "JUnit"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口测试",
+          "Java",
+          "自动化框架"
+        ]
+      }
+    },
+    {
+      "id": "tt5",
+      "name": "Selenium",
+      "url": "https://www.selenium.dev",
+      "description": "经典UI自动化框架，生态最成熟，支持多浏览器/多语言，适合简单场景，可结合AI优化动态元素定位",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "UI自动化",
+        "多浏览器",
+        "经典框架"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "Web自动化",
+          "兼容性测试",
+          "回归测试"
+        ]
+      }
+    },
+    {
+      "id": "tt6",
+      "name": "HttpRunner",
+      "url": "https://httprunner.com",
+      "description": "国内开源，基于Python/Go，支持接口自动化测试，用例支持YAML/JSON/Go，易集成CI/CD",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "Python",
+        "Go",
+        "开源",
+        "CI/CD"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "接口测试",
+          "Python",
+          "Go"
+        ]
+      }
+    },
+    {
+      "id": "tt7",
+      "name": "Apifox",
+      "url": "https://www.apifox.cn",
+      "description": "API设计、开发、测试一体化协作平台，集API文档管理、接口调试、Mock数据生成、自动化测试于一体，国产工具，适合团队协作",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "API文档",
+        "Mock",
+        "自动化",
+        "国产",
+        "团队协作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "API设计",
+          "接口调试",
+          "自动化测试"
+        ]
+      }
+    },
+    {
+      "id": "tt8",
+      "name": "Apipost",
+      "url": "https://www.apipost.cn",
+      "description": "API文档、设计、调试、自动化测试一体化协作平台，支持API设计与生成、调试验证、自动化测试与性能测试、文档生成与共享，国产工具",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "API文档",
+        "自动化测试",
+        "性能测试",
+        "国产",
+        "团队协作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "接口测试",
+          "API文档",
+          "自动化测试"
+        ]
+      }
+    },
+    {
+      "id": "tt9",
+      "name": "Locust",
+      "url": "https://locust.io",
+      "description": "Python开源，分布式性能测试工具，代码化编写用例，灵活性高，适合定制化高并发场景",
+      "category": "性能测试工具",
+      "tags": [
+        "性能测试",
+        "Python",
+        "分布式",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "分布式压测",
+          "Python脚本压测",
+          "自定义并发场景"
+        ]
+      }
+    },
+    {
+      "id": "tt10",
+      "name": "LoadRunner",
+      "url": "https://www.microfocus.com/en-us/products/loadrunner-pro/overview",
+      "description": "商用老牌性能测试工具，功能全，支持复杂高并发/分布式场景，适配大型企业级项目性能压测",
+      "category": "性能测试工具",
+      "tags": [
+        "性能测试",
+        "商用",
+        "企业级",
+        "高并发"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "性能测试",
+          "商用",
+          "企业级"
+        ]
+      }
+    },
+    {
+      "id": "tt11",
+      "name": "Gatling",
+      "url": "https://gatling.io",
+      "description": "基于Scala的高性能压测工具，异步非阻塞架构，压测效率高，适合高并发场景，报告可视化优秀",
+      "category": "性能测试工具",
+      "tags": [
+        "性能测试",
+        "Scala",
+        "高并发",
+        "可视化"
+      ],
+      "compare": {
+        "price": "免费+企业版",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "高并发压测",
+          "持续性能基准",
+          "可视化报告"
+        ]
+      }
+    },
+    {
+      "id": "tt12",
+      "name": "OWASP ZAP",
+      "url": "https://www.zaproxy.org",
+      "description": "OWASP官方推荐，Web应用漏洞扫描神器，支持主动/被动扫描，可集成CI/CD，开源免费",
+      "category": "安全测试工具",
+      "tags": [
+        "安全测试",
+        "漏洞扫描",
+        "OWASP",
+        "开源",
+        "CI/CD"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞扫描",
+          "安全回归",
+          "CI安全门禁"
+        ]
+      }
+    },
+    {
+      "id": "tt13",
+      "name": "Burp Suite",
+      "url": "https://portswigger.net/burp",
+      "description": "渗透测试必备，支持Web/移动端漏洞扫描、抓包、漏洞利用，社区版免费，专业版功能全",
+      "category": "安全测试工具",
+      "tags": [
+        "安全测试",
+        "渗透测试",
+        "漏洞扫描",
+        "抓包"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全测试",
+          "渗透测试",
+          "漏洞扫描"
+        ]
+      }
+    },
+    {
+      "id": "tt14",
+      "name": "Nessus",
+      "url": "https://www.tenable.com/products/nessus",
+      "description": "经典跨平台漏洞扫描工具，支持主机/网络/应用层扫描，社区版免费，满足日常安全测试需求",
+      "category": "安全测试工具",
+      "tags": [
+        "安全测试",
+        "漏洞扫描",
+        "跨平台"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全测试",
+          "漏洞扫描",
+          "跨平台"
+        ]
+      }
+    },
+    {
+      "id": "tt15",
+      "name": "SQLMap",
+      "url": "https://sqlmap.org",
+      "description": "开源自动化SQL注入工具，检测并利用SQL注入漏洞，支持多种数据库，安全测试必备",
+      "category": "安全测试工具",
+      "tags": [
+        "安全测试",
+        "SQL注入",
+        "自动化",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "安全测试",
+          "SQL注入",
+          "自动化"
+        ]
+      }
+    },
+    {
+      "id": "tt16",
+      "name": "禅道",
+      "url": "https://www.zentao.net",
+      "description": "国产一站式项目管理工具，适配国内团队流程，集项目/用例/缺陷/发布管理于一体，开源版免费",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "项目管理",
+        "用例管理",
+        "缺陷管理",
+        "国产",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "项目管理",
+          "用例管理",
+          "缺陷管理"
+        ]
+      }
+    },
+    {
+      "id": "tt17",
+      "name": "Jira",
+      "url": "https://www.atlassian.com/zh/software/jira",
+      "description": "国际主流项目/缺陷跟踪工具，可安装Test Management插件扩展用例管理，易集成各类测试工具",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "项目管理",
+        "缺陷跟踪",
+        "用例管理",
+        "插件"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "项目管理",
+          "缺陷跟踪",
+          "用例管理"
+        ]
+      }
+    },
+    {
+      "id": "tt18",
+      "name": "TestRail",
+      "url": "https://www.gurock.com/testrail",
+      "description": "专业测试用例管理工具，用例分层管理、报告自动化生成，无缝集成Jira/GitHub，适配团队协作",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "用例管理",
+        "报告生成",
+        "团队协作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "用例管理",
+          "报告生成",
+          "团队协作"
+        ]
+      }
+    },
+    {
+      "id": "tt19",
+      "name": "TestLink",
+      "url": "https://testlink.org",
+      "description": "纯开源测试用例管理工具，专注用例编写、执行、跟踪，轻量易部署，适合小型团队/个人项目",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "用例管理",
+        "开源",
+        "轻量"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "用例管理",
+          "轻量",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "tt20",
+      "name": "Redmine",
+      "url": "https://www.redmine.org",
+      "description": "轻量开源项目管理工具，支持缺陷跟踪、用例管理，可自定义字段，适配个性化流程",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "项目管理",
+        "缺陷跟踪",
+        "开源",
+        "自定义"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "项目管理",
+          "缺陷跟踪",
+          "自定义"
+        ]
+      }
+    },
+    {
+      "id": "tt21",
+      "name": "Appium",
+      "url": "https://appium.io",
+      "description": "跨平台移动端自动化框架，支持iOS/Android，基于Selenium内核，多语言支持，适配原生/混合/小程序",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "自动化",
+        "iOS",
+        "Android",
+        "跨平台"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "移动端测试",
+          "自动化",
+          "iOS"
+        ]
+      }
+    },
+    {
+      "id": "tt22",
+      "name": "Charles",
+      "url": "https://www.charlesproxy.com",
+      "description": "经典跨平台抓包工具，调试移动端接口、定位网络问题，支持断点、重放，移动端测试必备",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "抓包",
+        "接口调试",
+        "跨平台"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "移动端测试",
+          "抓包",
+          "接口调试"
+        ]
+      }
+    },
+    {
+      "id": "tt23",
+      "name": "Fiddler",
+      "url": "https://www.telerik.com/fiddler",
+      "description": "Windows端轻量抓包工具，操作简单，支持接口调试、数据篡改，适合快速定位移动端网络问题",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "抓包",
+        "接口调试",
+        "Windows"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "移动端测试",
+          "抓包",
+          "接口调试"
+        ]
+      }
+    },
+    {
+      "id": "tt24",
+      "name": "MonkeyRunner",
+      "url": "https://developer.android.com/studio/test/monkeyrunner",
+      "description": "Android官方开源工具，支持移动端自动化操作、简单压力测试，适配Android原生应用",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "Android",
+        "自动化",
+        "压力测试"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "移动端测试",
+          "Android",
+          "自动化"
+        ]
+      }
+    },
+    {
+      "id": "tt25",
+      "name": "ATX（Airtest）",
+      "url": "https://airtest.netease.com",
+      "description": "国内开源移动端自动化测试框架，基于图像识别，操作简单，适合快速生成移动端用例",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "自动化",
+        "图像识别",
+        "国产",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "移动端测试",
+          "自动化",
+          "图像识别"
+        ]
+      }
+    },
+    {
+      "id": "tt26",
+      "name": "Testim",
+      "url": "https://www.testim.io",
+      "description": "AI驱动的自动化测试工具，自动识别页面元素、生成测试用例，支持用例自愈（元素变化自动更新），大幅减少维护成本",
+      "category": "AI测试专属工具",
+      "tags": [
+        "AI测试",
+        "自动化",
+        "用例生成",
+        "自愈"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI测试",
+          "自动化",
+          "用例生成"
+        ]
+      }
+    },
+    {
+      "id": "tt27",
+      "name": "TestGPT",
+      "url": "https://testgpt.ai",
+      "description": "专门的测试AI工具，基于大模型生成高覆盖度测试用例、优化用例设计、分析缺陷趋势、生成测试报告",
+      "category": "AI测试专属工具",
+      "tags": [
+        "AI测试",
+        "用例生成",
+        "缺陷分析",
+        "报告生成"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "AI测试",
+          "用例生成",
+          "缺陷分析"
+        ]
+      }
+    },
+    {
+      "id": "tt28",
+      "name": "Selenium IDE AI插件",
+      "url": "https://www.selenium.dev/ide/",
+      "description": "为Selenium IDE增强AI能力，自动补全断言、识别动态元素、优化录制用例，快速生成可复用自动化用例",
+      "category": "AI测试专属工具",
+      "tags": [
+        "AI测试",
+        "Selenium",
+        "用例生成",
+        "插件"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI测试",
+          "Selenium",
+          "用例生成"
+        ]
+      }
+    },
+    {
+      "id": "tt29",
+      "name": "Applitools",
+      "url": "https://applitools.com",
+      "description": "AI视觉测试工具，基于图像对比检测UI缺陷，支持跨浏览器/跨设备，解决传统UI自动化元素定位痛点",
+      "category": "AI测试专属工具",
+      "tags": [
+        "AI测试",
+        "视觉测试",
+        "UI测试",
+        "跨浏览器"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI测试",
+          "视觉测试",
+          "UI测试"
+        ]
+      }
+    },
+    {
+      "id": "tt30",
+      "name": "Testimonio",
+      "url": "https://testimonio.ai",
+      "description": "AI缺陷根因分析工具，自动分析缺陷日志、定位问题根源，生成解决方案，提升缺陷排查效率",
+      "category": "AI测试专属工具",
+      "tags": [
+        "AI测试",
+        "缺陷分析",
+        "根因分析"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "AI测试",
+          "缺陷分析",
+          "根因分析"
+        ]
+      }
+    },
+    {
+      "id": "tt31",
+      "name": "GitHub Copilot",
+      "url": "https://github.com/features/copilot",
+      "description": "AI代码助手，支持编写自动化测试代码（Python/Java/JS），自动补全用例、断言、框架代码，减少编码工作量",
+      "category": "AI测试专属工具",
+      "tags": [
+        "AI测试",
+        "代码助手",
+        "自动化",
+        "Copilot"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "IDE补全",
+          "代码解释",
+          "测试生成"
+        ]
+      }
+    },
+    {
+      "id": "tt32",
+      "name": "k6",
+      "url": "https://k6.io/",
+      "description": "现代化性能测试工具，支持脚本化压测、CI 集成与可观测指标分析",
+      "category": "性能测试工具",
+      "tags": [
+        "性能测试",
+        "压测",
+        "CI",
+        "脚本化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "性能测试",
+          "压测",
+          "CI"
+        ]
+      }
+    },
+    {
+      "id": "tt33",
+      "name": "Cypress",
+      "url": "https://www.cypress.io/",
+      "description": "前端端到端自动化测试框架，适合 Web UI 回归与稳定性验证",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "自动化测试",
+        "E2E",
+        "Web UI",
+        "回归"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "自动化测试",
+          "E2E",
+          "Web UI"
+        ]
+      }
+    },
+    {
+      "id": "tt34",
+      "name": "Karate",
+      "url": "https://www.karatelabs.io/",
+      "description": "开源测试框架，统一接口测试、性能测试与 Mock 场景，语法简洁",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "自动化",
+        "Mock",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口测试",
+          "自动化",
+          "Mock"
+        ]
+      }
+    },
+    {
+      "id": "tt35",
+      "name": "Robot Framework",
+      "url": "https://robotframework.org/",
+      "description": "关键字驱动自动化测试框架，适配接口、Web 与移动端测试场景",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "自动化测试",
+        "关键字驱动",
+        "开源",
+        "框架"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "自动化测试",
+          "关键字驱动",
+          "框架"
+        ]
+      }
+    },
+    {
+      "id": "tt36",
+      "name": "Allure Report",
+      "url": "https://allurereport.org/",
+      "description": "自动化测试报告平台，生成可视化执行结果与趋势分析看板",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "测试报告",
+        "可视化",
+        "自动化",
+        "分析"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "测试报告",
+          "可视化",
+          "自动化"
+        ]
+      }
+    },
+    {
+      "id": "tt37",
+      "name": "Testcontainers",
+      "url": "https://testcontainers.com/",
+      "description": "基于容器的测试依赖管理工具，提升集成测试环境一致性与可复现性",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "集成测试",
+        "容器",
+        "环境管理",
+        "自动化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "集成测试",
+          "容器",
+          "环境管理"
+        ]
+      }
+    }
+  ],
+  "learningSites": [
+    {
+      "id": "tr1",
+      "name": "51Testing测试网",
+      "url": "https://www.51testing.com",
+      "description": "国内老牌测试社区，含教程、资源下载、招聘、问题交流，覆盖入门到高级全阶段",
+      "tags": [
+        "学习资源",
+        "社区",
+        "教程",
+        "招聘"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "测试入门学习",
+          "社区问题交流",
+          "招聘与资源下载"
+        ]
+      }
+    },
+    {
+      "id": "tr2",
+      "name": "测试窝",
+      "url": "https://www.testwo.com",
+      "description": "专注软件测试实战，含自动化/性能/安全测试教程、工具分享、行业资讯，内容偏实战落地",
+      "tags": [
+        "学习资源",
+        "实战",
+        "教程",
+        "工具分享"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "测试技术文章",
+          "社区交流",
+          "实践案例"
+        ]
+      }
+    },
+    {
+      "id": "tr3",
+      "name": "InfoQ",
+      "url": "https://www.infoq.cn",
+      "description": "前沿技术资讯平台，含测试架构、AI赋能测试、测试工程化落地等深度文章，适合中高级测试工程师进阶",
+      "tags": [
+        "学习资源",
+        "技术资讯",
+        "进阶",
+        "深度文章"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "技术趋势",
+          "架构实践",
+          "行业资讯"
+        ]
+      }
+    },
+    {
+      "id": "tr4",
+      "name": "OWASP官网",
+      "url": "https://owasp.org",
+      "description": "安全测试权威指南，提供最新Web/移动端安全漏洞标准、测试方法、工具，安全测试必备",
+      "tags": [
+        "学习资源",
+        "安全测试",
+        "权威指南",
+        "标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "安全测试标准",
+          "漏洞参考",
+          "开源项目资料"
+        ]
+      }
+    },
+    {
+      "id": "tr5",
+      "name": "Stack Overflow",
+      "url": "https://stackoverflow.com",
+      "description": "全球最大技术问答社区，解决自动化测试、工具使用、代码编写等各类问题，答案精准全面",
+      "tags": [
+        "学习资源",
+        "问答社区",
+        "技术问题"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "开发问题排查",
+          "测试代码问答",
+          "工具使用答疑"
+        ]
+      }
+    },
+    {
+      "id": "tr6",
+      "name": "掘金",
+      "url": "https://juejin.cn",
+      "description": "国内主流技术社区，测试板块含大量实战文章、框架教程、AI测试落地案例，适合碎片化学习",
+      "tags": [
+        "学习资源",
+        "技术社区",
+        "实战文章",
+        "教程"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文技术文章",
+          "工程实践分享",
+          "工具测评"
+        ]
+      }
+    },
+    {
+      "id": "tr7",
+      "name": "CSDN",
+      "url": "https://www.csdn.net",
+      "description": "国内最大IT技术社区，测试板块内容丰富，从入门到进阶教程全覆盖，适合解决实际工作问题",
+      "tags": [
+        "学习资源",
+        "技术社区",
+        "教程",
+        "入门到进阶"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文技术教程",
+          "问题排查",
+          "学习资料检索"
+        ]
+      }
+    },
+    {
+      "id": "tr8",
+      "name": "Apache测试工具库",
+      "url": "https://apache.org/",
+      "description": "Apache官方开源测试工具汇总，获取JMeter/Selenium等工具的官方文档、最新版本，保证兼容性",
+      "tags": [
+        "学习资源",
+        "官方文档",
+        "开源工具",
+        "Apache"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "开源测试工具",
+          "官方文档",
+          "集成参考"
+        ]
+      }
+    },
+    {
+      "id": "tr9",
+      "name": "Ministry of Testing",
+      "url": "https://www.ministryoftesting.com/",
+      "description": "全球测试社区，提供实践文章、行业活动、播客与测试职业发展资源",
+      "tags": [
+        "学习资源",
+        "测试社区",
+        "实践文章",
+        "职业发展"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "测试社区",
+          "线上活动",
+          "职业发展"
+        ]
+      }
+    },
+    {
+      "id": "tr10",
+      "name": "Test Automation University",
+      "url": "https://testautomationu.applitools.com/",
+      "description": "Applitools 出品的免费自动化测试课程平台，覆盖多框架与多语言实战",
+      "tags": [
+        "学习资源",
+        "自动化测试",
+        "免费课程",
+        "实战"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "自动化测试课程",
+          "工具入门",
+          "技能体系学习"
+        ]
+      }
+    },
+    {
+      "id": "tr11",
+      "name": "Software Testing Help",
+      "url": "https://www.softwaretestinghelp.com/",
+      "description": "测试教程与工具测评站点，适合从入门到进阶的系统化学习",
+      "tags": [
+        "学习资源",
+        "教程",
+        "工具评测",
+        "进阶"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "测试教程",
+          "工具教程",
+          "面试准备"
+        ]
+      }
+    },
+    {
+      "id": "tr12",
+      "name": "Guru99（Software Testing）",
+      "url": "https://www.guru99.com/software-testing.html",
+      "description": "结构化测试知识库，覆盖功能、自动化、性能与安全测试基础",
+      "tags": [
+        "学习资源",
+        "知识库",
+        "教程",
+        "基础"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "测试基础教程",
+          "工具分步实操",
+          "认证备考"
+        ]
+      }
+    },
+    {
+      "id": "tr13",
+      "name": "Selenium 官方文档",
+      "url": "https://www.selenium.dev/documentation/",
+      "description": "Selenium 官方文档与示例，包含 WebDriver、Grid 与最佳实践指南",
+      "tags": [
+        "学习资源",
+        "官方文档",
+        "Selenium",
+        "最佳实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "WebDriver API 查阅",
+          "环境配置",
+          "版本迁移"
+        ]
+      }
+    }
+  ],
+  "openClaw": [
+    {
+      "id": "oc1",
+      "name": "OpenClaw 官方文档",
+      "url": "https://docs.openclaw.ai",
+      "description": "完整配置、技能开发、安全指南、入门向导",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "文档",
+        "配置",
+        "技能开发",
+        "安全指南",
+        "入门"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "文档",
+          "配置",
+          "技能开发"
+        ]
+      }
+    },
+    {
+      "id": "oc2",
+      "name": "OpenClaw GitHub 主仓",
+      "url": "https://github.com/openclaw/openclaw",
+      "description": "源码、CLI 命令、部署脚本、更新日志",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "GitHub",
+        "源码",
+        "CLI",
+        "部署",
+        "更新日志"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "源码",
+          "CLI",
+          "部署"
+        ]
+      }
+    },
+    {
+      "id": "oc3",
+      "name": "ClawHub（技能仓库）",
+      "url": "https://clawhub.com",
+      "description": "官方技能商店，700+ 现成技能，开发模板",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "技能商店",
+        "技能",
+        "模板",
+        "700+"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "技能商店",
+          "技能",
+          "模板"
+        ]
+      }
+    },
+    {
+      "id": "oc4",
+      "name": "OpenClaw 官方博客",
+      "url": "https://openclaw.ai/blog",
+      "description": "路线图、最佳实践、版本更新动态",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "博客",
+        "路线图",
+        "最佳实践",
+        "版本更新"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "博客",
+          "路线图",
+          "最佳实践"
+        ]
+      }
+    },
+    {
+      "id": "oc5",
+      "name": "OpenClaw 101",
+      "url": "https://openclaw101.dev",
+      "description": "7 天入门路径，35+ 中英文教程聚合",
+      "category": "中文精选",
+      "tags": [
+        "中文",
+        "入门",
+        "教程",
+        "7天",
+        "35+"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文",
+          "入门",
+          "教程"
+        ]
+      }
+    },
+    {
+      "id": "oc6",
+      "name": "OpenClaw 中文文档",
+      "url": "https://holtchas.github.io/openclaw-docs-zh",
+      "description": "快速入门、CLI 向导、认证配置（中文）",
+      "category": "中文精选",
+      "tags": [
+        "中文",
+        "文档",
+        "快速入门",
+        "CLI",
+        "认证配置"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "中文",
+          "文档",
+          "快速入门"
+        ]
+      }
+    },
+    {
+      "id": "oc7",
+      "name": "灵缇 OpenClaw 中文站",
+      "url": "https://code.lingti.com/clawdbot",
+      "description": "中文部署指南、多平台接入教程",
+      "category": "中文精选",
+      "tags": [
+        "中文",
+        "部署指南",
+        "多平台",
+        "接入教程"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "中文",
+          "部署指南",
+          "多平台"
+        ]
+      }
+    },
+    {
+      "id": "oc8",
+      "name": "腾讯云开发者社区",
+      "url": "https://cloud.tencent.com/developer/article/2626168",
+      "description": "汉化版搭建、国内云部署技巧",
+      "category": "中文精选",
+      "tags": [
+        "中文",
+        "腾讯云",
+        "汉化",
+        "国内云",
+        "部署技巧"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "中文",
+          "腾讯云",
+          "汉化"
+        ]
+      }
+    },
+    {
+      "id": "oc9",
+      "name": "Shuwoom 架构分析",
+      "url": "https://shuwoom.com",
+      "description": "OpenClaw 插件系统、多 Agent 协作原理拆解",
+      "category": "技能开发与进阶",
+      "tags": [
+        "架构",
+        "插件系统",
+        "多Agent",
+        "协作原理",
+        "拆解"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构",
+          "插件系统",
+          "多Agent"
+        ]
+      }
+    },
+    {
+      "id": "oc10",
+      "name": "OpenClaw Windows 适配",
+      "url": "https://github.com/shanselman/openclaw-windows-hub",
+      "description": "系统托盘、PowerToys 集成、WSL2 部署参考",
+      "category": "技能开发与进阶",
+      "tags": [
+        "Windows",
+        "系统托盘",
+        "PowerToys",
+        "WSL2",
+        "部署"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Windows",
+          "系统托盘",
+          "PowerToys"
+        ]
+      }
+    },
+    {
+      "id": "oc11",
+      "name": "DataCamp 教程",
+      "url": "https://www.datacamp.com/tutorial/moltbot-clawdbot-tutorial",
+      "description": "WhatsApp 控制电脑、定时任务配置",
+      "category": "英文进阶",
+      "tags": [
+        "英文",
+        "教程",
+        "WhatsApp",
+        "控制电脑",
+        "定时任务"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "英文",
+          "教程",
+          "WhatsApp"
+        ]
+      }
+    },
+    {
+      "id": "oc12",
+      "name": "HackerNoon 入门",
+      "url": "https://hackernoon.com/openclaw-an-ai-lobster-that-gets-work-done",
+      "description": "安装步骤、本地部署安全加固",
+      "category": "英文进阶",
+      "tags": [
+        "英文",
+        "入门",
+        "安装步骤",
+        "本地部署",
+        "安全加固"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "英文",
+          "入门",
+          "安装步骤"
+        ]
+      }
+    },
+    {
+      "id": "oc13",
+      "name": "OpenClaw Releases",
+      "url": "https://github.com/openclaw/openclaw/releases",
+      "description": "官方版本发布记录与变更日志，跟踪新功能和修复",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "发布",
+        "更新日志",
+        "版本"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "发布",
+          "更新日志",
+          "版本"
+        ]
+      }
+    },
+    {
+      "id": "oc14",
+      "name": "OpenClaw Discussions",
+      "url": "https://github.com/openclaw/openclaw/discussions",
+      "description": "官方社区讨论区，问题交流、功能提案与实践分享",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "社区",
+        "讨论",
+        "实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "讨论",
+          "实践",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "oc15",
+      "name": "OpenClaw Onboarding Overview",
+      "url": "https://docs.openclaw.ai/docs/getting-started/onboarding/overview",
+      "description": "官方上手总览，梳理 onboarding 流程与关键概念",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "文档",
+        "Onboarding",
+        "总览"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "文档",
+          "Onboarding",
+          "总览"
+        ]
+      }
+    },
+    {
+      "id": "oc16",
+      "name": "OpenClaw Onboarding CLI",
+      "url": "https://docs.openclaw.ai/docs/getting-started/onboarding/cli",
+      "description": "CLI onboarding 指南，覆盖命令流程与配置步骤",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "CLI",
+        "Onboarding",
+        "配置"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "CLI",
+          "Onboarding",
+          "配置"
+        ]
+      }
+    },
+    {
+      "id": "oc17",
+      "name": "OpenClaw Onboarding Reference",
+      "url": "https://docs.openclaw.ai/docs/getting-started/onboarding/reference",
+      "description": "Onboarding 参考文档，提供参数说明与常见问题定位",
+      "category": "官方权威",
+      "tags": [
+        "官方",
+        "参考",
+        "Onboarding",
+        "参数"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "参考",
+          "Onboarding",
+          "参数"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -1877,874 +6541,6 @@ window.APP_DATA = {
     "设计工具",
     "其他"
   ],
-  "prompts": [
-    {
-      "id": "p1",
-      "name": "PromptBase",
-      "url": "https://www.promptbase.com",
-      "description": "提示词交易市场，覆盖多模型，可购买高质量prompt，支持定制化需求",
-      "tags": [
-        "Prompt",
-        "市场",
-        "交易",
-        "定制"
-      ]
-    },
-    {
-      "id": "p2",
-      "name": "FlowGPT",
-      "url": "https://flowgpt.com",
-      "description": "文本提示词社区，200+场景模板，支持中文，社区投票筛选优质prompt，免费共享",
-      "tags": [
-        "Prompt",
-        "社区",
-        "中文",
-        "模板",
-        "免费"
-      ]
-    },
-    {
-      "id": "p3",
-      "name": "PromptHero",
-      "url": "https://prompthero.com",
-      "description": "综合提示词社区，支持多模型（SD/MJ/ChatGPT），图文对照+参数，可按风格/艺术家筛选",
-      "tags": [
-        "Prompt",
-        "社区",
-        "多模型",
-        "图文对照",
-        "筛选"
-      ]
-    },
-    {
-      "id": "p4",
-      "name": "PromptPerfect",
-      "url": "https://promptperfect.jina.ai",
-      "description": "提示词优化工具，将简单需求升级为精准prompt，适配ChatGPT/LLaMA等",
-      "tags": [
-        "Prompt",
-        "优化",
-        "工具",
-        "ChatGPT",
-        "LLaMA"
-      ]
-    },
-    {
-      "id": "p5",
-      "name": "Awesome ChatGPT Prompts",
-      "url": "https://github.com/f/awesome-chatgpt-prompts",
-      "description": "GitHub上最受欢迎的ChatGPT Prompt集合",
-      "tags": [
-        "Prompt",
-        "ChatGPT",
-        "GitHub"
-      ]
-    },
-    {
-      "id": "p6",
-      "name": "PromptVine",
-      "url": "https://www.promptvine.com",
-      "description": "精选的AI Prompt集合，按类别组织",
-      "tags": [
-        "Prompt",
-        "集合",
-        "分类"
-      ]
-    },
-    {
-      "id": "p7",
-      "name": "Snack Prompt",
-      "url": "https://snackprompt.com",
-      "description": "每日更新的AI Prompt库，包含各种实用场景",
-      "tags": [
-        "Prompt",
-        "每日更新",
-        "实用"
-      ]
-    },
-    {
-      "id": "p8",
-      "name": "Public Prompts",
-      "url": "https://publicprompts.art",
-      "description": "免费开源的AI艺术Prompt集合",
-      "tags": [
-        "Prompt",
-        "艺术",
-        "开源"
-      ]
-    },
-    {
-      "id": "p9",
-      "name": "Prompt Engineering Guide",
-      "url": "https://www.promptingguide.ai",
-      "description": "Prompt工程完整指南，学习如何编写有效的Prompt",
-      "tags": [
-        "Prompt",
-        "教程",
-        "指南"
-      ]
-    },
-    {
-      "id": "p10",
-      "name": "Learn Prompting",
-      "url": "https://learnprompting.org",
-      "description": "免费的Prompt工程课程，从入门到高级",
-      "tags": [
-        "Prompt",
-        "课程",
-        "学习"
-      ]
-    },
-    {
-      "id": "p11",
-      "name": "PromptGenius",
-      "url": "https://promptgenius.ai",
-      "description": "AI Prompt生成器，帮助你创建更好的Prompt",
-      "tags": [
-        "Prompt",
-        "生成器",
-        "工具"
-      ]
-    },
-    {
-      "id": "p12",
-      "name": "ChatX",
-      "url": "https://chatx.ai",
-      "description": "ChatGPT Prompt模板库，包含各种场景的预设Prompt",
-      "tags": [
-        "Prompt",
-        "ChatGPT",
-        "模板"
-      ]
-    },
-    {
-      "id": "p13",
-      "name": "Lexica",
-      "url": "https://lexica.art",
-      "description": "SD图像提示词解析，Stable Diffusion专属，海量图片-提示词对照，免费高清图下载",
-      "tags": [
-        "Prompt",
-        "Stable Diffusion",
-        "图像",
-        "免费",
-        "下载"
-      ]
-    },
-    {
-      "id": "p14",
-      "name": "AiShort（快捷指令）",
-      "url": "https://www.aishort.top",
-      "description": "中文提示词工具集，简洁分类，支持搜索/筛选，适配国内常用模型，一键复制",
-      "tags": [
-        "Prompt",
-        "中文",
-        "工具集",
-        "一键复制",
-        "国内模型"
-      ]
-    },
-    {
-      "id": "p15",
-      "name": "Anthropic Prompt Library",
-      "url": "https://docs.anthropic.com/claude/prompt-library",
-      "description": "Claude专属提示库，官方定制，覆盖多场景，适配Claude技能开发",
-      "tags": [
-        "Prompt",
-        "Claude",
-        "官方",
-        "技能开发"
-      ]
-    },
-    {
-      "id": "p16",
-      "name": "PromptMinder",
-      "url": "https://www.prompt-minder.com",
-      "description": "团队提示词管理，类Git版本控制，权限管理，支持私有部署",
-      "tags": [
-        "Prompt",
-        "团队",
-        "版本控制",
-        "权限管理",
-        "私有部署"
-      ]
-    },
-    {
-      "id": "p17",
-      "name": "PromptoMANIA",
-      "url": "https://promptomania.com",
-      "description": "图像提示词生成器，可视化构建prompt，支持参数微调，适配SD/MJ",
-      "tags": [
-        "Prompt",
-        "生成器",
-        "可视化",
-        "参数微调",
-        "SD",
-        "MJ"
-      ]
-    },
-    {
-      "id": "p18",
-      "name": "Krea.ai",
-      "url": "https://krea.ai",
-      "description": "设计师灵感平台，视觉化界面，分类浏览，支持专业领域提示词",
-      "tags": [
-        "Prompt",
-        "设计师",
-        "灵感",
-        "视觉化",
-        "专业领域"
-      ]
-    }
-  ],
-  "skills": [
-    {
-      "id": "s11",
-      "name": "Anthropic Skills GitHub",
-      "url": "https://github.com/anthropics/skills",
-      "description": "官方标准与最佳实践，代码质量高、文档完整、兼容性强，16+官方示例，持续维护",
-      "tags": [
-        "Skill",
-        "Claude",
-        "官方",
-        "GitHub",
-        "开发",
-        "最佳实践"
-      ]
-    },
-    {
-      "id": "s12",
-      "name": "SkillsMP",
-      "url": "https://skillsmp.com",
-      "description": "最大技能市场，语义搜索、多平台兼容、SKILL.md标准，80,000+技能，每日更新",
-      "tags": [
-        "Skill",
-        "Claude",
-        "市场",
-        "搜索",
-        "标准"
-      ]
-    },
-    {
-      "id": "s13",
-      "name": "活水插件",
-      "url": "https://42plugin.com",
-      "description": "专为Claude设计的插件平台，提供丰富的外部工具集成，扩展AI能力边界",
-      "tags": [
-        "Skill",
-        "Claude",
-        "插件",
-        "平台",
-        "集成"
-      ]
-    },
-    {
-      "id": "s14",
-      "name": "awesome-claude-skills",
-      "url": "https://github.com/travisvn/awesome-claude-skills",
-      "description": "社区整理的Claude Skills精选集合，汇总优质技能和资源，方便探索使用",
-      "tags": [
-        "Skill",
-        "Claude",
-        "GitHub",
-        "社区",
-        "精选"
-      ]
-    },
-    {
-      "id": "s16",
-      "name": "ComposioHQ awesome-claude-skills",
-      "url": "https://github.com/composiohq/awesome-claude-skills",
-      "description": "社区标杆，覆盖生产力、开发、创作等全场景，16.5k+ star，高频更新",
-      "tags": [
-        "Skill",
-        "Claude",
-        "GitHub",
-        "社区",
-        "标杆"
-      ]
-    },
-    {
-      "id": "s15",
-      "name": "Claude Skills API文档",
-      "url": "https://code.claude.com/docs/zh-CN/skills#%E9%85%8D%E7%BD%AE-skills",
-      "description": "Anthropic官方的Skills API技术文档，详细说明技能配置与开发接口",
-      "tags": [
-        "Skill",
-        "Claude",
-        "官方",
-        "文档",
-        "API"
-      ]
-    },
-    {
-      "id": "s17",
-      "name": "AITMPL Skills",
-      "url": "https://aitmpl.com/skills",
-      "description": "场景化模板，即用型工作流，适合快速落地，批量报告、数据整理等场景化需求",
-      "tags": [
-        "Skill",
-        "Claude",
-        "模板",
-        "工作流",
-        "场景化"
-      ]
-    },
-    {
-      "id": "s18",
-      "name": "Claude Marketplaces",
-      "url": "https://claudemarketplaces.com",
-      "description": "聚合全网技能，发现新兴资源，热度追踪，探索新技能、趋势分析，每日更新",
-      "tags": [
-        "Skill",
-        "Claude",
-        "聚合",
-        "市场",
-        "趋势"
-      ]
-    },
-    {
-      "id": "s19",
-      "name": "SkillHub",
-      "url": "https://www.skillhub.club",
-      "description": "AI评估评分，质量筛选，按评分/热度排序，追求高质量、低筛选成本，7,000+精选技能",
-      "tags": [
-        "Skill",
-        "Claude",
-        "评估",
-        "质量",
-        "评分"
-      ]
-    },
-    {
-      "id": "s20",
-      "name": "Agent-Skills.md",
-      "url": "https://agent-skills.md",
-      "description": "结构化技能市场，SKILL.md标准，下载即用，标准化技能管理、跨平台复用",
-      "tags": [
-        "Skill",
-        "Claude",
-        "结构化",
-        "标准",
-        "管理"
-      ]
-    }
-  ],
-  "mcps": [
-    {
-      "id": "m1",
-      "name": "MCP 官方仓库",
-      "url": "https://github.com/modelcontextprotocol/servers",
-      "description": "官方服务器列表、规范文档、示例代码，获取权威标准与官方示例",
-      "tags": [
-        "MCP",
-        "官方",
-        "GitHub",
-        "服务器",
-        "规范"
-      ]
-    },
-    {
-      "id": "m2",
-      "name": "Smithery",
-      "url": "https://smithery.ai",
-      "description": "4000+ MCP服务器注册表，按功能分类检索，快速找工具、复制安装命令",
-      "tags": [
-        "MCP",
-        "注册表",
-        "检索",
-        "分类",
-        "安装"
-      ]
-    },
-    {
-      "id": "m3",
-      "name": "Cursor Directory",
-      "url": "https://cursor.directory",
-      "description": "面向Cursor编辑器的MCP服务器专区，无缝集成IDE",
-      "tags": [
-        "MCP",
-        "Cursor",
-        "编辑器",
-        "IDE",
-        "集成"
-      ]
-    },
-    {
-      "id": "m4",
-      "name": "Glama MCP",
-      "url": "https://glama.ai/mcp/servers",
-      "description": "多模型兼容MCP平台，3500+服务器，统一账号、权限管理",
-      "tags": [
-        "MCP",
-        "平台",
-        "多模型",
-        "企业",
-        "权限"
-      ]
-    },
-    {
-      "id": "m5",
-      "name": "mcp.so",
-      "url": "https://mcp.so",
-      "description": "全球MCP资源聚合平台，分类导航，一站式发现优质服务器",
-      "tags": [
-        "MCP",
-        "聚合",
-        "导航",
-        "资源",
-        "平台"
-      ]
-    },
-    {
-      "id": "m6",
-      "name": "Reddit r/MCP",
-      "url": "https://www.reddit.com/r/mcp",
-      "description": "社区讨论、新工具分享、问题求助，获取最新动态",
-      "tags": [
-        "MCP",
-        "社区",
-        "讨论",
-        "Reddit",
-        "分享"
-      ]
-    },
-    {
-      "id": "m7",
-      "name": "MCP 导航站",
-      "url": "https://mcpzone.org",
-      "description": "汇总主流MCP平台链接，快速跳转，生态入口",
-      "tags": [
-        "MCP",
-        "导航",
-        "平台",
-        "链接",
-        "生态"
-      ]
-    },
-    {
-      "id": "m8",
-      "name": "mcp.run",
-      "url": "https://mcp.run",
-      "description": "云端部署MCP服务器，无需本地环境，快速原型验证",
-      "tags": [
-        "MCP",
-        "云端",
-        "部署",
-        "服务器",
-        "原型"
-      ]
-    }
-  ],
-  "testTools": [
-    {
-      "id": "tt1",
-      "name": "Postman",
-      "url": "https://www.postman.com",
-      "description": "接口调试入门神器，支持请求编写、集合管理、Mock，可导出用例做自动化基础，生态完善",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "接口测试",
-        "自动化",
-        "Mock",
-        "调试"
-      ]
-    },
-    {
-      "id": "tt2",
-      "name": "JMeter",
-      "url": "https://jmeter.apache.org",
-      "description": "Apache开源，多协议适配（HTTP/HTTPS/JDBC/MQ），兼顾接口自动化+性能测试，易二次开发",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "接口测试",
-        "性能测试",
-        "开源",
-        "多协议"
-      ]
-    },
-    {
-      "id": "tt3",
-      "name": "Playwright",
-      "url": "https://playwright.dev",
-      "description": "微软开源，跨浏览器自动化（Chrome/Firefox/Edge），API+UI一体化测试，多语言支持，稳定性远超Selenium，AI测试落地首选UI框架",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "UI自动化",
-        "跨浏览器",
-        "API测试",
-        "微软",
-        "开源"
-      ]
-    },
-    {
-      "id": "tt4",
-      "name": "RestAssured",
-      "url": "https://rest-assured.io",
-      "description": "Java系接口自动化框架，语法简洁，无缝适配JUnit/TestNG，适合集成到测试平台做接口自动化引擎",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "接口测试",
-        "Java",
-        "自动化框架",
-        "JUnit"
-      ]
-    },
-    {
-      "id": "tt5",
-      "name": "Selenium",
-      "url": "https://www.selenium.dev",
-      "description": "经典UI自动化框架，生态最成熟，支持多浏览器/多语言，适合简单场景，可结合AI优化动态元素定位",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "UI自动化",
-        "多浏览器",
-        "经典框架"
-      ]
-    },
-    {
-      "id": "tt6",
-      "name": "HttpRunner",
-      "url": "https://httprunner.com",
-      "description": "国内开源，基于Python/Go，支持接口自动化测试，用例支持YAML/JSON/Go，易集成CI/CD",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "接口测试",
-        "Python",
-        "Go",
-        "开源",
-        "CI/CD"
-      ]
-    },
-    {
-      "id": "tt7",
-      "name": "Apifox",
-      "url": "https://www.apifox.cn",
-      "description": "API设计、开发、测试一体化协作平台，集API文档管理、接口调试、Mock数据生成、自动化测试于一体，国产工具，适合团队协作",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "接口测试",
-        "API文档",
-        "Mock",
-        "自动化",
-        "国产",
-        "团队协作"
-      ]
-    },
-    {
-      "id": "tt8",
-      "name": "Apipost",
-      "url": "https://www.apipost.cn",
-      "description": "API文档、设计、调试、自动化测试一体化协作平台，支持API设计与生成、调试验证、自动化测试与性能测试、文档生成与共享，国产工具",
-      "category": "接口/自动化测试工具",
-      "tags": [
-        "接口测试",
-        "API文档",
-        "自动化测试",
-        "性能测试",
-        "国产",
-        "团队协作"
-      ]
-    },
-    {
-      "id": "tt9",
-      "name": "Locust",
-      "url": "https://locust.io",
-      "description": "Python开源，分布式性能测试工具，代码化编写用例，灵活性高，适合定制化高并发场景",
-      "category": "性能测试工具",
-      "tags": [
-        "性能测试",
-        "Python",
-        "分布式",
-        "开源"
-      ]
-    },
-    {
-      "id": "tt10",
-      "name": "LoadRunner",
-      "url": "https://www.microfocus.com/en-us/products/loadrunner-pro/overview",
-      "description": "商用老牌性能测试工具，功能全，支持复杂高并发/分布式场景，适配大型企业级项目性能压测",
-      "category": "性能测试工具",
-      "tags": [
-        "性能测试",
-        "商用",
-        "企业级",
-        "高并发"
-      ]
-    },
-    {
-      "id": "tt11",
-      "name": "Gatling",
-      "url": "https://gatling.io",
-      "description": "基于Scala的高性能压测工具，异步非阻塞架构，压测效率高，适合高并发场景，报告可视化优秀",
-      "category": "性能测试工具",
-      "tags": [
-        "性能测试",
-        "Scala",
-        "高并发",
-        "可视化"
-      ]
-    },
-    {
-      "id": "tt12",
-      "name": "OWASP ZAP",
-      "url": "https://www.zaproxy.org",
-      "description": "OWASP官方推荐，Web应用漏洞扫描神器，支持主动/被动扫描，可集成CI/CD，开源免费",
-      "category": "安全测试工具",
-      "tags": [
-        "安全测试",
-        "漏洞扫描",
-        "OWASP",
-        "开源",
-        "CI/CD"
-      ]
-    },
-    {
-      "id": "tt13",
-      "name": "Burp Suite",
-      "url": "https://portswigger.net/burp",
-      "description": "渗透测试必备，支持Web/移动端漏洞扫描、抓包、漏洞利用，社区版免费，专业版功能全",
-      "category": "安全测试工具",
-      "tags": [
-        "安全测试",
-        "渗透测试",
-        "漏洞扫描",
-        "抓包"
-      ]
-    },
-    {
-      "id": "tt14",
-      "name": "Nessus",
-      "url": "https://www.tenable.com/products/nessus",
-      "description": "经典跨平台漏洞扫描工具，支持主机/网络/应用层扫描，社区版免费，满足日常安全测试需求",
-      "category": "安全测试工具",
-      "tags": [
-        "安全测试",
-        "漏洞扫描",
-        "跨平台"
-      ]
-    },
-    {
-      "id": "tt15",
-      "name": "SQLMap",
-      "url": "https://sqlmap.org",
-      "description": "开源自动化SQL注入工具，检测并利用SQL注入漏洞，支持多种数据库，安全测试必备",
-      "category": "安全测试工具",
-      "tags": [
-        "安全测试",
-        "SQL注入",
-        "自动化",
-        "开源"
-      ]
-    },
-    {
-      "id": "tt16",
-      "name": "禅道",
-      "url": "https://www.zentao.net",
-      "description": "国产一站式项目管理工具，适配国内团队流程，集项目/用例/缺陷/发布管理于一体，开源版免费",
-      "category": "缺陷/用例管理工具",
-      "tags": [
-        "项目管理",
-        "用例管理",
-        "缺陷管理",
-        "国产",
-        "开源"
-      ]
-    },
-    {
-      "id": "tt17",
-      "name": "Jira",
-      "url": "https://www.atlassian.com/zh/software/jira",
-      "description": "国际主流项目/缺陷跟踪工具，可安装Test Management插件扩展用例管理，易集成各类测试工具",
-      "category": "缺陷/用例管理工具",
-      "tags": [
-        "项目管理",
-        "缺陷跟踪",
-        "用例管理",
-        "插件"
-      ]
-    },
-    {
-      "id": "tt18",
-      "name": "TestRail",
-      "url": "https://www.gurock.com/testrail",
-      "description": "专业测试用例管理工具，用例分层管理、报告自动化生成，无缝集成Jira/GitHub，适配团队协作",
-      "category": "缺陷/用例管理工具",
-      "tags": [
-        "用例管理",
-        "报告生成",
-        "团队协作"
-      ]
-    },
-    {
-      "id": "tt19",
-      "name": "TestLink",
-      "url": "https://testlink.org",
-      "description": "纯开源测试用例管理工具，专注用例编写、执行、跟踪，轻量易部署，适合小型团队/个人项目",
-      "category": "缺陷/用例管理工具",
-      "tags": [
-        "用例管理",
-        "开源",
-        "轻量"
-      ]
-    },
-    {
-      "id": "tt20",
-      "name": "Redmine",
-      "url": "https://www.redmine.org",
-      "description": "轻量开源项目管理工具，支持缺陷跟踪、用例管理，可自定义字段，适配个性化流程",
-      "category": "缺陷/用例管理工具",
-      "tags": [
-        "项目管理",
-        "缺陷跟踪",
-        "开源",
-        "自定义"
-      ]
-    },
-    {
-      "id": "tt21",
-      "name": "Appium",
-      "url": "https://appium.io",
-      "description": "跨平台移动端自动化框架，支持iOS/Android，基于Selenium内核，多语言支持，适配原生/混合/小程序",
-      "category": "移动端测试工具",
-      "tags": [
-        "移动端测试",
-        "自动化",
-        "iOS",
-        "Android",
-        "跨平台"
-      ]
-    },
-    {
-      "id": "tt22",
-      "name": "Charles",
-      "url": "https://www.charlesproxy.com",
-      "description": "经典跨平台抓包工具，调试移动端接口、定位网络问题，支持断点、重放，移动端测试必备",
-      "category": "移动端测试工具",
-      "tags": [
-        "移动端测试",
-        "抓包",
-        "接口调试",
-        "跨平台"
-      ]
-    },
-    {
-      "id": "tt23",
-      "name": "Fiddler",
-      "url": "https://www.telerik.com/fiddler",
-      "description": "Windows端轻量抓包工具，操作简单，支持接口调试、数据篡改，适合快速定位移动端网络问题",
-      "category": "移动端测试工具",
-      "tags": [
-        "移动端测试",
-        "抓包",
-        "接口调试",
-        "Windows"
-      ]
-    },
-    {
-      "id": "tt24",
-      "name": "MonkeyRunner",
-      "url": "https://developer.android.com/studio/test/monkeyrunner",
-      "description": "Android官方开源工具，支持移动端自动化操作、简单压力测试，适配Android原生应用",
-      "category": "移动端测试工具",
-      "tags": [
-        "移动端测试",
-        "Android",
-        "自动化",
-        "压力测试"
-      ]
-    },
-    {
-      "id": "tt25",
-      "name": "ATX（Airtest）",
-      "url": "https://airtest.netease.com",
-      "description": "国内开源移动端自动化测试框架，基于图像识别，操作简单，适合快速生成移动端用例",
-      "category": "移动端测试工具",
-      "tags": [
-        "移动端测试",
-        "自动化",
-        "图像识别",
-        "国产",
-        "开源"
-      ]
-    },
-    {
-      "id": "tt26",
-      "name": "Testim",
-      "url": "https://www.testim.io",
-      "description": "AI驱动的自动化测试工具，自动识别页面元素、生成测试用例，支持用例自愈（元素变化自动更新），大幅减少维护成本",
-      "category": "AI测试专属工具",
-      "tags": [
-        "AI测试",
-        "自动化",
-        "用例生成",
-        "自愈"
-      ]
-    },
-    {
-      "id": "tt27",
-      "name": "TestGPT",
-      "url": "https://testgpt.ai",
-      "description": "专门的测试AI工具，基于大模型生成高覆盖度测试用例、优化用例设计、分析缺陷趋势、生成测试报告",
-      "category": "AI测试专属工具",
-      "tags": [
-        "AI测试",
-        "用例生成",
-        "缺陷分析",
-        "报告生成"
-      ]
-    },
-    {
-      "id": "tt28",
-      "name": "Selenium IDE AI插件",
-      "url": "https://www.selenium.dev/ide/",
-      "description": "为Selenium IDE增强AI能力，自动补全断言、识别动态元素、优化录制用例，快速生成可复用自动化用例",
-      "category": "AI测试专属工具",
-      "tags": [
-        "AI测试",
-        "Selenium",
-        "用例生成",
-        "插件"
-      ]
-    },
-    {
-      "id": "tt29",
-      "name": "Applitools",
-      "url": "https://applitools.com",
-      "description": "AI视觉测试工具，基于图像对比检测UI缺陷，支持跨浏览器/跨设备，解决传统UI自动化元素定位痛点",
-      "category": "AI测试专属工具",
-      "tags": [
-        "AI测试",
-        "视觉测试",
-        "UI测试",
-        "跨浏览器"
-      ]
-    },
-    {
-      "id": "tt30",
-      "name": "Testimonio",
-      "url": "https://testimonio.ai",
-      "description": "AI缺陷根因分析工具，自动分析缺陷日志、定位问题根源，生成解决方案，提升缺陷排查效率",
-      "category": "AI测试专属工具",
-      "tags": [
-        "AI测试",
-        "缺陷分析",
-        "根因分析"
-      ]
-    },
-    {
-      "id": "tt31",
-      "name": "GitHub Copilot",
-      "url": "https://github.com/features/copilot",
-      "description": "AI代码助手，支持编写自动化测试代码（Python/Java/JS），自动补全用例、断言、框架代码，减少编码工作量",
-      "category": "AI测试专属工具",
-      "tags": [
-        "AI测试",
-        "代码助手",
-        "自动化",
-        "Copilot"
-      ]
-    }
-  ],
   "testCategories": [
     "接口/自动化测试工具",
     "性能测试工具",
@@ -2752,274 +6548,6 @@ window.APP_DATA = {
     "缺陷/用例管理工具",
     "移动端测试工具",
     "AI测试专属工具"
-  ],
-  "learningSites": [
-    {
-      "id": "tr1",
-      "name": "51Testing测试网",
-      "url": "https://www.51testing.com",
-      "description": "国内老牌测试社区，含教程、资源下载、招聘、问题交流，覆盖入门到高级全阶段",
-      "tags": [
-        "学习资源",
-        "社区",
-        "教程",
-        "招聘"
-      ]
-    },
-    {
-      "id": "tr2",
-      "name": "测试窝",
-      "url": "https://www.testwo.com",
-      "description": "专注软件测试实战，含自动化/性能/安全测试教程、工具分享、行业资讯，内容偏实战落地",
-      "tags": [
-        "学习资源",
-        "实战",
-        "教程",
-        "工具分享"
-      ]
-    },
-    {
-      "id": "tr3",
-      "name": "InfoQ",
-      "url": "https://www.infoq.cn",
-      "description": "前沿技术资讯平台，含测试架构、AI赋能测试、测试工程化落地等深度文章，适合中高级测试工程师进阶",
-      "tags": [
-        "学习资源",
-        "技术资讯",
-        "进阶",
-        "深度文章"
-      ]
-    },
-    {
-      "id": "tr4",
-      "name": "OWASP官网",
-      "url": "https://owasp.org",
-      "description": "安全测试权威指南，提供最新Web/移动端安全漏洞标准、测试方法、工具，安全测试必备",
-      "tags": [
-        "学习资源",
-        "安全测试",
-        "权威指南",
-        "标准"
-      ]
-    },
-    {
-      "id": "tr5",
-      "name": "Stack Overflow",
-      "url": "https://stackoverflow.com",
-      "description": "全球最大技术问答社区，解决自动化测试、工具使用、代码编写等各类问题，答案精准全面",
-      "tags": [
-        "学习资源",
-        "问答社区",
-        "技术问题"
-      ]
-    },
-    {
-      "id": "tr6",
-      "name": "掘金",
-      "url": "https://juejin.cn",
-      "description": "国内主流技术社区，测试板块含大量实战文章、框架教程、AI测试落地案例，适合碎片化学习",
-      "tags": [
-        "学习资源",
-        "技术社区",
-        "实战文章",
-        "教程"
-      ]
-    },
-    {
-      "id": "tr7",
-      "name": "CSDN",
-      "url": "https://www.csdn.net",
-      "description": "国内最大IT技术社区，测试板块内容丰富，从入门到进阶教程全覆盖，适合解决实际工作问题",
-      "tags": [
-        "学习资源",
-        "技术社区",
-        "教程",
-        "入门到进阶"
-      ]
-    },
-    {
-      "id": "tr8",
-      "name": "Apache测试工具库",
-      "url": "https://apache.org/",
-      "description": "Apache官方开源测试工具汇总，获取JMeter/Selenium等工具的官方文档、最新版本，保证兼容性",
-      "tags": [
-        "学习资源",
-        "官方文档",
-        "开源工具",
-        "Apache"
-      ]
-    }
-  ],
-  "openClaw": [
-    {
-      "id": "oc1",
-      "name": "OpenClaw 官方文档",
-      "url": "https://docs.openclaw.ai",
-      "description": "完整配置、技能开发、安全指南、入门向导",
-      "category": "官方权威",
-      "tags": [
-        "官方",
-        "文档",
-        "配置",
-        "技能开发",
-        "安全指南",
-        "入门"
-      ]
-    },
-    {
-      "id": "oc2",
-      "name": "OpenClaw GitHub 主仓",
-      "url": "https://github.com/openclaw/openclaw",
-      "description": "源码、CLI 命令、部署脚本、更新日志",
-      "category": "官方权威",
-      "tags": [
-        "官方",
-        "GitHub",
-        "源码",
-        "CLI",
-        "部署",
-        "更新日志"
-      ]
-    },
-    {
-      "id": "oc3",
-      "name": "ClawHub（技能仓库）",
-      "url": "https://clawhub.com",
-      "description": "官方技能商店，700+ 现成技能，开发模板",
-      "category": "官方权威",
-      "tags": [
-        "官方",
-        "技能商店",
-        "技能",
-        "模板",
-        "700+"
-      ]
-    },
-    {
-      "id": "oc4",
-      "name": "OpenClaw 官方博客",
-      "url": "https://openclaw.ai/blog",
-      "description": "路线图、最佳实践、版本更新动态",
-      "category": "官方权威",
-      "tags": [
-        "官方",
-        "博客",
-        "路线图",
-        "最佳实践",
-        "版本更新"
-      ]
-    },
-    {
-      "id": "oc5",
-      "name": "OpenClaw 101",
-      "url": "https://openclaw101.dev",
-      "description": "7 天入门路径，35+ 中英文教程聚合",
-      "category": "中文精选",
-      "tags": [
-        "中文",
-        "入门",
-        "教程",
-        "7天",
-        "35+"
-      ]
-    },
-    {
-      "id": "oc6",
-      "name": "OpenClaw 中文文档",
-      "url": "https://holtchas.github.io/openclaw-docs-zh",
-      "description": "快速入门、CLI 向导、认证配置（中文）",
-      "category": "中文精选",
-      "tags": [
-        "中文",
-        "文档",
-        "快速入门",
-        "CLI",
-        "认证配置"
-      ]
-    },
-    {
-      "id": "oc7",
-      "name": "灵缇 OpenClaw 中文站",
-      "url": "https://code.lingti.com/clawdbot",
-      "description": "中文部署指南、多平台接入教程",
-      "category": "中文精选",
-      "tags": [
-        "中文",
-        "部署指南",
-        "多平台",
-        "接入教程"
-      ]
-    },
-    {
-      "id": "oc8",
-      "name": "腾讯云开发者社区",
-      "url": "https://cloud.tencent.com/developer/article/2626168",
-      "description": "汉化版搭建、国内云部署技巧",
-      "category": "中文精选",
-      "tags": [
-        "中文",
-        "腾讯云",
-        "汉化",
-        "国内云",
-        "部署技巧"
-      ]
-    },
-    {
-      "id": "oc9",
-      "name": "Shuwoom 架构分析",
-      "url": "https://shuwoom.com",
-      "description": "OpenClaw 插件系统、多 Agent 协作原理拆解",
-      "category": "技能开发与进阶",
-      "tags": [
-        "架构",
-        "插件系统",
-        "多Agent",
-        "协作原理",
-        "拆解"
-      ]
-    },
-    {
-      "id": "oc10",
-      "name": "OpenClaw Windows 适配",
-      "url": "https://github.com/shanselman/openclaw-windows-hub",
-      "description": "系统托盘、PowerToys 集成、WSL2 部署参考",
-      "category": "技能开发与进阶",
-      "tags": [
-        "Windows",
-        "系统托盘",
-        "PowerToys",
-        "WSL2",
-        "部署"
-      ]
-    },
-    {
-      "id": "oc11",
-      "name": "DataCamp 教程",
-      "url": "https://www.datacamp.com/tutorial/moltbot-clawdbot-tutorial",
-      "description": "WhatsApp 控制电脑、定时任务配置",
-      "category": "英文进阶",
-      "tags": [
-        "英文",
-        "教程",
-        "WhatsApp",
-        "控制电脑",
-        "定时任务"
-      ]
-    },
-    {
-      "id": "oc12",
-      "name": "HackerNoon 入门",
-      "url": "https://hackernoon.com/openclaw-an-ai-lobster-that-gets-work-done",
-      "description": "安装步骤、本地部署安全加固",
-      "category": "英文进阶",
-      "tags": [
-        "英文",
-        "入门",
-        "安装步骤",
-        "本地部署",
-        "安全加固"
-      ]
-    }
   ],
   "openClawCategories": [
     "官方权威",
@@ -3031,16 +6559,20 @@ window.APP_DATA = {
     "sections": [
       {
         "id": "knowledgePlanet",
-        "label": "知识星球",
-        "title": "《Raina的AI&测试实战圈》介绍",
-        "intro": "围绕 AI 赋能测试与测试工程实战，持续分享可复用的方法、工具与学习路径。",
+        "label": "网站导览",
+        "title": "本站能帮你更快进入实战",
+        "intro": "这是一个为测试工程师与 AI 实践者打造的工具导航站：把高频网站、实战工具与学习资源集中整理，让你在一个页面里完成“发现工具 → 进入使用 → 持续学习”的完整闭环。",
         "bullets": [
-          "分享 AI 赋能测试的实战案例与完整思路。",
-          "覆盖功能/接口/性能/安全/自动化等多方向经验。",
-          "提供资料与工具：测试知识库、模板、视频、辅助工具与持续更新内容。",
-          "支持提问互动与同行讨论，帮助形成体系化成长路径。"
+          "内容覆盖完整：前线快报、AI 工具、Prompt、Skill、MCP、OpenClaw、测试工具、学习网站、测试工具集九大栏目。",
+          "按工作流组织：从需求分析、测试设计、自动化落地到性能/安全进阶，按场景快速定位。",
+          "卡片即入口：每个站点都带用途说明和标签，减少“看名字猜用途”的时间成本。",
+          "精选优先：优先保留官方文档、权威社区和高质量实践站点，降低信息噪音。",
+          "持续维护更新：定期补充新资源、修复失效链接和图标，确保长期可用。",
+          "适合三类人群：入门学习者、正在做项目的测试同学、希望引入 AI 提效的团队成员。"
         ],
-        "footer": "加入方式可参考原站说明：复制链接到微信或扫码加入，并先阅读置顶指南。"
+        "footer": "建议把本站设为浏览器书签首页：每天开工先看这里，效率会明显提升。",
+        "ctaText": "开始探索工具",
+        "ctaUrl": "/"
       },
       {
         "id": "aboutLucas",
@@ -3056,5 +6588,319 @@ window.APP_DATA = {
         "footer": "可通过公众号与CSDN继续获取更新。"
       }
     ]
+  },
+  "iconOverrides": {
+    "OpenClaw 官方文档": "icons/docs-openclaw-ai.svg",
+    "OpenClaw 官方博客": "icons/openclaw-ai.svg",
+    "OpenClaw 101": "icons/openclaw101-dev.svg",
+    "OpenClaw 中文文档": "icons/holtchas-github-io.svg",
+    "灵缇 OpenClaw 中文站": "icons/code-lingti-com.svg",
+    "Shuwoom 架构分析": "icons/shuwoom-com.jpg",
+    "DataCamp 教程": "icons/datacamp-com.png",
+    "Cursor Directory": "icons/cursor-directory.png",
+    "Reddit r/MCP": "icons/reddit-com.png",
+    "MCP 导航站": "icons/mcpzone-org.svg",
+    "mcp.run": "icons/mcp-run.png",
+    "Claude Skills API文档": "icons/code-claude-com.png",
+    "Claude Marketplaces": "icons/claudemarketplaces-com.png",
+    "PromptVine": "icons/promptvine-com.svg",
+    "Prompt Engineering Guide": "icons/promptingguide-ai.svg",
+    "PromptGenius": "icons/promptgenius-ai.svg",
+    "AiShort（快捷指令）": "icons/aishort-top.ico",
+    "Anthropic Prompt Library": "icons/docs-anthropic-com.png",
+    "PromptoMANIA": "icons/promptomania-com.svg",
+    "Lexica": "icons/lexica-art.ico",
+    "Krea.ai": "icons/krea-ai.png",
+    "文心一言": "icons/yiyan-baidu-com.png",
+    "通义千问": "icons/tongyi-aliyun-com.svg",
+    "Gemini": "icons/gemini-google-com.png",
+    "豆包": "icons/doubao-com.png",
+    "Midjourney": "icons/midjourney-com.png",
+    "绘蛙": "icons/huiwa-ai.svg",
+    "堆友AI": "icons/duiyou-com.svg",
+    "即梦": "icons/jimeng-ai.svg",
+    "堆友AI反应堆": "icons/duiyou-com.svg",
+    "阿贝智能": "icons/abei-ai.svg",
+    "Civitai": "icons/civitai-com.ico",
+    "司吐司AI": "icons/situsi-ai.svg",
+    "造点AI": "icons/zaodian-ai.svg",
+    "RunningHub": "icons/runninghub-com.svg",
+    "通义万相": "icons/tongyi-com.svg",
+    "可灵AI": "icons/keling-ai.svg",
+    "秒画": "icons/miaohua-ai.png",
+    "呜哩": "icons/wuli-ai.svg",
+    "秒绘AI": "icons/miaohuiai-com.svg",
+    "妙话AI": "icons/miaohuaai-com.svg",
+    "炉米Lumi": "icons/lumi-ai.svg",
+    "Krea AI": "icons/krea-ai.png",
+    "Kira": "icons/kira-ai.ico",
+    "Photoroom": "icons/photoroom-com.ico",
+    "悟空图像": "icons/wukong-com.ico",
+    "360智图": "icons/360-com.ico",
+    "Runway Gen-2": "icons/runwayml-com.png",
+    "Synthesia": "icons/synthesia-io.png",
+    "Luma AI": "icons/lumalabs-ai.ico",
+    "Luma Dream": "icons/lumalabs-ai.ico",
+    "即梦AI": "icons/jimeng-ai.svg",
+    "绘蛙AI视频": "icons/huiwa-ai.svg",
+    "Vidu": "icons/vidu-ai.ico",
+    "堆友AI视频": "icons/duiyou-com.svg",
+    "SoundView": "icons/soundview-com.png",
+    "白日梦": "icons/bairimeng-com.svg",
+    "Pollo AI": "icons/pollo-ai.ico",
+    "有言": "icons/youyan-com.svg",
+    "HeyGen": "icons/heygen-com.ico",
+    "蝉镜": "icons/chanjing-com.ico",
+    "魔珐星云": "icons/mofaxingyun-com.svg",
+    "海螺视频": "icons/hailuo-com.svg",
+    "Keevx": "icons/keevx-com.ico",
+    "JoyPix": "icons/joypix-com.svg",
+    "献丑AI": "icons/xianchou-ai.svg",
+    "NextCut AI": "icons/nextcut-ai.png",
+    "通义万相AI视频": "icons/tongyi-com.svg",
+    "雾象": "icons/wuxiang-com.jpg",
+    "造次": "icons/zaoci-com.svg",
+    "云幕同声": "icons/yunmutongsheng-com.svg",
+    "萌动!": "icons/mengdong-com.ico",
+    "Higgsfield": "icons/higgsfield-com.ico",
+    "蛙蛙写作": "icons/wawaxiezuo-com.svg",
+    "讯飞绘文": "icons/xfyun-cn.svg",
+    "笔灵AI写作": "icons/bilingai-com.svg",
+    "新华妙笔": "icons/xinhua-miaobi-com.svg",
+    "笔灵AI小说": "icons/bilingai-com.svg",
+    "稿易AI论文": "icons/gaoyiai-com.svg",
+    "66AI论文": "icons/66ai-com.svg",
+    "沁言学术": "icons/qinyan-com.svg",
+    "茅茅虫": "icons/maomaochong-com.svg",
+    "GetDraft": "icons/getdraft-ai.png",
+    "光速写作": "icons/guangsuxiezuo-com.svg",
+    "YouMind": "icons/youmind-ai.ico",
+    "万能小in": "icons/wannengxiaoin-com.svg",
+    "Loomi": "icons/loomi-ai.svg",
+    "落笔AI写作": "icons/luobiai-com.svg",
+    "小鱼AI写作": "icons/xiaoyuai-com.ico",
+    "量子探险": "icons/quantumexplore-com.svg",
+    "社研通": "icons/sheyan-com.ico",
+    "Rubriq": "icons/rubriq-com.ico",
+    "CodeLlama": "icons/ai-meta-com.ico",
+    "v0.dev": "icons/v0-dev.png",
+    "讯飞听见": "icons/iflyrec-com.svg",
+    "Descript": "icons/descript-com.ico",
+    "Krisp": "icons/krisp-ai.png",
+    "RapidMiner": "icons/rapidminer-com.png",
+    "Power BI GPT": "icons/powerbi-microsoft-com.svg",
+    "LangChain": "icons/langchain-com.png",
+    "Notion AI": "icons/notion-so.ico",
+    "扣子PPT": "icons/kouzippt-com.svg",
+    "咔片PPT": "icons/kapippt-com.svg",
+    "文多多AIPPT": "icons/wenduduo-com.svg",
+    "博思AIPPT": "icons/bosiappt-com.svg",
+    "办公小浣熊": "icons/officexiong-com.svg",
+    "OpenAI Content Moderation": "icons/platform-openai-com.png",
+    "MonkeyCode": "icons/monkeycode-ai.svg",
+    "YouWare": "icons/youware-ai.png",
+    "MetaLaw": "icons/metalaw-ai.svg",
+    "SpeedAI": "icons/speedai-com.svg",
+    "视觉工厂": "icons/visualfactory-ai.png",
+    "秒哒": "icons/miaoda-ai.svg",
+    "Figma": "icons/figma-com.ico",
+    "TRAE编程": "icons/trae-ai.png",
+    "Vite": "icons/vitejs-dev.svg",
+    "Ollama": "icons/ollama-com.png",
+    "PromptBase": "icons/promptbase-com.png",
+    "Stack Overflow": "icons/stackoverflow-com.ico",
+    "Perplexity": "icons/perplexity-ai.ico",
+    "NotebookLM": "icons/notebooklm-google-com.svg",
+    "OpenRouter": "icons/openrouter-ai.ico",
+    "fal.ai": "icons/fal-ai.png",
+    "Hugging Face Spaces": "icons/huggingface-co.ico",
+    "Poe": "icons/poe-com.ico",
+    "OpenAI Prompt Engineering Guide": "icons/platform-openai-com.png",
+    "OpenAI Cookbook GPT-5 Prompting Guide": "icons/cookbook-openai-com.png",
+    "Gemini Prompting Strategies": "icons/ai-google-dev.png",
+    "Anthropic Prompt Engineering Interactive Tutorial": "icons/github-com.png",
+    "Promptfoo": "icons/promptfoo-dev.ico",
+    "Anthropic Courses": "icons/github-com.png",
+    "Anthropic Claude Cookbooks": "icons/github-com.png",
+    "Claude Code 官方文档": "icons/docs-anthropic-com.png",
+    "Claude Plugins Official Directory": "icons/github-com.png",
+    "Awesome Claude Code": "icons/github-com.png",
+    "MCP 官方文档": "icons/modelcontextprotocol-io.svg",
+    "MCP 规范页": "icons/modelcontextprotocol-io.svg",
+    "MCP Registry": "icons/modelcontextprotocol-io.svg",
+    "MCP Inspector": "icons/github-com.png",
+    "MCP TypeScript SDK": "icons/github-com.png",
+    "OpenClaw Releases": "icons/github-com.png",
+    "OpenClaw Discussions": "icons/github-com.png",
+    "OpenClaw Onboarding Overview": "icons/docs-openclaw-ai.svg",
+    "OpenClaw Onboarding CLI": "icons/docs-openclaw-ai.svg",
+    "OpenClaw Onboarding Reference": "icons/docs-openclaw-ai.svg",
+    "k6": "icons/k6-io.png",
+    "Cypress": "icons/cypress-io.png",
+    "Karate": "icons/karatelabs-io.png",
+    "Robot Framework": "icons/robotframework-org.ico",
+    "Allure Report": "icons/allurereport-org.ico",
+    "Testcontainers": "icons/testcontainers-com.ico",
+    "Ministry of Testing": "icons/ministryoftesting-com.ico",
+    "Test Automation University": "icons/testautomationu-applitools-com.png",
+    "Software Testing Help": "icons/softwaretestinghelp-com.png",
+    "Guru99（Software Testing）": "icons/guru99-com.png",
+    "Selenium 官方文档": "icons/selenium-dev.png"
+  },
+  "iconByStem": {
+    "360-com": "icons/360-com.ico",
+    "51testing": "icons/51testing.png",
+    "66ai-com": "icons/66ai-com.svg",
+    "abei-ai": "icons/abei-ai.svg",
+    "ai-google-dev": "icons/ai-google-dev.png",
+    "ai-meta-com": "icons/ai-meta-com.ico",
+    "aishort-top": "icons/aishort-top.ico",
+    "allurereport-org": "icons/allurereport-org.ico",
+    "appium": "icons/appium.png",
+    "atx-airtest": "icons/atx-airtest.ico",
+    "bairimeng-com": "icons/bairimeng-com.svg",
+    "bilingai-com": "icons/bilingai-com.svg",
+    "bosiappt-com": "icons/bosiappt-com.svg",
+    "burp-suite": "icons/burp-suite.ico",
+    "chanjing-com": "icons/chanjing-com.ico",
+    "charles": "icons/charles.png",
+    "civitai-com": "icons/civitai-com.ico",
+    "claudemarketplaces-com": "icons/claudemarketplaces-com.png",
+    "code-claude-com": "icons/code-claude-com.png",
+    "code-lingti-com": "icons/code-lingti-com.svg",
+    "cookbook-openai-com": "icons/cookbook-openai-com.png",
+    "cursor-directory": "icons/cursor-directory.png",
+    "cypress-io": "icons/cypress-io.png",
+    "datacamp-com": "icons/datacamp-com.png",
+    "descript-com": "icons/descript-com.ico",
+    "docs-anthropic-com": "icons/docs-anthropic-com.png",
+    "docs-openclaw-ai": "icons/docs-openclaw-ai.svg",
+    "doubao-com": "icons/doubao-com.png",
+    "duiyou-com": "icons/duiyou-com.svg",
+    "fal-ai": "icons/fal-ai.png",
+    "figma-com": "icons/figma-com.ico",
+    "gaoyiai-com": "icons/gaoyiai-com.svg",
+    "gatling": "icons/gatling.png",
+    "gemini-google-com": "icons/gemini-google-com.png",
+    "getdraft-ai": "icons/getdraft-ai.png",
+    "github-com": "icons/github-com.png",
+    "guangsuxiezuo-com": "icons/guangsuxiezuo-com.svg",
+    "guru99-com": "icons/guru99-com.png",
+    "hailuo-com": "icons/hailuo-com.svg",
+    "heygen-com": "icons/heygen-com.ico",
+    "higgsfield-com": "icons/higgsfield-com.ico",
+    "holtchas-github-io": "icons/holtchas-github-io.svg",
+    "httprunner": "icons/httprunner.ico",
+    "huggingface-co": "icons/huggingface-co.ico",
+    "huiwa-ai": "icons/huiwa-ai.svg",
+    "iflyrec-com": "icons/iflyrec-com.svg",
+    "infoq": "icons/infoq.png",
+    "jimeng-ai": "icons/jimeng-ai.svg",
+    "jmeter": "icons/jmeter.png",
+    "joypix-com": "icons/joypix-com.svg",
+    "k6-io": "icons/k6-io.png",
+    "kapippt-com": "icons/kapippt-com.svg",
+    "karatelabs-io": "icons/karatelabs-io.png",
+    "keevx-com": "icons/keevx-com.ico",
+    "keling-ai": "icons/keling-ai.svg",
+    "kira-ai": "icons/kira-ai.ico",
+    "kouzippt-com": "icons/kouzippt-com.svg",
+    "krea-ai": "icons/krea-ai.png",
+    "krisp-ai": "icons/krisp-ai.png",
+    "langchain-com": "icons/langchain-com.png",
+    "lexica-art": "icons/lexica-art.ico",
+    "locust": "icons/locust.png",
+    "loomi-ai": "icons/loomi-ai.svg",
+    "lumalabs-ai": "icons/lumalabs-ai.ico",
+    "lumi-ai": "icons/lumi-ai.svg",
+    "luobiai-com": "icons/luobiai-com.svg",
+    "maomaochong-com": "icons/maomaochong-com.svg",
+    "mcp-run": "icons/mcp-run.png",
+    "mcpzone-org": "icons/mcpzone-org.svg",
+    "mengdong-com": "icons/mengdong-com.ico",
+    "metalaw-ai": "icons/metalaw-ai.svg",
+    "miaoda-ai": "icons/miaoda-ai.svg",
+    "miaohua-ai": "icons/miaohua-ai.png",
+    "miaohuaai-com": "icons/miaohuaai-com.svg",
+    "miaohuiai-com": "icons/miaohuiai-com.svg",
+    "midjourney-com": "icons/midjourney-com.png",
+    "ministryoftesting-com": "icons/ministryoftesting-com.ico",
+    "modelcontextprotocol-io": "icons/modelcontextprotocol-io.svg",
+    "mofaxingyun-com": "icons/mofaxingyun-com.svg",
+    "monkeycode-ai": "icons/monkeycode-ai.svg",
+    "monkeyrunner": "icons/monkeyrunner.png",
+    "nessus": "icons/nessus.png",
+    "nextcut-ai": "icons/nextcut-ai.png",
+    "notebooklm-google-com": "icons/notebooklm-google-com.svg",
+    "notion-so": "icons/notion-so.ico",
+    "officexiong-com": "icons/officexiong-com.svg",
+    "ollama-com": "icons/ollama-com.png",
+    "openclaw-ai": "icons/openclaw-ai.svg",
+    "openclaw101-dev": "icons/openclaw101-dev.svg",
+    "openrouter-ai": "icons/openrouter-ai.ico",
+    "owasp-zap": "icons/owasp-zap.ico",
+    "owasp": "icons/owasp.png",
+    "perplexity-ai": "icons/perplexity-ai.ico",
+    "photoroom-com": "icons/photoroom-com.ico",
+    "platform-openai-com": "icons/platform-openai-com.png",
+    "playwright": "icons/playwright.ico",
+    "poe-com": "icons/poe-com.ico",
+    "pollo-ai": "icons/pollo-ai.ico",
+    "postman": "icons/postman.ico",
+    "powerbi-microsoft-com": "icons/powerbi-microsoft-com.svg",
+    "promptbase-com": "icons/promptbase-com.png",
+    "promptfoo-dev": "icons/promptfoo-dev.ico",
+    "promptgenius-ai": "icons/promptgenius-ai.svg",
+    "promptingguide-ai": "icons/promptingguide-ai.svg",
+    "promptomania-com": "icons/promptomania-com.svg",
+    "promptvine-com": "icons/promptvine-com.svg",
+    "qinyan-com": "icons/qinyan-com.svg",
+    "quantumexplore-com": "icons/quantumexplore-com.svg",
+    "rapidminer-com": "icons/rapidminer-com.png",
+    "reddit-com": "icons/reddit-com.png",
+    "robotframework-org": "icons/robotframework-org.ico",
+    "rubriq-com": "icons/rubriq-com.ico",
+    "runninghub-com": "icons/runninghub-com.svg",
+    "runwayml-com": "icons/runwayml-com.png",
+    "selenium-dev": "icons/selenium-dev.png",
+    "selenium-ide-ai": "icons/selenium-ide-ai.png",
+    "selenium": "icons/selenium.png",
+    "sheyan-com": "icons/sheyan-com.ico",
+    "shuwoom-com": "icons/shuwoom-com.jpg",
+    "situsi-ai": "icons/situsi-ai.svg",
+    "softwaretestinghelp-com": "icons/softwaretestinghelp-com.png",
+    "soundview-com": "icons/soundview-com.png",
+    "speedai-com": "icons/speedai-com.svg",
+    "stackoverflow-com": "icons/stackoverflow-com.ico",
+    "synthesia-io": "icons/synthesia-io.png",
+    "testautomationu-applitools-com": "icons/testautomationu-applitools-com.png",
+    "testcontainers-com": "icons/testcontainers-com.ico",
+    "testgpt": "icons/testgpt.svg",
+    "testimonio": "icons/testimonio.svg",
+    "testlink": "icons/testlink.png",
+    "tongyi-aliyun-com": "icons/tongyi-aliyun-com.svg",
+    "tongyi-com": "icons/tongyi-com.svg",
+    "trae-ai": "icons/trae-ai.png",
+    "v0-dev": "icons/v0-dev.png",
+    "vidu-ai": "icons/vidu-ai.ico",
+    "visualfactory-ai": "icons/visualfactory-ai.png",
+    "vitejs-dev": "icons/vitejs-dev.svg",
+    "wannengxiaoin-com": "icons/wannengxiaoin-com.svg",
+    "wawaxiezuo-com": "icons/wawaxiezuo-com.svg",
+    "wenduduo-com": "icons/wenduduo-com.svg",
+    "wukong-com": "icons/wukong-com.ico",
+    "wuli-ai": "icons/wuli-ai.svg",
+    "wuxiang-com": "icons/wuxiang-com.jpg",
+    "xfyun-cn": "icons/xfyun-cn.svg",
+    "xianchou-ai": "icons/xianchou-ai.svg",
+    "xiaoyuai-com": "icons/xiaoyuai-com.ico",
+    "xinhua-miaobi-com": "icons/xinhua-miaobi-com.svg",
+    "yiyan-baidu-com": "icons/yiyan-baidu-com.png",
+    "youmind-ai": "icons/youmind-ai.ico",
+    "youware-ai": "icons/youware-ai.png",
+    "youyan-com": "icons/youyan-com.svg",
+    "yunmutongsheng-com": "icons/yunmutongsheng-com.svg",
+    "zaoci-com": "icons/zaoci-com.svg",
+    "zaodian-ai": "icons/zaodian-ai.svg"
   }
 };

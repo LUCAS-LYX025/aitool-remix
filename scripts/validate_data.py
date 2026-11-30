@@ -1,0 +1,142 @@
+"""Validate the navigation data contract.
+
+Run directly for a human-readable report, or import `validate()` from tests.
+
+    python3 scripts/validate_data.py
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from datetime import datetime, timedelta, timezone
+from pathlib import Path
+from urllib.parse import urlparse
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_JSON = ROOT / "data.json"
+DATA_JS = ROOT / "data.js"
+
+ITEM_KEYS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
+CATEGORY_MAP = {
+    "aiTools": "aiCategories",
+    "testTools": "testCategories",
+    "openClaw": "openClawCategories",
+}
+COMPARE_FIELDS = ("price", "openSource", "api", "chinese", "scenarios")
+
+
+def _parse_event_time(raw: str) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat((raw or "").replace("Z", "+00:00"))
+    except Exception:
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone(timedelta(hours=8)))
+    return dt.astimezone(timezone.utc)
+
+
+def load_data(path: Path | None = None) -> dict:
+    return json.loads((path or DATA_JSON).read_text(encoding="utf-8"))
+
+
+def load_static_data(path: Path | None = None) -> dict:
+    text = (path or DATA_JS).read_text(encoding="utf-8")
+    text = re.sub(r"^\s*window\.APP_DATA\s*=\s*", "", text.strip()).rstrip(";").strip()
+    return json.loads(text)
+
+
+def validate(data: dict, static: dict | None = None, now: datetime | None = None) -> list[str]:
+    """Return a list of contract violations (empty list == healthy)."""
+    errors: list[str] = []
+    now = now or datetime.now(timezone.utc)
+
+    for key in ITEM_KEYS:
+        items = data.get(key, [])
+        if not isinstance(items, list) or not items:
+            errors.append(f"{key}: missing or empty")
+            continue
+        seen: set[str] = set()
+        for i, item in enumerate(items):
+            where = f"{key}[{i}]"
+            name = str(item.get("name") or where)
+            ident = str(item.get("id") or "")
+            if not ident:
+                errors.append(f"{where}: missing id")
+            elif ident in seen:
+                errors.append(f"{where}: duplicate id {ident!r}")
+            seen.add(ident)
+            for field in ("name", "url", "description"):
+                if not str(item.get(field) or "").strip():
+                    errors.append(f"{where} ({name}): missing {field}")
+            url = str(item.get("url") or "")
+            parsed = urlparse(url)
+            if parsed.scheme not in {"http", "https"} or not parsed.netloc:
+                errors.append(f"{where} ({name}): url must be http(s), got {url!r}")
+            tags = item.get("tags")
+            if not isinstance(tags, list) or not 3 <= len(tags) <= 6:
+                errors.append(f"{where} ({name}): tags should be 3-6, got {len(tags) if isinstance(tags, list) else tags!r}")
+            compare = item.get("compare")
+            if not isinstance(compare, dict):
+                errors.append(f"{where} ({name}): missing compare")
+            else:
+                missing = [f for f in COMPARE_FIELDS if f not in compare]
+                if missing:
+                    errors.append(f"{where} ({name}): compare missing {missing}")
+                if not isinstance(compare.get("scenarios"), list) or not compare.get("scenarios"):
+                    errors.append(f"{where} ({name}): compare.scenarios must be a non-empty list")
+            cat_key = CATEGORY_MAP.get(key)
+            if cat_key:
+                allowed = set(data.get(cat_key, []))
+                if item.get("category") not in allowed:
+                    errors.append(f"{where} ({name}): category {item.get('category')!r} not in {cat_key}")
+
+    for cat_key in CATEGORY_MAP.values():
+        cats = data.get(cat_key, [])
+        if not isinstance(cats, list) or not cats:
+            errors.append(f"{cat_key}: missing or empty")
+
+    tabs = data.get("tabs", [])
+    if not tabs or len(set(tabs)) != len(tabs):
+        errors.append("tabs: missing or duplicated")
+
+    for i, ev in enumerate(data.get("aiUpcomingEvents", [])):
+        raw = str(ev.get("target_at") or "")
+        dt = _parse_event_time(raw)
+        if dt is None:
+            errors.append(f"aiUpcomingEvents[{i}]: invalid target_at {raw!r}")
+        elif dt < now:
+            errors.append(f"aiUpcomingEvents[{i}] ({ev.get('title')}): target_at {raw} is in the past")
+        if not str(ev.get("title") or "").strip():
+            errors.append(f"aiUpcomingEvents[{i}]: missing title")
+
+    if static is not None:
+        for key in ITEM_KEYS:
+            src = data.get(key, [])
+            dst = static.get(key, [])
+            src_ids = [str(x.get("id")) for x in src]
+            dst_ids = [str(x.get("id")) for x in dst]
+            if src_ids != dst_ids:
+                errors.append(f"data.js out of sync for {key}: {len(src_ids)} vs {len(dst_ids)} ids")
+
+    return errors
+
+
+def main() -> int:
+    errors = validate(load_data(), load_static_data())
+    if errors:
+        print(f"FAILED: {len(errors)} contract violation(s):")
+        for e in errors:
+            print("  -", e)
+        return 1
+    data = load_data()
+    total = sum(len(data[k]) for k in ITEM_KEYS)
+    covered = sum(1 for k in ITEM_KEYS for x in data[k] if x.get("compare"))
+    print(f"OK: {total} entries, compare coverage {covered}/{total}, "
+          f"{len(data.get('aiUpcomingEvents', []))} upcoming events, data.js in sync.")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
