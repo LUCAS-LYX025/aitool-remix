@@ -1,11 +1,11 @@
 # aitool-remix
 
-> 把散落在收藏夹里的 277 个 AI / 测试工具收进一个页面：带用途说明、能按分类筛、能关键词搜、还能横向对比。
+> 把散落在收藏夹里的 297 个 AI / 测试工具收进一个页面：带用途说明、能按分类筛、能关键词搜、还能横向对比。
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white">
-  <img alt="entries" src="https://img.shields.io/badge/entries-277-4CAF50">
+  <img alt="entries" src="https://img.shields.io/badge/entries-297-4CAF50">
   <img alt="icons" src="https://img.shields.io/badge/local%20icons-158-blue">
 </p>
 
@@ -28,14 +28,14 @@ AI 工具更新太快，问题从来不是「找不到工具」，而是：
 
 | 栏目 | 条目 | 分类数 | 说明 |
 | --- | --- | --- | --- |
-| AI 工具 | 159 | 14 | 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / 效率 / 安全合规 / 开发 / 设计 |
+| AI 工具 | 179 | 13 | 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / 效率 / 安全合规 / 开发 / 设计 |
 | 软件测试工具 | 37 | 6 | 接口自动化 / 性能 / 安全 / 缺陷用例管理 / 移动端 / AI 测试 |
 | Prompt | 23 | — | Prompt 工程与提示词资源 |
 | OpenClaw | 17 | 4 | 官方权威 / 中文精选 / 技能开发 / 英文进阶 |
 | Skill | 15 | — | 另含 2 组按 Star 排序的热点汇总 |
 | MCP | 13 | — | Model Context Protocol 生态 |
 | 软件测试学习网站 | 13 | — | 学习与社区站点 |
-| **合计** | **277** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
+| **合计** | **297** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
 
 另外两个动态栏目：
 
@@ -191,9 +191,11 @@ python3 -m http.server 8080
 python3 scripts/build_static_data.py          # 重新生成 data.js
 python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI 用）
 python3 scripts/validate_data.py              # 校验数据契约与倒计时时效
+python3 scripts/check_links.py                # 外链存活巡检（收录新条目后跑一遍）
+python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本地图标
 ```
 
-`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3\~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、倒计时事件未过期、`data.js` 与 `data.json` 条目一致。
+`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3\~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、**分类不允许为空**、倒计时事件未过期、`data.js` 与 `data.json` 条目一致。收录新工具的完整流程：改 `data.json` → 跑 `fetch_icons.py` 补图标 → 跑 `check_links.py` 验链接 → `build_static_data.py` 重生成 → `validate_data.py` 收尾。
 
 ### 加图标
 
@@ -250,6 +252,8 @@ aitool-remix/
 │   └── name_overrides.json     # 名称 → 图标文件名映射（156 条）
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
+│   ├── fetch_icons.py          # 为缺图标的条目抓取本地图标（icon.horse）
+│   ├── check_links.py          # 外链存活并发巡检
 │   └── validate_data.py       # 数据契约 + 倒计时时效校验
 ├── tests/
 │   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）

@@ -96,6 +96,14 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
         cats = data.get(cat_key, [])
         if not isinstance(cats, list) or not cats:
             errors.append(f"{cat_key}: missing or empty")
+            continue
+        # A category nobody belongs to renders a dead filter option that only
+        # ever shows "没有匹配项" (issue #16) — keep the selector healthy.
+        section = next(k for k, v in CATEGORY_MAP.items() if v == cat_key)
+        used = {str(x.get("category")) for x in data.get(section, [])}
+        empty = [c for c in cats if str(c) not in used]
+        if empty:
+            errors.append(f"{cat_key}: categories with no entries: {empty}")
 
     tabs = data.get("tabs", [])
     if not tabs or len(set(tabs)) != len(tabs):

@@ -334,6 +334,39 @@ def test_switching_section_clears_keyword(offline_app):
     assert _ss(at, "search") == ""
 
 
+def test_tool_card_columns_are_block_wrapped(offline_app):
+    """Every tool-card column must start with a block-level <div> (#19).
+
+    st.markdown routes HTML through markdown-it: a column starting with an
+    inline <a> gets split into an empty <p><a></a></p> plus unwrapped content,
+    which breaks the link on the FIRST card of every column.
+    """
+    at = _app(offline_app / "app.py")
+    at.run()
+    at.radio[0].set_value("AI工具")
+    at.run()
+
+    assert not at.exception, [str(e.value) for e in at.exception]
+    # NB: match the HTML attribute, not the CSS selector ".card-link" which
+    # also appears inside <style> blocks.
+    card_blocks = [m for m in at.markdown if "class='card-link'" in str(m.value)]
+    assert card_blocks, "tool card columns must render"
+    for m in card_blocks:
+        assert str(m.value).startswith("<div class='card-col'>"), (
+            "column HTML must be wrapped in a block-level div or markdown-it "
+            "breaks the first card's link"
+        )
+
+
+def test_ai_tools_data_grew_with_2026_tools(offline_app, data):
+    """Agent/coding categories must carry the 2026 mainstream tools (#18)."""
+    tools = {t["name"] for t in data["aiTools"]}
+    for required in ("Manus", "Claude Code", "OpenAI Codex", "Suno", "Grok", "Gamma", "Dify"):
+        assert required in tools, f"{required} missing from aiTools"
+    agents = [t for t in data["aiTools"] if t["category"] == "智能体"]
+    assert len(agents) >= 10, "智能体 category should no longer be a stub"
+
+
 def test_news_tab_renders_filters_and_auto_refresh_fragment(offline_app):
     """News tab must render its filter widgets inside the fragment body (#10/#11)."""
     at = _app(offline_app / "app.py")

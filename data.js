@@ -930,7 +930,7 @@ window.APP_DATA = {
     {
       "id": "122",
       "name": "360智图",
-      "url": "https://www.360.com/zhitu",
+      "url": "https://pic.360.com",
       "description": "360推出的AI绘画工具，图像生成",
       "category": "AI图像",
       "tags": [
@@ -952,9 +952,9 @@ window.APP_DATA = {
     },
     {
       "id": "16",
-      "name": "Runway Gen-2",
+      "name": "Runway",
       "url": "https://runwayml.com",
-      "description": "AI视频生成工具，支持文本生视频、图像转视频、风格迁移，适合短视频创作",
+      "description": "AI视频生成头部工具，当前主线 Gen-4.5，支持文生视频、图生视频与风格迁移，适合影视级短视频创作",
       "category": "AI视频",
       "tags": [
         "视频生成",
@@ -1459,7 +1459,7 @@ window.APP_DATA = {
     {
       "id": "141",
       "name": "腾讯混元AI视频",
-      "url": "https://www.tencent.com/hunyuan",
+      "url": "https://aivideo.hunyuan.tencent.com",
       "description": "腾讯推出的AI视频生成工具",
       "category": "AI视频",
       "tags": [
@@ -2014,7 +2014,7 @@ window.APP_DATA = {
     {
       "id": "85",
       "name": "YouMind",
-      "url": "https://www.youmind.ai",
+      "url": "https://www.youmind.com",
       "description": "提升创作效率的AI写作工具",
       "category": "AI写作",
       "tags": [
@@ -3027,7 +3027,7 @@ window.APP_DATA = {
     {
       "id": "152",
       "name": "iSlide AIPPT",
-      "url": "https://www.islide.cc/ai",
+      "url": "https://www.islide.cc",
       "description": "iSlide AI PPT生成工具，专业演示文稿",
       "category": "效率工具",
       "tags": [
@@ -3165,8 +3165,8 @@ window.APP_DATA = {
     {
       "id": "56",
       "name": "Deepfake Detection",
-      "url": "https://www.microsoft.com/en-us/ai/ai-for-good/deepfake-detection",
-      "description": "深度伪造检测工具，支持识别AI生成的人脸、视频，适合媒体、金融等行业",
+      "url": "https://www.deepfakedetector.ai",
+      "description": "深度伪造检测工具，对可疑音视频给出AI生成概率与判断，适合媒体、金融等行业",
       "category": "安全合规",
       "tags": [
         "安全检测",
@@ -3694,6 +3694,453 @@ window.APP_DATA = {
           "多模型对话",
           "机器人市场",
           "模型体验"
+        ]
+      }
+    },
+    {
+      "id": "201",
+      "name": "Manus",
+      "url": "https://manus.im",
+      "description": "通用 AI 智能体，一条指令自动规划、浏览网页并执行任务，直接交付报告、PPT、网页等成品",
+      "category": "智能体",
+      "tags": [
+        "智能体",
+        "任务执行",
+        "自动化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "任务交付",
+          "研究报告",
+          "演示文稿"
+        ]
+      }
+    },
+    {
+      "id": "202",
+      "name": "Claude Code",
+      "url": "https://claude.com/claude-code",
+      "description": "Anthropic 官方终端编程智能体，在项目里读写文件、跑命令、改代码，也支持 Agent SDK 自建智能体",
+      "category": "智能体",
+      "tags": [
+        "编程",
+        "智能体",
+        "终端"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "代码重构",
+          "工程任务",
+          "智能体开发"
+        ]
+      }
+    },
+    {
+      "id": "203",
+      "name": "OpenAI Codex",
+      "url": "https://openai.com/codex",
+      "description": "OpenAI 官方编程智能体，可并行处理工程工单、代码评审与重构，深度集成 ChatGPT 生态",
+      "category": "智能体",
+      "tags": [
+        "编程",
+        "智能体",
+        "代码评审"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "代码生成",
+          "工单处理",
+          "代码评审"
+        ]
+      }
+    },
+    {
+      "id": "204",
+      "name": "Devin",
+      "url": "https://devin.ai",
+      "description": "云端软件工程智能体，擅长接手边界清晰的工程任务，自动写代码、跑测试并提交 PR",
+      "category": "智能体",
+      "tags": [
+        "智能体",
+        "编程",
+        "云端"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "工程工单",
+          "自动化开发"
+        ]
+      }
+    },
+    {
+      "id": "205",
+      "name": "Google Antigravity",
+      "url": "https://antigravity.google",
+      "description": "Google 推出的智能体开发平台，可并行运行多个智能体协作完成任务",
+      "category": "智能体",
+      "tags": [
+        "智能体",
+        "多智能体",
+        "Google"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "并行任务",
+          "智能体编排"
+        ]
+      }
+    },
+    {
+      "id": "206",
+      "name": "n8n",
+      "url": "https://n8n.io",
+      "description": "开源工作流自动化平台，内置 AI Agent 节点，可自托管，把大模型接入业务流程",
+      "category": "智能体",
+      "tags": [
+        "自动化",
+        "工作流",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "流程自动化",
+          "AI 工作流",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "207",
+      "name": "扣子 Coze",
+      "url": "https://www.coze.cn",
+      "description": "字节跳动推出的智能体开发平台，可视化编排 Bot、插件与知识库，可一键发布到多端",
+      "category": "智能体",
+      "tags": [
+        "智能体",
+        "Bot 开发",
+        "字节"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "Bot 搭建",
+          "知识库问答",
+          "多端发布"
+        ]
+      }
+    },
+    {
+      "id": "208",
+      "name": "Dify",
+      "url": "https://dify.ai",
+      "description": "开源 LLM 应用开发平台，可视化编排 RAG、工作流与智能体，支持私有化部署",
+      "category": "智能体",
+      "tags": [
+        "LLM 应用",
+        "RAG",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "RAG 应用",
+          "工作流",
+          "私有化部署"
+        ]
+      }
+    },
+    {
+      "id": "209",
+      "name": "Lovable",
+      "url": "https://lovable.dev",
+      "description": "对话式全栈应用生成平台，描述需求即可生成可部署的 Web 应用并持续迭代",
+      "category": "AI编程",
+      "tags": [
+        "应用生成",
+        "全栈",
+        "对话开发"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Web 应用",
+          "快速原型"
+        ]
+      }
+    },
+    {
+      "id": "210",
+      "name": "Bolt.new",
+      "url": "https://bolt.new",
+      "description": "浏览器内的 AI 全栈开发环境，对话生成应用后可直接在线运行与部署",
+      "category": "AI编程",
+      "tags": [
+        "应用生成",
+        "全栈",
+        "浏览器"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "原型开发",
+          "在线部署"
+        ]
+      }
+    },
+    {
+      "id": "211",
+      "name": "Cline",
+      "url": "https://cline.bot",
+      "description": "开源 VS Code 编程智能体插件，可接入任意模型，在编辑器内自动完成多步编码任务",
+      "category": "AI编程",
+      "tags": [
+        "编程",
+        "VS Code",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "编辑器内编码",
+          "多步任务"
+        ]
+      }
+    },
+    {
+      "id": "212",
+      "name": "Windsurf",
+      "url": "https://windsurf.com",
+      "description": "AI 原生 IDE，提供代码库级理解与智能体编程能力，主打流畅的人机协作体验",
+      "category": "AI编程",
+      "tags": [
+        "IDE",
+        "编程",
+        "智能体"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "代码补全",
+          "工程理解"
+        ]
+      }
+    },
+    {
+      "id": "213",
+      "name": "Replit",
+      "url": "https://replit.com",
+      "description": "在线开发与部署平台，内置 Replit Agent 可从一句话生成完整应用并一键上线",
+      "category": "AI编程",
+      "tags": [
+        "在线 IDE",
+        "应用生成",
+        "部署"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "在线开发",
+          "应用部署"
+        ]
+      }
+    },
+    {
+      "id": "214",
+      "name": "Suno",
+      "url": "https://suno.com",
+      "description": "头部 AI 音乐生成工具，输入歌词或描述即可生成带人声的完整歌曲，支持多种风格",
+      "category": "AI语音",
+      "tags": [
+        "音乐生成",
+        "AI",
+        "创作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "歌曲创作",
+          "配乐"
+        ]
+      }
+    },
+    {
+      "id": "215",
+      "name": "Udio",
+      "url": "https://www.udio.com",
+      "description": "AI 音乐生成平台，支持文本生成高质量歌曲、音频延长与风格控制",
+      "category": "AI语音",
+      "tags": [
+        "音乐生成",
+        "AI",
+        "创作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "歌曲创作",
+          "音频生成"
+        ]
+      }
+    },
+    {
+      "id": "216",
+      "name": "Grok",
+      "url": "https://grok.com",
+      "description": "xAI 推出的 AI 助手，深度集成 X（Twitter）实时信息，图片生成与对话风格开放大胆",
+      "category": "AI工具",
+      "tags": [
+        "对话",
+        "实时信息",
+        "xAI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "实时问答",
+          "图片生成"
+        ]
+      }
+    },
+    {
+      "id": "217",
+      "name": "腾讯元宝",
+      "url": "https://yuanbao.tencent.com",
+      "description": "腾讯推出的 AI 助手，混元大模型驱动，支持深度搜索、文档解析与智能体市场",
+      "category": "AI工具",
+      "tags": [
+        "对话",
+        "国产",
+        "腾讯"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "日常问答",
+          "文档解析",
+          "深度搜索"
+        ]
+      }
+    },
+    {
+      "id": "218",
+      "name": "智谱清言",
+      "url": "https://chatglm.cn",
+      "description": "智谱 AI 推出的对话助手，GLM 大模型驱动，支持长文档解读、数据分析与智能体",
+      "category": "AI工具",
+      "tags": [
+        "对话",
+        "国产",
+        "GLM"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "长文档解读",
+          "数据分析"
+        ]
+      }
+    },
+    {
+      "id": "219",
+      "name": "Gamma",
+      "url": "https://gamma.app",
+      "description": "AI 演示文稿工具，从一句话大纲生成设计精良的 PPT/网页，支持主题与品牌定制",
+      "category": "效率工具",
+      "tags": [
+        "PPT",
+        "演示",
+        "设计"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "PPT 生成",
+          "网页制作"
+        ]
+      }
+    },
+    {
+      "id": "220",
+      "name": "FLUX",
+      "url": "https://blackforestlabs.ai",
+      "description": "Black Forest Labs 的开源图像生成模型家族，文生图质量与文字渲染能力处于第一梯队",
+      "category": "AI图像",
+      "tags": [
+        "图像生成",
+        "开源",
+        "模型"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "文生图",
+          "模型 API"
         ]
       }
     }
@@ -6538,8 +6985,7 @@ window.APP_DATA = {
     "效率工具",
     "安全合规",
     "开发工具",
-    "设计工具",
-    "其他"
+    "设计工具"
   ],
   "testCategories": [
     "接口/自动化测试工具",
@@ -6745,90 +7191,172 @@ window.APP_DATA = {
     "Test Automation University": "icons/testautomationu-applitools-com.png",
     "Software Testing Help": "icons/softwaretestinghelp-com.png",
     "Guru99（Software Testing）": "icons/guru99-com.png",
-    "Selenium 官方文档": "icons/selenium-dev.png"
+    "Selenium 官方文档": "icons/selenium-dev.png",
+    "ChatGPT": "icons/chatgpt-com.png",
+    "OpenAI Codex": "icons/chatgpt-com.png",
+    "Sora": "icons/sora-com.png",
+    "DALL·E 3": "icons/labs-openai-com.png",
+    "Whisper": "icons/github-com.png",
+    "ChatDOC": "icons/chatdoc-com.png",
+    "Make": "icons/make-com.png",
+    "Flowith": "icons/flowith-net.png",
+    "飞书智能助手": "icons/feishu-cn.png",
+    "响指HaiSnap": "icons/haisnap-com.png",
+    "笔目鱼": "icons/bimuyuai-com.png",
+    "维普科创助手": "icons/kcs-cqvip-com.png",
+    "墨问": "icons/mowen-com.png",
+    "阿里云DataWorks AI": "icons/dataworks-aliyun-com.png"
   },
   "iconByStem": {
     "360-com": "icons/360-com.ico",
+    "42plugin-com": "icons/42plugin-com.png",
     "51testing": "icons/51testing.png",
     "66ai-com": "icons/66ai-com.svg",
     "abei-ai": "icons/abei-ai.svg",
     "ai-google-dev": "icons/ai-google-dev.png",
     "ai-meta-com": "icons/ai-meta-com.ico",
+    "aigaitushenqi-com": "icons/aigaitushenqi-com.png",
+    "aippt-com": "icons/aippt-com.png",
+    "airtest-netease-com": "icons/airtest-netease-com.png",
     "aishort-top": "icons/aishort-top.ico",
+    "aitmpl-com": "icons/aitmpl-com.png",
+    "aivideo-hunyuan-tencent-com": "icons/aivideo-hunyuan-tencent-com.png",
     "allurereport-org": "icons/allurereport-org.ico",
+    "anthropic-com": "icons/anthropic-com.png",
+    "antigravity-google": "icons/antigravity-google.png",
     "appium": "icons/appium.png",
+    "applitools-com": "icons/applitools-com.png",
+    "atlassian-com": "icons/atlassian-com.png",
     "atx-airtest": "icons/atx-airtest.ico",
     "bairimeng-com": "icons/bairimeng-com.svg",
     "bilingai-com": "icons/bilingai-com.svg",
+    "bimuyuai-com": "icons/bimuyuai-com.png",
+    "blackforestlabs-ai": "icons/blackforestlabs-ai.png",
+    "bolt-new": "icons/bolt-new.png",
     "bosiappt-com": "icons/bosiappt-com.svg",
     "burp-suite": "icons/burp-suite.ico",
+    "cailiaoxing-com": "icons/cailiaoxing-com.png",
     "chanjing-com": "icons/chanjing-com.ico",
     "charles": "icons/charles.png",
+    "charlesproxy-com": "icons/charlesproxy-com.png",
+    "chatdoc-com": "icons/chatdoc-com.png",
+    "chatglm-cn": "icons/chatglm-cn.png",
+    "chatgpt-com": "icons/chatgpt-com.png",
     "civitai-com": "icons/civitai-com.ico",
+    "claude-com": "icons/claude-com.png",
     "claudemarketplaces-com": "icons/claudemarketplaces-com.png",
+    "cline-bot": "icons/cline-bot.png",
+    "cloud-tencent-com": "icons/cloud-tencent-com.png",
     "code-claude-com": "icons/code-claude-com.png",
     "code-lingti-com": "icons/code-lingti-com.svg",
+    "code-visualstudio-com": "icons/code-visualstudio-com.png",
     "cookbook-openai-com": "icons/cookbook-openai-com.png",
+    "copilot-microsoft-com": "icons/copilot-microsoft-com.png",
+    "coze-cn": "icons/coze-cn.png",
+    "csdn-net": "icons/csdn-net.png",
+    "cursor-com": "icons/cursor-com.png",
     "cursor-directory": "icons/cursor-directory.png",
     "cypress-io": "icons/cypress-io.png",
     "datacamp-com": "icons/datacamp-com.png",
+    "dataworks-aliyun-com": "icons/dataworks-aliyun-com.png",
+    "deepfakedetector-ai": "icons/deepfakedetector-ai.png",
+    "deepseek-com": "icons/deepseek-com.png",
     "descript-com": "icons/descript-com.ico",
+    "design-meitu-com": "icons/design-meitu-com.png",
+    "developer-android-com": "icons/developer-android-com.png",
+    "devin-ai": "icons/devin-ai.png",
+    "dify-ai": "icons/dify-ai.png",
+    "dingtalk-com": "icons/dingtalk-com.png",
     "docs-anthropic-com": "icons/docs-anthropic-com.png",
     "docs-openclaw-ai": "icons/docs-openclaw-ai.svg",
     "doubao-com": "icons/doubao-com.png",
     "duiyou-com": "icons/duiyou-com.svg",
+    "elevenlabs-io": "icons/elevenlabs-io.png",
+    "excalidraw-com": "icons/excalidraw-com.png",
     "fal-ai": "icons/fal-ai.png",
+    "feelfish-com": "icons/feelfish-com.png",
+    "feishu-cn": "icons/feishu-cn.png",
     "figma-com": "icons/figma-com.ico",
+    "flowgpt-com": "icons/flowgpt-com.png",
+    "flowith-net": "icons/flowith-net.png",
+    "gamma-app": "icons/gamma-app.png",
+    "gaoding-com": "icons/gaoding-com.png",
     "gaoyiai-com": "icons/gaoyiai-com.svg",
     "gatling": "icons/gatling.png",
     "gemini-google-com": "icons/gemini-google-com.png",
     "getdraft-ai": "icons/getdraft-ai.png",
     "github-com": "icons/github-com.png",
+    "glama-ai": "icons/glama-ai.png",
+    "grok-com": "icons/grok-com.png",
     "guangsuxiezuo-com": "icons/guangsuxiezuo-com.svg",
     "guru99-com": "icons/guru99-com.png",
+    "hackernoon-com": "icons/hackernoon-com.png",
     "hailuo-com": "icons/hailuo-com.svg",
+    "haisnap-com": "icons/haisnap-com.png",
     "heygen-com": "icons/heygen-com.ico",
     "higgsfield-com": "icons/higgsfield-com.ico",
     "holtchas-github-io": "icons/holtchas-github-io.svg",
     "httprunner": "icons/httprunner.ico",
+    "huasheng-ai": "icons/huasheng-ai.png",
     "huggingface-co": "icons/huggingface-co.ico",
     "huiwa-ai": "icons/huiwa-ai.svg",
     "iflyrec-com": "icons/iflyrec-com.svg",
     "infoq": "icons/infoq.png",
+    "insmind-com": "icons/insmind-com.png",
+    "islide-cc": "icons/islide-cc.png",
     "jimeng-ai": "icons/jimeng-ai.svg",
+    "jmeter-apache-org": "icons/jmeter-apache-org.png",
     "jmeter": "icons/jmeter.png",
     "joypix-com": "icons/joypix-com.svg",
+    "juejin-cn": "icons/juejin-cn.png",
     "k6-io": "icons/k6-io.png",
     "kapippt-com": "icons/kapippt-com.svg",
     "karatelabs-io": "icons/karatelabs-io.png",
+    "kcs-cqvip-com": "icons/kcs-cqvip-com.png",
     "keevx-com": "icons/keevx-com.ico",
     "keling-ai": "icons/keling-ai.svg",
+    "kimi-moonshot-cn": "icons/kimi-moonshot-cn.png",
     "kira-ai": "icons/kira-ai.ico",
     "kouzippt-com": "icons/kouzippt-com.svg",
     "krea-ai": "icons/krea-ai.png",
     "krisp-ai": "icons/krisp-ai.png",
+    "labs-openai-com": "icons/labs-openai-com.png",
     "langchain-com": "icons/langchain-com.png",
+    "learnprompting-org": "icons/learnprompting-org.png",
     "lexica-art": "icons/lexica-art.ico",
+    "liblib-ai": "icons/liblib-ai.png",
+    "lmstudio-ai": "icons/lmstudio-ai.png",
+    "locust-io": "icons/locust-io.png",
     "locust": "icons/locust.png",
     "loomi-ai": "icons/loomi-ai.svg",
+    "lovable-dev": "icons/lovable-dev.png",
     "lumalabs-ai": "icons/lumalabs-ai.ico",
     "lumi-ai": "icons/lumi-ai.svg",
     "luobiai-com": "icons/luobiai-com.svg",
+    "make-com": "icons/make-com.png",
+    "manus-im": "icons/manus-im.png",
     "maomaochong-com": "icons/maomaochong-com.svg",
     "mcp-run": "icons/mcp-run.png",
+    "mcp-so": "icons/mcp-so.png",
     "mcpzone-org": "icons/mcpzone-org.svg",
+    "mendeley-com": "icons/mendeley-com.png",
     "mengdong-com": "icons/mengdong-com.ico",
     "metalaw-ai": "icons/metalaw-ai.svg",
+    "metaso-cn": "icons/metaso-cn.png",
     "miaoda-ai": "icons/miaoda-ai.svg",
     "miaohua-ai": "icons/miaohua-ai.png",
     "miaohuaai-com": "icons/miaohuaai-com.svg",
     "miaohuiai-com": "icons/miaohuiai-com.svg",
     "midjourney-com": "icons/midjourney-com.png",
     "ministryoftesting-com": "icons/ministryoftesting-com.ico",
+    "mochiani-com": "icons/mochiani-com.png",
     "modelcontextprotocol-io": "icons/modelcontextprotocol-io.svg",
     "mofaxingyun-com": "icons/mofaxingyun-com.svg",
     "monkeycode-ai": "icons/monkeycode-ai.svg",
     "monkeyrunner": "icons/monkeyrunner.png",
+    "mowen-com": "icons/mowen-com.png",
+    "music-163-com": "icons/music-163-com.png",
+    "n8n-io": "icons/n8n-io.png",
     "nessus": "icons/nessus.png",
     "nextcut-ai": "icons/nextcut-ai.png",
     "notebooklm-google-com": "icons/notebooklm-google-com.svg",
@@ -6838,26 +7366,40 @@ window.APP_DATA = {
     "openclaw-ai": "icons/openclaw-ai.svg",
     "openclaw101-dev": "icons/openclaw101-dev.svg",
     "openrouter-ai": "icons/openrouter-ai.ico",
+    "owasp-org": "icons/owasp-org.png",
     "owasp-zap": "icons/owasp-zap.ico",
     "owasp": "icons/owasp.png",
+    "paperpal-com": "icons/paperpal-com.png",
     "perplexity-ai": "icons/perplexity-ai.ico",
     "photoroom-com": "icons/photoroom-com.ico",
     "platform-openai-com": "icons/platform-openai-com.png",
+    "playwright-dev": "icons/playwright-dev.png",
     "playwright": "icons/playwright.ico",
     "poe-com": "icons/poe-com.ico",
     "pollo-ai": "icons/pollo-ai.ico",
+    "portswigger-net": "icons/portswigger-net.png",
+    "postman-com": "icons/postman-com.png",
     "postman": "icons/postman.ico",
     "powerbi-microsoft-com": "icons/powerbi-microsoft-com.svg",
     "promptbase-com": "icons/promptbase-com.png",
     "promptfoo-dev": "icons/promptfoo-dev.ico",
     "promptgenius-ai": "icons/promptgenius-ai.svg",
+    "prompthero-com": "icons/prompthero-com.png",
     "promptingguide-ai": "icons/promptingguide-ai.svg",
     "promptomania-com": "icons/promptomania-com.svg",
+    "promptperfect-jina-ai": "icons/promptperfect-jina-ai.png",
     "promptvine-com": "icons/promptvine-com.svg",
+    "publicprompts-art": "icons/publicprompts-art.png",
+    "qianbi-ai": "icons/qianbi-ai.png",
     "qinyan-com": "icons/qinyan-com.svg",
     "quantumexplore-com": "icons/quantumexplore-com.svg",
+    "quillbot-com": "icons/quillbot-com.png",
     "rapidminer-com": "icons/rapidminer-com.png",
+    "readpo-com": "icons/readpo-com.png",
     "reddit-com": "icons/reddit-com.png",
+    "redmine-org": "icons/redmine-org.png",
+    "replit-com": "icons/replit-com.png",
+    "ribbet-ai": "icons/ribbet-ai.png",
     "robotframework-org": "icons/robotframework-org.ico",
     "rubriq-com": "icons/rubriq-com.ico",
     "runninghub-com": "icons/runninghub-com.svg",
@@ -6868,26 +7410,43 @@ window.APP_DATA = {
     "sheyan-com": "icons/sheyan-com.ico",
     "shuwoom-com": "icons/shuwoom-com.jpg",
     "situsi-ai": "icons/situsi-ai.svg",
+    "skillsmp-com": "icons/skillsmp-com.png",
+    "smithery-ai": "icons/smithery-ai.png",
+    "snackprompt-com": "icons/snackprompt-com.png",
     "softwaretestinghelp-com": "icons/softwaretestinghelp-com.png",
+    "sora-com": "icons/sora-com.png",
     "soundview-com": "icons/soundview-com.png",
     "speedai-com": "icons/speedai-com.svg",
+    "stability-ai": "icons/stability-ai.png",
     "stackoverflow-com": "icons/stackoverflow-com.ico",
+    "suno-com": "icons/suno-com.png",
     "synthesia-io": "icons/synthesia-io.png",
+    "tableau-com": "icons/tableau-com.png",
+    "tabnine-com": "icons/tabnine-com.png",
+    "telerik-com": "icons/telerik-com.png",
     "testautomationu-applitools-com": "icons/testautomationu-applitools-com.png",
     "testcontainers-com": "icons/testcontainers-com.ico",
     "testgpt": "icons/testgpt.svg",
+    "testim-io": "icons/testim-io.png",
     "testimonio": "icons/testimonio.svg",
     "testlink": "icons/testlink.png",
     "tongyi-aliyun-com": "icons/tongyi-aliyun-com.svg",
     "tongyi-com": "icons/tongyi-com.svg",
     "trae-ai": "icons/trae-ai.png",
+    "turboscribe-ai": "icons/turboscribe-ai.png",
+    "udio-com": "icons/udio-com.png",
     "v0-dev": "icons/v0-dev.png",
+    "vercel-com": "icons/vercel-com.png",
     "vidu-ai": "icons/vidu-ai.ico",
     "visualfactory-ai": "icons/visualfactory-ai.png",
     "vitejs-dev": "icons/vitejs-dev.svg",
+    "vllm-ai": "icons/vllm-ai.png",
     "wannengxiaoin-com": "icons/wannengxiaoin-com.svg",
+    "wanxiang-com": "icons/wanxiang-com.png",
     "wawaxiezuo-com": "icons/wawaxiezuo-com.svg",
     "wenduduo-com": "icons/wenduduo-com.svg",
+    "whee-com": "icons/whee-com.png",
+    "windsurf-com": "icons/windsurf-com.png",
     "wukong-com": "icons/wukong-com.ico",
     "wuli-ai": "icons/wuli-ai.svg",
     "wuxiang-com": "icons/wuxiang-com.jpg",
@@ -6899,8 +7458,11 @@ window.APP_DATA = {
     "youmind-ai": "icons/youmind-ai.ico",
     "youware-ai": "icons/youware-ai.png",
     "youyan-com": "icons/youyan-com.svg",
+    "yuanbao-tencent-com": "icons/yuanbao-tencent-com.png",
     "yunmutongsheng-com": "icons/yunmutongsheng-com.svg",
     "zaoci-com": "icons/zaoci-com.svg",
-    "zaodian-ai": "icons/zaodian-ai.svg"
+    "zaodian-ai": "icons/zaodian-ai.svg",
+    "zapier-com": "icons/zapier-com.png",
+    "zaproxy-org": "icons/zaproxy-org.png"
   }
 };

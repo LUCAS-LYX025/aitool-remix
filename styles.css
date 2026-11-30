@@ -541,3 +541,10 @@ a.card:focus-visible {
     min-height: auto;
   }
 }
+
+/* Column wrapper for tool cards: a block-level container so st.markdown
+   passes the card HTML through as a raw HTML block (keeps the outer <a>
+   of every card intact). Layout-neutral by design. */
+.card-col {
+  display: block;
+}
