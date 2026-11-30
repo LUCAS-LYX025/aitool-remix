@@ -2887,7 +2887,12 @@ def render_tools(data: dict, tab: str) -> None:
     for idx, col in enumerate(cols):
         with col:
             if col_html[idx]:
-                st.markdown(col_html[idx], unsafe_allow_html=True)
+                # Wrap in a block-level <div>: st.markdown routes content through
+                # markdown-it, and a column that starts with an inline <a> gets
+                # split into an (empty) <p><a></a></p> plus unwrapped content,
+                # breaking the link on the FIRST card of every column (#19).
+                # A leading <div> makes markdown-it treat it as a raw HTML block.
+                st.markdown(f"<div class='card-col'>{col_html[idx]}</div>", unsafe_allow_html=True)
 
 
 def _reconcile_news_options(options: list[str], prev_seen: list[str] | None, current: list[str] | None):
@@ -3343,7 +3348,7 @@ def render_test_toolset_tab() -> None:
         "</article>"
         "</a>"
     )
-    st.markdown(card_html, unsafe_allow_html=True)
+    st.markdown(f"<div class='card-col'>{card_html}</div>", unsafe_allow_html=True)
 
 
 def main() -> None:
