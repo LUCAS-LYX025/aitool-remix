@@ -51,11 +51,16 @@ def offline_app(tmp_path_factory):
     cache.mkdir()
     now = int(time.time())
     event = {
+        "id": "ev_1",
         "title": "offline fixture",
         "link": "https://example.com/",
         "published_ts": now,
+        "timestamp": now,
         "tier": "A",
         "source": "offline",
+        "sources": ["offline"],
+        "source_line": "offline",
+        "regions": ["CN"],
         "summary": "offline",
         "heat_score": 100,
     }
@@ -153,6 +158,137 @@ def test_filter_items_matches_name_description_tags(app_module, data):
 
 
 # --------------------------------------------------------------------------- #
+# News tab (前线快报) regression tests
+# --------------------------------------------------------------------------- #
+PLAIN_RSS = """<?xml version="1.0"?><rss version="2.0"><channel><title>t</title>
+<item><title>First post</title><link>https://a.example/1</link><pubDate>Mon, 30 Nov 2026 06:00:00 GMT</pubDate></item>
+<item><title>Second post</title><link>https://a.example/2</link><pubDate>Mon, 30 Nov 2026 05:00:00 GMT</pubDate></item>
+</channel></rss>"""
+
+NS_RSS = """<?xml version="1.0"?><rss xmlns:dc="http://purl.org/dc/elements/1.1/" version="2.0">
+<channel><title>t</title>
+<item><title>First post</title><link>https://a.example/1</link><dc:date>2026-11-30T06:00:00Z</dc:date></item>
+<item><title>Second post</title><link>https://a.example/2</link><dc:date>2026-11-30T05:00:00Z</dc:date></item>
+</channel></rss>"""
+
+FEED = {"name": "Test源", "url": "https://example.com/rss.xml", "tier": "S", "weight": 700, "region": "CN"}
+
+
+def test_parse_feed_items_plain_rss_is_not_visited_twice(app_module, monkeypatch):
+    """findall('item') + findall('{*}item') used to duplicate every entry (#9)."""
+    monkeypatch.setattr(app_module, "_fetch_text", lambda url, timeout=6.0: PLAIN_RSS)
+    items = app_module._parse_feed_items(dict(FEED), max_items=10)
+    assert len(items) == 2, "each plain-RSS item must appear exactly once"
+    assert len({x["link"] for x in items}) == 2
+
+
+def test_parse_feed_items_namespaced_rss(app_module, monkeypatch):
+    monkeypatch.setattr(app_module, "_fetch_text", lambda url, timeout=6.0: NS_RSS)
+    items = app_module._parse_feed_items(dict(FEED), max_items=10)
+    assert len(items) == 2
+
+
+def test_parse_feed_items_dedupes_repeated_links(app_module, monkeypatch):
+    doubled = PLAIN_RSS.replace("</channel>", "</channel>")  # same feed parsed twice below
+    monkeypatch.setattr(app_module, "_fetch_text", lambda url, timeout=6.0: doubled)
+    first = app_module._parse_feed_items(dict(FEED), max_items=10)
+    assert len(first) == 2
+    # Same links arriving from a second pass must not accumulate (#9 hardening).
+    seen = {x["link"] for x in first}
+    second = app_module._parse_feed_items(dict(FEED), max_items=10)
+    assert {x["link"] for x in second} == seen
+
+
+def test_relative_news_time_future_is_unknown(app_module):
+    now = datetime.now(timezone.utc).timestamp()
+    assert app_module._relative_news_time(now + 8 * 3600) == "时间未知"
+    assert app_module._relative_news_time(now - 90) == "1 分钟前"
+    assert app_module._relative_news_time(0) == "时间未知"
+
+
+def test_build_news_events_clamps_future_timestamps(app_module):
+    now = datetime.now(timezone.utc).timestamp()
+    raw = {
+        "title": "future news", "link": "https://x/1", "summary": "s",
+        "source": "Src", "tier": "A", "source_weight": 500, "region": "CN",
+        "published_at": "时间未知", "summary": "s",
+        "timestamp": now + 8 * 3600,
+    }
+    events = app_module._build_news_events([raw])
+    assert events and events[0]["relative_time"] == "时间未知"
+
+
+def _ev(title, ts, sources=("S",), regions=("CN",)):
+    return {
+        "id": title, "title": title, "summary": "", "source": sources[0],
+        "sources": list(sources), "source_line": " | ".join(sources),
+        "regions": list(regions), "tier": "A", "heat_score": 100,
+        "published_at": "", "relative_time": "", "timestamp": ts,
+        "mentions": 1, "source_mentions": len(sources), "related_count": 0,
+        "is_breaking": False, "is_just": False, "hot_emoji": "", "emotion_tag": "",
+    }
+
+
+def test_filter_news_events_unknown_time_excluded_from_windows(app_module):
+    now = datetime.now(timezone.utc).timestamp()
+    events = [_ev("old", now - 300 * 86400), _ev("unknown", 0.0)]
+    kept = app_module._filter_news_events(
+        events, keyword="", keep_seconds=86400, selected_sources=None, selected_regions=None, now_ts=now
+    )
+    assert [e["title"] for e in kept] == [], "both must be excluded from the 24h window"
+    kept_all = app_module._filter_news_events(
+        events, keyword="", keep_seconds=None, selected_sources=None, selected_regions=None, now_ts=now
+    )
+    assert [e["title"] for e in kept_all] == ["old", "unknown"]
+
+
+def test_filter_news_events_empty_selection_means_no_filter(app_module):
+    now = datetime.now(timezone.utc).timestamp()
+    events = [_ev("a", now), _ev("b", now, sources=("T",), regions=("US",))]
+    kept = app_module._filter_news_events(
+        events, keyword="", keep_seconds=None, selected_sources=[], selected_regions=[], now_ts=now
+    )
+    assert [e["title"] for e in kept] == ["a", "b"]
+    kept_src = app_module._filter_news_events(
+        events, keyword="", keep_seconds=None, selected_sources=["T"], selected_regions=None, now_ts=now
+    )
+    assert [e["title"] for e in kept_src] == ["b"]
+
+
+def test_reconcile_news_options_adds_new_and_drops_gone(app_module):
+    # New source discovered by auto-refresh: must be auto-selected (#11).
+    seen, sel = app_module._reconcile_news_options(["A", "B", "C"], ["A", "B"], ["A", "B"])
+    assert seen == ["A", "B", "C"] and sel == ["A", "B", "C"]
+    # Vanished source: dropped from both tracking and selection.
+    seen, sel = app_module._reconcile_news_options(["A", "B"], ["A", "B", "C"], ["A", "B", "C"])
+    assert seen == ["A", "B"] and sel == ["A", "B"]
+    # Explicit user deselection must survive an unchanged option set.
+    seen, sel = app_module._reconcile_news_options(["A", "B", "C"], ["A", "B", "C"], ["A"])
+    assert seen == ["A", "B", "C"] and sel == ["A"]
+    # First render: widget not yet instantiated -> default= takes over.
+    seen, sel = app_module._reconcile_news_options(["A", "B"], None, None)
+    assert seen == ["A", "B"] and sel is None
+
+
+def test_news_snapshot_meta_gate(app_module, monkeypatch, tmp_path):
+    """Snapshots produced with different fetch settings must not be reused (#13)."""
+    now = int(time.time())
+    snap = tmp_path / "ai_news_snapshot.json"
+    snap.write_text(json.dumps(
+        {"quick": {"updated_ts": now, "events": [{"title": "x"}], "meta": {"max_per_feed": 8}}},
+        ensure_ascii=False,
+    ), encoding="utf-8")
+    monkeypatch.setattr(app_module, "NEWS_SNAPSHOT_PATH", snap)
+    assert app_module._read_news_snapshot(False, max_age_seconds=900, max_per_feed=8) == [{"title": "x"}]
+    assert app_module._read_news_snapshot(False, max_age_seconds=900, max_per_feed=12) is None
+    # Legacy snapshots without meta stay compatible.
+    legacy = tmp_path / "legacy.json"
+    legacy.write_text(json.dumps({"quick": {"updated_ts": now, "events": [{"title": "y"}]}}), encoding="utf-8")
+    monkeypatch.setattr(app_module, "NEWS_SNAPSHOT_PATH", legacy)
+    assert app_module._read_news_snapshot(False, max_age_seconds=900, max_per_feed=99) == [{"title": "y"}]
+
+
+# --------------------------------------------------------------------------- #
 # AppTest coverage
 # --------------------------------------------------------------------------- #
 def test_cold_start_has_no_exception(offline_app):
@@ -196,6 +332,30 @@ def test_switching_section_clears_keyword(offline_app):
     assert not at.exception, [str(e.value) for e in at.exception]
     assert at.radio[0].value == "AI工具"
     assert _ss(at, "search") == ""
+
+
+def test_news_tab_renders_filters_and_auto_refresh_fragment(offline_app):
+    """News tab must render its filter widgets inside the fragment body (#10/#11)."""
+    at = _app(offline_app / "app.py")
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    labels = {m.label for m in at.multiselect}
+    assert {"来源筛选", "区域筛选"} <= labels
+    src = next(m for m in at.multiselect if m.label == "来源筛选")
+    assert len(src.value) >= 1, "sources discovered on first render must be selected"
+    # Sidebar settings render outside the auto-refresh fragment and must exist.
+    sliders = {s.label for s in at.slider}
+    assert {"每个来源抓取条数", "页面最多展示事件", "热榜展示条数"} <= sliders
+
+
+def test_news_tab_deep_link_keyword(offline_app):
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "🚀 前线快报"
+    at.query_params["q"] = "offline"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    values = [t.value for t in at.text_input]
+    assert "offline" in values, "?q= on the news tab must prefill 关键词筛选"
 
 
 @pytest.mark.parametrize(
