@@ -984,8 +984,10 @@ def _write_skill_hotspots_snapshot(groups: list[dict]) -> None:
 
 
 def _sync_auto_refresh_scope(active_tab: str) -> None:
+    # News auto-refresh runs server-side via st.fragment(run_every=...), which
+    # stops on its own when the tab unmounts; only the legacy JS-driven skill
+    # timer still needs explicit cleanup here.
     tab_value = json.dumps(str(active_tab), ensure_ascii=False)
-    news_tab_value = json.dumps(AI_NEWS_TAB, ensure_ascii=False)
     skill_tab_value = json.dumps("Skill", ensure_ascii=False)
     components.html(
         f"""
@@ -993,10 +995,6 @@ def _sync_auto_refresh_scope(active_tab: str) -> None:
         (function() {{
             const host = window.parent || window;
             host.__lucas_active_tab__ = {tab_value};
-            if (host.__lucas_active_tab__ !== {news_tab_value} && host.__lucas_news_autorefresh_timer__) {{
-                host.clearTimeout(host.__lucas_news_autorefresh_timer__);
-                host.__lucas_news_autorefresh_timer__ = null;
-            }}
             if (host.__lucas_active_tab__ !== {skill_tab_value} && host.__lucas_skillhot_autorefresh_timer__) {{
                 host.clearTimeout(host.__lucas_skillhot_autorefresh_timer__);
                 host.__lucas_skillhot_autorefresh_timer__ = null;
@@ -1067,6 +1065,10 @@ def _relative_news_time(ts: float) -> str:
     if not ts:
         return "时间未知"
     now = datetime.now(timezone.utc).timestamp()
+    # Feed timestamps in the future (usually a timezone-parsing bug) are not
+    # real news: showing "刚刚" would wrongly game recency signals.
+    if ts > now + 300:
+        return "时间未知"
     delta = max(0, int(now - ts))
     if delta < 60:
         return "刚刚"
@@ -1216,7 +1218,10 @@ def _build_news_events(items: list[dict]) -> list[dict]:
     events: list[dict] = []
     for idx, c in enumerate(clusters, start=1):
         c_items = c["items"]
-        latest_ts = max(float(x.get("timestamp", 0)) for x in c_items)
+        raw_latest_ts = max(float(x.get("timestamp", 0)) for x in c_items)
+        # Future timestamps (timezone parsing bugs upstream) must not earn the
+        # maximum recency bonus; clamp them to "now" for scoring only.
+        latest_ts = min(raw_latest_ts, now_ts)
         # primary: higher source weight first, then recency
         primary = sorted(
             c_items,
@@ -1260,8 +1265,8 @@ def _build_news_events(items: list[dict]) -> list[dict]:
                 "tier": tier,
                 "heat_score": heat_score,
                 "published_at": str(primary.get("published_at", "时间未知")),
-                "relative_time": _relative_news_time(latest_ts),
-                "timestamp": latest_ts,
+                "relative_time": _relative_news_time(raw_latest_ts),
+                "timestamp": raw_latest_ts,
                 "mentions": len(c_items),
                 "source_mentions": len(source_names),
                 "related_count": related_count,
@@ -1291,11 +1296,16 @@ def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TI
     xml_text = _fetch_text(source_url, timeout=timeout)
     root = ET.fromstring(xml_text)
     items: list[dict] = []
+    seen_links: set[str] = set()
 
     # RSS
     channel = root.find("channel") or root.find("{*}channel")
     if channel is not None:
-        for node in list(channel.findall("item")) + list(channel.findall("{*}item")):
+        # NB: "{*}item" also matches namespace-free <item>, so this single query
+        # covers both plain RSS and namespaced feeds. Combining findall("item")
+        # with findall("{*}item") visits plain-RSS entries TWICE, which used to
+        # double every item and inflate heat scores (see issue #9).
+        for node in channel.findall("{*}item"):
             title = _strip_html((node.findtext("title") or node.findtext("{*}title") or "").strip())
             link = (node.findtext("link") or node.findtext("{*}link") or "").strip()
             raw_time = (
@@ -1316,7 +1326,8 @@ def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TI
             )
             dt = _parse_news_time(raw_time)
             summary = _truncate(_strip_html(desc_raw), 140)
-            if title and link:
+            if title and link and link not in seen_links:
+                seen_links.add(link)
                 items.append(
                     {
                         "title": title,
@@ -1352,7 +1363,8 @@ def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TI
         desc_raw = (entry.findtext("{*}summary") or entry.findtext("{*}content") or "").strip()
         dt = _parse_news_time(raw_time)
         summary = _truncate(_strip_html(desc_raw), 140)
-        if title and link:
+        if title and link and link not in seen_links:
+            seen_links.add(link)
             items.append(
                 {
                     "title": title,
@@ -1381,7 +1393,11 @@ def _snapshot_bucket(include_community: bool) -> str:
     return "full" if include_community else "quick"
 
 
-def _read_news_snapshot(include_community: bool, max_age_seconds: int = NEWS_SNAPSHOT_TTL_SECONDS) -> list[dict] | None:
+def _read_news_snapshot(
+    include_community: bool,
+    max_age_seconds: int = NEWS_SNAPSHOT_TTL_SECONDS,
+    max_per_feed: int | None = None,
+) -> list[dict] | None:
     try:
         if not NEWS_SNAPSHOT_PATH.exists():
             return None
@@ -1391,6 +1407,16 @@ def _read_news_snapshot(include_community: bool, max_age_seconds: int = NEWS_SNA
         bucket = _snapshot_bucket(include_community)
         payload = raw.get(bucket, {})
         if not isinstance(payload, dict):
+            return None
+        # A snapshot produced with different fetch settings (e.g. another
+        # "每个来源抓取条数" value) must not be served as-is, otherwise the
+        # sidebar sliders silently do nothing until the TTL expires.
+        meta = payload.get("meta") or {}
+        if (
+            max_per_feed is not None
+            and meta.get("max_per_feed") is not None
+            and int(meta["max_per_feed"]) != int(max_per_feed)
+        ):
             return None
         updated_ts = int(payload.get("updated_ts", 0) or 0)
         events = payload.get("events", [])
@@ -1405,7 +1431,7 @@ def _read_news_snapshot(include_community: bool, max_age_seconds: int = NEWS_SNA
         return None
 
 
-def _write_news_snapshot(include_community: bool, events: list[dict]) -> None:
+def _write_news_snapshot(include_community: bool, events: list[dict], max_per_feed: int | None = None) -> None:
     try:
         NEWS_SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
         root: dict = {}
@@ -1417,10 +1443,13 @@ def _write_news_snapshot(include_community: bool, events: list[dict]) -> None:
             except Exception:
                 root = {}
         bucket = _snapshot_bucket(include_community)
-        root[bucket] = {
+        payload = {
             "updated_ts": int(datetime.now(timezone.utc).timestamp()),
             "events": events,
         }
+        if max_per_feed is not None:
+            payload["meta"] = {"max_per_feed": int(max_per_feed)}
+        root[bucket] = payload
         tmp_path = NEWS_SNAPSHOT_PATH.with_suffix(".tmp")
         tmp_path.write_text(json.dumps(root, ensure_ascii=False), encoding="utf-8")
         tmp_path.replace(NEWS_SNAPSHOT_PATH)
@@ -1432,27 +1461,11 @@ def _write_news_snapshot(include_community: bool, events: list[dict]) -> None:
 
 
 def _install_news_auto_refresh(active_tab: str, interval_ms: int = NEWS_AUTO_REFRESH_INTERVAL_MS) -> None:
-    # Client-side timed page refresh while this tab is open.
-    components.html(
-        f"""
-        <script>
-        (function() {{
-            const host = window.parent || window;
-            const activeTab = {json.dumps(str(active_tab), ensure_ascii=False)};
-            const key = "__lucas_news_autorefresh_timer__";
-            host.__lucas_active_tab__ = activeTab;
-            if (host[key]) {{
-                host.clearTimeout(host[key]);
-            }}
-            host[key] = host.setTimeout(function() {{
-                if (host.__lucas_active_tab__ !== activeTab) return;
-                host.location.reload();
-            }}, {int(interval_ms)});
-        }})();
-        </script>
-        """,
-        height=0,
-    )
+    # Deprecated: news auto-refresh now runs server-side via
+    # st.fragment(run_every=...) in _render_news_body. A full-page reload here
+    # used to wipe every filter (keyword, sources, time window, sliders) every
+    # 30 minutes, because reload = brand-new Streamlit session (issue #10).
+    return None
 
 
 def _bump_news_nonce_if_new_window(window_seconds: int = NEWS_AUTO_REFRESH_INTERVAL_SECONDS) -> None:
@@ -1472,7 +1485,11 @@ def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int
 
     # Fast path: reuse fresh local snapshot when user did not force refresh.
     if nonce == 0:
-        snapshot_events = _read_news_snapshot(include_community=include_community, max_age_seconds=NEWS_SNAPSHOT_TTL_SECONDS)
+        snapshot_events = _read_news_snapshot(
+            include_community=include_community,
+            max_age_seconds=NEWS_SNAPSHOT_TTL_SECONDS,
+            max_per_feed=max_per_feed,
+        )
         if snapshot_events:
             return snapshot_events, []
         stale_snapshot_events = _read_news_snapshot(
@@ -1498,7 +1515,7 @@ def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int
                 errors.append(f"{name} 抓取失败：{exc}")
     events = _build_news_events(all_items)
     if events:
-        _write_news_snapshot(include_community=include_community, events=events)
+        _write_news_snapshot(include_community=include_community, events=events, max_per_feed=max_per_feed)
         return events, errors
 
     # Fallback: if all sources fail, return latest snapshot (even stale).
@@ -2873,33 +2890,114 @@ def render_tools(data: dict, tab: str) -> None:
                 st.markdown(col_html[idx], unsafe_allow_html=True)
 
 
-def render_ai_news_tab(data: dict | None = None) -> None:
-    _install_news_auto_refresh(active_tab=AI_NEWS_TAB)
+def _reconcile_news_options(options: list[str], prev_seen: list[str] | None, current: list[str] | None):
+    """Track option-universe changes for a filter multiselect (issue #11).
+
+    New options are auto-selected so that sources discovered by a later
+    auto-refresh are not silently filtered out; vanished options are dropped;
+    explicit user deselections are never resurrected. ``current=None`` means
+    the widget has not been instantiated yet and ``default=`` will apply.
+    """
+    options = [str(x) for x in options]
+    if prev_seen is None:
+        return options, None
+    kept_seen = [x for x in prev_seen if x in options]
+    added = [x for x in options if x not in prev_seen]
+    new_seen = kept_seen + added
+    if current is None:
+        return new_seen, None
+    new_current = [x for x in current if x in options] + [x for x in added if x not in current]
+    return new_seen, new_current
+
+
+def _reconcile_news_multiselect(seen_key: str, widget_key: str, options: list[str]) -> None:
+    prev_seen = st.session_state.get(seen_key)
+    current = st.session_state.get(widget_key)
+    new_seen, new_current = _reconcile_news_options(
+        list(options), prev_seen, list(current) if current is not None else None
+    )
+    st.session_state[seen_key] = new_seen
+    if new_current is not None:
+        st.session_state[widget_key] = new_current
+
+
+def _filter_news_events(
+    events: list[dict],
+    *,
+    keyword: str,
+    keep_seconds: int | None,
+    selected_sources: list[str] | None,
+    selected_regions: list[str] | None,
+    now_ts: float,
+) -> list[dict]:
+    """Filter news events by time window, source/region selection and keyword.
+
+    - Empty source/region selections mean "no filtering" instead of "filter
+      everything out" (issue #11).
+    - Entries whose publish time could not be parsed (timestamp == 0) are
+      excluded from concrete time windows because their age is unverifiable;
+      they remain visible under "全部" (issue #12).
+    """
+    key = (keyword or "").strip().lower()
+    sources_sel = [str(x) for x in (selected_sources or [])]
+    regions_sel = [str(x) for x in (selected_regions or [])]
+    out: list[dict] = []
+    for ev in events:
+        ts = float(ev.get("timestamp", 0) or 0)
+        if keep_seconds and (not ts or now_ts - ts > keep_seconds):
+            continue
+        if sources_sel and not any(str(x) in sources_sel for x in ev.get("sources", [])):
+            continue
+        if regions_sel and not any(str(x) in regions_sel for x in ev.get("regions", [])):
+            continue
+        if key:
+            blob = " ".join(
+                [
+                    str(ev.get("title", "")),
+                    str(ev.get("summary", "")),
+                    str(ev.get("source", "")),
+                    " ".join(str(x) for x in ev.get("sources", [])),
+                    " ".join(str(x) for x in ev.get("regions", [])),
+                ]
+            ).lower()
+            if key not in blob:
+                continue
+        out.append(ev)
+    return out
+
+
+def _fragment_run_every(seconds: int):
+    """Wrap a function with st.fragment(run_every=...) when the runtime has it."""
+
+    def _wrap(fn):
+        frag = getattr(st, "fragment", None) or getattr(st, "experimental_fragment", None)
+        if frag is None:
+            return fn
+        try:
+            return frag(run_every=int(seconds))(fn)
+        except Exception:
+            return fn
+
+    return _wrap
+
+
+@_fragment_run_every(NEWS_AUTO_REFRESH_INTERVAL_SECONDS)
+def _render_news_body(
+    data: dict | None,
+    *,
+    max_per_feed: int,
+    quick_mode: bool,
+    max_total: int,
+    hot_count: int,
+    agent_focus_count: int,
+) -> None:
+    """Render the news tab content. Runs inside a 30-min server-side fragment:
+    the timed pull no longer reloads the page, so filters/settings survive."""
     _bump_news_nonce_if_new_window()
 
     st.subheader(AI_NEWS_TAB)
     st.caption("实时滚动头条 + 热度趋势榜 + 长尾时间流，聚合多源 AI 资讯并自动去重（每30分钟自动刷新并拉取）。")
 
-    with st.sidebar:
-        st.markdown("### 快报设置")
-        max_per_feed = st.slider("每个来源抓取条数", min_value=4, max_value=30, value=8, key="news_per_feed")
-        quick_mode = st.toggle(
-            "极速模式（推荐）",
-            value=True,
-            key="news_quick_mode",
-            help="开启后仅抓取官方与媒体源，页面加载更快。",
-        )
-        max_total = st.slider("页面最多展示事件", min_value=20, max_value=140, value=70, key="news_max_total")
-        hot_count = st.slider("热榜展示条数", min_value=6, max_value=25, value=12, key="news_hot_count")
-        agent_focus_count = st.slider(
-            "Claude/Codex 专区条数",
-            min_value=4,
-            max_value=24,
-            value=10,
-            key="news_agent_focus_count",
-        )
-        if st.button("刷新快报", key="news_refresh"):
-            st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
     nonce = int(st.session_state.get("news_nonce", 0))
     nonce_applied = int(st.session_state.get("news_nonce_applied", 0))
     refresh_nonce = nonce if nonce > nonce_applied else 0
@@ -2918,64 +3016,53 @@ def render_ai_news_tab(data: dict | None = None) -> None:
     errors = [x for x in errors if x != STALE_NEWS_SNAPSHOT_MARK]
 
     source_options = sorted({str(src) for ev in events for src in ev.get("sources", []) if str(src).strip()})
+    _reconcile_news_multiselect("news_seen_sources", "news_sources_filter", source_options)
     selected_sources = st.multiselect(
         "来源筛选",
         source_options,
         default=source_options,
         key="news_sources_filter",
         placeholder="默认全选",
+        help="留空表示不按来源筛选；自动刷新拉到的新来源会自动加入选中集。",
     )
     region_options = sorted({str(r) for ev in events for r in ev.get("regions", []) if str(r).strip()})
+    _reconcile_news_multiselect("news_seen_regions", "news_regions_filter", region_options)
     selected_regions = st.multiselect(
         "区域筛选",
         region_options,
         default=region_options,
         key="news_regions_filter",
         placeholder="默认全选",
+        help="留空表示不按区域筛选。",
     )
     time_window = st.selectbox("时间范围", ["全部", "24小时", "3天", "7天", "30天"], key="news_time_window")
 
     now_ts = datetime.now(timezone.utc).timestamp()
     window_map = {"24小时": 24 * 3600, "3天": 3 * 24 * 3600, "7天": 7 * 24 * 3600, "30天": 30 * 24 * 3600}
     keep_seconds = window_map.get(time_window)
-    key = keyword.strip().lower()
 
-    filtered: list[dict] = []
-    for ev in events:
-        ts = float(ev.get("timestamp", 0) or 0)
-        if keep_seconds and ts and now_ts - ts > keep_seconds:
-            continue
-        if source_options:
-            if not selected_sources:
-                continue
-            if not any(src in selected_sources for src in ev.get("sources", [])):
-                continue
-        if region_options:
-            if not selected_regions:
-                continue
-            if not any(region in selected_regions for region in ev.get("regions", [])):
-                continue
-        if key:
-            blob = " ".join(
-                [
-                    str(ev.get("title", "")),
-                    str(ev.get("summary", "")),
-                    str(ev.get("source", "")),
-                    " ".join(str(x) for x in ev.get("sources", [])),
-                    " ".join(str(x) for x in ev.get("regions", [])),
-                ]
-            ).lower()
-            if key not in blob:
-                continue
-        filtered.append(ev)
+    filtered = _filter_news_events(
+        events,
+        keyword=keyword,
+        keep_seconds=keep_seconds,
+        selected_sources=selected_sources,
+        selected_regions=selected_regions,
+        now_ts=now_ts,
+    )
 
     if not filtered:
         st.warning("当前没有可展示的快报，请放宽筛选条件或点击“刷新快报”。")
+        st.caption("提示：来源/区域筛选留空表示不筛选；选择具体「时间范围」时会排除发布时间无法解析的条目。")
         return
 
     filtered = sorted(filtered, key=lambda x: (float(x.get("heat_score", 0)), float(x.get("timestamp", 0))), reverse=True)
     timeline_events = sorted(filtered, key=lambda x: float(x.get("timestamp", 0)), reverse=True)[:max_total]
-    hot_events = filtered[: min(hot_count, len(filtered))]
+    # 热榜同样受「页面最多展示事件」约束（issue #13）：先按时效截断，再按热度取前 N。
+    hot_events = sorted(
+        timeline_events,
+        key=lambda x: (float(x.get("heat_score", 0)), float(x.get("timestamp", 0))),
+        reverse=True,
+    )[: min(hot_count, len(timeline_events))]
     hot_ids = {str(x.get("id", "")) for x in hot_events}
     tail_events = [x for x in timeline_events if str(x.get("id", "")) not in hot_ids]
     if len(tail_events) < 8:
@@ -2996,7 +3083,9 @@ def render_ai_news_tab(data: dict | None = None) -> None:
     if used_stale_snapshot:
         st.caption("已快速加载本地快照，可点击“刷新快报”立即抓取最新资讯。")
     if errors:
-        st.caption(f"抓取提示：{len(errors)} 个来源本轮拉取失败，已自动回退可用数据。")
+        with st.expander(f"抓取提示：{len(errors)} 个来源本轮拉取失败，已自动回退可用数据（点击查看明细）"):
+            for line in errors:
+                st.caption(str(line))
 
     if breaking_events:
         ticker_seed = breaking_events * 2 if len(breaking_events) > 1 else breaking_events
@@ -3187,6 +3276,40 @@ def render_ai_news_tab(data: dict | None = None) -> None:
             "</section>"
         ),
         unsafe_allow_html=True,
+    )
+
+
+def render_ai_news_tab(data: dict | None = None) -> None:
+    # Sidebar settings live OUTSIDE the auto-refresh fragment: the timed pull
+    # re-renders only _render_news_body, so keyword/sources/regions/sliders
+    # keep their state instead of being wiped by a full-page reload (#10).
+    with st.sidebar:
+        st.markdown("### 快报设置")
+        max_per_feed = st.slider("每个来源抓取条数", min_value=4, max_value=30, value=8, key="news_per_feed")
+        quick_mode = st.toggle(
+            "极速模式（推荐）",
+            value=True,
+            key="news_quick_mode",
+            help="开启后仅抓取官方与媒体源，页面加载更快。",
+        )
+        max_total = st.slider("页面最多展示事件", min_value=20, max_value=140, value=70, key="news_max_total")
+        hot_count = st.slider("热榜展示条数", min_value=6, max_value=25, value=12, key="news_hot_count")
+        agent_focus_count = st.slider(
+            "Claude/Codex 专区条数",
+            min_value=4,
+            max_value=24,
+            value=10,
+            key="news_agent_focus_count",
+        )
+        if st.button("刷新快报", key="news_refresh"):
+            st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
+    _render_news_body(
+        data,
+        max_per_feed=max_per_feed,
+        quick_mode=quick_mode,
+        max_total=max_total,
+        hot_count=hot_count,
+        agent_focus_count=agent_focus_count,
     )
 
 
