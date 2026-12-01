@@ -135,3 +135,49 @@ def test_every_prompt_has_a_resolvable_local_icon():
         missing.append(name)
     assert not missing, f"prompts without local icon: {missing}"
 
+
+
+def test_skill_categories_are_present_and_non_empty():
+    """#29: Skill used to be flat; every category must have entries."""
+    data = validate_data.load_data()
+    categories = data.get("skillCategories", [])
+    assert categories, "skillCategories missing"
+    counts = {c: 0 for c in categories}
+    for item in data["skills"]:
+        cat = item.get("category")
+        assert cat in counts, f"skill {item.get('name')} has invalid category {cat!r}"
+        counts[cat] += 1
+    empty = [c for c, n in counts.items() if n == 0]
+    assert not empty, f"empty skill categories: {empty}"
+
+
+def test_hotspot_seed_data_is_fresh_and_archives_marked():
+    """#27: hotspot star data must be current and archived repos labelled."""
+    data = validate_data.load_data()
+    for group in data.get("skillHotspots", []):
+        assert str(group.get("updatedAt", "")) >= "2026-12", "stale hotspot seed date"
+    # the known archived repo must carry the archived flag
+    archived = [
+        it for g in data.get("skillHotspots", [])
+        for it in g.get("items", [])
+        if it.get("archived")
+    ]
+    names = [it.get("name", "") for it in archived]
+    assert any("Courses" in n for n in names), f"archived repo not flagged: {names}"
+
+
+def test_no_full_page_reload_for_skill_autorefresh():
+    """#26: the Skill hotspot auto-refresh must NOT use location.reload()."""
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert "location.reload" not in src, "full-page reload leaked back into app.py"
+    # and the hotspot body runs inside a fragment
+    assert "_render_skill_hotspots_body" in src
+    assert "@_fragment_run_every(SKILL_HOTSPOT_REFRESH_INTERVAL_SECONDS)" in src
+
+
+def test_new_skill_entries_present():
+    """#30: newly added 2026 agent-skill resources are searchable."""
+    data = validate_data.load_data()
+    names = {s.get("name", "") for s in data["skills"]}
+    for expected in ["Superpowers", "skills.sh", "Agent Skills 官方规范", "Matt Pocock Skills"]:
+        assert expected in names, f"missing skill entry: {expected}"

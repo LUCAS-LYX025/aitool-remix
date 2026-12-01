@@ -13,7 +13,6 @@ from urllib.parse import quote, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 import streamlit as st
-import streamlit.components.v1 as components
 
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data.json"
@@ -116,6 +115,25 @@ SKILL_HOTSPOT_STALE_SNAPSHOT_MAX_AGE_SECONDS = 30 * 24 * 3600
 SKILL_HOTSPOT_SNAPSHOT_PATH = BASE_DIR / ".cache" / "skill_hotspots_snapshot.json"
 STALE_NEWS_SNAPSHOT_MARK = "__stale_news_snapshot__"
 STALE_SKILLHOT_SNAPSHOT_MARK = "__stale_skillhot_snapshot__"
+
+
+def _fragment_run_every(seconds: int):
+    """Wrap a function with st.fragment(run_every=...) when the runtime has it.
+
+    Defined early so both the news body and the Skill hotspot body can use it.
+    Falls back to a plain function on runtimes without fragment support.
+    """
+
+    def _wrap(fn):
+        frag = getattr(st, "fragment", None) or getattr(st, "experimental_fragment", None)
+        if frag is None:
+            return fn
+        try:
+            return frag(run_every=int(seconds))(fn)
+        except Exception:
+            return fn
+
+    return _wrap
 
 
 @st.cache_data(show_spinner=False)
@@ -347,7 +365,7 @@ def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
     mapping = {
         "AI工具": (data.get("aiTools", []), data.get("aiCategories", [])),
         "Prompt": (data.get("prompts", []), data.get("promptCategories", [])),
-        "Skill": (data.get("skills", []), []),
+        "Skill": (data.get("skills", []), data.get("skillCategories", [])),
         "MCP": (data.get("mcps", []), []),
         "OpenClaw": (data.get("openClaw", []), data.get("openClawCategories", [])),
         "软件测试工具": (data.get("testTools", []), data.get("testCategories", [])),
@@ -557,7 +575,7 @@ def _compare_scenarios(item: dict) -> str:
 def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
     # The Prompt section holds communities, docs and evaluation platforms, not
     # "tools"; a neutral subject keeps the copy honest in every section (#22).
-    subject = "提示词资源" if tab == "Prompt" else "工具"
+    subject = {"Prompt": "提示词资源", "Skill": "Skill 资源"}.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
     for idx, item in enumerate(filtered_items, start=1):
@@ -936,6 +954,7 @@ def _collect_skill_hotspots_live(seed_groups: list[dict]) -> tuple[list[dict], l
                 stars = meta.get("stargazers_count")
                 if isinstance(stars, int) and stars >= 0:
                     item_out["star"] = f"≈{_format_compact_count(stars)}"
+                item_out["archived"] = bool(meta.get("archived", False))
                 pushed_at = str(meta.get("pushed_at", "")).strip()
                 pushed_dt = _parse_news_time(pushed_at)
                 if pushed_dt is not None:
@@ -984,52 +1003,6 @@ def _write_skill_hotspots_snapshot(groups: list[dict]) -> None:
             cache_fn.clear()
     except Exception:
         return
-
-
-def _sync_auto_refresh_scope(active_tab: str) -> None:
-    # News auto-refresh runs server-side via st.fragment(run_every=...), which
-    # stops on its own when the tab unmounts; only the legacy JS-driven skill
-    # timer still needs explicit cleanup here.
-    tab_value = json.dumps(str(active_tab), ensure_ascii=False)
-    skill_tab_value = json.dumps("Skill", ensure_ascii=False)
-    components.html(
-        f"""
-        <script>
-        (function() {{
-            const host = window.parent || window;
-            host.__lucas_active_tab__ = {tab_value};
-            if (host.__lucas_active_tab__ !== {skill_tab_value} && host.__lucas_skillhot_autorefresh_timer__) {{
-                host.clearTimeout(host.__lucas_skillhot_autorefresh_timer__);
-                host.__lucas_skillhot_autorefresh_timer__ = null;
-            }}
-        }})();
-        </script>
-        """,
-        height=0,
-    )
-
-
-def _install_skillhot_auto_refresh(active_tab: str, interval_ms: int = SKILL_HOTSPOT_REFRESH_INTERVAL_MS) -> None:
-    components.html(
-        f"""
-        <script>
-        (function() {{
-            const host = window.parent || window;
-            const activeTab = {json.dumps(str(active_tab), ensure_ascii=False)};
-            const key = "__lucas_skillhot_autorefresh_timer__";
-            host.__lucas_active_tab__ = activeTab;
-            if (host[key]) {{
-                host.clearTimeout(host[key]);
-            }}
-            host[key] = host.setTimeout(function() {{
-                if (host.__lucas_active_tab__ !== activeTab) return;
-                host.location.reload();
-            }}, {int(interval_ms)});
-        }})();
-        </script>
-        """,
-        height=0,
-    )
 
 
 def _bump_skillhot_nonce_if_new_window(window_seconds: int = SKILL_HOTSPOT_REFRESH_INTERVAL_SECONDS) -> None:
@@ -1949,6 +1922,19 @@ def render_header(meta: dict) -> None:
             line-height: 1.3;
         }
 
+        .skillhot-archived {
+            display: inline-block;
+            margin-left: 6px;
+            padding: 1px 6px;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: #7a7f87;
+            background: #eef0f3;
+            border: 1px solid #d7dbe0;
+            border-radius: 999px;
+            vertical-align: middle;
+        }
+
         .skillhot-star {
             font-size: 0.73rem;
             font-weight: 800;
@@ -2688,6 +2674,9 @@ def render_skill_hotspots(data: dict) -> None:
     if not seed_groups:
         return
 
+    # Settings stay OUTSIDE the fragment (like the news tab): a timed refresh
+    # re-runs only the data/hosting area below, never the whole page, so the
+    # search box / compare selections on this tab survive (#26).
     with st.sidebar:
         st.markdown("### Skill 热点设置")
         auto_collect = st.toggle(
@@ -2699,8 +2688,14 @@ def render_skill_hotspots(data: dict) -> None:
         if st.button("刷新热点 Skill", key="skillhot_refresh"):
             st.session_state["skillhot_nonce"] = int(st.session_state.get("skillhot_nonce", 0)) + 1
 
+    _render_skill_hotspots_body(seed_groups=seed_groups, auto_collect=auto_collect)
+
+
+@_fragment_run_every(SKILL_HOTSPOT_REFRESH_INTERVAL_SECONDS)
+def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> None:
+    """Render the hotspot cards. Runs in a server-side fragment so the
+    periodic re-pull never issues a full-page reload (#26)."""
     if auto_collect:
-        _install_skillhot_auto_refresh(active_tab="Skill")
         _bump_skillhot_nonce_if_new_window()
 
     nonce = int(st.session_state.get("skillhot_nonce", 0))
@@ -2720,7 +2715,7 @@ def render_skill_hotspots(data: dict) -> None:
     fetch_errors = [x for x in fetch_errors if x != STALE_SKILLHOT_SNAPSHOT_MARK]
 
     if auto_collect:
-        st.caption(f"自动收集间隔：每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟（支持手动刷新）")
+        st.caption(f"自动收集间隔：每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟（局部刷新，不打断当前操作；支持手动刷新）")
     else:
         st.caption("当前使用静态热点 Skill 数据（已关闭定时收集）")
     if used_stale_snapshot:
@@ -2735,6 +2730,8 @@ def render_skill_hotspots(data: dict) -> None:
         for item in items:
             name = escape(str(item.get("name", "未命名 Skill")))
             star = escape(str(item.get("star", "N/A")))
+            archived = bool(item.get("archived", False))
+            archived_html = "<span class='skillhot-archived'>已归档</span>" if archived else ""
             desc = escape(str(item.get("summary", "暂无说明")))
             download_url = str(item.get("downloadUrl", "")).strip()
             download_href = _safe_href(download_url)
@@ -2752,7 +2749,7 @@ def render_skill_hotspots(data: dict) -> None:
             cards.append(
                 "<article class='skillhot-card'>"
                 "<div class='skillhot-top'>"
-                f"<div class='skillhot-name'>{name}</div>"
+                f"<div class='skillhot-name'>{name}{archived_html}</div>"
                 f"<span class='skillhot-star'>⭐ {star}</span>"
                 "</div>"
                 f"<div class='skillhot-desc'>{desc}</div>"
@@ -2772,7 +2769,7 @@ def render_skill_hotspots(data: dict) -> None:
     st.markdown(
         (
             "<section class='skillhot-shell'>"
-            "<div class='skillhot-head'>热点 Skill 分类汇总（按 Star 初筛）</div>"
+            "<div class='skillhot-head'>热点 Skill 分类汇总（按 Star 初筛，自动更新）</div>"
             f"{''.join(group_html)}"
             "</section>"
         ),
@@ -2814,6 +2811,12 @@ def _category_selector(label: str, options: list[str], key: str) -> str | None:
 
 def render_tools(data: dict, tab: str) -> None:
     items, categories = section_payload(data, tab)
+
+    if tab == "Skill":
+        # The hotspot cards above are a dynamic Star leaderboard; this list is
+        # the full searchable index. Make the distinction explicit (#28).
+        st.markdown("#### Skill 全量索引")
+        st.caption("上方热点是自动更新的高星榜单；这里是可搜索、可分类的完整 Skill 索引。")
 
     default_category = st.session_state["category_by_tab"].get(tab, "全部")
     if categories and default_category not in ["全部", *categories]:
@@ -2972,21 +2975,6 @@ def _filter_news_events(
                 continue
         out.append(ev)
     return out
-
-
-def _fragment_run_every(seconds: int):
-    """Wrap a function with st.fragment(run_every=...) when the runtime has it."""
-
-    def _wrap(fn):
-        frag = getattr(st, "fragment", None) or getattr(st, "experimental_fragment", None)
-        if frag is None:
-            return fn
-        try:
-            return frag(run_every=int(seconds))(fn)
-        except Exception:
-            return fn
-
-    return _wrap
 
 
 @_fragment_run_every(NEWS_AUTO_REFRESH_INTERVAL_SECONDS)
@@ -3382,7 +3370,8 @@ def main() -> None:
     # No st.session_state["active_tab"] = ... here: the radio owns that key now,
     # and writing to it after widget instantiation raises
     # StreamlitWidgetAlreadyInstantiatedError on recent versions.
-    _sync_auto_refresh_scope(active_tab)
+    # Auto-refresh is now server-side fragments (news + skill hotspots); no
+    # JS timer scope sync / full-page reload is needed anymore.
 
     if active_tab == "公告":
         render_announcement(data)

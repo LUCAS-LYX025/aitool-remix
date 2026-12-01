@@ -84,7 +84,7 @@
   function getTabPayload(tab) {
     if (tab === 'AI工具') return { items: data.aiTools || [], categories: data.aiCategories || [] };
     if (tab === 'Prompt') return { items: data.prompts || [], categories: data.promptCategories || [] };
-    if (tab === 'Skill') return { items: data.skills || [], categories: [] };
+    if (tab === 'Skill') return { items: data.skills || [], categories: data.skillCategories || [] };
     if (tab === 'MCP') return { items: data.mcps || [], categories: [] };
     if (tab === 'OpenClaw') return { items: data.openClaw || [], categories: data.openClawCategories || [] };
     if (tab === '软件测试工具') return { items: data.testTools || [], categories: data.testCategories || [] };

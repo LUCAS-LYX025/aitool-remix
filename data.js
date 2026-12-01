@@ -5015,7 +5015,8 @@ window.APP_DATA = {
           "最佳实践",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "s12",
@@ -5039,7 +5040,8 @@ window.APP_DATA = {
           "搜索",
           "标准"
         ]
-      }
+      },
+      "category": "市场聚合"
     },
     {
       "id": "s13",
@@ -5063,7 +5065,8 @@ window.APP_DATA = {
           "集成",
           "效率提升"
         ]
-      }
+      },
+      "category": "插件目录"
     },
     {
       "id": "s14",
@@ -5087,7 +5090,8 @@ window.APP_DATA = {
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "社区精选"
     },
     {
       "id": "s16",
@@ -5111,7 +5115,8 @@ window.APP_DATA = {
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "社区精选"
     },
     {
       "id": "s15",
@@ -5135,7 +5140,8 @@ window.APP_DATA = {
           "API",
           "效率提升"
         ]
-      }
+      },
+      "category": "文档教程"
     },
     {
       "id": "s17",
@@ -5159,7 +5165,8 @@ window.APP_DATA = {
           "工作流",
           "场景化"
         ]
-      }
+      },
+      "category": "社区精选"
     },
     {
       "id": "s18",
@@ -5183,7 +5190,8 @@ window.APP_DATA = {
           "市场",
           "趋势"
         ]
-      }
+      },
+      "category": "市场聚合"
     },
     {
       "id": "s19",
@@ -5207,7 +5215,8 @@ window.APP_DATA = {
           "质量",
           "评分"
         ]
-      }
+      },
+      "category": "市场聚合"
     },
     {
       "id": "s20",
@@ -5231,7 +5240,8 @@ window.APP_DATA = {
           "标准",
           "管理"
         ]
-      }
+      },
+      "category": "文档教程"
     },
     {
       "id": "s21",
@@ -5255,7 +5265,8 @@ window.APP_DATA = {
           "实践",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "s22",
@@ -5279,7 +5290,8 @@ window.APP_DATA = {
           "模板",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "s23",
@@ -5303,7 +5315,8 @@ window.APP_DATA = {
           "文档",
           "工作流"
         ]
-      }
+      },
+      "category": "文档教程"
     },
     {
       "id": "s24",
@@ -5327,7 +5340,8 @@ window.APP_DATA = {
           "目录",
           "效率提升"
         ]
-      }
+      },
+      "category": "插件目录"
     },
     {
       "id": "s25",
@@ -5350,6 +5364,255 @@ window.APP_DATA = {
           "Claude Code",
           "清单",
           "实践"
+        ]
+      },
+      "category": "社区精选"
+    },
+    {
+      "id": "s26",
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "TDD 驱动的 agentic skills 框架，14 个 skill + 5 个 agent，以流程铁律约束编码代理先设计后实现",
+      "tags": [
+        "Skill",
+        "Agent",
+        "TDD",
+        "框架",
+        "开源"
+      ],
+      "category": "社区精选",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "框架",
+          "TDD",
+          "Agent"
+        ]
+      }
+    },
+    {
+      "id": "s27",
+      "name": "skills.sh",
+      "url": "https://skills.sh",
+      "description": "Vercel 生态的开源 Skill 入口，npx skills add 一键安装，带热门排行榜与跨平台兼容",
+      "tags": [
+        "Skill",
+        "市场",
+        "安装",
+        "Vercel",
+        "排行榜"
+      ],
+      "category": "市场聚合",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安装",
+          "排行榜",
+          "市场"
+        ]
+      }
+    },
+    {
+      "id": "s28",
+      "name": "Smithery Skills Market",
+      "url": "https://smithery.ai/skills",
+      "description": "社区 Skill 市场，展示激活次数与 GitHub Star，提供 Skill 创建工具与一键安装",
+      "tags": [
+        "Skill",
+        "市场",
+        "统计",
+        "安装",
+        "社区"
+      ],
+      "category": "市场聚合",
+      "compare": {
+        "price": "部分",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "市场",
+          "统计",
+          "安装"
+        ]
+      }
+    },
+    {
+      "id": "s29",
+      "name": "Awesome Agent Skills (VoltAgent)",
+      "url": "https://github.com/VoltAgent/awesome-agent-skills",
+      "description": "1000+ 官方与社区 Agent Skills 合集，覆盖 Claude Code/Codex/Cursor 等跨平台技能",
+      "tags": [
+        "Skill",
+        "Agent",
+        "GitHub",
+        "合集",
+        "跨平台"
+      ],
+      "category": "社区精选",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "合集",
+          "跨平台",
+          "Agent"
+        ]
+      }
+    },
+    {
+      "id": "s30",
+      "name": "Matt Pocock Skills",
+      "url": "https://github.com/mattpocock/skills",
+      "description": "TypeScript 专家公开的个人工作流 skill 集合，覆盖真实开发场景的验证与代码审查流程",
+      "tags": [
+        "Skill",
+        "TypeScript",
+        "工作流",
+        "GitHub"
+      ],
+      "category": "社区精选",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "工作流",
+          "TypeScript",
+          "审查"
+        ]
+      }
+    },
+    {
+      "id": "s31",
+      "name": "Agent Skills 官方规范",
+      "url": "https://github.com/agentskills/agentskills",
+      "description": "Agent Skills 开放规范仓库，定义 SKILL.md 格式与发现机制，跨 Claude/Codex/Cursor/Gemini CLI 通用",
+      "tags": [
+        "Skill",
+        "规范",
+        "标准",
+        "开源",
+        "跨平台"
+      ],
+      "category": "官方资源",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "规范",
+          "标准",
+          "跨平台"
+        ]
+      }
+    },
+    {
+      "id": "s32",
+      "name": "Claude Code 官方仓库",
+      "url": "https://github.com/anthropics/claude-code",
+      "description": "Claude Code 官方仓库，Skills 与插件体系的运行载体，含安装说明与 issue 反馈入口",
+      "tags": [
+        "Skill",
+        "Claude Code",
+        "官方",
+        "GitHub"
+      ],
+      "category": "官方资源",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "官方",
+          "运行载体",
+          "Claude Code"
+        ]
+      }
+    },
+    {
+      "id": "s33",
+      "name": "Knowledge Work Plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "description": "Anthropic 官方知识工作类插件集合，覆盖文档、数据分析与办公场景的即用能力",
+      "tags": [
+        "Skill",
+        "官方",
+        "插件",
+        "办公",
+        "GitHub"
+      ],
+      "category": "官方资源",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "插件",
+          "办公",
+          "知识工作"
+        ]
+      }
+    },
+    {
+      "id": "s34",
+      "name": "Claude 官方插件市场",
+      "url": "https://claude.com/plugins",
+      "description": "Anthropic 官方插件市场入口，集中浏览与安装经验证的 Claude 扩展能力",
+      "tags": [
+        "Skill",
+        "官方",
+        "市场",
+        "插件",
+        "安装"
+      ],
+      "category": "插件目录",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "市场",
+          "插件",
+          "安装"
+        ]
+      }
+    },
+    {
+      "id": "s35",
+      "name": "Awesome Agent Skills (JackyST0)",
+      "url": "https://github.com/JackyST0/awesome-agent-skills",
+      "description": "跨平台 Agent Skill 精选合集，附一键安装脚本，覆盖文档处理、代码开发与数据分析场景",
+      "tags": [
+        "Skill",
+        "Agent",
+        "合集",
+        "安装",
+        "GitHub"
+      ],
+      "category": "社区精选",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "合集",
+          "安装",
+          "中文"
         ]
       }
     }
@@ -7310,6 +7573,13 @@ window.APP_DATA = {
     "官方资源",
     "中文资源"
   ],
+  "skillCategories": [
+    "官方资源",
+    "文档教程",
+    "社区精选",
+    "市场聚合",
+    "插件目录"
+  ],
   "testCategories": [
     "接口/自动化测试工具",
     "性能测试工具",
@@ -7746,6 +8016,7 @@ window.APP_DATA = {
     "sheyan-com": "icons/sheyan-com.ico",
     "shuwoom-com": "icons/shuwoom-com.jpg",
     "situsi-ai": "icons/situsi-ai.svg",
+    "skills-sh": "icons/skills-sh.png",
     "skillsmp-com": "icons/skillsmp-com.png",
     "smith-langchain-com": "icons/smith-langchain-com.png",
     "smithery-ai": "icons/smithery-ai.png",
