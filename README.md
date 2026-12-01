@@ -1,3 +1,5 @@
+> **项目文档：[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md) · [安全策略](SECURITY.md) · [MIT 许可](LICENSE)**
+
 **简体中文** · 文档入口：[快速开始](#快速开始) · [功能细节](#功能细节) · [数据维护](#数据维护) · [目录结构](#目录结构)
 
 > **本机两条路：[Streamlit 全功能版](#streamlit-版全功能) · [纯静态版](#纯静态版无需装依赖) · 数据结构见 [data.json](data.json)**
@@ -452,11 +454,13 @@ flowchart TB
 
 ## 参与贡献
 
-欢迎提交 Issue、文档和代码。发现死链或字段失实，附上条目名称即可；想加工具，按下面的流程走一遍校验。
+欢迎提交 Issue、文档和代码。发现死链或字段失实，附上条目名称即可；想加工具，按下面的流程走一遍校验。开始前请先读 [贡献指南](CONTRIBUTING.md) 和 [行为准则](CODE_OF_CONDUCT.md)。
 
 1. Fork 仓库，新建分支，按项目约定提交改动。
 2. 按「数据维护」五步流程收录，跑一遍 `validate_data.py` 和测试，确认没有回归。
 3. 发起 Pull Request，说明改了什么、怎么验证的。
+
+完整的提交约定、校验命令和代码位置见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
 <details>
 <summary>开发者指南</summary>
@@ -565,6 +569,11 @@ aitool-remix/
 │   └── static_frontend.test.js # 静态版 DOM 行为（jsdom）
 ├── .icon_targets.tsv           # 图标抓取目标清单
 ├── docs/screenshots/           # README 用的界面截图
+├── README.md                   # 项目说明（本文档）
+├── CONTRIBUTING.md             # 贡献指南与数据维护流程
+├── CODE_OF_CONDUCT.md          # 行为准则（Contributor Covenant 2.1）
+├── SECURITY.md                 # 安全报告与部署说明
+├── LICENSE                     # MIT 许可证
 ├── requirements.txt
 └── requirements-dev.txt
 ```
@@ -590,8 +599,10 @@ cd tests && npm install && npm test
 
 ## 安全
 
-站点只做第三方链接的展示，不收集使用者信息，也没有账号体系。如果发现收录的条目指向可疑站点，请通过 [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) 反馈，不要在公开 Issue 里贴敏感信息。
+站点只做第三方链接的展示，不收集使用者信息，也没有账号体系。如果发现收录的条目指向可疑站点，请通过 [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) 反馈，不要在公开 Issue 里贴敏感信息。安全问题请按 [SECURITY.md](SECURITY.md) 通过 GitHub Security 页私下报告。
 
 ## 说明与致谢
 
 个人维护的导航站，收录的均为第三方站点，版权归各自所有者。工具信息以官方为准，`compare` 字段是人工整理的判断，仅供参考。感谢 Streamlit 与各工具、图标项目让这个索引成为可能；列在这里不代表这些项目为本站背书。
+
+本项目采用 [MIT License](LICENSE) 发布，可自由使用、修改与商用，只需保留版权声明。行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)，贡献指南见 [CONTRIBUTING.md](CONTRIBUTING.md)，安全策略见 [SECURITY.md](SECURITY.md)。
