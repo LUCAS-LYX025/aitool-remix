@@ -4184,7 +4184,8 @@
           "交易",
           "定制"
         ]
-      }
+      },
+      "category": "市场"
     },
     {
       "id": "p2",
@@ -4208,7 +4209,8 @@
           "模板",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p3",
@@ -4232,7 +4234,8 @@
           "图文对照",
           "筛选"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p4",
@@ -4256,20 +4259,21 @@
           "ChatGPT",
           "LLaMA"
         ]
-      }
+      },
+      "category": "提示词生成"
     },
     {
       "id": "p5",
       "name": "Awesome ChatGPT Prompts",
-      "url": "https://github.com/f/awesome-chatgpt-prompts",
-      "description": "GitHub上最受欢迎的ChatGPT Prompt集合",
+      "url": "https://github.com/f/prompts.chat",
+      "description": "GitHub 上最受欢迎的 ChatGPT Prompt 集合（原 awesome-chatgpt-prompts，仓库已更名 prompts.chat）",
       "tags": [
         "Prompt",
         "ChatGPT",
         "GitHub"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "是",
         "api": "部分",
         "chinese": "部分",
@@ -4278,13 +4282,14 @@
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p6",
-      "name": "PromptVine",
-      "url": "https://www.promptvine.com",
-      "description": "精选的AI Prompt集合，按类别组织",
+      "name": "Moxby Prompt Library",
+      "url": "https://moxby.com/ai-prompt-library/",
+      "description": "原 PromptVine 已并入 Moxby，收录其官方提示词库，按风格/艺术家筛选图像提示词",
       "tags": [
         "Prompt",
         "集合",
@@ -4300,7 +4305,8 @@
           "分类",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p7",
@@ -4322,7 +4328,8 @@
           "实用",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p8",
@@ -4344,7 +4351,8 @@
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p9",
@@ -4357,7 +4365,7 @@
         "指南"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4366,7 +4374,8 @@
           "指南",
           "效率提升"
         ]
-      }
+      },
+      "category": "教程指南"
     },
     {
       "id": "p10",
@@ -4388,13 +4397,14 @@
           "学习",
           "效率提升"
         ]
-      }
+      },
+      "category": "教程指南"
     },
     {
       "id": "p11",
-      "name": "PromptGenius",
-      "url": "https://promptgenius.ai",
-      "description": "AI Prompt生成器，帮助你创建更好的Prompt",
+      "name": "PromptBase 精选合集",
+      "url": "https://www.promptbase.com",
+      "description": "PromptGenius 域名已停放出售，替换为同类的 PromptBase 精选提示词合集入口",
       "tags": [
         "Prompt",
         "生成器",
@@ -4410,7 +4420,8 @@
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "提示词生成"
     },
     {
       "id": "p12",
@@ -4432,7 +4443,8 @@
           "模板",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p13",
@@ -4456,7 +4468,8 @@
           "图像",
           "下载"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p14",
@@ -4480,12 +4493,13 @@
           "工具集",
           "一键复制"
         ]
-      }
+      },
+      "category": "中文资源"
     },
     {
       "id": "p15",
       "name": "Anthropic Prompt Library",
-      "url": "https://docs.anthropic.com/claude/prompt-library",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-library",
       "description": "Claude专属提示库，官方定制，覆盖多场景，适配Claude技能开发",
       "tags": [
         "Prompt",
@@ -4494,7 +4508,7 @@
         "技能开发"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4503,7 +4517,8 @@
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p16",
@@ -4527,7 +4542,8 @@
           "版本控制",
           "权限管理"
         ]
-      }
+      },
+      "category": "评测与管理"
     },
     {
       "id": "p17",
@@ -4552,7 +4568,8 @@
           "可视化",
           "参数微调"
         ]
-      }
+      },
+      "category": "提示词生成"
     },
     {
       "id": "p18",
@@ -4576,7 +4593,8 @@
           "灵感",
           "视觉化"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p19",
@@ -4590,7 +4608,7 @@
         "指南"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4599,7 +4617,8 @@
           "指南",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p20",
@@ -4613,7 +4632,7 @@
         "实战"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4622,7 +4641,8 @@
           "GPT-5",
           "实战"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p21",
@@ -4636,7 +4656,7 @@
         "官方"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4645,7 +4665,8 @@
           "Google",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p22",
@@ -4659,7 +4680,7 @@
         "GitHub"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "是",
         "api": "部分",
         "chinese": "部分",
@@ -4668,7 +4689,8 @@
           "教程",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p23",
@@ -4682,7 +4704,7 @@
         "自动化"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "部分",
         "api": "是",
         "chinese": "部分",
@@ -4690,6 +4712,298 @@
           "评测",
           "红队",
           "自动化"
+        ]
+      },
+      "category": "评测与管理"
+    },
+    {
+      "id": "p24",
+      "name": "Langfuse",
+      "url": "https://langfuse.com",
+      "description": "开源可自托管的提示词版本管理与 LLM 可观测平台，提示词版本与调用追踪关联，便于定位回归",
+      "tags": [
+        "Prompt",
+        "评测",
+        "版本管理",
+        "可观测",
+        "开源"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "评测",
+          "版本管理",
+          "可观测"
+        ]
+      }
+    },
+    {
+      "id": "p25",
+      "name": "PromptLayer",
+      "url": "https://www.promptlayer.com",
+      "description": "可视化提示词管理平台，支持版本记录、A-B 测试与协作编辑，非技术人员也能参与提示词迭代",
+      "tags": [
+        "Prompt",
+        "管理",
+        "版本",
+        "A-B测试",
+        "协作"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "管理",
+          "协作",
+          "A-B测试"
+        ]
+      }
+    },
+    {
+      "id": "p26",
+      "name": "Braintrust",
+      "url": "https://www.braintrust.dev",
+      "description": "以评测为核心的 AI 质量平台，支持自定义评分与 LLM 裁判，可把质量门禁接入 CI 流程",
+      "tags": [
+        "Prompt",
+        "评测",
+        "质量门禁",
+        "CI"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "评测",
+          "质量门禁",
+          "CI"
+        ]
+      }
+    },
+    {
+      "id": "p27",
+      "name": "PromptHub",
+      "url": "https://www.prompthub.us",
+      "description": "Git 式提示词版本管理与团队协作库，支持版本对比、标签发布与共享提示词库",
+      "tags": [
+        "Prompt",
+        "版本管理",
+        "协作",
+        "Git"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "版本管理",
+          "协作",
+          "共享"
+        ]
+      }
+    },
+    {
+      "id": "p28",
+      "name": "Helicone",
+      "url": "https://www.helicone.ai",
+      "description": "代理网关式 LLM 可观测平台，一行接入即可记录调用、成本与延迟，附带提示词管理视图",
+      "tags": [
+        "Prompt",
+        "可观测",
+        "成本",
+        "网关"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "可观测",
+          "成本",
+          "网关"
+        ]
+      }
+    },
+    {
+      "id": "p29",
+      "name": "LangSmith",
+      "url": "https://smith.langchain.com",
+      "description": "LangChain 官方的可观测与评测平台，内置 Prompt Hub、追踪与数据集回归测试，适配 LangChain/LangGraph 生态",
+      "tags": [
+        "Prompt",
+        "评测",
+        "可观测",
+        "LangChain"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "评测",
+          "可观测",
+          "LangChain"
+        ]
+      }
+    },
+    {
+      "id": "p30",
+      "name": "Agenta",
+      "url": "https://agenta.ai",
+      "description": "开源提示词实验与管理平台，提供可视化 playground、版本对比与评测工作流，支持自托管",
+      "tags": [
+        "Prompt",
+        "评测",
+        "playground",
+        "开源"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "评测",
+          "实验",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "p31",
+      "name": "LangGPT",
+      "url": "https://github.com/langgptai/LangGPT",
+      "description": "中文结构化提示词框架，把提示词拆成角色/目标/约束/工作流等模块，配套模板与社区案例",
+      "tags": [
+        "Prompt",
+        "中文",
+        "框架",
+        "模板",
+        "开源"
+      ],
+      "category": "中文资源",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "框架",
+          "模板",
+          "中文"
+        ]
+      }
+    },
+    {
+      "id": "p32",
+      "name": "Prompt Engineering Guide (Dair)",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "description": "与 promptingguide.ai 同源的开源教程仓库，系统覆盖提示词技巧、进阶技术与论文资料",
+      "tags": [
+        "Prompt",
+        "教程",
+        "开源",
+        "GitHub"
+      ],
+      "category": "教程指南",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "教程",
+          "指南",
+          "论文"
+        ]
+      }
+    },
+    {
+      "id": "p33",
+      "name": "DeepLearning.AI 提示词工程课程",
+      "url": "https://www.deeplearning.ai/courses/prompt-engineering-for-developers/",
+      "description": "吴恩达团队出品的开发者提示词工程短课，讲解策略、迭代流程与常见模式",
+      "tags": [
+        "Prompt",
+        "课程",
+        "教程",
+        "入门"
+      ],
+      "category": "教程指南",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "课程",
+          "入门",
+          "教程"
+        ]
+      }
+    },
+    {
+      "id": "p34",
+      "name": "AIPRM",
+      "url": "https://www.aiprm.com",
+      "description": "浏览器扩展形式的提示词模板市场，为 ChatGPT 等场景提供按行业分类的现成提示词",
+      "tags": [
+        "Prompt",
+        "扩展",
+        "模板",
+        "市场"
+      ],
+      "category": "市场",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "模板",
+          "扩展",
+          "市场"
+        ]
+      }
+    },
+    {
+      "id": "p35",
+      "name": "prompttools",
+      "url": "https://prompttools.ai",
+      "description": "开源的提示词实验与测试库，支持在本地对提示词做参数对比、批量评估与回归检查",
+      "tags": [
+        "Prompt",
+        "评测",
+        "测试",
+        "开源"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "评测",
+          "测试",
+          "实验"
         ]
       }
     }
@@ -7141,5 +7455,14 @@
         "footer": "可通过公众号与CSDN继续获取更新。"
       }
     ]
-  }
+  },
+  "promptCategories": [
+    "社区",
+    "市场",
+    "教程指南",
+    "提示词生成",
+    "评测与管理",
+    "官方资源",
+    "中文资源"
+  ]
 }
