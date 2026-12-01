@@ -1,4 +1,4 @@
-> **项目文档：[贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)（[中文](docs/code_of_conduct.zh-CN.md)） · [安全策略](SECURITY.md) · [MIT 许可](LICENSE)**
+> **项目文档：[设计决策](DESIGN.md) · [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)（[中文](docs/code_of_conduct.zh-CN.md)） · [安全策略](SECURITY.md) · [MIT 许可](LICENSE)**
 
 **简体中文** · 文档入口：[快速开始](#快速开始) · [功能细节](#功能细节) · [数据维护](#数据维护) · [目录结构](#目录结构)
 
@@ -471,6 +471,7 @@ flowchart TB
 
 | 想做什么 | 看这里 |
 | --- | --- |
+| 理解为什么这么设计 | [DESIGN.md](DESIGN.md)——双端同源、图标兜底、快照降级等决策的取舍记录 |
 | 加一个工具条目 | 改 `data.json` 对应栏目对象，按「数据维护」流程校验 |
 | 补图标 | 图标丢进 `icons/`，在 `icons/name_overrides.json` 加名称映射 |
 | 重新生成静态数据 | `python3 scripts/build_static_data.py` |
@@ -582,6 +583,7 @@ aitool-remix/
 │   ├── screenshots/            # README 用的界面截图与操作动图（demo-main.gif）
 │   └── code_of_conduct.zh-CN.md # 行为准则中文版
 ├── README.md                   # 项目说明（本文档）
+├── DESIGN.md                   # 设计决策记录（为什么这么设计）
 ├── CONTRIBUTING.md             # 贡献指南与数据维护流程
 ├── CODE_OF_CONDUCT.md          # 行为准则（Contributor Covenant 2.1，英文）
 ├── SECURITY.md                 # 安全报告与部署说明
