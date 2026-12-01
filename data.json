@@ -5763,13 +5763,14 @@
           "规范",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "m2",
       "name": "Smithery",
       "url": "https://smithery.ai",
-      "description": "4000+ MCP服务器注册表，按功能分类检索，快速找工具、复制安装命令",
+      "description": "大型 MCP 服务器注册表，按功能分类检索、一键复制安装命令（截至 2026-12 已收录数千个服务器）",
       "tags": [
         "MCP",
         "注册表",
@@ -5779,15 +5780,16 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "是",
+        "openSource": "不适用",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
           "注册表",
           "检索",
-          "分类"
+          "安装"
         ]
-      }
+      },
+      "category": "注册表导航"
     },
     {
       "id": "m3",
@@ -5804,20 +5806,21 @@
       "compare": {
         "price": "免费",
         "openSource": "部分",
-        "api": "是",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
           "Cursor",
-          "编辑器",
-          "IDE"
+          "IDE",
+          "集成"
         ]
-      }
+      },
+      "category": "注册表导航"
     },
     {
       "id": "m4",
       "name": "Glama MCP",
       "url": "https://glama.ai/mcp/servers",
-      "description": "多模型兼容MCP平台，3500+服务器，统一账号、权限管理",
+      "description": "多模型兼容的 MCP 平台，统一账号与权限管理，收录数千个服务器（截至 2026-12）",
       "tags": [
         "MCP",
         "平台",
@@ -5826,16 +5829,17 @@
         "权限"
       ],
       "compare": {
-        "price": "免费",
+        "price": "部分",
         "openSource": "部分",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
-          "多模型",
-          "企业",
-          "权限"
+          "平台",
+          "权限",
+          "多模型"
         ]
-      }
+      },
+      "category": "注册表导航"
     },
     {
       "id": "m5",
@@ -5851,15 +5855,16 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
-        "api": "是",
+        "openSource": "不适用",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
           "聚合",
           "导航",
-          "资源"
+          "发现"
         ]
-      }
+      },
+      "category": "注册表导航"
     },
     {
       "id": "m6",
@@ -5875,15 +5880,16 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
-        "api": "是",
+        "openSource": "不适用",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
-          "讨论",
-          "Reddit",
-          "分享"
+          "社区讨论",
+          "问题求助",
+          "动态"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "m7",
@@ -5899,39 +5905,41 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
-        "api": "是",
+        "openSource": "不适用",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
           "导航",
-          "链接",
-          "生态"
+          "链接聚合",
+          "生态入口"
         ]
-      }
+      },
+      "category": "注册表导航"
     },
     {
       "id": "m8",
-      "name": "mcp.run",
-      "url": "https://mcp.run",
-      "description": "云端部署MCP服务器，无需本地环境，快速原型验证",
+      "name": "Turbo MCP (原 mcp.run)",
+      "url": "https://turbomcp.ai",
+      "description": "原 mcp.run 已升级为企业级 MCP 网关：自托管部署、OIDC/RBAC 权限、审计日志与 AI 熔断，适合团队统一管理 MCP 服务",
       "tags": [
         "MCP",
-        "云端",
-        "部署",
-        "服务器",
-        "原型"
+        "网关",
+        "企业",
+        "自托管",
+        "安全"
       ],
       "compare": {
-        "price": "免费",
+        "price": "部分",
         "openSource": "部分",
         "api": "是",
-        "chinese": "部分",
+        "chinese": "否",
         "scenarios": [
-          "云端",
-          "部署",
-          "服务器"
+          "网关",
+          "企业治理",
+          "自托管"
         ]
-      }
+      },
+      "category": "客户端生态"
     },
     {
       "id": "m9",
@@ -5947,15 +5955,16 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
-        "api": "是",
+        "openSource": "是",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
           "文档",
           "入门",
           "架构"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "m10",
@@ -5971,15 +5980,16 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
-        "api": "是",
+        "openSource": "是",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
           "规范",
           "协议",
           "标准"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "m11",
@@ -5995,15 +6005,16 @@
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
+        "openSource": "是",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
-          "Registry",
+          "官方注册表",
           "发现",
           "生态"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "m12",
@@ -6027,7 +6038,8 @@
           "Inspector",
           "开发"
         ]
-      }
+      },
+      "category": "调试工具"
     },
     {
       "id": "m13",
@@ -6050,6 +6062,257 @@
           "TypeScript",
           "SDK",
           "开发"
+        ]
+      },
+      "category": "开发框架"
+    },
+    {
+      "id": "m14",
+      "name": "FastMCP",
+      "url": "https://github.com/PrefectHQ/fastmcp",
+      "description": "Pythonic 的 MCP 框架，几行代码即可构建 server/client，日均下载超百万（原 jlowin/fastmcp 已迁入 PrefectHQ）",
+      "tags": [
+        "MCP",
+        "Python",
+        "框架",
+        "开发",
+        "SDK"
+      ],
+      "category": "开发框架",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "开发框架",
+          "Python",
+          "Server/Client"
+        ]
+      }
+    },
+    {
+      "id": "m15",
+      "name": "MCP Python SDK",
+      "url": "https://github.com/modelcontextprotocol/python-sdk",
+      "description": "官方 Python SDK，构建 MCP 服务端与客户端，接入 FastAPI / Starlette 生态",
+      "tags": [
+        "MCP",
+        "Python",
+        "SDK",
+        "官方",
+        "开发"
+      ],
+      "category": "开发框架",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "官方 SDK",
+          "Python",
+          "开发"
+        ]
+      }
+    },
+    {
+      "id": "m16",
+      "name": "GitHub MCP Server",
+      "url": "https://github.com/github/github-mcp-server",
+      "description": "GitHub 官方 MCP 服务器，让 Agent 读仓库、搜代码、建 Issue/PR、触发 Actions",
+      "tags": [
+        "MCP",
+        "GitHub",
+        "官方服务器",
+        "代码",
+        "自动化"
+      ],
+      "category": "官方服务器",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "GitHub",
+          "代码管理",
+          "自动化"
+        ]
+      }
+    },
+    {
+      "id": "m17",
+      "name": "Playwright MCP",
+      "url": "https://github.com/microsoft/playwright-mcp",
+      "description": "微软维护的浏览器自动化 MCP，驱动真实浏览器完成跳转、点击、填表与截图",
+      "tags": [
+        "MCP",
+        "Playwright",
+        "浏览器",
+        "微软",
+        "自动化"
+      ],
+      "category": "官方服务器",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "浏览器自动化",
+          "测试",
+          "微软"
+        ]
+      }
+    },
+    {
+      "id": "m18",
+      "name": "Chrome DevTools MCP",
+      "url": "https://github.com/ChromeDevTools/chrome-devtools-mcp",
+      "description": "Chrome 官方调试 MCP，让 Agent 在同一会话里检查网络、console 与性能追踪",
+      "tags": [
+        "MCP",
+        "Chrome",
+        "调试",
+        "DevTools",
+        "官方"
+      ],
+      "category": "调试工具",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "浏览器调试",
+          "性能",
+          "网络"
+        ]
+      }
+    },
+    {
+      "id": "m19",
+      "name": "PulseMCP",
+      "url": "https://www.pulsemcp.com",
+      "description": "活跃的 MCP 服务器发现站，按分类浏览并跟踪新收录与周榜动态",
+      "tags": [
+        "MCP",
+        "发现",
+        "导航",
+        "周榜",
+        "社区"
+      ],
+      "category": "注册表导航",
+      "compare": {
+        "price": "免费",
+        "openSource": "不适用",
+        "api": "不适用",
+        "chinese": "否",
+        "scenarios": [
+          "发现",
+          "导航",
+          "周榜"
+        ]
+      }
+    },
+    {
+      "id": "m20",
+      "name": "Continue",
+      "url": "https://github.com/continuedev/continue",
+      "description": "开源 IDE AI 扩展，支持连接 MCP 服务器与本地/云端模型，VS Code 与 JetBrains 均可装",
+      "tags": [
+        "MCP",
+        "IDE",
+        "开源",
+        "客户端",
+        "代码助手"
+      ],
+      "category": "客户端生态",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "IDE 扩展",
+          "客户端",
+          "开源"
+        ]
+      }
+    },
+    {
+      "id": "m21",
+      "name": "Cline",
+      "url": "https://github.com/cline/cline",
+      "description": "VS Code 自主编码 Agent，可连接 MCP 扩展工具能力，支持文件编辑与命令执行",
+      "tags": [
+        "MCP",
+        "VS Code",
+        "Agent",
+        "编码",
+        "客户端"
+      ],
+      "category": "客户端生态",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "编码 Agent",
+          "客户端",
+          "IDE"
+        ]
+      }
+    },
+    {
+      "id": "m22",
+      "name": "Cherry Studio",
+      "url": "https://github.com/CherryHQ/cherry-studio",
+      "description": "跨平台桌面 AI 客户端，统一管理多家模型并支持 MCP，适合不想折腾命令行的用户",
+      "tags": [
+        "MCP",
+        "桌面客户端",
+        "多模型",
+        "中文",
+        "开源"
+      ],
+      "category": "客户端生态",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "桌面客户端",
+          "多模型",
+          "中文友好"
+        ]
+      }
+    },
+    {
+      "id": "m23",
+      "name": "Serena",
+      "url": "https://github.com/oraios/serena",
+      "description": "语义化代码检索与编辑 MCP，把代码库索引成知识图谱，跨语言精准定位符号引用",
+      "tags": [
+        "MCP",
+        "代码智能",
+        "语义检索",
+        "IDE",
+        "开源"
+      ],
+      "category": "官方服务器",
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "代码智能",
+          "语义检索",
+          "重构"
         ]
       }
     }
@@ -7735,5 +7998,14 @@
     "社区精选",
     "市场聚合",
     "插件目录"
+  ],
+  "mcpCategories": [
+    "官方资源",
+    "开发框架",
+    "官方服务器",
+    "注册表导航",
+    "调试工具",
+    "客户端生态",
+    "社区"
   ]
 }
