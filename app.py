@@ -375,7 +375,7 @@ def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
         "MCP": (data.get("mcps", []), data.get("mcpCategories", [])),
         "OpenClaw": (data.get("openClaw", []), data.get("openClawCategories", [])),
         "软件测试工具": (data.get("testTools", []), data.get("testCategories", [])),
-        "软件测试学习网站": (data.get("learningSites", []), []),
+        "软件测试学习网站": (data.get("learningSites", []), data.get("learningSitesCategories", [])),
     }
     return mapping.get(tab, ([], []))
 

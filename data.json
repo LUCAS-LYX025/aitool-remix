@@ -7478,8 +7478,8 @@
     {
       "id": "tr1",
       "name": "51Testing测试网",
-      "url": "https://www.51testing.com",
-      "description": "国内老牌测试社区，含教程、资源下载、招聘、问题交流，覆盖入门到高级全阶段",
+      "url": "http://www.51testing.com/",
+      "description": "国内老牌测试社区，含教程、资源下载、招聘、问题交流，覆盖入门到高级全阶段。⚠ 站点 https 证书异常（CDN 证书不匹配主机名），暂用 http 访问",
       "tags": [
         "学习资源",
         "社区",
@@ -7496,7 +7496,12 @@
           "社区问题交流",
           "招聘与资源下载"
         ]
-      }
+      },
+      "category": "社区交流",
+      "aliases": [
+        "博为峰",
+        "51测试"
+      ]
     },
     {
       "id": "tr2",
@@ -7519,7 +7524,8 @@
           "社区交流",
           "实践案例"
         ]
-      }
+      },
+      "category": "社区交流"
     },
     {
       "id": "tr3",
@@ -7534,15 +7540,16 @@
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
-        "chinese": "部分",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
         "scenarios": [
           "技术趋势",
           "架构实践",
           "行业资讯"
         ]
-      }
+      },
+      "category": "资讯知识库"
     },
     {
       "id": "tr4",
@@ -7565,7 +7572,11 @@
           "漏洞参考",
           "开源项目资料"
         ]
-      }
+      },
+      "category": "官方文档",
+      "aliases": [
+        "开放式Web应用安全项目"
+      ]
     },
     {
       "id": "tr5",
@@ -7587,7 +7598,8 @@
           "测试代码问答",
           "工具使用答疑"
         ]
-      }
+      },
+      "category": "社区交流"
     },
     {
       "id": "tr6",
@@ -7603,14 +7615,15 @@
       "compare": {
         "price": "免费",
         "openSource": "否",
-        "api": "部分",
+        "api": "否",
         "chinese": "是",
         "scenarios": [
           "中文技术文章",
           "工程实践分享",
           "工具测评"
         ]
-      }
+      },
+      "category": "社区交流"
     },
     {
       "id": "tr7",
@@ -7626,20 +7639,21 @@
       "compare": {
         "price": "免费+付费",
         "openSource": "否",
-        "api": "部分",
+        "api": "否",
         "chinese": "是",
         "scenarios": [
           "中文技术教程",
           "问题排查",
           "学习资料检索"
         ]
-      }
+      },
+      "category": "社区交流"
     },
     {
       "id": "tr8",
-      "name": "Apache测试工具库",
-      "url": "https://apache.org/",
-      "description": "Apache官方开源测试工具汇总，获取JMeter/Selenium等工具的官方文档、最新版本，保证兼容性",
+      "name": "Apache 软件基金会",
+      "url": "https://www.apache.org/",
+      "description": "Apache 基金会官网与开源项目索引，旗下测试相关项目以 JMeter 为代表。注意：Selenium 不属于 Apache（归 SeleniumHQ），见「Selenium 官方文档」条目",
       "tags": [
         "学习资源",
         "官方文档",
@@ -7649,14 +7663,15 @@
       "compare": {
         "price": "免费",
         "openSource": "是",
-        "api": "部分",
+        "api": "否",
         "chinese": "否",
         "scenarios": [
           "开源测试工具",
           "官方文档",
-          "集成参考"
+          "版本发布"
         ]
-      }
+      },
+      "category": "官方文档"
     },
     {
       "id": "tr9",
@@ -7679,7 +7694,11 @@
           "线上活动",
           "职业发展"
         ]
-      }
+      },
+      "category": "社区交流",
+      "aliases": [
+        "MoT"
+      ]
     },
     {
       "id": "tr10",
@@ -7702,7 +7721,11 @@
           "工具入门",
           "技能体系学习"
         ]
-      }
+      },
+      "category": "课程平台",
+      "aliases": [
+        "TAU"
+      ]
     },
     {
       "id": "tr11",
@@ -7725,7 +7748,8 @@
           "工具教程",
           "面试准备"
         ]
-      }
+      },
+      "category": "资讯知识库"
     },
     {
       "id": "tr12",
@@ -7748,7 +7772,8 @@
           "工具分步实操",
           "认证备考"
         ]
-      }
+      },
+      "category": "资讯知识库"
     },
     {
       "id": "tr13",
@@ -7770,6 +7795,144 @@
           "WebDriver API 查阅",
           "环境配置",
           "版本迁移"
+        ]
+      },
+      "category": "官方文档"
+    },
+    {
+      "id": "tr14",
+      "name": "TesterHome（测试之家）",
+      "url": "https://testerhome.com",
+      "description": "国内最活跃的测试技术社区，一线测试工程师发起运营，自动化/AI 测试/质量工程讨论与 MTSC 大会资料沉淀",
+      "category": "社区交流",
+      "tags": [
+        "学习资源",
+        "测试社区",
+        "实战",
+        "MTSC"
+      ],
+      "aliases": [
+        "测试之家"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "社区问答",
+          "实战分享",
+          "测试大会资料"
+        ]
+      }
+    },
+    {
+      "id": "tr15",
+      "name": "霍格沃兹测试开发学社",
+      "url": "https://www.testing-studio.com/",
+      "description": "专注测试开发工程师培养的技术学社，自动化/性能/测试平台开发体系化课程与训练营，配套教材与企业内推",
+      "category": "课程平台",
+      "tags": [
+        "学习资源",
+        "测试开发",
+        "训练营",
+        "职业进阶"
+      ],
+      "aliases": [
+        "霍格沃兹",
+        "testing-studio"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "测试开发进阶",
+          "体系化课程",
+          "求职跳槽"
+        ]
+      }
+    },
+    {
+      "id": "tr16",
+      "name": "BrowserStack Learn",
+      "url": "https://www.browserstack.com/learn",
+      "description": "BrowserStack 官方免费测试学习中心，自动化测试、跨浏览器测试、CI/CD 等主题的体系化教程与指南",
+      "category": "课程平台",
+      "tags": [
+        "学习资源",
+        "免费课程",
+        "自动化测试",
+        "教程"
+      ],
+      "aliases": [
+        "BrowserStack"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "自动化测试教程",
+          "跨浏览器测试",
+          "CI/CD 实践"
+        ]
+      }
+    },
+    {
+      "id": "tr17",
+      "name": "ISTQB",
+      "url": "https://istqb.org/",
+      "description": "国际软件测试资质认证委员会官网，测试认证大纲（Foundation/Advanced/Expert）与考点说明，认证备考权威依据",
+      "category": "官方文档",
+      "tags": [
+        "学习资源",
+        "测试认证",
+        "考试大纲",
+        "标准"
+      ],
+      "aliases": [
+        "国际软件测试资质认证",
+        "CTFL"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "认证备考",
+          "测试体系",
+          "考试大纲下载"
+        ]
+      }
+    },
+    {
+      "id": "tr18",
+      "name": "WeTest 腾讯质量开放平台",
+      "url": "https://wetest.qq.com",
+      "description": "腾讯质量开放平台，云真机/兼容性/性能等质量服务入口，沉淀行业质量实践与交流活动",
+      "category": "社区交流",
+      "tags": [
+        "学习资源",
+        "质量平台",
+        "云真机",
+        "行业活动"
+      ],
+      "aliases": [
+        "WeTest"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "云真机测试",
+          "兼容性测试",
+          "质量实践"
         ]
       }
     }
@@ -8448,5 +8611,11 @@
     "调试工具",
     "客户端生态",
     "社区"
+  ],
+  "learningSitesCategories": [
+    "社区交流",
+    "官方文档",
+    "课程平台",
+    "资讯知识库"
   ]
 }

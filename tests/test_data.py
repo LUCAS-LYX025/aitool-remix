@@ -489,3 +489,79 @@ def test_testtools_aliases_findable():
         assert item is not None, f"{name} missing"
         have = set(item.get("aliases", []) or [])
         assert want <= have, f"{name}: aliases {have} missing {want - have}"
+
+
+def test_learning_51testing_http_until_cert_fixed():
+    """#56: 51Testing https cert covers only *.cdn.myqcloud.com -> browser blocks.
+    Keep the working http entry until the host fixes its certificate."""
+    data = validate_data.load_data()
+    item = next(x for x in data["learningSites"] if "51Testing" in x["name"])
+    assert item["url"].startswith("http://"), f"51Testing must use http until cert fixed: {item['url']}"
+    assert "证书" in item["description"], "51Testing desc must warn about the cert problem"
+
+
+def test_learning_apache_not_misattributed():
+    """#57: Selenium is a SeleniumHQ project, never Apache. Keep the claim honest."""
+    data = validate_data.load_data()
+    apache = next(x for x in data["learningSites"] if "Apache" in x["name"])
+    desc = apache["description"]
+    if "Selenium" in desc:
+        assert "不属于" in desc or "SeleniumHQ" in desc, (
+            "Apache entry mentioning Selenium must clarify it is NOT an Apache project"
+        )
+    assert apache["compare"]["api"] == "否", "apache.org front page has no public API"
+
+
+def test_learning_compare_fields_honest():
+    """#58: '部分' must not stand for 'unknown'. InfoQ is the Chinese site (chinese=是),
+    and none of InfoQ/掘金/CSDN expose an official public content API."""
+    data = validate_data.load_data()
+    by_name = {x["name"]: x for x in data["learningSites"]}
+    infoq = by_name["InfoQ"]["compare"]
+    assert infoq["chinese"] == "是", "infoq.cn is the Chinese site"
+    assert infoq["openSource"] == "否", "InfoQ is a commercial media platform, not open source"
+    assert infoq["api"] == "否", "InfoQ has no official public API"
+    assert by_name["掘金"]["compare"]["api"] == "否", "掘金 has no official public API"
+    assert by_name["CSDN"]["compare"]["api"] == "否", "CSDN has no official public API"
+
+
+def test_learning_categories_present_and_non_empty():
+    """#59: learningSites is the only tab that used to ship without categories."""
+    data = validate_data.load_data()
+    cats = data.get("learningSitesCategories", [])
+    assert len(cats) == 4, f"expected 4 learning categories, got {cats}"
+    used = {x.get("category") for x in data["learningSites"]}
+    assert used == set(cats), f"category mismatch: used={used} declared={cats}"
+    # every entry must be categorised (validate_data also enforces via CATEGORY_MAP)
+    for x in data["learningSites"]:
+        assert x.get("category") in cats, f"{x['name']} has no valid category"
+
+
+def test_learning_new_entries_present():
+    """#60: mainstream learning hubs must be present and reachable-by-name."""
+    data = validate_data.load_data()
+    names = {x["name"] for x in data["learningSites"]}
+    for expected in ["TesterHome（测试之家）", "霍格沃兹测试开发学社", "BrowserStack Learn", "ISTQB", "WeTest 腾讯质量开放平台"]:
+        assert expected in names, f"missing learning entry: {expected}"
+    assert len(data["learningSites"]) == 18, "learningSites should be 18 after #60"
+
+
+def test_learning_aliases_findable():
+    """#60: former/colloquial names must hit through aliases (MoT/TAU/博为峰/测试之家)."""
+    data = validate_data.load_data()
+    by_name = {x["name"]: x for x in data["learningSites"]}
+    checks = {
+        "51Testing测试网": {"博为峰"},
+        "Ministry of Testing": {"MoT"},
+        "Test Automation University": {"TAU"},
+        "TesterHome（测试之家）": {"测试之家"},
+        "OWASP官网": {"开放式Web应用安全项目"},
+    }
+    for name, want in checks.items():
+        item = by_name.get(name)
+        assert item is not None, f"{name} missing"
+        have = set(item.get("aliases", []) or [])
+        assert want <= have, f"{name}: aliases {have} missing {want - have}"
+    # aliases must enter the search index
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert 'get("aliases"' in src, "text_blob must index aliases"
