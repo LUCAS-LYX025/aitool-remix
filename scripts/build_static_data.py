@@ -35,7 +35,7 @@ STATIC_TABS = [
 ]
 
 ITEM_KEYS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
-CATEGORY_KEYS = ["aiCategories", "promptCategories", "testCategories", "openClawCategories"]
+CATEGORY_KEYS = ["aiCategories", "promptCategories", "skillCategories", "testCategories", "openClawCategories"]
 ICON_SUFFIXES = {".png", ".ico", ".svg", ".jpg", ".jpeg", ".gif", ".webp"}
 
 
