@@ -226,3 +226,70 @@ def test_check_links_detects_host_rotation():
     """#32: link checker must flag a 301 to a different host, not just dead codes."""
     src = (ROOT / "scripts" / "check_links.py").read_text(encoding="utf-8")
     assert "_bare_host" in src and "redirect:" in src, "host-rotation detection missing"
+
+
+def test_openclaw_categories_present_and_non_empty():
+    """#41: five categories, every one populated, no unknown category labels."""
+    data = validate_data.load_data()
+    categories = data.get("openClawCategories", [])
+    assert len(categories) == 5, f"expected 5 openClaw categories, got {categories}"
+    assert "生态与社区" in categories, "new ecosystem category missing"
+    counts = {c: 0 for c in categories}
+    for item in data["openClaw"]:
+        cat = item.get("category")
+        assert cat in counts, f"openClaw {item.get('name')} has invalid category {cat!r}"
+        counts[cat] += 1
+    empty = [c for c, n in counts.items() if n == 0]
+    assert not empty, f"empty openClaw categories: {empty}"
+
+
+def test_openclaw_dead_links_removed():
+    """#38: rotated/dead hosts and fabricated doc paths must be gone."""
+    data = validate_data.load_data()
+    stale_fragments = [
+        "clawhub.com",                      # rotated to clawhub.ai
+        "code.lingti.com",                  # site gone entirely (404)
+        "shanselman/openclaw-windows-hub",  # moved to openclaw/openclaw-windows-node
+        "openclaw/openclaw/discussions",    # discussions disabled (410)
+        "getting-started/onboarding",       # fabricated doc paths (404)
+    ]
+    for m in data["openClaw"]:
+        url = m.get("url", "").lower()
+        for frag in stale_fragments:
+            assert frag not in url, f"stale URL fragment {frag!r} on {m['name']}: {url}"
+    urls = {m.get("url", "") for m in data["openClaw"]}
+    assert "https://clawhub.ai" in urls, "ClawHub rotated URL not updated"
+    assert "https://github.com/openclaw/openclaw-windows-node" in urls, "Windows hub new home missing"
+    assert "https://github.com/openclaw/openclaw/issues" in urls, "GitHub Issues replacement missing"
+
+
+def test_openclaw_old_names_searchable():
+    """#39/#42: Clawdbot/Moltbot must be findable via search text."""
+    data = validate_data.load_data()
+    blob = " ".join(
+        (m.get("name", "") + " " + m.get("description", "") + " " + " ".join(m.get("tags", [])))
+        for m in data["openClaw"]
+    )
+    assert "Clawdbot" in blob, "old name Clawdbot not indexed anywhere"
+    assert "Moltbot" in blob, "old name Moltbot not indexed anywhere"
+
+
+def test_openclaw_ecosystem_entries_present():
+    """#41: newly added ecosystem entries must be searchable."""
+    data = validate_data.load_data()
+    names = {m.get("name", "") for m in data["openClaw"]}
+    for expected in [
+        "awesome-openclaw-skills",
+        "ClawSkills 技能策展站",
+        "OpenClaw Wiki",
+        "OpenClaw 中文帮助中心",
+        "阿里云 OpenClaw Skill 榜单",
+        "清华 OpenClaw 深度研究报告 2.0",
+    ]:
+        assert expected in names, f"missing openClaw entry: {expected}"
+
+
+def test_openclaw_compare_subject_parametrized():
+    """#40: compare panel must say 'OpenClaw 资源', not the generic '工具'."""
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert '"OpenClaw": "OpenClaw 资源"' in src, "OpenClaw subject mapping missing in app.py"

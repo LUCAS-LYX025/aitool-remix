@@ -575,7 +575,7 @@ def _compare_scenarios(item: dict) -> str:
 def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
     # The Prompt section holds communities, docs and evaluation platforms, not
     # "tools"; a neutral subject keeps the copy honest in every section (#22).
-    subject = {"Prompt": "提示词资源", "Skill": "Skill 资源", "MCP": "MCP 资源"}.get(tab, "工具")
+    subject = {"Prompt": "提示词资源", "Skill": "Skill 资源", "MCP": "MCP 资源", "OpenClaw": "OpenClaw 资源"}.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
     for idx, item in enumerate(filtered_items, start=1):
@@ -2817,6 +2817,15 @@ def render_tools(data: dict, tab: str) -> None:
         # the full searchable index. Make the distinction explicit (#28).
         st.markdown("#### Skill 全量索引")
         st.caption("上方热点是自动更新的高星榜单；这里是可搜索、可分类的完整 Skill 索引。")
+
+    if tab == "OpenClaw":
+        # Naming history drives real search traffic: tutorials still say
+        # Clawdbot/Moltbot, so surface the lineage and a starter path (#42).
+        st.markdown("#### OpenClaw 生态资源")
+        st.caption(
+            "命名沿革：Clawdbot → Moltbot → **OpenClaw**（2026-01-29 定名），搜旧名也能命中。"
+            "快速上手路径：官方文档 → 中文文档 → 技能市场（ClawHub）→ 技能总清单（awesome-openclaw-skills）。"
+        )
 
     default_category = st.session_state["category_by_tab"].get(tab, "全部")
     if categories and default_category not in ["全部", *categories]:
