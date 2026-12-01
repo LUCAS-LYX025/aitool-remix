@@ -18,8 +18,6 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data.json"
 ICON_DIR = BASE_DIR / "icons"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
-TEST_TOOLSET_TAB = "测试工程师常用工具集"
-TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
 AI_NEWS_FEEDS = [
     {
@@ -169,16 +167,6 @@ def load_local_icon_data_uri() -> dict[str, str]:
             continue
         mapping[path.stem.lower()] = to_data_uri(path)
     return mapping
-
-
-@st.cache_resource(show_spinner=False)
-def load_toolset_logo_data_uri() -> str:
-    """本地 QA Toolkit 徽标的 data URI（webp），避免依赖外链图片。"""
-    path = ICON_DIR / "qa_toolkit_logo.webp"
-    if not path.exists():
-        return ""
-    raw = path.read_bytes()
-    return "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
 
 
 @st.cache_resource(show_spinner=False)
@@ -1885,90 +1873,6 @@ def render_header(meta: dict) -> None:
             font-weight: 700;
         }
 
-        /* 测试工程师常用工具集：引流介绍卡 */
-        .toolset-intro {
-            background: linear-gradient(135deg, #101a33 0%, #1a2b52 55%, #24356e 100%);
-            border: 1px solid #2f4a86;
-            border-radius: 18px;
-            padding: 22px 24px;
-            margin: 6px 0 16px;
-            color: #eaf1ff;
-            box-shadow: 0 12px 30px rgba(16, 26, 51, 0.22);
-        }
-        .toolset-top {
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
-        }
-        .toolset-logo {
-            width: 64px;
-            height: 64px;
-            border-radius: 16px;
-            background: #0c1430;
-            object-fit: cover;
-            flex: 0 0 64px;
-        }
-        .toolset-title {
-            font-size: 1.16rem;
-            font-weight: 800;
-            color: #ffffff;
-            line-height: 1.3;
-        }
-        .toolset-subtitle {
-            font-size: 0.9rem;
-            color: #9fc4ff;
-            margin-top: 2px;
-        }
-        .toolset-desc {
-            margin: 16px 0 0;
-            font-size: 0.94rem;
-            line-height: 1.7;
-            color: #d7e3ff;
-        }
-        .toolset-points {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin: 14px 0 0;
-        }
-        .toolset-point {
-            background: rgba(120, 170, 255, 0.14);
-            border: 1px solid rgba(140, 185, 255, 0.32);
-            border-radius: 999px;
-            padding: 4px 12px;
-            font-size: 0.8rem;
-            color: #cfe0ff;
-        }
-        .toolset-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 12px;
-            margin-top: 20px;
-        }
-        .toolset-btn {
-            display: inline-block;
-            text-decoration: none !important;
-            padding: 10px 20px;
-            border-radius: 10px;
-            font-size: 0.92rem;
-            font-weight: 700;
-            transition: transform 0.16s ease, box-shadow 0.16s ease;
-        }
-        .toolset-btn:hover {
-            transform: translateY(-2px);
-        }
-        .toolset-btn-primary {
-            background: linear-gradient(135deg, #ff7a2f, #ff9f4a);
-            color: #fff !important;
-            box-shadow: 0 8px 18px rgba(255, 122, 47, 0.32);
-        }
-        .toolset-btn-secondary {
-            background: rgba(255, 255, 255, 0.08);
-            color: #dbe8ff !important;
-            border: 1px solid rgba(160, 195, 255, 0.34);
-        }
-
         .skillhot-shell {
             border: 1px solid #d8e6f2;
             border-radius: 16px;
@@ -3435,83 +3339,6 @@ def render_ai_news_tab(data: dict | None = None) -> None:
     )
 
 
-def render_test_toolset_tab() -> None:
-    st.subheader("测试工程师常用工具集")
-
-    logo = load_toolset_logo_data_uri()
-    logo_fallback = (
-        "https://raw.githubusercontent.com/LUCAS-LYX025/qa-toolkit/master/"
-        "assets/images/qa_toolkit_logo_skills.webp"
-    )
-    logo_src = logo or logo_fallback
-    app_href = _safe_href(TEST_TOOLSET_URL)
-    repo_href = _safe_href("https://github.com/LUCAS-LYX025/qa-toolkit")
-
-    intro_html = (
-        "<div class='toolset-intro'>"
-        "<div class='toolset-top'>"
-        f"<img class='toolset-logo' src='{logo_src}' alt='QA Toolkit 徽标' "
-        f"onerror=\"this.src='{escape(logo_fallback, quote=True)}'\"/>"
-        "<div>"
-        "<div class='toolset-title'>QA Toolkit · 测试工程师常用工具集</div>"
-        "<div class='toolset-subtitle'>17 个测试工具，装进一个应用</div>"
-        "</div>"
-        "</div>"
-        "<p class='toolset-desc'>"
-        "这是同作者的姊妹项目：把造数、写用例、接口自动化、性能压测、安全基线、日志分析等日常测试活儿，"
-        "收进一个可本地运行、也能部署到云端的 Streamlit 应用。左侧选工具、右侧干活，结果统一导出 CSV / Excel / JSON / HTML；"
-        "界面自带简中 / 繁中 / English / 한국어 四种语言，首访自动定位。"
-        "更完整的操作手册、部署指南与更新记录都在项目仓库里。"
-        "</p>"
-        "<div class='toolset-points'>"
-        "<span class='toolset-point'>17 个工具开箱即用</span>"
-        "<span class='toolset-point'>本地运行 · 云端可部署</span>"
-        "<span class='toolset-point'>四种界面语言</span>"
-        "<span class='toolset-point'>结果一键导出</span>"
-        "<span class='toolset-point'>自带文档与运行记录</span>"
-        "</div>"
-        "<div class='toolset-actions'>"
-        f"<a class='toolset-btn toolset-btn-primary' href='{app_href}' target='_blank' "
-        "rel='noopener noreferrer'>在线体验 ↗</a>"
-        f"<a class='toolset-btn toolset-btn-secondary' href='{repo_href}' target='_blank' "
-        "rel='noopener noreferrer'>查看源码与文档 ↗</a>"
-        "</div>"
-        "</div>"
-    )
-    st.markdown(intro_html, unsafe_allow_html=True)
-
-    card_html = (
-        f"<a class='card-link' href='{app_href}' target='_blank' rel='noopener noreferrer'>"
-        "<article class='card-wrap'>"
-        "<div class='card-top'>"
-        "<div class='card-left'>"
-        f"<img class='toolset-logo' src='{logo_src}' alt='QA Toolkit 徽标' "
-        f"style='width:36px;height:36px;flex-basis:36px;border-radius:9px' "
-        f"onerror=\"this.src='{escape(logo_fallback, quote=True)}'\"/>"
-        "<div class='card-title-wrap'>"
-        "<div class='card-title' title='测试工程师常用工具集'>测试工程师常用工具集</div>"
-        "<div class='card-meta' title='lucas-testtool-online.streamlit.app'>lucas-testtool-online.streamlit.app</div>"
-        "</div>"
-        "</div>"
-        "<span class='card-category'>测试导航</span>"
-        "</div>"
-        "<div class='card-desc'>聚合接口、自动化、性能、安全、管理类测试工具与学习入口。</div>"
-        "<div class='card-foot'>"
-        "<div class='tags-wrap'>"
-        "<span class='tag'>测试工具</span>"
-        "<span class='tag'>导航</span>"
-        "<span class='tag'>性能</span>"
-        "<span class='tag'>自动化</span>"
-        "<span class='tag'>安全</span>"
-        "</div>"
-        "<span class='go-mark'>点击跳转 ↗</span>"
-        "</div>"
-        "</article>"
-        "</a>"
-    )
-    st.markdown(f"<div class='card-col'>{card_html}</div>", unsafe_allow_html=True)
-
-
 def main() -> None:
     st.set_page_config(page_title="Lucas 常用网站与工具导航", page_icon="🧭", layout="wide")
     data = load_data()
@@ -3547,8 +3374,6 @@ def main() -> None:
         render_announcement(data)
     elif active_tab == AI_NEWS_TAB:
         render_ai_news_tab(data)
-    elif active_tab == TEST_TOOLSET_TAB:
-        render_test_toolset_tab()
     elif active_tab == "Skill":
         render_skill_hotspots(data)
         render_tools(data, active_tab)
