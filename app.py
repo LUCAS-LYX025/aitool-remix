@@ -325,11 +325,14 @@ def specific_icon_override(
 
 
 def text_blob(item: dict) -> str:
+    # aliases are search-only synonyms (former brand names etc.) and are not
+    # rendered on the card, but must be findable (#42 follow-up).
     return " ".join(
         [
             str(item.get("name", "")),
             str(item.get("description", "")),
             " ".join(str(x) for x in (item.get("tags", []) or [])),
+            " ".join(str(x) for x in (item.get("aliases", []) or [])),
             str(item.get("category", "")),
         ]
     ).lower()

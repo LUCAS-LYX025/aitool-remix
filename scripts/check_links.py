@@ -47,13 +47,15 @@ def probe(url: str, timeout: float) -> tuple[str, str]:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 final = resp.geturl()
                 if resp.status >= 400:
-                    return f"dead:{resp.status}", final
+                    return ("soft" if resp.status == 444 else f"dead:{resp.status}"), final
                 if _bare_host(final) != _bare_host(url):
                     return f"redirect:{_bare_host(url)}→{_bare_host(final)}", final
                 return "ok", final
         except urllib.error.HTTPError as e:
             if method == "GET":
-                if e.code in (403, 429, 401):
+                # 444 is nginx's "close without response" — WAFs use it to drop
+                # non-browser clients (e.g. opentext.com); not evidence of death.
+                if e.code in (403, 429, 401, 444):
                     return "soft", url
                 return f"dead:{e.code}", url
         except Exception as exc:  # noqa: BLE001

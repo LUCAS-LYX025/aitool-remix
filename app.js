@@ -100,6 +100,8 @@
       ' ' +
       (item.tags || []).join(' ') +
       ' ' +
+      (item.aliases || []).join(' ') +
+      ' ' +
       (item.category || '')
     ).toLowerCase();
   }
