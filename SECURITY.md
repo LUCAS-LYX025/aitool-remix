@@ -25,4 +25,4 @@
 
 ## 依赖与校验
 
-`requirements.txt` / `requirements-dev.txt` 管理 Python 依赖，`tests/package.json` 管理静态版测试依赖。数据入口全部走 `scripts/validate_data.py` 的契约校验（URL 为 http(s)、`id` 唯一、必填字段齐全、分类非空等）。每次发布前请跑完整测试和链接巡检，确认无回归后再打标签。
+`requirements.txt` / `requirements-dev.txt` 管理 Python 依赖，`tests/package.json` 管理静态版测试依赖。数据入口全部走 `scripts/validate_data.py` 的契约校验（URL 为 http(s)、`id` 唯一、必填字段齐全、分类非空等）。项目目前没有自动化的依赖扫描或发布流水线：改动依赖、数据契约或渲染逻辑后，请手动跑一遍 `pytest`、`npm test`、`validate_data.py` 和 `check_links.py`，确认无回归再提交。

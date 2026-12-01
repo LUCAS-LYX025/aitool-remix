@@ -1,3 +1,5 @@
+**English** · [简体中文](docs/code_of_conduct.zh-CN.md)
+
 # Contributor Covenant Code of Conduct
 
 ## Our Pledge
