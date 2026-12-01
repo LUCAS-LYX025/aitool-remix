@@ -26,6 +26,7 @@ CATEGORY_MAP = {
     "mcps": "mcpCategories",
     "testTools": "testCategories",
     "openClaw": "openClawCategories",
+    "learningSites": "learningSitesCategories",
 }
 COMPARE_FIELDS = ("price", "openSource", "api", "chinese", "scenarios")
 
