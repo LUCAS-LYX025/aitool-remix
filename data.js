@@ -7394,15 +7394,15 @@ window.APP_DATA = {
       "id": "oc1",
       "name": "OpenClaw 官方文档",
       "url": "https://docs.openclaw.ai",
-      "description": "完整配置、技能开发、安全指南、入门向导",
+      "description": "完整配置、技能开发、安全指南、入门向导（原 Clawdbot、Moltbot，2026-01-29 定名 OpenClaw）",
       "category": "官方权威",
       "tags": [
         "官方",
         "文档",
-        "配置",
-        "技能开发",
-        "安全指南",
-        "入门"
+        "入门",
+        "Clawdbot",
+        "Moltbot",
+        "命名沿革"
       ],
       "compare": {
         "price": "免费",
@@ -7420,15 +7420,15 @@ window.APP_DATA = {
       "id": "oc2",
       "name": "OpenClaw GitHub 主仓",
       "url": "https://github.com/openclaw/openclaw",
-      "description": "源码、CLI 命令、部署脚本、更新日志",
+      "description": "源码、CLI 命令、部署脚本、更新日志（原 Clawdbot、Moltbot，2026-01-29 定名 OpenClaw）",
       "category": "官方权威",
       "tags": [
         "官方",
-        "GitHub",
         "源码",
         "CLI",
-        "部署",
-        "更新日志"
+        "Clawdbot",
+        "Moltbot",
+        "命名沿革"
       ],
       "compare": {
         "price": "免费",
@@ -7445,15 +7445,15 @@ window.APP_DATA = {
     {
       "id": "oc3",
       "name": "ClawHub（技能仓库）",
-      "url": "https://clawhub.com",
-      "description": "官方技能商店，700+ 现成技能，开发模板",
-      "category": "官方权威",
+      "url": "https://clawhub.ai",
+      "description": "官方技能商店，数万级现成技能与开发模板，支持向量搜索",
+      "category": "生态与社区",
       "tags": [
-        "官方",
         "技能商店",
-        "技能",
+        "技能市场",
         "模板",
-        "700+"
+        "官方",
+        "生态"
       ],
       "compare": {
         "price": "免费",
@@ -7462,7 +7462,7 @@ window.APP_DATA = {
         "chinese": "部分",
         "scenarios": [
           "技能商店",
-          "技能",
+          "技能市场",
           "模板"
         ]
       }
@@ -7544,25 +7544,26 @@ window.APP_DATA = {
     },
     {
       "id": "oc7",
-      "name": "灵缇 OpenClaw 中文站",
-      "url": "https://code.lingti.com/clawdbot",
-      "description": "中文部署指南、多平台接入教程",
+      "name": "月球基地 OpenClaw 实战教程",
+      "url": "https://blog.eimoon.com/p/openclaw-tutorial-control-pc-from-whatsapp/",
+      "description": "中文实战全攻略：WhatsApp 远程调遣电脑、文件检索、报告生成与技能编写",
       "category": "中文精选",
       "tags": [
         "中文",
-        "部署指南",
-        "多平台",
-        "接入教程"
+        "实战",
+        "教程",
+        "WhatsApp",
+        "技能编写"
       ],
       "compare": {
         "price": "免费",
-        "openSource": "部分",
-        "api": "部分",
+        "openSource": "不适用",
+        "api": "不适用",
         "chinese": "是",
         "scenarios": [
-          "中文",
-          "部署指南",
-          "多平台"
+          "实战",
+          "远程控制",
+          "技能编写"
         ]
       }
     },
@@ -7618,26 +7619,26 @@ window.APP_DATA = {
     },
     {
       "id": "oc10",
-      "name": "OpenClaw Windows 适配",
-      "url": "https://github.com/shanselman/openclaw-windows-hub",
-      "description": "系统托盘、PowerToys 集成、WSL2 部署参考",
+      "name": "OpenClaw Windows 伴侣套件",
+      "url": "https://github.com/openclaw/openclaw-windows-node",
+      "description": "官方 Windows 伴侣套件：桌面 Hub、系统托盘、PowerToys 集成、原生部署参考",
       "category": "技能开发与进阶",
       "tags": [
         "Windows",
+        "桌面",
+        "伴侣套件",
         "系统托盘",
-        "PowerToys",
-        "WSL2",
-        "部署"
+        "PowerToys"
       ],
       "compare": {
         "price": "免费",
         "openSource": "是",
-        "api": "部分",
+        "api": "否",
         "chinese": "部分",
         "scenarios": [
           "Windows",
-          "系统托盘",
-          "PowerToys"
+          "桌面",
+          "伴侣套件"
         ]
       }
     },
@@ -7645,24 +7646,24 @@ window.APP_DATA = {
       "id": "oc11",
       "name": "DataCamp 教程",
       "url": "https://www.datacamp.com/tutorial/moltbot-clawdbot-tutorial",
-      "description": "WhatsApp 控制电脑、定时任务配置",
+      "description": "WhatsApp 控制电脑、定时任务配置（有官方中文版教程）",
       "category": "英文进阶",
       "tags": [
         "英文",
         "教程",
         "WhatsApp",
-        "控制电脑",
-        "定时任务"
+        "定时任务",
+        "中文版"
       ],
       "compare": {
         "price": "免费",
         "openSource": "部分",
         "api": "部分",
-        "chinese": "否",
+        "chinese": "是",
         "scenarios": [
-          "英文",
           "教程",
-          "WhatsApp"
+          "WhatsApp",
+          "定时任务"
         ]
       }
     },
@@ -7717,39 +7718,41 @@ window.APP_DATA = {
     },
     {
       "id": "oc14",
-      "name": "OpenClaw Discussions",
-      "url": "https://github.com/openclaw/openclaw/discussions",
-      "description": "官方社区讨论区，问题交流、功能提案与实践分享",
+      "name": "OpenClaw GitHub Issues",
+      "url": "https://github.com/openclaw/openclaw/issues",
+      "description": "官方问题追踪与功能请求，查看已知问题、提交 Bug 与建议",
       "category": "官方权威",
       "tags": [
+        "问题追踪",
+        "Issue",
+        "功能请求",
         "官方",
-        "社区",
-        "讨论",
-        "实践"
+        "反馈"
       ],
       "compare": {
         "price": "免费",
         "openSource": "是",
-        "api": "部分",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
-          "讨论",
-          "实践",
-          "效率提升"
+          "问题追踪",
+          "反馈",
+          "功能请求"
         ]
       }
     },
     {
       "id": "oc15",
-      "name": "OpenClaw Onboarding Overview",
-      "url": "https://docs.openclaw.ai/docs/getting-started/onboarding/overview",
-      "description": "官方上手总览，梳理 onboarding 流程与关键概念",
+      "name": "OpenClaw 入门总览",
+      "url": "https://docs.openclaw.ai/start/getting-started",
+      "description": "官方入门总览：5 分钟上手路径、Gateway 与认证配置、关键概念梳理",
       "category": "官方权威",
       "tags": [
+        "入门",
+        "上手",
+        "总览",
         "官方",
-        "文档",
-        "Onboarding",
-        "总览"
+        "Onboarding"
       ],
       "compare": {
         "price": "免费",
@@ -7757,23 +7760,24 @@ window.APP_DATA = {
         "api": "否",
         "chinese": "部分",
         "scenarios": [
-          "文档",
-          "Onboarding",
-          "总览"
+          "入门",
+          "上手",
+          "概念"
         ]
       }
     },
     {
       "id": "oc16",
-      "name": "OpenClaw Onboarding CLI",
-      "url": "https://docs.openclaw.ai/docs/getting-started/onboarding/cli",
-      "description": "CLI onboarding 指南，覆盖命令流程与配置步骤",
+      "name": "OpenClaw Onboarding 向导",
+      "url": "https://docs.openclaw.ai/start/wizard",
+      "description": "Onboarding（CLI）向导完整参考：命令流程、快速开始与自定义配置步骤",
       "category": "官方权威",
       "tags": [
-        "官方",
         "CLI",
         "Onboarding",
-        "配置"
+        "向导",
+        "配置",
+        "官方"
       ],
       "compare": {
         "price": "免费",
@@ -7789,15 +7793,16 @@ window.APP_DATA = {
     },
     {
       "id": "oc17",
-      "name": "OpenClaw Onboarding Reference",
-      "url": "https://docs.openclaw.ai/docs/getting-started/onboarding/reference",
-      "description": "Onboarding 参考文档，提供参数说明与常见问题定位",
+      "name": "OpenClaw 故障排查",
+      "url": "https://docs.openclaw.ai/help/troubleshooting",
+      "description": "常见问题定位与修复指引，配合 openclaw doctor/triage 诊断命令使用",
       "category": "官方权威",
       "tags": [
-        "官方",
-        "参考",
-        "Onboarding",
-        "参数"
+        "故障排查",
+        "诊断",
+        "常见问题",
+        "doctor",
+        "官方"
       ],
       "compare": {
         "price": "免费",
@@ -7805,9 +7810,159 @@ window.APP_DATA = {
         "api": "否",
         "chinese": "部分",
         "scenarios": [
-          "参考",
-          "Onboarding",
-          "参数"
+          "排查",
+          "诊断",
+          "FAQ"
+        ]
+      }
+    },
+    {
+      "id": "oc18",
+      "name": "awesome-openclaw-skills",
+      "url": "https://github.com/VoltAgent/awesome-openclaw-skills",
+      "description": "社区策展的 5,400+ 技能总清单，按场景分类并附安装指引（原 Clawdbot/Moltbot 技能列表）",
+      "category": "技能开发与进阶",
+      "tags": [
+        "技能清单",
+        "策展",
+        "awesome",
+        "索引",
+        "Clawdbot"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "技能清单",
+          "策展",
+          "索引"
+        ]
+      }
+    },
+    {
+      "id": "oc19",
+      "name": "ClawSkills 技能策展站",
+      "url": "https://clawskills.sh",
+      "description": "第三方技能策展与榜单：5,100+ 技能评分精选，帮你过滤地雷、发现高质量技能",
+      "category": "生态与社区",
+      "tags": [
+        "策展",
+        "榜单",
+        "技能发现",
+        "评分",
+        "精选"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "不适用",
+        "chinese": "否",
+        "scenarios": [
+          "策展",
+          "榜单",
+          "技能发现"
+        ]
+      }
+    },
+    {
+      "id": "oc20",
+      "name": "OpenClaw Wiki",
+      "url": "https://openclaw-wiki.com/wiki.php",
+      "description": "社区维护的 OpenClaw 百科：命名沿革（Clawdbot→Moltbot→OpenClaw）、功能速览与生态图谱",
+      "category": "生态与社区",
+      "tags": [
+        "百科",
+        "命名沿革",
+        "生态",
+        "Wiki",
+        "Clawdbot"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "不适用",
+        "chinese": "否",
+        "scenarios": [
+          "百科",
+          "沿革",
+          "生态图谱"
+        ]
+      }
+    },
+    {
+      "id": "oc21",
+      "name": "OpenClaw 中文帮助中心",
+      "url": "https://clawdocs.cc/help",
+      "description": "中文帮助中心：快速诊断、FAQ、故障排查、调试指南与 QQ 群入口",
+      "category": "中文精选",
+      "tags": [
+        "中文",
+        "帮助",
+        "FAQ",
+        "故障排查",
+        "社区"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "不适用",
+        "chinese": "是",
+        "scenarios": [
+          "中文帮助",
+          "FAQ",
+          "故障排查"
+        ]
+      }
+    },
+    {
+      "id": "oc22",
+      "name": "阿里云 OpenClaw Skill 榜单",
+      "url": "https://developer.aliyun.com/article/1714848",
+      "description": "2026 必备 Skill 榜单：按场景精选技能与安装命令，附阿里云/本地部署流程",
+      "category": "中文精选",
+      "tags": [
+        "中文",
+        "榜单",
+        "部署",
+        "阿里云",
+        "技能"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "不适用",
+        "api": "不适用",
+        "chinese": "是",
+        "scenarios": [
+          "榜单",
+          "部署教程",
+          "技能精选"
+        ]
+      }
+    },
+    {
+      "id": "oc23",
+      "name": "清华 OpenClaw 深度研究报告 2.0",
+      "url": "https://news.10jqka.com.cn/20260314/c675294553.shtml",
+      "description": "2.0 核心变革、产品体系与生态布局全景解析，基于 18000+ 全事件复盘",
+      "category": "中文精选",
+      "tags": [
+        "研究报告",
+        "生态",
+        "产品体系",
+        "中文",
+        "深度分析"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "不适用",
+        "api": "不适用",
+        "chinese": "是",
+        "scenarios": [
+          "研究报告",
+          "生态分析",
+          "产品体系"
         ]
       }
     }
@@ -7864,7 +8019,8 @@ window.APP_DATA = {
     "官方权威",
     "中文精选",
     "技能开发与进阶",
-    "英文进阶"
+    "英文进阶",
+    "生态与社区"
   ],
   "announcement": {
     "sections": [
