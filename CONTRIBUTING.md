@@ -1,0 +1,104 @@
+# 参与 aitool-remix 贡献
+
+感谢你帮忙维护这份 AI / 测试工具索引。Issue、文档、数据条目、图标、测试和代码都欢迎。参与即表示你同意遵守 [行为准则](CODE_OF_CONDUCT.md)。
+
+## 开始前
+
+- **死链 / 字段失实 / 工具收录**：用 [GitHub Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues)。死链附上条目名称，新工具附上官网地址和建议分类。
+- **安全问题**：**不要**开公开 Issue。按 [SECURITY.md](SECURITY.md) 通过仓库的 Security 页私下报告。
+- **较大的改动**（新增栏目、改数据结构、改渲染逻辑）：先开 Issue 说明要解决的问题和思路，方向确认后再发 PR。
+- **数据真实性**：收录的是第三方站点，`description` 写「解决什么问题」，`compare` 字段是人工判断。请尽量核实官网信息与当前状态，不要写「很强大」这类空话。
+
+## 本地启动
+
+项目有两条渲染路径，按需选一条：
+
+```bash
+git clone https://github.com/LUCAS-LYX025/aitool-remix.git
+cd aitool-remix
+python3 -m venv .venv
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python3 -m pip install -r requirements.txt
+streamlit run app.py               # 全功能版，http://localhost:8501
+```
+
+静态版无需装依赖：
+
+```bash
+python3 -m http.server 8080        # 打开 http://localhost:8080/index.html
+```
+
+## 提交改动
+
+1. Fork 仓库，从最新的 `main` 建一个短生命周期的分支。
+2. 改动保持聚焦。新增或修正条目时按下面的「数据维护」流程走一遍校验。
+3. 跑一遍相关的检查（见下）。
+4. 发 Pull Request，说明**改了什么**、**为什么**、**怎么验证的**，列出你实际测过的环境（Streamlit / 静态 / 浏览器）。
+5. 不要提交 `.cache/`、`.venv/`、`node_modules/`、截图临时文件或任何令牌。
+
+### 检查命令
+
+```bash
+python3 scripts/build_static_data.py --check  # data.js 是否与 data.json 同步
+python3 scripts/validate_data.py              # 数据契约 + 倒计时时效
+python3 scripts/check_links.py                # 外链存活巡检
+python3 -m pytest tests/ -q                   # 数据契约 + Streamlit 应用测试
+cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+）
+```
+
+## 数据维护
+
+所有条目都在 `data.json`，是唯一数据源；静态版的 `data.js` 由它生成。收录新工具的完整流程：**改 `data.json` → 补图标 → 验链接 → 重生成 → 校验**。
+
+### 加一个条目
+
+在 `data.json` 对应栏目追加对象（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `learningSites` / `openClaw`）：
+
+```json
+{
+  "id": "unique-id",
+  "name": "工具名",
+  "url": "https://example.com",
+  "description": "一句话说清它能干什么",
+  "tags": ["标签1", "标签2", "标签3"],
+  "category": "AI编程",
+  "compare": { "price": "免费", "openSource": "是", "api": "是", "chinese": "是", "scenarios": ["..."] }
+}
+```
+
+约定：
+
+- `id` 在同栏目内唯一；`url` 必须是 http(s) 的可访问地址
+- `tags` 控制 3~6 个，太多会稀释搜索权重
+- `description` 写「解决什么问题」，不要写空话
+- 带分类的栏目（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `openClaw`）必须填 `category`，且值要在对应 `*Categories` 列表里，**不允许留空**
+- `compare` 五个字段尽量齐全；缺失时页面会按 `tags` / `description` 推断，但对比结果会不准
+- `aliases` 可选（1~4 个去重非空字符串）：产品更名 / 收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染
+
+### 加图标
+
+1. 图标丢进 `icons/`，文件名建议用域名 slug，如 `openai-com.png`
+2. 在 `icons/name_overrides.json` 加映射：`{ "网站名称": "openai-com" }`
+3. 也可以跑 `python3 scripts/fetch_icons.py` 自动抓取缺失的图标
+
+### 加倒计时事件 / Skill 热点
+
+- 倒计时事件在 `data.json` 的 `aiUpcomingEvents` 里追加，`target_at` 必须是带时区的未来时间，过期条目会让 `validate_data.py` 报错
+- Skill 热点在 `data.json` 的 `skillHotspots` 里按分类维护，条目含 GitHub 仓库地址时页面会定时拉最新 Star 和提交时间
+
+## 代码位置
+
+| 想做什么 | 看这里 |
+| --- | --- |
+| 加 / 改工具条目 | `data.json` 对应栏目数组 |
+| 改静态版渲染 | `app.js` + `styles.css`，数据来自 `data.js` |
+| 改 Streamlit 版 | `app.py`，新闻 / 热点 / 对比逻辑都在这里 |
+| 改数据契约校验 | `scripts/validate_data.py` |
+| 改静态数据生成 | `scripts/build_static_data.py` |
+| 补图标 | `icons/` + `icons/name_overrides.json` |
+
+改完 `data.json` 一定要跑 `python3 scripts/build_static_data.py` 重新生成 `data.js`，否则静态版不生效，`tests/test_data.py` 也会因两者不一致而失败。
+
+## 许可
+
+aitool-remix 采用 [MIT License](LICENSE) 发布。参与贡献即表示你的改动按同样条款授权。收录的第三方站点与图标版权归各自所有者，列在本项目里不代表它们为本站背书。
