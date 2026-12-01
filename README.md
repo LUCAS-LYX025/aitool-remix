@@ -47,6 +47,13 @@ python3 -m http.server 8080
 
 Windows 用户把 `source .venv/bin/activate` 换成 `.venv\Scripts\activate`。Streamlit 版打开 `http://localhost:8501`，静态版打开 `http://localhost:8080/index.html`。
 
+Docker 版（免装 Python 依赖）：
+
+```bash
+docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.0.0
+# 打开 http://localhost:8501
+```
+
 </div>
 
 **[GitHub](https://github.com/LUCAS-LYX025/aitool-remix)** · [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) · [界面截图](#界面) · [数据维护](#数据维护) · [测试](#测试)
