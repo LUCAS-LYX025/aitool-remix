@@ -80,6 +80,12 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
             tags = item.get("tags")
             if not isinstance(tags, list) or not 3 <= len(tags) <= 6:
                 errors.append(f"{where} ({name}): tags should be 3-6, got {len(tags) if isinstance(tags, list) else tags!r}")
+            aliases = item.get("aliases")
+            if aliases is not None:
+                if not isinstance(aliases, list) or not 1 <= len(aliases) <= 4:
+                    errors.append(f"{where} ({name}): aliases should be a list of 1-4 strings, got {aliases!r}")
+                elif any(not str(a).strip() for a in aliases):
+                    errors.append(f"{where} ({name}): aliases must be non-empty strings")
             compare = item.get("compare")
             if not isinstance(compare, dict):
                 errors.append(f"{where} ({name}): missing compare")

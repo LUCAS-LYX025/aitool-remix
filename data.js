@@ -50,7 +50,7 @@ window.APP_DATA = {
     {
       "id": "2",
       "name": "Claude",
-      "url": "https://www.anthropic.com/claude",
+      "url": "https://claude.com",
       "description": "主打长文本处理与安全合规，支持100k+上下文窗口，适合文档分析、代码审计",
       "category": "AI工具",
       "tags": [
@@ -69,19 +69,24 @@ window.APP_DATA = {
           "代码审阅",
           "知识问答"
         ]
-      }
+      },
+      "aliases": [
+        "Anthropic Claude",
+        "anthropic.com/claude"
+      ]
     },
     {
       "id": "3",
-      "name": "文心一言",
-      "url": "https://yiyan.baidu.com",
-      "description": "国内自研大模型，支持中文语境下的文本创作、代码生成、多模态交互",
+      "name": "百度文心助手",
+      "url": "https://wenxin.baidu.com",
+      "description": "百度 AI 助手（原文心一言），支持中文语境下的文本创作、代码生成、多模态交互与办公学习",
       "category": "AI工具",
       "tags": [
-        "对话",
-        "AI",
+        "百度",
         "中文",
-        "创作"
+        "写作",
+        "多模态",
+        "办公"
       ],
       "compare": {
         "price": "免费+付费",
@@ -93,19 +98,25 @@ window.APP_DATA = {
           "办公问答",
           "代码生成"
         ]
-      }
+      },
+      "aliases": [
+        "文心一言",
+        "yiyan",
+        "文心"
+      ]
     },
     {
       "id": "4",
-      "name": "通义千问",
-      "url": "https://tongyi.aliyun.com",
-      "description": "阿里达摩院研发的大模型，擅长电商、企业服务场景，支持多轮对话、文档总结",
+      "name": "千问大模型",
+      "url": "https://qianwen.aliyun.com",
+      "description": "阿里巴巴统一 AI 品牌（原通义千问，2026-03 统一为千问/Qwen），基础与专业模型全系，千问 App 与百炼平台",
       "category": "AI工具",
       "tags": [
-        "对话",
-        "AI",
-        "电商",
-        "企业"
+        "大模型",
+        "阿里",
+        "Qwen",
+        "企业助手",
+        "问答"
       ],
       "compare": {
         "price": "免费+付费",
@@ -117,7 +128,12 @@ window.APP_DATA = {
           "问答写作",
           "多模态交互"
         ]
-      }
+      },
+      "aliases": [
+        "通义千问",
+        "Qwen",
+        "tongyi"
+      ]
     },
     {
       "id": "5",
@@ -170,7 +186,7 @@ window.APP_DATA = {
     {
       "id": "7",
       "name": "Kimi",
-      "url": "https://kimi.moonshot.cn",
+      "url": "https://www.kimi.com",
       "description": "月之暗面出品，支持超长上下文分析的AI助手",
       "category": "AI工具",
       "tags": [
@@ -188,7 +204,12 @@ window.APP_DATA = {
           "资料总结",
           "问答检索"
         ]
-      }
+      },
+      "aliases": [
+        "Kimi",
+        "moonshot",
+        "月之暗面"
+      ]
     },
     {
       "id": "8",
@@ -309,7 +330,7 @@ window.APP_DATA = {
     {
       "id": "13",
       "name": "LiblibAI",
-      "url": "https://www.liblib.ai",
+      "url": "https://www.liblib.art",
       "description": "一站式AI内容创作生成平台",
       "category": "AI图像",
       "tags": [
@@ -355,7 +376,7 @@ window.APP_DATA = {
     {
       "id": "15",
       "name": "美图设计室",
-      "url": "https://design.meitu.com",
+      "url": "https://www.designkit.cn",
       "description": "AI图像创作和设计平台",
       "category": "AI图像",
       "tags": [
@@ -424,7 +445,7 @@ window.APP_DATA = {
     {
       "id": "100",
       "name": "稿定AI",
-      "url": "https://www.gaoding.com/ai",
+      "url": "https://www.gaoding.art",
       "description": "一站式AI设计工具，图像和设计生成",
       "category": "AI图像",
       "tags": [
@@ -562,7 +583,7 @@ window.APP_DATA = {
     {
       "id": "106",
       "name": "通义万相",
-      "url": "https://www.tongyi.com/wanxiang",
+      "url": "https://tongyi.aliyun.com/wan/",
       "description": "阿里巴巴AI创意工具，图像生成平台",
       "category": "AI图像",
       "tags": [
@@ -580,7 +601,12 @@ window.APP_DATA = {
           "创意",
           "视觉创作"
         ]
-      }
+      },
+      "aliases": [
+        "通义万相",
+        "万相",
+        "Wanxiang"
+      ]
     },
     {
       "id": "107",
@@ -814,26 +840,30 @@ window.APP_DATA = {
     },
     {
       "id": "117",
-      "name": "Kira",
-      "url": "https://www.kira.ai",
-      "description": "AI图像生成和编辑工具",
-      "category": "AI图像",
+      "name": "Kira（Litera Review）",
+      "url": "https://www.litera.com/capabilities/review",
+      "description": "合同与文档 AI 审阅工具（Kira，已被 Litera 收购并入 Review），法律与尽调场景的条款识别",
+      "category": "数据文档",
       "tags": [
-        "图像生成",
-        "AI",
-        "编辑"
+        "合同审查",
+        "文档审阅",
+        "法律科技",
+        "Litera"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
+        "price": "付费",
+        "openSource": "否",
         "api": "部分",
-        "chinese": "部分",
+        "chinese": "否",
         "scenarios": [
-          "图像生成",
-          "编辑",
-          "视觉创作"
+          "合同审查",
+          "文档审阅",
+          "法律科技"
         ]
-      }
+      },
+      "aliases": [
+        "Kira"
+      ]
     },
     {
       "id": "118",
@@ -1091,8 +1121,8 @@ window.APP_DATA = {
     {
       "id": "125",
       "name": "Vidu",
-      "url": "https://www.vidu.ai",
-      "description": "生数科技推出的AI视频生成工具",
+      "url": "https://www.vidu.cn",
+      "description": "生数科技推出的 AI 视频生成工具（中文站；海外版对国内网络受限）",
       "category": "AI视频",
       "tags": [
         "视频生成",
@@ -1343,26 +1373,31 @@ window.APP_DATA = {
     },
     {
       "id": "136",
-      "name": "Sora",
-      "url": "https://openai.com/sora",
-      "description": "OpenAI推出的AI视频生成工具，高质量视频生成",
+      "name": "Sora（已停服）",
+      "url": "https://help.openai.com/en/articles/20001152-what-to-know-about-the-sora-discontinuation",
+      "description": "OpenAI 视频生成产品，2026-03 宣布关停、2026-04-26 全量停服（App/API 全下线），仅作历史参考",
       "category": "AI视频",
       "tags": [
+        "已停服",
         "视频生成",
-        "AI",
+        "历史",
         "OpenAI"
       ],
       "compare": {
-        "price": "付费",
+        "price": "不适用",
         "openSource": "否",
-        "api": "否",
+        "api": "不适用",
         "chinese": "部分",
         "scenarios": [
-          "高质量文生视频",
-          "镜头级生成",
-          "创意视频制作"
+          "历史参考",
+          "已停服",
+          "视频生成"
         ]
-      }
+      },
+      "aliases": [
+        "Sora",
+        "Sora 2"
+      ]
     },
     {
       "id": "137",
@@ -1482,7 +1517,7 @@ window.APP_DATA = {
     {
       "id": "142",
       "name": "通义万相AI视频",
-      "url": "https://www.tongyi.com/wanxiang/video",
+      "url": "https://tongyi.aliyun.com/wan/wanxiang/video",
       "description": "通义万相AI视频生成工具",
       "category": "AI视频",
       "tags": [
@@ -1500,7 +1535,11 @@ window.APP_DATA = {
           "通义",
           "内容创作"
         ]
-      }
+      },
+      "aliases": [
+        "通义万相AI视频",
+        "万相视频"
+      ]
     },
     {
       "id": "143",
@@ -2382,14 +2421,15 @@ window.APP_DATA = {
     },
     {
       "id": "27",
-      "name": "v0.dev",
-      "url": "https://v0.dev",
-      "description": "Vercel推出的生成UI组件的AI",
+      "name": "v0",
+      "url": "https://v0.app",
+      "description": "Vercel 推出的生成 UI 组件的 AI（原 v0.dev），对话式产出前端原型与组件草稿",
       "category": "AI编程",
       "tags": [
-        "编程",
-        "AI",
-        "UI"
+        "UI生成",
+        "前端原型",
+        "组件草稿",
+        "Vercel"
       ],
       "compare": {
         "price": "免费+付费",
@@ -2401,18 +2441,22 @@ window.APP_DATA = {
           "前端原型",
           "组件草稿"
         ]
-      }
+      },
+      "aliases": [
+        "v0.dev"
+      ]
     },
     {
       "id": "28",
-      "name": "Tabnine",
-      "url": "https://www.tabnine.com",
-      "description": "专注于隐私和安全的代码补全工具",
+      "name": "Tabnine（Tricentis 旗下）",
+      "url": "https://www.tricentis.com/products",
+      "description": "AI 代码补全工具，已并入 Tricentis 智能质量工程平台，面向企业代码助手与测试自动化",
       "category": "AI编程",
       "tags": [
-        "编程",
-        "AI",
-        "代码补全"
+        "代码补全",
+        "企业",
+        "Tricentis",
+        "质量工程"
       ],
       "compare": {
         "price": "免费+付费",
@@ -2613,8 +2657,8 @@ window.APP_DATA = {
     {
       "id": "37",
       "name": "RapidMiner",
-      "url": "https://rapidminer.com",
-      "description": "企业级AI数据分析平台，支持机器学习模型构建、数据预处理、自动化分析流程",
+      "url": "https://www.siemens.com/en-us/products/rapidminer/",
+      "description": "企业级 AI 数据分析平台，支持机器学习模型构建、数据预处理、自动化分析流程（西门子旗下，原 RapidMiner）",
       "category": "数据文档",
       "tags": [
         "数据分析",
@@ -2912,7 +2956,7 @@ window.APP_DATA = {
     {
       "id": "50",
       "name": "Notion AI",
-      "url": "https://www.notion.so/product/ai",
+      "url": "https://www.notion.com/product/ai",
       "description": "集成AI功能的笔记和协作工具",
       "category": "效率工具",
       "tags": [
@@ -3211,7 +3255,7 @@ window.APP_DATA = {
     {
       "id": "58",
       "name": "Vite",
-      "url": "https://vitejs.dev",
+      "url": "https://vite.dev",
       "description": "极速的前端构建工具",
       "category": "开发工具",
       "tags": [
@@ -3510,7 +3554,7 @@ window.APP_DATA = {
     {
       "id": "71",
       "name": "YouWare",
-      "url": "https://www.youware.ai",
+      "url": "https://www.youware.com",
       "description": "一站式AI编程社区，代码分享和学习",
       "category": "AI编程",
       "tags": [
@@ -4125,7 +4169,7 @@ window.APP_DATA = {
     {
       "id": "220",
       "name": "FLUX",
-      "url": "https://blackforestlabs.ai",
+      "url": "https://bfl.ai",
       "description": "Black Forest Labs 的开源图像生成模型家族，文生图质量与文字渲染能力处于第一梯队",
       "category": "AI图像",
       "tags": [
@@ -4142,7 +4186,11 @@ window.APP_DATA = {
           "文生图",
           "模型 API"
         ]
-      }
+      },
+      "aliases": [
+        "Black Forest Labs",
+        "blackforestlabs"
+      ]
     }
   ],
   "prompts": [
@@ -5420,15 +5468,15 @@ window.APP_DATA = {
     },
     {
       "id": "s28",
-      "name": "Smithery Skills Market",
-      "url": "https://smithery.ai/skills",
-      "description": "社区 Skill 市场，展示激活次数与 GitHub Star，提供 Skill 创建工具与一键安装",
+      "name": "Smithery MCP 市场（Arcade）",
+      "url": "https://smithery.ai/servers",
+      "description": "MCP 服务器市场，展示调用统计与 GitHub Star，提供一键安装；Smithery 现已并入 Arcade",
       "tags": [
-        "Skill",
         "市场",
         "统计",
         "安装",
-        "社区"
+        "MCP",
+        "Arcade"
       ],
       "category": "市场聚合",
       "compare": {
@@ -6343,7 +6391,7 @@ window.APP_DATA = {
     {
       "id": "tt7",
       "name": "Apifox",
-      "url": "https://www.apifox.cn",
+      "url": "https://apifox.com",
       "description": "API设计、开发、测试一体化协作平台，集API文档管理、接口调试、Mock数据生成、自动化测试于一体，国产工具，适合团队协作",
       "category": "接口/自动化测试工具",
       "tags": [
@@ -6419,14 +6467,15 @@ window.APP_DATA = {
     {
       "id": "tt10",
       "name": "LoadRunner",
-      "url": "https://www.microfocus.com/en-us/products/loadrunner-pro/overview",
-      "description": "商用老牌性能测试工具，功能全，支持复杂高并发/分布式场景，适配大型企业级项目性能压测",
+      "url": "https://www.opentext.com/products/loadrunner-professional",
+      "description": "商用老牌性能测试工具，功能全，支持复杂高并发/分布式场景（OpenText 旗下，原 Micro Focus）",
       "category": "性能测试工具",
       "tags": [
         "性能测试",
         "商用",
         "企业级",
-        "高并发"
+        "压测",
+        "OpenText"
       ],
       "compare": {
         "price": "付费",
@@ -6612,7 +6661,7 @@ window.APP_DATA = {
     {
       "id": "tt18",
       "name": "TestRail",
-      "url": "https://www.gurock.com/testrail",
+      "url": "https://www.testrail.com",
       "description": "专业测试用例管理工具，用例分层管理、报告自动化生成，无缝集成Jira/GitHub，适配团队协作",
       "category": "缺陷/用例管理工具",
       "tags": [
@@ -6851,25 +6900,26 @@ window.APP_DATA = {
     },
     {
       "id": "tt28",
-      "name": "Selenium IDE AI插件",
-      "url": "https://www.selenium.dev/ide/",
-      "description": "为Selenium IDE增强AI能力，自动补全断言、识别动态元素、优化录制用例，快速生成可复用自动化用例",
-      "category": "AI测试专属工具",
+      "name": "Selenium IDE",
+      "url": "https://www.selenium.dev/selenium-ide/",
+      "description": "官方开源录制回放测试工具（浏览器扩展），一键录制生成可复用自动化用例，可导出 WebDriver 脚本",
+      "category": "接口/自动化测试工具",
       "tags": [
-        "AI测试",
+        "录制回放",
         "Selenium",
+        "自动化",
         "用例生成",
-        "插件"
+        "浏览器扩展"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "是",
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
         "chinese": "部分",
         "scenarios": [
-          "AI测试",
-          "Selenium",
-          "用例生成"
+          "录制回放",
+          "自动化用例",
+          "Selenium"
         ]
       }
     },
@@ -7399,10 +7449,10 @@ window.APP_DATA = {
       "tags": [
         "官方",
         "文档",
-        "入门",
-        "Clawdbot",
-        "Moltbot",
-        "命名沿革"
+        "配置",
+        "技能开发",
+        "安全指南",
+        "入门"
       ],
       "compare": {
         "price": "免费",
@@ -7414,7 +7464,11 @@ window.APP_DATA = {
           "配置",
           "技能开发"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc2",
@@ -7426,9 +7480,8 @@ window.APP_DATA = {
         "官方",
         "源码",
         "CLI",
-        "Clawdbot",
-        "Moltbot",
-        "命名沿革"
+        "部署",
+        "更新日志"
       ],
       "compare": {
         "price": "免费",
@@ -7440,7 +7493,11 @@ window.APP_DATA = {
           "CLI",
           "部署"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc3",
@@ -7465,7 +7522,11 @@ window.APP_DATA = {
           "技能市场",
           "模板"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc4",
@@ -7714,7 +7775,11 @@ window.APP_DATA = {
           "更新日志",
           "版本"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc14",
@@ -7739,7 +7804,11 @@ window.APP_DATA = {
           "反馈",
           "功能请求"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc15",
@@ -7764,7 +7833,11 @@ window.APP_DATA = {
           "上手",
           "概念"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc16",
@@ -7839,7 +7912,11 @@ window.APP_DATA = {
           "策展",
           "索引"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc19",
@@ -7889,7 +7966,11 @@ window.APP_DATA = {
           "沿革",
           "生态图谱"
         ]
-      }
+      },
+      "aliases": [
+        "Clawdbot",
+        "Moltbot"
+      ]
     },
     {
       "id": "oc21",

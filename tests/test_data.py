@@ -264,14 +264,36 @@ def test_openclaw_dead_links_removed():
 
 
 def test_openclaw_old_names_searchable():
-    """#39/#42: Clawdbot/Moltbot must be findable via search text."""
+    """#39/#42: Clawdbot/Moltbot must be findable via the aliases mechanism."""
     data = validate_data.load_data()
+    alias_hits = [
+        m["name"] for m in data["openClaw"]
+        if {"Clawdbot", "Moltbot"} & set(m.get("aliases", []) or [])
+    ]
+    assert len(alias_hits) >= 3, f"expected >=3 entries carrying old-name aliases, got {alias_hits}"
     blob = " ".join(
-        (m.get("name", "") + " " + m.get("description", "") + " " + " ".join(m.get("tags", [])))
+        (m.get("name", "") + " " + m.get("description", "") + " " + " ".join(m.get("tags", []))
+         + " " + " ".join(m.get("aliases", []) or []))
         for m in data["openClaw"]
     )
     assert "Clawdbot" in blob, "old name Clawdbot not indexed anywhere"
     assert "Moltbot" in blob, "old name Moltbot not indexed anywhere"
+
+
+def test_aliases_field_shape():
+    """aliases is optional but must be a tight list of non-empty strings."""
+    data = validate_data.load_data()
+    checked = 0
+    for key in ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]:
+        for item in data[key]:
+            aliases = item.get("aliases")
+            if aliases is None:
+                continue
+            checked += 1
+            assert isinstance(aliases, list) and 1 <= len(aliases) <= 4, f"{item.get('name')}: bad aliases {aliases!r}"
+            assert all(str(a).strip() for a in aliases), f"{item.get('name')}: empty alias"
+            assert len(set(aliases)) == len(aliases), f"{item.get('name')}: duplicate aliases"
+    assert checked >= 3, "aliases mechanism unused"
 
 
 def test_openclaw_ecosystem_entries_present():
@@ -293,3 +315,81 @@ def test_openclaw_compare_subject_parametrized():
     """#40: compare panel must say 'OpenClaw 资源', not the generic '工具'."""
     src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert '"OpenClaw": "OpenClaw 资源"' in src, "OpenClaw subject mapping missing in app.py"
+
+
+def test_audit_dead_links_fixed():
+    """#44/#45: rotated/dead hosts from the full-site audit must be gone."""
+    data = validate_data.load_data()
+    stale = [
+        "smithery.ai/skills",            # market moved to /servers (now part of Arcade)
+        "selenium.dev/ide/",             # page moved to /selenium-ide/
+        "microfocus.com",                # LoadRunner now under opentext.com
+        "yiyan.baidu.com",               # 文心一言 renamed, domain moved
+        "kimi.moonshot.cn",              # kimi.com
+        "v0.dev",                        # v0.app
+        "vitejs.dev",                    # vite.dev
+        "kira.ai",                       # litera.com
+        "tabnine.com/",                  # tricentis.com
+        "openai.com/sora",               # discontinued, points at notice
+        "blackforestlabs.ai",            # bfl.ai
+        "apifox.cn",                     # apifox.com
+        "gurock.com",                    # testrail.com
+        "liblib.ai",                     # liblib.art
+        "notion.so",                     # notion.com
+        "youware.ai",                    # youware.com
+        "www.tongyi.com/wanxiang",       # tongyi.aliyun.com/wan/
+    ]
+    urls = [m.get("url", "").lower() for m in
+            data["aiTools"] + data["testTools"] + data["skills"] + data["prompts"]]
+    for frag in stale:
+        assert not any(frag in u for u in urls), f"stale URL fragment still present: {frag!r}"
+    for good in ["https://smithery.ai/servers", "https://www.selenium.dev/selenium-ide/",
+                 "https://www.opentext.com/products/loadrunner-professional",
+                 "https://qianwen.aliyun.com", "https://wenxin.baidu.com",
+                 "https://www.vidu.cn", "https://v0.app", "https://claude.com"]:
+        assert any(good in u for u in urls), f"expected canonical URL missing: {good}"
+
+
+def test_renamed_products_keep_old_names_searchable():
+    """#46/#47: renamed brands must stay findable through aliases."""
+    data = validate_data.load_data()
+    by_name = {m.get("name", ""): m for m in data["aiTools"]}
+    checks = {
+        "千问大模型": {"通义千问", "Qwen"},
+        "百度文心助手": {"文心一言", "yiyan"},
+        "v0": {"v0.dev"},
+        "Sora（已停服）": {"Sora"},
+    }
+    for name, want in checks.items():
+        item = by_name.get(name)
+        assert item is not None, f"renamed entry missing: {name}"
+        have = set(item.get("aliases", []) or [])
+        assert want <= have, f"{name}: aliases {have} missing {want - have}"
+
+
+def test_sora_marked_discontinued():
+    """#46: a shutdown product must not present as an available tool."""
+    data = validate_data.load_data()
+    hits = [m for m in data["aiTools"] if "Sora" in m.get("name", "")]
+    assert hits, "Sora entry missing"
+    sora = hits[0]
+    assert "已停服" in sora["name"], f"Sora name lacks 停服 marker: {sora['name']}"
+    assert "停服" in sora["description"], "Sora description lacks shutdown note"
+    assert sora["compare"].get("price") == "不适用", "Sora compare.price should be 不适用"
+
+
+def test_kira_is_legal_review_not_image():
+    """#46: Kira (Litera) is contract review AI — the image-gen copy was wrong."""
+    data = validate_data.load_data()
+    kira = [m for m in data["aiTools"] if "Kira" in m.get("name", "")]
+    assert kira, "Kira entry missing"
+    k = kira[0]
+    assert "litera.com" in k["url"], f"Kira URL should be Litera: {k['url']}"
+    assert "合同" in k["description"] or "审阅" in k["description"], "Kira desc should describe review"
+    assert k.get("category") != "AI图像", "Kira must not sit in AI图像"
+
+
+def test_check_links_treats_444_as_soft():
+    """#44/#47: 444 is WAF anti-bot, not death."""
+    src = (ROOT / "scripts" / "check_links.py").read_text(encoding="utf-8")
+    assert "444" in src and '"soft"' in src, "444→soft classification missing"

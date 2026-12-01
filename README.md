@@ -184,6 +184,7 @@ python3 -m http.server 8080
 - `tags` 控制 3~6 个，太多会稀释搜索权重
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
 - 带分类的栏目（AI 工具 / Prompt / Skill / MCP / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
+- `aliases` 可选（1~4 个去重非空字符串）：产品更名/收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染在卡片上
 
 改完 Streamlit 版直接生效；静态版需要重新生成一次数据：
 
