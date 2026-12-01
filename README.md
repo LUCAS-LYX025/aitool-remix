@@ -567,6 +567,11 @@ aitool-remix/
 │   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）
 │   ├── test_app.py             # 纯函数 + AppTest 深链接 / 各栏目冒烟
 │   └── static_frontend.test.js # 静态版 DOM 行为（jsdom）
+├── .github/
+│   ├── workflows/
+│   │   └── keep-awake.yml      # 每 6 小时唤醒 Streamlit 应用，防休眠
+│   └── scripts/
+│       └── keep_awake.py       # 无头浏览器访问 + 点掉休眠门 + 等待渲染
 ├── .icon_targets.tsv           # 图标抓取目标清单
 ├── docs/
 │   ├── screenshots/            # README 用的界面截图
@@ -585,6 +590,8 @@ aitool-remix/
 **Streamlit Community Cloud**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建。
 
 **纯静态版**：把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 一起上传到 GitHub Pages / Vercel / 对象存储即可，不需要任何服务端。
+
+**防休眠**：Community Cloud 会在应用 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 6 小时用真实浏览器（Playwright + Chromium）访问一次线上应用，自动点掉休眠提示并等待应用渲染完成，从而把应用保持在温。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以这里必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
 
 ## 测试
 
