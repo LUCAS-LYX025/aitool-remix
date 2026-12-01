@@ -54,7 +54,7 @@ Windows 用户把 `source .venv/bin/activate` 换成 `.venv\Scripts\activate`。
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![entries](https://img.shields.io/badge/entries-348-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-275-blue)](#图标)
+[![icons](https://img.shields.io/badge/local%20icons-276-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -204,9 +204,10 @@ flowchart LR
 | 软件测试学习网站 | 18 | 4 | 社区交流 / 官方文档 / 课程平台 / 资讯知识库 |
 | **合计** | **348** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
 
-另外一个动态栏目：
+另外两个动态栏目：
 
 - **前线快报**：聚合 12 个 AI 新闻源，实时头条 + 热度趋势榜 + 发布会倒计时卡片
+- **测试工程师常用工具集**：同作者的姊妹项目 [QA Toolkit](https://github.com/LUCAS-LYX025/qa-toolkit)——17 个测试工具装进一个应用（造数 / 用例 / 接口 / 性能 / 安全 / 日志等），支持本地运行与云端部署、四种界面语言；栏目内有简介和「在线体验 / 查看源码与文档」入口
 
 <details>
 <summary>展开看界面截图（含顶部动图演示）</summary>
@@ -239,7 +240,7 @@ flowchart LR
 | --- | --- | --- |
 | 入口 | `app.py`（3217 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 9 个 | 8 个 |
+| 栏目 | 10 个 | 8 个 |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
 | Skill 热点 | ✅ 定时拉 GitHub Star | ❌ |
@@ -290,7 +291,7 @@ flowchart LR
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 275 个图标文件、170 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 276 个图标文件、170 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -442,7 +443,7 @@ flowchart TB
 
 | 状态 | 事项 |
 | --- | --- |
-| ✅ 已完成 | 348 个条目的结构化收录，7 大栏目 + 1 个动态栏目 |
+| ✅ 已完成 | 348 个条目的结构化收录，7 大栏目 + 2 个动态栏目 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
@@ -559,8 +560,9 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 275 个本地图标（271 个唯一 slug）
-│   └── name_overrides.json     # 名称 → 图标文件名映射（170 条）
+├── icons/                      # 276 个本地图标（272 个唯一 slug）
+│   ├── name_overrides.json     # 名称 → 图标文件名映射（170 条）
+│   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
 │   ├── fetch_icons.py          # 为缺图标的条目抓取本地图标（icon.horse）
