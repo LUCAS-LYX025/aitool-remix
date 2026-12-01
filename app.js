@@ -489,8 +489,11 @@
     return score >= 78 ? '推荐' : score >= 60 ? '备选' : '不推荐';
   }
 
-  function renderDecisionPanel() {
-    const cfg = state.decision;
+  // Single source of truth for the ranked candidates: the recommendation table,
+  // the generated prompt, and "favorite the top pick" must all see the same
+  // hard-constraint-filtered list. Keeping this in one place prevents the table
+  // (filtered) and the favorite button (previously unfiltered) from drifting.
+  function decisionScored(cfg) {
     const entries = decisionPayload();
     const candidates = [];
     entries.forEach((entry) => {
@@ -512,6 +515,13 @@
       scored.push({ tab, item, score: result.score, metrics: result.metrics });
     });
     scored.sort((a, b) => b.score - a.score);
+    return scored;
+  }
+
+  function renderDecisionPanel() {
+    const cfg = state.decision;
+    const entries = decisionPayload();
+    const scored = decisionScored(cfg);
     const top = scored.slice(0, 8);
 
     const selectOptions = (current) =>
@@ -821,15 +831,9 @@
 
     const decisionFav = event.target.closest('[data-fav-decision]');
     if (decisionFav) {
-      const entries = decisionPayload();
-      const candidates = [];
-      entries.forEach((entry) => {
-        if (state.decision.section !== '全部' && entry.tab !== state.decision.section) return;
-        entry.payload.items.forEach((item) => candidates.push({ tab: entry.tab, item }));
-      });
-      const top = candidates
-        .map(({ tab, item }) => ({ tab, item, score: decisionScore(item, state.decision.task, state.decision.weights).score }))
-        .sort((a, b) => b.score - a.score)[0];
+      // Reuse the exact same filtered + ranked list the table shows, so the
+      // "top pick" that gets favorited always matches the first table row.
+      const top = decisionScored(state.decision)[0];
       if (top) {
         state.workspace.favorites.push({
           key: '选型:' + top.tab + ':' + top.item.name,
