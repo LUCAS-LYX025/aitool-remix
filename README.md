@@ -1,28 +1,191 @@
+**简体中文** · 文档入口：[快速开始](#快速开始) · [功能细节](#功能细节) · [数据维护](#数据维护) · [目录结构](#目录结构)
+
+> **本机两条路：[Streamlit 全功能版](#streamlit-版全功能) · [纯静态版](#纯静态版无需装依赖) · 数据结构见 [data.json](data.json)**
+
+<div align="center">
+
 # aitool-remix
 
-> 把散落在收藏夹里的 343 个 AI / 测试工具与提示词/Skill/MCP/OpenClaw 资源收进一个页面：带用途说明、能按分类筛、能关键词搜、还能横向对比。
+## 343 个 AI / 测试工具，收进一个能筛、能搜、能对比的页面
 
-<p>
-  <img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
-  <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white">
-  <img alt="entries" src="https://img.shields.io/badge/entries-343-4CAF50">
-  <img alt="icons" src="https://img.shields.io/badge/local%20icons-158-blue">
-</p>
+**收藏夹只是一堆链接；这里给每个条目补上用途说明、标签和结构化对比字段，让它从「书签备份」变成真正能用的索引。**
 
-![AI 工具导航主页](docs/screenshots/01_ai_tools.jpg)
+**双端同源 · 分类筛选 · 关键词搜索 · 横向对比 · 前线快报 · 本地图标**
+
+![aitool-remix 主页](docs/screenshots/01_ai_tools.jpg)
+
+收录 AI 工具 · 软件测试工具 · Prompt · OpenClaw · Skill · MCP · 学习网站 · 前线快报
+
+</div>
+
+<div align="left">
+
+**从源码运行**
+
+Streamlit 版（全功能）：
+
+```bash
+git clone https://github.com/LUCAS-LYX025/aitool-remix.git
+cd aitool-remix
+python3 -m venv .venv
+source .venv/bin/activate        # Windows 用 .venv\Scripts\activate
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+纯静态版（无需装依赖）：
+
+```bash
+cd aitool-remix
+python3 -m http.server 8080
+# 打开 http://localhost:8080/index.html
+```
+
+Windows 用户把 `source .venv/bin/activate` 换成 `.venv\Scripts\activate`。Streamlit 版打开 `http://localhost:8501`，静态版打开 `http://localhost:8080/index.html`。
+
+</div>
+
+**[GitHub](https://github.com/LUCAS-LYX025/aitool-remix)** · [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) · [界面截图](#界面) · [数据维护](#数据维护) · [测试](#测试)
+
+[![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
+[![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
+[![entries](https://img.shields.io/badge/entries-343-4CAF50)](#收录了什么)
+[![icons](https://img.shields.io/badge/local%20icons-275-blue)](#图标)
+[![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
 
-## 为什么做这个
+## aitool-remix 能为你做什么
 
-AI 工具更新太快，问题从来不是「找不到工具」，而是：
+| | |
+| --- | --- |
+| **记住每个工具是干什么的** | 343 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
+| **同类工具直接横着比** | 勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出对比表，不用一个个点开试 |
+| **AI 圈的动静集中看** | 前线快报聚合 12 个新闻源，实时头条 + 热度趋势 + 发布会倒计时，不用在十几个站点之间来回切 |
 
-- 收藏夹攒了几百条链接，过两周就忘了某条是干什么的
-- 同一个需求下五个候选，要一个个点开试才知道差别
-- 想看 AI 圈今天发生了什么，得在十几个站点之间来回切
-- 测试工具和 AI 工具散在两套收藏里，找的时候想不起放哪了
+## 核心理念
 
-单纯列一堆链接解决不了这些。所以这个站点给每个条目都补了 **用途说明 + 标签 + 结构化对比字段**，再加一层分类筛选、关键词搜索和工具对比，让它从「书签备份」变成真正能用的索引。
+<table>
+<tr>
+<td width="33%" valign="top">
+
+**🗂️ 结构化索引**
+
+**每条链接都补上用途、标签和对比字段。**
+
+- 343 个条目统一数据结构，带 `compare` 对比字段
+- 分类筛选 + 关键词搜索，找东西不用翻收藏夹
+- 产品更名 / 收购后的旧名也能搜到（`aliases`）
+
+</td>
+<td width="33%" valign="top">
+
+**⚡ 双端同源**
+
+**一套数据，两个前端，各取所需。**
+
+- Streamlit 版全功能：对比、快报、热点都在
+- 纯静态版零依赖：扔到任意静态托管就能跑
+- `data.js` 由 `data.json` 自动生成，测试断言两者一致
+
+</td>
+<td width="33%" valign="top">
+
+**🔄 持续新鲜**
+
+**热点和资讯会自动更新，不是死快照。**
+
+- 前线快报 12 源分层加权、快照 TTL 15 分钟
+- Skill 热点定时拉 GitHub Star 和最近提交
+- 外链巡检 + 数据契约校验，失效链接能及时发现
+
+</td>
+</tr>
+</table>
+
+## 快速开始
+
+> 个人维护的导航站，两条渲染路径共用同一套数据。按需选一条即可，静态版不需要 Python 环境。
+
+<details>
+<summary><b>Streamlit 版（全功能）</b></summary>
+
+```bash
+git clone https://github.com/LUCAS-LYX025/aitool-remix.git
+cd aitool-remix
+python3 -m venv .venv
+source .venv/bin/activate        # Windows 用 .venv\Scripts\activate
+
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+浏览器打开 `http://localhost:8501`。兼容 Streamlit 1.37 ~ 1.x：1.37 没有 `st.pills`，栏目分类会自动降级为横向 radio，不会因为版本低而崩页面。
+
+</details>
+
+<details>
+<summary><b>纯静态版（无需装依赖）</b></summary>
+
+```bash
+cd aitool-remix
+python3 -m http.server 8080
+# 打开 http://localhost:8080/index.html
+```
+
+因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版只保证「浏览 + 筛选 + 搜索」，没有对比、快照和热点能力。
+
+</details>
+
+<details>
+<summary><b>数据为什么要先生成一次？</b></summary>
+
+静态版的 `data.js` 不再是手工快照，它由 `scripts/build_static_data.py` 从 `data.json` 生成（连同图标映射一起打包）。改完 `data.json` 后要重新生成一次：
+
+```bash
+python3 scripts/build_static_data.py          # 重新生成 data.js
+python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI 用）
+```
+
+`tests/test_data.py` 会断言两者条目完全一致，漏跑生成脚本会直接测试失败。
+
+</details>
+
+## 为什么是 aitool-remix
+
+把链接收进一个页面只是第一步，**让它能被找到、能被比较、能跟上变化**才是重点。日常用工具时通常卡在这几处：
+
+| 遇到的问题 | aitool-remix 的做法 |
+| --- | --- |
+| **收藏夹爆炸** —— 攒了几百条链接，过两周就忘了某条是干什么的 | **用途 + 标签** —— 每个条目一句话说清「解决什么问题」，关键词一搜就出来 |
+| **候选太多难抉择** —— 同一个需求下五个工具，要一个个点开试才知道差别 | **横向对比** —— `compare` 字段覆盖价格、开源、API、中文、场景，勾选即出对比表 |
+| **追热点太累** —— 想看 AI 圈今天发生了什么，得在十几个站点之间来回切 | **前线快报** —— 12 源分层聚合，头条 + 热度趋势 + 发布会倒计时一页看全 |
+| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI 工具、测试工具、Prompt、Skill、MCP、OpenClaw 收录在同一站 |
+
+## 工作方式
+
+一条数据，从 `data.json` 出发，经两套前端渲染，最终落到浏览器里：
+
+```mermaid
+flowchart LR
+  A[data.json<br/>唯一数据源] --> B[build_static_data.py<br/>生成图标映射]
+  A --> C[app.py<br/>Streamlit 全功能版]
+  B --> D[data.js<br/>静态版数据]
+  D --> E[index.html + app.js<br/>纯静态版]
+  C --> F[筛选 · 搜索 · 对比<br/>前线快报 · Skill 热点]
+  E --> G[筛选 · 搜索]
+  A --> H[validate_data.py<br/>契约校验]
+  H --> A
+```
+
+| 谁 | 怎么用 |
+| --- | --- |
+| **想找工具的人** | 按栏目和分类筛，关键词搜，勾选对比，点卡片跳官网 |
+| **关注 AI 动态的人** | 在前线快报看头条、热度榜和发布会倒计时 |
+| **维护站点的人** | 改 `data.json` → 补图标 → 验链接 → 重生成 → 校验，五步收录新工具 |
+| **部署的人** | Streamlit 版丢到 Cloud，静态版丢到任意静态托管 |
+
+所有条目都是第三方站点，数据只在 `data.json` 里，改一处两个前端同步生效。
 
 ## 收录了什么
 
@@ -42,6 +205,27 @@ AI 工具更新太快，问题从来不是「找不到工具」，而是：
 - **前线快报**：聚合 12 个 AI 新闻源，实时头条 + 热度趋势榜 + 发布会倒计时卡片
 - **测试工程师常用工具集**：跳转到独立的在线工具平台
 
+<details>
+<summary>展开看界面截图</summary>
+
+| AI 工具 | 软件测试工具 |
+| --- | --- |
+| ![AI 工具](docs/screenshots/01_ai_tools.jpg) | ![软件测试工具](docs/screenshots/06_test_tools.jpg) |
+
+| Prompt | OpenClaw |
+| --- | --- |
+| ![Prompt](docs/screenshots/02_prompts.jpg) | ![OpenClaw](docs/screenshots/05_openclaw.jpg) |
+
+| Skill | MCP |
+| --- | --- |
+| ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
+
+| 学习网站 | 公告 |
+| --- | --- |
+| ![学习网站](docs/screenshots/07_learning_sites.jpg) | ![公告](docs/screenshots/08_announcement.jpg) |
+
+</details>
+
 ## 两个前端，一份数据
 
 这个项目有两条渲染路径，共用同一套数据结构：
@@ -57,57 +241,6 @@ AI 工具更新太快，问题从来不是「找不到工具」，而是：
 | 分类筛选 / 搜索 | ✅ | ✅ |
 | 部署 | Streamlit Cloud | 任意静态托管 |
 
-静态版是从 Streamlit 版抽出来的轻量壳，适合直接扔到 GitHub Pages 或对象存储。`data.js` 不再是手工快照：它由 `scripts/build_static_data.py` 从 `data.json` 生成（连同图标映射一起打包），`tests/test_data.py` 会断言两者条目完全一致，漏跑生成脚本会直接测试失败。
-
-## 界面
-
-| AI 工具 | 软件测试工具 |
-| --- | --- |
-| ![AI 工具](docs/screenshots/01_ai_tools.jpg) | ![软件测试工具](docs/screenshots/06_test_tools.jpg) |
-
-| Prompt | OpenClaw |
-| --- | --- |
-| ![Prompt](docs/screenshots/02_prompts.jpg) | ![OpenClaw](docs/screenshots/05_openclaw.jpg) |
-
-<details>
-<summary>展开看其余栏目截图</summary>
-
-| | |
-| --- | --- |
-| ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
-| ![学习网站](docs/screenshots/07_learning_sites.jpg) | ![公告](docs/screenshots/08_announcement.jpg) |
-
-</details>
-
-## 快速开始
-
-### Streamlit 版（全功能）
-
-```bash
-git clone https://github.com/LUCAS-LYX025/aitool-remix.git
-cd aitool-remix
-
-python3 -m venv .venv
-source .venv/bin/activate        # Windows 用 .venv\Scripts\activate
-
-pip install -r requirements.txt
-streamlit run app.py
-```
-
-浏览器打开 `http://localhost:8501`。
-
-兼容 Streamlit 1.37 ~ 1.x：1.37 没有 `st.pills`，栏目分类会自动降级为横向 radio，不会因为版本低而崩页面。
-
-### 纯静态版（无需装依赖）
-
-```bash
-cd aitool-remix
-python3 -m http.server 8080
-# 打开 http://localhost:8080/index.html
-```
-
-因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。
-
 ## 功能细节
 
 ### 前线快报
@@ -117,10 +250,10 @@ python3 -m http.server 8080
 - 抓取超时 4.2 秒、12 个线程并发，避免某个源挂掉拖垮整页
 - 结果落盘到 `.cache/ai_news_snapshot.json`，快照 TTL 15 分钟；快照会记录生成时的「每源条数」，拖动侧边栏滑杆立即按新设置重新抓取，不会再被旧快照挡住
 - 源全挂时回退到陈旧快照，最长容忍 7 天；拉取失败的来源逐条列在「抓取提示」折叠面板里
-- 页面默认每 30 分钟自动刷新一轮：刷新跑在 `st.fragment` 局部渲染里，关键词、来源/区域筛选、时间范围等设置不会被清掉（旧实现是整页 reload，每次都会把筛选状态抹掉）
+- 页面默认每 30 分钟自动刷新一轮：刷新跑在 `st.fragment` 局部渲染里，关键词、来源/区域筛选、时间范围等设置不会被清掉
 - 来源/区域筛选留空表示不筛选；自动刷新抓到的新来源会自动加入选中集，不会被静默过滤
 - 选择具体「时间范围」时会排除发布时间无法解析的条目（「全部」下仍然展示）
-- `aiUpcomingEvents` 里未过期的事件渲染成倒计时卡片（发布会、截稿节点等）；数量随时间窗口动态变化，过期条目会被 `scripts/validate_data.py` 拦下
+- `aiUpcomingEvents` 里未过期的事件渲染成倒计时卡片；过期条目会被 `scripts/validate_data.py` 拦下
 
 ### 工具对比（Beta）
 
@@ -152,7 +285,7 @@ python3 -m http.server 8080
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 158 个图标、156 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 275 个图标文件、170 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -160,11 +293,189 @@ python3 -m http.server 8080
 
 静态版会把本地图标和映射一起打包进 `data.js`，不依赖 Google 的 favicon 服务；所以即使收录了一个冷门站点、本地也没有备图标，页面不会出现破图。
 
-## 数据维护
+## 与同类方式的区别
 
-### 加一个站点
+- **相比浏览器收藏夹**：收藏夹只有链接，这里补了用途、标签、分类和对比字段，能搜能筛能比。
+- **相比 AI 导航网站**：数据开放在仓库里、结构清晰，可按自己的收录标准维护，还能本地离线跑静态版。
+- **相比自己整理表格**：分类筛选、关键词搜索、横向对比和前线快报都是现成的，不用手工维护公式和视图。
+- **相比逐个试工具**：`compare` 字段把价格、开源、API、中文、场景摊开对比，选之前先缩小范围。
 
-在 `data.json` 对应栏目追加对象（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `learningSites` / `openClaw`）：
+<details>
+<summary>能力对比表</summary>
+
+| 能力 | 浏览器收藏夹 | AI 导航网站 | 自己整理表格 | aitool-remix |
+| --- | :---: | :---: | :---: | :---: |
+| 用途说明 + 标签 + 分类 | — | ✓ | ◐ | ✓ |
+| 关键词搜索 + 分类筛选 | ◐ | ◐ | ✓ | ✓ |
+| 多工具横向对比 | — | — | ◐ | ✓ |
+| 数据开放可自维护 | — | — | ✓ | ✓ |
+| 静态版本地离线浏览 | ◐ | — | ◐ | ✓ |
+| 前线快报 + 热点聚合 | — | ◐ | — | ✓ |
+| 双端同源，改一处同步 | — | — | — | ✓ |
+
+<sub>✓ 支持　◐ 部分支持或因产品而异　— 不支持。按各类方式的常见形态归纳。</sub>
+
+</details>
+
+### 对照常见做法
+
+如果你正在用下面这些方式管理 AI 工具，这张表说明 aitool-remix 和它们的关系——定位不同，各有所长：
+
+| 方式 | 它是什么 | 上手成本 | 最适合 | 与 aitool-remix 的关系 |
+| --- | --- | --- | --- | --- |
+| 浏览器书签 / 收藏夹 | 随手存的链接列表 | 低 | 个人临时收藏 | 解决「忘了这条是干嘛的」：补上用途和标签 |
+| awesome-* 系列列表 | GitHub 上的主题资源清单 | 低 | 按主题找开源项目 | 结构化的分类和条目字段被吸收进数据契约 |
+| 在线 AI 导航站 | 第三方维护的工具目录 | 低 | 快速浏览热门工具 | 开放数据 + 静态离线 + 对比能力是这里的侧重点 |
+| Notion / 飞书表格 | 自己搭的多维表 | 中 | 团队内部协作维护 | 双端同源、自动校验省去手工维护视图的功夫 |
+
+**怎么选**：
+
+- 只是随手存几个链接 → 收藏夹最轻
+- 想按主题找开源项目 → awesome-* 列表更全
+- 想快速看看有什么热门工具 → 在线导航站更省事
+- 想要「能搜能筛能比、数据开放、可离线、双端同源」的索引 → 这种场景才轮到 aitool-remix
+
+## 架构概览
+
+**这些事情已经处理好：**
+
+| 难题 | aitool-remix 怎么做 |
+| --- | --- |
+| 两个前端数据不同步 | `data.json` 唯一数据源，`data.js` 自动生成，测试断言两者一致 |
+| 冷门站点图标缺失 | 五级兜底链，静态版把本地图标打包进 `data.js`，不依赖外部服务 |
+| 新闻源挂掉拖垮页面 | 4.2 秒超时 + 12 线程并发 + 陈旧快照回退 + 局部刷新保筛选状态 |
+| 条目字段写错写漏 | `validate_data.py` 校验契约：`id` 唯一、必填齐全、`tags` 3~6 个、`compare` 五字段齐全、分类非空 |
+| 失效外链长期没人发现 | `check_links.py` 并发巡检外链存活 |
+| 低版本 Streamlit 崩页面 | 1.37 无 `st.pills` 时自动降级为横向 radio |
+
+```mermaid
+flowchart TB
+  subgraph Data[数据层]
+    A[data.json 唯一数据源]
+    B[icons/ 本地图标 + 名称映射]
+  end
+  subgraph Build[构建与校验]
+    C[build_static_data.py]
+    D[validate_data.py / check_links.py / fetch_icons.py]
+  end
+  subgraph Front[前端层]
+    E[app.py Streamlit]
+    F[index.html + app.js 静态]
+  end
+  subgraph Cache[运行期快照]
+    G[.cache/ 新闻与热点]
+  end
+  A --> C --> F
+  A --> E
+  B --> C
+  B --> E
+  A --> D
+  E --> G
+```
+
+<details>
+<summary>使用边界</summary>
+
+- 静态版没有对比、快照和热点能力，只保证「浏览 + 筛选 + 搜索」可用。
+- 新闻源和站点链接都可能失效，发现 404 欢迎提 issue，附上条目名称即可。
+- `compare` 字段是人工整理的判断，仅供参考，工具能力以官方为准。
+- `.icon_targets.tsv` 和 `docs/screenshots/` 是维护工具产物，不影响运行。
+
+</details>
+
+## 数据在哪里
+
+一句话：**条目数据全在仓库的 `data.json` 里，静态版完全本地，Streamlit 版的快照落在运行机器本地。**
+
+| 你的操作 | 数据去哪 |
+| --- | --- |
+| 用静态版浏览、筛选、搜索 | 只读本地 `data.js` 和 `icons/`，不走网络 |
+| 用 Streamlit 版浏览 | 读 `data.json`；新闻 / 热点会请求对应外部 API |
+| 前线快报 / Skill 热点刷新 | 结果缓存到本机 `.cache/`，已加入 `.gitignore` |
+| 点卡片跳转工具 | 直接打开第三方站点，不经本站中转 |
+
+`.cache/` 是运行期新闻 / 热点快照，不进版本库。站点本身没有账号体系，也不收集使用者信息。收录的均为第三方站点，版权归各自所有者。
+
+## 常见问题
+
+<details>
+<summary><b>静态版和 Streamlit 版该选哪个？</b></summary>
+
+想零依赖、扔到 GitHub Pages 就跑 → 静态版；想要工具对比、前线快报、Skill 热点这些完整能力 → Streamlit 版。两者共用数据，收藏和筛选体验一致。
+
+</details>
+
+<details>
+<summary><b>为什么改了 data.json 静态版没变化？</b></summary>
+
+静态版读的是 `data.js`，不是 `data.json`。改完要跑一次 `python3 scripts/build_static_data.py` 重新生成，否则 `tests/test_data.py` 也会因两者不一致而失败。
+
+</details>
+
+<details>
+<summary><b>新加的工具图标不显示怎么办？</b></summary>
+
+先跑 `python3 scripts/fetch_icons.py` 抓本地图标，再把图标放进 `icons/`、在 `icons/name_overrides.json` 补一条名称映射。兜底链会在本地图标缺失时依次尝试 favicon，实在找不到才显示文字占位块。
+
+</details>
+
+<details>
+<summary><b>前线快报打不开 / 一直显示旧数据？</b></summary>
+
+各新闻源可能临时失效。页面会把失败来源列在「抓取提示」折叠面板里，并回退到最近一次成功快照（最长容忍 7 天）。源恢复后会自动重新抓取。
+
+</details>
+
+<details>
+<summary><b>项目在持续维护吗？</b></summary>
+
+在维护。近期提交集中在软件测试工具栏目修复、全站外链巡检、OpenClaw 栏目专项 QA 等。发现死链、字段失实或想加工具，按下面「参与贡献」的方式提 Issue 或 PR 即可。
+
+</details>
+
+## 路线图
+
+| 状态 | 事项 |
+| --- | --- |
+| ✅ 已完成 | 343 个条目的结构化收录，7 大栏目 + 2 个动态栏目 |
+| ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
+| ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
+| ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
+| 进行中 | 外链定期巡检与失效条目替换 |
+| 计划中 | 更多工具收录与数据时效维护（欢迎在 Issues 提需求） |
+
+## 社区
+
+- **问题反馈与工具收录**：[GitHub Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues)
+- **代码与文档**：[Pull Requests](https://github.com/LUCAS-LYX025/aitool-remix/pulls)
+- **项目主页**：[github.com/LUCAS-LYX025/aitool-remix](https://github.com/LUCAS-LYX025/aitool-remix)
+
+## 参与贡献
+
+欢迎提交 Issue、文档和代码。发现死链或字段失实，附上条目名称即可；想加工具，按下面的流程走一遍校验。
+
+1. Fork 仓库，新建分支，按项目约定提交改动。
+2. 按「数据维护」五步流程收录，跑一遍 `validate_data.py` 和测试，确认没有回归。
+3. 发起 Pull Request，说明改了什么、怎么验证的。
+
+<details>
+<summary>开发者指南</summary>
+
+| 想做什么 | 看这里 |
+| --- | --- |
+| 加一个工具条目 | 改 `data.json` 对应栏目对象，按「数据维护」流程校验 |
+| 补图标 | 图标丢进 `icons/`，在 `icons/name_overrides.json` 加名称映射 |
+| 重新生成静态数据 | `python3 scripts/build_static_data.py` |
+| 数据契约校验 | `python3 scripts/validate_data.py` |
+| 外链巡检 | `python3 scripts/check_links.py` |
+| 抓本地图标 | `python3 scripts/fetch_icons.py` |
+| 跑测试 | `pytest tests/ -q` 与 `cd tests && npm test` |
+
+</details>
+
+### 数据维护
+
+**加一个站点**：在 `data.json` 对应栏目追加对象（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `learningSites` / `openClaw`）：
 
 ```json
 {
@@ -184,7 +495,7 @@ python3 -m http.server 8080
 - `tags` 控制 3~6 个，太多会稀释搜索权重
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
 - 带分类的栏目（AI 工具 / Prompt / Skill / MCP / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
-- `aliases` 可选（1~4 个去重非空字符串）：产品更名/收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染在卡片上
+- `aliases` 可选（1~4 个去重非空字符串）：产品更名 / 收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染在卡片上
 
 改完 Streamlit 版直接生效；静态版需要重新生成一次数据：
 
@@ -196,20 +507,14 @@ python3 scripts/check_links.py                # 外链存活巡检（收录新�
 python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本地图标
 ```
 
-`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3\~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、**分类不允许为空**、倒计时事件未过期、`data.js` 与 `data.json` 条目一致。收录新工具的完整流程：改 `data.json` → 跑 `fetch_icons.py` 补图标 → 跑 `check_links.py` 验链接 → `build_static_data.py` 重生成 → `validate_data.py` 收尾。
+`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、**分类不允许为空**、倒计时事件未过期、`data.js` 与 `data.json` 条目一致。收录新工具的完整流程：改 `data.json` → 跑 `fetch_icons.py` 补图标 → 跑 `check_links.py` 验链接 → `build_static_data.py` 重生成 → `validate_data.py` 收尾。
 
-### 加图标
+**加图标**：
 
 1. 图标丢进 `icons/`，文件名建议用域名 slug，如 `openai-com.png`
-2. 在 `icons/name_overrides.json` 加映射：
+2. 在 `icons/name_overrides.json` 加映射：`{ "网站名称": "openai-com" }`
 
-```json
-{ "网站名称": "openai-com" }
-```
-
-### 加倒计时事件
-
-在 `data.json` 的 `aiUpcomingEvents` 里追加（`target_at` 必须是未来时间，过期条目会让 `validate_data.py` 报错）： 
+**加倒计时事件**：在 `data.json` 的 `aiUpcomingEvents` 里追加（`target_at` 必须是未来时间，过期条目会让 `validate_data.py` 报错）：
 
 ```json
 {
@@ -221,11 +526,9 @@ python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本�
 }
 ```
 
-`title` 和 `target_at` 必填，`target_at` 用带时区的 ISO 时间。`window_hours` 决定提前多久开始展示。
+`title` 和 `target_at` 必填，`target_at` 用带时区的 ISO 时间，`window_hours` 决定提前多久开始展示。
 
-### 加 Skill 热点分组
-
-在 `data.json` 的 `skillHotspots` 里按分类维护：
+**加 Skill 热点分组**：在 `data.json` 的 `skillHotspots` 里按分类维护：
 
 ```json
 {
@@ -249,8 +552,8 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 158 个本地图标
-│   └── name_overrides.json     # 名称 → 图标文件名映射（156 条）
+├── icons/                      # 275 个本地图标（271 个唯一 slug）
+│   └── name_overrides.json     # 名称 → 图标文件名映射（170 条）
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
 │   ├── fetch_icons.py          # 为缺图标的条目抓取本地图标（icon.horse）
@@ -265,8 +568,6 @@ aitool-remix/
 ├── requirements.txt
 └── requirements-dev.txt
 ```
-
-`.cache/` 是运行期新闻 / 热点快照，已加入 `.gitignore`，不再进版本库。
 
 ## 部署
 
@@ -287,12 +588,10 @@ cd tests && npm install && npm test
 
 测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Prompt / Skill / MCP / OpenClaw / 软件测试工具 栏目另有 e2e 专项（真实 Chromium）：卡片链接完整性、子分类筛选、深链接、对比面板维度与热点汇总；Skill 热点与新闻均用 st.fragment 局部刷新，不触发整页 reload。
 
-## 已知问题
+## 安全
 
-- 静态版没有对比、快照和热点能力，只保证「浏览 + 筛选 + 搜索」可用。
-- 新闻源和站点链接都可能失效。发现 404 欢迎提 issue，附上条目名称即可。
-- `.icon_targets.tsv` 和 `docs/screenshots/` 是维护工具产物，不影响运行。
+站点只做第三方链接的展示，不收集使用者信息，也没有账号体系。如果发现收录的条目指向可疑站点，请通过 [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) 反馈，不要在公开 Issue 里贴敏感信息。
 
-## 说明
+## 说明与致谢
 
-个人维护的导航站，收录的均为第三方站点，版权归各自所有者。工具信息以官方为准，`compare` 字段是人工整理的判断，仅供参考。
+个人维护的导航站，收录的均为第三方站点，版权归各自所有者。工具信息以官方为准，`compare` 字段是人工整理的判断，仅供参考。感谢 Streamlit 与各工具、图标项目让这个索引成为可能；列在这里不代表这些项目为本站背书。
