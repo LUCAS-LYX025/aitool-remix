@@ -1,0 +1,42 @@
+name: Keep Streamlit App Awake
+
+# Streamlit Community Cloud 在应用 12 小时无访问后会将其休眠。
+# 只有真实浏览器会话（而非普通 HTTP GET）才能重置计时器：裸 GET 只取到
+# 静态 HTML 外壳，不会打开启动 Python 容器的 WebSocket。因此这里用
+# Playwright 驱动无头 Chromium 每 6 小时访问一次线上应用，保持在温。
+# 6 小时远小于 12 小时阈值，并为 GitHub Actions 的调度延迟（约 10-20 分钟）
+# 留了余量。
+
+on:
+  schedule:
+    # 每天 4 次：UTC 00:17、06:17、12:17、18:17（错开整点，避开 GitHub 高峰）
+    - cron: "17 0,6,12,18 * * *"
+  workflow_dispatch: # 允许在 Actions 页面手动唤醒
+
+concurrency:
+  group: keep-awake
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright with Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Visit app to keep it awake
+        env:
+          STREAMLIT_APP_URL: https://aitool-remix-lucas.streamlit.app/
+        run: python .github/scripts/keep_awake.py
