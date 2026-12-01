@@ -334,6 +334,15 @@ def test_switching_section_clears_keyword(offline_app):
     assert _ss(at, "search") == ""
 
 
+def test_new_feature_tabs_render_without_exception(offline_app):
+    for tab in ("场景配方", "选型决策器", "我的工作台"):
+        at = _app(offline_app / "app.py")
+        at.query_params["tab"] = tab
+        at.run()
+        assert not at.exception, (tab, [str(e.value) for e in at.exception])
+        assert at.radio[0].value == tab
+
+
 def test_tool_card_columns_are_block_wrapped(offline_app):
     """Every tool-card column must start with a block-level <div> (#19).
 

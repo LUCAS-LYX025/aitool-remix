@@ -31,6 +31,9 @@ STATIC_TABS = [
     "OpenClaw",
     "软件测试工具",
     "软件测试学习网站",
+    "场景配方",
+    "选型决策器",
+    "我的工作台",
     "公告",
 ]
 
@@ -72,6 +75,7 @@ def build_payload() -> dict:
     for key in CATEGORY_KEYS:
         payload[key] = data.get(key, [])
     payload["announcement"] = data.get("announcement", {})
+    payload["recipes"] = data.get("recipes", [])
     payload["iconOverrides"] = overrides
     payload["iconByStem"] = by_stem
     return payload

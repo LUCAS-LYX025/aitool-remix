@@ -13,7 +13,373 @@
     "软件测试工具",
     "软件测试学习网站",
     "测试工程师常用工具集",
+    "场景配方",
+    "选型决策器",
+    "我的工作台",
     "公告"
+  ],
+  "recipes": [
+    {
+      "id": "recipe-api-automation",
+      "scene": "接口自动化测试",
+      "category": "接口测试",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "接口用例重复编写、断言零散、失败报告无法复用",
+      "tools": [
+        "Apifox",
+        "HttpRunner",
+        "pytest",
+        "Allure Report",
+        "ChatGPT"
+      ],
+      "steps": [
+        "用 Apifox 梳理接口文档与环境变量，先固化一份可执行用例集",
+        "用 HttpRunner 或 pytest 把核心链路写成数据驱动脚本",
+        "让 ChatGPT 按边界值/异常值规则补充用例，再人工评审",
+        "用 Allure Report 生成可分享的测试报告并归档"
+      ],
+      "prompt": "你是资深接口测试工程师。基于以下接口定义，生成 pytest + requests 的测试用例，覆盖：正常值、边界值、必填缺失、权限异常、幂等重复提交。每条用例给出用例名、请求体、断言点和清理步骤。接口定义：{{API_SPEC}}",
+      "checklist": [
+        "环境变量与生产数据隔离",
+        "鉴权 token 不写入代码库",
+        "每个用例至少有 1 条业务断言",
+        "失败用例可单独重跑",
+        "报告含请求/响应原文"
+      ],
+      "tags": [
+        "接口",
+        "自动化",
+        "报告"
+      ]
+    },
+    {
+      "id": "recipe-performance",
+      "scene": "性能压测与容量评估",
+      "category": "性能测试",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "压测脚本各写各的，结果没有统一基线和容量结论",
+      "tools": [
+        "JMeter",
+        "k6",
+        "Gatling",
+        "Locust",
+        "Claude"
+      ],
+      "steps": [
+        "先用 JMeter 录制核心交易链路，确定并发模型与思考时间",
+        "用 k6/Gatling 写成版本化脚本，纳入 CI 定时跑",
+        "用 Locust 做突发流量场景，观察限流与降级行为",
+        "让 Claude 根据压测结果起草容量结论与风险提示"
+      ],
+      "prompt": "你是性能工程师。根据以下压测数据，输出：1) 吞吐量拐点 2) P95/P99 延迟结论 3) 瓶颈假设 4) 下一轮压测建议。数据：{{METRICS}}",
+      "checklist": [
+        "压测环境与生产配置差异已记录",
+        "明确并发用户数与步进策略",
+        "监控 CPU/内存/连接池/慢查询",
+        "设置明确的通过阈值",
+        "报告含基线与本轮对比"
+      ],
+      "tags": [
+        "性能",
+        "容量",
+        "压测"
+      ]
+    },
+    {
+      "id": "recipe-ui-visual",
+      "scene": "Web UI 自动化与视觉回归",
+      "category": "UI 自动化",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "UI 改动频繁导致用例维护成本高，视觉回归靠人眼盯",
+      "tools": [
+        "Playwright",
+        "Cypress",
+        "Selenium",
+        "Applitools",
+        "Testim"
+      ],
+      "steps": [
+        "用 Playwright 写核心路径 E2E，优先覆盖登录/下单/查询",
+        "对高频改版页面用 Cypress 做组件级校验",
+        "用 Applitools 建立视觉基线，区分真实变更与像素噪声",
+        "用 Testim 维护低代码补充场景，减少脚本堆积"
+      ],
+      "prompt": "你是前端测试工程师。把以下用户故事转成 Playwright 测试：给出 page object 结构、定位器策略、断言点，并标出容易 flaky 的步骤及稳定化方案。用户故事：{{STORY}}",
+      "checklist": [
+        "定位器优先 data-testid 而非 XPath",
+        "等待条件显式化，避免固定 sleep",
+        "视觉基线需人工确认一次",
+        "失败截图与 trace 可回溯",
+        "用例可并行执行"
+      ],
+      "tags": [
+        "UI",
+        "E2E",
+        "视觉回归"
+      ]
+    },
+    {
+      "id": "recipe-mobile",
+      "scene": "移动端兼容与抓包排查",
+      "category": "移动端",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "真机/模拟器矩阵混乱，网络异常问题难复现",
+      "tools": [
+        "Appium",
+        "Maestro",
+        "uiautomator2",
+        "ATX（Airtest）",
+        "Charles"
+      ],
+      "steps": [
+        "用 Maestro 编写跨端冒烟流，快速覆盖主路径",
+        "用 Appium 补足深度交互与权限场景",
+        "用 uiautomator2 / ATX（Airtest）处理 Android 特有控件与图像识别",
+        "用 Charles 抓包模拟弱网、超时与接口篡改"
+      ],
+      "prompt": "你是移动端测试工程师。针对以下机型/系统矩阵，给出兼容性测试优先级与每轮冒烟用例清单，并标注需要抓包复现的网络异常场景。矩阵：{{MATRIX}}",
+      "checklist": [
+        "覆盖主流 OS 版本与屏幕尺寸",
+        "弱网场景包含高延迟/丢包/断连",
+        "权限弹窗允许/拒绝双路径",
+        "安装包来源与签名一致",
+        "崩溃日志可复现并归档"
+      ],
+      "tags": [
+        "移动端",
+        "兼容性",
+        "抓包"
+      ]
+    },
+    {
+      "id": "recipe-security",
+      "scene": "安全测试基础扫描",
+      "category": "安全测试",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "上线前只做功能验收，常见 Web 风险没人扫",
+      "tools": [
+        "OWASP ZAP",
+        "Burp Suite",
+        "Nessus",
+        "Nuclei",
+        "Nmap"
+      ],
+      "steps": [
+        "先用 Nmap 做资产与服务发现，确认测试范围",
+        "用 OWASP ZAP 做自动化基线扫描，导出高风险项",
+        "用 Burp Suite 手工验证注入、越权与会话问题",
+        "用 Nuclei 按模板补充暴露面检查，Nessus 做主机层漏洞确认"
+      ],
+      "prompt": "你是应用安全工程师。根据以下扫描结果，按可利用性排序漏洞，给出复现步骤、影响面和修复建议，并区分误报。扫描结果：{{SCAN}}",
+      "checklist": [
+        "已获得书面授权与测试窗口",
+        "生产数据未落盘到工具",
+        "高危项有复现截图/请求",
+        "误报有判定依据",
+        "修复后完成复测"
+      ],
+      "tags": [
+        "安全",
+        "扫描",
+        "越权"
+      ]
+    },
+    {
+      "id": "recipe-test-management",
+      "scene": "需求到测试用例与缺陷闭环",
+      "category": "测试管理",
+      "roles": [
+        "测试工程师",
+        "项目经理"
+      ],
+      "pain": "需求变更后用例不同步，缺陷状态靠口头同步",
+      "tools": [
+        "禅道",
+        "Jira",
+        "TestRail",
+        "TestLink",
+        "ChatGPT"
+      ],
+      "steps": [
+        "在禅道/Jira 中拆出可验收的用户故事与验收标准",
+        "让 ChatGPT 基于验收标准生成用例初稿，人工补充业务规则",
+        "将用例同步到 TestRail/TestLink 并与需求ID双向关联",
+        "每日同步缺陷趋势与阻塞项，闭环后再发版"
+      ],
+      "prompt": "你是测试负责人。把以下需求转成：1) 验收标准 2) 测试点清单 3) 缺陷严重级别判定规则。要求每条测试点可追溯到需求编号。需求：{{REQUIREMENT}}",
+      "checklist": [
+        "每个需求都有验收标准",
+        "用例与需求ID双向可追溯",
+        "缺陷含复现步骤与环境信息",
+        "阻塞项有责任人与截止时间",
+        "发布前完成未关闭缺陷评审"
+      ],
+      "tags": [
+        "用例管理",
+        "缺陷",
+        "追溯"
+      ]
+    },
+    {
+      "id": "recipe-contract",
+      "scene": "契约测试与依赖隔离",
+      "category": "契约测试",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "联调被下游服务阻塞，接口变更经常破坏上游",
+      "tools": [
+        "Pact",
+        "SoapUI",
+        "Testcontainers",
+        "Karate",
+        "Apifox"
+      ],
+      "steps": [
+        "用 Pact 定义消费者契约并提交到 CI",
+        "用 Testcontainers 拉起依赖服务的轻量替身",
+        "用 Karate 做端到端契约校验，SoapUI 补充 SOAP 场景",
+        "用 Apifox 保持文档与契约同步"
+      ],
+      "prompt": "你是服务端测试工程师。根据以下 OpenAPI 片段生成 Pact 契约测试要点，列出必须匹配的状态码、字段类型与错误分支。OpenAPI：{{OPENAPI}}",
+      "checklist": [
+        "契约文件纳入版本控制",
+        "消费者与提供者双向验证",
+        "错误分支同样有契约",
+        "替身服务不依赖外网",
+        "契约变更触发下游通知"
+      ],
+      "tags": [
+        "契约",
+        "Mock",
+        "联调"
+      ]
+    },
+    {
+      "id": "recipe-ai-testing",
+      "scene": "AI 辅助测试提效",
+      "category": "AI 提效",
+      "roles": [
+        "测试工程师",
+        "产品工程师"
+      ],
+      "pain": "用例设计、单测补写、日志归因耗时且质量不稳定",
+      "tools": [
+        "GitHub Copilot",
+        "Qodo",
+        "Diffblue Cover",
+        "PromptPerfect",
+        "Langfuse"
+      ],
+      "steps": [
+        "用 GitHub Copilot 在 IDE 内补全样板断言与参数化数据",
+        "用 Qodo / Diffblue Cover 为已有代码批量生成单测候选",
+        "用 PromptPerfect 优化用例生成 Prompt，减少歧义",
+        "用 Langfuse 记录 AI 输出并做人工评分，逐步形成团队模板"
+      ],
+      "prompt": "你是测试架构师。请为以下函数生成单测清单：正常路径、边界、异常、副作用验证。要求给出可执行的 pytest 代码，并标注哪些用例必须由人工补充业务判断。代码：{{CODE}}",
+      "checklist": [
+        "AI 生成的断言经过人工评审",
+        "不把生产敏感数据粘贴到外部模型",
+        "单测覆盖率有基线而不唯覆盖率论",
+        "保存高质量 Prompt 模板",
+        "记录误用案例与修正方式"
+      ],
+      "tags": [
+        "AI",
+        "单测",
+        "提效"
+      ]
+    },
+    {
+      "id": "recipe-prompt-eval",
+      "scene": "Prompt 质量评估与回归",
+      "category": "Prompt 评估",
+      "roles": [
+        "产品工程师",
+        "测试工程师"
+      ],
+      "pain": "Prompt 改一版就靠感觉判断好坏，没有回归集",
+      "tools": [
+        "Promptfoo",
+        "Langfuse",
+        "PromptPerfect",
+        "Braintrust",
+        "Anthropic Prompt Library"
+      ],
+      "steps": [
+        "从 Anthropic Prompt Library 选基线模板并写入版本库",
+        "用 Promptfoo 建评估集，固定输入与评分规则",
+        "用 Langfuse/Braintrust 记录线上调用与人工评分",
+        "用 PromptPerfect 做结构改写后重跑回归"
+      ],
+      "prompt": "你是 Prompt 评测工程师。基于以下评估集，设计评分维度与通过阈值，并指出样本偏差。评估集：{{DATASET}}",
+      "checklist": [
+        "评估集含正例与反例",
+        "评分规则可重复执行",
+        "阈值变更有评审记录",
+        "线上样本脱敏后入库",
+        "回归结果与版本绑定"
+      ],
+      "tags": [
+        "Prompt",
+        "评估",
+        "回归"
+      ]
+    },
+    {
+      "id": "recipe-prd-acceptance",
+      "scene": "产品需求到上线验收",
+      "category": "产品协作",
+      "roles": [
+        "项目经理",
+        "产品工程师",
+        "测试工程师"
+      ],
+      "pain": "需求、开发、测试三方对“完成”的定义不一致",
+      "tools": [
+        "ChatGPT",
+        "Claude",
+        "Prompt Engineering Guide",
+        "禅道",
+        "TestRail"
+      ],
+      "steps": [
+        "用 ChatGPT/Claude 把需求改写成可验收的 Given-When-Then",
+        "参考 Prompt Engineering Guide 固化团队 Prompt 模板",
+        "在禅道中拆任务并关联验收标准",
+        "测试在 TestRail 中按验收标准出用例，上线前逐条勾选"
+      ],
+      "prompt": "你是产品经理。把以下需求改写成 Given-When-Then 验收标准，并输出：范围外事项、依赖方、风险与上线检查项。需求：{{PRD}}",
+      "checklist": [
+        "验收标准无歧义且可验证",
+        "范围外事项明确写出",
+        "依赖方与截止时间已确认",
+        "测试用例覆盖全部验收标准",
+        "上线检查项有负责人"
+      ],
+      "tags": [
+        "需求",
+        "验收",
+        "协作"
+      ]
+    }
   ],
   "aiUpcomingEvents": [
     {
