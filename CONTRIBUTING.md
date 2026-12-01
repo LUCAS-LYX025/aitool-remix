@@ -42,13 +42,14 @@ python3 -m http.server 8080        # 打开 http://localhost:8080/index.html
 python3 scripts/build_static_data.py --check  # data.js 是否与 data.json 同步
 python3 scripts/validate_data.py              # 数据契约 + 倒计时时效
 python3 scripts/check_links.py                # 外链存活巡检
+python3 scripts/check_links.py --snapshot     # 巡检并更新前端用的 link-status.json
 python3 -m pytest tests/ -q                   # 数据契约 + Streamlit 应用测试
 cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+）
 ```
 
 ## 数据维护
 
-所有条目都在 `data.json`，是唯一数据源；静态版的 `data.js` 由它生成。收录新工具的完整流程：**改 `data.json` → 补图标 → 验链接 → 重生成 → 校验**。
+所有条目都在 `data.json`，是唯一数据源；静态版的 `data.js` 由它生成。场景配方写在顶层 `recipes`，`tools` 必须是已收录的工具名。收录新工具的完整流程：**改 `data.json` → 补图标 → 验链接 → 重生成 → 校验**。
 
 ### 加一个条目
 

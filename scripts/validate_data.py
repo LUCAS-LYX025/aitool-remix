@@ -29,6 +29,7 @@ CATEGORY_MAP = {
     "learningSites": "learningSitesCategories",
 }
 COMPARE_FIELDS = ("price", "openSource", "api", "chinese", "scenarios")
+RECIPE_REQUIRED = ("id", "scene", "category", "roles", "pain", "tools", "steps", "prompt", "checklist", "tags")
 
 
 def _parse_event_time(raw: str) -> datetime | None:
@@ -119,6 +120,36 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
     if not tabs or len(set(tabs)) != len(tabs):
         errors.append("tabs: missing or duplicated")
 
+    known_names = {str(x.get("name")) for key in ITEM_KEYS for x in data.get(key, [])}
+    recipes = data.get("recipes", [])
+    if not isinstance(recipes, list) or not recipes:
+        errors.append("recipes: missing or empty")
+    else:
+        seen_recipe_ids: set[str] = set()
+        for i, recipe in enumerate(recipes):
+            where = f"recipes[{i}]"
+            missing = [f for f in RECIPE_REQUIRED if f not in recipe]
+            if missing:
+                errors.append(f"{where}: missing {missing}")
+                continue
+            ident = str(recipe["id"]).strip()
+            if not ident or ident in seen_recipe_ids:
+                errors.append(f"{where}: missing or duplicate id {ident!r}")
+            seen_recipe_ids.add(ident)
+            if not str(recipe["scene"]).strip() or not str(recipe["pain"]).strip():
+                errors.append(f"{where}: scene and pain must be non-empty")
+            for list_key in ("roles", "tools", "steps", "checklist", "tags"):
+                values = recipe.get(list_key)
+                if not isinstance(values, list) or not values:
+                    errors.append(f"{where}: {list_key} must be a non-empty list")
+                    continue
+                minimum = 2 if list_key in {"roles", "tools", "steps", "checklist"} else 1
+                if len(values) < minimum:
+                    errors.append(f"{where}: {list_key} needs at least {minimum} items")
+            unknown_tools = [t for t in recipe["tools"] if str(t) not in known_names]
+            if unknown_tools:
+                errors.append(f"{where}: tools not found in data: {unknown_tools}")
+
     for i, ev in enumerate(data.get("aiUpcomingEvents", [])):
         raw = str(ev.get("target_at") or "")
         dt = _parse_event_time(raw)
@@ -137,6 +168,10 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
             dst_ids = [str(x.get("id")) for x in dst]
             if src_ids != dst_ids:
                 errors.append(f"data.js out of sync for {key}: {len(src_ids)} vs {len(dst_ids)} ids")
+        src_recipes = [str(x.get("id")) for x in data.get("recipes", [])]
+        dst_recipes = [str(x.get("id")) for x in static.get("recipes", [])]
+        if src_recipes != dst_recipes:
+            errors.append(f"data.js out of sync for recipes: {len(src_recipes)} vs {len(dst_recipes)} ids")
 
     return errors
 

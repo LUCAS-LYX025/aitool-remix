@@ -153,3 +153,41 @@ test('javascript: URLs are not turned into links', () => {
   assert.strictEqual(card.getAttribute('href'), null);
   dom.window.close();
 });
+
+test('scenario recipe tab renders prompts and checklists', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '场景配方');
+  assert.ok(btn, 'recipe tab should exist');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-recipe-search]'), 'recipe search should render');
+  assert.ok(document.querySelector('.recipe-card'), 'at least one recipe card should render');
+  assert.ok(document.querySelector('.panel-pre'), 'prompt block should render');
+  assert.ok(document.querySelector('[data-fav-recipe]'), 'favorite button should render');
+  dom.window.close();
+});
+
+test('decision tab renders candidates and prompt', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '选型决策器');
+  assert.ok(btn, 'decision tab should exist');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-decision-run]'), 'run button should render');
+  assert.ok(document.querySelector('.panel-table'), 'candidate table should render');
+  assert.ok(document.querySelector('[data-fav-decision]'), 'favorite button should render');
+  dom.window.close();
+});
+
+test('workspace tab renders favorites and export actions', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '我的工作台');
+  assert.ok(btn, 'workspace tab should exist');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-workspace-search]'), 'workspace search should render');
+  assert.ok(document.querySelector('[data-add-fav]'), 'add favorite button should render');
+  assert.ok(document.querySelector('[data-export-ws="json"]'), 'JSON export should render');
+  assert.ok(document.querySelector('[data-export-ws="md"]'), 'Markdown export should render');
+  dom.window.close();
+});

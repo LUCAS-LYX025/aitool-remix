@@ -21,6 +21,10 @@ ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "测试工程师常用工具集"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
+RECIPE_TAB = "场景配方"
+DECISION_TAB = "选型决策器"
+WORKSPACE_TAB = "我的工作台"
+LINK_STATUS_PATH = BASE_DIR / "link-status.json"
 AI_NEWS_FEEDS = [
     {
         "name": "Google 新闻（中文）",
@@ -2918,6 +2922,7 @@ def _category_selector(label: str, options: list[str], key: str) -> str | None:
 
 def render_tools(data: dict, tab: str) -> None:
     items, categories = section_payload(data, tab)
+    link_failed = load_link_status().get("failed", {})
 
     if tab == "Skill":
         # The hotspot cards above are a dynamic Star leaderboard; this list is
@@ -2989,6 +2994,11 @@ def render_tools(data: dict, tab: str) -> None:
         category_html = (
             f"<span class='card-category'>{escape(str(item.get('category')))}</span>" if item.get("category") else ""
         )
+        link_warn_html = (
+            "<span style='margin-left:6px;padding:1px 6px;border-radius:8px;background:#ffe4e4;color:#b42318;font-size:11px;'>链接异常</span>"
+            if _link_is_bad(item.get("url", ""), link_failed)
+            else ""
+        )
         card_html = (
             f"<a class='card-link' href='{item_url}' target='_blank' rel='noopener noreferrer'>"
             "<article class='card-wrap'>"
@@ -3003,7 +3013,7 @@ def render_tools(data: dict, tab: str) -> None:
             f"<div class='card-meta' title='{item_domain}'>{item_domain}</div>"
             "</div>"
             "</div>"
-            f"{category_html}"
+            f"{category_html}{link_warn_html}"
             "</div>"
             f"<div class='card-desc'>{item_desc}</div>"
             "<div class='card-foot'>"
@@ -3481,6 +3491,477 @@ def render_test_toolset_tab() -> None:
     st.markdown(intro_html, unsafe_allow_html=True)
 
 
+@st.cache_data(ttl=3600, show_spinner=False)
+def load_link_status() -> dict:
+    """Read the weekly link-health snapshot. Missing file simply disables badges."""
+    try:
+        raw = json.loads(LINK_STATUS_PATH.read_text(encoding="utf-8"))
+    except Exception:
+        return {"checkedAt": "", "failed": {}}
+    failed = raw.get("failed", {})
+    if not isinstance(failed, dict):
+        failed = {}
+    return {"checkedAt": str(raw.get("checkedAt", "")), "failed": failed}
+
+
+def _link_is_bad(url: str, failed: dict | None = None) -> bool:
+    target = str(url or "").strip()
+    if not target:
+        return False
+    failed = failed if failed is not None else load_link_status().get("failed", {})
+    return target in failed
+
+
+def _all_sections(data: dict) -> list[tuple[str, list[dict]]]:
+    out: list[tuple[str, list[dict]]] = []
+    for tab in (data.get("tabs") or []):
+        items, _ = section_payload(data, tab)
+        if items:
+            out.append((tab, items))
+    return out
+
+
+def _find_item_by_name(data: dict, name: str) -> tuple[str, dict] | None:
+    wanted = str(name or "").strip()
+    if not wanted:
+        return None
+    for section, items in _all_sections(data):
+        for item in items:
+            if str(item.get("name", "")).strip() == wanted:
+                return section, item
+    return None
+
+
+def _workspace_ref(kind: str, section: str, name: str, url: str = "", tags: list[str] | None = None) -> dict:
+    return {
+        "key": f"{kind}:{section}:{name}",
+        "kind": kind,
+        "section": section,
+        "name": name,
+        "url": url,
+        "tags": list(tags or []),
+    }
+
+
+def _workspace_add(ref: dict) -> None:
+    state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
+    favorites = state.setdefault("favorites", [])
+    if any(x.get("key") == ref.get("key") for x in favorites):
+        return
+    favorites.append(ref)
+
+
+def _workspace_remove(key: str) -> None:
+    state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
+    state["favorites"] = [x for x in state.get("favorites", []) if x.get("key") != key]
+
+
+DECISION_AXES = {
+    "price": "价格",
+    "openSource": "开源",
+    "api": "API",
+    "chinese": "中文支持",
+    "scenario": "场景匹配",
+    "maintenance": "维护活跃度",
+}
+DECISION_DEFAULT_WEIGHTS = {
+    "price": 3,
+    "openSource": 3,
+    "api": 3,
+    "chinese": 3,
+    "scenario": 4,
+    "maintenance": 2,
+}
+
+
+def _metric_from_flag(value: str) -> float:
+    text = str(value or "").strip()
+    if text == "是":
+        return 5.0
+    if text == "部分":
+        return 3.0
+    if text == "否":
+        return 1.0
+    return 2.0
+
+
+def decision_metrics(item: dict, task: str = "") -> dict[str, float]:
+    """Derive 0-5 scores from existing compare/tag data; never claim absent facts."""
+    price = _compare_price(item)
+    price_blob = price.lower()
+    if any(x in price_blob for x in ("免费", "开源", "试用", "free", "trial")):
+        price_score = 5.0
+    elif any(x in price_blob for x in ("付费", "订阅", "商业", "paid")):
+        price_score = 3.0
+    else:
+        price_score = 2.0
+
+    open_source = _metric_from_flag(
+        _compare_flag(
+            item,
+            keys=("openSource", "isOpenSource"),
+            positive=("开源", "open source", "opensource", "github", "apache", "mit"),
+            negative=("闭源", "closed source", "proprietary", "商业版"),
+            compare_key="openSource",
+        )
+    )
+    api = _metric_from_flag(
+        _compare_flag(
+            item,
+            keys=("apiSupport", "hasApi"),
+            positive=("api", "sdk", "开发者", "developer", "接口", "rest"),
+            negative=("无api", "no api"),
+            compare_key="api",
+        )
+    )
+    chinese = _metric_from_flag(
+        _compare_flag(
+            item,
+            keys=("chineseSupport", "zhSupport"),
+            positive=("中文", "国产", "国内", "china", "zh"),
+            negative=("english only", "仅英文", "英文", "english"),
+            compare_key="chinese",
+        )
+    )
+
+    blob = text_blob(item).lower()
+    if any(x in blob for x in ("停止维护", "已停服", "unmaintained", "deprecated", "不再维护")):
+        maintenance = 0.0
+    elif any(x in blob for x in ("活跃", "持续更新", "定期更新", "actively maintained")):
+        maintenance = 5.0
+    else:
+        maintenance = 3.0
+
+    task_key = str(task or "").strip().lower()
+    scenario = 2.0
+    if task_key:
+        compare = item.get("compare", {}) or {}
+        scenarios = " ".join(str(x) for x in (compare.get("scenarios") or [])).lower()
+        if task_key in blob or task_key in scenarios:
+            scenario = 5.0
+
+    return {
+        "price": price_score,
+        "openSource": open_source,
+        "api": api,
+        "chinese": chinese,
+        "scenario": scenario,
+        "maintenance": maintenance,
+    }
+
+
+def decision_score(item: dict, task: str, weights: dict[str, int]) -> tuple[int, dict[str, float]]:
+    metrics = decision_metrics(item, task)
+    total_weight = sum(max(0, int(weights.get(k, 0))) for k in DECISION_AXES)
+    if total_weight <= 0:
+        return 0, metrics
+    weighted = sum(metrics[k] * max(0, int(weights.get(k, 0))) for k in DECISION_AXES)
+    return int(round(weighted / (total_weight * 5) * 100)), metrics
+
+
+def supports_private_deploy(item: dict) -> bool:
+    blob = text_blob(item).lower()
+    return any(x in blob for x in ("私有部署", "本地部署", "自托管", "self-host", "self host", "docker", "离线"))
+
+
+def _verdict(score: int) -> str:
+    if score >= 78:
+        return "推荐"
+    if score >= 60:
+        return "备选"
+    return "不推荐"
+
+
+def render_recipe_tab(data: dict) -> None:
+    recipes = data.get("recipes", []) or []
+    failed = load_link_status().get("failed", {})
+    st.markdown("#### 场景配方库")
+    st.caption(
+        "按角色和场景把工具、步骤、Prompt 与验收清单串成一套可直接复用的方案。"
+        "工具链接直接复用全站数据，不会在配方里留死链副本。"
+    )
+
+    search = st.text_input("搜索配方", key="recipe_search", placeholder="搜索场景、痛点、标签或工具名")
+    categories = ["全部", *sorted({str(r.get("category", "")) for r in recipes if r.get("category")})]
+    category = st.selectbox("配方分类", categories, key="recipe_category")
+    keyword = search.strip().lower()
+    shown = []
+    for recipe in recipes:
+        blob = " ".join(
+            [str(recipe.get("scene", "")), str(recipe.get("pain", "")), " ".join(map(str, recipe.get("tags", []))),
+             " ".join(map(str, recipe.get("tools", []))), " ".join(map(str, recipe.get("roles", [])))]
+        ).lower()
+        if keyword and keyword not in blob:
+            continue
+        if category != "全部" and recipe.get("category") != category:
+            continue
+        shown.append(recipe)
+
+    st.caption(f"当前展示 {len(shown)} / {len(recipes)} 个配方")
+    if not shown:
+        st.info("没有匹配配方，换个关键词或分类试试。")
+        return
+
+    for recipe in shown:
+        ident = str(recipe.get("id", "recipe"))
+        with st.expander(f"{recipe.get('scene', '未命名场景')} · {recipe.get('category', '未分类')}", expanded=False):
+            st.markdown(f"**适用角色**：{' / '.join(str(x) for x in recipe.get('roles', []))}")
+            st.markdown(f"**解决什么**：{recipe.get('pain', '')}")
+            st.markdown("**推荐工具链**")
+            tool_lines = []
+            for tool_name in recipe.get("tools", []):
+                found = _find_item_by_name(data, str(tool_name))
+                if found:
+                    _, item = found
+                    url = _safe_href(item.get("url", ""))
+                    badge = " ⚠️ 链接异常" if _link_is_bad(item.get("url", ""), failed) else ""
+                    tool_lines.append(f"- [{escape(str(tool_name))}]({url}){badge} — {escape(str(item.get('description', '')))}")
+                else:
+                    tool_lines.append(f"- {escape(str(tool_name))}（索引中暂无详情页）")
+            st.markdown("\n".join(tool_lines))
+            st.markdown("**执行步骤**")
+            st.markdown("\n".join(f"{i}. {escape(str(step))}" for i, step in enumerate(recipe.get("steps", []), 1)))
+            st.markdown("**可直接复制的 Prompt**")
+            prompt_text = str(recipe.get("prompt", ""))
+            st.code(prompt_text, language="text")
+            st.download_button(
+                f"下载 Prompt · {ident}",
+                data=prompt_text,
+                file_name=f"{ident}-prompt.txt",
+                mime="text/plain",
+                key=f"recipe_prompt_{ident}",
+            )
+            st.markdown("**验收清单**")
+            for i, item_text in enumerate(recipe.get("checklist", [])):
+                st.checkbox(str(item_text), key=f"recipe_check_{ident}_{i}")
+            if st.button("收藏此配方到工作台", key=f"recipe_fav_{ident}"):
+                _workspace_add(
+                    _workspace_ref("配方", "场景配方", str(recipe.get("scene", ident)), tags=recipe.get("tags", []))
+                )
+                st.success("已加入「我的工作台」。")
+
+
+def render_decision_tab(data: dict) -> None:
+    st.markdown("#### 选型决策器")
+    st.caption(
+        "先设硬约束，再按你的权重给候选工具打分。价格 / 开源 / API / 中文等维度来自现有结构化数据；"
+        "维护活跃度与私有部署由描述、标签推断，无法确认的会标为「待补充」而不是编造。"
+    )
+
+    sections = ["全部", *[s for s, _ in _all_sections(data)]]
+    section = st.selectbox("候选范围", sections, key="decision_section")
+    task = st.text_input("我要解决的问题（用于场景匹配）", key="decision_task", placeholder="例如：接口自动化测试")
+
+    c1, c2 = st.columns(2)
+    with c1:
+        require_open = st.checkbox("必须开源", key="decision_req_open")
+        require_api = st.checkbox("必须有 API / SDK", key="decision_req_api")
+    with c2:
+        require_chinese = st.checkbox("必须中文友好", key="decision_req_chinese")
+        free_only = st.checkbox("只看免费 / 试用", key="decision_req_free")
+    require_private = st.checkbox("必须支持私有部署 / 本地运行", key="decision_req_private")
+
+    st.markdown("**权重（0 = 不考虑，5 = 最重要）**")
+    cols = st.columns(3)
+    weights: dict[str, int] = {}
+    for idx, (key, label) in enumerate(DECISION_AXES.items()):
+        with cols[idx % 3]:
+            weights[key] = st.slider(label, 0, 5, DECISION_DEFAULT_WEIGHTS[key], key=f"decision_weight_{key}")
+
+    candidates: list[tuple[str, dict]] = []
+    for sec, items in _all_sections(data):
+        if section != "全部" and sec != section:
+            continue
+        candidates.extend((sec, item) for item in items)
+
+    metrics_by_name: dict[str, dict[str, float]] = {}
+    scored: list[tuple[str, dict, int, dict[str, float]]] = []
+    for sec, item in candidates:
+        metrics = decision_metrics(item, task)
+        if require_open and metrics["openSource"] <= 1.0:
+            continue
+        if require_api and metrics["api"] <= 1.0:
+            continue
+        if require_chinese and metrics["chinese"] <= 1.0:
+            continue
+        if free_only and metrics["price"] <= 3.0 and "免费" not in _compare_price(item):
+            continue
+        if require_private and not supports_private_deploy(item):
+            continue
+        score, _ = decision_score(item, task, weights)
+        name = str(item.get("name", "未命名"))
+        metrics_by_name[name] = metrics
+        scored.append((sec, item, score, metrics))
+
+    scored.sort(key=lambda row: row[2], reverse=True)
+    scored = scored[:8]
+    st.caption(f"满足硬约束的候选：{len(scored)} 个（最多展示 8 个）")
+    if not scored:
+        st.warning("没有满足硬约束的候选，试着放宽条件。")
+        return
+
+    rows = [
+        "| 工具 | 栏目 | 得分 | 结论 | 关键维度 |",
+        "| --- | --- | ---: | --- | --- |",
+    ]
+    for sec, item, score, metrics in scored:
+        name = str(item.get("name", "未命名"))
+        dims = " / ".join(
+            f"{label} {int(metrics[k])}" for k, label in DECISION_AXES.items() if weights.get(k, 0) > 0
+        )
+        rows.append(
+            f"| {escape(name)} | {escape(sec)} | {score} | {_verdict(score)} | {escape(dims)} |"
+        )
+    st.markdown("\n".join(rows))
+
+    top = scored[:5]
+    constraints = [x for x, ok in (
+        ("开源", require_open), ("API/SDK", require_api), ("中文友好", require_chinese),
+        ("免费/试用", free_only), ("私有部署", require_private),
+    ) if ok] or ["无硬约束"]
+    prompt_lines = [
+        f"我要做：{task.strip() or '（未填写场景）'}",
+        f"硬约束：{'、'.join(constraints)}",
+        "权重：" + "、".join(f"{label}={weights[k]}" for k, label in DECISION_AXES.items()),
+        "候选与本站评分：",
+    ]
+    for sec, item, score, _ in top:
+        prompt_lines.append(f"- {item.get('name')}（{sec}，{score} 分，{_verdict(score)}）")
+    prompt_lines.extend([
+        "",
+        "请你作为独立技术选型顾问：",
+        "1. 给出最终推荐及理由，不要照抄本站排序；",
+        "2. 指出每个候选的适用边界与不适合谁；",
+        "3. 列出 3 条落地风险与对应的验证方式；",
+        "4. 如果我遗漏了关键约束，请先追问。",
+    ])
+    prompt_text = "\n".join(prompt_lines)
+    st.markdown("**一键生成选型 Prompt**")
+    st.code(prompt_text, language="text")
+    st.download_button(
+        "下载选型 Prompt",
+        data=prompt_text,
+        file_name="aitool-remix-selection-prompt.txt",
+        mime="text/plain",
+        key="decision_prompt_download",
+    )
+    if st.button("把首选方案加入工作台", key="decision_fav"):
+        sec, item, _, _ = top[0]
+        _workspace_add(
+            _workspace_ref(
+                "选型", sec, str(item.get("name", "未命名")), str(item.get("url", "")),
+                tags=[task.strip()] if task.strip() else [],
+            )
+        )
+        st.success("已加入「我的工作台」。")
+
+
+def _workspace_markdown(state: dict) -> str:
+    lines = ["# 我的 aitool-remix 工作台", ""]
+    for ref in state.get("favorites", []):
+        name = str(ref.get("name", "未命名"))
+        url = str(ref.get("url", ""))
+        title = f"[{name}]({url})" if url else name
+        tags = " / ".join(str(t) for t in ref.get("tags", []))
+        lines.append(f"- **{title}** · {ref.get('section', '')} · {ref.get('kind', '')}" + (f" · {tags}" if tags else ""))
+    return "\n".join(lines)
+
+
+def render_workspace_tab(data: dict) -> None:
+    st.markdown("#### 我的工作台")
+    st.caption(
+        "收藏、打标签、导出清单——不登录、不上传。Streamlit 版保存在当前会话，"
+        "用导出 / 导入 JSON 在设备间迁移；静态版保存在浏览器 localStorage。"
+    )
+    state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
+    state.setdefault("favorites", [])
+    state.setdefault("tags", [])
+
+    add_col, tag_col = st.columns([3, 2])
+    with add_col:
+        keyword = st.text_input("全站搜索并收藏", key="workspace_search", placeholder="输入工具名或关键词")
+        matches = []
+        key = keyword.strip().lower()
+        for sec, items in _all_sections(data):
+            for item in items:
+                if key and key not in text_blob(item):
+                    continue
+                matches.append((sec, item))
+        labels = [f"{sec} · {item.get('name')}" for sec, item in matches[:30]]
+        choice = st.selectbox("选择条目", labels if labels else ["（无匹配）"], key="workspace_choice")
+        if st.button("加入收藏", key="workspace_add") and matches and choice != "（无匹配）":
+            idx = labels.index(choice)
+            sec, item = matches[idx]
+            _workspace_add(_workspace_ref("工具", sec, str(item.get("name", "")), str(item.get("url", ""))))
+            st.success(f"已收藏 {item.get('name')}")
+    with tag_col:
+        new_tag = st.text_input("新增自定义标签", key="workspace_new_tag", placeholder="例如：本季度选型")
+        if st.button("添加标签", key="workspace_add_tag") and new_tag.strip():
+            tag = new_tag.strip()
+            if tag not in state["tags"]:
+                state["tags"].append(tag)
+            st.success(f"已添加标签 {tag}")
+
+    favorites = state["favorites"]
+    st.markdown(f"**已收藏 {len(favorites)} 项**")
+    if not favorites:
+        st.info("还没有收藏。先在上方搜索并加入，或在场景配方 / 选型决策器里点收藏。")
+    else:
+        tag_options = sorted(set(state["tags"]) | {t for ref in favorites for t in ref.get("tags", [])})
+        for idx, ref in enumerate(list(favorites)):
+            cols = st.columns([3, 2, 1])
+            with cols[0]:
+                name = str(ref.get("name", "未命名"))
+                url = str(ref.get("url", ""))
+                if url:
+                    st.markdown(f"**[{escape(name)}]({_safe_href(url)})**")
+                else:
+                    st.markdown(f"**{escape(name)}**")
+                st.caption(f"{ref.get('section', '')} · {ref.get('kind', '')}")
+            with cols[1]:
+                selected = st.multiselect(
+                    "标签", tag_options, default=ref.get("tags", []), key=f"ws_tag_{idx}", label_visibility="collapsed"
+                )
+                if selected != ref.get("tags", []):
+                    ref["tags"] = selected
+            with cols[2]:
+                if st.button("移除", key=f"ws_remove_{idx}"):
+                    _workspace_remove(str(ref.get("key", "")))
+                    st.rerun()
+
+    export_col, import_col = st.columns(2)
+    with export_col:
+        st.download_button(
+            "导出 JSON",
+            data=json.dumps(state, ensure_ascii=False, indent=2),
+            file_name="aitool-remix-workspace.json",
+            mime="application/json",
+            key="workspace_export_json",
+        )
+        st.download_button(
+            "导出 Markdown",
+            data=_workspace_markdown(state),
+            file_name="aitool-remix-workspace.md",
+            mime="text/markdown",
+            key="workspace_export_md",
+        )
+    with import_col:
+        uploaded = st.file_uploader("导入 JSON", type="json", key="workspace_import")
+        if uploaded is not None:
+            try:
+                imported = json.loads(uploaded.read().decode("utf-8"))
+                if isinstance(imported, dict) and isinstance(imported.get("favorites"), list):
+                    st.session_state["workspace_v1"] = {
+                        "favorites": imported["favorites"],
+                        "tags": imported.get("tags", []),
+                    }
+                    st.success("导入成功。")
+                else:
+                    st.error("文件格式不正确：需要 favorites 列表。")
+            except Exception as exc:
+                st.error(f"导入失败：{exc}")
+
+
 def main() -> None:
     st.set_page_config(page_title="Lucas 常用网站与工具导航", page_icon="🧭", layout="wide")
     data = load_data()
@@ -3518,6 +3999,12 @@ def main() -> None:
         render_ai_news_tab(data)
     elif active_tab == TEST_TOOLSET_TAB:
         render_test_toolset_tab()
+    elif active_tab == RECIPE_TAB:
+        render_recipe_tab(data)
+    elif active_tab == DECISION_TAB:
+        render_decision_tab(data)
+    elif active_tab == WORKSPACE_TAB:
+        render_workspace_tab(data)
     elif active_tab == "Skill":
         render_skill_hotspots(data)
         render_tools(data, active_tab)

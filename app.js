@@ -4,17 +4,69 @@
 
   if (!app) return;
 
-  const CATEGORY_TABS = ['AI工具', '软件测试工具', 'OpenClaw'];
+  const CATEGORY_TABS = ['AI工具', '软件测试工具', 'OpenClaw', '场景配方'];
+  const WORKSPACE_KEY = 'aitool-remix-workspace-v1';
+  const linkStatus = { checkedAt: '', failed: {} };
   const state = {
     activeTab: (data.tabs && data.tabs[0]) || 'AI工具',
     search: '',
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
-      'knowledgePlanet'
+      'knowledgePlanet',
+    workspace: loadWorkspace(),
+    decision: { section: '全部', task: '', open: false, api: false, chinese: false, free: false, private: false,
+      weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 } }
   };
   CATEGORY_TABS.forEach((tab) => {
     state['category_' + tab] = state['category_' + tab] || '全部';
   });
+
+  function loadWorkspace() {
+    try {
+      const raw = window.localStorage.getItem(WORKSPACE_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && Array.isArray(parsed.favorites)
+        ? { favorites: parsed.favorites, tags: Array.isArray(parsed.tags) ? parsed.tags : [] }
+        : { favorites: [], tags: [] };
+    } catch (error) {
+      return { favorites: [], tags: [] };
+    }
+  }
+
+  function saveWorkspace() {
+    try {
+      window.localStorage.setItem(WORKSPACE_KEY, JSON.stringify(state.workspace));
+    } catch (error) {
+      // Private browsing / storage disabled: keep the in-memory copy only.
+    }
+  }
+
+  function isBadLink(url) {
+    return Boolean(url && linkStatus.failed && Object.prototype.hasOwnProperty.call(linkStatus.failed, url));
+  }
+
+  function findItemByName(name) {
+    const wanted = String(name || '').trim();
+    if (!wanted) return null;
+    const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
+    for (const key of keys) {
+      const found = (data[key] || []).find((item) => item.name === wanted);
+      if (found) return { section: key, item: found };
+    }
+    return null;
+  }
+
+  function downloadText(name, text, mime) {
+    const blob = new Blob([text], { type: mime || 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = name;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  }
 
   let searchRenderTimer = null;
   let composing = false;
@@ -260,6 +312,7 @@
         }
         <div class="card-foot">
           ${category}
+          ${isBadLink(rawUrl) ? '<span class="link-warn">链接异常</span>' : ''}
           <span class="open-hint">打开站点</span>
         </div>
       </${tag}>
@@ -300,14 +353,335 @@
     `;
   }
 
+  function recipeToolsHtml(recipe) {
+    return (recipe.tools || [])
+      .map((name) => {
+        const found = findItemByName(name);
+        if (!found) return `<li>${escapeHtml(name)}（索引中暂无详情页）</li>`;
+        const safe = sanitizeHttpUrl(found.item.url);
+        const badge = isBadLink(found.item.url) ? ' <span class="link-warn">链接异常</span>' : '';
+        const title = safe
+          ? `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(name)}</a>`
+          : escapeHtml(name);
+        return `<li>${title}${badge} — ${escapeHtml(found.item.description || '')}</li>`;
+      })
+      .join('');
+  }
+
+  function renderRecipesPanel() {
+    const recipes = data.recipes || [];
+    state.recipeSearch = state.recipeSearch || '';
+    const key = state.recipeSearch.trim().toLowerCase();
+    const categories = ['全部', ...Array.from(new Set(recipes.map((r) => r.category).filter(Boolean)))];
+    const selected = selectedCategory('场景配方');
+    const matched = recipes.filter((r) => {
+      if (selected !== '全部' && r.category !== selected) return false;
+      if (!key) return true;
+      const blob = [r.scene, r.pain, r.category, (r.tags || []).join(' '), (r.tools || []).join(' '), (r.roles || []).join(' ')]
+        .join(' ')
+        .toLowerCase();
+      return blob.includes(key);
+    });
+    const countMap = { 全部: recipes.length };
+    categories.forEach((category) => {
+      countMap[category] = recipes.filter((r) => r.category === category).length;
+    });
+
+    const cards = matched.length
+      ? matched
+          .map((recipe) => {
+            const id = escapeHtml(recipe.id || 'recipe');
+            return `
+              <article class="panel-card recipe-card">
+                <div class="panel-card-head">
+                  <h3>${escapeHtml(recipe.scene || '未命名场景')}</h3>
+                  <span class="panel-badge">${escapeHtml(recipe.category || '未分类')}</span>
+                </div>
+                <p class="panel-note">适用角色：${escapeHtml((recipe.roles || []).join(' / '))}</p>
+                <p class="panel-desc">${escapeHtml(recipe.pain || '')}</p>
+                <p class="panel-label">推荐工具链</p>
+                <ul class="panel-list">${recipeToolsHtml(recipe)}</ul>
+                <p class="panel-label">执行步骤</p>
+                <ol class="panel-list">${(recipe.steps || []).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
+                <p class="panel-label">Prompt（可直接复制）</p>
+                <pre class="panel-pre">${escapeHtml(recipe.prompt || '')}</pre>
+                <p class="panel-label">验收清单</p>
+                <ul class="panel-list checklist">${(recipe.checklist || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+                <button class="panel-btn" type="button" data-fav-recipe="${id}">收藏到工作台</button>
+              </article>
+            `;
+          })
+          .join('')
+      : '<div class="empty">没有匹配配方，换个关键词或分类试试。</div>';
+
+    return `
+      <section class="main-panel">
+        <div class="toolboard">
+          <div class="panel-intro">
+            <h2>场景配方库</h2>
+            <p>把工具、步骤、Prompt 与验收清单串成一套可直接复用的方案；工具链接复用全站数据。</p>
+          </div>
+          <div class="filters">
+            <div class="search-wrap">
+              <input class="search-input" data-recipe-search autocomplete="off" value="${escapeHtml(state.recipeSearch)}" placeholder="搜索场景、痛点、标签或工具名" />
+            </div>
+            <div class="category-row" data-recipe-category-row>
+              ${categoryButtons(categories, countMap, selected, 'category-chip', false)}
+            </div>
+          </div>
+          <div class="meta-row"><span>当前栏目：场景配方</span><span>结果：${matched.length} / ${recipes.length}</span></div>
+          <div class="panel-grid">${cards}</div>
+        </div>
+      </section>
+    `;
+  }
+
+  function decisionPayload() {
+    return ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试工具', '软件测试学习网站']
+      .map((tab) => ({ tab, payload: getTabPayload(tab) }))
+      .filter((entry) => entry.payload.items.length);
+  }
+
+  function flagScore(value) {
+    const text = String(value || '').trim();
+    if (text === '是') return 5;
+    if (text === '部分') return 3;
+    if (text === '否') return 1;
+    return 2;
+  }
+
+  function decisionMetrics(item, task) {
+    const compare = item.compare || {};
+    const price = String(compare.price || '').toLowerCase();
+    const priceScore = /免费|开源|试用|free|trial/.test(price) ? 5 : /付费|订阅|商业|paid/.test(price) ? 3 : 2;
+    const blob = itemSearchText(item) + ' ' + JSON.stringify(item.compare || {});
+    const lower = blob.toLowerCase();
+    const maintenance = /停止维护|已停服|unmaintained|deprecated|不再维护/.test(lower)
+      ? 0
+      : /活跃|持续更新|定期更新|actively maintained/.test(lower)
+      ? 5
+      : 3;
+    const key = String(task || '').trim().toLowerCase();
+    const scenario = key && lower.includes(key) ? 5 : 2;
+    return {
+      price: priceScore,
+      openSource: flagScore(compare.openSource),
+      api: flagScore(compare.api),
+      chinese: flagScore(compare.chinese),
+      scenario: scenario,
+      maintenance: maintenance
+    };
+  }
+
+  function decisionScore(item, task, weights) {
+    const metrics = decisionMetrics(item, task);
+    const keys = Object.keys(weights);
+    const total = keys.reduce((sum, k) => sum + Math.max(0, Number(weights[k]) || 0), 0);
+    if (!total) return { score: 0, metrics };
+    const weighted = keys.reduce(
+      (sum, k) => sum + metrics[k] * Math.max(0, Number(weights[k]) || 0),
+      0
+    );
+    return { score: Math.round((weighted / (total * 5)) * 100), metrics };
+  }
+
+  function decisionVerdict(score) {
+    return score >= 78 ? '推荐' : score >= 60 ? '备选' : '不推荐';
+  }
+
+  function renderDecisionPanel() {
+    const cfg = state.decision;
+    const entries = decisionPayload();
+    const candidates = [];
+    entries.forEach((entry) => {
+      if (cfg.section !== '全部' && entry.tab !== cfg.section) return;
+      entry.payload.items.forEach((item) => candidates.push({ tab: entry.tab, item }));
+    });
+    const scored = [];
+    candidates.forEach(({ tab, item }) => {
+      const metrics = decisionMetrics(item, cfg.task);
+      if (cfg.open && metrics.openSource <= 1) return;
+      if (cfg.api && metrics.api <= 1) return;
+      if (cfg.chinese && metrics.chinese <= 1) return;
+      if (cfg.free && metrics.price > 3) return;
+      if (cfg.private) {
+        const blob = itemSearchText(item).toLowerCase();
+        if (!/私有部署|本地部署|自托管|self-host|self host|docker|离线/.test(blob)) return;
+      }
+      const result = decisionScore(item, cfg.task, cfg.weights);
+      scored.push({ tab, item, score: result.score, metrics: result.metrics });
+    });
+    scored.sort((a, b) => b.score - a.score);
+    const top = scored.slice(0, 8);
+
+    const selectOptions = (current) =>
+      ['0', '1', '2', '3', '4', '5']
+        .map((n) => `<option value="${n}" ${String(current) === n ? 'selected' : ''}>${n}</option>`)
+        .join('');
+    const axisLabels = {
+      price: '价格', openSource: '开源', api: 'API', chinese: '中文支持', scenario: '场景匹配', maintenance: '维护活跃度'
+    };
+
+    const table = top.length
+      ? `<table class="panel-table"><thead><tr><th>工具</th><th>栏目</th><th>得分</th><th>结论</th></tr></thead><tbody>${top
+          .map(
+            (row) => `<tr><td>${escapeHtml(row.item.name)}</td><td>${escapeHtml(row.tab)}</td><td>${row.score}</td><td>${decisionVerdict(row.score)}</td></tr>`
+          )
+          .join('')}</tbody></table>`
+      : '<div class="empty">没有满足硬约束的候选，试着放宽条件。</div>';
+
+    const constraints = [
+      cfg.open && '开源', cfg.api && 'API/SDK', cfg.chinese && '中文友好', cfg.free && '免费/试用', cfg.private && '私有部署'
+    ].filter(Boolean);
+    const promptLines = [
+      `我要做：${cfg.task.trim() || '（未填写场景）'}`,
+      `硬约束：${constraints.length ? constraints.join('、') : '无硬约束'}`,
+      `权重：${Object.keys(axisLabels).map((k) => `${axisLabels[k]}=${cfg.weights[k]}`).join('、')}`,
+      '候选与本站评分：',
+      ...top.slice(0, 5).map((row) => `- ${row.item.name}（${row.tab}，${row.score} 分，${decisionVerdict(row.score)}）`),
+      '',
+      '请你作为独立技术选型顾问：',
+      '1. 给出最终推荐及理由，不要照抄本站排序；',
+      '2. 指出每个候选的适用边界与不适合谁；',
+      '3. 列出 3 条落地风险与对应的验证方式；',
+      '4. 如果我遗漏了关键约束，请先追问。'
+    ];
+    const promptText = promptLines.join('\n');
+
+    return `
+      <section class="main-panel">
+        <div class="toolboard">
+          <div class="panel-intro">
+            <h2>选型决策器</h2>
+            <p>先设硬约束，再按权重打分。维护活跃度与私有部署由描述/标签推断，无法确认的不编造。</p>
+          </div>
+          <div class="decision-controls">
+            <label>候选范围
+              <select data-decision-section>
+                ${['全部', ...entries.map((e) => e.tab)]
+                  .map((name) => `<option value="${escapeHtml(name)}" ${cfg.section === name ? 'selected' : ''}>${escapeHtml(name)}</option>`)
+                  .join('')}
+              </select>
+            </label>
+            <label>我要解决的问题
+              <input data-decision-task value="${escapeHtml(cfg.task)}" placeholder="例如：接口自动化测试" />
+            </label>
+            <div class="decision-checks">
+              <label><input type="checkbox" data-decision-open ${cfg.open ? 'checked' : ''} /> 必须开源</label>
+              <label><input type="checkbox" data-decision-api ${cfg.api ? 'checked' : ''} /> 必须有 API/SDK</label>
+              <label><input type="checkbox" data-decision-chinese ${cfg.chinese ? 'checked' : ''} /> 必须中文友好</label>
+              <label><input type="checkbox" data-decision-free ${cfg.free ? 'checked' : ''} /> 只看免费/试用</label>
+              <label><input type="checkbox" data-decision-private ${cfg.private ? 'checked' : ''} /> 必须支持私有部署</label>
+            </div>
+            <div class="decision-weights">
+              ${Object.keys(axisLabels)
+                .map(
+                  (k) => `<label>${axisLabels[k]}<select data-decision-weight="${k}">${selectOptions(cfg.weights[k])}</select></label>`
+                )
+                .join('')}
+            </div>
+            <button class="panel-btn" type="button" data-decision-run>生成推荐</button>
+          </div>
+          <div class="meta-row"><span>满足硬约束的候选：${top.length}（最多展示 8 个）</span></div>
+          ${table}
+          <p class="panel-label">一键生成选型 Prompt</p>
+          <pre class="panel-pre">${escapeHtml(promptText)}</pre>
+          <button class="panel-btn" type="button" data-fav-decision>把首选方案加入工作台</button>
+        </div>
+      </section>
+    `;
+  }
+
+  function workspaceMarkdown() {
+    const lines = ['# 我的 aitool-remix 工作台', ''];
+    state.workspace.favorites.forEach((ref) => {
+      const name = String(ref.name || '未命名');
+      const url = String(ref.url || '');
+      const title = url ? `[${name}](${url})` : name;
+      const tags = (ref.tags || []).join(' / ');
+      lines.push(`- **${title}** · ${ref.section || ''} · ${ref.kind || ''}${tags ? ' · ' + tags : ''}`);
+    });
+    return lines.join('\n');
+  }
+
+  function renderWorkspacePanel() {
+    state.workspaceSearch = state.workspaceSearch || '';
+    const key = state.workspaceSearch.trim().toLowerCase();
+    const matches = [];
+    ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'].forEach((section) => {
+      (data[section] || []).forEach((item) => {
+        if (!key || itemSearchText(item).includes(key)) matches.push({ section, item });
+      });
+    });
+    const labels = matches.slice(0, 30).map((m) => `${m.section} · ${m.item.name}`);
+    const favorites = state.workspace.favorites;
+    const tagOptions = Array.from(new Set([...(state.workspace.tags || []), ...favorites.flatMap((r) => r.tags || [])]));
+
+    const favoritesHtml = favorites.length
+      ? favorites
+          .map(
+            (ref, index) => `
+              <article class="panel-card workspace-item">
+                <div>
+                  <strong>${ref.url ? `<a href="${escapeHtml(sanitizeHttpUrl(ref.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.name)}</a>` : escapeHtml(ref.name)}</strong>
+                  <p class="panel-note">${escapeHtml(ref.section || '')} · ${escapeHtml(ref.kind || '')}</p>
+                  <p class="panel-note">标签：${escapeHtml((ref.tags || []).join(' / ') || '无')}</p>
+                </div>
+                <button class="panel-btn subtle" type="button" data-remove-fav="${index}">移除</button>
+              </article>
+            `
+          )
+          .join('')
+      : '<div class="empty">还没有收藏。先在上方搜索并加入，或在配方/决策器里收藏。</div>';
+
+    return `
+      <section class="main-panel">
+        <div class="toolboard">
+          <div class="panel-intro">
+            <h2>我的工作台</h2>
+            <p>收藏、打标签、导出清单——不登录、不上传，数据保存在本机浏览器。</p>
+          </div>
+          <div class="decision-controls">
+            <label>全站搜索并收藏
+              <input data-workspace-search value="${escapeHtml(state.workspaceSearch)}" placeholder="输入工具名或关键词" />
+            </label>
+            <label>选择条目
+              <select data-workspace-choice>${labels.length ? labels.map((label) => `<option value="${escapeHtml(label)}">${escapeHtml(label)}</option>`).join('') : '<option value="">（无匹配）</option>'}</select>
+            </label>
+            <button class="panel-btn" type="button" data-add-fav>加入收藏</button>
+            <label>新增自定义标签
+              <input data-workspace-tag placeholder="例如：本季度选型" />
+            </label>
+            <button class="panel-btn subtle" type="button" data-add-tag>添加标签</button>
+          </div>
+          <div class="meta-row"><span>已收藏 ${favorites.length} 项</span><span>可选标签：${escapeHtml(tagOptions.join(' / ') || '无')}</span></div>
+          <div class="panel-grid workspace-grid">${favoritesHtml}</div>
+          <div class="decision-actions">
+            <button class="panel-btn" type="button" data-export-ws="json">导出 JSON</button>
+            <button class="panel-btn" type="button" data-export-ws="md">导出 Markdown</button>
+            <label class="panel-btn file-label">导入 JSON<input type="file" accept="application/json,.json" data-import-ws /></label>
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function render() {
+    const special =
+      state.activeTab === '场景配方'
+        ? renderRecipesPanel()
+        : state.activeTab === '选型决策器'
+        ? renderDecisionPanel()
+        : state.activeTab === '我的工作台'
+        ? renderWorkspacePanel()
+        : null;
     const isAnnouncement = state.activeTab === '公告';
     const payload = getTabPayload(state.activeTab);
     const searched = filterByKeyword(payload.items, state.search);
     const countMap = payload.categories.length
       ? categoryCountMap(searched, payload.categories)
       : { 全部: searched.length };
-    const hasCategorySidebar = !isAnnouncement && payload.categories.length > 0;
+    const hasCategorySidebar = !isAnnouncement && !special && payload.categories.length > 0;
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
     const results = isAnnouncement ? null : resultsHtml(payload);
 
@@ -326,7 +700,9 @@
             : ''
         }
         ${
-          isAnnouncement
+          special
+            ? special
+            : isAnnouncement
             ? renderAnnouncementPanel()
             : `<section class="main-panel">
                 <div class="toolboard">
@@ -391,7 +767,8 @@
     if (categoryBtn) {
       cancelScheduledSearchRender();
       state['category_' + state.activeTab] = categoryBtn.getAttribute('data-category') || '全部';
-      refreshResults();
+      if (state.activeTab === '场景配方') render();
+      else refreshResults();
       return;
     }
 
@@ -400,6 +777,123 @@
       cancelScheduledSearchRender();
       state.activeAnnouncement = annBtn.getAttribute('data-ann') || state.activeAnnouncement;
       render();
+      return;
+    }
+
+    const recipeFav = event.target.closest('[data-fav-recipe]');
+    if (recipeFav) {
+      const id = recipeFav.getAttribute('data-fav-recipe') || 'recipe';
+      const recipe = (data.recipes || []).find((r) => r.id === id);
+      if (recipe) {
+        state.workspace.favorites.push({
+          key: '配方:场景配方:' + recipe.scene,
+          kind: '配方',
+          section: '场景配方',
+          name: recipe.scene,
+          url: '',
+          tags: recipe.tags || []
+        });
+        saveWorkspace();
+        render();
+      }
+      return;
+    }
+
+    const decisionRun = event.target.closest('[data-decision-run]');
+    if (decisionRun) {
+      const value = (selector) => app.querySelector(selector);
+      state.decision = {
+        section: value('[data-decision-section]') ? value('[data-decision-section]').value : '全部',
+        task: value('[data-decision-task]') ? value('[data-decision-task]').value : '',
+        open: Boolean(value('[data-decision-open]') && value('[data-decision-open]').checked),
+        api: Boolean(value('[data-decision-api]') && value('[data-decision-api]').checked),
+        chinese: Boolean(value('[data-decision-chinese]') && value('[data-decision-chinese]').checked),
+        free: Boolean(value('[data-decision-free]') && value('[data-decision-free]').checked),
+        private: Boolean(value('[data-decision-private]') && value('[data-decision-private]').checked),
+        weights: state.decision.weights
+      };
+      app.querySelectorAll('[data-decision-weight]').forEach((select) => {
+        state.decision.weights[select.getAttribute('data-decision-weight')] = Number(select.value);
+      });
+      render();
+      return;
+    }
+
+    const decisionFav = event.target.closest('[data-fav-decision]');
+    if (decisionFav) {
+      const entries = decisionPayload();
+      const candidates = [];
+      entries.forEach((entry) => {
+        if (state.decision.section !== '全部' && entry.tab !== state.decision.section) return;
+        entry.payload.items.forEach((item) => candidates.push({ tab: entry.tab, item }));
+      });
+      const top = candidates
+        .map(({ tab, item }) => ({ tab, item, score: decisionScore(item, state.decision.task, state.decision.weights).score }))
+        .sort((a, b) => b.score - a.score)[0];
+      if (top) {
+        state.workspace.favorites.push({
+          key: '选型:' + top.tab + ':' + top.item.name,
+          kind: '选型',
+          section: top.tab,
+          name: top.item.name,
+          url: top.item.url || '',
+          tags: state.decision.task.trim() ? [state.decision.task.trim()] : []
+        });
+        saveWorkspace();
+        render();
+      }
+      return;
+    }
+
+    const addFav = event.target.closest('[data-add-fav]');
+    if (addFav) {
+      const select = app.querySelector('[data-workspace-choice]');
+      const choice = select ? select.value : '';
+      if (!choice) return;
+      const separator = choice.indexOf(' · ');
+      const section = choice.slice(0, separator);
+      const name = choice.slice(separator + 3);
+      const found = findItemByName(name);
+      state.workspace.favorites.push({
+        key: '工具:' + section + ':' + name,
+        kind: '工具',
+        section: section,
+        name: name,
+        url: found ? found.item.url || '' : '',
+        tags: []
+      });
+      saveWorkspace();
+      render();
+      return;
+    }
+
+    const addTag = event.target.closest('[data-add-tag]');
+    if (addTag) {
+      const input = app.querySelector('[data-workspace-tag]');
+      const tag = input ? input.value.trim() : '';
+      if (tag && !state.workspace.tags.includes(tag)) state.workspace.tags.push(tag);
+      saveWorkspace();
+      render();
+      return;
+    }
+
+    const removeFav = event.target.closest('[data-remove-fav]');
+    if (removeFav) {
+      const index = Number(removeFav.getAttribute('data-remove-fav'));
+      if (Number.isInteger(index)) state.workspace.favorites.splice(index, 1);
+      saveWorkspace();
+      render();
+      return;
+    }
+
+    const exportBtn = event.target.closest('[data-export-ws]');
+    if (exportBtn) {
+      const kind = exportBtn.getAttribute('data-export-ws');
+      if (kind === 'json') {
+        downloadText('aitool-remix-workspace.json', JSON.stringify(state.workspace, null, 2), 'application/json');
+      } else {
+        downloadText('aitool-remix-workspace.md', workspaceMarkdown(), 'text/markdown;charset=utf-8');
+      }
       return;
     }
 
@@ -450,6 +944,66 @@
       refreshResults();
     }, 120);
   });
+
+  let panelSearchTimer = null;
+  app.addEventListener('input', (event) => {
+    const input = event.target;
+    if (!input.matches || input.isComposing) return;
+    if (input.matches('[data-recipe-search]')) state.recipeSearch = input.value || '';
+    else if (input.matches('[data-workspace-search]')) state.workspaceSearch = input.value || '';
+    else return;
+    window.clearTimeout(panelSearchTimer);
+    panelSearchTimer = window.setTimeout(() => {
+      panelSearchTimer = null;
+      const active = document.activeElement;
+      const wasTyping = active && active.matches && (active.matches('[data-recipe-search]') || active.matches('[data-workspace-search]'));
+      const caret = wasTyping && typeof active.selectionStart === 'number' ? active.selectionStart : 0;
+      render();
+      if (wasTyping) {
+        const next = app.querySelector(state.activeTab === '场景配方' ? '[data-recipe-search]' : '[data-workspace-search]');
+        if (next) {
+          next.focus();
+          next.setSelectionRange(caret, caret);
+        }
+      }
+    }, 180);
+  });
+
+  app.addEventListener('change', (event) => {
+    const input = event.target;
+    if (!input.matches || !input.matches('[data-import-ws]')) return;
+    const file = input.files && input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result || ''));
+        if (parsed && Array.isArray(parsed.favorites)) {
+          state.workspace = { favorites: parsed.favorites, tags: Array.isArray(parsed.tags) ? parsed.tags : [] };
+          saveWorkspace();
+          render();
+        }
+      } catch (error) {
+        window.alert('导入失败：JSON 格式不正确');
+      }
+    };
+    reader.readAsText(file);
+  });
+
+  // Link-health snapshot is generated weekly by GitHub Actions. Loading it
+  // after first paint keeps the page usable when the file is absent/blocked.
+  if (typeof fetch === 'function') {
+    fetch('link-status.json')
+      .then((response) => (response.ok ? response.json() : null))
+      .then((snapshot) => {
+        if (snapshot && snapshot.failed && typeof snapshot.failed === 'object') {
+          linkStatus.failed = snapshot.failed;
+          linkStatus.checkedAt = String(snapshot.checkedAt || '');
+          render();
+        }
+      })
+      .catch(() => {});
+  }
 
   render();
 })();

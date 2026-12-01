@@ -73,6 +73,9 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.0.0
 | **记住每个工具是干什么的** | 348 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
 | **同类工具直接横着比** | 勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出对比表，不用一个个点开试 |
 | **AI 圈的动静集中看** | 前线快报聚合 12 个新闻源，实时头条 + 热度趋势 + 发布会倒计时，不用在十几个站点之间来回切 |
+| **按场景直接抄作业** | 10 套场景配方把工具、步骤、Prompt、验收清单串起来，从「找工具」变成「能落地」 |
+| **带着约束做选型** | 选型决策器支持硬约束过滤 + 加权评分，还能一键生成可复制的选型 Prompt |
+| **把常用东西收进工作台** | 收藏、打标签、导出 Markdown/JSON，不登录、不上传，Streamlit 会话与浏览器本地各自保存 |
 
 ## 核心理念
 
@@ -87,6 +90,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.0.0
 - 348 个条目统一数据结构，带 `compare` 对比字段
 - 分类筛选 + 关键词搜索，找东西不用翻收藏夹
 - 产品更名 / 收购后的旧名也能搜到（`aliases`）
+- 场景配方跨栏目串联工具、步骤、Prompt 与验收清单
 
 </td>
 <td width="33%" valign="top">
@@ -108,7 +112,8 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.0.0
 
 - 前线快报 12 源分层加权、快照 TTL 15 分钟
 - Skill 热点定时拉 GitHub Star 和最近提交
-- 外链巡检 + 数据契约校验，失效链接能及时发现
+- 外链每周自动巡检并生成 `link-status.json`，双端卡片直接标记异常链接
+- 数据契约校验与 `data.js` 一致性检查随测试运行
 
 </td>
 </tr>
@@ -286,6 +291,32 @@ flowchart LR
 
 在同一栏目里勾选最多 3 个工具，会拉出一张横向对比表。字段缺失时会退回到按 `tags` / `description` 关键词推断，所以新加条目忘写 `compare` 也不会直接崩掉，只是对比结果不够准。
 
+### 场景配方库
+
+`data.json` 的 `recipes` 收录 10 套跨栏目方案（接口自动化、性能压测、UI 视觉回归、移动端兼容、安全扫描、测试管理、契约测试、AI 提效、Prompt 评估、需求到验收）。每套包含：
+
+- `roles` / `scene` / `pain`：适用角色、场景与痛点
+- `tools`：工具名列表，渲染时按名称回查全站条目拿 URL，不留重复链接
+- `steps` / `prompt` / `checklist`：执行步骤、可直接复制的 Prompt、验收清单
+
+Streamlit 版可下载 Prompt 并把配方收藏进工作台；静态版同样支持搜索、分类筛选与收藏。
+
+### 选型决策器
+
+在候选全集上先设硬约束（开源 / API / 中文 / 免费 / 私有部署），再按六个维度调权重：价格、开源、API、中文支持、场景匹配、维护活跃度。评分只使用现有 `compare`、标签和描述；无法确认的维度按「待补充」处理，不编造事实。输出推荐 / 备选 / 不推荐三档，并生成一段可直接丢给外部 LLM 的选型 Prompt。
+
+维护活跃度与私有部署属于推断字段：出现「停止维护 / 已停服 / unmaintained」直接判 0 分，出现「持续更新 / 活跃」给 5 分，否则给中间值。
+
+### 我的工作台
+
+- Streamlit 版用 `session_state` 保存收藏与标签，支持导出 / 导入 JSON、导出 Markdown
+- 静态版用 `localStorage`（键 `aitool-remix-workspace-v1`），刷新不丢，支持同样的导出 / 导入
+- 不登录、不上传；换设备靠导出文件迁移
+
+### 链接健康
+
+`scripts/check_links.py --snapshot` 每周由 GitHub Actions 跑一次（也可手动触发），生成 `link-status.json`。只把明确死链、不可达和跨站跳转到不同主机的链接记为异常；403 / 429 等反爬状态不算异常，避免误杀。两个前端读取该文件，在卡片上标记「链接异常」。
+
 ### Skill 热点
 
 `Skill` 栏目的热点卡片会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
@@ -454,7 +485,8 @@ flowchart TB
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
-| 进行中 | 外链定期巡检与失效条目替换 |
+| ✅ 已完成 | 场景配方库、选型决策器、无账号个人工作台、每周链接健康快照 |
+| 进行中 | 根据巡检结果替换失效条目 |
 | 计划中 | 更多工具收录与数据时效维护（欢迎在 Issues 提需求） |
 
 ## 社区
@@ -512,6 +544,7 @@ flowchart TB
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
 - 带分类的栏目（AI 工具 / Prompt / Skill / MCP / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
 - `aliases` 可选（1~4 个去重非空字符串）：产品更名 / 收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染在卡片上
+- 场景配方写在 `data.json` 的 `recipes`：`tools` 必须是全站已有的工具名（渲染时回查 URL），`steps` / `checklist` 至少 2 条，`prompt` 写可直接复制的模板
 
 改完 Streamlit 版直接生效；静态版需要重新生成一次数据：
 
@@ -523,7 +556,7 @@ python3 scripts/check_links.py                # 外链存活巡检（收录新�
 python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本地图标
 ```
 
-`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、**分类不允许为空**、倒计时事件未过期、`data.js` 与 `data.json` 条目一致。收录新工具的完整流程：改 `data.json` → 跑 `fetch_icons.py` 补图标 → 跑 `check_links.py` 验链接 → `build_static_data.py` 重生成 → `validate_data.py` 收尾。
+`validate_data.py` 会检查：`id` 唯一、必填字段齐全、`url` 为 http(s)、`tags` 3~6 个、`compare` 五个字段齐全、`category` 属于对应分类表、**分类不允许为空**、倒计时事件未过期、配方 `tools` 能回查到真实条目、`data.js` 与 `data.json` 条目及配方 ID 一致。收录新工具的完整流程：改 `data.json` → 跑 `fetch_icons.py` 补图标 → 跑 `check_links.py` 验链接 → `build_static_data.py` 重生成 → `validate_data.py` 收尾。
 
 **加图标**：
 
@@ -563,7 +596,8 @@ python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本�
 ```text
 aitool-remix/
 ├── app.py                      # Streamlit 主应用
-├── data.json                   # 唯一数据源：栏目、卡片、倒计时、热点、公告
+├── data.json                   # 唯一数据源：栏目、卡片、配方、倒计时、热点、公告
+├── link-status.json            # 每周外链巡检快照（由 Actions 更新）
 ├── index.html                  # 纯静态版入口
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
@@ -574,15 +608,19 @@ aitool-remix/
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
 │   ├── fetch_icons.py          # 为缺图标的条目抓取本地图标（icon.horse）
-│   ├── check_links.py          # 外链存活并发巡检
+│   ├── check_links.py          # 外链存活并发巡检（--snapshot 写前端快照）
 │   └── validate_data.py       # 数据契约 + 倒计时时效校验
 ├── tests/
 │   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）
 │   ├── test_app.py             # 纯函数 + AppTest 深链接 / 各栏目冒烟
+│   ├── test_new_features.py    # 配方 / 选型评分 / 工作台 / 链接标记
 │   └── static_frontend.test.js # 静态版 DOM 行为（jsdom）
 ├── .github/
 │   ├── workflows/
-│   │   └── keep-awake.yml      # 每 6 小时唤醒 Streamlit 应用，防休眠
+│   │   ├── keep-awake.yml      # 每 6 小时唤醒 Streamlit 应用，防休眠
+│   │   ├── codeql.yml          # Python + JS/TS 代码扫描
+│   │   ├── docker-publish.yml  # Release 触发构建并推送 GHCR 镜像
+│   │   └── link-check.yml      # 每周外链巡检并更新 link-status.json
 │   └── scripts/
 │       └── keep_awake.py       # 无头浏览器访问 + 点掉休眠门 + 等待渲染
 ├── .icon_targets.tsv           # 图标抓取目标清单

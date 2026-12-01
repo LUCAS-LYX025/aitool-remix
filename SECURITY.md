@@ -26,4 +26,4 @@
 
 ## 依赖与校验
 
-`requirements.txt` / `requirements-dev.txt` 管理 Python 依赖，`tests/package.json` 管理静态版测试依赖。数据入口全部走 `scripts/validate_data.py` 的契约校验（URL 为 http(s)、`id` 唯一、必填字段齐全、分类非空等）。项目目前没有自动化的依赖扫描或发布流水线：改动依赖、数据契约或渲染逻辑后，请手动跑一遍 `pytest`、`npm test`、`validate_data.py` 和 `check_links.py`，确认无回归再提交。
+`requirements.txt` / `requirements-dev.txt` 管理 Python 依赖，`tests/package.json` 管理静态版测试依赖。数据入口全部走 `scripts/validate_data.py` 的契约校验（URL 为 http(s)、`id` 唯一、必填字段齐全、分类与配方工具引用有效等）。仓库已启用 Dependabot alerts、Secret scanning 与 CodeQL 代码扫描（`.github/workflows/codeql.yml`），并在 Release 时自动发布 GHCR 镜像（`.github/workflows/docker-publish.yml`）。改动依赖、数据契约或渲染逻辑后，仍请手动跑一遍 `pytest`、`npm test`、`validate_data.py` 和 `check_links.py`，确认无回归再提交。

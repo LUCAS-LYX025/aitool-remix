@@ -20,6 +20,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -69,6 +70,13 @@ def main() -> int:
     ap.add_argument("--section", choices=SECTIONS, default=None)
     ap.add_argument("--timeout", type=float, default=8.0)
     ap.add_argument("--workers", type=int, default=16)
+    ap.add_argument(
+        "--snapshot",
+        nargs="?",
+        const=str(ROOT / "link-status.json"),
+        default=None,
+        help="write a frontends-readable link-status.json snapshot",
+    )
     args = ap.parse_args()
 
     data = json.loads(DATA.read_text(encoding="utf-8"))
@@ -83,6 +91,7 @@ def main() -> int:
         return sec, item.get("name", ""), url, status, final
 
     dead, soft, unreachable, redirected = [], [], [], []
+    snapshot_failures: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         for sec, name, url, status, final in ex.map(work, entries):
             if status == "ok":
@@ -90,12 +99,16 @@ def main() -> int:
             row = f"[{sec}] {name}  {url}"
             if status.startswith("redirect:"):
                 redirected.append((status, row + f"  -> {final}"))
+                snapshot_failures[url] = {"status": "redirect", "reason": f"settled on {final}"}
             elif status.startswith("dead:"):
                 dead.append((status, row))
+                snapshot_failures[url] = {"status": status.split(":", 1)[1], "reason": "likely dead"}
             elif status == "soft":
+                # Anti-bot / rate-limit is not evidence of a dead link.
                 soft.append(row)
             else:
                 unreachable.append((status, row))
+                snapshot_failures[url] = {"status": "unreachable", "reason": status.split(":", 1)[-1]}
 
     if dead:
         print(f"\n== likely dead ({len(dead)}) ==")
@@ -115,6 +128,17 @@ def main() -> int:
             print(f"  {status:<24} {row}")
 
     print(f"\nsummary: dead={len(dead)} soft={len(soft)} unreachable={len(unreachable)}")
+
+    if args.snapshot:
+        snapshot_path = Path(args.snapshot)
+        snapshot = {
+            "checkedAt": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
+            "checked": len(entries),
+            "failed": {url: snapshot_failures[url] for url in sorted(snapshot_failures)},
+        }
+        snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"wrote {snapshot_path.relative_to(ROOT)} ({len(snapshot_failures)} flagged URLs)")
+
     return 1 if dead else 0
 
 
