@@ -3480,37 +3480,6 @@ def render_test_toolset_tab() -> None:
     )
     st.markdown(intro_html, unsafe_allow_html=True)
 
-    card_html = (
-        f"<a class='card-link' href='{app_href}' target='_blank' rel='noopener noreferrer'>"
-        "<article class='card-wrap'>"
-        "<div class='card-top'>"
-        "<div class='card-left'>"
-        f"<img class='toolset-logo' src='{logo_src}' alt='QA Toolkit 徽标' "
-        f"style='width:36px;height:36px;flex-basis:36px;border-radius:9px' "
-        f"onerror=\"this.src='{escape(logo_fallback, quote=True)}'\"/>"
-        "<div class='card-title-wrap'>"
-        "<div class='card-title' title='测试工程师常用工具集'>测试工程师常用工具集</div>"
-        "<div class='card-meta' title='lucas-testtool-online.streamlit.app'>lucas-testtool-online.streamlit.app</div>"
-        "</div>"
-        "</div>"
-        "<span class='card-category'>测试导航</span>"
-        "</div>"
-        "<div class='card-desc'>聚合接口、自动化、性能、安全、管理类测试工具与学习入口。</div>"
-        "<div class='card-foot'>"
-        "<div class='tags-wrap'>"
-        "<span class='tag'>测试工具</span>"
-        "<span class='tag'>导航</span>"
-        "<span class='tag'>性能</span>"
-        "<span class='tag'>自动化</span>"
-        "<span class='tag'>安全</span>"
-        "</div>"
-        "<span class='go-mark'>点击跳转 ↗</span>"
-        "</div>"
-        "</article>"
-        "</a>"
-    )
-    st.markdown(f"<div class='card-col'>{card_html}</div>", unsafe_allow_html=True)
-
 
 def main() -> None:
     st.set_page_config(page_title="Lucas 常用网站与工具导航", page_icon="🧭", layout="wide")
