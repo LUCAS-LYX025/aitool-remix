@@ -333,6 +333,9 @@ def text_blob(item: dict) -> str:
             str(item.get("description", "")),
             " ".join(str(x) for x in (item.get("tags", []) or [])),
             " ".join(str(x) for x in (item.get("aliases", []) or [])),
+            # scenarios are the vocabulary users search by (压测/回归/漏洞扫描…)
+            # and must stay searchable (#50).
+            " ".join(str(x) for x in ((item.get("compare", {}) or {}).get("scenarios", []) or [])),
             str(item.get("category", "")),
         ]
     ).lower()
@@ -578,7 +581,14 @@ def _compare_scenarios(item: dict) -> str:
 def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
     # The Prompt section holds communities, docs and evaluation platforms, not
     # "tools"; a neutral subject keeps the copy honest in every section (#22).
-    subject = {"Prompt": "提示词资源", "Skill": "Skill 资源", "MCP": "MCP 资源", "OpenClaw": "OpenClaw 资源"}.get(tab, "工具")
+    subject = {
+        "Prompt": "提示词资源",
+        "Skill": "Skill 资源",
+        "MCP": "MCP 资源",
+        "OpenClaw": "OpenClaw 资源",
+        "软件测试工具": "测试工具",
+        "软件测试学习网站": "学习资源",
+    }.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
     for idx, item in enumerate(filtered_items, start=1):
@@ -2828,6 +2838,16 @@ def render_tools(data: dict, tab: str) -> None:
         st.caption(
             "命名沿革：Clawdbot → Moltbot → **OpenClaw**（2026-01-29 定名），搜旧名也能命中。"
             "快速上手路径：官方文档 → 中文文档 → 技能市场（ClawHub）→ 技能总清单（awesome-openclaw-skills）。"
+        )
+
+    if tab == "软件测试工具":
+        # 40+ cards is a lot to scan; give a one-line selection shortcut per
+        # category so first-time visitors converge fast (#53).
+        st.markdown("#### 测试工具选型速查")
+        st.caption(
+            "接口测试首选 Postman / Apifox / HttpRunner；性能压测首选 JMeter / k6 / Gatling；"
+            "安全测试首选 ZAP / Burp Suite / Nuclei；用例管理首选 禅道 / TestRail；"
+            "移动端首选 Appium / Maestro / uiautomator2；AI 测试首选 Testim / Qodo / Applitools。"
         )
 
     default_category = st.session_state["category_by_tab"].get(tab, "全部")

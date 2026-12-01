@@ -393,3 +393,99 @@ def test_check_links_treats_444_as_soft():
     """#44/#47: 444 is WAF anti-bot, not death."""
     src = (ROOT / "scripts" / "check_links.py").read_text(encoding="utf-8")
     assert "444" in src and '"soft"' in src, "444→soft classification missing"
+
+
+def test_subject_map_covers_every_tab():
+    """#49: subject mapping has leaked twice (#34, #40) and again for testTools.
+    Lock it to data.tabs so a new tab can never silently fall back to '工具'."""
+    data = validate_data.load_data()
+    tabs = data.get("tabs", [])
+    assert tabs, "data.tabs missing"
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    for tab in tabs:
+        assert f'"{tab}"' in src, f"tab {tab!r} not in app.py subject map (compare panel label will fall back to 工具)"
+
+
+def test_scenarios_are_searchable():
+    """#50: compare.scenarios must enter the search index (压测 etc.)."""
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    js = (ROOT / "app.js").read_text(encoding="utf-8")
+    assert 'get("scenarios"' in src, "text_blob does not index compare.scenarios"
+    assert "compare.scenarios" in js or "compare && item.compare.scenarios" in js, "app.js search misses scenarios"
+
+    data = validate_data.load_data()
+    by_name = {m.get("name", ""): m for m in data["testTools"]}
+    for name in ["JMeter", "Locust"]:
+        item = by_name.get(name)
+        assert item is not None, f"{name} missing"
+        blob = " ".join([
+            item.get("name", ""), item.get("description", ""),
+            " ".join(item.get("tags", []) or []), " ".join(item.get("aliases", []) or []),
+            " ".join((item.get("compare", {}) or {}).get("scenarios", []) or []),
+            item.get("category", ""),
+        ])
+        assert "压测" in blob, f"{name} not findable by 压测 even with scenarios indexed"
+
+
+def test_testtools_jmeter_in_performance_category():
+    """#51: the most iconic load-testing tool must sit in 性能测试工具."""
+    data = validate_data.load_data()
+    jm = [m for m in data["testTools"] if m.get("name") == "JMeter"]
+    assert jm, "JMeter missing"
+    assert jm[0].get("category") == "性能测试工具", f"JMeter in {jm[0].get('category')!r}, users can't find it under 性能"
+
+
+def test_testtools_opensource_honest():
+    """#51: 免费≠开源. Verify both directions of the openSource inflation."""
+    data = validate_data.load_data()
+    by_name = {m.get("name", ""): m for m in data["testTools"]}
+    should_be_open = ["Appium", "RestAssured", "k6", "Allure Report", "Testcontainers", "pytest", "Nuclei", "Maestro"]
+    should_be_closed = ["Burp Suite", "Nessus", "Testim", "Applitools", "TestRail", "Katalon Studio", "Diffblue Cover"]
+    for name in should_be_open:
+        item = by_name.get(name)
+        assert item is not None, f"{name} missing"
+        assert item["compare"].get("openSource") == "是", f"{name} should be openSource=是, got {item['compare'].get('openSource')!r}"
+    for name in should_be_closed:
+        item = by_name.get(name)
+        assert item is not None, f"{name} missing"
+        assert item["compare"].get("openSource") == "否", f"{name} should be openSource=否, got {item['compare'].get('openSource')!r}"
+    assert by_name["Burp Suite"]["compare"].get("price") == "免费+付费", "Burp price should be 免费+付费 (community + pro)"
+
+
+def test_testtools_dead_entries_replaced():
+    """#52: parked/fabricated entries must not present as live tools."""
+    data = validate_data.load_data()
+    urls = [m.get("url", "").lower() for m in data["testTools"]]
+    assert not any("testgpt.ai" in u for u in urls), "TestGPT parked domain still present"
+    assert not any("testimonio" in u for u in urls), "Testimonio ghost entry still present"
+    names = {m.get("name", "") for m in data["testTools"]}
+    assert "Qodo" in names, "Qodo replacement missing"
+    assert "Diffblue Cover" in names, "Diffblue Cover replacement missing"
+    mr = [m for m in data["testTools"] if "MonkeyRunner" in m.get("name", "")]
+    assert mr and "已停止维护" in mr[0]["name"], "MonkeyRunner must carry the unmaintained marker"
+    assert "unmaintained" in mr[0]["description"] or "停止维护" in mr[0]["description"], "MonkeyRunner desc must warn about unmaintained API"
+
+
+def test_testtools_new_entries_present():
+    """#53: newly added mainstream tools must be searchable."""
+    data = validate_data.load_data()
+    names = {m.get("name", "") for m in data["testTools"]}
+    for expected in ["SoapUI", "Katalon Studio", "pytest", "Pact", "Nmap", "Nuclei", "Maestro", "uiautomator2"]:
+        assert expected in names, f"missing testTools entry: {expected}"
+
+
+def test_testtools_aliases_findable():
+    """#50/#53: former brand names must hit through aliases."""
+    data = validate_data.load_data()
+    by_name = {m.get("name", ""): m for m in data["testTools"]}
+    checks = {
+        "TestRail": {"Gurock"},
+        "LoadRunner": {"Micro Focus"},
+        "Qodo": {"CodiumAI"},
+        "Maestro": {"mobile.dev"},
+    }
+    for name, want in checks.items():
+        item = by_name.get(name)
+        assert item is not None, f"{name} missing"
+        have = set(item.get("aliases", []) or [])
+        assert want <= have, f"{name}: aliases {have} missing {want - have}"

@@ -93,6 +93,7 @@
   }
 
   function itemSearchText(item) {
+    const scenarios = ((item.compare && item.compare.scenarios) || []).join(' ');
     return (
       (item.name || '') +
       ' ' +
@@ -101,6 +102,8 @@
       (item.tags || []).join(' ') +
       ' ' +
       (item.aliases || []).join(' ') +
+      ' ' +
+      scenarios +
       ' ' +
       (item.category || '')
     ).toLowerCase();
