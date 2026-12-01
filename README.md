@@ -390,6 +390,7 @@ Streamlit 版可下载 Prompt 并把配方收藏进工作台；静态版同样�
 | 新闻源挂掉拖垮页面 | 4.2 秒超时 + 12 线程并发 + 陈旧快照回退 + 局部刷新保筛选状态 |
 | 条目字段写错写漏 | `validate_data.py` 校验契约：`id` 唯一、必填齐全、`tags` 3~6 个、`compare` 五字段齐全、分类非空 |
 | 失效外链长期没人发现 | `check_links.py` 并发巡检外链存活 |
+| 前端交互回归靠人工点不过来 | `e2e/` 17 项浏览器回归，每周定时跑 + push/PR 触发 |
 | 低版本 Streamlit 崩页面 | 1.37 无 `st.pills` 时自动降级为横向 radio |
 
 ```mermaid
@@ -518,6 +519,7 @@ flowchart TB
 | 外链巡检 | `python3 scripts/check_links.py` |
 | 抓本地图标 | `python3 scripts/fetch_icons.py` |
 | 跑测试 | `pytest tests/ -q` 与 `cd tests && npm test` |
+| 跑浏览器回归 | `cd e2e && npm ci && npm test`（首次先 `npm run install:browser`） |
 
 </details>
 
@@ -614,13 +616,20 @@ aitool-remix/
 │   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）
 │   ├── test_app.py             # 纯函数 + AppTest 深链接 / 各栏目冒烟
 │   ├── test_new_features.py    # 配方 / 选型评分 / 工作台 / 链接标记
-│   └── static_frontend.test.js # 静态版 DOM 行为（jsdom）
+│   ├── static_frontend.test.js # 静态版 DOM 行为（jsdom）
+├── e2e/                        # agentic E2E 浏览器回归（Node 24 + Chromium）
+│   ├── e2e.config.ts           # 自动拉起静态版，仓库根路径由 import.meta.url 推导
+│   ├── tests/                  # 6 个用例文件 / 17 项确定性断言
+│   ├── package.json            # npm test / doctor / install:browser
+│   ├── REGRESSION_REPORT.md    # 缺陷与覆盖矩阵记录
+│   └── README.md               # 运行说明
 ├── .github/
 │   ├── workflows/
 │   │   ├── keep-awake.yml      # 每 6 小时唤醒 Streamlit 应用，防休眠
 │   │   ├── codeql.yml          # Python + JS/TS 代码扫描
 │   │   ├── docker-publish.yml  # Release 触发构建并推送 GHCR 镜像
-│   │   └── link-check.yml      # 每周外链巡检并更新 link-status.json
+│   │   ├── link-check.yml      # 每周外链巡检并更新 link-status.json
+│   │   └── e2e.yml             # 每周二 + push/PR 浏览器回归
 │   └── scripts/
 │       └── keep_awake.py       # 无头浏览器访问 + 点掉休眠门 + 等待渲染
 ├── .icon_targets.tsv           # 图标抓取目标清单
