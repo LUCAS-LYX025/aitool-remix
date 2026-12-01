@@ -17,6 +17,7 @@ import argparse
 import json
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
@@ -27,22 +28,38 @@ SECTIONS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126"}
 
 
-def probe(url: str, timeout: float) -> str:
-    """Return a status label: 'ok' | 'soft' (anti-bot etc.) | 'dead:<reason>'."""
+def _bare_host(url: str) -> str:
+    """Normalised host (no www., no port) used for redirect-ownership checks."""
+    host = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    return host[4:] if host.startswith("www.") else host
+
+
+def probe(url: str, timeout: float) -> tuple[str, str]:
+    """Return (status, final_url).
+
+    status is 'ok' | 'soft' | 'redirect:<orig>→<final>' | 'dead:...' | 'unreachable:...'.
+    A 'redirect' status flags that the URL settled on a DIFFERENT host — the
+    classic silent-rot case (e.g. mcp.run → turbomcp.ai) that a bare 200 hides.
+    """
     for method in ("HEAD", "GET"):
         try:
             req = urllib.request.Request(url, headers=UA, method=method)
             with urllib.request.urlopen(req, timeout=timeout) as resp:
-                return "ok" if resp.status < 400 else f"dead:{resp.status}"
+                final = resp.geturl()
+                if resp.status >= 400:
+                    return f"dead:{resp.status}", final
+                if _bare_host(final) != _bare_host(url):
+                    return f"redirect:{_bare_host(url)}→{_bare_host(final)}", final
+                return "ok", final
         except urllib.error.HTTPError as e:
             if method == "GET":
                 if e.code in (403, 429, 401):
-                    return "soft"
-                return f"dead:{e.code}"
+                    return "soft", url
+                return f"dead:{e.code}", url
         except Exception as exc:  # noqa: BLE001
             if method == "GET":
-                return f"unreachable:{type(exc).__name__}"
-    return "unreachable:unknown"
+                return f"unreachable:{type(exc).__name__}", url
+    return "unreachable:unknown", url
 
 
 def main() -> int:
@@ -59,15 +76,19 @@ def main() -> int:
 
     def work(pair):
         sec, item = pair
-        return sec, item.get("name", ""), str(item.get("url", "")), probe(str(item.get("url", "")), args.timeout)
+        url = str(item.get("url", ""))
+        status, final = probe(url, args.timeout)
+        return sec, item.get("name", ""), url, status, final
 
-    dead, soft, unreachable = [], [], []
+    dead, soft, unreachable, redirected = [], [], [], []
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
-        for sec, name, url, status in ex.map(work, entries):
+        for sec, name, url, status, final in ex.map(work, entries):
             if status == "ok":
                 continue
             row = f"[{sec}] {name}  {url}"
-            if status.startswith("dead:"):
+            if status.startswith("redirect:"):
+                redirected.append((status, row + f"  -> {final}"))
+            elif status.startswith("dead:"):
                 dead.append((status, row))
             elif status == "soft":
                 soft.append(row)
@@ -78,6 +99,10 @@ def main() -> int:
         print(f"\n== likely dead ({len(dead)}) ==")
         for status, row in sorted(dead):
             print(f"  {status:<14} {row}")
+    if redirected:
+        print(f"\n== redirected to a DIFFERENT host — likely silent rot ({len(redirected)}) ==")
+        for status, row in sorted(redirected):
+            print(f"  {status:<28} {row}")
     if soft:
         print(f"\n== anti-bot / rate-limited, verify manually ({len(soft)}) ==")
         for row in sorted(soft):

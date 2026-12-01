@@ -21,6 +21,9 @@ DATA_JS = ROOT / "data.js"
 ITEM_KEYS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
 CATEGORY_MAP = {
     "aiTools": "aiCategories",
+    "prompts": "promptCategories",
+    "skills": "skillCategories",
+    "mcps": "mcpCategories",
     "testTools": "testCategories",
     "openClaw": "openClawCategories",
 }

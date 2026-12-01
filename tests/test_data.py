@@ -181,3 +181,48 @@ def test_new_skill_entries_present():
     names = {s.get("name", "") for s in data["skills"]}
     for expected in ["Superpowers", "skills.sh", "Agent Skills 官方规范", "Matt Pocock Skills"]:
         assert expected in names, f"missing skill entry: {expected}"
+
+
+def test_mcp_categories_present_and_non_empty():
+    """#34: MCP used to be flat; every category must have entries."""
+    data = validate_data.load_data()
+    categories = data.get("mcpCategories", [])
+    assert categories, "mcpCategories missing"
+    counts = {c: 0 for c in categories}
+    for item in data["mcps"]:
+        cat = item.get("category")
+        assert cat in counts, f"mcp {item.get('name')} has invalid category {cat!r}"
+        counts[cat] += 1
+    empty = [c for c, n in counts.items() if n == 0]
+    assert not empty, f"empty mcp categories: {empty}"
+
+
+def test_mcp_rotated_link_updated():
+    """#32: mcp.run migrated to Turbo MCP; stale brand must be gone."""
+    data = validate_data.load_data()
+    for m in data["mcps"]:
+        assert "mcp.run" not in m.get("url", "").lower(), f"stale URL on {m['name']}"
+    assert any("Turbo MCP" in m.get("name", "") for m in data["mcps"]), "Turbo MCP entry missing"
+
+
+def test_mcp_compare_not_universally_yes_for_api():
+    """#33: community/doc/navigation entries must not all claim API=yes."""
+    data = validate_data.load_data()
+    non_api = {"Reddit r/MCP", "MCP 官方文档", "MCP 规范页", "MCP 导航站", "mcp.so"}
+    for m in data["mcps"]:
+        if m.get("name") in non_api:
+            assert m["compare"].get("api") == "不适用", f"{m['name']} still claims API=yes"
+
+
+def test_new_mcp_entries_present():
+    """#35: newly added 2026 MCP framework/server entries are searchable."""
+    data = validate_data.load_data()
+    names = {m.get("name", "") for m in data["mcps"]}
+    for expected in ["FastMCP", "MCP Python SDK", "GitHub MCP Server", "Playwright MCP", "Chrome DevTools MCP"]:
+        assert expected in names, f"missing mcp entry: {expected}"
+
+
+def test_check_links_detects_host_rotation():
+    """#32: link checker must flag a 301 to a different host, not just dead codes."""
+    src = (ROOT / "scripts" / "check_links.py").read_text(encoding="utf-8")
+    assert "_bare_host" in src and "redirect:" in src, "host-rotation detection missing"

@@ -1,11 +1,11 @@
 # aitool-remix
 
-> 把散落在收藏夹里的 319 个 AI / 测试工具与提示词/Skill 资源收进一个页面：带用途说明、能按分类筛、能关键词搜、还能横向对比。
+> 把散落在收藏夹里的 329 个 AI / 测试工具与提示词/Skill/MCP 资源收进一个页面：带用途说明、能按分类筛、能关键词搜、还能横向对比。
 
 <p>
   <img alt="Python" src="https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white">
   <img alt="Streamlit" src="https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white">
-  <img alt="entries" src="https://img.shields.io/badge/entries-319-4CAF50">
+  <img alt="entries" src="https://img.shields.io/badge/entries-329-4CAF50">
   <img alt="icons" src="https://img.shields.io/badge/local%20icons-158-blue">
 </p>
 
@@ -33,9 +33,9 @@ AI 工具更新太快，问题从来不是「找不到工具」，而是：
 | Prompt | 35 | 7 | 社区 / 市场 / 教程指南 / 提示词生成 / 评测与管理 / 官方资源 / 中文资源 |
 | OpenClaw | 17 | 4 | 官方权威 / 中文精选 / 技能开发 / 英文进阶 |
 | Skill | 25 | 5 | 官方资源 / 文档教程 / 社区精选 / 市场聚合 / 插件目录；另含 2 组自动更新的高星热点汇总 |
-| MCP | 13 | — | Model Context Protocol 生态 |
+| MCP | 23 | 7 | 官方资源 / 开发框架 / 官方服务器 / 注册表导航 / 调试工具 / 客户端生态 / 社区 |
 | 软件测试学习网站 | 13 | — | 学习与社区站点 |
-| **合计** | **319** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
+| **合计** | **329** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
 
 另外两个动态栏目：
 
@@ -183,7 +183,7 @@ python3 -m http.server 8080
 - `id` 在同栏目内唯一
 - `tags` 控制 3~6 个，太多会稀释搜索权重
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
-- 带分类的栏目（AI 工具 / Prompt / Skill / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
+- 带分类的栏目（AI 工具 / Prompt / Skill / MCP / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
 
 改完 Streamlit 版直接生效；静态版需要重新生成一次数据：
 
@@ -284,7 +284,7 @@ python3 -m pytest tests/ -q
 cd tests && npm install && npm test
 ```
 
-测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Prompt 与 Skill 栏目另有 e2e 专项（真实 Chromium）：卡片链接完整性、子分类筛选、深链接、对比面板维度与热点汇总；Skill 热点与新闻均用 st.fragment 局部刷新，不触发整页 reload。
+测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Prompt / Skill / MCP 栏目另有 e2e 专项（真实 Chromium）：卡片链接完整性、子分类筛选、深链接、对比面板维度与热点汇总；Skill 热点与新闻均用 st.fragment 局部刷新，不触发整页 reload。
 
 ## 已知问题
 

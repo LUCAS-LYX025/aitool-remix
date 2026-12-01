@@ -366,7 +366,7 @@ def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
         "AI工具": (data.get("aiTools", []), data.get("aiCategories", [])),
         "Prompt": (data.get("prompts", []), data.get("promptCategories", [])),
         "Skill": (data.get("skills", []), data.get("skillCategories", [])),
-        "MCP": (data.get("mcps", []), []),
+        "MCP": (data.get("mcps", []), data.get("mcpCategories", [])),
         "OpenClaw": (data.get("openClaw", []), data.get("openClawCategories", [])),
         "软件测试工具": (data.get("testTools", []), data.get("testCategories", [])),
         "软件测试学习网站": (data.get("learningSites", []), []),
@@ -575,7 +575,7 @@ def _compare_scenarios(item: dict) -> str:
 def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
     # The Prompt section holds communities, docs and evaluation platforms, not
     # "tools"; a neutral subject keeps the copy honest in every section (#22).
-    subject = {"Prompt": "提示词资源", "Skill": "Skill 资源"}.get(tab, "工具")
+    subject = {"Prompt": "提示词资源", "Skill": "Skill 资源", "MCP": "MCP 资源"}.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
     for idx, item in enumerate(filtered_items, start=1):
