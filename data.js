@@ -8872,6 +8872,7 @@ window.APP_DATA = {
     "prompttools-ai": "icons/prompttools-ai.png",
     "promptvine-com": "icons/promptvine-com.svg",
     "publicprompts-art": "icons/publicprompts-art.png",
+    "qa_toolkit_logo": "icons/qa_toolkit_logo.webp",
     "qianbi-ai": "icons/qianbi-ai.png",
     "qinyan-com": "icons/qinyan-com.svg",
     "quantumexplore-com": "icons/quantumexplore-com.svg",
