@@ -346,7 +346,7 @@ def filter_items(items: list[dict], keyword: str, category: str | None) -> list[
 def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
     mapping = {
         "AI工具": (data.get("aiTools", []), data.get("aiCategories", [])),
-        "Prompt": (data.get("prompts", []), []),
+        "Prompt": (data.get("prompts", []), data.get("promptCategories", [])),
         "Skill": (data.get("skills", []), []),
         "MCP": (data.get("mcps", []), []),
         "OpenClaw": (data.get("openClaw", []), data.get("openClawCategories", [])),
@@ -555,6 +555,9 @@ def _compare_scenarios(item: dict) -> str:
 
 
 def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
+    # The Prompt section holds communities, docs and evaluation platforms, not
+    # "tools"; a neutral subject keeps the copy honest in every section (#22).
+    subject = "提示词资源" if tab == "Prompt" else "工具"
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
     for idx, item in enumerate(filtered_items, start=1):
@@ -576,14 +579,14 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
     def _clear_compare_selection() -> None:
         st.session_state[compare_key] = []
 
-    with st.expander("工具对比（Beta）", expanded=False):
-        st.caption("勾选 2-3 个工具后，按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
+    with st.expander(f"{subject}对比（Beta）", expanded=False):
+        st.caption(f"勾选 2-3 个{subject}后，按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
         multiselect_kwargs = {
-            "label": "选择待对比工具",
+            "label": f"选择待对比{subject}",
             "options": option_labels,
             "key": compare_key,
             "placeholder": "可多选，建议 2-3 个",
-            "help": "最多可选择 3 个工具进行横向对比。",
+            "help": f"最多可选择 3 个{subject}进行横向对比。",
         }
         try:
             selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
@@ -593,7 +596,7 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
             if len(selected_labels) > 3:
                 keep = selected_labels[:3]
                 selected_labels = keep
-                st.warning("最多对比 3 个工具，已保留前 3 个。")
+                st.warning(f"最多对比 3 个{subject}，已保留前 3 个。")
 
         selected_count = len(selected_labels)
         st.caption(f"已选择 {selected_count}/3")
@@ -606,7 +609,7 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
 
         chosen = [(label, label_to_item[label]) for label in selected_labels if label in label_to_item]
         if 0 < len(chosen) < 2:
-            st.info("至少选择 2 个工具后显示对比结果。")
+            st.info(f"至少选择 2 个{subject}后显示对比结果。")
             return
         if len(chosen) < 2:
             return
@@ -668,7 +671,7 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
             rows.append(row)
 
         st.table(rows)
-        st.caption(f"当前对比：{len(chosen)} 个工具")
+        st.caption(f"当前对比：{len(chosen)} 个{subject}")
         if hidden_metrics:
             st.caption(f"已隐藏缺少有效数据的维度：{', '.join(hidden_metrics)}")
 

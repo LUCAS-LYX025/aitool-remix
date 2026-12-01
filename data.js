@@ -4167,7 +4167,8 @@ window.APP_DATA = {
           "交易",
           "定制"
         ]
-      }
+      },
+      "category": "市场"
     },
     {
       "id": "p2",
@@ -4191,7 +4192,8 @@ window.APP_DATA = {
           "模板",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p3",
@@ -4215,7 +4217,8 @@ window.APP_DATA = {
           "图文对照",
           "筛选"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p4",
@@ -4239,20 +4242,21 @@ window.APP_DATA = {
           "ChatGPT",
           "LLaMA"
         ]
-      }
+      },
+      "category": "提示词生成"
     },
     {
       "id": "p5",
       "name": "Awesome ChatGPT Prompts",
-      "url": "https://github.com/f/awesome-chatgpt-prompts",
-      "description": "GitHub上最受欢迎的ChatGPT Prompt集合",
+      "url": "https://github.com/f/prompts.chat",
+      "description": "GitHub 上最受欢迎的 ChatGPT Prompt 集合（原 awesome-chatgpt-prompts，仓库已更名 prompts.chat）",
       "tags": [
         "Prompt",
         "ChatGPT",
         "GitHub"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "是",
         "api": "部分",
         "chinese": "部分",
@@ -4261,13 +4265,14 @@ window.APP_DATA = {
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p6",
-      "name": "PromptVine",
-      "url": "https://www.promptvine.com",
-      "description": "精选的AI Prompt集合，按类别组织",
+      "name": "Moxby Prompt Library",
+      "url": "https://moxby.com/ai-prompt-library/",
+      "description": "原 PromptVine 已并入 Moxby，收录其官方提示词库，按风格/艺术家筛选图像提示词",
       "tags": [
         "Prompt",
         "集合",
@@ -4283,7 +4288,8 @@ window.APP_DATA = {
           "分类",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p7",
@@ -4305,7 +4311,8 @@ window.APP_DATA = {
           "实用",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p8",
@@ -4327,7 +4334,8 @@ window.APP_DATA = {
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p9",
@@ -4340,7 +4348,7 @@ window.APP_DATA = {
         "指南"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4349,7 +4357,8 @@ window.APP_DATA = {
           "指南",
           "效率提升"
         ]
-      }
+      },
+      "category": "教程指南"
     },
     {
       "id": "p10",
@@ -4371,13 +4380,14 @@ window.APP_DATA = {
           "学习",
           "效率提升"
         ]
-      }
+      },
+      "category": "教程指南"
     },
     {
       "id": "p11",
-      "name": "PromptGenius",
-      "url": "https://promptgenius.ai",
-      "description": "AI Prompt生成器，帮助你创建更好的Prompt",
+      "name": "PromptBase 精选合集",
+      "url": "https://www.promptbase.com",
+      "description": "PromptGenius 域名已停放出售，替换为同类的 PromptBase 精选提示词合集入口",
       "tags": [
         "Prompt",
         "生成器",
@@ -4393,7 +4403,8 @@ window.APP_DATA = {
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "提示词生成"
     },
     {
       "id": "p12",
@@ -4415,7 +4426,8 @@ window.APP_DATA = {
           "模板",
           "效率提升"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p13",
@@ -4439,7 +4451,8 @@ window.APP_DATA = {
           "图像",
           "下载"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p14",
@@ -4463,12 +4476,13 @@ window.APP_DATA = {
           "工具集",
           "一键复制"
         ]
-      }
+      },
+      "category": "中文资源"
     },
     {
       "id": "p15",
       "name": "Anthropic Prompt Library",
-      "url": "https://docs.anthropic.com/claude/prompt-library",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-library",
       "description": "Claude专属提示库，官方定制，覆盖多场景，适配Claude技能开发",
       "tags": [
         "Prompt",
@@ -4477,7 +4491,7 @@ window.APP_DATA = {
         "技能开发"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4486,7 +4500,8 @@ window.APP_DATA = {
           "效率提升",
           "场景实践"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p16",
@@ -4510,7 +4525,8 @@ window.APP_DATA = {
           "版本控制",
           "权限管理"
         ]
-      }
+      },
+      "category": "评测与管理"
     },
     {
       "id": "p17",
@@ -4535,7 +4551,8 @@ window.APP_DATA = {
           "可视化",
           "参数微调"
         ]
-      }
+      },
+      "category": "提示词生成"
     },
     {
       "id": "p18",
@@ -4559,7 +4576,8 @@ window.APP_DATA = {
           "灵感",
           "视觉化"
         ]
-      }
+      },
+      "category": "社区"
     },
     {
       "id": "p19",
@@ -4573,7 +4591,7 @@ window.APP_DATA = {
         "指南"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4582,7 +4600,8 @@ window.APP_DATA = {
           "指南",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p20",
@@ -4596,7 +4615,7 @@ window.APP_DATA = {
         "实战"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4605,7 +4624,8 @@ window.APP_DATA = {
           "GPT-5",
           "实战"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p21",
@@ -4619,7 +4639,7 @@ window.APP_DATA = {
         "官方"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费",
         "openSource": "部分",
         "api": "否",
         "chinese": "部分",
@@ -4628,7 +4648,8 @@ window.APP_DATA = {
           "Google",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p22",
@@ -4642,7 +4663,7 @@ window.APP_DATA = {
         "GitHub"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "是",
         "api": "部分",
         "chinese": "部分",
@@ -4651,7 +4672,8 @@ window.APP_DATA = {
           "教程",
           "效率提升"
         ]
-      }
+      },
+      "category": "官方资源"
     },
     {
       "id": "p23",
@@ -4665,7 +4687,7 @@ window.APP_DATA = {
         "自动化"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费/开源",
         "openSource": "部分",
         "api": "是",
         "chinese": "部分",
@@ -4673,6 +4695,298 @@ window.APP_DATA = {
           "评测",
           "红队",
           "自动化"
+        ]
+      },
+      "category": "评测与管理"
+    },
+    {
+      "id": "p24",
+      "name": "Langfuse",
+      "url": "https://langfuse.com",
+      "description": "开源可自托管的提示词版本管理与 LLM 可观测平台，提示词版本与调用追踪关联，便于定位回归",
+      "tags": [
+        "Prompt",
+        "评测",
+        "版本管理",
+        "可观测",
+        "开源"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "评测",
+          "版本管理",
+          "可观测"
+        ]
+      }
+    },
+    {
+      "id": "p25",
+      "name": "PromptLayer",
+      "url": "https://www.promptlayer.com",
+      "description": "可视化提示词管理平台，支持版本记录、A-B 测试与协作编辑，非技术人员也能参与提示词迭代",
+      "tags": [
+        "Prompt",
+        "管理",
+        "版本",
+        "A-B测试",
+        "协作"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "管理",
+          "协作",
+          "A-B测试"
+        ]
+      }
+    },
+    {
+      "id": "p26",
+      "name": "Braintrust",
+      "url": "https://www.braintrust.dev",
+      "description": "以评测为核心的 AI 质量平台，支持自定义评分与 LLM 裁判，可把质量门禁接入 CI 流程",
+      "tags": [
+        "Prompt",
+        "评测",
+        "质量门禁",
+        "CI"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "评测",
+          "质量门禁",
+          "CI"
+        ]
+      }
+    },
+    {
+      "id": "p27",
+      "name": "PromptHub",
+      "url": "https://www.prompthub.us",
+      "description": "Git 式提示词版本管理与团队协作库，支持版本对比、标签发布与共享提示词库",
+      "tags": [
+        "Prompt",
+        "版本管理",
+        "协作",
+        "Git"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "版本管理",
+          "协作",
+          "共享"
+        ]
+      }
+    },
+    {
+      "id": "p28",
+      "name": "Helicone",
+      "url": "https://www.helicone.ai",
+      "description": "代理网关式 LLM 可观测平台，一行接入即可记录调用、成本与延迟，附带提示词管理视图",
+      "tags": [
+        "Prompt",
+        "可观测",
+        "成本",
+        "网关"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "可观测",
+          "成本",
+          "网关"
+        ]
+      }
+    },
+    {
+      "id": "p29",
+      "name": "LangSmith",
+      "url": "https://smith.langchain.com",
+      "description": "LangChain 官方的可观测与评测平台，内置 Prompt Hub、追踪与数据集回归测试，适配 LangChain/LangGraph 生态",
+      "tags": [
+        "Prompt",
+        "评测",
+        "可观测",
+        "LangChain"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "评测",
+          "可观测",
+          "LangChain"
+        ]
+      }
+    },
+    {
+      "id": "p30",
+      "name": "Agenta",
+      "url": "https://agenta.ai",
+      "description": "开源提示词实验与管理平台，提供可视化 playground、版本对比与评测工作流，支持自托管",
+      "tags": [
+        "Prompt",
+        "评测",
+        "playground",
+        "开源"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "评测",
+          "实验",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "p31",
+      "name": "LangGPT",
+      "url": "https://github.com/langgptai/LangGPT",
+      "description": "中文结构化提示词框架，把提示词拆成角色/目标/约束/工作流等模块，配套模板与社区案例",
+      "tags": [
+        "Prompt",
+        "中文",
+        "框架",
+        "模板",
+        "开源"
+      ],
+      "category": "中文资源",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "框架",
+          "模板",
+          "中文"
+        ]
+      }
+    },
+    {
+      "id": "p32",
+      "name": "Prompt Engineering Guide (Dair)",
+      "url": "https://github.com/dair-ai/Prompt-Engineering-Guide",
+      "description": "与 promptingguide.ai 同源的开源教程仓库，系统覆盖提示词技巧、进阶技术与论文资料",
+      "tags": [
+        "Prompt",
+        "教程",
+        "开源",
+        "GitHub"
+      ],
+      "category": "教程指南",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "教程",
+          "指南",
+          "论文"
+        ]
+      }
+    },
+    {
+      "id": "p33",
+      "name": "DeepLearning.AI 提示词工程课程",
+      "url": "https://www.deeplearning.ai/courses/prompt-engineering-for-developers/",
+      "description": "吴恩达团队出品的开发者提示词工程短课，讲解策略、迭代流程与常见模式",
+      "tags": [
+        "Prompt",
+        "课程",
+        "教程",
+        "入门"
+      ],
+      "category": "教程指南",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "课程",
+          "入门",
+          "教程"
+        ]
+      }
+    },
+    {
+      "id": "p34",
+      "name": "AIPRM",
+      "url": "https://www.aiprm.com",
+      "description": "浏览器扩展形式的提示词模板市场，为 ChatGPT 等场景提供按行业分类的现成提示词",
+      "tags": [
+        "Prompt",
+        "扩展",
+        "模板",
+        "市场"
+      ],
+      "category": "市场",
+      "compare": {
+        "price": "部分",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "模板",
+          "扩展",
+          "市场"
+        ]
+      }
+    },
+    {
+      "id": "p35",
+      "name": "prompttools",
+      "url": "https://prompttools.ai",
+      "description": "开源的提示词实验与测试库，支持在本地对提示词做参数对比、批量评估与回归检查",
+      "tags": [
+        "Prompt",
+        "评测",
+        "测试",
+        "开源"
+      ],
+      "category": "评测与管理",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "评测",
+          "测试",
+          "实验"
         ]
       }
     }
@@ -6987,6 +7301,15 @@ window.APP_DATA = {
     "开发工具",
     "设计工具"
   ],
+  "promptCategories": [
+    "社区",
+    "市场",
+    "教程指南",
+    "提示词生成",
+    "评测与管理",
+    "官方资源",
+    "中文资源"
+  ],
   "testCategories": [
     "接口/自动化测试工具",
     "性能测试工具",
@@ -7053,7 +7376,7 @@ window.APP_DATA = {
     "Prompt Engineering Guide": "icons/promptingguide-ai.svg",
     "PromptGenius": "icons/promptgenius-ai.svg",
     "AiShort（快捷指令）": "icons/aishort-top.ico",
-    "Anthropic Prompt Library": "icons/docs-anthropic-com.png",
+    "Anthropic Prompt Library": "icons/platform-claude-com.png",
     "PromptoMANIA": "icons/promptomania-com.svg",
     "Lexica": "icons/lexica-art.ico",
     "Krea.ai": "icons/krea-ai.png",
@@ -7213,10 +7536,12 @@ window.APP_DATA = {
     "51testing": "icons/51testing.png",
     "66ai-com": "icons/66ai-com.svg",
     "abei-ai": "icons/abei-ai.svg",
+    "agenta-ai": "icons/agenta-ai.png",
     "ai-google-dev": "icons/ai-google-dev.png",
     "ai-meta-com": "icons/ai-meta-com.ico",
     "aigaitushenqi-com": "icons/aigaitushenqi-com.png",
     "aippt-com": "icons/aippt-com.png",
+    "aiprm-com": "icons/aiprm-com.png",
     "airtest-netease-com": "icons/airtest-netease-com.png",
     "aishort-top": "icons/aishort-top.ico",
     "aitmpl-com": "icons/aitmpl-com.png",
@@ -7234,6 +7559,7 @@ window.APP_DATA = {
     "blackforestlabs-ai": "icons/blackforestlabs-ai.png",
     "bolt-new": "icons/bolt-new.png",
     "bosiappt-com": "icons/bosiappt-com.svg",
+    "braintrust-dev": "icons/braintrust-dev.png",
     "burp-suite": "icons/burp-suite.ico",
     "cailiaoxing-com": "icons/cailiaoxing-com.png",
     "chanjing-com": "icons/chanjing-com.ico",
@@ -7242,6 +7568,7 @@ window.APP_DATA = {
     "chatdoc-com": "icons/chatdoc-com.png",
     "chatglm-cn": "icons/chatglm-cn.png",
     "chatgpt-com": "icons/chatgpt-com.png",
+    "chatx-ai": "icons/chatx-ai.png",
     "civitai-com": "icons/civitai-com.ico",
     "claude-com": "icons/claude-com.png",
     "claudemarketplaces-com": "icons/claudemarketplaces-com.png",
@@ -7260,6 +7587,7 @@ window.APP_DATA = {
     "datacamp-com": "icons/datacamp-com.png",
     "dataworks-aliyun-com": "icons/dataworks-aliyun-com.png",
     "deepfakedetector-ai": "icons/deepfakedetector-ai.png",
+    "deeplearning-ai": "icons/deeplearning-ai.png",
     "deepseek-com": "icons/deepseek-com.png",
     "descript-com": "icons/descript-com.ico",
     "design-meitu-com": "icons/design-meitu-com.png",
@@ -7293,6 +7621,7 @@ window.APP_DATA = {
     "hackernoon-com": "icons/hackernoon-com.png",
     "hailuo-com": "icons/hailuo-com.svg",
     "haisnap-com": "icons/haisnap-com.png",
+    "helicone-ai": "icons/helicone-ai.png",
     "heygen-com": "icons/heygen-com.ico",
     "higgsfield-com": "icons/higgsfield-com.ico",
     "holtchas-github-io": "icons/holtchas-github-io.svg",
@@ -7322,6 +7651,7 @@ window.APP_DATA = {
     "krisp-ai": "icons/krisp-ai.png",
     "labs-openai-com": "icons/labs-openai-com.png",
     "langchain-com": "icons/langchain-com.png",
+    "langfuse-com": "icons/langfuse-com.png",
     "learnprompting-org": "icons/learnprompting-org.png",
     "lexica-art": "icons/lexica-art.ico",
     "liblib-ai": "icons/liblib-ai.png",
@@ -7355,6 +7685,7 @@ window.APP_DATA = {
     "monkeycode-ai": "icons/monkeycode-ai.svg",
     "monkeyrunner": "icons/monkeyrunner.png",
     "mowen-com": "icons/mowen-com.png",
+    "moxby-com": "icons/moxby-com.png",
     "music-163-com": "icons/music-163-com.png",
     "n8n-io": "icons/n8n-io.png",
     "nessus": "icons/nessus.png",
@@ -7372,6 +7703,7 @@ window.APP_DATA = {
     "paperpal-com": "icons/paperpal-com.png",
     "perplexity-ai": "icons/perplexity-ai.ico",
     "photoroom-com": "icons/photoroom-com.ico",
+    "platform-claude-com": "icons/platform-claude-com.png",
     "platform-openai-com": "icons/platform-openai-com.png",
     "playwright-dev": "icons/playwright-dev.png",
     "playwright": "icons/playwright.ico",
@@ -7381,13 +7713,17 @@ window.APP_DATA = {
     "postman-com": "icons/postman-com.png",
     "postman": "icons/postman.ico",
     "powerbi-microsoft-com": "icons/powerbi-microsoft-com.svg",
+    "prompt-minder-com": "icons/prompt-minder-com.png",
     "promptbase-com": "icons/promptbase-com.png",
     "promptfoo-dev": "icons/promptfoo-dev.ico",
     "promptgenius-ai": "icons/promptgenius-ai.svg",
     "prompthero-com": "icons/prompthero-com.png",
+    "prompthub-us": "icons/prompthub-us.png",
     "promptingguide-ai": "icons/promptingguide-ai.svg",
+    "promptlayer-com": "icons/promptlayer-com.png",
     "promptomania-com": "icons/promptomania-com.svg",
     "promptperfect-jina-ai": "icons/promptperfect-jina-ai.png",
+    "prompttools-ai": "icons/prompttools-ai.png",
     "promptvine-com": "icons/promptvine-com.svg",
     "publicprompts-art": "icons/publicprompts-art.png",
     "qianbi-ai": "icons/qianbi-ai.png",
@@ -7411,6 +7747,7 @@ window.APP_DATA = {
     "shuwoom-com": "icons/shuwoom-com.jpg",
     "situsi-ai": "icons/situsi-ai.svg",
     "skillsmp-com": "icons/skillsmp-com.png",
+    "smith-langchain-com": "icons/smith-langchain-com.png",
     "smithery-ai": "icons/smithery-ai.png",
     "snackprompt-com": "icons/snackprompt-com.png",
     "softwaretestinghelp-com": "icons/softwaretestinghelp-com.png",

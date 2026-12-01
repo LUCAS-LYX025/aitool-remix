@@ -66,3 +66,72 @@ def test_icon_overrides_resolve_to_real_files():
     assert payload["iconOverrides"], "expected some name -> icon overrides"
     for name, rel in payload["iconOverrides"].items():
         assert (ROOT / rel).is_file(), f"{name} points at missing icon {rel}"
+
+
+def test_prompt_categories_are_present_and_non_empty():
+    """#22: Prompt used to be flat; every category must also have entries."""
+    data = validate_data.load_data()
+    categories = data.get("promptCategories", [])
+    assert categories, "promptCategories missing"
+    counts = {c: 0 for c in categories}
+    for item in data["prompts"]:
+        cat = item.get("category")
+        assert cat in counts, f"prompt {item.get('name')} has invalid category {cat!r}"
+        counts[cat] += 1
+    empty = [c for c, n in counts.items() if n == 0]
+    assert not empty, f"empty prompt categories: {empty}"
+
+
+def test_prompt_free_open_source_items_are_not_marked_paid():
+    """#20: GitHub open-source and official docs must not say 付费."""
+    data = validate_data.load_data()
+    wrong = []
+    for item in data["prompts"]:
+        compare = item.get("compare", {})
+        url = str(item.get("url", "")).lower()
+        if compare.get("price") == "付费" and (
+            compare.get("openSource") == "是"
+            or "github.com" in url
+            or any(
+                doc in url
+                for doc in ("docs.anthropic.com", "platform.claude.com", "platform.openai.com",
+                            "ai.google.dev", "promptingguide.ai")
+            )
+        ):
+            wrong.append(item.get("name"))
+    assert not wrong, f"free/open-source prompts marked paid: {wrong}"
+
+
+def test_prompt_urls_no_longer_known_dead():
+    """#21: migrated / parked URLs must not creep back in."""
+    data = validate_data.load_data()
+    dead = {
+        "https://www.promptvine.com",
+        "https://promptgenius.ai",
+        "https://docs.anthropic.com/claude/prompt-library",
+        "https://github.com/f/awesome-chatgpt-prompts",
+    }
+    bad = [i.get("name") for i in data["prompts"] if str(i.get("url", "")).rstrip("/") in dead]
+    assert not bad, f"dead prompt URLs: {bad}"
+
+
+def test_every_prompt_has_a_resolvable_local_icon():
+    """#23: local icon coverage for all prompts (override or host slug)."""
+    import re
+    from urllib.parse import urlparse
+
+    payload = build_static_data.build_payload()
+    overrides = payload["iconOverrides"]
+    by_stem = payload["iconByStem"]
+    missing = []
+    for item in payload["prompts"]:
+        name = str(item.get("name", ""))
+        host = urlparse(str(item.get("url", ""))).netloc.lower()
+        if host.startswith("www."):
+            host = host[4:]
+        slug = re.sub(r"[^a-z0-9]+", "-", host).strip("-")
+        if name in overrides or slug in by_stem:
+            continue
+        missing.append(name)
+    assert not missing, f"prompts without local icon: {missing}"
+
