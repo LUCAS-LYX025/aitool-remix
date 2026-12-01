@@ -6272,7 +6272,7 @@ window.APP_DATA = {
       "name": "JMeter",
       "url": "https://jmeter.apache.org",
       "description": "Apache开源，多协议适配（HTTP/HTTPS/JDBC/MQ），兼顾接口自动化+性能测试，易二次开发",
-      "category": "接口/自动化测试工具",
+      "category": "性能测试工具",
       "tags": [
         "接口测试",
         "性能测试",
@@ -6330,7 +6330,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "是",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6430,7 +6430,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "是",
         "chinese": "是",
         "scenarios": [
@@ -6487,7 +6487,10 @@ window.APP_DATA = {
           "商用",
           "企业级"
         ]
-      }
+      },
+      "aliases": [
+        "Micro Focus"
+      ]
     },
     {
       "id": "tt11",
@@ -6551,8 +6554,8 @@ window.APP_DATA = {
         "抓包"
       ],
       "compare": {
-        "price": "免费",
-        "openSource": "部分",
+        "price": "免费+付费",
+        "openSource": "否",
         "api": "部分",
         "chinese": "部分",
         "scenarios": [
@@ -6574,8 +6577,8 @@ window.APP_DATA = {
         "跨平台"
       ],
       "compare": {
-        "price": "免费",
-        "openSource": "部分",
+        "price": "免费+付费",
+        "openSource": "否",
         "api": "部分",
         "chinese": "部分",
         "scenarios": [
@@ -6648,7 +6651,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "部分",
         "chinese": "部分",
         "scenarios": [
@@ -6671,7 +6674,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6679,7 +6682,10 @@ window.APP_DATA = {
           "报告生成",
           "团队协作"
         ]
-      }
+      },
+      "aliases": [
+        "Gurock"
+      ]
     },
     {
       "id": "tt19",
@@ -6742,8 +6748,8 @@ window.APP_DATA = {
         "跨平台"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
+        "price": "免费/开源",
+        "openSource": "是",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6767,7 +6773,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6791,7 +6797,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6803,9 +6809,9 @@ window.APP_DATA = {
     },
     {
       "id": "tt24",
-      "name": "MonkeyRunner",
+      "name": "MonkeyRunner（已停止维护）",
       "url": "https://developer.android.com/studio/test/monkeyrunner",
-      "description": "Android官方开源工具，支持移动端自动化操作、简单压力测试，适配Android原生应用",
+      "description": "Android 旧版官方工具，Python 脚本控制设备/模拟器。⚠️ 官方 API 已停止维护（unmaintained），新项目建议改用 UI Automator / uiautomator2",
       "category": "移动端测试工具",
       "tags": [
         "移动端测试",
@@ -6864,7 +6870,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6876,27 +6882,30 @@ window.APP_DATA = {
     },
     {
       "id": "tt27",
-      "name": "TestGPT",
-      "url": "https://testgpt.ai",
-      "description": "专门的测试AI工具，基于大模型生成高覆盖度测试用例、优化用例设计、分析缺陷趋势、生成测试报告",
+      "name": "Qodo",
+      "url": "https://www.qodo.ai",
+      "description": "AI 用例生成与代码质量工具（原 CodiumAI），按行为规范生成测试用例与断言，IDE 插件形态贴合日常开发",
       "category": "AI测试专属工具",
       "tags": [
         "AI测试",
         "用例生成",
-        "缺陷分析",
-        "报告生成"
+        "IDE插件",
+        "代码质量"
       ],
       "compare": {
         "price": "免费+付费",
         "openSource": "部分",
-        "api": "部分",
+        "api": "是",
         "chinese": "部分",
         "scenarios": [
           "AI测试",
           "用例生成",
-          "缺陷分析"
+          "代码质量"
         ]
-      }
+      },
+      "aliases": [
+        "CodiumAI"
+      ]
     },
     {
       "id": "tt28",
@@ -6937,7 +6946,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "否",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -6949,24 +6958,25 @@ window.APP_DATA = {
     },
     {
       "id": "tt30",
-      "name": "Testimonio",
-      "url": "https://testimonio.ai",
-      "description": "AI缺陷根因分析工具，自动分析缺陷日志、定位问题根源，生成解决方案，提升缺陷排查效率",
+      "name": "Diffblue Cover",
+      "url": "https://www.diffblue.com",
+      "description": "AI 自动生成 Java 单元测试（强化学习驱动），批量为存量代码补测试，适合遗留系统提覆盖率",
       "category": "AI测试专属工具",
       "tags": [
         "AI测试",
-        "缺陷分析",
-        "根因分析"
+        "单元测试",
+        "Java",
+        "覆盖率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
         "chinese": "部分",
         "scenarios": [
           "AI测试",
-          "缺陷分析",
-          "根因分析"
+          "单元测试",
+          "覆盖率提升"
         ]
       }
     },
@@ -6983,7 +6993,7 @@ window.APP_DATA = {
         "Copilot"
       ],
       "compare": {
-        "price": "付费",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "否",
         "chinese": "部分",
@@ -7008,7 +7018,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "是",
         "api": "部分",
         "chinese": "部分",
         "scenarios": [
@@ -7032,7 +7042,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "是",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -7104,7 +7114,7 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "是",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
@@ -7128,13 +7138,207 @@ window.APP_DATA = {
       ],
       "compare": {
         "price": "免费+付费",
-        "openSource": "部分",
+        "openSource": "是",
         "api": "是",
         "chinese": "部分",
         "scenarios": [
           "集成测试",
           "容器",
           "环境管理"
+        ]
+      }
+    },
+    {
+      "id": "tt38",
+      "name": "SoapUI",
+      "url": "https://www.soapui.org",
+      "description": "SmartBear 出品的 API 测试经典工具，开源版支持 SOAP/REST 接口调试与断言，ReadyAPI 商业版补全自动化与安全",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口测试",
+        "SOAP",
+        "REST",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口测试",
+          "SOAP",
+          "Mock"
+        ]
+      }
+    },
+    {
+      "id": "tt39",
+      "name": "Katalon Studio",
+      "url": "https://katalon.com",
+      "description": "低代码自动化测试平台，覆盖 Web/API/移动端，内置录制与关键字驱动，适合自动化起步团队",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "自动化测试",
+        "低代码",
+        "Web",
+        "移动端"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "自动化测试",
+          "低代码",
+          "回归测试"
+        ]
+      }
+    },
+    {
+      "id": "tt40",
+      "name": "pytest",
+      "url": "https://pytest.org",
+      "description": "Python 测试事实标准框架，fixture 机制与插件生态强大，接口/单元/自动化用例通吃",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "Python",
+        "单元测试",
+        "框架",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "单元测试",
+          "接口测试",
+          "自动化框架"
+        ]
+      }
+    },
+    {
+      "id": "tt41",
+      "name": "Pact",
+      "url": "https://pact.io",
+      "description": "契约测试标准框架，消费者驱动契约防止微服务接口联调踩坑，支持多语言",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "契约测试",
+        "微服务",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "契约测试",
+          "微服务",
+          "接口测试"
+        ]
+      }
+    },
+    {
+      "id": "tt42",
+      "name": "Nmap",
+      "url": "https://nmap.org",
+      "description": "网络发现与端口扫描老牌工具，摸清资产开放端口与服务版本，安全测试第一步",
+      "category": "安全测试工具",
+      "tags": [
+        "端口扫描",
+        "资产发现",
+        "网络安全",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "资产发现",
+          "端口扫描",
+          "安全测试"
+        ]
+      }
+    },
+    {
+      "id": "tt43",
+      "name": "Nuclei",
+      "url": "https://github.com/projectdiscovery/nuclei",
+      "description": "基于模板的现代漏洞扫描器，社区模板数千条持续更新，CI 里跑批量漏洞回归效率高",
+      "category": "安全测试工具",
+      "tags": [
+        "漏洞扫描",
+        "模板化",
+        "CI",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞扫描",
+          "安全回归",
+          "CI安全门禁"
+        ]
+      }
+    },
+    {
+      "id": "tt44",
+      "name": "Maestro",
+      "url": "https://maestro.dev",
+      "description": "声明式移动 UI 自动化框架，YAML 写用例、内置容错等待，iOS/Android/Flutter/RN 通吃，上手快维护成本低",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "声明式",
+        "自动化",
+        "YAML"
+      ],
+      "aliases": [
+        "mobile.dev"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "移动端测试",
+          "UI自动化",
+          "回归测试"
+        ]
+      }
+    },
+    {
+      "id": "tt45",
+      "name": "uiautomator2",
+      "url": "https://github.com/openatx/uiautomator2",
+      "description": "国内开源移动自动化框架（openatx），Python 驱动 Android，比官方 UI Automator 更顺手，社区用例丰富",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端测试",
+        "Android",
+        "Python",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "移动端测试",
+          "Android自动化",
+          "UI自动化"
         ]
       }
     }
