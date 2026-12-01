@@ -14,7 +14,9 @@
 
 **双端同源 · 分类筛选 · 关键词搜索 · 横向对比 · 前线快报 · 本地图标**
 
-![aitool-remix 主页](docs/screenshots/01_ai_tools.jpg)
+![aitool-remix 功能演示：栏目切换、搜索、分类筛选、横向对比](docs/screenshots/demo-main.gif)
+
+*动图演示：栏目切换 → 关键词搜索 → 分类筛选 → 勾选工具横向对比（约 12 秒）*
 
 收录 AI 工具 · 软件测试工具 · Prompt · OpenClaw · Skill · MCP · 学习网站 · 前线快报
 
@@ -208,7 +210,9 @@ flowchart LR
 - **测试工程师常用工具集**：跳转到独立的在线工具平台
 
 <details>
-<summary>展开看界面截图</summary>
+<summary>展开看界面截图（含顶部动图演示）</summary>
+
+各栏目的静态截图见下表；栏目切换、搜索、筛选、对比的完整操作流程见顶部 [动图演示](#aitool-remix)。
 
 | AI 工具 | 软件测试工具 |
 | --- | --- |
@@ -574,7 +578,7 @@ aitool-remix/
 │       └── keep_awake.py       # 无头浏览器访问 + 点掉休眠门 + 等待渲染
 ├── .icon_targets.tsv           # 图标抓取目标清单
 ├── docs/
-│   ├── screenshots/            # README 用的界面截图
+│   ├── screenshots/            # README 用的界面截图与操作动图（demo-main.gif）
 │   └── code_of_conduct.zh-CN.md # 行为准则中文版
 ├── README.md                   # 项目说明（本文档）
 ├── CONTRIBUTING.md             # 贡献指南与数据维护流程
