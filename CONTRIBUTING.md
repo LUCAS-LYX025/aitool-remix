@@ -45,7 +45,6 @@ python3 scripts/check_links.py                # 外链存活巡检
 python3 scripts/check_links.py --snapshot     # 巡检并更新前端用的 link-status.json
 python3 -m pytest tests/ -q                   # 数据契约 + Streamlit 应用测试
 cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+）
-cd e2e && npm ci && npm test                  # 浏览器 E2E 回归（Node 24+，首次先 npm run install:browser）
 ```
 
 ## 数据维护
