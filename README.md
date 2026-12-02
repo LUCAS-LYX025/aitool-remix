@@ -1,6 +1,6 @@
 > **项目文档：[设计决策](DESIGN.md) · [贡献指南](CONTRIBUTING.md) · [行为准则](CODE_OF_CONDUCT.md)（[中文](docs/code_of_conduct.zh-CN.md)） · [安全策略](SECURITY.md) · [MIT 许可](LICENSE)**
 
-**简体中文** · 文档入口：[快速开始](#快速开始) · [功能细节](#功能细节) · [数据维护](#数据维护) · [目录结构](#目录结构)
+**简体中文** · 文档入口：[快速开始](#快速开始) · [功能演示（截图+动图）](docs/SCREENSHOTS.md) · [功能细节](#功能细节) · [数据维护](#数据维护) · [目录结构](#目录结构)
 
 > **本机两条路：[Streamlit 全功能版](#streamlit-版全功能) · [纯静态版](#纯静态版无需装依赖) · 数据结构见 [data.json](data.json)**
 
@@ -56,7 +56,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.0.0
 
 </div>
 
-**[GitHub](https://github.com/LUCAS-LYX025/aitool-remix)** · [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) · [界面截图](#界面) · [数据维护](#数据维护) · [测试](#测试)
+**[GitHub](https://github.com/LUCAS-LYX025/aitool-remix)** · [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) · [界面与功能演示](docs/SCREENSHOTS.md) · [数据维护](#数据维护) · [测试](#测试)
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
@@ -261,7 +261,7 @@ flowchart LR
 
 ## 功能细节
 
-> 想先看效果：顶部有全局演示动图，下面「场景配方库」「选型决策器」两节各有一段真实操作录屏，跟着走一遍就能上手。
+> 想先看效果：顶部有全局演示动图，下面「场景配方库」「选型决策器」两节各有一段真实操作录屏，跟着走一遍就能上手。完整的分步演示（含深链接、工作台、其余栏目）见 [界面与功能演示](docs/SCREENSHOTS.md)。
 
 ### 前线快报
 
@@ -677,7 +677,8 @@ aitool-remix/
 │       └── keep_awake.py       # 无头浏览器访问 + 点掉休眠门 + 等待渲染
 ├── .icon_targets.tsv           # 图标抓取目标清单
 ├── docs/
-│   ├── screenshots/            # README 用的界面截图与操作动图（demo-main / tutorial-recipe / tutorial-decision.gif）
+│   ├── SCREENSHOTS.md          # 界面与功能演示（分步教程 + 截图 + 动图）
+│   ├── screenshots/            # 演示素材：demo-main / tutorial-recipe / tutorial-decision / deeplink / workspace.gif
 │   └── code_of_conduct.zh-CN.md # 行为准则中文版
 ├── README.md                   # 项目说明（本文档）
 ├── DESIGN.md                   # 设计决策记录（为什么这么设计）
