@@ -1,16 +1,19 @@
 name: Keep Streamlit App Awake
 
-# Streamlit Community Cloud 在应用 12 小时无访问后会将其休眠。
-# 只有真实浏览器会话（而非普通 HTTP GET）才能重置计时器：裸 GET 只取到
-# 静态 HTML 外壳，不会打开启动 Python 容器的 WebSocket。因此这里用
-# Playwright 驱动无头 Chromium 每 6 小时访问一次线上应用，保持在温。
-# 6 小时远小于 12 小时阈值，并为 GitHub Actions 的调度延迟（约 10-20 分钟）
-# 留了余量。
+# Community Cloud 在应用约 12 小时无真实访问后将其休眠。
+# 判定用 /~/+/_stcore/health：休眠时 HTTP 400 空 body，醒着时 200 + "ok"。
+# 主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断状态。
+# 只有真实浏览器会话（Playwright + Chromium）打开页面并点掉休眠门，
+# 才会启动 Python 容器、重置闲置计时器；裸 HTTP GET 做不到。
+#
+# 每 4 小时跑一次（6 次/天），远小于 12 小时阈值，并为 GitHub Actions
+# 调度延迟（公共仓库高峰期可能延迟甚至丢弃某些 run）留足余量。
+# 脚本必须等 health 真正返回 ok 才算成功，否则非零退出，CI 标红报警。
 
 on:
   schedule:
-    # 每天 4 次：UTC 00:17、06:17、12:17、18:17（错开整点，避开 GitHub 高峰）
-    - cron: "17 0,6,12,18 * * *"
+    # 每天 6 次：UTC 01,05,09,13,17,21 点的 :17 分（错开整点避开高峰）
+    - cron: "17 1,5,9,13,17,21 * * *"
   workflow_dispatch: # 允许在 Actions 页面手动唤醒
 
 concurrency:
@@ -20,7 +23,7 @@ concurrency:
 jobs:
   wake:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15        # 冷启动实测 2~5 分钟，脚本内部轮询上限 7 分钟
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -36,7 +39,14 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
 
-      - name: Visit app to keep it awake
+      - name: Wake app and verify health
+        id: wake
         env:
           STREAMLIT_APP_URL: https://aitool-remix-lucas.streamlit.app/
         run: python .github/scripts/keep_awake.py
+
+      - name: Alert on failure
+        if: failure() && steps.wake.outcome == 'failure'
+        run: |
+          echo "::error::未能唤醒 Streamlit 应用，health 端点持续未返回 ok。"
+          echo "请检查 https://aitool-remix-lucas.streamlit.app/ 或手动重跑此工作流。"

@@ -669,7 +669,7 @@ aitool-remix/
 │   ├── static_frontend.test.js # 静态版 DOM 行为（jsdom）
 ├── .github/
 │   ├── workflows/
-│   │   ├── keep-awake.yml      # 每 6 小时唤醒 Streamlit 应用，防休眠
+│   │   ├── keep-awake.yml      # 每 4 小时唤醒 Streamlit 应用，health 判活+失败告警
 │   │   ├── codeql.yml          # Python + JS/TS 代码扫描
 │   │   ├── docker-publish.yml  # Release 触发构建并推送 GHCR 镜像
 │   │   ├── link-check.yml      # 每周外链巡检并更新 link-status.json
@@ -696,7 +696,7 @@ aitool-remix/
 
 **纯静态版**：把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 一起上传到 GitHub Pages / Vercel / 对象存储即可，不需要任何服务端。
 
-**防休眠**：Community Cloud 会在应用 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 6 小时用真实浏览器（Playwright + Chromium）访问一次线上应用，自动点掉休眠提示并等待应用渲染完成，从而把应用保持在温。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以这里必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
+**防休眠**：Community Cloud 会在应用约 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 4 小时用真实浏览器（Playwright + Chromium）访问一次线上应用。判定状态用 `/~/+/_stcore/health` 端点：醒着返回 `200 + ok`，休眠返回 `400`（主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断）。落在休眠门时脚本会点掉「Yes, get this app back up!」按钮，并轮询 health 直到重新返回 ok（冷启动实测 2~5 分钟）——只有真正唤醒才算成功，否则 CI 标红报警，不会静默假成功。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
 
 ## 测试
 
