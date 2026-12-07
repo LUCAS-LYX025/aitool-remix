@@ -1,0 +1,590 @@
+﻿ID,名称,分类,网址,说明,标签
+221,Adobe Firefly,设计工具,https://firefly.adobe.com/,用Firefly做出无限的创作,AI / 热门 / 设计 / 绘图 / 设计工具
+222,Canva,设计工具,https://www.canva.com/zh_cn/,功能强大的在线设计协作平台,AI / 热门 / 设计 / 绘图 / 设计工具
+223,Coding Plan,AI编程,https://www.volcengine.com/activity/codingplan?utm_campaign=hw&utm_content=hw&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=runoob,字节家的，模型支持 Doubao、GLM、DeepSeek、Kimi、MiniM,AI / 热门 / 智能体 / 编程
+224,Hugging Face,AI训练模型,https://huggingface.co/,开源数据集和预训练模型,AI / 热门 / 资讯 / 模型 / AI训练模型
+225,MiMo,AI编程,https://mimo.xiaomi.com/,小米的通用智能基座,AI / 热门 / 对话 / 编程
+226,Miro,AI办公,https://miro.com/,创新的可视化工作空间，更快地构建、迭代和设计,AI / 热门 / 办公 / 效率
+227,Nano Banana,设计工具,https://nanobanana.ai/,很火，Google 家的 AI 图像编辑与生成工具,AI / 热门 / 设计 / 绘图 / 设计工具
+228,Nijijourney,设计工具,https://nijijourney.com/zh/,魔法般的二次元绘画生成,AI / 设计 / 绘图 / 写作 / 设计工具
+229,Otter.ai,AI办公,https://otter.ai/,"AI会议记录员,实时AI转录",AI / 写作 / 办公 / 效率
+230,ZCode,AI编程,https://zcode.z.ai/,智谱推出的开发者智能体开发环境,AI / 热门 / 智能体 / 编程
+231,通义听悟,AI影音编辑,https://tingwu.aliyun.com,实时记录交流内容，多语言翻译,AI / 写作 / 办公 / 影音 / AI影音编辑
+232,阿里 Token Plan,AI编程,https://www.aliyun.com/benefit/scene/tokenplan?source=5176.29345612&userCode=i5mn5r7m,模型 Qwen3.5-Plus、 MiniMax M2.5、GLM-5、Kimi,AI / 热门 / 智能体 / 编程
+233,AI生成图片,设计工具,https://aiimage.com/?utm_source=jyshare,AI 图片生成平台，集成 GPT Image、Nano Banana、Midjo,AI / 设计 / 绘图 / 设计工具
+234,AnythingLLM,AI训练模型,https://anythingllm.com/,开源的全栈 AI 应用程序,AI / 编程 / 模型 / AI训练模型
+235,Arena,数据文档,https://arena.ai/leaderboard/agent,AI 模型真人盲测排行榜，通过用户对模型回答进行对战投票，覆盖文本、代码、图像、,AI / 热门 / 资讯 / 数据文档
+236,Artificial Analysis,数据文档,https://artificialanalysis.ai/,综合 AI 模型数据库，比较模型能力、价格、速度、延迟、上下文等，适合做模型横向,AI / 热门 / 资讯 / 数据文档
+237,Candy AI,AI工具,https://candy.ai/,创建自己的人工智能女友,AI / 热门 / 对话 / AI工具
+238,ChatMind,AI办公,http://chatmind.tech/,AI 思维导图工具,AI / 办公 / 效率
+239,Clipdrop,AI图像,https://clipdrop.co/tools,AI 技术处理图像的工具,AI / 热门 / 绘图 / AI图像
+240,Coda AI,AI办公,https://coda.io/product/ai,使用Coda AI来拉动背景信息并帮助你添加内容,AI / 写作 / 办公
+241,Comfy,AI影音编辑,https://www.comfy.org/,使用 AI 轻松生成图像和视频,AI / 绘图 / 影音 / AI影音编辑
+242,Cutout Pro,AI图像,https://www.cutout.pro/,一款基于互联网的AI图像编辑工具,AI / 热门 / 绘图 / AI图像
+243,Deep Agents,AI编程,https://www.langchain.com/deep-agents,开源 Agent 框架，专为长时间运行的任务而设计,AI / 智能体 / 编程
+244,DeepSeek Harness,智能体,https://www.deepseek.com/harness/,DeepSeek Harness 一切皆插件,AI / 热门 / 智能体
+245,Frase,AI写作,https://www.frase.io/,研究、撰写和优化高质量的SEO内容,AI / 写作 / 效率
+246,Genmo,AI影音编辑,https://www.genmo.ai/,图片生成视频AI,AI / 热门 / 影音 / AI影音编辑
+247,Glarity,AI写作,http://glarity.app/,可以帮你总结网页、翻译、写作和回答问题,AI / 写作 / 效率
+248,Google AI Studio,AI编程,https://aistudio.google.com/,Google 家发布的 AI 编程工具,AI / 热门 / 编程
+249,Grammarly,AI写作,https://www.grammarly.com/,是一款在线语法纠正和校对工具,AI / 热门 / 写作
+250,Hothot,设计工具,https://hotpot.ai/,帮助你创建惊人的图形、图片和文本,AI / 设计 / 绘图 / 设计工具
+251,Imagen,AI训练模型,https://imagen.research.google/,文本到图像的扩散模型,AI / 绘图 / 模型 / AI训练模型
+252,JanitorAI,AI工具,https://janitorai.com/,对话式人工智能，集合了各种有趣的聊天机器人的平台,AI / 热门 / 对话 / AI工具
+253,Leonardo,AI图像,https://leonardo.ai/,用人工智能创建令人惊叹的游戏资产,AI / 热门 / 绘图 / AI图像
+254,Liner,AI写作,https://getliner.com/zh,基于 ChatGPT 的搜索助手，它可以在网页上进行突出显示内容,AI / 热门 / 写作
+255,MaxAI.me,AI写作,https://www.maxai.me/,一键式人工智能，由 GPT-4、Claude 3、Gemini 1.5 提供支持,AI / 对话 / 写作
+256,MiniMax,AI影音编辑,https://www.minimaxi.com/,涵盖文本、语音、图像、视频等多种模态的 AI 模型与应用,AI / 热门 / 影音 / AI影音编辑
+257,Notta,AI影音编辑,https://www.notta.ai/,一款语音转文字的效率工具,AI / 写作 / 影音 / AI影音编辑
+258,OpenClaw,智能体,https://openclaw.ai/,开源的真正能干事的 AI，火的不行～,AI / 热门 / 智能体
+259,OpenCode,AI编程,https://opencode.ai/,强大的 开源 AI 编程代理（AI Coding Agent）,AI / 热门 / 编程
+260,Palette.fm,AI写作,https://palette.fm/,一个照片上色神器,AI / 绘图 / 写作
+261,Phygital+,AI写作,https://phygital.plus/,将所有 AI 工具整合到一个工作空间中，让用户能够在一个平台上完成多种任务,AI / 热门 / 写作
+262,PicCopilot,设计工具,https://www.piccopilot.com/,AI 驱动图片优化工具,AI / 设计 / 绘图 / 设计工具
+263,Picsart,AI图像,http://www.picsart.com/,是一款免费的移动图片编辑器,AI / 热门 / 绘图 / AI图像
+264,PixAI,设计工具,http://www.pixai.art/,引领艺术创作新潮流,AI / 设计 / 绘图 / 设计工具
+265,Pixelcut,AI图像,https://www.pixelcut.ai/,好用的图片编辑器,AI / 热门 / 绘图 / AI图像
+266,PolyBuzz,AI工具,https://www.polybuzz.ai/,AI模型的聚合器,AI / 热门 / 对话 / AI工具
+267,Qoder,AI编程,https://qoder.com/users/sign-up?referral_code=whhACoCj9WryAtAh2HAqjvE2ppbzwWtz,阿里出品的写代码工具，功能强大,AI / 热门 / 编程
+268,RecCloud,AI影音编辑,https://reccloud.com/,AI 在线音视频处理工具，提高内容创作者的工作效率,AI / 热门 / 影音 / AI影音编辑
+269,Recaft V3,AI影音编辑,https://www.recraft.ai,无限人工智能艺术板,AI / 设计 / 影音 / AI影音编辑
+270,RemoveBG,AI图像,https://www.remove.bg/,图片去除背景,AI / 热门 / 绘图 / AI图像
+271,Riffusion,AI影音编辑,https://www.riffusion.com/,一个基于AI生成音乐的项目,AI / 写作 / 影音 / AI影音编辑
+272,SWE-bench,数据文档,https://www.swebench.com/,专门测试 AI 编程能力，让模型解决真实 GitHub 软件工程问题，非常适合比,AI / 热门 / 资讯 / 数据文档
+273,SeaArt AI,AI图像,http://seaart.ai/,是一款高效且用户友好的 AI 绘图工具,AI / 热门 / 绘图 / AI图像
+274,Speechify,AI写作,https://speechify.com/,把你的阅读时间减半,AI / 写作 / 效率
+275,SpicyChat,AI工具,https://spicychat.ai/,AI 角色的聊天机器人，个性化、无删减角色扮演,AI / 热门 / 对话 / AI工具
+276,TRAE-AI 开发工程师,AI编程,https://www.trae.cn/sem/?utm_source=advertising&utm_medium=jyshare_ug_cpa&utm_term=hw_trae_jyshare,新用户注册赠2500积分，管理项目，也交付成果。,AI / 热门 / 编程
+277,Tidio,AI办公,https://www.tidio.com/,AI 客服与客户支持自动化的在线平台,AI / 热门 / 办公
+278,VEED.IO,AI影音编辑,https://www.veed.io/,免费在线视频编辑,AI / 热门 / 影音 / AI影音编辑
+279,YouChat,AI工具,https://you.com/chat,高级 AI 聊天搜索工具,AI / 热门 / 对话 / AI工具
+280,getimg.ai,AI图像,https://getimg.ai/,创造出令人惊叹的头像,AI / 热门 / 绘图 / AI图像
+281,stockimg,AI写作,https://stockimg.ai/,可帮助用户在几分钟内生成徽标、书籍封面、横幅等,AI / 绘图 / 写作
+282,zendesk,AI办公,https://www.zendesk.com/,客户服务软件公司，提供基于云的客户服务和员工服务解决方案。,AI / 办公 / 效率
+283,中国大模型大全,AI训练模型,https://github.com/wgwang/awesome-LLMs-In-China,全面收集有明确来源的大模型情况，包括机构、来源信息和分类等,AI / 编程 / 模型 / AI训练模型
+284,切问学术,AI办公,https://qiewenpaper.com/app/agent/?utm_source=jyshare,复旦出品的科研AI切问学术，3.6亿真实文献，一键申请GPU复现论文,AI / 智能体 / 办公
+285,即创,AI影音编辑,https://aic.oceanengine.com/login,抖音电商智能创作平台,AI / 设计 / 影音 / AI影音编辑
+286,堆友,设计工具,https://d.design/,AI设计社区,AI / 设计 / 绘图 / 设计工具
+287,天工AI,AI工具,https://www.tiangong.cn/,双千亿级大语言模型,AI / 热门 / 对话 / AI工具
+288,海螺AI,AI影音编辑,https://hailuoai.com/,是 MiniMax为用户打造的AI伙伴，10倍速提升工作学习效率,AI / 热门 / 影音 / AI影音编辑
+289,百度搭子,智能体,https://dumate.cn/download?track=1063479t&sub_track=02bI&dutoken=3.s%3A%2F%C2%A5%5EQ9WHho4Mkk%5E%25,百度推出的桌面级 AI 智能体，输入邀请码：5VKWZ8F 送 4000 积分,AI / 热门 / 智能体
+290,笔灵AI,AI办公,https://ibiling.cn/ppt-zone,PPT人工智能生成工具,AI / 写作 / 办公
+291,简单听记,AI影音编辑,https://tingji.baidu.com/embed/listennote,专业纪要，一键整理,AI / 办公 / 影音 / AI影音编辑
+292,美图AI PPT,AI办公,https://design.meitu.com/ppt/,在线生成PPT,AI / 办公 / 效率
+293,美间,设计工具,https://www.meijian.com,AI软装设计、海报和提案生成,AI / 设计 / 绘图 / 设计工具
+294,腾讯的 skillHub,AI编程,https://skillhub.tencent.com/,精选推荐，高速下载体验，轻松查找 ClawHub 1.3万 个 AI Skill,AI / 智能体 / 编程
+295,酷表ChatExcel,AI办公,https://www.chatexcel.com/,通过聊天的方式来操作Excel表格,AI / 办公 / 效率
+296,魔音工坊,AI3D,https://www.moyin.com/,AI配音工具,AI / 3D / 影音
+297,135AI排版,设计工具,https://www.135editor.com/ai_editor/,公众号AI图文排版和智能文案生成工具,AI / 设计 / 设计工具
+298,ACE Studio,AI影音编辑,https://acestudio.cn/,AI歌声合成工具,AI / 影音 / AI影音编辑
+299,AI Data Sidekick,AI编程,https://www.airops.com/,AI编写SQL代码,AI / 编程 / 工具
+300,AI Dungeon,AI编程,https://play.aidungeon.com/main/home,一款由深度学习驱动的无限生成的文本冒险游戏,AI / 编程 / 工具
+301,AI Image Enlarger,AI图像,https://imglarger.com/,是一个免费的在线图像放大器,AI / 绘图 / AI图像
+302,AI Query,AI编程,https://aiquery.co/,在几秒钟内用人工智能生成SQL查询,AI / 编程 / 工具
+303,AI 提示词,AI工具,https://www.char123.com/,AI 提示词工具，可以在线生成与优化，还提供大量的提示词参考。,AI / 热门 / AI工具
+304,AI 文本生成视频,AI影音编辑,https://texttovideo.com/?utm_source=jyshare,一站式 AI 视频平台，图文一键生成视频，多功能免剪辑，适配多场景创作。,AI / 影音 / AI影音编辑
+305,AI 编程助理,AI编程,https://www.jyshare.com/front-end/9235/,输入编程问题，让 AI 来解答,AI / 编程 / 工具
+306,AI 网站排名,数据文档,https://www.similarweb.com/top-websites/ai-chatbots-and-tools/,AI 网站全球访问量为网页端用户使用流量，不代表大模型能力排名，亦不等同 API,AI / 资讯 / 数据文档
+307,AISEO ART,AI图像,https://art.aiseo.ai/,人工智能艺术生成器,AI / 绘图 / AI图像
+308,AIVA,AI影音编辑,https://www.aiva.ai/,人工智能谱写情感原声音乐,AI / 影音 / AI影音编辑
+309,AI生成视频,AI影音编辑,https://heyvid.ai/?utm_source=jyshare,一站式 AI 视频图片创作平台，输入文字或上传参考图，快速生成高清图文视频。,AI / 影音 / AI影音编辑
+310,ARC Lab,AI图像,https://arc.tencent.com/zh/ai-demos/faceRestoration,腾讯ARC实验室推出的AI人像修复小工具,AI / 绘图 / AI图像
+311,Acrobat AI,AI办公,https://www.adobe.com/acrobat/generative-ai-pdf.html,生成式 AI 文档和 PDF 工具,AI / 办公 / 工具
+312,Adobe Image Background Remover,AI图像,https://www.adobe.com/express/feature/image/remove-background,AI图片背景移除,AI / 绘图 / AI图像
+313,Adobe Podcast,AI影音编辑,https://podcast.adobe.com/,人工智能音频录制和编辑,AI / 影音 / AI影音编辑
+314,AgentGPT,AI训练模型,https://agentgpt.reworkd.ai/,免费开源的在浏览器中组装、配置和部署自主人工智能,AI / 模型 / AI训练模型
+315,AgentSkill,智能体,https://agentskill.sh/,AI Agent 技能市场 + 标准体系,AI / 智能体 / 工具
+316,Akkio,AI编程,https://www.akkio.com/,是一个易于使用、可扩展和负担得起的无代码人工智能平台，用于实时决策,AI / 编程 / 工具
+317,Altered,AI影音编辑,https://www.altered.ai/,是一款专业的 AI 变声软件,AI / 影音 / AI影音编辑
+318,AmyMind,AI办公,https://amymind.com/,用人工智能将文本转化为思维导图,AI / 办公 / 工具
+319,Anakin,AI办公,https://anakin.ai/zh-cn,一站式AI应用平台,AI / 办公 / 工具
+320,AnimateDiff,AI训练模型,https://github.com/guoyww/AnimateDiff,AI 动画生成框架,AI / 模型 / AI训练模型
+321,Appicons AI,设计工具,https://appicons.ai/,人工智能生成的应用程序图标,AI / 设计 / 设计工具
+322,ArkClaw,智能体,https://www.volcengine.com/product/arkclaw?utm_campaign=hw&utm_content=hw&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=runoob,字节家的类似 OpenClaw 产品,AI / 智能体 / 工具
+323,Artbreeder,AI图像,https://www.artbreeder.com/,创建令人惊叹的插画和艺术,AI / 绘图 / AI图像
+324,Artflow,AI影音编辑,https://www.app.artflow.ai/,使用人工智能生成的资产，创建自己独特的动画故事,AI / 影音 / AI影音编辑
+325,Arthub.ai,AI图像,https://arthub.ai/,发现、上传和分享人工智能生成的艺术,AI / 绘图 / AI图像
+326,AskCodi,AI编程,https://www.askcodi.com/,人工智能代码助手,AI / 编程 / 工具
+327,Astria,AI图像,https://www.astria.ai/,量身定制的AI图像生成,AI / 绘图 / AI图像
+328,Audo Studio,AI影音编辑,https://audo.ai/,AI音频清洗（噪音消除、声音平衡、音量调节）,AI / 影音 / AI影音编辑
+329,Auto-GTP,AI训练模型,https://agpt.co/,爆火的实现GPT-4完全自主的实验性开源项目,AI / 模型 / AI训练模型
+330,AutoClaw,智能体,https://autoglm.zhipuai.cn/autoclaw/,智谱 AI  出品的类似 OpenClaw 产品,AI / 智能体 / 工具
+331,Autodraw,AI图像,https://www.autodraw.com/,人工智能画画平台,AI / 绘图 / AI图像
+332,Ayoa Ultimate,AI办公,https://www.ayoa.com/ultimate/,使用终极工具包绘制思维导图,AI / 办公 / 工具
+333,BYLO AI,AI图像,https://bylo.ai/zh-CN,免费生成图片,AI / 绘图 / AI图像
+334,Bardeen,效率工具,https://www.bardeen.ai/,引入突破性的 AI 来自动化手动工作流程，节省您的时间并激发您的创造力。,AI / 效率 / 效率工具
+335,Beacons,AI写作,https://beacons.ai/,面向内容创作者的全栈平台,AI / 写作 / 工具
+336,Beatoven,AI影音编辑,https://www.beatoven.ai/,创建独特的背景音乐,AI / 影音 / AI影音编辑
+337,BetterYeah,AI办公,https://www.betteryeah.com/,企业级的AI应用开发平台,AI / 办公 / 工具
+338,BgSub,AI图像,https://bgsub.cn/,抠图,AI / 绘图 / AI图像
+339,BigModel,AI编程,https://www.bigmodel.cn/claude-code?ic=EMWK7IPUCE,智谱AI推出的大模型开发平台,AI / 编程 / 工具
+340,Bing AI 作图,AI图像,https://www.bing.com/images/create,必应图像创作器，输入文字生成图片,AI / 绘图 / AI图像
+341,Bito,AI编程,https://bito.ai/,AI 代码审查工具,AI / 编程 / 工具
+342,Blackbox,AI编程,https://www.blackbox.ai/,AI编程助手，快速生成代码,AI / 编程 / 工具
+343,Boo.ai,AI写作,https://boo.ai/,是一种新型的文本编辑器，它使用人工智能生成副本并帮助您集思广益,AI / 写作 / 工具
+344,Booltool,AI图像,https://booltool.boolv.tech/home,在线AI图像工具箱,AI / 绘图 / AI图像
+345,Boomy,AI影音编辑,https://www.boomy.com,在几秒钟内创作出原创歌曲,AI / 影音 / AI影音编辑
+346,BoothAI,AI图像,https://www.booth.ai/,用AI创建专业品质的产品摄影,AI / 绘图 / AI图像
+347,Brainly,效率工具,https://brainly.com/,作业辅导、人工智能导师及考试准备,AI / 效率 / 效率工具
+348,Browse AI,AI编程,https://www.browse.ai/,监控任何网页的变化,AI / 编程 / 工具
+349,Cascadeur,AI3D,https://cascadeur.com/,最简单的AI辅助关键帧动画制作软件,AI / 3D / 工具
+350,Character AI,AI工具,https://character.ai/,是一个神经语言模型的聊天机器人网络应用,AI / 热门 / AI工具
+351,Charisma,AI写作,https://charisma.ai/,用人工智能讲故事,AI / 写作 / 工具
+352,ChatBA,AI办公,https://www.chatba.com/,用于幻灯片的生成式人工智能,AI / 办公 / 工具
+353,ChatBCG,效率工具,https://www.chatbcg.com/,一个通过AI生成PPT的工具,AI / 效率 / 效率工具
+354,ChatPDF,AI写作,https://www.chatpdf.com/,是一个先进的 AI智能文档阅读软件,AI / 写作 / 工具
+355,ChatPPT,AI办公,https://www.chat-ppt.com/,AI一键对话生成PPT,AI / 办公 / 工具
+356,Chatbox AI,AI编程,https://chatboxai.app/zh,开源的 AI 客户端助手,AI / 编程 / 工具
+357,Chronicle,AI办公,https://chroniclehq.com/,AI演示文稿创建,AI / 办公 / 工具
+358,Chub Venus AI,AI工具,https://chub.ai/,人人都能使用的生成式 AI,AI / 对话 / AI工具
+359,Cleanup Pictures,AI图像,https://cleanup.pictures/,免费移除照片中不需要的物体、人物、文字和任何图片上的瑕疵,AI / 绘图 / AI图像
+360,Clipchamp,AI影音编辑,https://app.clipchamp.com/login,国外一款在线剪辑工具,AI / 影音 / AI影音编辑
+361,Code Snippets,AI编程,https://codesnippets.ai/,GPT-4驱动的VSCode的代码片段,AI / 编程 / 工具
+362,Code Wiki,AI编程,https://codewiki.google/,将  GitHub 上的开源代码仓库生成动态、可交互的文档,AI / 编程 / 工具
+363,CodeArts Snap,AI编程,https://www.huaweicloud.com/product/codeartside/snap.html,基于华为云盘古研发大模型的智能开发助手,AI / 编程 / 工具
+364,CodeBuddy,AI编程,https://www.codebuddy.cn/ide/,企鹅家的 AI 代码助手,AI / 编程 / 工具
+365,CodeRabbit,AI编程,https://coderabbit.ai/,将代码审查时间和错误减少一半,AI / 编程 / 工具
+366,CodeWhisperer,AI编程,https://aws.amazon.com/cn/q/developer/,AI编码助手,AI / 编程 / 工具
+367,Codeconvert AI,AI编程,https://www.codeconvert.ai/,代码转换工具,AI / 编程 / 工具
+368,Codeium,AI编程,https://codeium.com/,人工智能编码及检索,AI / 编程 / 工具
+369,Codex,AI编程,https://openai.com/zh-Hans-CN/codex/,OpenAI 推出的云端智能编程助手，用自然语言直接生成可运行代码。,AI / 编程 / 工具
+370,Codiga,AI编程,https://www.codiga.io/,AI 代码实时分析,AI / 编程 / 工具
+371,Collov AI,设计工具,https://collov.cn/,AI室内家居设计生成平台,AI / 设计 / 设计工具
+372,Color Wheel,设计工具,https://brandmark.io/color-wheel/,为您的徽标、插图或网页设计获取颜色创意,AI / 设计 / 设计工具
+373,ColorMagic,设计工具,https://www.obviously.ai/,可以根据关键词自动生成色彩丰富的调色板,AI / 设计 / 设计工具
+374,Compose AI,AI写作,https://www.compose.ai/,AI写作工具,AI / 写作 / 工具
+375,Convex,AI编程,https://www.convex.dev/,是面向应用程序开发人员的开源反应式数据库。,AI / 编程 / 工具
+376,Copy.AI,AI写作,https://www.copy.ai/,营销软文，自媒体稿件小助手,AI / 写作 / 工具
+377,Craft,AI办公,https://www.craft.do/,制作世界上最好的文档,AI / 办公 / 工具
+378,Creatie,设计工具,https://creatie.ai/,AI驱动的UI和UX的设计工具,AI / 设计 / 设计工具
+379,Cron AI,AI编程,https://cronai.ai/,可以使用AI基于文本生成cron表达式,AI / 编程 / 工具
+380,Cubox,AI办公,https://cubox.pro/,AI阅读器,AI / 办公 / 工具
+381,D-IDC,AI影音编辑,https://www.d-id.com/,从一张图片中创建视频,AI / 影音 / AI影音编辑
+382,Daft Art,设计工具,https://www.daftart.ai/,人工智能驱动的专辑封面生成器,AI / 设计 / 设计工具
+383,Dataify,AI编程,https://dataify.com?utm_source=jyshare,Agent 实时数据与 AI 训练数据平台，提供实时网页搜索 API、海外多平台,AI / 编程 / 工具
+384,Decktopus,AI办公,https://www.decktopus.com/,是一款人工智能演示文稿制作工具,AI / 办公 / 工具
+385,Deco,AI编程,https://ling-deco.jd.com/,设计稿一键生成多端代码,AI / 编程 / 工具
+386,DeepAI,AI工具,https://deepai.org/machine-learning-model/text2img,文本转图像--AI图像生成器API,AI / 热门 / AI工具
+387,DeepBrain,AI影音编辑,https://www.deepbrain.io/aistudios,通过简单的文本瞬间创建 AI 生成的视频,AI / 影音 / AI影音编辑
+388,DeepL,AI写作,https://www.deepl.com/,全世界最准确的翻译,AI / 写作 / 工具
+389,DeepMotion,AI3D,https://www.deepmotion.com/,人工智能动作捕捉与人体跟踪,AI / 3D / 工具
+390,DeepSite,AI编程,https://huggingface.co/spaces/enzostvs/deepsite,一句话生成网页，前端开发神器,AI / 编程 / 工具
+391,DeepSwapper,AI图像,https://www.deepswapper.com/,免费的AI换脸工具,AI / 绘图 / AI图像
+392,Deepgram,AI影音编辑,https://deepgram.com/,AI语音文本互转API平台,AI / 影音 / AI影音编辑
+393,Designs.ai,设计工具,https://designs.ai/,AI设计工具,AI / 设计 / 设计工具
+394,Devv AI,AI编程,https://devv.ai/,专为开发者设计的 AI 驱动搜索引擎,AI / 编程 / 工具
+395,DiffusionBee,AI图像,https://diffusionbee.com/,稳定的扩散应用于AI艺术,AI / 绘图 / AI图像
+396,Doc2X,AI办公,https://noedgeai.com/,文档/图片公式识别、转换与翻译的究极解决方案,AI / 办公 / 工具
+397,Dola AI,AI工具,https://www.dola.com/chat/,AI 聊天助手，可用于智能对话、写作、翻译和编程。,AI / 对话 / AI工具
+398,Dora AI,AI3D,https://www.dora.run/ai,AI在线生成精美3D动画,AI / 3D / 工具
+399,Draw Things,AI图像,https://drawthings.ai/,AI辅助的图像生成,AI / 绘图 / AI图像
+400,Dream Face,AI影音编辑,https://dreamfaceapp.com/,AI照片动画师,AI / 影音 / AI影音编辑
+401,DreamFusion,AI3D,https://dreamfusion3d.github.io/,使用2D扩散的文本到3D,AI / 3D / 工具
+402,DreamGF.ai,设计工具,https://www.dreamgf.ai/,最佳人工智能女友生成器,AI / 设计 / 设计工具
+403,DreamStudio,AI图像,https://beta.dreamstudio.ai/generate,AI 图像生成器,AI / 绘图 / AI图像
+404,DreamUp,AI图像,https://www.dreamup.com/,AI插画生成器,AI / 绘图 / AI图像
+405,DuClaw,智能体,https://cloud.baidu.com/product/duclaw.html,一键部署超级助理,AI / 智能体 / 工具
+406,Easy Peasy,AI写作,https://easy-peasy.ai/,最佳人工智能作家,AI / 写作 / 工具
+407,EasyClaw,智能体,https://easyclaw.cn/,开箱即用的 AI 助手，基于 OpenClaw,AI / 智能体 / 工具
+408,EbSynth,AI影音编辑,https://ebsynth.com/,AI将真人视频转化为油画风动画,AI / 影音 / AI影音编辑
+409,Einstein Copilot,AI办公,https://www.salesforce.com/agentforce/,AI对话助手,AI / 办公 / 工具
+410,Elephas,AI写作,https://elephas.app/,适用于Mac的个人AI写作助手,AI / 写作 / 工具
+411,Elicit,效率工具,https://elicit.org/,使用机器学习来帮助您进行研究,AI / 效率 / 效率工具
+412,Epoch AI,数据文档,https://epoch.ai/,AI 研究与数据分析机构，重点关注模型能力、算力、训练成本、Scaling La,AI / 资讯 / 数据文档
+413,Erase BG,AI图像,https://www.erase.bg/zh/,免费去背景软件,AI / 绘图 / AI图像
+414,Eva Design System,设计工具,https://colors.eva.design/,深度学习颜色生成器,AI / 设计 / 设计工具
+415,Evidently AI,AI训练模型,https://www.evidentlyai.com/,开源机器学习监控,AI / 模型 / AI训练模型
+416,FLORA,AI图像,https://www.florafauna.ai/,您的智能画布,AI / 绘图 / AI图像
+417,Faceswapper,AI图像,https://faceswapper.ai/,AI在线换脸工具,AI / 绘图 / AI图像
+418,FakeYou,AI影音编辑,https://fakeyou.com/,是一个文本到语音的仙境,AI / 影音 / AI影音编辑
+419,Fiction,设计工具,https://www.fiction.com/,AI照片和头像生成器,AI / 设计 / 设计工具
+420,FigJam AI,设计工具,https://www.figma.com/figjam/ai/,AI白板协作设计工具,AI / 设计 / 设计工具
+421,Figma AI,设计工具,https://www.figma.com/ai/,Figma推出的原生AI设计工具,AI / 设计 / 设计工具
+422,Fino3D,AI图像,https://fino3d.com/,基于人工智能的在线 3D 模型生成工具，能够将照片、草图和插画转换为三维模型。,AI / 绘图 / AI图像
+423,Firebase,AI编程,https://firebase.studio/,是由Google提供的一个综合性移动和Web开发平台,AI / 编程 / 工具
+424,Fireflies,AI办公,https://fireflies.ai/,该工具可插入 Zoom、Teams 或 Webex 等流行的视频会议工具，并自动,AI / 办公 / 工具
+425,Fitten,AI编程,https://code.fittentech.com/,AI编程助手,AI / 编程 / 工具
+426,Flair,设计工具,https://flair.ai/,用你自己的品牌对象生成产品照片,AI / 设计 / 设计工具
+427,FlowUs,AI写作,https://flowus.cn/,一款具有特色的、 Notion 类的 All in One 生产力工具,AI / 写作 / 工具
+428,Formula bot,AI办公,https://www.formulabot.com/,免费 AI Excel 公式生成器,AI / 办公 / 工具
+429,Formularizer,AI办公,https://formularizer.com/home,将文本输入转化为excel公式处理,AI / 办公 / 工具
+430,Formx AI,AI办公,https://www.formx.ai/,是一个利用AI将纸质文件中的非结构化信息转换为结构化数字数据的工具,AI / 办公 / 工具
+431,GET3D,AI3D,https://research.nvidia.com/labs/toronto-ai/GET3D/,从图像中学习的高质量3D纹理形状的生成模型,AI / 3D / 工具
+432,GPTZero,AI写作,https://gptzero.me/,用于聊天的可信人工智能检测器,AI / 写作 / 工具
+433,Galileo AI,设计工具,https://www.usegalileo.ai/,AI  生成 UI 平台，可实现轻松快速的设计构思,AI / 设计 / 设计工具
+434,Gemini Code,AI编程,https://codeassist.google/,Google 家发布的 AI 编程工具,AI / 编程 / 工具
+435,Generate Code for Arduino,AI编程,https://www.duinocodegenerator.com/,用于 Arduino 的代码生成器,AI / 编程 / 工具
+436,Generated Photos,AI图像,https://generated.photos/,是一个专门提供人像照片的网站,AI / 绘图 / AI图像
+437,Ghostwriter,AI编程,https://replit.com/site/ghostwriter,在线编程IDE,AI / 编程 / 工具
+438,GitFluence,AI编程,https://www.gitfluence.com/,是AI驱动的解决方案，可帮助您快速找到正确的命令,AI / 编程 / 工具
+439,GitMind,AI办公,https://gitmind.cn/,新一代AI智能思维导图协作软件,AI / 办公 / 工具
+440,GitWit,AI编程,https://gitwit.dev/,通过AI代码生成加速编码过程,AI / 编程 / 工具
+441,Github 热门动态,数据文档,https://github.com/trending,看看今天 GitHub 社区最关注、最热衷的内容,AI / 资讯 / 数据文档
+442,Glimmer,AI办公,https://glimmerai.tech/,人工智能助力神奇演示,AI / 办公 / 工具
+443,Google Labs,AI工具,https://labs.google/,谷歌人工智能实验之家,AI / 热门 / AI工具
+444,Gradio,AI训练模型,https://www.gradio.app/,构建和共享精彩的机器学习应用程序,AI / 模型 / AI训练模型
+445,Gramara,AI写作,https://gramara.com/,立即写出流利的英语,AI / 写作 / 工具
+446,HTTPie,AI编程,https://httpie.io/,一种与 API 互动的新方式,AI / 编程 / 工具
+447,Hacker AI,AI编程,https://hacker-ai.ai/,由人工智能驱动的代码审核器,AI / 编程 / 工具
+448,Hama,AI图像,https://www.hama.app/zh,在线抹除图片中不想要的物体,AI / 绘图 / AI图像
+449,HeadshotPro,AI图像,https://www.headshotpro.com/,为远程团队提供专业的公司头像,AI / 绘图 / AI图像
+450,Hermes Agent,智能体,https://lobsterai.youdao.com/,开源的一款自进化 AI Agent,AI / 智能体 / 工具
+451,Hidden Door,AI写作,https://www.hiddendoor.co/,一种全新的故事游戏体验,AI / 写作 / 工具
+452,Hocoos,AI编程,https://hocoos.com/,AI 网站，企业建站工具,AI / 编程 / 工具
+453,Hoppy Copy,AI写作,https://www.hoppycopy.co/,邮件AI，自动帮你写回复邮件,AI / 写作 / 工具
+454,Hubspot,AI办公,https://www.hubspot.com/,一站式集客营销软件,AI / 办公 / 工具
+455,Huemint,设计工具,https://huemint.com/brand-intersection/,用于品牌、网站和图形的调色板生成器,AI / 设计 / 设计工具
+456,Humata,AI办公,https://www.humata.ai/,为你的文件提供GPT,AI / 办公 / 工具
+457,Hume AI,AI影音编辑,https://www.hume.ai/,情感智能语音 AI,AI / 影音 / AI影音编辑
+458,HyperWrite,AI写作,https://www.hyperwriteai.com/,最先进的人工智能写作伴侣,AI / 写作 / 工具
+459,IBM Watson,AI影音编辑,https://www.ibm.com/products/text-to-speech,AI文字转语音工具,AI / 影音 / AI影音编辑
+460,IconifyAI,设计工具,https://www.iconifyai.com/,使用AI在几秒钟内创建独特的应用程序图标,AI / 设计 / 设计工具
+461,Ideogram,AI图像,http://www.ideogram.ai/,最强文字渲染能力的文生图模型,AI / 绘图 / AI图像
+462,Illustroke,设计工具,https://illustroke.com/,来自文本提示AI的矢量插图,AI / 设计 / 设计工具
+463,Ilus AI,设计工具,https://ilus.ai/,AI插画插图生成工具,AI / 设计 / 设计工具
+464,IngestAI,效率工具,https://ingestai.io/,把你的知识库变成一个类似于ChatGPT的上下文感知机器人,AI / 效率 / 效率工具
+465,Iris.ai,效率工具,https://ted.iris.ai/,您的科学助理,AI / 效率 / 效率工具
+466,JVS Claw,智能体,https://jvs.wuying.aliyun.com/,智在进化，快乐养虾,AI / 智能体 / 工具
+467,JamGPT,AI编程,https://jam.dev/jamgpt,人工智能调试助手,AI / 编程 / 工具
+468,Jasper,AI写作,https://www.jasper.ai/,文本生成器，使用 AI 制作出令人惊叹的文案,AI / 写作 / 工具
+469,Jenni,AI写作,https://jenni.ai/,与Jenni AI一起为你的写作增色,AI / 写作 / 工具
+470,Jetbrains,AI编程,https://www.jetbrains.com/ai/,JetBrains 人工智能服务和 In-IDE 人工智能助手,AI / 编程 / 工具
+471,Jetbrains Marketplace,AI编程,https://www.jyshare.com/wp-admin/link-add.php,探索适用于 JetBrains 产品的插件,AI / 编程 / 工具
+472,Jukebox,AI影音编辑,https://openai.com/research/jukebox,是OpenAI的一款AI音乐生成器,AI / 影音 / AI影音编辑
+473,Kacha,AI图像,https://www.kacha.ai/zh,专业的AI写真工具,AI / 绘图 / AI图像
+474,Kaedim,AI3D,https://www.kaedim3d.com/,可在几分钟内交付具有生产质量的资产,AI / 3D / 工具
+475,Kaggle,AI训练模型,https://www.kaggle.com/,与最大的人工智能和 ML 社区共同进步,AI / 模型 / AI训练模型
+476,Khroma,设计工具,https://www.khroma.co/,使用人工智能来学习你喜欢的颜色，并创建无限的调色板供你发现、搜索和保存,AI / 设计 / 设计工具
+477,Kilo Code,AI编程,https://kilo.ai/,覆盖 VS Code / JetBrains / CLI 的开源编程 Agent,AI / 编程 / 工具
+478,Kimi 提示词生成,效率工具,https://www.kimi.com/,Kimi 提示词生成：月之暗面 Kimi 的提示词创作与优化入口（原 kimi.moonshot.cn 已迁移至 kimi.com）,AI / 提示词 / 效率工具
+479,KimiClaw,智能体,https://www.kimi.com/bot,Kimi 帮你一键部署的 OpenClaw,AI / 智能体 / 工具
+480,Kittl,设计工具,https://www.kittl.com/,AI驱动的平面图形设计工具,AI / 设计 / 设计工具
+481,Krea,AI图像,http://www.krea.ai/,AI生成图像创意工具,AI / 绘图 / AI图像
+482,LALAL,AI影音编辑,https://www.lalal.ai/,提供音乐源分离服务，使用ai技术从任何音频中提取人声，伴奏和多种乐器,AI / 影音 / AI影音编辑
+483,LLaMA,AI训练模型,https://github.com/facebookresearch/llama,Meta（Facebook）发布的大语言模型,AI / 模型 / AI训练模型
+484,LOVO AI,AI影音编辑,https://lovo.ai/,专业的AI文字转语音工具,AI / 影音 / AI影音编辑
+485,LearningPrompt,效率工具,https://learningprompt.wiki/,是一个为ChatGPT提供提示的平台，用户可以在这里找到各种各样的提示，,AI / 提示词 / 效率工具
+486,Lemonade,AI编程,https://github.com/lemonade-sdk/lemonade,面向 Roblox 游戏的 AI 工具,AI / 编程 / 工具
+487,Let’s Enhance,AI图像,https://letsenhance.io/,一款简单易用的在线图片无损放大工具,AI / 绘图 / AI图像
+488,LiveBench,数据文档,https://livebench.ai/,动态 LLM Benchmark，持续更新测试题，重点降低训练数据污染对模型评测,AI / 资讯 / 数据文档
+489,Lobe,AI训练模型,https://www.lobe.ai/,一个免费、易于使用的工具来训练机器学习模型,AI / 模型 / AI训练模型
+490,Locofy,AI编程,https://www.locofy.ai/,一键将设计转化为代码,AI / 编程 / 工具
+491,Logoai,设计工具,https://www.logoai.com/,让人工智能标志制造商生成您的新标志，并创建您喜爱的品牌标识设计,AI / 设计 / 设计工具
+492,Logomaster.ai,设计工具,https://logomaster.ai/,创建自己的徽标设计,AI / 设计 / 设计工具
+493,Looka,设计工具,https://looka.com/,为企业家设计徽标和品牌标识,AI / 设计 / 设计工具
+494,Loom,AI影音编辑,https://www.loom.com/,视频编辑,AI / 影音 / AI影音编辑
+495,Lovart,设计工具,https://www.lovart.ai/,AI 设计智能体,AI / 设计 / 设计工具
+496,Ludo,AI编程,https://ludo.ai/,借助 Ludo.ai 的人工智能力量打造热门游戏,AI / 编程 / 工具
+497,LyricStudio,AI影音编辑,https://lyricstudio.net/,根据你的主题和风格建议独特的歌词创意,AI / 影音 / AI影音编辑
+498,Lyrics Into Song AI,AI影音编辑,https://lyricsintosong.ai/zh,在线AI音乐创作工具,AI / 影音 / AI影音编辑
+499,MAsterGO AI,设计工具,https://mastergo.com/upcoming-ai/apply,智能UI设计助手,AI / 设计 / 设计工具
+500,MINDSHOW麦当秀,AI办公,https://www.mindshow.vip/workstation/,智能PPT制作,AI / 办公 / 工具
+501,MOKI,AI影音编辑,https://www.moki.cn/ai-animation/home,AI视频短片创作工具,AI / 影音 / AI影音编辑
+502,Magic Design,设计工具,https://www.canva.com/magic-design/,上传媒体文件并输入设计想法，则可以可视化定制好你的设计,AI / 设计 / 设计工具
+503,Magic Eraser,AI图像,https://www.magiceraser.io,一款操作简单的在线P图网站,AI / 绘图 / AI图像
+504,Magic Studio,AI图像,https://magicstudio.com/zh/,用AI的魔力制作精美图片,AI / 绘图 / AI图像
+505,Magician,设计工具,https://magician.design/,一个由人工智能驱动的Figma的神奇设计工具,AI / 设计 / 设计工具
+506,MailChimp,效率工具,https://mailchimp.com/,将电子邮件转化为收入,AI / 效率 / 效率工具
+507,Make-A-Video,AI影音编辑,https://makeavideo.studio/,根据文字提示生成高质量视频,AI / 影音 / AI影音编辑
+508,Mapify,AI办公,https://mapify.so/cn/,AI思维导图总结工具,AI / 办公 / 工具
+509,MarsX,AI编程,https://marsx.dev/,改变软件开发的游戏规则,AI / 编程 / 工具
+510,MaxClaw,智能体,https://agent.minimaxi.com/max-claw,基于MiniMax OpenClaw 技术驱动,AI / 智能体 / 工具
+511,Maze Guru,AI图像,https://maze.guru/,一个由 AI 驱动的 AI 绘画生成平台,AI / 绘图 / AI图像
+512,Media.io,AI影音编辑,https://www.media.io/,轻松编辑视频,AI / 影音 / AI影音编辑
+513,Mem.ai,效率工具,https://mem.ai/,让 AI 组织您团队的工作,AI / 效率 / 效率工具
+514,Memo,AI影音编辑,https://memo.ac/,免费的AI语音转文字工具,AI / 影音 / AI影音编辑
+515,Merlin,AI办公,https://www.getmerlin.in/zh-CN,用于研究，创建和总结,AI / 办公 / 工具
+516,Meta AI,AI工具,https://ai.facebook.com/,专注于生成式人工智能,AI / 热门 / AI工具
+517,Microsoft Designer,设计工具,https://designer.microsoft.com/,瞬间完成令人惊叹的设计,AI / 设计 / 设计工具
+518,MindShow,AI办公,https://www.mindshow.fun/,自动生成演示,AI / 办公 / 工具
+519,Monica,AI办公,https://monica.im/,ChatGPT驱动的人工智能助手,AI / 办公 / 工具
+520,Moonbeam,AI写作,https://www.gomoonbeam.com/,是一个长篇写作的AI助手,AI / 写作 / 工具
+521,Move AI,AI3D,https://www.move.ai/,让任何人在任何地方都能轻松捕捉和创建 3D 动画,AI / 3D / 工具
+522,MunchAI,AI影音编辑,https://www.getmunch.com/,自动将长视频转换为数据驱动的短片，用于社交媒体,AI / 影音 / AI影音编辑
+523,Napkin,AI办公,https://www.napkin.ai/,可将文字转化为视觉效果,AI / 办公 / 工具
+524,NewfaceAI,AI影音编辑,https://newface.ai/,一键复刻爆款带货视频,AI / 影音 / AI影音编辑
+525,NightCafe Creator,AI图像,https://creator.nightcafe.studio/,AI艺术生成器,AI / 绘图 / AI图像
+526,Noty,AI办公,https://noty.ai/,人工智能转录、总结和跟踪任务,AI / 办公 / 工具
+527,Noya,设计工具,https://www.noya.io/,设计和开发工具 人工智能时代,AI / 设计 / 设计工具
+528,Oasis,AI训练模型,https://oasis-model.github.io/,可接收用户键盘输入并生成实时游戏,AI / 模型 / AI训练模型
+529,Official Microsoft Blog,AI办公,https://blogs.microsoft.com/,查看工具详情,AI / 办公 / 工具
+530,Omp,AI编程,https://omp.sh/,一个功能齐全的 Agent 框架，采用原生 Rust 内核,AI / 编程 / 工具
+531,OneStory,AI影音编辑,https://onestory.art/dashboard,专业的AI故事生成助手,AI / 影音 / AI影音编辑
+532,Onlook,设计工具,https://onlook.com/,开源的视觉编辑工具,AI / 设计 / 设计工具
+533,OptimizerAI,AI影音编辑,https://www.optimizerai.xyz/,AI声音效果生成工具,AI / 影音 / AI影音编辑
+534,Opus Clip,AI影音编辑,https://www.opus.pro/not-available,视频编辑,AI / 影音 / AI影音编辑
+535,Orchard,AI写作,https://www.orchard.ink/,是一个文本编辑器，可以帮助作家构思、迭代和创新,AI / 写作 / 工具
+536,PDF AI,AI办公,https://pdf.ai/,与任何 PDF 文档聊天,AI / 办公 / 工具
+537,PLUG AI,设计工具,https://hp.package-ai.jp/,辅助包装设计,AI / 设计 / 设计工具
+538,PMAI,AI办公,https://www.pm-ai.cn/,产品经理的AI助手,AI / 办公 / 工具
+539,PPT.AI,AI办公,https://ppt.ai/,一键智能生成 PPT,AI / 办公 / 工具
+540,Palette,设计工具,https://palette.tone-row.com/,根据提示生成自定义顺风调色板,AI / 设计 / 设计工具
+541,Papers with Code,数据文档,https://huggingface.co/papers/trending,将 AI 论文、数据集、模型和 Benchmark 关联起来，适合追踪最新 AI,AI / 资讯 / 数据文档
+542,Paterpal,AI写作,https://www.editage.cn/paperpal,AI英文论文润色与写作免费平台,AI / 写作 / 工具
+543,Pebblely,设计工具,https://pebblely.com/,用AI在几秒钟内创建漂亮的产品照片,AI / 设计 / 设计工具
+544,PhotoGrid,AI图像,https://www.photogrid.app/,AI图片编辑器,AI / 绘图 / AI图像
+545,Pi Agent,智能体,https://pi.dev/,轻量级、可扩展的个人 AI Agent 开发框架。,AI / 智能体 / 工具
+546,PicTech,AI图像,https://www.pictech.cc/,免费在线图片翻译工具,AI / 绘图 / AI图像
+547,PicWish,AI图像,https://picwish.com/,一个多功能的图像创意平台,AI / 绘图 / AI图像
+548,Pictographic,设计工具,https://www.pictographic.io/,AI插图资源库和生成平台,AI / 设计 / 设计工具
+549,Pikzels,AI影音编辑,https://www.pikzels.com/,视频生成,AI / 影音 / AI影音编辑
+550,Pixso,设计工具,https://pixso.cn/,UI 设计工具，支持在线实时协作,AI / 设计 / 设计工具
+551,Plask,AI3D,https://plask.ai/,用于游戏原型的人工智能动作捕捉,AI / 3D / 工具
+552,Plasmo,AI3D,https://www.plasmo.ai/,绘制草图以创建 3D 产品,AI / 3D / 工具
+553,Playground,AI图像,https://playgroundai.com/,AI绘画网站,AI / 绘图 / AI图像
+554,Point-E,AI3D,https://openai.com/research/point-e,用于根据复杂提示生成三维点云的系统,AI / 3D / 工具
+555,Poised,效率工具,https://www.poised.com/,是一个 AI 支持的沟通教练，通过观察用户在线上会议中的表现，为用户提供个性化的,AI / 效率 / 效率工具
+556,Pokecut,AI图像,https://www.pokecut.com/,AI智能图片编辑器，人工智能免费精准处理图像,AI / 绘图 / AI图像
+557,Poly,AI3D,https://withpoly.com/,下一代智能云存储,AI / 3D / 工具
+558,Ponzu,AI3D,https://www.ponzu.gg/,用人工智能生成的纹理为 3D 资产调色,AI / 3D / 工具
+559,PowerpresentAI,AI办公,https://powerpresent.ai/,AI创建精美的演示稿,AI / 办公 / 工具
+560,Presentations.AI,AI办公,https://presentations.ai/,瞬间获得演讲超能力,AI / 办公 / 工具
+561,Prezi,效率工具,https://prezi.com/,演示文稿软件,AI / 效率 / 效率工具
+562,ProcessOn,AI办公,https://www.processon.com/,免费在线作图，实时协作，支持流程图、思维导图、原型图、UML、网络拓扑图、组织结,AI / 办公 / 工具
+563,Profile Pic Maker,AI图像,https://pfpmaker.com/,一个在线的头像制作网站,AI / 绘图 / AI图像
+564,Programming,AI编程,https://www.programming-helper.com/,借助人工智能加快代码编写,AI / 编程 / 工具
+565,Prolific,效率工具,https://www.prolific.com/,在 2 小时内提供高质量的人工数据集,AI / 效率 / 效率工具
+566,Prompts.Chat,效率工具,https://prompts.chat/,是一个为ChatGPT提供提示的平台，用户可以在这里找到各种各样的提示，也可以提,AI / 提示词 / 效率工具
+567,QoderWork,智能体,https://qwenwork.cn/,桌面级 AI Agent，内置各种 skills,AI / 智能体 / 工具
+568,RESEMBLE AI,AI影音编辑,https://www.resemble.ai/,AI声音克隆和配音工具,AI / 影音 / AI影音编辑
+569,Raycast,AI办公,https://www.raycast.com/pro,人工智能、云同步和自定义主题,AI / 办公 / 工具
+570,Readwise Reader,AI写作,https://readwise.io/read?ref=ness_labs,"第一款为实力派读者打造的 ""稍后阅读 ""应用程序",AI / 写作 / 工具
+571,Refraction,AI编程,https://refraction.dev/,“利用人工智能学习、改进和生成代码,AI / 编程 / 工具
+572,Relight,AI图像,https://clipdrop.co/relight,AI图像打光工具,AI / 绘图 / AI图像
+573,Remini,AI图像,https://remini.ai/,人工智能的照片和视频修复增强平台,AI / 绘图 / AI图像
+574,Remusic,AI影音编辑,https://remusic.ai/cn,免费的AI音乐、歌曲创作工具,AI / 影音 / AI影音编辑
+575,RestorePhotos,AI图像,https://www.restorephotos.io/,脸部照片修复器,AI / 绘图 / AI图像
+576,Resume Worded,效率工具,https://resumeworded.com/index.php,是一个在线简历改进工具,AI / 效率 / 效率工具
+577,Rokoko,AI3D,https://www.rokoko.com/,直观且经济实惠的角色动画动作捕捉工具,AI / 3D / 工具
+578,Rossum,AI办公,https://rossum.ai/,人工智能文档处理技术,AI / 办公 / 工具
+579,Rows,AI办公,https://rows.com/,在线表格处理工具,AI / 办公 / 工具
+580,Rytr,AI写作,https://rytr.me/,写作助手,AI / 写作 / 工具
+581,SEO AI,AI写作,https://seo.ai/,在更短的时间内创建更多高质量的SEO内容，并确保其性能,AI / 写作 / 工具
+582,SPline AI,AI3D,https://spline.design/ai,AI生成3D物体、动画、材质,AI / 3D / 工具
+583,Safurai,AI编程,https://www.safurai.com/,是一个基于人工智能的IDE扩展，旨在帮助开发人员进行编码、调试和重构,AI / 编程 / 工具
+584,Scale,AI训练模型,https://scale.com/,加快人工智能应用的发展,AI / 模型 / AI训练模型
+585,Scribble Diffusion,AI图像,https://scribblediffusion.com/,使用AI将你的草图变成一个精致的图像,AI / 绘图 / AI图像
+586,Semantic Scholar,效率工具,https://www.semanticscholar.org/,人工智能驱动的研究工具,AI / 效率 / 效率工具
+587,Shap-E,AI3D,https://lablab.ai/tech/openai/shap-e,可直接生成隐式函数的参数,AI / 3D / 工具
+588,Sheet+,AI办公,https://sheetplus.ai/,是一个数据分析和可视化平台,AI / 办公 / 工具
+589,SheetGod,AI办公,https://www.boloforms.com/sheetgod/,能在几秒钟内将英语转化为 Excel 公式的人工智能工具,AI / 办公 / 工具
+590,Shrink media,AI图像,https://www.shrink.media/zh,通过巧妙的压缩和降维来减小图像的文件大小，并免费下载压缩后的图像,AI / 绘图 / AI图像
+591,Shutterstock,AI图像,https://www.shutterstock.com/zh/,素材平台，超4亿张高质量图片，涵盖摄影图、矢量图、插图等,AI / 绘图 / AI图像
+592,Skybox AI,AI图像,https://skybox.blockadelabs.com/,360°全景图片,AI / 绘图 / AI图像
+593,Slides AI,AI办公,https://www.slidesai.io/zh,使用AI创建演示文稿,AI / 办公 / 工具
+594,Sloyd,AI3D,https://www.sloyd.ai/,AI 3D 模型生成器,AI / 3D / 工具
+595,Snap Edit,AI图像,https://snapedit.app/,照片编辑轻松完成,AI / 绘图 / AI图像
+596,Solo,AI编程,https://soloist.ai/,零编程无代码AI网站建设工具,AI / 编程 / 工具
+597,Sonauto,AI影音编辑,https://sonauto.ai/,AI音乐生成和歌曲创作工具,AI / 影音 / AI影音编辑
+598,Songtell,AI影音编辑,https://songtell.com/,第一个人工智能生成的歌曲含义库,AI / 影音 / AI影音编辑
+599,Soundraw,AI影音编辑,https://soundraw.io/,全新的AI音乐平台,AI / 影音 / AI影音编辑
+600,Speedchify,AI影音编辑,https://speechify.com/zh-hans/,文字转语音朗读,AI / 影音 / AI影音编辑
+601,Stability AI,AI图像,https://stability.ai/,根据你输入的文字描述，生成相应的图片,AI / 绘图 / AI图像
+602,Stable Audio,AI影音编辑,https://www.stableaudio.com/,AI最新推出的音乐生成工具,AI / 影音 / AI影音编辑
+603,Stable Diffusion Online,AI图像,https://stablediffusionweb.com/,能够在任何文本输入的情况下生成照片般逼真的图像,AI / 绘图 / AI图像
+604,Stable Video,AI影音编辑,https://www.stablevideo.com/login,AI视频生成工具,AI / 影音 / AI影音编辑
+605,StarryAI,AI图像,https://starryai.com/,AI艺术生成器应用程序,AI / 绘图 / AI图像
+606,Stylar,设计工具,https://www.dzine.ai/,一站式AI图像编辑和设计工具,AI / 设计 / 设计工具
+607,Sudowrite,AI写作,https://www.sudowrite.com/,神奇的写作AI打破作家的障碍,AI / 写作 / 工具
+608,SuperAI,AI办公,https://super.ai/,处理 100%的复杂文件,AI / 办公 / 工具
+609,Superflow,设计工具,https://usesuperflow.com/,创意资产审查；协作工具,AI / 设计 / 设计工具
+610,Supernormal,AI写作,https://supernormal.com/,更快地编写会议笔记,AI / 写作 / 工具
+611,Supertone,AI影音编辑,https://supertone.ai/,使用AI创作音乐、声音和其他声音,AI / 影音 / AI影音编辑
+612,Supertone Shift,AI影音编辑,https://product.supertone.ai/shift,AI驱动的实时语音变换软件,AI / 影音 / AI影音编辑
+613,TLDR this,效率工具,https://tldrthis.com/,是一个免费的在线文本摘要工具,AI / 效率 / 效率工具
+614,TME Studio,AI影音编辑,https://y.qq.com/tme_studio/index.html#/,支持音乐分离、MIR计算、辅助写词、智能谱曲,AI / 影音 / AI影音编辑
+615,Tabby,AI编程,https://tabby.tabbyml.com/,开源、自主托管的人工智能编码助手,AI / 编程 / 工具
+616,Tabnine,AI编程,https://www.tricentis.com/,Tabnine：AI 代码助手，现已并入 Tricentis（原 tabnine.com 重定向至 tricentis.com）,AI / 编程 / 工具
+617,Taskade,AI办公,https://www.taskade.com/,AI大纲和思维导图生成,AI / 办公 / 工具
+618,Tavus,AI影音编辑,https://www.tavus.io/,AI视频生成平台,AI / 影音 / AI影音编辑
+619,Tensor Art,AI图像,https://www.tensor-art.com/,是一个基于人工智能的图像生成平台,AI / 绘图 / AI图像
+620,TextToSpeech,AI影音编辑,https://texttospeech.im/zh-CN,免费的AI文字转语音工具,AI / 影音 / AI影音编辑
+621,Texta,AI写作,https://texta.ai/,为你的博客获得高质量的SEO优化和吸引人的内容,AI / 写作 / 工具
+622,The Batch,数据文档,https://www.deeplearning.ai/,DeepLearning.AI 的 AI 新闻周刊，覆盖模型、研究、产品和行业动,AI / 资讯 / 数据文档
+623,This Beach Does Not Exist,AI图像,https://thisbeachdoesnotexist.com/,基于人工智能的合成海滩发生器,AI / 绘图 / AI图像
+624,Timely,AI办公,https://timelyapp.com/,及时的时间跟踪软件,AI / 办公 / 工具
+625,Todoist,效率工具,https://todoist.com/zh-CN,管理您的工作和生活,AI / 效率 / 效率工具
+626,Topaz video AI,AI影音编辑,https://www.topazlabs.com/topaz-video-ai,"是一款人工智能视频无损放大软件,",AI / 影音 / AI影音编辑
+627,TreeMind树图,AI办公,https://shutu.cn/,在线AI思维导图软件,AI / 办公 / 工具
+628,Tripo,AI图像,https://www.tripo3d.com/,2D 转 3D 模型工具,AI / 绘图 / AI图像
+629,Type,AI写作,https://type.ai/,由人工智能驱动的文件编辑器,AI / 写作 / 工具
+630,Uberduck,AI影音编辑,https://uberduck.ai/,开源语音AI社区,AI / 影音 / AI影音编辑
+631,Uizard,设计工具,https://uizard.io/autodesigner/,使用简单的文本来生成应用程序和网站的多屏幕模拟图,AI / 设计 / 设计工具
+632,Undress AI,AI图像,https://www.undress.app/,"利用深度学习技术,能够在几秒钟内从任何照片中去除衣物",AI / 绘图 / AI图像
+633,Unscreen,AI影音编辑,https://www.unscreen.com/,移除视频背景,AI / 影音 / AI影音编辑
+634,Upscale.media,AI图像,https://www.upscale.media/zh,改变图片的分辨率,AI / 绘图 / AI图像
+635,Verw,AI影音编辑,https://vrew.voyagerx.com/zh-TW/,用AI语音识别自动上字幕,AI / 影音 / AI影音编辑
+636,VicDoc,AI办公,https://www.visdoc.cn/,AI文生图表工具,AI / 办公 / 工具
+637,Vidnoz,AI影音编辑,https://www.vidnoz.com/,视频制作工具,AI / 影音 / AI影音编辑
+638,Viggle,AI影音编辑,https://viggle.ai/,AI生成可控的角色动态视频的工具,AI / 影音 / AI影音编辑
+639,Visual Studio IntelliCode,AI编程,https://visualstudio.microsoft.com/zh-hans/services/intellicode/,自信地编写代码,AI / 编程 / 工具
+640,Viva,AI影音编辑,https://vivago.ai/home,免费的AI视频生成和图像创作平台,AI / 影音 / AI影音编辑
+641,Vizard,AI影音编辑,https://vizard.ai/,用人工智能魔力把长视频变成病毒式短片,AI / 影音 / AI影音编辑
+642,Vmake AI,AI图像,https://vmake.ai/,在线图像和视频编辑平台,AI / 绘图 / AI图像
+643,VocalRemover,AI影音编辑,https://vocalremover.org/,使用强大的人工智能算法将歌曲中的声音与音乐分离,AI / 影音 / AI影音编辑
+644,VoiceMarker,AI影音编辑,https://voicemaker.in/,AI文本到语音生成工具,AI / 影音 / AI影音编辑
+645,Voicemod,AI影音编辑,https://www.voicemod.net/zh/,免费即时变声器,AI / 影音 / AI影音编辑
+646,Voicenotes,AI影音编辑,https://voicenotes.com/,AI驱动的语音笔记工具,AI / 影音 / AI影音编辑
+647,Void,AI编程,https://voideditor.com/,AI 代码编辑器， Cursor 的开源替代方案,AI / 编程 / 工具
+648,Vozo,AI影音编辑,https://www.vozo.ai/,多功能AI视频编辑工具,AI / 影音 / AI影音编辑
+649,WPS AI,AI办公,https://ai.wps.cn/,AI办公助手,AI / 办公 / 工具
+650,Watermark Remover,AI图像,https://www.watermarkremover.io/zh,从图像中删除水印,AI / 绘图 / AI图像
+651,Wegic,设计工具,https://wegic.ai/zh-cn,AI网页设计和建站开发工具,AI / 设计 / 设计工具
+652,What The Diff,AI编程,https://whatthediff.ai/,由人工智能驱动的代码审查助手,AI / 编程 / 工具
+653,Whimsical,AI办公,https://whimsical.com/ai-mind-maps,AI思维导图工具,AI / 办公 / 工具
+654,Wondercraft,AI影音编辑,https://www.wondercraft.ai/,AI音频内容生成工具,AI / 影音 / AI影音编辑
+655,WordAi,AI办公,https://wordai.com/,人工智能文本改写器,AI / 办公 / 工具
+656,Wordtune,AI写作,https://www.wordtune.com/,你的个人写作助理,AI / 写作 / 工具
+657,WorkBuddy,智能体,https://cloud.tencent.com/act/cps/redirect?redirect=6871&cps_key=4537fb0f9e70f157220dafdec0f9c750&from=console,腾讯推出 AI 办公助手,AI / 智能体 / 工具
+658,Writer,AI写作,https://writer.com/,使用Writer的人工智能写作平台大规模解锁品牌内容,AI / 写作 / 工具
+659,Writerly,AI写作,https://writerly.ai/,在几秒钟内产生超相关的、SEO优化的内容。,AI / 写作 / 工具
+660,Writewise,AI写作,https://www.ximalaya.com/gatekeeper/write-wise-web,小说创作工具,AI / 写作 / 工具
+661,X-Design,AI图像,https://www.x-design.com/,人工智能图片编辑器,AI / 绘图 / AI图像
+662,Xmind AI,AI办公,https://xmind.ai/,一款功能齐全、基于云的思维导图和头脑风暴软件,AI / 办公 / 工具
+663,YesChat AI,AI工具,https://www.yeschat.ai,高级的AI对话系统,AI / 对话 / AI工具
+664,Yodayo,AI图像,http://yodayo.com/,是一款智能AI绘画工具,AI / 绘图 / AI图像
+665,Zaple,AI办公,https://zaple.ai/,AI 语音客服平台，用 AI 语音机器人 7×24 小时接听，自动回答,AI / 办公 / 工具
+666,ZeroGPT,AI工具,https://www.zerogpt.com/,AI 内容检测器，用于识别文本是否由人工智能生成。,AI / 热门 / AI工具
+667,Zion,AI编程,https://www.functorz.com/,零代码开发平台,AI / 编程 / 工具
+668,Zoom,AI办公,https://www.zoom.com/zh-cn/products/collaboration-tools/,通过 AI 优先工作平台完成更多工作,AI / 办公 / 工具
+669,ajelix,AI办公,https://ajelix.com/,人工智能 Excel 工具和商业智能,AI / 办公 / 工具
+670,auxi,AI办公,https://www.auxi.ai/,更快地制作幻灯片,AI / 办公 / 工具
+671,beautiful.ai,AI办公,https://www.beautiful.ai/presentation-maker,第一个具有人工智能设计的演示文稿制作器,AI / 办公 / 工具
+672,boardmix,AI办公,https://boardmix.cn/ai-whiteboard/,在一个实时协作的智慧白板上，一键生成PPT、用AI协助创作思维导图、AI绘画、A,AI / 办公 / 工具
+673,brancher.ai,AI编程,https://www.brancher.ai/,是一个无代码平台，它可以让你仅用很短的时间通过连接 AI 模型来创建 AI 驱动,AI / 编程 / 工具
+674,copysmith,AI写作,https://copysmith.ai/,为企业和电子商务提供人工智能内容创作,AI / 写作 / 工具
+675,fotor,AI图像,https://www.fotor.com/features/ai-image-generator/,AI图像生成器,AI / 绘图 / AI图像
+676,freepik,AI图像,https://www.freepik.com/,免费矢量图、图片和PSD下载,AI / 绘图 / AI图像
+677,glif,AI办公,https://glif.app/glifs,是一款有趣的人工智能应用程序,AI / 办公 / 工具
+678,iColoring AI,AI图像,https://icoloring.ai/,是一款免费的在线 AI 填色页生成器,AI / 绘图 / AI图像
+679,iTerms,AI办公,https://ai.iterms.com/chat,法大大旗下 AI 法律顾问,AI / 办公 / 工具
+680,illostrationAI,设计工具,https://www.illostration.com/,创建人工智能生成的插图，以秒为单位,AI / 设计 / 设计工具
+681,ima copilot,AI工具,https://ima.qq.com/,腾讯智能工作台,AI / 热门 / AI工具
+682,imgcook,AI编程,https://www.imgcook.com/,设计稿智能生成代码,AI / 编程 / 工具
+683,jpgHD,AI图像,https://jpghd.com/zh,支持老照片修复、老照片上色和魔法动态照片,AI / 绘图 / AI图像
+684,pika.art,AI影音编辑,https://www.pika.art/,一个将创意转化为AI视频的平台,AI / 影音 / AI影音编辑
+685,pollinations,AI影音编辑,https://pollinations.ai/,您的引擎 个性化的媒体,AI / 影音 / AI影音编辑
+686,polyAI,AI影音编辑,https://poly.ai/,语音助手，企业智能客服语音服务,AI / 影音 / AI影音编辑
+687,tiledesk,效率工具,https://tiledesk.com/chatbot-design-studio/,聊天机器人设计工作室,AI / 效率 / 效率工具
+688,vika维格云,AI办公,https://vika.cn/,一键训练AI的多维表格,AI / 办公 / 工具
+689,z.ai,AI工具,https://chat.z.ai/,免费聊天的智能工具,AI / 对话 / AI工具
+690,一帧秒创,AI影音编辑,https://aigc.yizhentv.com/,智能视频，绘画、文案创作平台,AI / 影音 / AI影音编辑
+691,一览运营宝,AI图像,https://yyb.yilantv.com/,AI编辑，AI绘图,AI / 绘图 / AI图像
+692,一键抠图,AI图像,https://www.yijiankoutu.com/,支持抠图换背景,AI / 绘图 / AI图像
+693,万兴播爆,AI影音编辑,https://virbo.wondershare.cn/,万兴科技推出的AI数字人口播视频营销工具,AI / 影音 / AI影音编辑
+694,万兴智演,AI办公,https://zhiyan.wondershare.cn/,演示神器,AI / 办公 / 工具
+695,万知,AI办公,https://www.wanzhi.com/,问答、阅读、创作的一站式AI工作平台,AI / 办公 / 工具
+696,书生,AI工具,https://intern-ai.org.cn/home,书生通用大模型体系,AI / 对话 / AI工具
+697,亿图脑图,AI办公,https://www.edrawsoft.cn/mindmaster/,基于云的跨短思维导图软件,AI / 办公 / 工具
+698,佐糖,AI图像,https://picwish.cn/,丰富的图像处理工具,AI / 绘图 / AI图像
+699,像素蛋糕,AI图像,https://www.pixcakeai.com/,简单易用AI图像精修工具,AI / 绘图 / AI图像
+700,刺鸟配音,AI影音编辑,https://www.icnpy.com/,专业的AI配音工具,AI / 影音 / AI影音编辑
+701,剪映,AI影音编辑,https://www.capcut.cn/,全能易用的桌面端剪辑软件,AI / 影音 / AI影音编辑
+702,剪映-小云雀,AI影音编辑,https://xyq.jianying.com/?utm_medium=paidads&utm_source=aitools&utm_campaign=hw_xyq_runoob,字节自研 Seedance 2.0 视频模型 + Seedream 5.0 图像,AI / 影音 / AI影音编辑
+703,匠紫,设计工具,https://jiangziai.com/,一站式AI设计工具,AI / 设计 / 设计工具
+704,千图网,设计工具,https://www.58pic.com/,2亿图库，2100万素材免费下载,AI / 设计 / 设计工具
+705,印象AI,AI办公,https://www.yinxiang.com/about/yxai-yxbj/,会创作的第二大脑,AI / 办公 / 工具
+706,即时AI,设计工具,https://js.design/AI-gallery,将创意一键变成创作,AI / 设计 / 设计工具
+707,司马阅,AI办公,https://smartread.cc/,国产领先的AI文档分析产品,AI / 办公 / 工具
+708,吐司AI,AI图像,https://tusiart.com/,AI绘画模型社区和生图平台,AI / 绘图 / AI图像
+709,听脑AI,AI影音编辑,https://itingnao.com/,会议语音转文字,AI / 影音 / AI影音编辑
+710,墨刀AI,设计工具,https://modao.cc/,具有生成原型页面、原型基础组件，AI文字智能填充等,AI / 设计 / 设计工具
+711,大饼AI变声,AI影音编辑,https://dubbing.tech/,免费专业的AI变声软件,AI / 影音 / AI影音编辑
+712,天谱乐,AI影音编辑,https://tianpuyue.cn/,多模态音乐生成大模型,AI / 影音 / AI影音编辑
+713,奇妙元,AI影音编辑,https://weta365.com/conduct,AI数字人视频生成平台,AI / 影音 / AI影音编辑
+714,奇妙问,AI办公,https://aiask365.com/,AI交互式数字员工生成平台,AI / 办公 / 工具
+715,如果相机,AI图像,https://ifshot.com/,快速生成AI写真照片,AI / 绘图 / AI图像
+716,妙办画板,AI办公,https://imiaoban.com/work/AIht,妙办工作台,AI / 办公 / 工具
+717,寻光,AI影音编辑,https://xunguang.com/,全流程AI视频创作平台,AI / 影音 / AI影音编辑
+718,小画桌,AI办公,https://www.xiaohuazhuo.com/,免费在线协作白板,AI / 办公 / 工具
+719,巨日禄,AI影音编辑,https://ai.jurilu.com/#/home,一站式AI动漫视频创作平台,AI / 影音 / AI影音编辑
+720,希沃白板,AI办公,https://easinote.seewo.com/,专为互动教学设计的AI课件生成器,AI / 办公 / 工具
+721,影刀,AI办公,https://www.yingdao.com/ai-power/,帮助企业将AI用起来,AI / 办公 / 工具
+722,快剪辑,AI影音编辑,https://www.kuaijianji.com/,强大的在线视频剪辑工具,AI / 影音 / AI影音编辑
+723,悟空,智能体,https://www.dingtalk.com/wukong,让每个人都拥有一支 AI 团队,AI / 智能体 / 工具
+724,悟空图像PhotoSir,AI图像,https://www.photosir.com/,专业图像处理,AI / 绘图 / AI图像
+725,悦音配音,AI影音编辑,https://yueyin.zhipianbang.com/,AI智能在线配音语音合成,AI / 影音 / AI影音编辑
+726,提示工程指南,效率工具,https://www.promptingguide.ai/zh,关注提示词开发和优化,AI / 提示词 / 效率工具
+727,文心一格,AI图像,https://yige.baidu.com/creation,百度 AI 产品，创意和艺术辅助产品,AI / 绘图 / AI图像
+728,文心快码,AI编程,https://comate.baidu.com/zh,智能代码助手,AI / 编程 / 工具
+729,新必应,AI工具,https://cn.bing.com/,智能浏览器助手,AI / 对话 / AI工具
+730,无界AI,AI图像,https://www.wujieai.com/,人人都是艺术家,AI / 绘图 / AI图像
+731,无限画,AI图像,https://588ku.com/ai/wuxianhua/Home,智能图像设计,AI / 绘图 / AI图像
+732,昇思MindSpore,AI影音编辑,https://www.mindspore.cn/,全场景人工智能,AI / 影音 / AI影音编辑
+733,星火文档问答,AI办公,https://chatdoc.xfyun.cn/,讯飞星火知识库文档问答,AI / 办公 / 工具
+734,星火科研助手,AI办公,https://paperlogin.iflytek.com/uap-server/login,可靠的科技文献服务平台,AI / 办公 / 工具
+735,智绘设计,设计工具,https://taishan.qq.com/brand/,腾讯推出的智能设计平台,AI / 设计 / 设计工具
+736,有道AI,AI办公,https://ai.youdao.com,有道智云AI开放平台,AI / 办公 / 工具
+737,有道速读,AI办公,https://read.youdao.com/,论文阅读软件,AI / 办公 / 工具
+738,标小智LOGO神器,AI图像,https://www.logosc.cn/,是一款智能LOGO在线设计生成器,AI / 绘图 / AI图像
+739,比格设计,AI办公,https://www.bigesj.com,免费在线海报模板编辑器，有10万+正版模板素材,AI / 办公 / 工具
+740,海绵音乐,AI影音编辑,https://www.haimian.com/,免费AI音乐创作和发现平台,AI / 影音 / AI影音编辑
+741,清影,AI影音编辑,https://chatglm.cn/video,由智谱出品，支持文生、图生、音效生成,AI / 影音 / AI影音编辑
+742,清言PPT,AI办公,https://chatglm.cn/main/gdetail/670e3c3e119b48fe5a851149?lang=zh,PPT生成智能体,AI / 办公 / 工具
+743,火山方舟,AI训练模型,https://www.volcengine.com/activity/ai618?utm_campaign=hw&utm_content=hw&utm_medium=devrel_tool_web&utm_source=OWO&utm_term=runoob,一站式大模型服务平台,AI / 模型 / AI训练模型
+744,灵感PPT,AI办公,https://www.lgppt.cn/,一键生成PPT,AI / 办公 / 工具
+745,熊猫办公,AI办公,https://www.tukuppt.com/,PPT模板，创意设计素材，高效办公,AI / 办公 / 工具
+746,爱设计,设计工具,https://www.isheji.com/,活动海报，公众号配图，朋友圈封面等图片,AI / 设计 / 设计工具
+747,爱设计 PPT,设计工具,https://ppt.isheji.com/,AI 快速生成高质量 PPT,AI / 设计 / 设计工具
+748,琅琅配音,AI影音编辑,https://lang123.top/,智能文本转语音工具,AI / 影音 / AI影音编辑
+749,生成一人脸头像,AI图像,https://www.thispersondoesnotexist.com/,每次刷新页面，都会展示一张人像照片,AI / 绘图 / AI图像
+750,百小应,AI工具,https://ying.baichuan-ai.com/chat,懂搜索的AI助手,AI / 对话 / AI工具
+751,百度AI,AI工具,https://chat.baidu.com/,搜索 AI 伙伴,AI / 对话 / AI工具
+752,百度AI文库,AI办公,https://wenku.baidu.com/ndlaunch/browse/chat,百度文库智能助手,AI / 办公 / 工具
+753,百度智能云一念,AI办公,https://yinian.cloud.baidu.com/creativity/main/workbench,智能创作平台,AI / 办公 / 工具
+754,百度秒哒,智能体,https://www.miaoda.cn/?invitecode=user-93thly701s00,一句话，做应用,AI / 智能体 / 工具
+755,百度飞桨,AI办公,https://www.paddlepaddle.org.cn/,源于产业实践的开源深度学习平台,AI / 办公 / 工具
+756,百智办公,AI编程,https://work.baizhi.cloud/,开源团队 AI 工作台，办公、编程、设计并输出成果，支持团队资源共享、管控及私有,AI / 编程 / 工具
+757,盘古大模型,AI训练模型,https://pangu.huaweicloud.com/,华为盘古大模型，重塑千行百业,AI / 模型 / AI训练模型
+758,知乎直答,AI工具,https://zhida.zhihu.com/,知乎的大语言模型,AI / 对话 / AI工具
+759,知我AI,AI办公,https://knowme.xiaoduoai.com/,AI个人知识库,AI / 办公 / 工具
+760,知犀AI,AI办公,https://www.swdt.com/,一键智能生成脑图,AI / 办公 / 工具
+761,硅基流动,AI编程,https://cloud.siliconflow.cn/i/94fnTPKs,大模型 API 服务商，主打开箱即用,AI / 编程 / 工具
+762,神笔马良,AI影音编辑,https://shenbi.maoyan.com/,AI影视创作生成工具,AI / 影音 / AI影音编辑
+763,秒出PPT,AI办公,https://10sppt.com/pptx/,一键生成PPT,AI / 办公 / 工具
+764,秘塔写作猫,AI写作,https://www.xiezuocat.com/,集AI写作、多人协作、文本校对、改写润色、自动配图等功能为一体,AI / 写作 / 工具
+765,稿定PPT,AI办公,https://www.gaoding.com/contents,PPT模板资源库,AI / 办公 / 工具
+766,稿定抠图,AI图像,https://www.gaoding.com/koutu,"稿定抠图是一款AI人工智能在线自动抠图工具,3秒一键抠图",AI / 绘图 / AI图像
+767,笔格AIPPT,AI办公,https://bigppt.cn/,一句话生成PPT,AI / 办公 / 工具
+768,简单AI,AI图像,https://ai.sohu.com/pc/home,智能图片生成平台,AI / 绘图 / AI图像
+769,简单设计,设计工具,https://jiandan.link/,免费在线设计，图片处理工具,AI / 设计 / 设计工具
+770,绘影字幕,AI影音编辑,https://huiyingzimu.com/,一键智能在线自动为视频加字幕,AI / 影音 / AI影音编辑
+771,网易云音乐 X Studio,AI影音编辑,https://xstudio.music.163.com/,可生成专业歌手水准的AI演唱干声,AI / 影音 / AI影音编辑
+772,美图云修,AI图像,https://yunxiu.meitu.com/home,批量对商业人像摄影图片进行一键精修,AI / 绘图 / AI图像
+773,美图设计室LivePPT,AI办公,https://www.designkit.com/ppt/,一句话，AI高质量生成PPT,AI / 办公 / 工具
+774,羚珑,设计工具,https://ling.jd.com/,京东的商品图智能设计工具,AI / 设计 / 设计工具
+775,职徒简历,AI办公,https://www.52cv.com/,简历制作神器,AI / 办公 / 工具
+776,腾讯云AI代码助手,AI编程,https://cloud.tencent.com/product/acc,代码只能诊断、补全,AI / 编程 / 工具
+777,腾讯会议AI小助手,AI办公,https://meeting.tencent.com/ai,一站式会议智能助手,AI / 办公 / 工具
+778,腾讯文档,AI办公,https://docs.qq.com/,支持多人在线编辑Word、Excel和PPT文档,AI / 办公 / 工具
+779,腾讯混元,AI训练模型,https://hunyuan.tencent.com/,腾讯研发的大语言模型，具备强大的中文创作能力,AI / 模型 / AI训练模型
+780,芦笋AI题词器,AI影音编辑,https://tcq.lusun.com/,支持AI写稿、隐形提词效果、支持智能跟读,AI / 影音 / AI影音编辑
+781,蓝藻AI,AI影音编辑,https://aigc.unisound.com/,AI配音和生意克隆平台,AI / 影音 / AI影音编辑
+782,蚂上有创意,设计工具,https://idesign.alipay.com/,支付宝推出的AI设计工具,AI / 设计 / 设计工具
+783,蚂蚁阿福,AI工具,https://chat.antafu.com/,你的 AI 医生朋友,AI / 对话 / AI工具
+784,讯飞会议,AI办公,https://meeting.iflyrec.com/,AI高清视频会议系统,AI / 办公 / 工具
+785,讯飞写作,AI写作,https://huixie.iflyrec.com/,在线AI写作软件,AI / 写作 / 工具
+786,讯飞文书,AI写作,https://gw.iflydocs.com/,轻松写作,AI / 写作 / 工具
+787,讯飞星火,AI工具,https://xinghuo.xfyun.cn/,科大讯飞推出的新一代认知智能大模型,AI / 对话 / AI工具
+788,讯飞星辰,AI训练模型,https://training.xfyun.cn/modelSquare,科大讯飞推出的AI大模型定制训练平台,AI / 模型 / AI训练模型
+789,讯飞智作,AI影音编辑,https://peiyin.xunfei.cn/,AI文字转语音、语音合成、智能配音、AI虚拟主播等,AI / 影音 / AI影音编辑
+790,讯飞智文,AI办公,https://zhiwen.xfyun.cn/,智能文档AI助理,AI / 办公 / 工具
+791,讯飞智检,AI写作,https://zj.xfyun.cn/,AI智能文本纠错,AI / 写作 / 工具
+792,讯飞绘镜,AI影音编辑,https://typemovie.art/#/dashboard,AI短视频创作平台,AI / 影音 / AI影音编辑
+793,豆绘AI,设计工具,https://www.douhuiai.com/,AI绘图设计平台,AI / 设计 / 设计工具
+794,轻竹办公,AI办公,https://www.qzoffice.com/,AI自动生成PPT、word,AI / 办公 / 工具
+795,通义晓蜜,AI办公,https://tongyi.aliyun.com/xiaomi,大模型赋能的企业智能服务解决方案,AI / 办公 / 工具
+796,通义智文,AI办公,https://tongyi.aliyun.com/zhiwen#/,AI阅读助手,AI / 办公 / 工具
+797,通义灵码,AI编程,https://click.aliyun.com/m/1000402708/,基于通义大模型，提供代码智能生成、研发智能问答能力,AI / 编程 / 工具
+798,通答AI,AI办公,https://www.tongdaai.com/index,智能数据分析工具,AI / 办公 / 工具
+799,酷家乐AI,设计工具,https://www.kujiale.cn/activities/AI-kujiale,功能强大的AI家居设计软件,AI / 设计 / 设计工具
+800,闪剪数字人,AI影音编辑,https://app.shanjian.tv/,是个 AI 数字人口播视频生成平台,AI / 影音 / AI影音编辑
+801,问小白,AI工具,https://www.wenxiaobai.com/?forceLogin=true&source=jyshare&ad_source=jyshare,问小白，带有 DeepSeek 满血版,AI / 对话 / AI工具
+802,阿里云百炼,AI编程,https://dashi.aliyun.com/activity/ydsbl?userCode=i5mn5r7m,轻松打造落地效果的 AI 应用,AI / 编程 / 工具
+803,靠谱AI,AI办公,https://www.kaopuai.com/,AI志愿规划师,AI / 办公 / 工具
+804,音剪,AI影音编辑,https://audioeditor.ximalaya.com/,一站式AI音频创作平台,AI / 影音 / AI影音编辑
+805,音疯,AI影音编辑,https://www.yinfeng.cn/home,AI音乐创作平台,AI / 影音 / AI影音编辑
+806,飞书妙记,AI办公,https://www.feishu.cn/product/minutes,智能会议纪要,AI / 办公 / 工具
+807,驭码 CodeRider,AI编程,https://coderider.gitlab.cn/,AI 编程与软件智能研发助手,AI / 编程 / 工具
+808,魔力工作室,设计工具,https://www.canva.cn/magic/,一站式AI 创作套件,AI / 设计 / 设计工具
+809,魔搭社区,AI训练模型,https://modelscope.cn/home,阿里达摩院，提供模型探索体验、推理、训练、部署和应用的一站式服务,AI / 模型 / AI训练模型
