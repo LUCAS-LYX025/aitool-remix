@@ -653,10 +653,10 @@ def test_docs_describe_static_capabilities_correctly():
     assert "场景配方" in design and "选型决策器" in design
 
 
-# Entries whose site publishes no reachable icon (blocked / dead domains).
-# Keep this list short and justified: every other card must ship a bundled icon
-# so no card falls back to the letter placeholder.
-ICON_GAPS = {"AI改图神器", "ClawSkills 技能策展站", "Ponzu"}
+# Entries whose site publishes no reachable icon (blocked / dead domains) get a
+# hand-drawn SVG mark in icons/ instead, so this list must stay empty: every card
+# ships a bundled icon and nothing falls back to the letter placeholder.
+ICON_GAPS: set[str] = set()
 
 
 def _slug_of_url(url: str) -> str:
