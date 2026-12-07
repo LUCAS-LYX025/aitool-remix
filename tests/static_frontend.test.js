@@ -191,3 +191,89 @@ test('workspace tab renders favorites and export actions', () => {
   assert.ok(document.querySelector('[data-export-ws="md"]'), 'Markdown export should render');
   dom.window.close();
 });
+
+test('issue #86: first batch renders 60 cards with a load-more button', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const total = window.APP_DATA.aiTools.length;
+  const first = document.querySelectorAll('[data-results] .card').length;
+  assert.strictEqual(first, Math.min(60, total), 'initial batch should be capped at 60');
+
+  const btn = document.querySelector('[data-load-more]');
+  assert.ok(btn, 'load-more button should render when more results remain');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const second = document.querySelectorAll('[data-results] .card').length;
+  assert.strictEqual(second, Math.min(120, total), 'each click appends another batch');
+
+  // after exhausting the list the button disappears
+  while (document.querySelector('[data-load-more]')) {
+    document.querySelector('[data-load-more]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  }
+  assert.strictEqual(document.querySelectorAll('[data-results] .card').length, total);
+  assert.strictEqual(document.querySelector('[data-load-more]'), null);
+  dom.window.close();
+});
+
+test('issue #86: searching resets pagination back to the first batch', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  document.querySelector('[data-load-more]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const grown = document.querySelectorAll('[data-results] .card').length;
+  assert.ok(grown > 60, 'batch should have grown before search');
+
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'zzz-no-match-keyword';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  assert.ok(
+    document.querySelector('[data-results] .empty'),
+    'after search pagination resets and empty state shows'
+  );
+  dom.window.close();
+});
+
+test('issue #87: category filter has a single entry point (no chips row)', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  assert.strictEqual(
+    document.querySelectorAll('[data-category-row]').length,
+    0,
+    'duplicated chips row must stay removed'
+  );
+  assert.ok(document.querySelector('[data-side-list]'), 'sidebar remains the single filter entry');
+  dom.window.close();
+});
+
+test('issue #98: decision table flags candidates with unknown dims', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  window.APP_DATA.aiTools.unshift({
+    id: 'unknown-dims',
+    name: '未知维度工具',
+    url: 'https://example.com',
+    description: '一个价格与开源状态未核实的工具，用于未知维度测试',
+    tags: ['未知', '占位', '测试'],
+    category: 'AI工具',
+    compare: { price: '未知', openSource: '未知', api: '未知', chinese: '是', scenarios: ['未知维度测试'] },
+  });
+  document.getElementById('app').innerHTML = '';
+  window.eval(APP_JS);
+
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '选型决策器');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  // Weight only the scenario axis and use a task keyword unique to the fixture,
+  // so the unknown-dims candidate ranks into the visible top 8.
+  const task = document.querySelector('[data-decision-task]');
+  task.value = '未知维度';
+  document.querySelectorAll('[data-decision-weight]').forEach((sel) => {
+    sel.value = sel.getAttribute('data-decision-weight') === 'scenario' ? '5' : '0';
+  });
+  document.querySelector('[data-decision-run]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  const row = [...document.querySelectorAll('.panel-table tbody tr')].find((r) =>
+    r.textContent.includes('未知维度工具')
+  );
+  assert.ok(row, 'unknown-dims candidate should appear');
+  assert.match(row.textContent, /数据不足/, 'score cell must flag insufficient dims');
+  dom.window.close();
+});
