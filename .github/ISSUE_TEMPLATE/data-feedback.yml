@@ -1,0 +1,42 @@
+name: 数据纠错
+description: 报告失效链接、失实描述、分类错误或建议新增条目
+labels: ["data-feedback"]
+body:
+  - type: dropdown
+    id: type
+    attributes:
+      label: 问题类型
+      options:
+        - 链接失效 / 打不开
+        - 描述失实（名称、价格、开源、API 等字段不对）
+        - 分类错误 / 标签不当
+        - 建议新增条目
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: 条目名称
+      description: 卡片上显示的名称（「纠错」按钮会自动预填）
+    validations:
+      required: true
+
+  - type: input
+    id: url
+    attributes:
+      label: 条目链接
+      description: 数据中登记的 URL（自动预填；报告新条目时填你建议的 URL）
+    validations:
+      required: true
+
+  - type: textarea
+    id: desc
+    attributes:
+      label: 问题描述
+      description: |
+        说说哪里不对、正确信息是什么。如果方便，附上核实来源（官网、GitHub、公告页等），
+        这能让修复快很多。
+    validations:
+      required: true
