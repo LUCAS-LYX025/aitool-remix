@@ -149,7 +149,7 @@ python3 -m http.server 8080
 # 打开 http://localhost:8080/index.html
 ```
 
-因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版只保证「浏览 + 筛选 + 搜索」，没有对比、快照和热点能力。
+因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版的能力清单：**浏览、筛选、搜索、场景配方、选型决策器、我的工作台**都可用（与 Streamlit 版同源同逻辑）；只有依赖 Python 运行期的**工具对比、前线快报、Skill 热点**不在静态版。
 
 </details>
 
@@ -254,11 +254,13 @@ flowchart LR
 | --- | --- | --- |
 | 入口 | `app.py`（3217 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 13 个 | 11 个（静态版少「前线快报」「测试工程师常用工具集」） |
+| 栏目 | 13 个 | 11 个（少「前线快报」「测试工程师常用工具集」；含场景配方 / 选型决策器 / 我的工作台） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
 | Skill 热点 | ✅ 定时拉 GitHub Star | ❌ |
 | 分类筛选 / 搜索 | ✅ | ✅ |
+| 场景配方 / 选型决策器 / 我的工作台 | ✅ | ✅（同款交互，收藏存 localStorage） |
+| 卡片纠错入口 | ✅ | ✅（预填 Issue 模板） |
 | 部署 | Streamlit Cloud | 任意静态托管 |
 
 ## 功能细节
@@ -477,7 +479,7 @@ flowchart TB
 <details>
 <summary>使用边界</summary>
 
-- 静态版没有对比、快照和热点能力，只保证「浏览 + 筛选 + 搜索」可用。
+- 静态版支持浏览、筛选、搜索、场景配方、选型决策器和工作台；工具对比、前线快报、Skill 热点这三项依赖 Python 运行期，只在 Streamlit 版可用。
 - 新闻源和站点链接都可能失效，发现 404 欢迎提 issue，附上条目名称即可。
 - `compare` 字段是人工整理的判断，仅供参考，工具能力以官方为准。
 - `.icon_targets.tsv` 和 `docs/screenshots/` 是维护工具产物，不影响运行。
@@ -502,7 +504,7 @@ flowchart TB
 <details>
 <summary><b>静态版和 Streamlit 版该选哪个？</b></summary>
 
-想零依赖、扔到 GitHub Pages 就跑 → 静态版；想要工具对比、前线快报、Skill 热点这些完整能力 → Streamlit 版。两者共用数据，收藏和筛选体验一致。
+想零依赖、扔到 GitHub Pages 就跑 → 静态版（配方、决策器、工作台都能用）；还要工具对比、前线快报、Skill 热点 → Streamlit 版。两者共用数据，收藏和筛选体验一致。
 
 </details>
 

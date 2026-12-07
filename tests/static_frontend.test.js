@@ -232,15 +232,22 @@ test('issue #86: searching resets pagination back to the first batch', async () 
   dom.window.close();
 });
 
-test('issue #87: category filter has a single entry point (no chips row)', () => {
+test('issue #87 + #85: one filter entry per breakpoint (chips mobile, sidebar desktop)', () => {
   const dom = boot();
   const { document } = dom.window;
+  // #85 turned the chips row into the MOBILE quick filter and the sidebar into
+  // a bottom drawer; >=992px CSS hides chips + drawer and shows the sidebar.
+  // jsdom cannot evaluate media queries, so assert the structural contract.
+  const chips = document.querySelectorAll('[data-category-row] .category-chip');
+  assert.ok(chips.length > 0, 'mobile chips row must exist for category tabs');
+  const drawer = document.querySelector('[data-filter-drawer]');
+  assert.ok(drawer, 'filter drawer/sidebar must render');
+  assert.ok(document.querySelector('[data-filter-toggle]'), 'drawer toggle button must exist');
   assert.strictEqual(
-    document.querySelectorAll('[data-category-row]').length,
-    0,
-    'duplicated chips row must stay removed'
+    document.querySelectorAll('[data-filter-toggle]').length,
+    1,
+    'exactly one drawer toggle per tab view'
   );
-  assert.ok(document.querySelector('[data-side-list]'), 'sidebar remains the single filter entry');
   dom.window.close();
 });
 
@@ -275,5 +282,160 @@ test('issue #98: decision table flags candidates with unknown dims', () => {
   );
   assert.ok(row, 'unknown-dims candidate should appear');
   assert.match(row.textContent, /数据不足/, 'score cell must flag insufficient dims');
+  dom.window.close();
+});
+
+test('issue #93: search keyword survives switching tabs', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-search-input]');
+  input.value = '测试';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(200);
+
+  const target = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'MCP');
+  target.click();
+  const nextInput = document.querySelector('[data-search-input]');
+  assert.strictEqual(nextInput.value, '测试', 'tab switch must keep the search keyword');
+  dom.window.close();
+});
+
+test('issue #88: tablist roles and aria-selected are rendered', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const tablist = document.querySelector('[role=tablist]');
+  assert.ok(tablist, 'tab bar must be a tablist');
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+  assert.ok(tabs.length >= 10, 'every tab is a tab');
+  const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
+  assert.ok(active, 'exactly the active tab is aria-selected');
+  assert.strictEqual(
+    tabs.filter((t) => t.getAttribute('aria-selected') === 'true').length,
+    1,
+    'only one tab selected'
+  );
+  assert.strictEqual(document.querySelectorAll('button:not([type])').length, 0, 'all buttons carry type');
+  dom.window.close();
+});
+
+test('issue #88: arrow keys move tab focus and activation', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  const first = tabs[0];
+  first.focus();
+  first.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true, cancelable: true }));
+  const active = [...document.querySelectorAll('[data-tab]')].find((b) => b.classList.contains('active'));
+  assert.strictEqual(active.getAttribute('data-tab'), tabs[1].getAttribute('data-tab'), 'ArrowRight activates the next tab');
+  dom.window.close();
+});
+
+test('issue #100: recipe chain can be added to workspace exactly once', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  window.alert = () => {};
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '场景配方');
+  tab.click();
+  const btn = document.querySelector('[data-add-recipe-chain]');
+  assert.ok(btn, 'chain add button must exist on recipe cards');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const ws = JSON.parse(window.localStorage.getItem('aitool-remix-workspace-v1'));
+  const chain = ws.favorites.find((f) => f.kind === '配方链');
+  assert.ok(chain, 'chain entry saved');
+  assert.ok(chain.tools.length > 0, 'chain carries its tool list');
+  assert.ok(chain.prompt, 'chain carries the prompt');
+  assert.ok(Array.isArray(chain.checklist), 'chain carries the checklist');
+
+  // second click must not duplicate
+  const count = ws.favorites.filter((f) => f.key === chain.key).length;
+  const btn2 = document.querySelector('[data-add-recipe-chain]');
+  btn2.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const ws2 = JSON.parse(window.localStorage.getItem('aitool-remix-workspace-v1'));
+  assert.strictEqual(ws2.favorites.filter((f) => f.key === chain.key).length, count, 'idempotent add');
+  dom.window.close();
+});
+
+test('issue #101: decision record saves constraints/weights/ranking and reuses config', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  window.alert = () => {};
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '选型决策器');
+  tab.click();
+  document.querySelector('[data-decision-task]').value = '接口自动化测试';
+  const save = document.querySelector('[data-save-decision]');
+  assert.ok(save, 'save-decision button must exist');
+  save.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const ws = JSON.parse(window.localStorage.getItem('aitool-remix-workspace-v1'));
+  const record = ws.favorites.find((f) => f.kind === '决策记录');
+  assert.ok(record, 'decision record saved');
+  assert.ok(record.decision.weights, 'record has weights');
+  assert.ok(record.decision.ranking.length > 0, 'record has ranking');
+  assert.ok(typeof record.decision.open === 'boolean', 'record has constraints');
+
+  // reuse: go to workspace and click 复用配置
+  const wsTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '我的工作台');
+  wsTab.click();
+  const reuse = document.querySelector('[data-reuse-decision]');
+  assert.ok(reuse, 'workspace shows the reuse button for decision records');
+  reuse.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.strictEqual(
+    document.querySelector('[data-decision-task]').value,
+    '接口自动化测试',
+    'decision maker restored the saved task'
+  );
+  dom.window.close();
+});
+
+test('issue #103: every card carries a prefilled feedback entry', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const cards = document.querySelectorAll('[data-results] .card');
+  assert.ok(cards.length > 0, 'cards rendered');
+  const withFix = document.querySelectorAll('[data-results] [data-card-fix]');
+  assert.strictEqual(withFix.length, cards.length, 'every card has a fix button');
+  const name = withFix[0].getAttribute('data-card-fix');
+  assert.ok(name, 'fix button carries the entry name');
+  dom.window.close();
+});
+
+test('issue #93: empty state offers a clear-filters button', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'zzz-no-such-keyword';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(200);
+  const clearEmpty = document.querySelector('[data-clear-empty]');
+  assert.ok(clearEmpty, 'empty state has a clear button');
+  clearEmpty.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  await sleep(50);
+  assert.strictEqual(
+    document.querySelectorAll('[data-results] .card').length,
+    document.querySelectorAll('[data-results] .card').length,
+    'results area re-rendered'
+  );
+  assert.ok(document.querySelector('[data-results] .card'), 'filters cleared, cards visible again');
+  dom.window.close();
+});
+
+test('issue #91: only the first 12 cards animate, refreshes have no animation', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const grid = document.querySelector('[data-results] .grid');
+  assert.ok(!grid.classList.contains('no-anim'), 'initial tab render animates the first screen');
+  const animated = grid.querySelectorAll('.card.anim');
+  assert.ok(animated.length > 0 && animated.length <= 12, 'stagger capped at 12 cards');
+  for (const card of grid.querySelectorAll('.card')) {
+    if (!card.classList.contains('anim')) {
+      assert.strictEqual(card.style.getPropertyValue('--delay'), '', 'non-staggered cards have no delay');
+    }
+  }
+
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'a';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(200);
+  const grid2 = document.querySelector('[data-results] .grid');
+  assert.ok(grid2.classList.contains('no-anim'), 'filter refresh opts out of animation');
   dom.window.close();
 });

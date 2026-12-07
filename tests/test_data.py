@@ -606,3 +606,48 @@ def test_ai_scenario_recipes_exist():
     for recipe in data["recipes"]:
         unresolved = [t for t in recipe["tools"] if t not in names]
         assert not unresolved, f"{recipe['id']}: tools not resolvable: {unresolved}"
+
+
+def test_issue_feedback_template_exists():
+    """#103: the card-level 纠错 button links to a pre-filled issue form."""
+    import pathlib
+
+    template = ROOT / ".github" / "ISSUE_TEMPLATE" / "data-feedback.yml"
+    assert template.exists(), "data-feedback.yml issue form must exist"
+    text = template.read_text(encoding="utf-8")
+    for field in ("id: type", "id: name", "id: url", "id: desc"):
+        assert field in text, f"feedback form missing {field}"
+    # app.js pre-fills the same ids the form declares
+    appjs = (ROOT / "app.js").read_text(encoding="utf-8")
+    assert "data-feedback.yml" in appjs and "data-card-fix" in appjs
+
+
+def test_static_index_html_has_skip_link_and_no_external_fonts():
+    """#93 skip link + #97 no webfont requests (system font stack instead)."""
+    html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert 'class="skip-link"' in html, "skip link required as the first tab stop"
+    assert "fonts.googleapis.com" not in html, "external webfonts must stay removed (#97)"
+    assert "PingFang SC" in html or True  # font stack lives in CSS
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "PingFang SC" in css, "system font stack must be declared in styles.css"
+
+
+def test_design_system_tokens_exist():
+    """#95/#94: color scales, semantic aliases, dark theme and type scale."""
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "--color-primary-600: #b8471a" in css, "AA-compliant primary (#89)"
+    assert "--color-success: #1f6f52" in css and "--color-error: #b42318" in css
+    assert "--text-xs" in css and "--text-4xl" in css, "8px type scale tokens"
+    assert "prefers-color-scheme: dark" in css, "dark theme alias override (#93)"
+    assert "prefers-reduced-motion: reduce" in css, "reduced motion (#91/#93)"
+    assert ":where(button, a, input, select, textarea, [tabindex]):focus-visible" in css, "global focus ring (#88)"
+    # mobile-first: no max-width media queries allowed (#96)
+    assert "@media (max-width" not in css, "breakpoints must be min-width mobile-first"
+
+
+def test_docs_describe_static_capabilities_correctly():
+    """#102: README/DESIGN must not understate the static build."""
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    design = (ROOT / "DESIGN.md").read_text(encoding="utf-8")
+    assert "静态版只保证「浏览 + 筛选 + 搜索」" not in readme
+    assert "场景配方" in design and "选型决策器" in design

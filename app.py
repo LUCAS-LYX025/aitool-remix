@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import quote, urljoin, urlparse
+from urllib.parse import quote, urlencode, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 import streamlit as st
@@ -1867,6 +1867,29 @@ def render_header(meta: dict) -> None:
             gap: 8px;
         }
 
+        /* Issue #103: card-level feedback entry, sibling of the card anchor. */
+        .card-fix-row {
+            text-align: right;
+            margin-top: 2px;
+        }
+
+        .card-fix-row .card-fix,
+        .card-fix {
+            font-size: 11px;
+            color: #5f7083;
+            text-decoration: none;
+            border: 1px solid #d4e3f3;
+            border-radius: 8px;
+            padding: 3px 10px;
+            background: transparent;
+            cursor: pointer;
+        }
+
+        .card-fix:hover {
+            color: #2563eb;
+            border-color: #93b6e8;
+        }
+
         .tags-wrap {
             display: flex;
             flex-wrap: wrap;
@@ -3023,6 +3046,23 @@ def render_tools(data: dict, tab: str) -> None:
             "</article>"
             "</a>"
         )
+        # Issue #103: card-level feedback entry. Rendered as a SIBLING of the
+        # card anchor (never nested — browsers auto-close nested <a> and the
+        # card would fall apart) with the entry name + URL pre-filled.
+        feedback_params = urlencode(
+            {
+                "template": "data-feedback.yml",
+                "title": f"[纠错] {item.get('name', '')}",
+                "name": item.get("name", ""),
+                "url": item.get("url", ""),
+            }
+        )
+        card_html += (
+            "<div class='card-fix-row'>"
+            f"<a class='card-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
+            "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错 / 建议更新</a>"
+            "</div>"
+        )
         col_html[i % 3] += card_html
 
     cols = st.columns(3)
@@ -3543,12 +3583,15 @@ def _workspace_ref(kind: str, section: str, name: str, url: str = "", tags: list
     }
 
 
-def _workspace_add(ref: dict) -> None:
+def _workspace_add(ref: dict) -> bool:
+    """Add a workspace entry; idempotent by key (#100). Returns False if the
+    entry already existed so callers can show a「已收藏」hint."""
     state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
     favorites = state.setdefault("favorites", [])
     if any(x.get("key") == ref.get("key") for x in favorites):
-        return
+        return False
     favorites.append(ref)
+    return True
 
 
 def _workspace_remove(key: str) -> None:
@@ -3751,10 +3794,27 @@ def render_recipe_tab(data: dict) -> None:
             for i, item_text in enumerate(recipe.get("checklist", [])):
                 st.checkbox(str(item_text), key=f"recipe_check_{ident}_{i}")
             if st.button("收藏此配方到工作台", key=f"recipe_fav_{ident}"):
-                _workspace_add(
+                added = _workspace_add(
                     _workspace_ref("配方", "场景配方", str(recipe.get("scene", ident)), tags=recipe.get("tags", []))
                 )
-                st.success("已加入「我的工作台」。")
+                st.success("已加入「我的工作台」。" if added else "该配方已在工作台中，无需重复收藏。")
+
+            # Issue #100: one click saves the whole toolchain + prompt +
+            # checklist as a single workspace entry; idempotent by key.
+            if st.button("整套加入工作台（工具链 + Prompt + 验收清单）", key=f"recipe_chain_{ident}"):
+                chain = _workspace_ref(
+                    "配方链", "场景配方", str(recipe.get("scene", ident)), tags=recipe.get("tags", [])
+                )
+                chain["tools"] = []
+                for tool_name in recipe.get("tools", []):
+                    found = _find_item_by_name(data, str(tool_name))
+                    chain["tools"].append(
+                        {"name": str(tool_name), "url": str(found[1].get("url", "")) if found else ""}
+                    )
+                chain["prompt"] = str(recipe.get("prompt", ""))
+                chain["checklist"] = [str(x) for x in recipe.get("checklist", [])]
+                added = _workspace_add(chain)
+                st.success("整套方案已加入「我的工作台」。" if added else "整套方案已在工作台中，无需重复添加。")
 
 
 def render_decision_tab(data: dict) -> None:
@@ -3869,13 +3929,43 @@ def render_decision_tab(data: dict) -> None:
     )
     if st.button("把首选方案加入工作台", key="decision_fav"):
         sec, item, _, _ = top[0]
-        _workspace_add(
+        added = _workspace_add(
             _workspace_ref(
                 "选型", sec, str(item.get("name", "未命名")), str(item.get("url", "")),
                 tags=[task.strip()] if task.strip() else [],
             )
         )
-        st.success("已加入「我的工作台」。")
+        st.success("已加入「我的工作台」。" if added else "该首选方案已在工作台中。")
+
+    # Issue #101: persist the whole decision — constraints, weights, ranking
+    # and verdict — so the judgment is reusable instead of one-shot.
+    if st.button("保存决策记录（约束 / 权重 / 排名）", key="decision_save_record"):
+        stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
+        name_text = f"决策：{task.strip() or '未命名场景'} · {stamp}"
+        record = _workspace_ref(
+            "决策记录", "选型决策器", name_text, tags=[task.strip()] if task.strip() else []
+        )
+        record["decision"] = {
+            "section": section,
+            "task": task,
+            "open": bool(require_open),
+            "api": bool(require_api),
+            "chinese": bool(require_chinese),
+            "free": bool(free_only),
+            "private": bool(require_private),
+            "weights": {k: int(weights[k]) for k in DECISION_AXES},
+            "ranking": [
+                {
+                    "name": str(it.get("name", "")),
+                    "tab": sec_name,
+                    "score": sc,
+                    "verdict": _verdict(sc),
+                }
+                for sec_name, it, sc, _ in scored[:5]
+            ],
+        }
+        added = _workspace_add(record)
+        st.success("决策记录已保存到「我的工作台」，可随时复用配置。" if added else "同名决策记录已存在。")
 
 
 def _workspace_markdown(state: dict) -> str:
@@ -3886,6 +3976,34 @@ def _workspace_markdown(state: dict) -> str:
         title = f"[{name}]({url})" if url else name
         tags = " / ".join(str(t) for t in ref.get("tags", []))
         lines.append(f"- **{title}** · {ref.get('section', '')} · {ref.get('kind', '')}" + (f" · {tags}" if tags else ""))
+        # #100/#101: chains and decision records export their payload.
+        if ref.get("kind") == "配方链" and ref.get("tools"):
+            for tool in ref["tools"]:
+                tool_url = str(tool.get("url", ""))
+                tool_name = str(tool.get("name", ""))
+                lines.append(f"  - [{tool_name}]({tool_url})" if tool_url else f"  - {tool_name}")
+            if ref.get("prompt"):
+                lines.append("  - Prompt:")
+                for line in str(ref["prompt"]).split("\n"):
+                    lines.append(f"    > {line}")
+            if ref.get("checklist"):
+                lines.append("  - 验收清单:")
+                for item in ref["checklist"]:
+                    lines.append(f"    - [ ] {item}")
+        if ref.get("kind") == "决策记录" and isinstance(ref.get("decision"), dict):
+            d = ref["decision"]
+            constraints = "、".join(
+                label
+                for flag, label in (
+                    (d.get("open"), "开源"), (d.get("api"), "API/SDK"), (d.get("chinese"), "中文友好"),
+                    (d.get("free"), "免费/试用"), (d.get("private"), "私有部署"),
+                )
+                if flag
+            )
+            lines.append(f"  - 约束：{constraints or '无硬约束'} · 任务：{d.get('task') or '未填写'}")
+            lines.append("  - 权重：" + "、".join(f"{k}={v}" for k, v in (d.get("weights") or {}).items()))
+            for i, row in enumerate(d.get("ranking", []), 1):
+                lines.append(f"  - {i}. {row.get('name')}（{row.get('tab')}，{row.get('score')} 分，{row.get('verdict')}）")
     return "\n".join(lines)
 
 
@@ -3940,7 +4058,34 @@ def render_workspace_tab(data: dict) -> None:
                 else:
                     st.markdown(f"**{escape(name)}**")
                 st.caption(f"{ref.get('section', '')} · {ref.get('kind', '')}")
+                # #100/#101: show the payload of chain / decision records.
+                if ref.get("kind") == "配方链" and ref.get("tools"):
+                    st.caption("工具链：" + " → ".join(str(t.get("name", "")) for t in ref["tools"]))
+                if ref.get("kind") == "决策记录" and isinstance(ref.get("decision"), dict):
+                    d = ref["decision"]
+                    ranking = "；".join(
+                        f"{i + 1}. {r.get('name')}（{r.get('score')} 分，{r.get('verdict')}）"
+                        for i, r in enumerate(d.get("ranking", []))
+                    )
+                    st.caption(f"任务：{d.get('task') or '未填写'} · 排名：{ranking or '（空）'}")
             with cols[1]:
+                # #101: load a saved decision back into the decision maker.
+                if ref.get("kind") == "决策记录" and isinstance(ref.get("decision"), dict):
+                    if st.button("复用配置到决策器", key=f"ws_reuse_{idx}"):
+                        d = ref["decision"]
+                        st.session_state["decision_section"] = str(d.get("section", "全部"))
+                        st.session_state["decision_task"] = str(d.get("task", ""))
+                        st.session_state["decision_req_open"] = bool(d.get("open"))
+                        st.session_state["decision_req_api"] = bool(d.get("api"))
+                        st.session_state["decision_req_chinese"] = bool(d.get("chinese"))
+                        st.session_state["decision_req_free"] = bool(d.get("free"))
+                        st.session_state["decision_req_private"] = bool(d.get("private"))
+                        for axis, value in (d.get("weights") or {}).items():
+                            key_name = f"decision_weight_{axis}"
+                            if key_name in st.session_state or axis in DECISION_AXES:
+                                st.session_state[key_name] = int(value)
+                        st.session_state["active_tab"] = DECISION_TAB
+                        st.rerun()
                 selected = st.multiselect(
                     "标签", tag_options, default=ref.get("tags", []), key=f"ws_tag_{idx}", label_visibility="collapsed"
                 )
@@ -4002,12 +4147,8 @@ def main() -> None:
         "栏目", tabs, key="active_tab", horizontal=True, label_visibility="collapsed"
     )
 
-    # Keep "switch section -> clear keyword" without clobbering a ?q= deep link
-    # on the very first run. Use a dedicated key: active_tab is now owned by the
-    # widget and already equals the new value at this point.
-    last_tab = st.session_state.get("_last_rendered_tab")
-    if last_tab is not None and active_tab != last_tab:
-        st.session_state["search"] = ""
+    # Issue #93: switching tabs keeps the search keyword — users often want to
+    # hunt the same term across columns. Only a fresh ?q= deep link seeds it.
     st.session_state["_last_rendered_tab"] = active_tab
     # No st.session_state["active_tab"] = ... here: the radio owns that key now,
     # and writing to it after widget instantiation raises

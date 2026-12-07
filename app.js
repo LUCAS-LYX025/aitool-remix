@@ -196,13 +196,15 @@
   function renderTabs() {
     const tabs = data.tabs || [];
     return `
-      <div class="tab-bar">
+      <div class="tab-bar" role="tablist" aria-label="栏目">
         ${tabs
-          .map(
-            (tab) => `
-          <button class="tab-btn ${tab === state.activeTab ? 'active' : ''}" data-tab="${escapeHtml(tab)}">${escapeHtml(tab)}</button>
-        `
-          )
+          .map((tab, index) => {
+            const active = tab === state.activeTab;
+            return `
+          <button type="button" role="tab" id="tab-${index}" aria-selected="${active}" aria-controls="main-panel"
+            class="tab-btn ${active ? 'active' : ''}" data-tab="${escapeHtml(tab)}">${escapeHtml(tab)}</button>
+        `;
+          })
           .join('')}
       </div>
     `;
@@ -213,8 +215,10 @@
     return entries
       .map((category) => {
         const count = countMap[category] || 0;
+        const active = selected === category;
         return (
-          `<button class="${className} ${selected === category ? 'active' : ''}" data-category="${escapeHtml(category)}">` +
+          `<button type="button" class="${className} ${active ? 'active' : ''}" data-category="${escapeHtml(category)}"` +
+          ` aria-pressed="${active}">` +
           `${escapeHtml(category)} (${count})` +
           `</button>`
         );
@@ -224,8 +228,11 @@
 
   function renderCategorySidebar(payload, countMap) {
     const selected = selectedCategory(state.activeTab);
+    // <992px: bottom drawer (toggled by data-filter-toggle).
+    // >=992px: sticky sidebar. Same DOM, CSS decides the presentation.
     return `
-      <aside class="sidebar">
+      <div class="drawer-overlay" data-drawer-overlay hidden></div>
+      <aside class="sidebar" data-filter-drawer role="dialog" aria-label="分类筛选">
         <p class="side-title">快速筛选</p>
         <div class="side-list" data-side-list>
           ${categoryButtons(payload.categories, countMap, selected, 'side-item', true)}
@@ -255,25 +262,49 @@
   }
 
   function renderFilters(payload, countMap) {
-    // Issue #87: the category chips duplicated the sidebar one-for-one, eating
-    // 250px + 3 rows of the first screen. The sidebar is the single entry now.
+    // #85: on <992px the sidebar becomes a bottom drawer, and a horizontally
+    // scrollable chip row is the quick filter. On >=992px CSS hides both and
+    // the sticky sidebar returns — one visible filter entry per breakpoint.
+    const selected = selectedCategory(state.activeTab);
+    const hasCategories = payload.categories.length > 0;
     return `
       <div class="filters">
         <div class="search-wrap">
+          <label class="sr-only" for="site-search">搜索名称、描述或标签</label>
           <input
+            id="site-search"
             class="search-input"
             data-search-input
             autocomplete="off"
+            aria-label="搜索名称、描述或标签"
             value="${escapeHtml(state.search)}"
             placeholder="搜索名称、描述或标签"
           />
-          <button class="search-clear" type="button" data-clear aria-label="清除搜索" ${state.search ? '' : 'hidden'}>×</button>
+          <button class="search-clear" type="button" data-clear aria-label="清除搜索" ${state.search ? '' : 'hidden'}></button>
         </div>
+        ${
+          hasCategories
+            ? `<div class="category-row" data-category-row role="group" aria-label="分类快选">
+                ${categoryButtons(payload.categories, countMap, selected, 'category-chip', true)}
+              </div>
+              <button class="filter-toggle" type="button" data-filter-toggle aria-haspopup="dialog">⚙ 全部分类筛选</button>`
+            : ''
+        }
       </div>
     `;
   }
 
-  function renderCard(item, index) {
+  function feedbackUrl(item) {
+    // #103: pre-filled issue form so reporters only pick a type and describe.
+    const params = new URLSearchParams();
+    params.set('template', 'data-feedback.yml');
+    params.set('title', `[纠错] ${item.name || '未命名条目'}`);
+    params.set('name', item.name || '');
+    params.set('url', item.url || '');
+    return 'https://github.com/LUCAS-LYX025/aitool-remix/issues/new?' + params.toString();
+  }
+
+  function renderCard(item, index, animate) {
     const rawUrl = item.url || '';
     const safeUrl = sanitizeHttpUrl(rawUrl);
     const name = escapeHtml(item.name || '未命名');
@@ -284,6 +315,10 @@
     const firstLetter = escapeHtml(String(item.name || '?').trim().charAt(0) || '?');
     const icons = iconSources(item);
     const primary = icons.local || icons.primary || icons.fallback;
+    // #91: stagger only the first 12 cards (12 * 30ms max), no animation
+    // below the first screen and none on filter refreshes (animate=false).
+    const animClass = animate && index < 12 ? ' anim' : '';
+    const delayStyle = animate && index < 12 ? ` style="--delay:${index * 30}ms"` : '';
 
     // A real <a> keeps cards keyboard reachable and lets the browser open a new
     // tab (no window.open popup-blocker surprises). Invalid URLs stay inert.
@@ -291,7 +326,7 @@
     const hrefAttr = safeUrl ? ` href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer"` : '';
 
     return `
-      <${tag} class="card"${hrefAttr} style="--delay:${Math.min(index, 16) * 35}ms">
+      <${tag} class="card${animClass}"${hrefAttr}${delayStyle}>
         <div class="card-top">
           <img class="logo" src="${escapeHtml(primary)}" alt="" loading="lazy"
             data-fallback1="${escapeHtml(icons.fallback)}"
@@ -313,6 +348,9 @@
           ${isBadLink(rawUrl) ? '<span class="link-warn">链接异常</span>' : ''}
           <span class="open-hint">打开站点</span>
         </div>
+        <div class="card-foot">
+          <button class="card-fix" type="button" data-card-fix="${escapeHtml(item.name || '')}" title="链接失效、描述失实、分类错误都可以反馈">纠错 / 建议更新</button>
+        </div>
       </${tag}>
     `;
   }
@@ -321,16 +359,17 @@
     return `<span>当前栏目：${escapeHtml(state.activeTab)}</span><span>结果：${count} / ${total}</span>`;
   }
 
-  function resultsHtml(payload) {
+  function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
     const shown = filtered.slice(0, state.shown);
     const rest = filtered.length - shown.length;
     const body = shown.length
-      ? `<div class="grid">${shown.map((item, index) => renderCard(item, index)).join('')}</div>` +
+      ? `<div class="grid${animate ? '' : ' no-anim'}">${shown.map((item, index) => renderCard(item, index, animate)).join('')}</div>` +
         (rest > 0
           ? `<div class="load-more-wrap"><button class="load-more" type="button" data-load-more>加载更多（还有 ${rest} 条）</button></div>`
           : '')
-      : '<div class="empty">没有匹配项，试试更短关键词或切换分类。</div>';
+      : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
+          <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
     return { html: body, count: filtered.length, total: payload.items.length };
   }
 
@@ -410,7 +449,8 @@
                 <pre class="panel-pre">${escapeHtml(recipe.prompt || '')}</pre>
                 <p class="panel-label">验收清单</p>
                 <ul class="panel-list checklist">${(recipe.checklist || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
-                <button class="panel-btn" type="button" data-fav-recipe="${id}">收藏到工作台</button>
+                <button class="panel-btn" type="button" data-add-recipe-chain="${id}">整套加入工作台</button>
+                <button class="panel-btn subtle" type="button" data-fav-recipe="${id}">收藏配方本身</button>
               </article>
             `;
           })
@@ -619,7 +659,10 @@
           ${table}
           <p class="panel-label">一键生成选型 Prompt</p>
           <pre class="panel-pre">${escapeHtml(promptText)}</pre>
-          <button class="panel-btn" type="button" data-fav-decision>把首选方案加入工作台</button>
+          <div class="decision-actions">
+            <button class="panel-btn" type="button" data-fav-decision>把首选方案加入工作台</button>
+            <button class="panel-btn subtle" type="button" data-save-decision>保存决策记录（约束 / 权重 / 排名）</button>
+          </div>
         </div>
       </section>
     `;
@@ -633,6 +676,29 @@
       const title = url ? `[${name}](${url})` : name;
       const tags = (ref.tags || []).join(' / ');
       lines.push(`- **${title}** · ${ref.section || ''} · ${ref.kind || ''}${tags ? ' · ' + tags : ''}`);
+      // #100/#101: recipe chains and decision records export their payload.
+      if (ref.kind === '配方链' && Array.isArray(ref.tools)) {
+        ref.tools.forEach((tool) => {
+          lines.push(`  - ${tool.url ? `[${tool.name}](${tool.url})` : tool.name}`);
+        });
+        if (ref.prompt) {
+          lines.push('  - Prompt:');
+          String(ref.prompt).split('\n').forEach((line) => lines.push(`    > ${line}`));
+        }
+        if (Array.isArray(ref.checklist)) {
+          lines.push('  - 验收清单:');
+          ref.checklist.forEach((item) => lines.push(`    - [ ] ${item}`));
+        }
+      }
+      if (ref.kind === '决策记录' && ref.decision) {
+        const d = ref.decision;
+        const constraints = [d.open && '开源', d.api && 'API/SDK', d.chinese && '中文友好', d.free && '免费/试用', d.private && '私有部署']
+          .filter(Boolean)
+          .join('、');
+        lines.push(`  - 约束：${constraints || '无硬约束'} · 任务：${d.task || '未填写'}`);
+        lines.push('  - 权重：' + Object.entries(d.weights || {}).map(([k, v]) => `${k}=${v}`).join('、'));
+        (d.ranking || []).forEach((row, i) => lines.push(`  - ${i + 1}. ${row.name}（${row.tab}，${row.score} 分，${row.verdict}）`));
+      }
     });
     return lines.join('\n');
   }
@@ -652,18 +718,42 @@
 
     const favoritesHtml = favorites.length
       ? favorites
-          .map(
-            (ref, index) => `
+          .map((ref, index) => {
+            // #100: recipe chains show their toolchain; #101: decision records
+            // show constraints/weights/ranking and offer config reuse.
+            let detail = '';
+            if (ref.kind === '配方链' && Array.isArray(ref.tools)) {
+              detail =
+                '<p class="panel-note">工具链：' +
+                ref.tools.map((t) => escapeHtml(t.name)).join(' → ') +
+                `</p><p class="panel-note">Prompt ${String(ref.prompt || '').length} 字 · 验收清单 ${((ref.checklist || []).length)} 项</p>`;
+            }
+            if (ref.kind === '决策记录' && ref.decision) {
+              const d = ref.decision;
+              const constraints = [d.open && '开源', d.api && 'API/SDK', d.chinese && '中文友好', d.free && '免费/试用', d.private && '私有部署']
+                .filter(Boolean)
+                .join('、');
+              const ranking = (d.ranking || [])
+                .map((row, i) => `${i + 1}. ${escapeHtml(row.name)}（${row.score} 分，${row.verdict}）`)
+                .join('；');
+              detail =
+                `<p class="panel-note">任务：${escapeHtml(d.task || '未填写')} · 约束：${escapeHtml(constraints || '无硬约束')}</p>` +
+                `<p class="panel-note">权重：${escapeHtml(Object.entries(d.weights || {}).map(([k, v]) => `${k}=${v}`).join('、'))}</p>` +
+                `<p class="panel-note">排名：${ranking || '（空）'}</p>` +
+                `<button class="panel-btn subtle" type="button" data-reuse-decision="${index}">复用配置到决策器</button>`;
+            }
+            return `
               <article class="panel-card workspace-item">
                 <div>
                   <strong>${ref.url ? `<a href="${escapeHtml(sanitizeHttpUrl(ref.url))}" target="_blank" rel="noopener noreferrer">${escapeHtml(ref.name)}</a>` : escapeHtml(ref.name)}</strong>
                   <p class="panel-note">${escapeHtml(ref.section || '')} · ${escapeHtml(ref.kind || '')}</p>
                   <p class="panel-note">标签：${escapeHtml((ref.tags || []).join(' / ') || '无')}</p>
+                  ${detail}
                 </div>
                 <button class="panel-btn subtle" type="button" data-remove-fav="${index}">移除</button>
               </article>
-            `
-          )
+            `;
+          })
           .join('')
       : '<div class="empty">还没有收藏。先在上方搜索并加入，或在配方/决策器里收藏。</div>';
 
@@ -701,8 +791,15 @@
 
   let renderedTab = null;
 
+  function siteTotal() {
+    const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
+    return keys.reduce((sum, key) => sum + ((data[key] || []).length || 0), 0);
+  }
+
   function render() {
-    // Switching tabs (or full re-render into a different tab) resets pagination.
+    // Switching tabs (or full re-render into a different tab) resets pagination
+    // but deliberately KEEPS the search keyword (#93): switching columns no
+    // longer throws away what the user typed.
     if (renderedTab !== state.activeTab) {
       state.shown = PAGE_SIZE;
       renderedTab = state.activeTab;
@@ -723,15 +820,16 @@
       : { 全部: searched.length };
     const hasCategorySidebar = !isAnnouncement && !special && payload.categories.length > 0;
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
-    const results = isAnnouncement ? null : resultsHtml(payload);
+    const results = isAnnouncement ? null : resultsHtml(payload, true);
 
     app.innerHTML = `
       <header class="hero">
         <h1>${escapeHtml((data.siteMeta && data.siteMeta.title) || '资源导航')}</h1>
         <p>${escapeHtml((data.siteMeta && data.siteMeta.subtitle) || '')}</p>
+        <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
       </header>
       ${renderTabs()}
-      <section class="${shellClass}">
+      <section class="${shellClass}" id="main-panel" role="tabpanel" aria-label="${escapeHtml(state.activeTab)}">
         ${
           isAnnouncement
             ? renderAnnouncementSidebar()
@@ -758,6 +856,7 @@
 
   // Update only the result area and counters. The search input is deliberately
   // left in place so an in-progress IME composition and the caret survive.
+  // Filter refreshes render without the entrance animation (#91).
   function refreshResults() {
     const payload = getTabPayload(state.activeTab);
     const searched = filterByKeyword(payload.items, state.search);
@@ -765,7 +864,7 @@
       ? categoryCountMap(searched, payload.categories)
       : { 全部: searched.length };
     const selected = selectedCategory(state.activeTab);
-    const results = resultsHtml(payload);
+    const results = resultsHtml(payload, false);
 
     const resultsHost = app.querySelector('[data-results]');
     if (resultsHost) resultsHost.innerHTML = results.html;
@@ -776,11 +875,21 @@
     const side = app.querySelector('[data-side-list]');
     if (side) side.innerHTML = categoryButtons(payload.categories, countMap, selected, 'side-item', true);
 
+    const chips = app.querySelector('[data-category-row]');
+    if (chips) chips.innerHTML = categoryButtons(payload.categories, countMap, selected, 'category-chip', true);
+
     const clearBtn = app.querySelector('[data-clear]');
     if (clearBtn) clearBtn.hidden = !state.search;
 
     const input = app.querySelector('[data-search-input]');
     if (input && input.value !== state.search) input.value = state.search;
+  }
+
+  function closeFilterDrawer() {
+    const drawer = app.querySelector('[data-filter-drawer]');
+    const overlay = app.querySelector('[data-drawer-overlay]');
+    if (drawer) drawer.classList.remove('open');
+    if (overlay) overlay.hidden = true;
   }
 
   function cancelScheduledSearchRender() {
@@ -790,13 +899,67 @@
     }
   }
 
+  // #88: full re-renders reset focus to <body>. Capture a selector for the
+  // active control before render(), then restore focus afterwards.
+  function focusSelectorOf(element) {
+    if (!element || !element.matches) return null;
+    if (element.matches('[data-tab]')) return `[data-tab="${element.getAttribute('data-tab')}"]`;
+    if (element.matches('[data-ann]')) return `[data-ann="${element.getAttribute('data-ann')}"]`;
+    if (element.matches('[data-filter-toggle]')) return '[data-filter-toggle]';
+    if (element.matches('[data-load-more]')) return '[data-load-more]';
+    return null;
+  }
+
+  function renderWithFocusRestore() {
+    const restoreTo = focusSelectorOf(document.activeElement);
+    render();
+    if (restoreTo) {
+      const next = app.querySelector(restoreTo);
+      if (next) next.focus();
+    }
+  }
+
   app.addEventListener('click', (event) => {
+    // #103: card-level feedback entry. The whole card is an <a>, so cancel
+    // navigation before anything else handles the click.
+    const cardFix = event.target.closest('[data-card-fix]');
+    if (cardFix) {
+      event.preventDefault();
+      const name = cardFix.getAttribute('data-card-fix') || '';
+      const card = cardFix.closest('.card');
+      const link = card && card.getAttribute('href');
+      const params = new URLSearchParams();
+      params.set('template', 'data-feedback.yml');
+      params.set('title', `[纠错] ${name}`);
+      params.set('name', name);
+      params.set('url', link || '');
+      window.open('https://github.com/LUCAS-LYX025/aitool-remix/issues/new?' + params.toString(), '_blank', 'noopener');
+      return;
+    }
+
     const tabBtn = event.target.closest('[data-tab]');
     if (tabBtn) {
       cancelScheduledSearchRender();
       state.activeTab = tabBtn.getAttribute('data-tab');
-      state.search = '';
-      render();
+      // #93: keep the search keyword across tabs.
+      state.shown = PAGE_SIZE;
+      closeFilterDrawer();
+      renderWithFocusRestore();
+      return;
+    }
+
+    const drawerToggle = event.target.closest('[data-filter-toggle]');
+    if (drawerToggle) {
+      const drawer = app.querySelector('[data-filter-drawer]');
+      const overlay = app.querySelector('[data-drawer-overlay]');
+      if (drawer) drawer.classList.toggle('open');
+      if (overlay) overlay.hidden = !(drawer && drawer.classList.contains('open'));
+      return;
+    }
+
+    const drawerOverlay = event.target.closest('[data-drawer-overlay]');
+    if (drawerOverlay) {
+      closeFilterDrawer();
       return;
     }
 
@@ -805,6 +968,7 @@
       cancelScheduledSearchRender();
       state['category_' + state.activeTab] = categoryBtn.getAttribute('data-category') || '全部';
       state.shown = PAGE_SIZE;
+      closeFilterDrawer();
       if (state.activeTab === '场景配方') render();
       else refreshResults();
       return;
@@ -817,11 +981,22 @@
       return;
     }
 
+    // #93: empty state offers a one-click reset of search + category.
+    const clearEmpty = event.target.closest('[data-clear-empty]');
+    if (clearEmpty) {
+      cancelScheduledSearchRender();
+      state.search = '';
+      state['category_' + state.activeTab] = '全部';
+      state.shown = PAGE_SIZE;
+      refreshResults();
+      return;
+    }
+
     const annBtn = event.target.closest('[data-ann]');
     if (annBtn) {
       cancelScheduledSearchRender();
       state.activeAnnouncement = annBtn.getAttribute('data-ann') || state.activeAnnouncement;
-      render();
+      renderWithFocusRestore();
       return;
     }
 
@@ -830,15 +1005,53 @@
       const id = recipeFav.getAttribute('data-fav-recipe') || 'recipe';
       const recipe = (data.recipes || []).find((r) => r.id === id);
       if (recipe) {
-        state.workspace.favorites.push({
-          key: '配方:场景配方:' + recipe.scene,
-          kind: '配方',
-          section: '场景配方',
-          name: recipe.scene,
-          url: '',
-          tags: recipe.tags || []
-        });
-        saveWorkspace();
+        const key = '配方:场景配方:' + recipe.scene;
+        if (!state.workspace.favorites.some((f) => f.key === key)) {
+          state.workspace.favorites.push({
+            key: key,
+            kind: '配方',
+            section: '场景配方',
+            name: recipe.scene,
+            url: '',
+            tags: recipe.tags || []
+          });
+          saveWorkspace();
+        } else {
+          window.alert('该配方已在工作台中。');
+        }
+        render();
+      }
+      return;
+    }
+
+    // #100: one click saves the whole toolchain + prompt + checklist as a
+    // single workspace entry. Idempotent by key.
+    const recipeChain = event.target.closest('[data-add-recipe-chain]');
+    if (recipeChain) {
+      const id = recipeChain.getAttribute('data-add-recipe-chain') || 'recipe';
+      const recipe = (data.recipes || []).find((r) => r.id === id);
+      if (recipe) {
+        const key = '配方链:场景配方:' + recipe.scene;
+        if (state.workspace.favorites.some((f) => f.key === key)) {
+          window.alert('整套方案已加入工作台，无需重复添加。');
+        } else {
+          state.workspace.favorites.push({
+            key: key,
+            kind: '配方链',
+            section: '场景配方',
+            name: recipe.scene,
+            url: '',
+            tags: recipe.tags || [],
+            tools: (recipe.tools || []).map((toolName) => {
+              const found = findItemByName(toolName);
+              return { name: toolName, url: found ? found.item.url || '' : '' };
+            }),
+            prompt: recipe.prompt || '',
+            checklist: recipe.checklist || []
+          });
+          saveWorkspace();
+          window.alert('整套工具链 + Prompt + 验收清单已加入工作台。');
+        }
         render();
       }
       return;
@@ -870,18 +1083,103 @@
       // "top pick" that gets favorited always matches the first table row.
       const top = decisionScored(state.decision)[0];
       if (top) {
-        state.workspace.favorites.push({
-          key: '选型:' + top.tab + ':' + top.item.name,
-          kind: '选型',
-          section: top.tab,
-          name: top.item.name,
-          url: top.item.url || '',
-          tags: state.decision.task.trim() ? [state.decision.task.trim()] : []
-        });
-        saveWorkspace();
-        render();
+        const key = '选型:' + top.tab + ':' + top.item.name;
+        if (!state.workspace.favorites.some((f) => f.key === key)) {
+          state.workspace.favorites.push({
+            key: key,
+            kind: '选型',
+            section: top.tab,
+            name: top.item.name,
+            url: top.item.url || '',
+            tags: state.decision.task.trim() ? [state.decision.task.trim()] : []
+          });
+          saveWorkspace();
+          render();
+        } else {
+          window.alert('该首选方案已在工作台中。');
+        }
       }
       return;
+    }
+
+    // #101: persist the whole decision — constraints, weights, ranking and
+    // verdict — as a reusable workspace record. Reads the CURRENT control
+    // values (not the last-run config) so a user can save without clicking
+    // 生成推荐 first.
+    const saveDecision = event.target.closest('[data-save-decision]');
+    if (saveDecision) {
+      const value = (selector) => app.querySelector(selector);
+      const cfg = {
+        section: value('[data-decision-section]') ? value('[data-decision-section]').value : '全部',
+        task: value('[data-decision-task]') ? value('[data-decision-task]').value : '',
+        open: Boolean(value('[data-decision-open]') && value('[data-decision-open]').checked),
+        api: Boolean(value('[data-decision-api]') && value('[data-decision-api]').checked),
+        chinese: Boolean(value('[data-decision-chinese]') && value('[data-decision-chinese]').checked),
+        free: Boolean(value('[data-decision-free]') && value('[data-decision-free]').checked),
+        private: Boolean(value('[data-decision-private]') && value('[data-decision-private]').checked),
+        weights: { ...state.decision.weights }
+      };
+      app.querySelectorAll('[data-decision-weight]').forEach((select) => {
+        cfg.weights[select.getAttribute('data-decision-weight')] = Number(select.value);
+      });
+      const ranked = decisionScored(cfg).slice(0, 5);
+      if (!ranked.length) {
+        window.alert('没有满足硬约束的候选，先放宽条件再保存。');
+        return;
+      }
+      const stamp = new Date().toLocaleString('zh-CN', { hour12: false });
+      const nameText = '决策：' + (cfg.task.trim() || '未命名场景') + ' · ' + stamp;
+      state.workspace.favorites.push({
+        key: '决策记录:' + nameText,
+        kind: '决策记录',
+        section: '选型决策器',
+        name: nameText,
+        url: '',
+        tags: cfg.task.trim() ? [cfg.task.trim()] : [],
+        decision: {
+          section: cfg.section,
+          task: cfg.task,
+          open: cfg.open,
+          api: cfg.api,
+          chinese: cfg.chinese,
+          free: cfg.free,
+          private: cfg.private,
+          weights: { ...cfg.weights },
+          ranking: ranked.map((row) => ({
+            name: row.item.name,
+            tab: row.tab,
+            score: row.score,
+            verdict: decisionVerdict(row.score)
+          }))
+        }
+      });
+      saveWorkspace();
+      render();
+      return;
+    }
+
+    // #101: load a saved decision back into the decision maker.
+    const reuseDecision = event.target.closest('[data-reuse-decision]');
+    if (reuseDecision) {
+      const index = Number(reuseDecision.getAttribute('data-reuse-decision'));
+      const record = Number.isInteger(index) ? state.workspace.favorites[index] : null;
+      if (record && record.decision) {
+        const d = record.decision;
+        state.decision = {
+          section: d.section || '全部',
+          task: d.task || '',
+          open: Boolean(d.open),
+          api: Boolean(d.api),
+          chinese: Boolean(d.chinese),
+          free: Boolean(d.free),
+          private: Boolean(d.private),
+          weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2, ...(d.weights || {}) }
+        };
+        state.activeTab = '选型决策器';
+        renderedTab = null;
+        render();
+        return;
+      }
     }
 
     const addFav = event.target.closest('[data-add-fav]');
@@ -893,8 +1191,13 @@
       const section = choice.slice(0, separator);
       const name = choice.slice(separator + 3);
       const found = findItemByName(name);
+      const key = '工具:' + section + ':' + name;
+      if (state.workspace.favorites.some((f) => f.key === key)) {
+        window.alert('该条目已在工作台中。');
+        return;
+      }
       state.workspace.favorites.push({
-        key: '工具:' + section + ':' + name,
+        key: key,
         kind: '工具',
         section: section,
         name: name,
@@ -947,6 +1250,27 @@
         input.focus();
       }
       refreshResults();
+    }
+  });
+
+  // #88: ArrowLeft / ArrowRight / Home / End move focus and activation across
+  // the tab bar without leaving the keyboard.
+  app.addEventListener('keydown', (event) => {
+    const tabBtn = event.target.closest ? event.target.closest('[data-tab]') : null;
+    if (!tabBtn) return;
+    const tabs = Array.from(app.querySelectorAll('[data-tab]'));
+    const current = tabs.indexOf(tabBtn);
+    let next = -1;
+    if (event.key === 'ArrowRight') next = (current + 1) % tabs.length;
+    else if (event.key === 'ArrowLeft') next = (current - 1 + tabs.length) % tabs.length;
+    else if (event.key === 'Home') next = 0;
+    else if (event.key === 'End') next = tabs.length - 1;
+    else return;
+    event.preventDefault();
+    const target = tabs[next];
+    if (target) {
+      target.focus();
+      target.click();
     }
   });
 
