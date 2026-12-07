@@ -651,3 +651,58 @@ def test_docs_describe_static_capabilities_correctly():
     design = (ROOT / "DESIGN.md").read_text(encoding="utf-8")
     assert "静态版只保证「浏览 + 筛选 + 搜索」" not in readme
     assert "场景配方" in design and "选型决策器" in design
+
+
+# Entries whose site publishes no reachable icon (blocked / dead domains).
+# Keep this list short and justified: every other card must ship a bundled icon
+# so no card falls back to the letter placeholder.
+ICON_GAPS = {"AI改图神器", "ClawSkills 技能策展站", "Ponzu"}
+
+
+def _slug_of_url(url: str) -> str:
+    import re
+    from urllib.parse import urlparse
+
+    host = (urlparse(str(url or "")).hostname or "").lower()
+    if host.startswith("www."):
+        host = host[4:]
+    return re.sub(r"[^a-z0-9]+", "-", host).strip("-")
+
+
+def test_every_card_has_a_bundled_icon():
+    """Cards must not depend on remote favicon fallbacks (they 403/404 often)."""
+    payload = build_static_data.build_payload()
+    by_stem = payload["iconByStem"]
+    overrides = payload["iconOverrides"]
+    data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+
+    missing = []
+    for key in ITEM_KEYS:
+        for item in data.get(key, []):
+            local = overrides.get(item.get("name", "")) or by_stem.get(_slug_of_url(item.get("url", "")))
+            if not local:
+                missing.append(item.get("name", "<unnamed>"))
+    assert set(missing) <= ICON_GAPS, f"cards without a bundled icon: {sorted(set(missing) - ICON_GAPS)}"
+
+
+def test_bundled_icons_are_not_letter_placeholder_tiles():
+    """icon.horse answers 200 with a grey letter tile when it cannot resolve a
+    domain; shipping those looks worse than the app's own placeholder."""
+    pytest = __import__("pytest")
+    Image = pytest.importorskip("PIL.Image")
+    import io
+
+    tiles = []
+    for path in (ROOT / "icons").iterdir():
+        if path.suffix.lower() not in {".png", ".ico", ".webp", ".jpg", ".jpeg"}:
+            continue
+        try:
+            im = Image.open(io.BytesIO(path.read_bytes())).convert("RGB")
+        except Exception:
+            continue
+        if im.size != (256, 256):
+            continue
+        cols = {c: n for n, c in im.getcolors(maxcolors=200000)}
+        if all(r == g == b for (r, g, b) in cols) and cols.get((226, 226, 226), 0) >= 40000 and cols.get((120, 120, 120), 0) >= 800:
+            tiles.append(path.name)
+    assert not tiles, f"grey letter-tile placeholders must not be bundled: {sorted(tiles)}"
