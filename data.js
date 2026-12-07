@@ -342,9 +342,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -388,9 +388,9 @@ window.APP_DATA = {
         "设计"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -434,9 +434,9 @@ window.APP_DATA = {
         "工具集"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -457,9 +457,9 @@ window.APP_DATA = {
         "设计"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -480,9 +480,9 @@ window.APP_DATA = {
         "绘本"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -526,9 +526,9 @@ window.APP_DATA = {
         "模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -549,9 +549,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -572,9 +572,9 @@ window.APP_DATA = {
         "ComfyUI"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -595,9 +595,9 @@ window.APP_DATA = {
         "创意"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -623,9 +623,9 @@ window.APP_DATA = {
         "快手"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -669,9 +669,9 @@ window.APP_DATA = {
         "美图"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -692,9 +692,9 @@ window.APP_DATA = {
         "AIGC"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -715,9 +715,9 @@ window.APP_DATA = {
         "设计"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -738,9 +738,9 @@ window.APP_DATA = {
         "在线"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像编辑",
@@ -761,9 +761,9 @@ window.APP_DATA = {
         "图文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -784,9 +784,9 @@ window.APP_DATA = {
         "内容创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -807,9 +807,9 @@ window.APP_DATA = {
         "字节跳动"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -830,9 +830,9 @@ window.APP_DATA = {
         "实时"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -880,9 +880,9 @@ window.APP_DATA = {
         "在线"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像编辑",
@@ -926,9 +926,9 @@ window.APP_DATA = {
         "工具集"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -949,9 +949,9 @@ window.APP_DATA = {
         "专业"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像编辑",
@@ -972,14 +972,41 @@ window.APP_DATA = {
         "绘画"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
           "绘画",
           "视觉创作"
+        ]
+      }
+    },
+    {
+      "id": "810",
+      "name": "Giky API",
+      "url": "https://gikyapi.com/",
+      "category": "AI视频",
+      "description": "托管的文生视频与图生视频 REST API：创建任务后用任务 ID 轮询状态并下载成片，适合把短片生成嵌进商品后台、素材管理或创意工具的开发团队。",
+      "tags": [
+        "视频生成",
+        "文生视频",
+        "图生视频",
+        "异步任务"
+      ],
+      "aliases": [
+        "Giky"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "商品预览短片",
+          "分镜预演",
+          "创意工作流"
         ]
       }
     },
@@ -1041,9 +1068,9 @@ window.APP_DATA = {
         "3D"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1064,9 +1091,9 @@ window.APP_DATA = {
         "文生视频"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1087,9 +1114,9 @@ window.APP_DATA = {
         "图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1110,9 +1137,9 @@ window.APP_DATA = {
         "图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1179,9 +1206,9 @@ window.APP_DATA = {
         "水印"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频编辑",
@@ -1202,9 +1229,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1225,9 +1252,9 @@ window.APP_DATA = {
         "图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1248,9 +1275,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1271,9 +1298,9 @@ window.APP_DATA = {
         "数字人"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1294,9 +1321,9 @@ window.APP_DATA = {
         "数字人"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1317,9 +1344,9 @@ window.APP_DATA = {
         "3D"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1340,9 +1367,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1363,9 +1390,9 @@ window.APP_DATA = {
         "数字人"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1414,9 +1441,9 @@ window.APP_DATA = {
         "数字人"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1460,9 +1487,9 @@ window.APP_DATA = {
         "动画"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1483,9 +1510,9 @@ window.APP_DATA = {
         "编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1506,9 +1533,9 @@ window.APP_DATA = {
         "腾讯"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频生成",
@@ -1529,9 +1556,9 @@ window.APP_DATA = {
         "通义"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1580,9 +1607,9 @@ window.APP_DATA = {
         "社区"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1603,9 +1630,9 @@ window.APP_DATA = {
         "B站"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1626,9 +1653,9 @@ window.APP_DATA = {
         "翻译"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频编辑",
@@ -1649,9 +1676,9 @@ window.APP_DATA = {
         "ACG"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1672,9 +1699,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "视频生成",
@@ -1695,9 +1722,9 @@ window.APP_DATA = {
         "小说"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1741,9 +1768,9 @@ window.APP_DATA = {
         "论文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1764,9 +1791,9 @@ window.APP_DATA = {
         "文案"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1787,9 +1814,9 @@ window.APP_DATA = {
         "新闻"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1810,9 +1837,9 @@ window.APP_DATA = {
         "小说"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1834,9 +1861,9 @@ window.APP_DATA = {
         "英文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "否",
         "scenarios": [
           "写作",
@@ -1858,9 +1885,9 @@ window.APP_DATA = {
         "英文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "否",
         "scenarios": [
           "写作",
@@ -1881,9 +1908,9 @@ window.APP_DATA = {
         "论文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1904,9 +1931,9 @@ window.APP_DATA = {
         "论文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1927,9 +1954,9 @@ window.APP_DATA = {
         "论文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1950,9 +1977,9 @@ window.APP_DATA = {
         "科研"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1973,9 +2000,9 @@ window.APP_DATA = {
         "学术"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -1996,9 +2023,9 @@ window.APP_DATA = {
         "论文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2019,9 +2046,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2042,9 +2069,9 @@ window.APP_DATA = {
         "PPT"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2065,9 +2092,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2088,9 +2115,9 @@ window.APP_DATA = {
         "快速"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2111,9 +2138,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2134,9 +2161,9 @@ window.APP_DATA = {
         "文秘"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2157,9 +2184,9 @@ window.APP_DATA = {
         "小说"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2180,9 +2207,9 @@ window.APP_DATA = {
         "代码"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2203,9 +2230,9 @@ window.APP_DATA = {
         "小说"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2226,9 +2253,9 @@ window.APP_DATA = {
         "阅读"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2249,9 +2276,9 @@ window.APP_DATA = {
         "平台"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2272,9 +2299,9 @@ window.APP_DATA = {
         "小说"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2295,9 +2322,9 @@ window.APP_DATA = {
         "科研"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "写作",
@@ -2342,9 +2369,9 @@ window.APP_DATA = {
         "英文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "否",
         "scenarios": [
           "写作",
@@ -2531,9 +2558,9 @@ window.APP_DATA = {
         "翻译"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "语音识别",
@@ -2554,9 +2581,9 @@ window.APP_DATA = {
         "视频"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "语音编辑",
@@ -2577,9 +2604,9 @@ window.APP_DATA = {
         "中文"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "音乐生成",
@@ -2600,9 +2627,9 @@ window.APP_DATA = {
         "会议"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "降噪",
@@ -2623,9 +2650,9 @@ window.APP_DATA = {
         "可视化"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "数据分析",
@@ -2646,9 +2673,9 @@ window.APP_DATA = {
         "PDF"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "文档分析",
@@ -2692,9 +2719,9 @@ window.APP_DATA = {
         "报表"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "数据分析",
@@ -2715,9 +2742,9 @@ window.APP_DATA = {
         "大数据"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "数据分析",
@@ -2738,9 +2765,9 @@ window.APP_DATA = {
         "学术"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "文献管理",
@@ -2899,9 +2926,9 @@ window.APP_DATA = {
         "Office"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "办公",
@@ -2922,9 +2949,9 @@ window.APP_DATA = {
         "协作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公",
@@ -2968,9 +2995,9 @@ window.APP_DATA = {
         "协作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "笔记",
@@ -2991,9 +3018,9 @@ window.APP_DATA = {
         "演示"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "PPT",
@@ -3014,9 +3041,9 @@ window.APP_DATA = {
         "演示"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "PPT",
@@ -3037,9 +3064,9 @@ window.APP_DATA = {
         "演示"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "PPT",
@@ -3060,9 +3087,9 @@ window.APP_DATA = {
         "文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "PPT",
@@ -3083,9 +3110,9 @@ window.APP_DATA = {
         "专业"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "PPT",
@@ -3106,9 +3133,9 @@ window.APP_DATA = {
         "演示"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "PPT",
@@ -3129,9 +3156,9 @@ window.APP_DATA = {
         "无广告"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "搜索",
@@ -3152,9 +3179,9 @@ window.APP_DATA = {
         "办公"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "数据分析",
@@ -3198,9 +3225,9 @@ window.APP_DATA = {
         "合规"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "内容审核",
@@ -3221,9 +3248,9 @@ window.APP_DATA = {
         "防伪"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "安全检测",
@@ -3267,9 +3294,9 @@ window.APP_DATA = {
         "Vite"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "构建工具",
@@ -3290,9 +3317,9 @@ window.APP_DATA = {
         "托管"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "部署",
@@ -3336,9 +3363,9 @@ window.APP_DATA = {
         "协作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "设计",
@@ -3359,9 +3386,9 @@ window.APP_DATA = {
         "绘图"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "设计",
@@ -3382,9 +3409,9 @@ window.APP_DATA = {
         "IDE"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "编程",
@@ -3405,9 +3432,9 @@ window.APP_DATA = {
         "应用开发"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "无代码",
@@ -3428,9 +3455,9 @@ window.APP_DATA = {
         "应用开发"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "零代码",
@@ -3474,9 +3501,9 @@ window.APP_DATA = {
         "文献"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "研究",
@@ -3497,9 +3524,9 @@ window.APP_DATA = {
         "创作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "图像生成",
@@ -3520,9 +3547,9 @@ window.APP_DATA = {
         "案例检索"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "法律",
@@ -3566,9 +3593,9 @@ window.APP_DATA = {
         "社区"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "编程",
@@ -3589,9 +3616,9 @@ window.APP_DATA = {
         "转文字"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "语音识别",
@@ -3709,9 +3736,9 @@ window.APP_DATA = {
         "演示"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "部分",
         "scenarios": [
           "模型",
@@ -4209,9 +4236,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -4233,9 +4260,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -4256,9 +4283,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -4280,9 +4307,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -4303,9 +4330,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -4326,9 +4353,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -4350,9 +4377,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -4374,9 +4401,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -4397,9 +4424,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -4420,9 +4447,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -4444,9 +4471,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -4467,9 +4494,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -4490,9 +4517,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -4513,9 +4540,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -4536,9 +4563,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -4559,9 +4586,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -4582,9 +4609,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -4604,9 +4631,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -4627,9 +4654,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -4649,9 +4676,9 @@ window.APP_DATA = {
         "办公"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -4672,9 +4699,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -4695,9 +4722,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -4717,9 +4744,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -4739,9 +4766,9 @@ window.APP_DATA = {
         "智能体"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -4761,9 +4788,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -4784,9 +4811,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -4806,9 +4833,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -4828,9 +4855,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -4850,9 +4877,9 @@ window.APP_DATA = {
         "写作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -4873,9 +4900,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -4896,9 +4923,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -4919,9 +4946,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -4942,9 +4969,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -4964,9 +4991,9 @@ window.APP_DATA = {
         "写作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -4986,9 +5013,9 @@ window.APP_DATA = {
         "写作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -5009,9 +5036,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5032,9 +5059,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5054,9 +5081,9 @@ window.APP_DATA = {
         "智能体"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -5076,9 +5103,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -5098,9 +5125,9 @@ window.APP_DATA = {
         "写作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -5120,9 +5147,9 @@ window.APP_DATA = {
         "写作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -5143,9 +5170,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -5166,9 +5193,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -5189,9 +5216,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -5212,9 +5239,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -5235,9 +5262,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -5257,9 +5284,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -5280,9 +5307,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5303,9 +5330,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5326,9 +5353,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -5349,9 +5376,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5372,9 +5399,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -5395,9 +5422,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -5417,9 +5444,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -5440,9 +5467,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -5462,9 +5489,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -5484,9 +5511,9 @@ window.APP_DATA = {
         "办公"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -5507,9 +5534,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5530,9 +5557,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -5553,9 +5580,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -5575,9 +5602,9 @@ window.APP_DATA = {
         "写作"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -5597,9 +5624,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -5620,9 +5647,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -5642,9 +5669,9 @@ window.APP_DATA = {
         "办公"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -5665,9 +5692,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5688,9 +5715,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -5711,9 +5738,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -5734,9 +5761,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5756,9 +5783,9 @@ window.APP_DATA = {
         "智能体"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -5778,9 +5805,9 @@ window.APP_DATA = {
         "办公"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -5801,9 +5828,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5823,9 +5850,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -5846,9 +5873,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -5868,9 +5895,9 @@ window.APP_DATA = {
         "编程"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -5890,9 +5917,9 @@ window.APP_DATA = {
         "效率"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -5912,9 +5939,9 @@ window.APP_DATA = {
         "影音"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -5934,9 +5961,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -5956,9 +5983,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -5978,9 +6005,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6000,9 +6027,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6022,9 +6049,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6044,9 +6071,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6066,9 +6093,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -6088,9 +6115,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6110,9 +6137,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6132,9 +6159,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -6154,9 +6181,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6176,9 +6203,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6198,9 +6225,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6220,9 +6247,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6242,9 +6269,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -6264,9 +6291,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6286,9 +6313,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6308,9 +6335,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -6330,9 +6357,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -6352,9 +6379,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6374,9 +6401,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6396,9 +6423,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -6418,9 +6445,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -6440,9 +6467,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -6462,9 +6489,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -6484,9 +6511,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -6506,9 +6533,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6528,9 +6555,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6550,9 +6577,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6572,9 +6599,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6594,9 +6621,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6616,9 +6643,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6638,9 +6665,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -6660,9 +6687,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -6682,9 +6709,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6704,9 +6731,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -6726,9 +6753,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6748,9 +6775,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -6770,9 +6797,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -6792,9 +6819,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -6814,9 +6841,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -6836,9 +6863,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6858,9 +6885,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6880,9 +6907,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6902,9 +6929,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6924,9 +6951,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -6946,9 +6973,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -6968,9 +6995,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -6990,9 +7017,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -7012,9 +7039,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -7034,9 +7061,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -7056,9 +7083,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7078,9 +7105,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -7100,9 +7127,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -7122,9 +7149,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -7144,9 +7171,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -7166,9 +7193,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -7188,9 +7215,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -7210,9 +7237,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -7232,9 +7259,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7254,9 +7281,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -7276,9 +7303,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -7298,9 +7325,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -7320,9 +7347,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -7342,9 +7369,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7364,9 +7391,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7386,9 +7413,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7408,9 +7435,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7430,9 +7457,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7452,9 +7479,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7474,9 +7501,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7496,9 +7523,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7518,9 +7545,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7540,9 +7567,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7562,9 +7589,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -7584,9 +7611,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -7606,9 +7633,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -7628,9 +7655,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -7650,9 +7677,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7672,9 +7699,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -7694,9 +7721,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -7716,9 +7743,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -7738,9 +7765,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7760,9 +7787,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -7782,9 +7809,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -7804,9 +7831,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -7826,9 +7853,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7848,9 +7875,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -7870,9 +7897,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -7892,9 +7919,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -7914,9 +7941,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -7936,9 +7963,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -7958,9 +7985,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -7980,9 +8007,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -8002,9 +8029,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8024,9 +8051,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -8046,9 +8073,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8068,9 +8095,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -8090,9 +8117,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8112,9 +8139,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -8134,9 +8161,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -8156,9 +8183,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -8178,9 +8205,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8200,9 +8227,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -8222,9 +8249,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -8244,9 +8271,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8266,9 +8293,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8288,9 +8315,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8310,9 +8337,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -8332,9 +8359,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -8354,9 +8381,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -8376,9 +8403,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -8398,9 +8425,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -8420,9 +8447,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -8442,9 +8469,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -8464,9 +8491,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -8486,9 +8513,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8508,9 +8535,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8530,9 +8557,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -8552,9 +8579,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8574,9 +8601,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8596,9 +8623,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -8618,9 +8645,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8640,9 +8667,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8662,9 +8689,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8684,9 +8711,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -8706,9 +8733,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -8728,9 +8755,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -8750,9 +8777,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -8772,9 +8799,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8794,9 +8821,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -8816,9 +8843,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -8838,9 +8865,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -8860,9 +8887,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -8882,9 +8909,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -8904,9 +8931,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -8926,9 +8953,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -8948,9 +8975,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -8970,9 +8997,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -8992,9 +9019,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -9014,9 +9041,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9036,9 +9063,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9058,9 +9085,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -9080,9 +9107,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9102,9 +9129,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -9124,9 +9151,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -9146,9 +9173,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -9168,9 +9195,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -9190,9 +9217,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -9212,9 +9239,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9234,9 +9261,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9256,9 +9283,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -9278,9 +9305,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -9300,9 +9327,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -9322,9 +9349,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -9344,9 +9371,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9366,9 +9393,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -9388,9 +9415,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -9410,9 +9437,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -9432,9 +9459,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -9454,9 +9481,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -9476,9 +9503,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -9498,9 +9525,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -9520,9 +9547,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -9542,9 +9569,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -9564,9 +9591,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -9586,9 +9613,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -9608,9 +9635,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -9630,9 +9657,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -9652,9 +9679,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -9674,9 +9701,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9696,9 +9723,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -9718,9 +9745,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -9740,9 +9767,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9762,9 +9789,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9784,9 +9811,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -9806,9 +9833,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -9828,9 +9855,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -9850,9 +9877,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -9872,9 +9899,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -9894,9 +9921,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -9916,9 +9943,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -9938,9 +9965,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -9960,9 +9987,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -9982,9 +10009,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -10004,9 +10031,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10026,9 +10053,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -10048,9 +10075,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10070,9 +10097,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -10092,9 +10119,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -10114,9 +10141,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -10136,9 +10163,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -10158,9 +10185,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -10180,9 +10207,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -10202,9 +10229,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10224,9 +10251,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10246,9 +10273,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10268,9 +10295,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10290,9 +10317,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10312,9 +10339,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -10334,9 +10361,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10356,9 +10383,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10378,9 +10405,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10400,9 +10427,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10422,9 +10449,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10444,9 +10471,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10466,9 +10493,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -10488,9 +10515,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -10510,9 +10537,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10532,9 +10559,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -10554,9 +10581,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10576,9 +10603,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10598,9 +10625,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -10620,9 +10647,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -10642,9 +10669,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -10664,9 +10691,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10686,9 +10713,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -10708,9 +10735,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10730,9 +10757,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10752,9 +10779,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -10774,9 +10801,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -10796,9 +10823,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10818,9 +10845,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10840,9 +10867,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -10862,9 +10889,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -10884,9 +10911,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10906,9 +10933,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10928,9 +10955,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -10950,9 +10977,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -10972,9 +10999,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -10994,9 +11021,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11016,9 +11043,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -11038,9 +11065,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11060,9 +11087,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -11082,9 +11109,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -11104,9 +11131,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11126,9 +11153,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -11148,9 +11175,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -11170,9 +11197,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -11192,9 +11219,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11214,9 +11241,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11236,9 +11263,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11258,9 +11285,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11280,9 +11307,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11302,9 +11329,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -11324,9 +11351,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -11346,9 +11373,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11368,9 +11395,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -11390,9 +11417,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -11412,9 +11439,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -11434,9 +11461,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -11456,9 +11483,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11478,9 +11505,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -11500,9 +11527,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -11522,9 +11549,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -11544,9 +11571,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -11566,9 +11593,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -11588,9 +11615,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -11610,9 +11637,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -11632,9 +11659,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -11654,9 +11681,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -11676,9 +11703,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -11698,9 +11725,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11720,9 +11747,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11742,9 +11769,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -11764,9 +11791,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11786,9 +11813,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -11808,9 +11835,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -11830,9 +11857,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -11852,9 +11879,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -11874,9 +11901,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -11896,9 +11923,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -11918,9 +11945,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -11940,9 +11967,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -11962,9 +11989,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -11984,9 +12011,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12006,9 +12033,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12028,9 +12055,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12050,9 +12077,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12072,9 +12099,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -12094,9 +12121,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -12116,9 +12143,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12138,9 +12165,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12160,9 +12187,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -12182,9 +12209,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -12204,9 +12231,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -12226,9 +12253,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -12248,9 +12275,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -12270,9 +12297,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12292,9 +12319,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -12314,9 +12341,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -12336,9 +12363,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12358,9 +12385,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12380,9 +12407,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12402,9 +12429,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12424,9 +12451,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12446,9 +12473,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12468,9 +12495,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "3D建模",
@@ -12490,9 +12517,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12512,9 +12539,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -12534,9 +12561,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12556,9 +12583,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12578,9 +12605,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12600,9 +12627,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12622,9 +12649,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12644,9 +12671,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12666,9 +12693,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12688,9 +12715,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12710,9 +12737,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -12732,9 +12759,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -12754,9 +12781,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -12776,9 +12803,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12798,9 +12825,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -12820,9 +12847,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -12842,9 +12869,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12864,9 +12891,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12886,9 +12913,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -12908,9 +12935,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -12930,9 +12957,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -12952,9 +12979,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -12974,9 +13001,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -12996,9 +13023,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13018,9 +13045,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13040,9 +13067,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13062,9 +13089,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -13084,9 +13111,9 @@ window.APP_DATA = {
         "数据文档"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "信息检索",
@@ -13106,9 +13133,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13128,9 +13155,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13150,9 +13177,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -13172,9 +13199,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13194,9 +13221,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13216,9 +13243,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13238,9 +13265,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -13260,9 +13287,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13282,9 +13309,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -13304,9 +13331,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13326,9 +13353,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13348,9 +13375,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13370,9 +13397,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13392,9 +13419,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13414,9 +13441,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13436,9 +13463,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13458,9 +13485,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -13480,9 +13507,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13502,9 +13529,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13524,9 +13551,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13546,9 +13573,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13568,9 +13595,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13590,9 +13617,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13612,9 +13639,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13634,9 +13661,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -13656,9 +13683,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13678,9 +13705,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13700,9 +13727,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13722,9 +13749,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -13744,9 +13771,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -13766,9 +13793,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13788,9 +13815,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -13810,9 +13837,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13832,9 +13859,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -13854,9 +13881,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -13876,9 +13903,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -13898,9 +13925,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -13920,9 +13947,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -13942,9 +13969,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -13964,9 +13991,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -13986,9 +14013,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -14008,9 +14035,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14030,9 +14057,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14052,9 +14079,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -14074,9 +14101,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -14096,9 +14123,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14118,9 +14145,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14140,9 +14167,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14162,9 +14189,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14184,9 +14211,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14206,9 +14233,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -14228,9 +14255,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -14250,9 +14277,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14272,9 +14299,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14294,9 +14321,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14316,9 +14343,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14338,9 +14365,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14360,9 +14387,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -14382,9 +14409,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -14404,9 +14431,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -14426,9 +14453,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14448,9 +14475,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14470,9 +14497,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14492,9 +14519,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14514,9 +14541,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -14536,9 +14563,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14558,9 +14585,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -14580,9 +14607,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14602,9 +14629,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14624,9 +14651,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14646,9 +14673,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14668,9 +14695,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14690,9 +14717,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14712,9 +14739,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -14734,9 +14761,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14756,9 +14783,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14778,9 +14805,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14800,9 +14827,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14822,9 +14849,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14844,9 +14871,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -14866,9 +14893,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -14888,9 +14915,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -14910,9 +14937,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14932,9 +14959,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -14954,9 +14981,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -14976,9 +15003,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -14998,9 +15025,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15020,9 +15047,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -15042,9 +15069,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15064,9 +15091,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15086,9 +15113,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15108,9 +15135,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15130,9 +15157,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15152,9 +15179,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15174,9 +15201,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15196,9 +15223,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15218,9 +15245,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15240,9 +15267,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15262,9 +15289,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15284,9 +15311,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15306,9 +15333,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -15328,9 +15355,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15350,9 +15377,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15372,9 +15399,9 @@ window.APP_DATA = {
         "效率工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "效率提升",
@@ -15394,9 +15421,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15416,9 +15443,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -15438,9 +15465,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -15460,9 +15487,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15482,9 +15509,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15504,9 +15531,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15526,9 +15553,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15548,9 +15575,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15570,9 +15597,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -15592,9 +15619,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15614,9 +15641,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15636,9 +15663,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15658,9 +15685,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15680,9 +15707,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15702,9 +15729,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15724,9 +15751,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15746,9 +15773,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -15768,9 +15795,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15790,9 +15817,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15812,9 +15839,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -15834,9 +15861,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -15856,9 +15883,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -15878,9 +15905,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -15900,9 +15927,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -15922,9 +15949,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -15944,9 +15971,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15966,9 +15993,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -15988,9 +16015,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "任务自动化",
@@ -16010,9 +16037,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16032,9 +16059,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -16054,9 +16081,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -16076,9 +16103,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -16098,9 +16125,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16120,9 +16147,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16142,9 +16169,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -16164,9 +16191,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16186,9 +16213,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16208,9 +16235,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -16230,9 +16257,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16252,9 +16279,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -16274,9 +16301,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16296,9 +16323,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -16318,9 +16345,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -16340,9 +16367,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16362,9 +16389,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16384,9 +16411,9 @@ window.APP_DATA = {
         "AI图像"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "图像生成",
@@ -16406,9 +16433,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16428,9 +16455,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -16450,9 +16477,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16472,9 +16499,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -16494,9 +16521,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16516,9 +16543,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16538,9 +16565,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -16560,9 +16587,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16582,9 +16609,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16604,9 +16631,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -16626,9 +16653,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -16648,9 +16675,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16670,9 +16697,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -16692,9 +16719,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -16714,9 +16741,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -16736,9 +16763,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -16758,9 +16785,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16780,9 +16807,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16802,9 +16829,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "文案写作",
@@ -16824,9 +16851,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -16846,9 +16873,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -16868,9 +16895,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16890,9 +16917,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16912,9 +16939,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16934,9 +16961,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -16956,9 +16983,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -16978,9 +17005,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -17000,9 +17027,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -17022,9 +17049,9 @@ window.APP_DATA = {
         "AI工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "通用问答",
@@ -17044,9 +17071,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -17066,9 +17093,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -17088,9 +17115,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -17110,9 +17137,9 @@ window.APP_DATA = {
         "AI影音编辑"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视频剪辑",
@@ -17132,9 +17159,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "办公协作",
@@ -17154,9 +17181,9 @@ window.APP_DATA = {
         "工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "代码生成",
@@ -17176,9 +17203,9 @@ window.APP_DATA = {
         "设计工具"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "视觉设计",
@@ -17198,9 +17225,9 @@ window.APP_DATA = {
         "AI训练模型"
       ],
       "compare": {
-        "price": "免费+付费",
-        "openSource": "部分",
-        "api": "部分",
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
         "chinese": "是",
         "scenarios": [
           "模型训练",
@@ -21884,6 +21911,83 @@ window.APP_DATA = {
         "需求",
         "验收",
         "协作"
+      ]
+    },
+    {
+      "id": "recipe-ai-content",
+      "scene": "AI 辅助内容创作",
+      "category": "内容创作",
+      "roles": [
+        "内容运营",
+        "自媒体作者",
+        "产品经理"
+      ],
+      "pain": "从选题、成稿到配图改编要在多个工具间反复搬运，风格漂移、素材无出处、发布前没人审事实",
+      "tools": [
+        "秘塔AI搜索",
+        "ChatGPT",
+        "Claude",
+        "Midjourney",
+        "Gamma",
+        "剪映"
+      ],
+      "steps": [
+        "用秘塔AI搜索收集选题相关资料，保留可引用的来源链接",
+        "让 ChatGPT 产出大纲与初稿，明确目标读者与发布渠道",
+        "用 Claude 做长文润色与逻辑复核，检查事实与来源是否对得上",
+        "用 Midjourney 生成题图与插图，风格关键词固化成模板复用",
+        "用 Gamma 把成稿转成幻灯片或封面页，剪映剪出短视频版投放多渠道"
+      ],
+      "prompt": "你是资深内容编辑。围绕主题 {{TOPIC}} 产出一篇面向 {{AUDIENCE}} 的稿件：先给 3 个差异化选题角度并说明取舍，再按选定角度输出大纲（含每节要点与引用来源位置），最后写成全文。要求：结论有来源支撑、不用空话套话、结尾给出 3 条可执行的读者行动建议。",
+      "checklist": [
+        "每个事实性结论都有可点开的来源",
+        "成稿与初稿风格一致，没有多模型拼接痕迹",
+        "配图版权与生成声明符合发布平台规则",
+        "标题没有夸大到与内容不符",
+        "短视频版保留原文核心结论"
+      ],
+      "tags": [
+        "内容",
+        "创作",
+        "多渠道"
+      ]
+    },
+    {
+      "id": "recipe-ai-data",
+      "scene": "AI 辅助数据分析",
+      "category": "数据分析",
+      "roles": [
+        "数据分析师",
+        "运营",
+        "产品经理"
+      ],
+      "pain": "临时取数依赖排期、清洗规则不透明、图表口径对不上，结论缺少独立复核就进了汇报",
+      "tools": [
+        "ChatGPT",
+        "Claude",
+        "DeepSeek",
+        "n8n",
+        "Dify"
+      ],
+      "steps": [
+        "用 ChatGPT 把业务问题翻译成 SQL，逐条解释字段口径与过滤条件",
+        "先在小样本上跑通并人工核对行数与聚合值，再放量全量查询",
+        "用 Claude 评审口径：是否重复计数、时间窗是否对齐、异常值怎么处理",
+        "用 DeepSeek 对结果表做归因推理，产出 3 个可验证的假设",
+        "用 n8n 把「取数-清洗-出图」固化为定时流水线，Dify 沉淀成内部问答机器人供团队复用"
+      ],
+      "prompt": "你是数据分析师。基于以下数据表结构和业务问题 {{DATA_QUESTION}}：先复述你对口径的理解并列出歧义点向我确认，再生成带注释的 SQL，说明每层 CTE 的作用；输出结果后给出图表建议（图型、维度、注意事项）与 3 条结论可能不成立的反例场景。",
+      "checklist": [
+        "SQL 口径经第二人（或第二个模型）独立复核",
+        "小样本先行，全量查询前核对行数与总量",
+        "异常值与空值处理规则写入注释而非口口相传",
+        "结论附上反例场景，不做超出数据的推断",
+        "可复用的取数逻辑固化为流水线而不是一次性脚本"
+      ],
+      "tags": [
+        "数据",
+        "分析",
+        "口径"
       ]
     }
   ],

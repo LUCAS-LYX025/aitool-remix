@@ -110,3 +110,43 @@ def test_link_status_snapshot_shape():
     snapshot = json.loads((ROOT / "link-status.json").read_text(encoding="utf-8"))
     assert set(snapshot) == {"checkedAt", "checked", "failed"}
     assert isinstance(snapshot["failed"], dict)
+
+
+def test_decision_score_excludes_unknown_dims():
+    """#98: 未知 dims return None, are excluded from numerator AND denominator,
+    and the unknown axes are reported for UI annotation."""
+    app = _load_app()
+    weights = dict(app.DECISION_DEFAULT_WEIGHTS)
+    unknown_item = {
+        "name": "Unknown",
+        "url": "https://example.com/",
+        "compare": {"price": "未知", "openSource": "未知", "api": "未知", "chinese": "是", "scenarios": []},
+        "tags": ["x", "y", "z"],
+        "description": "持续更新的工具",
+    }
+    score, metrics = app.decision_score(unknown_item, "", weights)
+    assert metrics["price"] is None
+    assert metrics["openSource"] is None
+    assert metrics["api"] is None
+    assert metrics["chinese"] == 5.0
+    # only chinese(3) + scenario(4) + maintenance(2) = 9 weight counts
+    # chinese 5*3 + scenario 2*4 + maintenance 5*2 = 33 -> 33/45 = 73
+    assert score == 73, f"score should come only from known dims, got {score}"
+    unknown = app.decision_unknown_dims(unknown_item)
+    assert set(unknown) == {"价格", "开源", "API"}
+
+
+def test_decision_hard_constraints_reject_unknown_dims():
+    """#98: '必须开源/有API/中文' cannot be satisfied by an unknown value."""
+    app = _load_app()
+    unknown_item = {
+        "name": "Unknown",
+        "url": "https://example.com/",
+        "compare": {"price": "未知", "openSource": "未知", "api": "未知", "chinese": "未知", "scenarios": []},
+        "tags": ["x", "y", "z"],
+        "description": "普通工具",
+    }
+    metrics = app.decision_metrics(unknown_item, "")
+    for key in ("openSource", "api", "chinese", "price"):
+        assert metrics[key] is None, f"{key} should be unknown, got {metrics[key]!r}"
+    assert metrics["openSource"] is None or not metrics["openSource"] > 1.0

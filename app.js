@@ -6,10 +6,14 @@
 
   const CATEGORY_TABS = ['AI工具', '软件测试工具', 'OpenClaw', '场景配方'];
   const WORKSPACE_KEY = 'aitool-remix-workspace-v1';
+  // Issue #86: 768 cards in one shot meant ~11.7k DOM nodes and a 57k px page.
+  // Render the first batch and let the user pull more.
+  const PAGE_SIZE = 60;
   const linkStatus = { checkedAt: '', failed: {} };
   const state = {
     activeTab: (data.tabs && data.tabs[0]) || 'AI工具',
     search: '',
+    shown: PAGE_SIZE,
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
       'knowledgePlanet',
@@ -251,7 +255,8 @@
   }
 
   function renderFilters(payload, countMap) {
-    const selected = selectedCategory(state.activeTab);
+    // Issue #87: the category chips duplicated the sidebar one-for-one, eating
+    // 250px + 3 rows of the first screen. The sidebar is the single entry now.
     return `
       <div class="filters">
         <div class="search-wrap">
@@ -264,13 +269,6 @@
           />
           <button class="search-clear" type="button" data-clear aria-label="清除搜索" ${state.search ? '' : 'hidden'}>×</button>
         </div>
-        ${
-          payload.categories.length
-            ? `<div class="category-row" data-category-row>
-                ${categoryButtons(payload.categories, countMap, selected, 'category-chip', true)}
-              </div>`
-            : ''
-        }
       </div>
     `;
   }
@@ -325,8 +323,13 @@
 
   function resultsHtml(payload) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
-    const body = filtered.length
-      ? `<div class="grid">${filtered.map((item, index) => renderCard(item, index)).join('')}</div>`
+    const shown = filtered.slice(0, state.shown);
+    const rest = filtered.length - shown.length;
+    const body = shown.length
+      ? `<div class="grid">${shown.map((item, index) => renderCard(item, index)).join('')}</div>` +
+        (rest > 0
+          ? `<div class="load-more-wrap"><button class="load-more" type="button" data-load-more>加载更多（还有 ${rest} 条）</button></div>`
+          : '')
       : '<div class="empty">没有匹配项，试试更短关键词或切换分类。</div>';
     return { html: body, count: filtered.length, total: payload.items.length };
   }
@@ -442,18 +445,27 @@
       .filter((entry) => entry.payload.items.length);
   }
 
+  // Issue #98: 未知/未核实/不适用 returns null so the scorer can exclude the
+  // axis instead of silently granting a mid-band score to a guess.
   function flagScore(value) {
     const text = String(value || '').trim();
     if (text === '是') return 5;
     if (text === '部分') return 3;
     if (text === '否') return 1;
-    return 2;
+    return null;
   }
 
   function decisionMetrics(item, task) {
     const compare = item.compare || {};
-    const price = String(compare.price || '').toLowerCase();
-    const priceScore = /免费|开源|试用|free|trial/.test(price) ? 5 : /付费|订阅|商业|paid/.test(price) ? 3 : 2;
+    const rawPrice = String(compare.price || '').trim();
+    const priceUnknown = !rawPrice || /未知|未核实|不适用|unknown/i.test(rawPrice);
+    const priceScore = priceUnknown
+      ? null
+      : /免费|开源|试用|free|trial/.test(rawPrice.toLowerCase())
+      ? 5
+      : /付费|订阅|商业|paid/.test(rawPrice.toLowerCase())
+      ? 3
+      : null;
     const blob = itemSearchText(item) + ' ' + JSON.stringify(item.compare || {});
     const lower = blob.toLowerCase();
     const maintenance = /停止维护|已停服|unmaintained|deprecated|不再维护/.test(lower)
@@ -476,13 +488,18 @@
   function decisionScore(item, task, weights) {
     const metrics = decisionMetrics(item, task);
     const keys = Object.keys(weights);
-    const total = keys.reduce((sum, k) => sum + Math.max(0, Number(weights[k]) || 0), 0);
-    if (!total) return { score: 0, metrics };
-    const weighted = keys.reduce(
+    const known = keys.filter((k) => metrics[k] !== null && metrics[k] !== undefined);
+    const total = known.reduce((sum, k) => sum + Math.max(0, Number(weights[k]) || 0), 0);
+    if (!total) return { score: 0, metrics, unknown: keys.filter((k) => !known.includes(k)) };
+    const weighted = known.reduce(
       (sum, k) => sum + metrics[k] * Math.max(0, Number(weights[k]) || 0),
       0
     );
-    return { score: Math.round((weighted / (total * 5)) * 100), metrics };
+    return {
+      score: Math.round((weighted / (total * 5)) * 100),
+      metrics,
+      unknown: keys.filter((k) => !known.includes(k))
+    };
   }
 
   function decisionVerdict(score) {
@@ -503,16 +520,18 @@
     const scored = [];
     candidates.forEach(({ tab, item }) => {
       const metrics = decisionMetrics(item, cfg.task);
-      if (cfg.open && metrics.openSource <= 1) return;
-      if (cfg.api && metrics.api <= 1) return;
-      if (cfg.chinese && metrics.chinese <= 1) return;
-      if (cfg.free && metrics.price > 3) return;
+      // Hard constraints require a *known* positive; unknown dims cannot
+      // silently satisfy a requirement (issue #98).
+      if (cfg.open && !(metrics.openSource > 1)) return;
+      if (cfg.api && !(metrics.api > 1)) return;
+      if (cfg.chinese && !(metrics.chinese > 1)) return;
+      if (cfg.free && metrics.price !== 5) return;
       if (cfg.private) {
         const blob = itemSearchText(item).toLowerCase();
         if (!/私有部署|本地部署|自托管|self-host|self host|docker|离线/.test(blob)) return;
       }
       const result = decisionScore(item, cfg.task, cfg.weights);
-      scored.push({ tab, item, score: result.score, metrics: result.metrics });
+      scored.push({ tab, item, score: result.score, metrics: result.metrics, unknown: result.unknown });
     });
     scored.sort((a, b) => b.score - a.score);
     return scored;
@@ -534,9 +553,13 @@
 
     const table = top.length
       ? `<table class="panel-table"><thead><tr><th>工具</th><th>栏目</th><th>得分</th><th>结论</th></tr></thead><tbody>${top
-          .map(
-            (row) => `<tr><td>${escapeHtml(row.item.name)}</td><td>${escapeHtml(row.tab)}</td><td>${row.score}</td><td>${decisionVerdict(row.score)}</td></tr>`
-          )
+          .map((row) => {
+            const warn =
+              row.unknown && row.unknown.length
+                ? ` <span class="score-warn" title="${escapeHtml(row.unknown.join('、'))}">（${row.unknown.length} 个维度数据不足）</span>`
+                : '';
+            return `<tr><td>${escapeHtml(row.item.name)}</td><td>${escapeHtml(row.tab)}</td><td>${row.score}${warn}</td><td>${decisionVerdict(row.score)}</td></tr>`;
+          })
           .join('')}</tbody></table>`
       : '<div class="empty">没有满足硬约束的候选，试着放宽条件。</div>';
 
@@ -563,7 +586,7 @@
         <div class="toolboard">
           <div class="panel-intro">
             <h2>选型决策器</h2>
-            <p>先设硬约束，再按权重打分。维护活跃度与私有部署由描述/标签推断，无法确认的不编造。</p>
+            <p>先设硬约束，再按权重打分。未知/未核实的维度不计入总分并在结果中标注「数据不足」，不会编造中间分。</p>
           </div>
           <div class="decision-controls">
             <label>候选范围
@@ -676,7 +699,14 @@
     `;
   }
 
+  let renderedTab = null;
+
   function render() {
+    // Switching tabs (or full re-render into a different tab) resets pagination.
+    if (renderedTab !== state.activeTab) {
+      state.shown = PAGE_SIZE;
+      renderedTab = state.activeTab;
+    }
     const special =
       state.activeTab === '场景配方'
         ? renderRecipesPanel()
@@ -717,7 +747,7 @@
             : `<section class="main-panel">
                 <div class="toolboard">
                   ${renderFilters(payload, countMap)}
-                  <div class="meta-row" data-meta>${renderMeta(results.count, results.total)}</div>
+                  <div class="meta-row" data-meta aria-live="polite">${renderMeta(results.count, results.total)}</div>
                   <div data-results>${results.html}</div>
                 </div>
               </section>`
@@ -742,9 +772,6 @@
 
     const meta = app.querySelector('[data-meta]');
     if (meta) meta.innerHTML = renderMeta(results.count, results.total);
-
-    const chips = app.querySelector('[data-category-row]');
-    if (chips) chips.innerHTML = categoryButtons(payload.categories, countMap, selected, 'category-chip', true);
 
     const side = app.querySelector('[data-side-list]');
     if (side) side.innerHTML = categoryButtons(payload.categories, countMap, selected, 'side-item', true);
@@ -777,8 +804,16 @@
     if (categoryBtn) {
       cancelScheduledSearchRender();
       state['category_' + state.activeTab] = categoryBtn.getAttribute('data-category') || '全部';
+      state.shown = PAGE_SIZE;
       if (state.activeTab === '场景配方') render();
       else refreshResults();
+      return;
+    }
+
+    const loadMore = event.target.closest('[data-load-more]');
+    if (loadMore) {
+      state.shown += PAGE_SIZE;
+      refreshResults();
       return;
     }
 
@@ -905,6 +940,7 @@
     if (clearBtn) {
       cancelScheduledSearchRender();
       state.search = '';
+      state.shown = PAGE_SIZE;
       const input = app.querySelector('[data-search-input]');
       if (input) {
         input.value = '';
@@ -932,6 +968,7 @@
       if (!event.target.matches || !event.target.matches('[data-search-input]')) return;
       composing = false;
       state.search = event.target.value || '';
+      state.shown = PAGE_SIZE;
       refreshResults();
     },
     true
@@ -940,6 +977,7 @@
   app.addEventListener('input', (event) => {
     const input = event.target;
     if (!input.matches || !input.matches('[data-search-input]')) return;
+    if (input.value !== state.search) state.shown = PAGE_SIZE;
     state.search = input.value || '';
     if (composing) return;
     cancelScheduledSearchRender();

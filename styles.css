@@ -271,33 +271,7 @@ body {
   cursor: pointer;
 }
 
-.category-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.category-chip {
-  border: 1px solid var(--line);
-  background: #fff;
-  border-radius: 999px;
-  padding: 7px 12px;
-  font-size: 0.85rem;
-  cursor: pointer;
-  color: var(--muted);
-  transition: 0.2s ease;
-}
-
-.category-chip:hover {
-  border-color: rgba(217, 95, 45, 0.35);
-  color: #9b451f;
-}
-
-.category-chip.active {
-  color: #fff;
-  border-color: transparent;
-  background: linear-gradient(100deg, #d95f2d, #f08f3f);
-}
+/* Issue #87: chips row removed — the sidebar is the single category filter. */
 
 .meta-row {
   display: flex;
@@ -312,8 +286,36 @@ body {
 .grid {
   margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
   gap: 12px;
+}
+
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 6px;
+}
+
+.load-more {
+  border: 1px solid var(--line);
+  background: #fff;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: 0.2s ease;
+}
+
+.load-more:hover {
+  border-color: rgba(217, 95, 45, 0.35);
+  color: #9b451f;
+}
+
+.score-warn {
+  color: #a3611b;
+  font-size: 0.82rem;
+  font-weight: 400;
 }
 
 .card {

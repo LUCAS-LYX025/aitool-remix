@@ -565,3 +565,44 @@ def test_learning_aliases_findable():
     # aliases must enter the search index
     src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert 'get("aliases"' in src, "text_blob must index aliases"
+
+
+def test_no_batch_placeholder_compare_fingerprint():
+    """#98: the 589-tool batch filled price/api/openSource with fixed placeholders,
+    which gave the decision engine zero-discrimination mid scores. The fingerprint
+    (免费+付费 / 部分 / 部分) must never come back — use 未知 instead."""
+    data = validate_data.load_data()
+    offenders = []
+    for key in validate_data.ITEM_KEYS:
+        for item in data[key]:
+            cmp_ = item.get("compare") or {}
+            if (
+                cmp_.get("price") == "免费+付费"
+                and cmp_.get("api") == "部分"
+                and cmp_.get("openSource") == "部分"
+            ):
+                offenders.append(f"{key}:{item['name']}")
+    assert not offenders, f"placeholder fingerprint found in: {offenders[:10]}"
+
+
+def test_giky_api_entry_is_honest():
+    """#83: Giky API (AI视频) — vendor-suggested entry, verified live docs."""
+    data = validate_data.load_data()
+    giky = next((x for x in data["aiTools"] if x["name"] == "Giky API"), None)
+    assert giky is not None, "Giky API entry (#83) missing"
+    assert giky["url"] == "https://gikyapi.com/"
+    assert giky["category"] == "AI视频"
+    assert giky["compare"]["api"] == "是", "task-based REST API is verified"
+    assert giky["compare"]["price"] != "免费+付费", "billing is prepaid usage-based, not freemium"
+    assert 3 <= len(giky["tags"]) <= 6
+
+
+def test_ai_scenario_recipes_exist():
+    """#99: recipe library must cover AI-tool use cases, not only testing."""
+    data = validate_data.load_data()
+    cats = {r.get("category") for r in data["recipes"]}
+    assert {"内容创作", "数据分析"} <= cats, f"AI scenario recipes missing: {sorted(cats)}"
+    names = {x["name"] for k in validate_data.ITEM_KEYS for x in data[k]}
+    for recipe in data["recipes"]:
+        unresolved = [t for t in recipe["tools"] if t not in names]
+        assert not unresolved, f"{recipe['id']}: tools not resolvable: {unresolved}"

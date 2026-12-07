@@ -3574,7 +3574,9 @@ DECISION_DEFAULT_WEIGHTS = {
 }
 
 
-def _metric_from_flag(value: str) -> float:
+def _metric_from_flag(value: str) -> float | None:
+    """Issue #98: unknown/unverified values return None — the scorer must
+    exclude the axis instead of silently granting a mid-band guess score."""
     text = str(value or "").strip()
     if text == "是":
         return 5.0
@@ -3582,19 +3584,21 @@ def _metric_from_flag(value: str) -> float:
         return 3.0
     if text == "否":
         return 1.0
-    return 2.0
+    return None
 
 
-def decision_metrics(item: dict, task: str = "") -> dict[str, float]:
+def decision_metrics(item: dict, task: str = "") -> dict[str, float | None]:
     """Derive 0-5 scores from existing compare/tag data; never claim absent facts."""
     price = _compare_price(item)
     price_blob = price.lower()
-    if any(x in price_blob for x in ("免费", "开源", "试用", "free", "trial")):
+    if not price_blob or any(x in price_blob for x in ("未知", "未核实", "不适用", "unknown")):
+        price_score = None
+    elif any(x in price_blob for x in ("免费", "开源", "试用", "free", "trial")):
         price_score = 5.0
     elif any(x in price_blob for x in ("付费", "订阅", "商业", "paid")):
         price_score = 3.0
     else:
-        price_score = 2.0
+        price_score = None
 
     open_source = _metric_from_flag(
         _compare_flag(
@@ -3650,13 +3654,25 @@ def decision_metrics(item: dict, task: str = "") -> dict[str, float]:
     }
 
 
-def decision_score(item: dict, task: str, weights: dict[str, int]) -> tuple[int, dict[str, float]]:
+def decision_score(item: dict, task: str, weights: dict[str, int]) -> tuple[int, dict[str, float | None]]:
+    """Score only over known axes; unknown dims are excluded from both the
+    numerator and the weight denominator (issue #98)."""
     metrics = decision_metrics(item, task)
-    total_weight = sum(max(0, int(weights.get(k, 0))) for k in DECISION_AXES)
+    known = [k for k in DECISION_AXES if metrics.get(k) is not None]
+    total_weight = sum(max(0, int(weights.get(k, 0))) for k in known)
     if total_weight <= 0:
         return 0, metrics
-    weighted = sum(metrics[k] * max(0, int(weights.get(k, 0))) for k in DECISION_AXES)
+    weighted = sum(
+        float(metrics[k]) * max(0, int(weights.get(k, 0))) for k in known
+    )
     return int(round(weighted / (total_weight * 5) * 100)), metrics
+
+
+def decision_unknown_dims(item: dict) -> list[str]:
+    """Human-readable labels of compare dims that carry no verified value."""
+    labels = {"price": "价格", "openSource": "开源", "api": "API", "chinese": "中文支持"}
+    metrics = decision_metrics(item, "")
+    return [label for key, label in labels.items() if metrics.get(key) is None]
 
 
 def supports_private_deploy(item: dict) -> bool:
@@ -3744,8 +3760,8 @@ def render_recipe_tab(data: dict) -> None:
 def render_decision_tab(data: dict) -> None:
     st.markdown("#### 选型决策器")
     st.caption(
-        "先设硬约束，再按你的权重给候选工具打分。价格 / 开源 / API / 中文等维度来自现有结构化数据；"
-        "维护活跃度与私有部署由描述、标签推断，无法确认的会标为「待补充」而不是编造。"
+        "先设硬约束，再按你的权重给候选工具打分。未知/未核实的维度不计入总分并在结果中标注「数据不足」，"
+        "不会编造中间分；维护活跃度与私有部署由描述、标签推断。"
     )
 
     sections = ["全部", *[s for s, _ in _all_sections(data)]]
@@ -3774,17 +3790,19 @@ def render_decision_tab(data: dict) -> None:
             continue
         candidates.extend((sec, item) for item in items)
 
-    metrics_by_name: dict[str, dict[str, float]] = {}
-    scored: list[tuple[str, dict, int, dict[str, float]]] = []
+    metrics_by_name: dict[str, dict[str, float | None]] = {}
+    scored: list[tuple[str, dict, int, dict[str, float | None]]] = []
     for sec, item in candidates:
         metrics = decision_metrics(item, task)
-        if require_open and metrics["openSource"] <= 1.0:
+        # Hard constraints need a known positive; unknown dims cannot
+        # silently satisfy a requirement (issue #98).
+        if require_open and not (metrics["openSource"] is not None and metrics["openSource"] > 1.0):
             continue
-        if require_api and metrics["api"] <= 1.0:
+        if require_api and not (metrics["api"] is not None and metrics["api"] > 1.0):
             continue
-        if require_chinese and metrics["chinese"] <= 1.0:
+        if require_chinese and not (metrics["chinese"] is not None and metrics["chinese"] > 1.0):
             continue
-        if free_only and metrics["price"] <= 3.0 and "免费" not in _compare_price(item):
+        if free_only and metrics["price"] != 5.0:
             continue
         if require_private and not supports_private_deploy(item):
             continue
@@ -3807,10 +3825,14 @@ def render_decision_tab(data: dict) -> None:
     for sec, item, score, metrics in scored:
         name = str(item.get("name", "未命名"))
         dims = " / ".join(
-            f"{label} {int(metrics[k])}" for k, label in DECISION_AXES.items() if weights.get(k, 0) > 0
+            f"{label} {int(metrics[k])}"
+            for k, label in DECISION_AXES.items()
+            if weights.get(k, 0) > 0 and metrics.get(k) is not None
         )
+        unknown = [k for k in DECISION_AXES if weights.get(k, 0) > 0 and metrics.get(k) is None]
+        warn = f"（{len(unknown)} 个维度数据不足）" if unknown else ""
         rows.append(
-            f"| {escape(name)} | {escape(sec)} | {score} | {_verdict(score)} | {escape(dims)} |"
+            f"| {escape(name)} | {escape(sec)} | {score}{warn} | {_verdict(score)} | {escape(dims)} |"
         )
     st.markdown("\n".join(rows))
 
