@@ -343,12 +343,13 @@ def test_new_feature_tabs_render_without_exception(offline_app):
         assert at.radio[0].value == tab
 
 
-def test_tool_card_columns_are_block_wrapped(offline_app):
-    """Every tool-card column must start with a block-level <div> (#19).
+def test_tool_cards_render_in_one_grid_block(offline_app):
+    """Tool cards ship as ONE block-level .card-grid wrapper (#19, #137).
 
-    st.markdown routes HTML through markdown-it: a column starting with an
-    inline <a> gets split into an empty <p><a></a></p> plus unwrapped content,
-    which breaks the link on the FIRST card of every column.
+    #137 replaced the hard-coded st.columns(3) with a CSS grid so the column
+    count can respond to the viewport. The block-level <div> still matters:
+    st.markdown routes HTML through markdown-it, so a block starting with an
+    inline <a> gets split into <p><a></a></p> plus unwrapped siblings.
     """
     at = _app(offline_app / "app.py")
     at.run()
@@ -356,15 +357,15 @@ def test_tool_card_columns_are_block_wrapped(offline_app):
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
-    # NB: match the HTML attribute, not the CSS selector ".card-link" which
-    # also appears inside <style> blocks.
-    card_blocks = [m for m in at.markdown if "class='card-link'" in str(m.value)]
-    assert card_blocks, "tool card columns must render"
-    for m in card_blocks:
-        assert str(m.value).startswith("<div class='card-col'>"), (
-            "column HTML must be wrapped in a block-level div or markdown-it "
-            "breaks the first card's link"
-        )
+    # NB: match the HTML attribute, not the CSS selector — both strings also
+    # appear inside <style> blocks.
+    grid_blocks = [m for m in at.markdown if "class='card-grid'" in str(m.value)]
+    assert grid_blocks, "tool cards must render inside a .card-grid block"
+    assert "class='card-cell'" in str(grid_blocks[0].value), "each card needs its own .card-cell"
+    assert str(grid_blocks[0].value).startswith("<div class='card-grid'>"), (
+        "the grid wrapper must be a block-level div or markdown-it breaks the "
+        "first card's link"
+    )
 
 
 def test_ai_tools_data_grew_with_2026_tools(offline_app, data):

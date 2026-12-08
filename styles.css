@@ -70,6 +70,11 @@
   --color-accent-soft-text: var(--color-accent-700);
   --color-focus: var(--color-accent-600);
   --color-on-primary: #ffffff;
+  /* ai-bot.cn 风格的圆形图标底与顶部光斑：走令牌，深色模式只覆盖这两个值 */
+  --color-icon-well: rgba(92, 84, 74, 0.09);
+  --color-glow-primary: rgba(217, 112, 56, 0.34);
+  --color-glow-accent: rgba(74, 169, 189, 0.26);
+  --color-surface-glass: rgba(255, 253, 248, 0.72);
   --shadow: 0 14px 26px rgba(35, 26, 16, 0.12);
   --shadow-card: 0 8px 18px rgba(42, 30, 18, 0.06);
   --radius: 18px;
@@ -110,6 +115,10 @@
     --color-warning: #e0a45c;
     --color-error: #f2887c;
     --color-info: #7fc8d6;
+    --color-icon-well: rgba(255, 255, 255, 0.10);
+    --color-glow-primary: rgba(235, 159, 104, 0.20);
+    --color-glow-accent: rgba(127, 200, 214, 0.16);
+    --color-surface-glass: rgba(20, 17, 13, 0.68);
     --shadow: 0 14px 26px rgba(0, 0, 0, 0.45);
     --shadow-card: 0 8px 18px rgba(0, 0, 0, 0.35);
   }
@@ -137,7 +146,24 @@ body {
   font-display: swap;
 }
 
+/* 顶部光斑：用两层 radial-gradient 复现 ai-bot.cn 那种模糊渐变图，
+   纯 CSS、零请求。深色模式下由两个 glow 令牌自动收敛。 */
+body::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 460px;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(34% 62% at 12% -6%, var(--color-glow-primary), transparent 72%),
+    radial-gradient(30% 54% at 88% -8%, var(--color-glow-accent), transparent 70%);
+}
+
 body {
+  position: relative;
   font-family: 'App Sans SC', -apple-system, 'PingFang SC', 'Manrope', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
@@ -184,18 +210,21 @@ body {
 }
 
 #app {
+  position: relative;
+  z-index: 1;
   max-width: 100%;
   margin: 0 auto;
   padding: 14px 16px 38px;
 }
 
-/* ---- Hero: compact title bar (~72px), no stripes or blobs (#92) ---- */
+/* ---- Hero: sits directly on the top glow, no card chrome (#137) ----
+   ai-bot.cn 的观感来自「标题直接压在一层渐变光斑上」，套壳卡片会把光挡掉，
+   所以这里去掉边框、底色和阴影，只留排版留白。 */
 .hero {
-  border-radius: var(--radius);
-  border: 1px solid var(--color-border);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-card);
-  padding: 14px 20px;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  padding: 22px 20px 16px;
 }
 
 .hero h1,
@@ -508,6 +537,7 @@ body {
 }
 
 .card {
+  position: relative;
   border: 1px solid var(--color-border);
   border-radius: 14px;
   background: var(--color-surface-raised);
@@ -531,6 +561,9 @@ body {
 }
 
 .card:hover {
+  /* Lifting the card also lifts its hover panel above the following cards —
+     without a stacking context the white panel gets covered by the next row. */
+  z-index: 5;
   transform: translateY(-2px);
   box-shadow: 0 12px 24px rgba(42, 30, 18, 0.11);
   border-color: var(--color-accent);
@@ -543,15 +576,15 @@ body {
   min-width: 0;
 }
 
-/* Unified 40px icon container: same size/radius/background for favicons and
-   letter fallbacks (#91). */
+/* Unified 40px icon container (#91). Round + neutral well instead of a bordered
+   rounded square — the shape ai-bot.cn uses to keep 6-column grids calm. */
 .logo,
 .logo-fallback {
   width: 40px;
   height: 40px;
-  border-radius: 10px;
-  border: 1px solid var(--color-border);
-  background: var(--color-primary-soft);
+  border-radius: 50%;
+  border: 0;
+  background: var(--color-icon-well);
   color: var(--color-primary-soft-text);
   object-fit: cover;
   flex: 0 0 auto;
@@ -581,10 +614,45 @@ body {
   color: var(--color-text);
   font-size: var(--text-sm);
   display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.card-extra {
+  display: grid;
+  gap: 8px;
+}
+
+/* 有真实指针的设备：次级信息收进卡片下方的浮层，hover / 键盘聚焦时展开。
+   用绝对定位而不是 display:none，避免展开时把整行网格顶下去。 */
+@media (hover: hover) and (pointer: fine) {
+  .card-extra {
+    position: absolute;
+    left: 6px;
+    right: 6px;
+    top: calc(100% - 2px);
+    z-index: 6;
+    padding: 10px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--color-border);
+    background: var(--color-surface-raised);
+    box-shadow: var(--shadow);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+  }
+
+  .card:hover .card-extra,
+  .card:focus-within .card-extra {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
 }
 
 .tag-row {
@@ -952,6 +1020,20 @@ a.card {
   }
 }
 
+/* 卡片变薄之后，同样宽度能放更多列：1200 起 240px 下限，1440 起 200px。
+   与卡片瘦身配套，一屏条目数从 6 提到 20+。 */
+@media (min-width: 1200px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (min-width: 1440px) {
+  .grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  }
+}
+
 @media (min-width: 768px) {
   #app {
     max-width: 768px;
@@ -991,8 +1073,15 @@ a.card {
 
 @media (min-width: 1200px) {
   #app {
-    max-width: 1200px;
+    max-width: 1320px;
     padding: 22px 32px 38px;
+  }
+}
+
+@media (min-width: 1440px) {
+  #app {
+    max-width: 1520px;
+    padding: 24px 40px 44px;
   }
 }
 

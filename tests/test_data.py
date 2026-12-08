@@ -555,7 +555,8 @@ def test_learning_new_entries_present():
     names = {x["name"] for x in data["learningSites"]}
     for expected in ["TesterHome（测试之家）", "霍格沃兹测试开发学社", "BrowserStack Learn", "ISTQB", "WeTest 腾讯质量开放平台"]:
         assert expected in names, f"missing learning entry: {expected}"
-    assert len(data["learningSites"]) == 18, "learningSites should be 18 after #60"
+    # 18 from #60, plus AMiner / fast.ai / AI大学堂 added in #137.
+    assert len(data["learningSites"]) >= 18, "learning sites should never shrink below the #60 baseline"
 
 
 def test_learning_aliases_findable():

@@ -1349,6 +1349,30 @@ _HEADER_CSS = r"""
         /* #111: no external webfont @import — it is render-blocking and timed
            out at ~30s on CN networks. System fonts render with zero network
            cost, matching the static build's font stack. */
+        /* #137: 顶部渐变光斑，纯 CSS 两层 radial-gradient，深色模式自动收敛。 */
+        .stApp > header + div::before,
+        [data-testid="stAppViewContainer"]::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 420px;
+            z-index: 0;
+            pointer-events: none;
+            background:
+                radial-gradient(34% 62% at 12% -6%, rgba(255, 138, 76, 0.30), transparent 72%),
+                radial-gradient(30% 54% at 88% -8%, rgba(25, 169, 191, 0.24), transparent 70%);
+        }
+
+        @media (prefers-color-scheme: dark) {
+            [data-testid="stAppViewContainer"]::before {
+                background:
+                    radial-gradient(34% 62% at 12% -6%, rgba(255, 138, 76, 0.16), transparent 72%),
+                    radial-gradient(30% 54% at 88% -8%, rgba(25, 169, 191, 0.14), transparent 70%);
+            }
+        }
+
         .stApp, .stApp * {
             font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         }
@@ -1507,45 +1531,50 @@ _HEADER_CSS = r"""
             display: block;
         }
 
+        /* #137: 卡片网格交给 CSS，列数随容器宽度自适应，不再写死 3 列。 */
+        .card-grid {
+            display: grid;
+            gap: 12px;
+            grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+            align-items: start;
+        }
+
+        .card-cell {
+            position: relative;
+        }
+
         .card-wrap {
             position: relative;
             background: #ffffff;
             border: 1px solid #d8e4ef;
-            border-radius: 16px;
-            padding: 14px 14px 12px;
-            margin-bottom: 12px;
-            box-shadow: 0 10px 20px rgba(20, 48, 80, 0.07);
-            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
-            overflow: hidden;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 0;
+            box-shadow: 0 2px 6px rgba(20, 48, 80, 0.06);
+            transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+            overflow: visible;
         }
 
-        .card-wrap::before {
-            content: "";
-            position: absolute;
-            inset: 0 auto auto 0;
-            width: 100%;
-            height: 4px;
-            background: linear-gradient(90deg, #ff8b53, #4eb7c7);
-            opacity: 0.9;
+        .card-cell:hover {
+            z-index: 20;
         }
 
         .card-link:hover .card-wrap {
-            transform: translateY(-3px);
+            transform: translateY(-2px);
             border-color: #95bad9;
-            box-shadow: 0 16px 26px rgba(20, 48, 80, 0.14);
+            box-shadow: 0 12px 22px rgba(20, 48, 80, 0.12);
         }
 
         .card-top {
             display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            gap: 8px;
+            align-items: center;
+            gap: 10px;
             margin-bottom: 6px;
         }
 
         .card-left {
             display: flex;
-            align-items: flex-start;
+            align-items: center;
             gap: 10px;
             min-width: 0;
             flex: 1;
@@ -1557,26 +1586,26 @@ _HEADER_CSS = r"""
 
         .card-icon {
             width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            border: 1px solid #d5e3f1;
-            background: #ffffff;
+            height: 40px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(23, 39, 57, 0.07);
             object-fit: contain;
-            padding: 2px;
-            flex: 0 0 36px;
+            padding: 4px;
+            flex: 0 0 40px;
         }
 
         .card-icon-fallback {
             width: 36px;
-            height: 36px;
-            border-radius: 10px;
-            border: 1px solid #d5e3f1;
-            background: linear-gradient(135deg, #eaf4ff, #f9fbff);
+            height: 40px;
+            border-radius: 50%;
+            border: 0;
+            background: rgba(23, 39, 57, 0.07);
             color: #35566f;
             font-weight: 700;
             display: grid;
             place-items: center;
-            flex: 0 0 36px;
+            flex: 0 0 40px;
             font-size: 0.9rem;
         }
 
@@ -1628,6 +1657,9 @@ _HEADER_CSS = r"""
         .card-meta {
             color: #687a8d;
             font-size: 0.8rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .card-category {
@@ -1642,11 +1674,15 @@ _HEADER_CSS = r"""
         }
 
         .card-desc {
-            color: #324456;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            min-height: 62px;
-            margin-top: 8px;
+            color: #5b6b7c;
+            font-size: 0.82rem;
+            line-height: 1.45;
+            margin-top: 6px;
+            display: -webkit-box;
+            -webkit-line-clamp: 1;
+            line-clamp: 1;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         .card-foot {
@@ -1678,6 +1714,42 @@ _HEADER_CSS = r"""
         .card-fix:hover {
             color: #2563eb;
             border-color: #93b6e8;
+        }
+
+        /* #137: 次级信息（标签 / 跳转提示 / 纠错）收进卡片下方的浮层。
+           指针设备上 hover 或键盘聚焦时展开，触屏设备保持常驻。 */
+        .card-extra {
+            display: grid;
+            gap: 8px;
+            padding: 0 12px 10px;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .card-extra {
+                position: absolute;
+                left: 4px;
+                right: 4px;
+                top: calc(100% - 2px);
+                z-index: 21;
+                padding: 10px 12px;
+                border: 1px solid #d8e4ef;
+                border-radius: 12px;
+                background: #ffffff;
+                box-shadow: 0 16px 28px rgba(20, 48, 80, 0.16);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-6px);
+                pointer-events: none;
+                transition: opacity 0.16s ease, transform 0.16s ease, visibility 0.16s;
+            }
+
+            .card-cell:hover .card-extra,
+            .card-cell:focus-within .card-extra {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+                pointer-events: auto;
+            }
         }
 
         .tags-wrap {
@@ -2794,7 +2866,7 @@ def render_tools(data: dict, tab: str) -> None:
 
     local_icons = load_local_icon_paths()
     name_overrides = load_icon_name_overrides()
-    col_html = ["", "", ""]
+    cards_html = ""
     for i, item in enumerate(filtered):
         item_name = escape(item.get("name", "未命名"))
         item_url = _safe_href(item.get("url", ""))
@@ -2817,6 +2889,7 @@ def render_tools(data: dict, tab: str) -> None:
             else ""
         )
         card_html = (
+            "<div class='card-cell'>"
             f"<a class='card-link' href='{item_url}' target='_blank' rel='noopener noreferrer'>"
             "<article class='card-wrap'>"
             "<div class='card-top'>"
@@ -2830,15 +2903,19 @@ def render_tools(data: dict, tab: str) -> None:
             f"<div class='card-meta' title='{item_domain}'>{item_domain}</div>"
             "</div>"
             "</div>"
-            f"{category_html}{link_warn_html}"
+            f"{link_warn_html}"
             "</div>"
             f"<div class='card-desc'>{item_desc}</div>"
-            "<div class='card-foot'>"
-            f"<div class='tags-wrap'>{tags}</div>"
-            "<span class='go-mark'>点击跳转</span>"
-            "</div>"
             "</article>"
             "</a>"
+            # #137: 次级信息放在 <a> 之外（嵌套 <a> 会被浏览器拆开），整块作为
+            # hover 浮层，卡片本身只留图标 + 名称 + 一行描述。
+            "<div class='card-extra'>"
+            f"<div class='tags-wrap'>{tags}</div>"
+            "<div class='card-foot'>"
+            f"{category_html}"
+            "<span class='go-mark'>点击跳转</span>"
+            "</div>"
         )
         # Issue #103: card-level feedback entry. Rendered as a SIBLING of the
         # card anchor (never nested — browsers auto-close nested <a> and the
@@ -2852,23 +2929,16 @@ def render_tools(data: dict, tab: str) -> None:
             }
         )
         card_html += (
-            "<div class='card-fix-row'>"
             f"<a class='card-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
             "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错 / 建议更新</a>"
             "</div>"
+            "</div>"
         )
-        col_html[i % 3] += card_html
+        cards_html += card_html
 
-    cols = st.columns(3)
-    for idx, col in enumerate(cols):
-        with col:
-            if col_html[idx]:
-                # Wrap in a block-level <div>: st.markdown routes content through
-                # markdown-it, and a column that starts with an inline <a> gets
-                # split into an (empty) <p><a></a></p> plus unwrapped content,
-                # breaking the link on the FIRST card of every column (#19).
-                # A leading <div> makes markdown-it treat it as a raw HTML block.
-                st.markdown(f"<div class='card-col'>{col_html[idx]}</div>", unsafe_allow_html=True)
+    # #137: 固定 3 列改成 CSS 网格，列数交给 CSS 的 auto-fill 决定——
+    # st.columns() 的列数写死在 Python 里，窄屏只能靠压缩卡片宽度硬扛。
+    st.markdown(f"<div class='card-grid'>{cards_html}</div>", unsafe_allow_html=True)
 
 
 def _reconcile_news_options(options: list[str], prev_seen: list[str] | None, current: list[str] | None):
