@@ -1,0 +1,321 @@
+"""Pure, Streamlit-free helpers extracted from app.py (architecture #A-1).
+
+These functions have no UI side effects (no ``st.*`` calls) and depend only on
+the standard library, so they live here independent of the Streamlit view layer.
+app.py re-imports every name to keep its public surface unchanged.
+"""
+from __future__ import annotations
+
+import re
+from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
+from html import escape, unescape
+from urllib.parse import urlparse
+
+def get_domain(url: str) -> str:
+    try:
+        return urlparse(url).netloc.replace("www.", "") or url
+    except Exception:
+        return url
+
+def get_hostname(url: str) -> str:
+    try:
+        host = urlparse(url).hostname
+        return host or ""
+    except Exception:
+        return ""
+
+def _is_safe_http_url(url: str) -> bool:
+    raw = str(url or "").strip()
+    if not raw:
+        return False
+    try:
+        parsed = urlparse(raw)
+    except Exception:
+        return False
+    return parsed.scheme.lower() in {"http", "https"} and bool(parsed.netloc)
+
+def _safe_href(url: str, fallback: str = "#") -> str:
+    raw = str(url or "").strip()
+    if _is_safe_http_url(raw):
+        return escape(raw, quote=True)
+    return escape(fallback, quote=True)
+
+def text_blob(item: dict) -> str:
+    # aliases are search-only synonyms (former brand names etc.) and are not
+    # rendered on the card, but must be findable (#42 follow-up).
+    return " ".join(
+        [
+            str(item.get("name", "")),
+            str(item.get("description", "")),
+            " ".join(str(x) for x in (item.get("tags", []) or [])),
+            " ".join(str(x) for x in (item.get("aliases", []) or [])),
+            # scenarios are the vocabulary users search by (压测/回归/漏洞扫描…)
+            # and must stay searchable (#50).
+            " ".join(str(x) for x in ((item.get("compare", {}) or {}).get("scenarios", []) or [])),
+            str(item.get("category", "")),
+        ]
+    ).lower()
+
+def contains_term(blob: str, term: str) -> bool:
+    """Match a keyword inside a lowercase blob.
+
+    CJK terms are substrings, but latin terms must match on word boundaries:
+    a plain ``\"pro\" in blob`` test also fires on prompt / product / professional
+    and made the price fallback report "付费" for unrelated tools.
+    """
+    if not term:
+        return False
+    if re.search(r"[一-鿿]", term):
+        return term in blob
+    return re.search(r"(?<![a-z0-9])" + re.escape(term) + r"(?![a-z0-9])", blob) is not None
+
+def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
+    # #118: derive from the shared tabSources map instead of a hardcoded table.
+    # Keeps the Streamlit renderer in lockstep with the static getTabPayload.
+    source = (data.get("tabSources") or {}).get(tab, {})
+    items_key = source.get("items")
+    categories_key = source.get("categories")
+    return (
+        list(data.get(items_key, [])) if items_key else [],
+        list(data.get(categories_key, [])) if categories_key else [],
+    )
+
+def _first_query_value(value: object) -> str:
+    if isinstance(value, list):
+        return str(value[0]).strip() if value else ""
+    if isinstance(value, tuple):
+        return str(value[0]).strip() if value else ""
+    return str(value or "").strip()
+
+def _compare_scenarios(item: dict) -> str:
+    compare = item.get("compare", {})
+    if isinstance(compare, dict):
+        compare_scenarios = compare.get("scenarios")
+        if isinstance(compare_scenarios, list):
+            values = [str(x).strip() for x in compare_scenarios if str(x).strip()]
+            if values:
+                return " / ".join(values[:3])
+        text = str(compare_scenarios or "").strip()
+        if text:
+            return text
+        alt_text = str(compare.get("scenario", "")).strip()
+        if alt_text:
+            return alt_text
+
+    for key in ("bestFor", "scenario", "scenarios", "useCases"):
+        value = item.get(key)
+        if isinstance(value, list):
+            lines = [str(x).strip() for x in value if str(x).strip()]
+            if lines:
+                return " / ".join(lines[:3])
+        text = str(value or "").strip()
+        if text:
+            return text
+
+    tags = item.get("tags", []) or []
+    if isinstance(tags, list):
+        skip = {"ai", "工具", "tool", "对话", "模型", "平台"}
+        picked: list[str] = []
+        for tag in tags:
+            text = str(tag).strip()
+            if not text:
+                continue
+            if text.lower() in skip:
+                continue
+            picked.append(text)
+            if len(picked) >= 3:
+                break
+        if picked:
+            return " / ".join(picked)
+    return "待补充"
+
+def _strip_html(text: str) -> str:
+    raw = unescape(text or "")
+    return re.sub(r"<[^>]+>", "", raw).strip()
+
+def _parse_news_time(raw: str) -> datetime | None:
+    text = (raw or "").strip()
+    if not text:
+        return None
+    try:
+        dt = parsedate_to_datetime(text)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        pass
+    try:
+        iso = text.replace("Z", "+00:00")
+        dt = datetime.fromisoformat(iso)
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        return dt.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+def _format_news_time(dt: datetime | None) -> str:
+    if dt is None:
+        return "时间未知"
+    china_tz = timezone(timedelta(hours=8))
+    return dt.astimezone(china_tz).strftime("%Y-%m-%d %H:%M")
+
+def _truncate(text: str, limit: int = 120) -> str:
+    t = (text or "").strip()
+    if len(t) <= limit:
+        return t
+    return t[: max(0, limit - 1)].rstrip() + "…"
+
+def _parse_countdown_time(raw: str) -> datetime | None:
+    text = (raw or "").strip()
+    if not text:
+        return None
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except Exception:
+        dt = None
+    if dt is None:
+        for fmt in ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d %H:%M", "%Y-%m-%d"):
+            try:
+                dt = datetime.strptime(text, fmt)
+                break
+            except Exception:
+                continue
+    if dt is None:
+        return None
+    if dt.tzinfo is None:
+        china_tz = timezone(timedelta(hours=8))
+        dt = dt.replace(tzinfo=china_tz)
+    return dt.astimezone(timezone.utc)
+
+def _countdown_text(seconds: int) -> str:
+    sec = max(0, int(seconds))
+    if sec <= 0:
+        return "已开始"
+    if sec < 60:
+        return "不足1分钟"
+    if sec < 3600:
+        return f"{sec // 60}分钟"
+    if sec < 86400:
+        h = sec // 3600
+        m = (sec % 3600) // 60
+        return f"{h}小时{m}分钟"
+    d = sec // 86400
+    h = (sec % 86400) // 3600
+    return f"{d}天{h}小时"
+
+def _parse_github_repo(url: str) -> tuple[str, str] | None:
+    raw = (url or "").strip()
+    if not raw:
+        return None
+    try:
+        parsed = urlparse(raw)
+        host = (parsed.hostname or "").lower()
+        if host not in {"github.com", "www.github.com"}:
+            return None
+        parts = [x for x in parsed.path.split("/") if x]
+        if len(parts) < 2:
+            return None
+        owner = parts[0].strip()
+        repo = parts[1].strip()
+        if not owner or not repo:
+            return None
+        repo = repo.removesuffix(".git")
+        return owner, repo
+    except Exception:
+        return None
+
+def _format_compact_count(value: int) -> str:
+    n = max(0, int(value))
+    if n >= 1_000_000:
+        text = f"{n / 1_000_000:.1f}M"
+    elif n >= 1_000:
+        text = f"{n / 1_000:.1f}k"
+    else:
+        text = str(n)
+    return text.replace(".0", "")
+
+def _skill_star_score(raw: object) -> float:
+    if isinstance(raw, (int, float)):
+        return float(raw)
+    text = str(raw or "").strip().lower().replace(",", "")
+    match = re.search(r"(\d+(?:\.\d+)?)\s*([mk]?)", text)
+    if not match:
+        return 0.0
+    number = float(match.group(1))
+    unit = match.group(2)
+    if unit == "m":
+        return number * 1_000_000.0
+    if unit == "k":
+        return number * 1_000.0
+    return number
+
+def _relative_news_time(ts: float) -> str:
+    if not ts:
+        return "时间未知"
+    now = datetime.now(timezone.utc).timestamp()
+    # Feed timestamps in the future (usually a timezone-parsing bug) are not
+    # real news: showing "刚刚" would wrongly game recency signals.
+    if ts > now + 300:
+        return "时间未知"
+    delta = max(0, int(now - ts))
+    if delta < 60:
+        return "刚刚"
+    if delta < 3600:
+        return f"{delta // 60} 分钟前"
+    if delta < 86400:
+        return f"{delta // 3600} 小时前"
+    return f"{delta // 86400} 天前"
+
+def _tier_rank(tier: str) -> int:
+    return {"S": 3, "A": 2, "B": 1}.get((tier or "B").upper(), 1)
+
+def _emotion_tag(text: str) -> str:
+    t = (text or "").lower()
+    if any(k in t for k in ["辟谣", "rumor", "澄清", "fake", "misinfo"]):
+        return "🚨 辟谣"
+    if any(k in t for k in ["争议", "监管", "起诉", "lawsuit", "ban", "风险"]):
+        return "🤔 争议"
+    if any(k in t for k in ["教程", "guide", "论文", "paper", "benchmark", "开源"]):
+        return "💡 干货"
+    if any(k in t for k in ["发布", "release", "launch", "上线", "融资", "增长", "突破", "升级"]):
+        return "📈 利好"
+    return "💡 观察"
+
+def _event_blob(ev: dict) -> str:
+    return " ".join(
+        [
+            str(ev.get("title", "")),
+            str(ev.get("summary", "")),
+            str(ev.get("source", "")),
+            str(ev.get("source_line", "")),
+            " ".join(str(x) for x in ev.get("sources", [])),
+        ]
+    ).lower()
+
+def _jaccard(a: set[str], b: set[str]) -> float:
+    if not a or not b:
+        return 0.0
+    inter = len(a & b)
+    union = len(a | b)
+    return inter / union if union else 0.0
+
+def _metric_from_flag(value: str) -> float | None:
+    """Issue #98: unknown/unverified values return None — the scorer must
+    exclude the axis instead of silently granting a mid-band guess score."""
+    text = str(value or "").strip()
+    if text == "是":
+        return 5.0
+    if text == "部分":
+        return 3.0
+    if text == "否":
+        return 1.0
+    return None
+
+def _verdict(score: int) -> str:
+    if score >= 78:
+        return "推荐"
+    if score >= 60:
+        return "备选"
+    return "不推荐"
+

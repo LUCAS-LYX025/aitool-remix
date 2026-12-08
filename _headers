@@ -32,3 +32,10 @@
 
 /icons/*
   Cache-Control: public, max-age=86400
+
+# #97: woff2 is immutable per build; long cache is safe (a new subset ships
+# under a redeploy and HTML/CSS revalidation picks it up). Serve with CORS.
+/fonts/*.woff2
+  Cache-Control: public, max-age=31536000, immutable
+  Content-Type: font/woff2
+  Access-Control-Allow-Origin: *

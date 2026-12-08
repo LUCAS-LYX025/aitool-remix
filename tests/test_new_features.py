@@ -216,3 +216,40 @@ def test_icon_loading_is_on_demand_not_full_base64():
     assert uri.startswith("data:") and ";base64," in uri
     # Unknown stem returns empty string, never raises.
     assert app.icon_data_uri("__definitely_missing__") == ""
+
+
+def test_core_pure_layer_is_streamlit_free_and_reexported():
+    """Architecture #A-1: pure helpers live in core/pure.py with no st calls,
+    and app.py re-exports every one so its public surface stays unchanged."""
+    import ast
+
+    core_src = (ROOT / "core" / "pure.py").read_text(encoding="utf-8")
+    app_src = (ROOT / "app.py").read_text(encoding="utf-8")
+
+    core_tree = ast.parse(core_src)
+    pure_names = {
+        n.name for n in core_tree.body if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+    assert len(pure_names) >= 20, f"expected a meaningful pure layer, got {sorted(pure_names)}"
+
+    # No Streamlit dependency may leak into the pure layer.
+    assert "import streamlit" not in core_src
+    assert not any(
+        isinstance(n, ast.Attribute)
+        and isinstance(n.value, ast.Name)
+        and n.value.id == "st"
+        for n in ast.walk(core_tree)
+    ), "core/pure.py must not call st.*"
+
+    # app.py re-exports each name (via `from core.pure import (...)`).
+    app_tree = ast.parse(app_src)
+    reexported = set()
+    for n in app_tree.body:
+        if isinstance(n, ast.ImportFrom) and n.module == "core.pure":
+            reexported |= {a.name for a in n.names}
+    assert pure_names <= reexported, f"app.py must re-export: {sorted(pure_names - reexported)}"
+
+    # And the names are actually callable from the app module.
+    app = _load_app()
+    for name in pure_names:
+        assert callable(getattr(app, name, None)), f"{name} missing from app namespace"

@@ -4,10 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Lucas 常用网站与工具导航 </title>
-    <!-- #97: no external webfonts — system fonts (PingFang SC on Apple,
-         Microsoft YaHei on Windows, Noto Sans CJK on Linux/Android) render
-         instantly with zero network cost and no FOIT. Weight usage in
-         styles.css is limited to 400/500/700. -->
+    <!-- #97: self-hosted Noto Sans CJK SC subset (210KB woff2, 1245 glyphs).
+         font-display:swap renders instantly with the system fallback (PingFang
+         SC / Microsoft YaHei / Noto) and swaps in the subset once loaded — no
+         FOIT, FCP is never blocked. Regenerate with scripts/build_font_subset.py. -->
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>

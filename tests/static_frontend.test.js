@@ -12,6 +12,7 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.resolve(__dirname, '..');
 const DATA_JS = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
 const APP_JS = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+const CSS = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
 function boot() {
   const dom = new JSDOM('<!doctype html><html><body><main id="app"></main></body></html>', {
@@ -94,6 +95,45 @@ test('cards prefer bundled local icons instead of a Google favicon service', () 
 
   const google = cards.filter((c) => (c.querySelector('.logo').getAttribute('src') || '').includes('google.com/s2/favicons'));
   assert.strictEqual(google.length, 0, 'must not depend on Google favicons for every card');
+  dom.window.close();
+});
+
+test('#97: self-hosted font is non-blocking with a system fallback', () => {
+  assert.match(CSS, /@font-face/, 'must declare an @font-face');
+  const face = CSS.match(/@font-face\s*\{[^}]+\}/s);
+  assert.ok(face, 'font-face block must exist');
+  assert.match(face[0], /app-sans-sc\.woff2/, 'must use the self-hosted subset');
+  assert.match(face[0], /font-display:\s*swap/, 'font-display:swap keeps FCP unblocked');
+  assert.match(CSS, /font-family:[^;]*'App Sans SC'[^;]*-apple-system/, 'system stack must follow as fallback');
+  assert.ok(fs.statSync(path.join(ROOT, 'fonts/app-sans-sc.woff2')).size > 0, 'woff2 asset must exist');
+  assert.ok(fs.existsSync(path.join(ROOT, 'fonts/OFL.txt')), 'font license must ship');
+});
+
+test('every bundled item resolves to a local icon (938/938, no letter placeholder)', () => {
+  // Mirrors the Python-side test_every_card_has_a_bundled_icon across the static
+  // build: iconSources() must find an icons/ asset for every card on both ends.
+  const dom = boot();
+  const D = dom.window.APP_DATA;
+  const byStem = D.iconByStem || {};
+  const overrides = D.iconOverrides || {};
+  const slug = (url) => {
+    try {
+      let h = new URL(url).hostname.toLowerCase().replace(/^www\./, '');
+      return h.replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+    } catch { return ''; }
+  };
+  const itemKeys = ['aiTools', 'prompts', 'skills', 'mcps', 'openClaw', 'testTools', 'learningSites'];
+  const missing = [];
+  let total = 0;
+  for (const key of itemKeys) {
+    for (const item of D[key] || []) {
+      total += 1;
+      const local = overrides[item.name] || byStem[slug(item.url || '')] || '';
+      if (!local) missing.push(`${key}:${item.name}`);
+    }
+  }
+  assert.ok(total >= 900, `expected the full catalog, got ${total}`);
+  assert.deepStrictEqual(missing, [], `items without a bundled icon (letter placeholder risk): ${missing.slice(0, 10).join(', ')}`);
   dom.window.close();
 });
 
