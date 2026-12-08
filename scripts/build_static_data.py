@@ -12,9 +12,15 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import gzip
 import json
 import sys
 from pathlib import Path
+
+try:  # brotli is optional; gzip is always available.
+    import brotli as _brotli
+except ImportError:  # pragma: no cover - depends on host packages
+    _brotli = None
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = ROOT / "data.json"
@@ -106,9 +112,23 @@ def main() -> int:
     DATA_JS.write_text(expected, encoding="utf-8")
     payload = build_payload()
     total = sum(len(payload[k]) for k in ITEM_KEYS)
-    print(f"Wrote {DATA_JS.relative_to(ROOT)}: {total} entries, "
-          f"{len(payload['iconOverrides'])} name overrides, "
-          f"{len(payload['iconByStem'])} icon files.")
+    raw = expected.encode("utf-8")
+
+    # #112: ship precompressed copies so hosts that don't compress on-the-fly
+    # can serve them directly. Text compresses ~70-80%, cutting the 559KB
+    # data.js transfer to ~100KB. See DEPLOY.md for server config.
+    gz_bytes = gzip.compress(raw, compresslevel=9)
+    DATA_JS.with_suffix(".js.gz").write_bytes(gz_bytes)
+    line = (f"Wrote {DATA_JS.relative_to(ROOT)}: {total} entries, "
+            f"{len(payload['iconOverrides'])} name overrides, "
+            f"{len(payload['iconByStem'])} icon files. "
+            f"gzip {len(raw)//1024}KB -> {len(gz_bytes)//1024}KB "
+            f"({100 - len(gz_bytes)*100//len(raw)}% smaller).")
+    if _brotli is not None:
+        br_bytes = _brotli.compress(raw, quality=11)
+        DATA_JS.with_suffix(".js.br").write_bytes(br_bytes)
+        line += f" brotli -> {len(br_bytes)//1024}KB."
+    print(line)
     return 0
 
 

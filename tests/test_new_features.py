@@ -199,3 +199,20 @@ def test_decision_metrics_match_shared_fixtures():
                 assert actual is expected, f"{case['name']}.{axis}: {actual} != {expected}"
             else:
                 assert abs(actual - expected) < 1e-9, f"{case['name']}.{axis}: {actual} != {expected}"
+
+
+def test_icon_loading_is_on_demand_not_full_base64():
+    """#114: the render path must keep only a lightweight stem->path index and
+    encode icons on demand, not pin all ~878 base64 URIs in memory."""
+    app = _load_app()
+    paths = app.load_local_icon_paths()
+    assert len(paths) > 100, "icon path index should be populated"
+    # Index values are paths, not base64 data URIs (the whole point of #114).
+    sample = next(iter(paths.values()))
+    assert not str(sample).startswith("data:"), "index must hold paths, not data URIs"
+    # On-demand encoding returns a real data URI for a known stem.
+    stem = next(iter(paths))
+    uri = app.icon_data_uri(stem)
+    assert uri.startswith("data:") and ";base64," in uri
+    # Unknown stem returns empty string, never raises.
+    assert app.icon_data_uri("__definitely_missing__") == ""

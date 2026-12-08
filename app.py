@@ -146,33 +146,56 @@ def load_data() -> dict:
         return json.load(f)
 
 
-@st.cache_resource(show_spinner=False)
-def load_local_icon_data_uri() -> dict[str, str]:
-    def to_data_uri(path: Path) -> str:
-        raw = path.read_bytes()
-        ext = path.suffix.lower()
-        if ext == ".ico":
-            mime = "image/x-icon"
-        elif ext == ".svg":
-            mime = "image/svg+xml"
-        elif ext in {".jpg", ".jpeg"}:
-            mime = "image/jpeg"
-        elif ext == ".gif":
-            mime = "image/gif"
-        else:
-            mime = "image/png"
-        return f"data:{mime};base64," + base64.b64encode(raw).decode("ascii")
+_ICON_EXTS = {".png", ".ico", ".svg", ".jpg", ".jpeg", ".gif", ".webp"}
 
-    mapping: dict[str, str] = {}
+
+def _icon_mime(path: Path) -> str:
+    ext = path.suffix.lower()
+    return {
+        ".ico": "image/x-icon",
+        ".svg": "image/svg+xml",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".gif": "image/gif",
+        ".webp": "image/webp",
+    }.get(ext, "image/png")
+
+
+@st.cache_resource(show_spinner=False)
+def load_local_icon_paths() -> dict[str, Path]:
+    """#114: keep only a lightweight stem -> path index in memory.
+
+    The previous version base64-encoded every icon up front, pinning ~14MB of
+    data URIs in RAM for 878 icons (scales linearly with the icon count). This
+    index is a few dozen KB; actual data URIs are produced on demand by
+    ``icon_data_uri`` for only the icons a rendered page needs.
+    """
+    mapping: dict[str, Path] = {}
     if not ICON_DIR.exists():
         return mapping
     for path in ICON_DIR.iterdir():
-        if not path.is_file():
-            continue
-        if path.suffix.lower() not in {".png", ".ico", ".svg", ".jpg", ".jpeg", ".gif"}:
-            continue
-        mapping[path.stem.lower()] = to_data_uri(path)
+        if path.is_file() and path.suffix.lower() in _ICON_EXTS:
+            mapping.setdefault(path.stem.lower(), path)
     return mapping
+
+
+@st.cache_data(show_spinner=False)
+def icon_data_uri(stem: str) -> str:
+    """Convert a single icon to a data URI, cached per stem (#114)."""
+    path = load_local_icon_paths().get(str(stem).lower())
+    if path is None:
+        return ""
+    raw = path.read_bytes()
+    return f"data:{_icon_mime(path)};base64," + base64.b64encode(raw).decode("ascii")
+
+
+def load_local_icon_data_uri() -> dict[str, str]:
+    """Back-compat helper: only used where a full map is explicitly required.
+
+    Callers on hot render paths should prefer ``load_local_icon_paths`` +
+    ``icon_data_uri`` so only the icons actually shown get encoded.
+    """
+    return {stem: icon_data_uri(stem) for stem in load_local_icon_paths()}
 
 
 @st.cache_resource(show_spinner=False)
@@ -258,13 +281,13 @@ def specific_icon_override(
     host = get_hostname(str(item.get("url", ""))).lower()
     name_raw = str(item.get("name", "")).strip()
     name = name_raw.lower()
-    local = local if local is not None else load_local_icon_data_uri()
+    local = local if local is not None else load_local_icon_paths()
     name_overrides = name_overrides if name_overrides is not None else load_icon_name_overrides()
 
     # 0) Name override mapping generated from icons/name_overrides.json.
     mapped_stem = name_overrides.get(name_raw, "")
     if mapped_stem and mapped_stem in local:
-        return local[mapped_stem]
+        return icon_data_uri(mapped_stem)
     explicit_by_name = {
         "postman": "postman",
         "playwright": "playwright",
@@ -318,23 +341,23 @@ def specific_icon_override(
     # Exact name mapping first.
     key = explicit_by_name.get(name, "")
     if key and key in local:
-        return local[key]
+        return icon_data_uri(key)
 
     # Host mapping second.
     key = explicit_by_host.get(host, "")
     if key and key in local:
-        return local[key]
+        return icon_data_uri(key)
 
     # Generic host->slug mapping for bulk-downloaded icons.
     host_base = host[4:] if host.startswith("www.") else host
     host_slug = re.sub(r"[^a-z0-9]+", "-", host_base).strip("-")
     if host_slug and host_slug in local:
-        return local[host_slug]
+        return icon_data_uri(host_slug)
 
     # Substring fuzzy mapping.
     for kname, kicon in explicit_by_name.items():
         if kname in name and kicon in local:
-            return local[kicon]
+            return icon_data_uri(kicon)
     return ""
 
 
@@ -1558,10 +1581,11 @@ def ensure_state(data: dict) -> None:
 # so the render function stays readable (architecture issue #116).
 _HEADER_CSS = r"""
         <style>
-        @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans+SC:wght@400;500;700&display=swap');
-
+        /* #111: no external webfont @import — it is render-blocking and timed
+           out at ~30s on CN networks. System fonts render with zero network
+           cost, matching the static build's font stack. */
         .stApp, .stApp * {
-            font-family: "IBM Plex Sans SC", "Manrope", "PingFang SC", "Microsoft YaHei", sans-serif;
+            font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
         }
 
         /* Keep Streamlit/Material icon glyph fonts untouched, avoid showing icon names as text. */
@@ -3003,7 +3027,7 @@ def render_tools(data: dict, tab: str) -> None:
 
     _render_compare_panel(tab=tab, filtered_items=filtered)
 
-    local_icons = load_local_icon_data_uri()
+    local_icons = load_local_icon_paths()
     name_overrides = load_icon_name_overrides()
     col_html = ["", "", ""]
     for i, item in enumerate(filtered):

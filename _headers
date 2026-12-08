@@ -1,0 +1,34 @@
+# Cache & compression policy for Netlify / Cloudflare Pages / similar hosts
+# that read the _headers file. See docs/DEPLOY.md for the rationale. (#115)
+
+# HTML is the entry point: always revalidate so data/app updates reach users.
+/index.html
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+
+# Static assets are content-addressed by name in practice; a short one-day
+# TTL cuts repeat-download cost without stranding users on stale data.
+/data.js
+  Cache-Control: public, max-age=86400
+  Content-Type: application/javascript; charset=utf-8
+
+/data.js.gz
+  Cache-Control: public, max-age=86400
+  Content-Encoding: gzip
+  Content-Type: application/javascript; charset=utf-8
+
+/data.js.br
+  Cache-Control: public, max-age=86400
+  Content-Encoding: br
+  Content-Type: application/javascript; charset=utf-8
+
+/app.js
+  Cache-Control: public, max-age=86400
+  Content-Type: application/javascript; charset=utf-8
+
+/styles.css
+  Cache-Control: public, max-age=86400
+  Content-Type: text/css; charset=utf-8
+
+/icons/*
+  Cache-Control: public, max-age=86400
