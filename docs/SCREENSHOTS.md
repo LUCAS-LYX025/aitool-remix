@@ -2,9 +2,11 @@
 
 本页用**真实运行截图 + 动图**展示 aitool-remix 的核心功能，并说明每个功能**做什么、怎么用、看什么**。
 
-> 所有素材均在本地实际启动的实例上采集（Streamlit 1.67 / Chromium），不是设计稿。
+> 所有素材均在本地实际启动的实例上用 Playwright 逐帧采集，不是设计稿。
+> 栏目截图、场景配方 / 选型决策器 / 主演示动图来自**静态版**；深链接演示来自 **Streamlit 版**（只有它支持 URL 参数回填）。
 > 动图为 GIF，无需插件，直接在浏览器或 Markdown 预览中播放。
 > 图片集中存放在 [`docs/screenshots/`](screenshots/)，README 中也引用了其中的关键几张。
+> 数据变更后用 `python3 scripts/record_screenshots.py` 一键重录（详见文末「演示说明」）。
 
 ---
 
@@ -49,7 +51,7 @@
 
 ## 二、横向对比：勾选 3 个工具拉表
 
-**做什么**：选工具最烦的是逐个点开看。勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出一张对比表，一次看清差异。这是全功能版（Streamlit）才有的能力，纯静态版没有。
+**做什么**：选工具最烦的是逐个点开看。勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出一张对比表，一次看清差异。这是全功能版（Streamlit）才有的能力，纯静态版没有（因此下方演示动图不含对比段落）。
 
 **怎么用**：
 
@@ -60,7 +62,7 @@
 
 > 字段缺失时的推断是有意设计：数据总有补不齐的时候，页面不该因此白屏，只是对比结果不够准。
 
-**看什么**：顶部 [演示动图](#一浏览搜索与筛选) 的最后一段展示了展开对比面板、勾选工具、拉出对比表。
+**看什么**：启动 Streamlit 全功能版后，进任一栏目展开卡片区顶部的「工具对比（Beta）」折叠条即可体验；顶部 [演示动图](#一浏览搜索与筛选) 展示的是静态版的「栏目切换 → 搜索 → 分类筛选」流程（静态版无对比面板）。
 
 ---
 
@@ -178,11 +180,12 @@ Skill 栏目的热点卡片定时去 GitHub 拉 Star 数和最近提交时间，
 
 | 项目 | 说明 |
 | --- | --- |
-| 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能），静态版无对比 / 快报 / 热点 |
-| 采集环境 | 本地 Streamlit 1.67 + Chromium，视口 960×600，真实操作逐帧截图后合成 |
-| 数据来源 | 仓库内 `data.json`，939 个条目；演示中的收藏 / 标签仅存于当前会话，不上传 |
+| 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报 / 热点仅 Streamlit 版有 |
+| 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（决策器/配方为 960×714） |
+| 数据来源 | 仓库内 `data.json`，939 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
 | 素材位置 | `docs/screenshots/*.jpg`（截图）、`docs/screenshots/*.gif`（动图） |
 | 动图清单 | `demo-main.gif`、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
-| 复现方式 | 启动后按上文步骤操作即可；深链接可直接用文中示例 URL 打开 |
+| 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`）；`--check` 校验素材是否比 `data.json` 新 |
+| 复现方式 | 启动后按上文步骤操作即可；深链接是 Streamlit 功能，需启动 Streamlit 版后用文中示例 URL 打开 |
 
 > 需要新增或更新演示素材？见 [CONTRIBUTING.md](../CONTRIBUTING.md)。

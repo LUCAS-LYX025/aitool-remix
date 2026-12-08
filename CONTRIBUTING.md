@@ -98,9 +98,13 @@ cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+�
 | 改 Streamlit 版 | `app.py`，新闻 / 热点 / 对比逻辑都在这里 |
 | 改数据契约校验 | `scripts/validate_data.py` |
 | 改静态数据生成 | `scripts/build_static_data.py` |
+| 加新字 / 改文案 | 改完跑 `python3 scripts/build_font_subset.py` 重建字体子集 |
+| 更新演示截图 / 动图 | `python3 scripts/record_screenshots.py`（见下） |
 | 补图标 | `icons/` + `icons/name_overrides.json` |
 
-改完 `data.json` 一定要跑 `python3 scripts/build_static_data.py` 重新生成 `data.js`，否则静态版不生效，`tests/test_data.py` 也会因两者不一致而失败。
+改完 `data.json` 一定要跑 `python3 scripts/build_static_data.py` 重新生成 `data.js`，否则静态版不生效，`tests/test_data.py` 也会因两者不一致而失败。若改动引入了新的汉字（如新工具描述），还要跑 `python3 scripts/build_font_subset.py` 重建 woff2 子集，否则缺字会回退到系统字体；CI 的 `build_font_subset.py --check` 会拦截这种情况。
+
+**演示素材**：`docs/screenshots/` 下的截图与动图由 `scripts/record_screenshots.py` 从真实运行的实例逐帧录制，不是设计稿。数据大改（工具数、栏目、界面）后应重录一次：先 `pip install playwright && playwright install chromium`，再 `python3 scripts/record_screenshots.py`（脚本会自动拉起静态服务与 Streamlit 实例）。`python3 scripts/record_screenshots.py --check` 可校验素材是否比 `data.json` 新。录制内容说明见 [SCREENSHOTS.md](docs/SCREENSHOTS.md)。
 
 ## 许可
 
