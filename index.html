@@ -15,7 +15,17 @@
     <a class="skip-link" href="#app">跳转到主内容</a>
     <main id="app"></main>
 
-    <script src="./data.js"></script>
-    <script src="./app.js"></script>
+    <!-- #112: defer keeps HTML parsing non-blocking; execution order is still
+         document order, so APP_DATA exists before app.js runs. -->
+    <script src="./data.js" defer></script>
+    <script src="./app.js" defer></script>
+    <!-- #115: offline-friendly caching. Only over http(s); skipped for file://. -->
+    <script>
+      if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        window.addEventListener('load', function () {
+          navigator.serviceWorker.register('./sw.js').catch(function () {});
+        });
+      }
+    </script>
   </body>
 </html>

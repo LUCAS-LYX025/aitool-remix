@@ -1,0 +1,21 @@
+# Example nginx snippet for self-hosting the static build (#115).
+# Drop into a server { } block. Precompressed data.js.gz/.br are produced by
+# scripts/build_static_data.py.
+
+location = /index.html {
+    add_header Cache-Control "no-cache" always;
+}
+
+location ~* \.(js|css)$ {
+    # Serve the precompressed variant when the client supports it.
+    gzip on;
+    gzip_types application/javascript text/css;
+    brotli on;
+    brotli_types application/javascript text/css;
+    add_header Cache-Control "public, max-age=86400" always;
+    try_files $uri $uri.gz $uri.br =404;
+}
+
+location /icons/ {
+    add_header Cache-Control "public, max-age=86400" always;
+}
