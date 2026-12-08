@@ -17236,34 +17236,28 @@ window.APP_DATA = {
       }
     },
     {
-      "id": "811",
+      "id": "orkas",
       "name": "Orkas",
-      "url": "https://orkas.ai",
-      "description": "开源、本地优先的多智能体 AI 桌面客户端（macOS/Windows），由指挥官协调专家 Agent 协作完成调研、写作、编程、数据分析等复杂任务；可接入 Claude Code/Codex/OpenClaw 等编码 Agent 与主流模型服务",
-      "category": "智能体",
+      "url": "https://orkas.ai/?lang=zh&source=gh_aitoolremix",
+      "description": "开源桌面多智能体工作台，可把调研、写作和文档处理拆成任务，并在项目中保留说明与参考资料。",
       "tags": [
         "智能体",
-        "多Agent",
-        "桌面客户端",
-        "开源",
-        "本地优先"
+        "桌面工具",
+        "项目协作",
+        "任务自动化"
       ],
+      "category": "智能体",
       "compare": {
         "price": "免费+付费",
         "openSource": "是",
-        "api": "是",
+        "api": "是（独立托管模型 API）",
         "chinese": "是",
         "scenarios": [
-          "多智能体协作",
-          "桌面自动化",
-          "调研与报告",
-          "编程辅助"
+          "跨来源调研",
+          "文档整理",
+          "项目任务协调"
         ]
-      },
-      "aliases": [
-        "Orkas AI",
-        "orkas.ai"
-      ]
+      }
     }
   ],
   "prompts": [
@@ -22227,7 +22221,8 @@ window.APP_DATA = {
     "音剪": "icons/ximalaya-com.png",
     "51Testing测试网": "icons/51testing.png",
     "TestLink": "icons/testlink.png",
-    "Appium": "icons/appium.png"
+    "Appium": "icons/appium.png",
+    "Orkas": "icons/orkas-ai.png"
   },
   "iconByStem": {
     "10sppt-com": "icons/10sppt-com.png",
@@ -22762,7 +22757,7 @@ window.APP_DATA = {
     "optimizerai-xyz": "icons/optimizerai-xyz.png",
     "opus-pro": "icons/opus-pro.png",
     "orchard-ink": "icons/orchard-ink.png",
-    "orkas-ai": "icons/orkas-ai.svg",
+    "orkas-ai": "icons/orkas-ai.png",
     "otter-ai": "icons/otter-ai.png",
     "owasp-org": "icons/owasp-org.png",
     "owasp-zap": "icons/owasp-zap.ico",
