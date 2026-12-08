@@ -17127,6 +17127,139 @@ window.APP_DATA = {
           "项目任务协调"
         ]
       }
+    },
+    {
+      "id": "811",
+      "name": "画宇宙",
+      "url": "https://nolibox.com",
+      "description": "计算美学团队的 AI 绘画工具，文生图、图生图与风格模型套用",
+      "category": "AI图像",
+      "tags": [
+        "AI",
+        "绘图",
+        "AI图像"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "图像生成",
+          "图片编辑"
+        ]
+      }
+    },
+    {
+      "id": "812",
+      "name": "Reve",
+      "url": "https://reve.com",
+      "description": "提示词还原度高的 AI 图像生成器，擅长画面文字排版与风格混搭",
+      "category": "AI图像",
+      "tags": [
+        "AI",
+        "绘图",
+        "AI图像"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "图像生成",
+          "图片编辑"
+        ]
+      }
+    },
+    {
+      "id": "813",
+      "name": "Motiff 妙多",
+      "url": "https://motiff.com",
+      "description": "AI UI 设计工具，从文字或截图生成界面并保持设计系统一致",
+      "category": "设计工具",
+      "tags": [
+        "设计",
+        "AI",
+        "设计工具"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "视觉设计",
+          "创意制作"
+        ]
+      }
+    },
+    {
+      "id": "814",
+      "name": "Framer",
+      "url": "https://framer.com",
+      "description": "AI 建站与交互设计工具，一句话生成可发布的响应式网站",
+      "category": "设计工具",
+      "tags": [
+        "设计",
+        "AI",
+        "设计工具"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "视觉设计",
+          "创意制作"
+        ]
+      }
+    },
+    {
+      "id": "815",
+      "name": "Wordvice AI",
+      "url": "https://wordvice.ai",
+      "description": "英文写作助手，语法纠错、学术润色与改写，适合论文和投稿",
+      "category": "AI写作",
+      "tags": [
+        "写作",
+        "AI",
+        "润色",
+        "论文"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "文案写作",
+          "内容创作"
+        ]
+      }
+    },
+    {
+      "id": "816",
+      "name": "纳米AI",
+      "url": "https://n.cn",
+      "description": "360 的 AI 助手，聚合多家大模型与智能体，能搜索、写作、P图和做PPT",
+      "category": "效率工具",
+      "tags": [
+        "AI",
+        "效率工具",
+        "搜索"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "效率提升",
+          "信息检索"
+        ]
+      }
     }
   ],
   "prompts": [
@@ -17950,6 +18083,29 @@ window.APP_DATA = {
           "实验"
         ]
       }
+    },
+    {
+      "id": "p36",
+      "name": "PromptStorm",
+      "url": "https://promptstorm.app",
+      "description": "浏览器里的提示词生成器，在 ChatGPT/Gemini 页面内展开结构化 prompt",
+      "tags": [
+        "Prompt",
+        "生成器",
+        "浏览器扩展"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "提示词生成",
+          "ChatGPT",
+          "Gemini"
+        ]
+      },
+      "category": "提示词生成"
     }
   ],
   "skills": [
@@ -22359,6 +22515,7 @@ window.APP_DATA = {
     "formularizer-com": "icons/formularizer-com.png",
     "formx-ai": "icons/formx-ai.png",
     "fotor-com": "icons/fotor-com.png",
+    "framer-com": "icons/framer-com.png",
     "frase-io": "icons/frase-io.png",
     "freepik-com": "icons/freepik-com.png",
     "functorz-com": "icons/functorz-com.png",
@@ -22581,11 +22738,13 @@ window.APP_DATA = {
     "monica-im": "icons/monica-im.png",
     "monkeycode-ai": "icons/monkeycode-ai.svg",
     "monkeyrunner": "icons/monkeyrunner.png",
+    "motiff-com": "icons/motiff-com.ico",
     "move-ai": "icons/move-ai.jpg",
     "mowen-com": "icons/mowen-com.png",
     "moxby-com": "icons/moxby-com.png",
     "moyin-com": "icons/moyin-com.png",
     "music-163-com": "icons/music-163-com.png",
+    "n-cn": "icons/n-cn.ico",
     "n8n-io": "icons/n8n-io.png",
     "nanobanana-ai": "icons/nanobanana-ai.png",
     "napkin-ai": "icons/napkin-ai.png",
@@ -22596,6 +22755,7 @@ window.APP_DATA = {
     "nijijourney-com": "icons/nijijourney-com.png",
     "nmap-org": "icons/nmap-org.png",
     "noedgeai-com": "icons/noedgeai-com.png",
+    "nolibox-com": "icons/nolibox-com.ico",
     "notebooklm-google-com": "icons/notebooklm-google-com.svg",
     "notion-com": "icons/notion-com.svg",
     "notion-so": "icons/notion-so.ico",
@@ -22626,7 +22786,7 @@ window.APP_DATA = {
     "owasp": "icons/owasp.png",
     "pact-io": "icons/pact-io.png",
     "paddlepaddle-org-cn": "icons/paddlepaddle-org-cn.png",
-    "palette-fm": "icons/palette-fm.ico",
+    "palette-fm": "icons/palette-fm.png",
     "palette-tone-row-com": "icons/palette-tone-row-com.ico",
     "pangu-huaweicloud-com": "icons/pangu-huaweicloud-com.ico",
     "paperlogin-iflytek-com": "icons/paperlogin-iflytek-com.png",
@@ -22696,6 +22856,7 @@ window.APP_DATA = {
     "promptomania-com": "icons/promptomania-com.svg",
     "promptperfect-jina-ai": "icons/promptperfect-jina-ai.png",
     "prompts-chat": "icons/prompts-chat.png",
+    "promptstorm-app": "icons/promptstorm-app.ico",
     "prompttools-ai": "icons/prompttools-ai.png",
     "promptvine-com": "icons/promptvine-com.svg",
     "publicprompts-art": "icons/publicprompts-art.png",
@@ -22732,6 +22893,7 @@ window.APP_DATA = {
     "rest-assured-io": "icons/rest-assured-io.ico",
     "restorephotos-io": "icons/restorephotos-io.png",
     "resumeworded-com": "icons/resumeworded-com.png",
+    "reve-com": "icons/reve-com.svg",
     "ribbet-ai": "icons/ribbet-ai.png",
     "riffusion-com": "icons/riffusion-com.png",
     "robotframework-org": "icons/robotframework-org.ico",
@@ -22909,6 +23071,7 @@ window.APP_DATA = {
     "wondercraft-ai": "icons/wondercraft-ai.ico",
     "wordai-com": "icons/wordai-com.png",
     "wordtune-com": "icons/wordtune-com.png",
+    "wordvice-ai": "icons/wordvice-ai.ico",
     "work-baizhi-cloud": "icons/work-baizhi-cloud.png",
     "writer-com": "icons/writer-com.png",
     "writerly-ai": "icons/writerly-ai.png",
