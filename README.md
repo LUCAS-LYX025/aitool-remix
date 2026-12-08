@@ -14,9 +14,9 @@
 
 **双端同源 · 分类筛选 · 关键词搜索 · 横向对比 · 场景配方 · 选型决策器 · 我的工作台 · 前线快报 · 本地图标**
 
-![aitool-remix 功能演示：栏目切换、搜索、分类筛选、横向对比](docs/screenshots/demo-main.gif)
+![aitool-remix 功能演示：栏目切换、关键词搜索、分类筛选](docs/screenshots/demo-main.gif)
 
-*动图演示：栏目切换 → 关键词搜索 → 分类筛选 → 勾选工具横向对比（约 12 秒）*
+*动图演示：栏目切换 → 关键词搜索 → 分类筛选（静态版；横向对比与快报为 Streamlit 全功能版专属，见 [演示文档](docs/SCREENSHOTS.md)）*
 
 收录 AI 工具 · 软件测试工具 · Prompt · OpenClaw · Skill · MCP · 学习网站 · 前线快报
 
@@ -61,7 +61,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.1.0
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![entries](https://img.shields.io/badge/entries-939-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-276-blue)](#图标)
+[![icons](https://img.shields.io/badge/local%20icons-879-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -388,7 +388,7 @@ flowchart LR
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 276 个图标文件、170 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 879 个图标文件、175 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -661,14 +661,18 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 276 个本地图标（272 个唯一 slug）
-│   ├── name_overrides.json     # 名称 → 图标文件名映射（170 条）
+├── icons/                      # 879 个本地图标
+│   ├── name_overrides.json     # 名称 → 图标文件名映射（175 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
+├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
+│   └── pure.py                 # 从 app.py 抽出的 25 个零副作用函数（文本/时间/评分）
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
+│   ├── build_font_subset.py    # 从 data.json 文本子集化 woff2 字体（--check 校验）
 │   ├── fetch_icons.py          # 为缺图标的条目抓取本地图标（icon.horse）
 │   ├── check_links.py          # 外链存活并发巡检（--snapshot 写前端快照）
-│   └── validate_data.py       # 数据契约 + 倒计时时效校验
+│   ├── record_screenshots.py   # Playwright 重录演示截图/动图（--check 校验时效）
+│   └── validate_data.py        # 数据契约 + 倒计时时效校验
 ├── tests/
 │   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）
 │   ├── test_app.py             # 纯函数 + AppTest 深链接 / 各栏目冒烟
