@@ -395,6 +395,18 @@ def test_check_links_treats_444_as_soft():
     assert "444" in src and '"soft"' in src, "444→soft classification missing"
 
 
+def test_check_links_probe_looks_like_a_browser():
+    """A UA-only request gets 404/406 from some WAFs (arc.tencent.com, soloist.ai).
+
+    Those two were reported 'likely dead' by a scan that was otherwise clean, so
+    lock the browser-shaped header set in place.
+    """
+    src = (ROOT / "scripts" / "check_links.py").read_text(encoding="utf-8")
+    for header in ("Accept-Language", '"Accept"', "Accept-Encoding"):
+        assert header in src, f"probe headers lost {header} — false 'dead' links will return"
+    assert "406" in src, "406 should be classified as anti-bot, not death"
+
+
 def test_subject_map_covers_every_tab():
     """#49: subject mapping has leaked twice (#34, #40) and again for testTools.
     Lock it to data.tabs so a new tab can never silently fall back to '工具'."""

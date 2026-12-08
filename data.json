@@ -3053,7 +3053,7 @@
     {
       "id": "33",
       "name": "网易天音",
-      "url": "https://music.163.com/ai/",
+      "url": "https://tianyin.163.com/",
       "description": "中文音乐生成工具，支持文本生音乐、旋律定制，适配广告、短视频配乐",
       "category": "AI语音",
       "tags": [

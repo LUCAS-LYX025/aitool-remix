@@ -28,7 +28,20 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data.json"
 SECTIONS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
-UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126"}
+# A bare User-Agent is not enough: several WAFs (arc.tencent.com, soloist.ai)
+# answer 404/406 to a request that lacks Accept / Accept-Language, so the probe
+# reports a healthy site as dead. Send the header set a real browser sends.
+# Keep Accept-Encoding at identity — the body is parsed for <title>, so we do not
+# want a gzip payload urllib will not decode.
+UA = {
+    "User-Agent": (
+        "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
+        "(KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+    ),
+    "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/avif,image/webp,*/*;q=0.8",
+    "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
+    "Accept-Encoding": "identity",
+}
 # #130: a cross-host redirect is not automatically rot — most are renames. But
 # when the landing page is a parking/gambling template the domain was sold off,
 # and the card is worse than a 404 because it looks alive. Match the <title>.
@@ -83,7 +96,8 @@ def probe(url: str, timeout: float) -> tuple[str, str]:
             if method == "GET":
                 # 444 is nginx's "close without response" — WAFs use it to drop
                 # non-browser clients (e.g. opentext.com); not evidence of death.
-                if e.code in (403, 429, 401, 444):
+                # 406 is content negotiation refusing the client, same story.
+                if e.code in (401, 403, 406, 429, 444):
                     return "soft", url
                 return f"dead:{e.code}", url
         except Exception as exc:  # noqa: BLE001

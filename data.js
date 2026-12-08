@@ -2596,7 +2596,7 @@ window.APP_DATA = {
     {
       "id": "33",
       "name": "网易天音",
-      "url": "https://music.163.com/ai/",
+      "url": "https://tianyin.163.com/",
       "description": "中文音乐生成工具，支持文本生音乐、旋律定制，适配广告、短视频配乐",
       "category": "AI语音",
       "tags": [
@@ -22830,6 +22830,7 @@ window.APP_DATA = {
     "thispersondoesnotexist-com": "icons/thispersondoesnotexist-com.png",
     "tiangong-cn": "icons/tiangong-cn.png",
     "tianpuyue-cn": "icons/tianpuyue-cn.png",
+    "tianyin-163-com": "icons/tianyin-163-com.png",
     "tidio-com": "icons/tidio-com.png",
     "tiledesk-com": "icons/tiledesk-com.png",
     "timelyapp-com": "icons/timelyapp-com.ico",
