@@ -382,16 +382,15 @@ def filter_items(items: list[dict], keyword: str, category: str | None) -> list[
 
 
 def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
-    mapping = {
-        "AI工具": (data.get("aiTools", []), data.get("aiCategories", [])),
-        "Prompt": (data.get("prompts", []), data.get("promptCategories", [])),
-        "Skill": (data.get("skills", []), data.get("skillCategories", [])),
-        "MCP": (data.get("mcps", []), data.get("mcpCategories", [])),
-        "OpenClaw": (data.get("openClaw", []), data.get("openClawCategories", [])),
-        "软件测试工具": (data.get("testTools", []), data.get("testCategories", [])),
-        "软件测试学习网站": (data.get("learningSites", []), data.get("learningSitesCategories", [])),
-    }
-    return mapping.get(tab, ([], []))
+    # #118: derive from the shared tabSources map instead of a hardcoded table.
+    # Keeps the Streamlit renderer in lockstep with the static getTabPayload.
+    source = (data.get("tabSources") or {}).get(tab, {})
+    items_key = source.get("items")
+    categories_key = source.get("categories")
+    return (
+        list(data.get(items_key, [])) if items_key else [],
+        list(data.get(categories_key, [])) if categories_key else [],
+    )
 
 
 def _first_query_value(value: object) -> str:
@@ -596,6 +595,7 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
     # The Prompt section holds communities, docs and evaluation platforms, not
     # "tools"; a neutral subject keeps the copy honest in every section (#22).
     subject = {
+        "AI工具": "工具",
         "Prompt": "提示词资源",
         "Skill": "Skill 资源",
         "MCP": "MCP 资源",
@@ -1553,9 +1553,10 @@ def ensure_state(data: dict) -> None:
         st.session_state["url_state_initialized"] = True
 
 
-def render_header(meta: dict) -> None:
-    st.markdown(
-        """
+
+# Streamlit page CSS is a static style block. Extracted from render_header
+# so the render function stays readable (architecture issue #116).
+_HEADER_CSS = r"""
         <style>
         @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=IBM+Plex+Sans+SC:wght@400;500;700&display=swap');
 
@@ -2626,7 +2627,11 @@ def render_header(meta: dict) -> None:
             }
         }
         </style>
-        """,
+"""
+
+def render_header(meta: dict) -> None:
+    st.markdown(
+        _HEADER_CSS,
         unsafe_allow_html=True,
     )
     st.markdown(

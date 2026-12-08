@@ -120,6 +120,20 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
     if not tabs or len(set(tabs)) != len(tabs):
         errors.append("tabs: missing or duplicated")
 
+    # #118: tabSources is the single tab->data-key map shared by both renderers.
+    sources = data.get("tabSources", {})
+    if not isinstance(sources, dict) or not sources:
+        errors.append("tabSources: missing or empty")
+    else:
+        for tab, mapping in sources.items():
+            if not isinstance(mapping, dict):
+                errors.append(f"tabSources.{tab}: must be an object")
+                continue
+            for role in ("items", "categories"):
+                key = mapping.get(role)
+                if not key or not isinstance(data.get(key), list) or not data[key]:
+                    errors.append(f"tabSources.{tab}.{role}: '{key}' missing/empty in data.json")
+
     known_names = {str(x.get("name")) for key in ITEM_KEYS for x in data.get(key, [])}
     recipes = data.get("recipes", [])
     if not isinstance(recipes, list) or not recipes:

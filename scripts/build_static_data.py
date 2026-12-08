@@ -38,7 +38,7 @@ STATIC_TABS = [
 ]
 
 ITEM_KEYS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
-CATEGORY_KEYS = ["aiCategories", "promptCategories", "skillCategories", "mcpCategories", "testCategories", "openClawCategories"]
+CATEGORY_KEYS = ["aiCategories", "promptCategories", "skillCategories", "mcpCategories", "testCategories", "openClawCategories", "learningSitesCategories"]
 ICON_SUFFIXES = {".png", ".ico", ".svg", ".jpg", ".jpeg", ".gif", ".webp"}
 
 
@@ -76,6 +76,9 @@ def build_payload() -> dict:
         payload[key] = data.get(key, [])
     payload["announcement"] = data.get("announcement", {})
     payload["recipes"] = data.get("recipes", [])
+    # #118: single source of truth for tab -> data-key routing. Both the
+    # Streamlit section_payload and the static getTabPayload derive from this.
+    payload["tabSources"] = data.get("tabSources", {})
     payload["iconOverrides"] = overrides
     payload["iconByStem"] = by_stem
     return payload

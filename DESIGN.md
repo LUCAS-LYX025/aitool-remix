@@ -149,3 +149,35 @@
 **为什么**：导航站的价值在「链接可信」和「用起来顺手」，但这两件事不需要服务端。把高频变化的链接状态从主数据里拆出来，既避免每周重建 `data.js`，也让死链标记可以独立上线 / 撤销。
 
 **取舍**：403 / 429 / 反爬状态码不作为异常，因为对无头巡检返回 403 的站点对真人可能完全正常；跨站跳转才记为可疑，避免误杀。代价是真死链可能漏标，所以脚本仍把详情打印出来供人工复核。
+
+## 19. tabSources 单一映射：双端栏目路由不再各写一遍
+
+**决策**：`data.json` 新增 `tabSources`（tab → items/categories 数据键）作为栏目路由的单一数据源。`build_static_data.py` 把它输出进 `data.js`，Python `section_payload` 与静态 `getTabPayload` 都从它派生，删掉两端各自的硬编码 tab 清单。顺带修复静态构建漏掉 `learningSitesCategories` 的问题（此前「软件测试学习网站」栏目分类筛选为空）。
+
+**为什么**：栏目路由在 Streamlit 和静态端各维护一份映射，加栏目或改数据键时必须改两处，漏一处就静默出错（Issue #118）。数据驱动后新增栏目只改一处，且有 `validate_data.py` 契约校验兜底。
+
+**取舍**：`tabSources` 只覆盖有数据支撑的 7 个栏目；「场景配方 / 选型决策器 / 我的工作台 / 公告」是无底层数据列表的特殊栏目，仍由渲染逻辑处理，不塞进映射。
+
+## 20. 跨端计分一致性：用共享 fixture 锁住两端，不引入第二套规则
+
+**决策**：新增 `tests/decision-fixtures.json`（25 个覆盖不同 compare 组合的真实样本），由 Python `decision_metrics` 算出期望 metrics；`app.js` 暴露只读 `__decisionTest` 钩子，前端测试对同一批样本断言产出相同 metrics。两端计分逻辑本身**不改**——只加测试锁定现状。
+
+**为什么**：决策器曾在 Python/JS 各写一遍并漂移过，导致过「收藏首选与推荐表格首行不一致」事故（Issue #75/#117）。共享 fixture 让任何一端改动都会立刻被对端测试发现。
+
+**取舍**：刻意不把计分规则抽成「两端共读的规则文件」——那会形成规则文件与代码两套来源，仍需同步，反而增加腐化面。fixture 只锁定输出，不约束实现，两端可各自优化而不互相掣肘。
+
+## 21. CI 质量门禁：回归不再能静默合入
+
+**决策**：新增 `.github/workflows/ci.yml`，PR / push 到 main 时依次跑 `validate_data.py`（数据契约）、`build_static_data.py --check`（data.js 同步）、pytest（后端 + 数据 + 架构）、`node --test`（前端 DOM 回归）。
+
+**为什么**：此前 4 个 workflow（CodeQL / GHCR / keep-awake / link-check）无一跑测试，回归可以静默合入（Issue #119）。门禁把已有的 97 项 Python + 25 项前端测试变成合并前提。
+
+**取舍**：前端测试依赖 jsdom，CI 里用 `npm ci` 按 `tests/package-lock.json` 安装，保证版本可复现。
+
+## 22. render_header 拆分：样式常量外移，渲染函数回归可读
+
+**决策**：把 `render_header` 内 1048 行 CSS 字符串抽为模块级常量 `_HEADER_CSS`，函数体从 1086 行降到 15 行。纯结构重构，CSS 内容原样保留，零行为变更。
+
+**为什么**：`app.py` 单文件超 4000 行，最大函数 `render_header` 独占 1086 行且几乎全是样式常量，淹没了真正的渲染逻辑（Issue #116）。外移后渲染入口一目了然。
+
+**取舍**：`_render_news_body` 等单一职责的大函数暂不拆——进一步切分收益低于风险，避免为行数指标引入无谓的调用跳转。完整 views/core 分层留待后续独立工程。

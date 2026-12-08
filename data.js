@@ -21517,6 +21517,12 @@ window.APP_DATA = {
     "英文进阶",
     "生态与社区"
   ],
+  "learningSitesCategories": [
+    "社区交流",
+    "官方文档",
+    "课程平台",
+    "资讯知识库"
+  ],
   "announcement": {
     "sections": [
       {
@@ -21991,6 +21997,36 @@ window.APP_DATA = {
       ]
     }
   ],
+  "tabSources": {
+    "AI工具": {
+      "items": "aiTools",
+      "categories": "aiCategories"
+    },
+    "Prompt": {
+      "items": "prompts",
+      "categories": "promptCategories"
+    },
+    "Skill": {
+      "items": "skills",
+      "categories": "skillCategories"
+    },
+    "MCP": {
+      "items": "mcps",
+      "categories": "mcpCategories"
+    },
+    "OpenClaw": {
+      "items": "openClaw",
+      "categories": "openClawCategories"
+    },
+    "软件测试工具": {
+      "items": "testTools",
+      "categories": "testCategories"
+    },
+    "软件测试学习网站": {
+      "items": "learningSites",
+      "categories": "learningSitesCategories"
+    }
+  },
   "iconOverrides": {
     "OpenClaw 官方文档": "icons/docs-openclaw-ai.svg",
     "OpenClaw 官方博客": "icons/openclaw-ai.svg",

@@ -150,3 +150,52 @@ def test_decision_hard_constraints_reject_unknown_dims():
     for key in ("openSource", "api", "chinese", "price"):
         assert metrics[key] is None, f"{key} should be unknown, got {metrics[key]!r}"
     assert metrics["openSource"] is None or not metrics["openSource"] > 1.0
+
+
+def test_tab_sources_drives_all_sections():
+    """#118: every data-backed tab must be declared in tabSources with valid keys."""
+    data = validate_data.load_data()
+    sources = data["tabSources"]
+    expected = {
+        "AI工具": "aiTools", "Prompt": "prompts", "Skill": "skills",
+        "MCP": "mcps", "OpenClaw": "openClaw", "软件测试工具": "testTools",
+        "软件测试学习网站": "learningSites",
+    }
+    for tab, key in expected.items():
+        assert tab in sources, f"tabSources missing {tab}"
+        assert sources[tab]["items"] == key
+        assert data[sources[tab]["categories"]], f"categories empty for {tab}"
+        assert data[key], f"items empty for {tab}"
+
+
+def test_section_payload_uses_tab_sources():
+    """#118: section_payload must derive from tabSources, not a hardcoded table."""
+    app = _load_app()
+    data = validate_data.load_data()
+    for tab in data["tabs"]:
+        items, categories = app.section_payload(data, tab)
+        source = (data.get("tabSources") or {}).get(tab, {})
+        if source:
+            assert len(items) == len(data[source["items"]]), f"items mismatch for {tab}"
+            assert len(categories) == len(data[source["categories"]]), f"categories mismatch for {tab}"
+
+
+def test_decision_metrics_match_shared_fixtures():
+    """#117: Python renderer must produce the exact fixture metrics the JS
+    renderer is also asserted against — proves cross-renderer parity."""
+    app = _load_app()
+    fixtures = json.loads((ROOT / "tests" / "decision-fixtures.json").read_text(encoding="utf-8"))
+    assert len(fixtures) >= 20
+    for case in fixtures:
+        item = {
+            "name": case["name"], "compare": case["compare"],
+            "description": case["description"], "tags": case["tags"],
+            "aliases": case.get("aliases", []), "category": case.get("category", ""),
+        }
+        got = app.decision_metrics(item, "接口自动化测试")
+        for axis, expected in case["metrics"].items():
+            actual = got[axis]
+            if expected is None or actual is None:
+                assert actual is expected, f"{case['name']}.{axis}: {actual} != {expected}"
+            else:
+                assert abs(actual - expected) < 1e-9, f"{case['name']}.{axis}: {actual} != {expected}"
