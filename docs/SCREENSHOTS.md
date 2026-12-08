@@ -24,7 +24,7 @@
 
 ## 一、浏览、搜索与筛选
 
-**做什么**：把 939 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
+**做什么**：把 932 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
 
 **怎么用**：
 
@@ -182,7 +182,7 @@ Skill 栏目的热点卡片定时去 GitHub 拉 Star 数和最近提交时间，
 | --- | --- |
 | 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报 / 热点仅 Streamlit 版有 |
 | 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（决策器/配方为 960×714） |
-| 数据来源 | 仓库内 `data.json`，939 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
+| 数据来源 | 仓库内 `data.json`，932 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
 | 素材位置 | `docs/screenshots/*.jpg`（截图）、`docs/screenshots/*.gif`（动图） |
 | 动图清单 | `demo-main.gif`、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
 | 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`）；`--check` 校验素材是否比 `data.json` 新 |

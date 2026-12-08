@@ -701,6 +701,39 @@
     return lines.join('\n');
   }
 
+  // #128: 「测试工程师常用工具集」是纯静态介绍卡（姊妹项目 qa-toolkit），
+  // 之前只在 Streamlit 端渲染，静态端整栏都看不到。文案统一放在 data.json
+  // 的 toolset 里，两端读同一份，避免以后又各写一遍。
+  function renderToolsetPanel() {
+    const cfg = data.toolset || {};
+    if (!cfg.title) return '<section class="main-panel"><div class="empty">栏目内容缺失。</div></section>';
+    const points = (cfg.points || [])
+      .map((point) => `<span class="toolset-point">${escapeHtml(point)}</span>`)
+      .join('');
+    const logo = escapeHtml(cfg.logo || '');
+    const appUrl = sanitizeHttpUrl(cfg.appUrl || '');
+    const repoUrl = sanitizeHttpUrl(cfg.repoUrl || '');
+    return `
+      <section class="main-panel">
+        <div class="toolset-intro">
+          <div class="toolset-top">
+            ${logo ? `<img class="toolset-logo" src="${logo}" alt="QA Toolkit 徽标" loading="lazy" />` : ''}
+            <div>
+              <h2 class="toolset-title">${escapeHtml(cfg.title)}</h2>
+              <p class="toolset-subtitle">${escapeHtml(cfg.subtitle || '')}</p>
+            </div>
+          </div>
+          <p class="toolset-desc">${escapeHtml(cfg.description || '')}</p>
+          <div class="toolset-points">${points}</div>
+          <div class="toolset-actions">
+            ${appUrl ? `<a class="toolset-btn toolset-btn-primary" href="${escapeHtml(appUrl)}" target="_blank" rel="noopener noreferrer">在线体验 ↗</a>` : ''}
+            ${repoUrl ? `<a class="toolset-btn toolset-btn-secondary" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer">查看源码与文档 ↗</a>` : ''}
+          </div>
+        </div>
+      </section>
+    `;
+  }
+
   function renderWorkspacePanel() {
     state.workspaceSearch = state.workspaceSearch || '';
     const key = state.workspaceSearch.trim().toLowerCase();
@@ -809,6 +842,8 @@
         ? renderDecisionPanel()
         : state.activeTab === '我的工作台'
         ? renderWorkspacePanel()
+        : state.activeTab === '测试工程师常用工具集'
+        ? renderToolsetPanel()
         : null;
     const isAnnouncement = state.activeTab === '公告';
     const payload = getTabPayload(state.activeTab);

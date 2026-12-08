@@ -37,6 +37,7 @@ STATIC_TABS = [
     "OpenClaw",
     "软件测试工具",
     "软件测试学习网站",
+    "测试工程师常用工具集",
     "场景配方",
     "选型决策器",
     "我的工作台",
@@ -82,6 +83,9 @@ def build_payload() -> dict:
         payload[key] = data.get(key, [])
     payload["announcement"] = data.get("announcement", {})
     payload["recipes"] = data.get("recipes", [])
+    # #128: the toolkit tab is static content, so the static build renders the
+    # same copy as the Streamlit app instead of dropping the tab entirely.
+    payload["toolset"] = data.get("toolset", {})
     # #118: single source of truth for tab -> data-key routing. Both the
     # Streamlit section_payload and the static getTabPayload derive from this.
     payload["tabSources"] = data.get("tabSources", {})

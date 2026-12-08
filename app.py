@@ -3280,40 +3280,35 @@ def render_ai_news_tab(data: dict | None = None) -> None:
 
 
 def render_test_toolset_tab() -> None:
-    st.subheader("测试工程师常用工具集")
+    # #128: 文案统一放在 data.json 的 toolset，静态端读同一份；这里不再硬编码，
+    # 避免两端各写一遍然后慢慢漂移。
+    cfg = (load_data() or {}).get("toolset") or {}
+    title = str(cfg.get("title") or "QA Toolkit · 测试工程师常用工具集")
+    st.subheader(str(cfg.get("tab") or TEST_TOOLSET_TAB))
 
     logo = load_toolset_logo_data_uri()
-    logo_fallback = (
-        "https://raw.githubusercontent.com/LUCAS-LYX025/qa-toolkit/master/"
-        "assets/images/qa_toolkit_logo_skills.webp"
+    app_href = _safe_href(str(cfg.get("appUrl") or TEST_TOOLSET_URL))
+    repo_href = _safe_href(str(cfg.get("repoUrl") or "https://github.com/LUCAS-LYX025/qa-toolkit"))
+
+    points_html = "".join(
+        f"<span class='toolset-point'>{escape(str(point))}</span>"
+        for point in (cfg.get("points") or [])
     )
-    logo_src = logo or logo_fallback
-    app_href = _safe_href(TEST_TOOLSET_URL)
-    repo_href = _safe_href("https://github.com/LUCAS-LYX025/qa-toolkit")
+    logo_html = (
+        f"<img class='toolset-logo' src='{logo}' alt='QA Toolkit 徽标'/>" if logo else ""
+    )
 
     intro_html = (
         "<div class='toolset-intro'>"
         "<div class='toolset-top'>"
-        f"<img class='toolset-logo' src='{logo_src}' alt='QA Toolkit 徽标' "
-        f"onerror=\"this.src='{escape(logo_fallback, quote=True)}'\"/>"
+        f"{logo_html}"
         "<div>"
-        "<div class='toolset-title'>QA Toolkit · 测试工程师常用工具集</div>"
-        "<div class='toolset-subtitle'>17 个测试工具，装进一个应用</div>"
+        f"<div class='toolset-title'>{escape(title)}</div>"
+        f"<div class='toolset-subtitle'>{escape(str(cfg.get('subtitle') or ''))}</div>"
         "</div>"
         "</div>"
-        "<p class='toolset-desc'>"
-        "这是同作者的姊妹项目：把造数、写用例、接口自动化、性能压测、安全基线、日志分析等日常测试活儿，"
-        "收进一个可本地运行、也能部署到云端的 Streamlit 应用。左侧选工具、右侧干活，结果统一导出 CSV / Excel / JSON / HTML；"
-        "界面自带简中 / 繁中 / English / 한국어 四种语言，首访自动定位。"
-        "更完整的操作手册、部署指南与更新记录都在项目仓库里。"
-        "</p>"
-        "<div class='toolset-points'>"
-        "<span class='toolset-point'>17 个工具开箱即用</span>"
-        "<span class='toolset-point'>本地运行 · 云端可部署</span>"
-        "<span class='toolset-point'>四种界面语言</span>"
-        "<span class='toolset-point'>结果一键导出</span>"
-        "<span class='toolset-point'>自带文档与运行记录</span>"
-        "</div>"
+        f"<p class='toolset-desc'>{escape(str(cfg.get('description') or ''))}</p>"
+        f"<div class='toolset-points'>{points_html}</div>"
         "<div class='toolset-actions'>"
         f"<a class='toolset-btn toolset-btn-primary' href='{app_href}' target='_blank' "
         "rel='noopener noreferrer'>在线体验 ↗</a>"
