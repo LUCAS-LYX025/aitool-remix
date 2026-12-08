@@ -17234,6 +17234,36 @@ window.APP_DATA = {
           "模型部署"
         ]
       }
+    },
+    {
+      "id": "811",
+      "name": "Orkas",
+      "url": "https://orkas.ai",
+      "description": "开源、本地优先的多智能体 AI 桌面客户端（macOS/Windows），由指挥官协调专家 Agent 协作完成调研、写作、编程、数据分析等复杂任务；可接入 Claude Code/Codex/OpenClaw 等编码 Agent 与主流模型服务",
+      "category": "智能体",
+      "tags": [
+        "智能体",
+        "多Agent",
+        "桌面客户端",
+        "开源",
+        "本地优先"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "多智能体协作",
+          "桌面自动化",
+          "调研与报告",
+          "编程辅助"
+        ]
+      },
+      "aliases": [
+        "Orkas AI",
+        "orkas.ai"
+      ]
     }
   ],
   "prompts": [
@@ -22732,6 +22762,7 @@ window.APP_DATA = {
     "optimizerai-xyz": "icons/optimizerai-xyz.png",
     "opus-pro": "icons/opus-pro.png",
     "orchard-ink": "icons/orchard-ink.png",
+    "orkas-ai": "icons/orkas-ai.svg",
     "otter-ai": "icons/otter-ai.png",
     "owasp-org": "icons/owasp-org.png",
     "owasp-zap": "icons/owasp-zap.ico",
