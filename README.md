@@ -50,7 +50,7 @@ Windows 用户把 `source .venv/bin/activate` 换成 `.venv\Scripts\activate`。
 Docker 版（免装 Python 依赖）：
 
 ```bash
-docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.1.0
+docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.2.0
 # 打开 http://localhost:8501
 ```
 
