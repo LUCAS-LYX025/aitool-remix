@@ -439,3 +439,65 @@ test('issue #91: only the first 12 cards animate, refreshes have no animation', 
   assert.ok(grid2.classList.contains('no-anim'), 'filter refresh opts out of animation');
   dom.window.close();
 });
+
+test('decision metrics match shared fixtures (cross-renderer parity #117)', () => {
+  const dom = boot();
+  const hook = dom.window.__decisionTest;
+  assert.ok(hook, 'decision test hook must be exposed');
+  const fixtures = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'tests', 'decision-fixtures.json'), 'utf8')
+  );
+  assert.ok(fixtures.length >= 20);
+  for (const c of fixtures) {
+    const item = {
+      name: c.name, compare: c.compare, description: c.description,
+      tags: c.tags, aliases: c.aliases || [], category: c.category || '',
+    };
+    const got = hook.metrics(item, '接口自动化测试');
+    for (const axis of Object.keys(c.metrics)) {
+      const expected = c.metrics[axis];
+      const actual = got[axis];
+      if (expected === null) {
+        assert.strictEqual(actual, null, `${c.name}.${axis}: expected unknown`);
+      } else {
+        assert.strictEqual(actual, expected, `${c.name}.${axis}: ${actual} != ${expected}`);
+      }
+    }
+  }
+  dom.window.close();
+});
+
+test('tabSources drives every data-backed tab and getTabPayload (#118)', () => {
+  const dom = boot();
+  const data = dom.window.APP_DATA;
+  assert.ok(data.tabSources, 'tabSources must be exposed to static build');
+  const expected = {
+    'AI工具': 'aiTools', 'Prompt': 'prompts', 'Skill': 'skills',
+    'MCP': 'mcps', 'OpenClaw': 'openClaw', '软件测试工具': 'testTools',
+    '软件测试学习网站': 'learningSites',
+  };
+  for (const [tab, key] of Object.entries(expected)) {
+    assert.ok(data.tabSources[tab], `tabSources missing ${tab}`);
+    assert.strictEqual(data.tabSources[tab].items, key);
+    assert.ok(Array.isArray(data[key]) && data[key].length > 0, `${key} empty`);
+  }
+  // learningSitesCategories must now be present (was missing in static build).
+  assert.ok(Array.isArray(data.learningSitesCategories) && data.learningSitesCategories.length > 0,
+    'learningSitesCategories missing from static data');
+  dom.window.close();
+});
+
+test('unknown dimension is excluded from score, no NaN (#98)', () => {
+  const dom = boot();
+  const hook = dom.window.__decisionTest;
+  const weights = { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 };
+  const unknown = {
+    name: 'X', compare: { price: '未知', openSource: '未知', api: '未知', chinese: '未知', scenarios: ['x'] },
+    description: '', tags: [],
+  };
+  const r = hook.score(unknown, '', weights);
+  assert.ok(Number.isFinite(r.score), 'score must be finite');
+  assert.strictEqual(r.metrics.price, null);
+  assert.ok(r.unknown.includes('price'), 'price should be reported as unknown');
+  dom.window.close();
+});

@@ -138,14 +138,12 @@
   }
 
   function getTabPayload(tab) {
-    if (tab === 'AI工具') return { items: data.aiTools || [], categories: data.aiCategories || [] };
-    if (tab === 'Prompt') return { items: data.prompts || [], categories: data.promptCategories || [] };
-    if (tab === 'Skill') return { items: data.skills || [], categories: data.skillCategories || [] };
-    if (tab === 'MCP') return { items: data.mcps || [], categories: data.mcpCategories || [] };
-    if (tab === 'OpenClaw') return { items: data.openClaw || [], categories: data.openClawCategories || [] };
-    if (tab === '软件测试工具') return { items: data.testTools || [], categories: data.testCategories || [] };
-    if (tab === '软件测试学习网站') return { items: data.learningSites || [], categories: data.learningSitesCategories || [] };
-    return { items: [], categories: [] };
+    // #118: derive from the shared tabSources map (single source of truth).
+    const source = (data.tabSources || {})[tab] || {};
+    return {
+      items: (source.items && data[source.items]) || [],
+      categories: (source.categories && data[source.categories]) || []
+    };
   }
 
   function itemSearchText(item) {
@@ -1370,6 +1368,14 @@
       })
       .catch(() => {});
   }
+
+  // #117: read-only hook so the frontend test suite can assert that the JS
+  // scorer produces the exact same metrics as the Python renderer for the
+  // shared fixture set. Does not alter page behaviour.
+  window.__decisionTest = {
+    metrics: decisionMetrics,
+    score: decisionScore
+  };
 
   render();
 })();

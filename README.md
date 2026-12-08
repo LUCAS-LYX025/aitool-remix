@@ -252,7 +252,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（3217 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（4184 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 13 个 | 11 个（少「前线快报」「测试工程师常用工具集」；含场景配方 / 选型决策器 / 我的工作台） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |

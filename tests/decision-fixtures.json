@@ -1,0 +1,776 @@
+[
+  {
+    "name": "ChatGPT",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "否",
+      "api": "是",
+      "chinese": "是",
+      "scenarios": [
+        "通用问答",
+        "内容生成",
+        "代码辅助"
+      ]
+    },
+    "description": "基于GPT架构的多模态大模型，支持文本生成、代码编写、逻辑推理、多轮对话",
+    "tags": [
+      "对话",
+      "AI",
+      "GPT",
+      "多模态"
+    ],
+    "aliases": [],
+    "category": "AI工具",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 5.0,
+      "chinese": 5.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Claude",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "否",
+      "api": "是",
+      "chinese": "部分",
+      "scenarios": [
+        "长文档分析",
+        "代码审阅",
+        "知识问答"
+      ]
+    },
+    "description": "主打长文本处理与安全合规，支持100k+上下文窗口，适合文档分析、代码审计",
+    "tags": [
+      "对话",
+      "AI",
+      "分析",
+      "长文本"
+    ],
+    "aliases": [
+      "Anthropic Claude",
+      "anthropic.com/claude"
+    ],
+    "category": "AI工具",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 5.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "千问大模型",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "部分",
+      "api": "是",
+      "chinese": "是",
+      "scenarios": [
+        "企业助手",
+        "问答写作",
+        "多模态交互"
+      ]
+    },
+    "description": "阿里巴巴统一 AI 品牌（原通义千问，2026-03 统一为千问/Qwen），基础与专业模型全系，千问 App 与百炼平台",
+    "tags": [
+      "大模型",
+      "阿里",
+      "Qwen",
+      "企业助手",
+      "问答"
+    ],
+    "aliases": [
+      "通义千问",
+      "Qwen",
+      "tongyi"
+    ],
+    "category": "AI工具",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 3.0,
+      "api": 5.0,
+      "chinese": 5.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "DeepSeek",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "是",
+      "api": "是",
+      "chinese": "是",
+      "scenarios": [
+        "推理问答",
+        "代码生成",
+        "模型二次开发"
+      ]
+    },
+    "description": "国内领先的开源大模型，逻辑推理能力强",
+    "tags": [
+      "对话",
+      "AI",
+      "推理",
+      "开源"
+    ],
+    "aliases": [],
+    "category": "AI工具",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 5.0,
+      "api": 5.0,
+      "chinese": 5.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Midjourney",
+    "compare": {
+      "price": "付费",
+      "openSource": "否",
+      "api": "否",
+      "chinese": "部分",
+      "scenarios": [
+        "艺术插画",
+        "概念设计",
+        "创意出图"
+      ]
+    },
+    "description": "主打高质量图像生成，擅长艺术创作、场景设计、产品原型，细节丰富、风格多样",
+    "tags": [
+      "图像生成",
+      "AI",
+      "艺术"
+    ],
+    "aliases": [],
+    "category": "AI图像",
+    "metrics": {
+      "price": 3.0,
+      "openSource": 1.0,
+      "api": 1.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Stable Diffusion",
+    "compare": {
+      "price": "免费/开源",
+      "openSource": "是",
+      "api": "是",
+      "chinese": "部分",
+      "scenarios": [
+        "本地生图",
+        "模型微调",
+        "工作流集成"
+      ]
+    },
+    "description": "开源文生图模型，支持本地化部署，可自由调整生成参数，适配多种风格",
+    "tags": [
+      "图像生成",
+      "AI",
+      "开源"
+    ],
+    "aliases": [],
+    "category": "AI图像",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 5.0,
+      "api": 5.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "DALL·E 3",
+    "compare": {
+      "price": "付费",
+      "openSource": "否",
+      "api": "是",
+      "chinese": "部分",
+      "scenarios": [
+        "文本生图",
+        "营销配图",
+        "产品概念图"
+      ]
+    },
+    "description": "集成于ChatGPT，支持精准文本到图像生成，可根据自然语言描述生成复杂场景",
+    "tags": [
+      "图像生成",
+      "AI",
+      "OpenAI"
+    ],
+    "aliases": [],
+    "category": "AI图像",
+    "metrics": {
+      "price": 3.0,
+      "openSource": 1.0,
+      "api": 5.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "绘蛙",
+    "compare": {
+      "price": "免费",
+      "openSource": "部分",
+      "api": "部分",
+      "chinese": "部分",
+      "scenarios": [
+        "图像生成",
+        "电商",
+        "视觉创作"
+      ]
+    },
+    "description": "AI电商营销工具，免费生成商品图",
+    "tags": [
+      "图像生成",
+      "AI",
+      "电商"
+    ],
+    "aliases": [],
+    "category": "AI图像",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 3.0,
+      "api": 3.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "LiblibAI",
+    "compare": {
+      "price": "未知",
+      "openSource": "未知",
+      "api": "未知",
+      "chinese": "部分",
+      "scenarios": [
+        "图像生成",
+        "创作",
+        "视觉创作"
+      ]
+    },
+    "description": "一站式AI内容创作生成平台",
+    "tags": [
+      "图像生成",
+      "AI",
+      "创作"
+    ],
+    "aliases": [],
+    "category": "AI图像",
+    "metrics": {
+      "price": null,
+      "openSource": null,
+      "api": null,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "堆友AI反应堆",
+    "compare": {
+      "price": "未知",
+      "openSource": "未知",
+      "api": "未知",
+      "chinese": "是",
+      "scenarios": [
+        "图像生成",
+        "工具集",
+        "视觉创作"
+      ]
+    },
+    "description": "阿里巴巴堆友推出的多款AI工具集合",
+    "tags": [
+      "图像生成",
+      "AI",
+      "工具集"
+    ],
+    "aliases": [],
+    "category": "AI图像",
+    "metrics": {
+      "price": null,
+      "openSource": null,
+      "api": null,
+      "chinese": 5.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Kira（Litera Review）",
+    "compare": {
+      "price": "付费",
+      "openSource": "否",
+      "api": "部分",
+      "chinese": "否",
+      "scenarios": [
+        "合同审查",
+        "文档审阅",
+        "法律科技"
+      ]
+    },
+    "description": "合同与文档 AI 审阅工具（Kira，已被 Litera 收购并入 Review），法律与尽调场景的条款识别",
+    "tags": [
+      "合同审查",
+      "文档审阅",
+      "法律科技",
+      "Litera"
+    ],
+    "aliases": [
+      "Kira"
+    ],
+    "category": "数据文档",
+    "metrics": {
+      "price": 3.0,
+      "openSource": 1.0,
+      "api": 3.0,
+      "chinese": 1.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Giky API",
+    "compare": {
+      "price": "按量付费",
+      "openSource": "否",
+      "api": "是",
+      "chinese": "部分",
+      "scenarios": [
+        "商品预览短片",
+        "分镜预演",
+        "创意工作流"
+      ]
+    },
+    "description": "托管的文生视频与图生视频 REST API：创建任务后用任务 ID 轮询状态并下载成片，适合把短片生成嵌进商品后台、素材管理或创意工具的开发团队。",
+    "tags": [
+      "视频生成",
+      "文生视频",
+      "图生视频",
+      "异步任务"
+    ],
+    "aliases": [
+      "Giky"
+    ],
+    "category": "AI视频",
+    "metrics": {
+      "price": 3.0,
+      "openSource": 1.0,
+      "api": 5.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Runway",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "否",
+      "api": "部分",
+      "chinese": "部分",
+      "scenarios": [
+        "文生视频",
+        "图生视频",
+        "短视频创作"
+      ]
+    },
+    "description": "AI视频生成头部工具，当前主线 Gen-4.5，支持文生视频、图生视频与风格迁移，适合影视级短视频创作",
+    "tags": [
+      "视频生成",
+      "AI",
+      "编辑"
+    ],
+    "aliases": [],
+    "category": "AI视频",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 3.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Synthesia",
+    "compare": {
+      "price": "付费",
+      "openSource": "否",
+      "api": "部分",
+      "chinese": "部分",
+      "scenarios": [
+        "数字人视频",
+        "企业培训视频",
+        "多语言配音"
+      ]
+    },
+    "description": "企业级数字人视频平台，支持文本转视频、多语言配音，提供100+虚拟形象",
+    "tags": [
+      "视频生成",
+      "AI",
+      "数字人"
+    ],
+    "aliases": [],
+    "category": "AI视频",
+    "metrics": {
+      "price": 3.0,
+      "openSource": 1.0,
+      "api": 3.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Vidu",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "否",
+      "api": "部分",
+      "chinese": "是",
+      "scenarios": [
+        "文生视频",
+        "图生视频",
+        "创意短片"
+      ]
+    },
+    "description": "生数科技推出的 AI 视频生成工具（中文站；海外版对国内网络受限）",
+    "tags": [
+      "视频生成",
+      "AI",
+      "工具"
+    ],
+    "aliases": [],
+    "category": "AI视频",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 3.0,
+      "chinese": 5.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Sora（已停服）",
+    "compare": {
+      "price": "不适用",
+      "openSource": "否",
+      "api": "不适用",
+      "chinese": "部分",
+      "scenarios": [
+        "历史参考",
+        "已停服",
+        "视频生成"
+      ]
+    },
+    "description": "OpenAI 视频生成产品，2026-03 宣布关停、2026-04-26 全量停服（App/API 全下线），仅作历史参考",
+    "tags": [
+      "已停服",
+      "视频生成",
+      "历史",
+      "OpenAI"
+    ],
+    "aliases": [
+      "Sora",
+      "Sora 2"
+    ],
+    "category": "AI视频",
+    "metrics": {
+      "price": null,
+      "openSource": 1.0,
+      "api": null,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 0.0
+    }
+  },
+  {
+    "name": "献丑AI",
+    "compare": {
+      "price": "免费/开源",
+      "openSource": "是",
+      "api": "部分",
+      "chinese": "部分",
+      "scenarios": [
+        "视频生成",
+        "内容创作",
+        "短视频制作"
+      ]
+    },
+    "description": "首个AI视频开源工具，视频生成平台",
+    "tags": [
+      "视频生成",
+      "AI",
+      "开源"
+    ],
+    "aliases": [],
+    "category": "AI视频",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 5.0,
+      "api": 3.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "讯飞绘文",
+    "compare": {
+      "price": "免费",
+      "openSource": "部分",
+      "api": "部分",
+      "chinese": "是",
+      "scenarios": [
+        "写作",
+        "原创",
+        "文案写作"
+      ]
+    },
+    "description": "免费AI写作工具，5分钟生成一篇原创稿",
+    "tags": [
+      "写作",
+      "AI",
+      "原创"
+    ],
+    "aliases": [],
+    "category": "AI写作",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 3.0,
+      "api": 3.0,
+      "chinese": 5.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Paperpal",
+    "compare": {
+      "price": "未知",
+      "openSource": "未知",
+      "api": "未知",
+      "chinese": "否",
+      "scenarios": [
+        "写作",
+        "论文",
+        "英文"
+      ]
+    },
+    "description": "英文论文写作助手，学术写作专业工具",
+    "tags": [
+      "写作",
+      "AI",
+      "论文",
+      "英文"
+    ],
+    "aliases": [],
+    "category": "AI写作",
+    "metrics": {
+      "price": null,
+      "openSource": null,
+      "api": null,
+      "chinese": 1.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Rubriq",
+    "compare": {
+      "price": "免费试用",
+      "openSource": "部分",
+      "api": "部分",
+      "chinese": "部分",
+      "scenarios": [
+        "写作",
+        "学术",
+        "文案写作"
+      ]
+    },
+    "description": "免费试用AI学术工具，论文写作助手",
+    "tags": [
+      "写作",
+      "AI",
+      "学术"
+    ],
+    "aliases": [],
+    "category": "AI写作",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 3.0,
+      "api": 3.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "Cursor",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "否",
+      "api": "否",
+      "chinese": "部分",
+      "scenarios": [
+        "AI代码编辑",
+        "仓库级改代码",
+        "重构提效"
+      ]
+    },
+    "description": "专为程序员设计的AI代码编辑器，内置GPT-4，支持自然语言生成代码、重构代码",
+    "tags": [
+      "编程",
+      "AI",
+      "编辑器"
+    ],
+    "aliases": [],
+    "category": "AI编程",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 1.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "RapidMiner",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "部分",
+      "api": "是",
+      "chinese": "部分",
+      "scenarios": [
+        "数据分析",
+        "企业",
+        "文档问答"
+      ]
+    },
+    "description": "企业级 AI 数据分析平台，支持机器学习模型构建、数据预处理、自动化分析流程（西门子旗下，原 RapidMiner）",
+    "tags": [
+      "数据分析",
+      "AI",
+      "企业"
+    ],
+    "aliases": [],
+    "category": "数据文档",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 3.0,
+      "api": 5.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "NotebookLM",
+    "compare": {
+      "price": "免费",
+      "openSource": "否",
+      "api": "否",
+      "chinese": "部分",
+      "scenarios": [
+        "资料问答",
+        "文档总结",
+        "研究整理"
+      ]
+    },
+    "description": "Google 的资料驱动型AI笔记与研究助手，可基于上传资料问答与总结",
+    "tags": [
+      "笔记",
+      "AI",
+      "资料分析",
+      "总结"
+    ],
+    "aliases": [],
+    "category": "数据文档",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 1.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "OpenAI Codex",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "否",
+      "api": "是",
+      "chinese": "否",
+      "scenarios": [
+        "代码生成",
+        "工单处理",
+        "代码评审"
+      ]
+    },
+    "description": "OpenAI 官方编程智能体，可并行处理工程工单、代码评审与重构，深度集成 ChatGPT 生态",
+    "tags": [
+      "编程",
+      "智能体",
+      "代码评审"
+    ],
+    "aliases": [],
+    "category": "智能体",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 1.0,
+      "api": 5.0,
+      "chinese": 1.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  },
+  {
+    "name": "n8n",
+    "compare": {
+      "price": "免费+付费",
+      "openSource": "是",
+      "api": "是",
+      "chinese": "部分",
+      "scenarios": [
+        "流程自动化",
+        "AI 工作流",
+        "自托管"
+      ]
+    },
+    "description": "开源工作流自动化平台，内置 AI Agent 节点，可自托管，把大模型接入业务流程",
+    "tags": [
+      "自动化",
+      "工作流",
+      "开源"
+    ],
+    "aliases": [],
+    "category": "智能体",
+    "metrics": {
+      "price": 5.0,
+      "openSource": 5.0,
+      "api": 5.0,
+      "chinese": 3.0,
+      "scenario": 2.0,
+      "maintenance": 3.0
+    }
+  }
+]
