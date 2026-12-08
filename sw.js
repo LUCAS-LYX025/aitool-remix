@@ -5,8 +5,9 @@
  *   - static assets (js/css/icons) -> cache first, background refresh
  * Register only in production-safe hosts over HTTPS (localhost also allowed).
  */
-const CACHE = 'aitool-remix-v1';
-const ASSET_RE = /\.(js|css|png|ico|svg|jpg|jpeg|gif|webp)$/i;
+const CACHE = 'aitool-remix-v2';
+// #97: woff2 included so the self-hosted font works offline too.
+const ASSET_RE = /\.(js|css|png|ico|svg|jpg|jpeg|gif|webp|woff2)$/i;
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();

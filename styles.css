@@ -125,8 +125,20 @@ body {
   min-height: 100%;
 }
 
+/* #97: self-hosted subset (210KB woff2, 1245 glyphs from Noto Sans CJK SC).
+   font-display:swap paints immediately with the system fallback and swaps in
+   this font once loaded — no FOIT, FCP is never blocked. If a glyph is missing
+   from the subset, the system stack below renders it (no tofu). */
+@font-face {
+  font-family: 'App Sans SC';
+  src: url('./fonts/app-sans-sc.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 body {
-  font-family: -apple-system, 'PingFang SC', 'Manrope', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+  font-family: 'App Sans SC', -apple-system, 'PingFang SC', 'Manrope', 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
   color: var(--color-text);
   background: var(--color-bg);
   line-height: 1.5;

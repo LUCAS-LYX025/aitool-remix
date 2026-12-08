@@ -562,9 +562,12 @@ def test_learning_aliases_findable():
         assert item is not None, f"{name} missing"
         have = set(item.get("aliases", []) or [])
         assert want <= have, f"{name}: aliases {have} missing {want - have}"
-    # aliases must enter the search index
+    # aliases must enter the search index. text_blob moved to core/pure.py in
+    # the #A-1 layering; accept either location so the test tracks behavior,
+    # not file layout.
     src = (ROOT / "app.py").read_text(encoding="utf-8")
-    assert 'get("aliases"' in src, "text_blob must index aliases"
+    core_src = (ROOT / "core" / "pure.py").read_text(encoding="utf-8")
+    assert 'get("aliases"' in (src + core_src), "text_blob must index aliases"
 
 
 def test_no_batch_placeholder_compare_fingerprint():

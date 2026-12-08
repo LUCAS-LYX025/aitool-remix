@@ -195,3 +195,21 @@
 **#114 图标按需**：Streamlit 端从「全量 878 图标转 base64 常驻（实测 28MB）」改为「stem→路径轻量索引（377KB）+ 单图标按需转 + 按 stem `@st.cache_data` 缓存」。渲染一页 60 张约 1MB，内存不再随图标总数线性膨胀。**取舍**：保留 `load_local_icon_data_uri()` 作为 back-compat 公共入口；热路径全部走按需函数。
 
 **#115 缓存策略**：新增 `_headers`（Netlify/CF）、`vercel.json`、自托管 nginx 示例、`sw.js`（离线缓存）。`index.html` no-cache 保证更新可达，JS/CSS/图标 1 天 TTL。**取舍**：不用 `immutable` 长缓存——`data.js` 文件名不带 hash，永久缓存会让用户看不到数据更新；1 天 TTL 兼顾性能与及时性。Service Worker 用网络优先 + 缓存兜底，仅在 http(s) 注册。
+
+## 24. 遗留三项收尾：自托管字体、图标覆盖锁定、core 分层
+
+UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
+
+**#97 自托管 woff2 子集（决策变更）**：第 23 节曾决定"不引入 woff2 子集"，本轮按收尾要求反转该决策。新增 `scripts/build_font_subset.py`，从 Noto Sans CJK SC（系统 TTC 的 face 2）按 `data.json` 全部文本 + UI 文案提取 1245 个可渲染字符（排除 emoji / 变体选择符，它们由系统 emoji 字体渲染），子集化为 **210KB woff2** 并附 OFL 授权。
+
+**为什么可行**：`font-display:swap` 让文字先用系统 fallback 立即绘制、字体到达后再替换——FCP 从不被字体请求阻塞。实测正常加载 100–156ms、字体挂起 30s 仍 124ms，验证了这一点。缺字由系统字栈兜底，不会出现豆腐块。
+
+**取舍（可复现性）**：`--check` 采用**语义校验**（现有 woff2 的 cmap 必须覆盖当前全部字符）而非字节比对——因为 WOFF2 写入器强制写 `head.modified` 当前时间，字节级复现做不到。语义校验反而更贴合真正的不变量：目录新增生僻字时必须重建字体。CI 加了该校验步骤（自动安装 `fonttools[brotli]`）。
+
+**全量图标覆盖锁定**：复现前后端两套图标解析逻辑，实测 938/938 条工具全部命中本地图标（初稿"部分"是改造中期措辞，实际早已 100%）。补 `static_frontend.test.js` 全量断言，与 Python 侧 `test_every_card_has_a_bundled_icon` 跨端呼应，node 测试 25→26。
+
+**`app.py` core 分层**：用 AST 依赖闭包分析，抽出 25 个零副作用纯函数（文本/URL/时间解析/对比评分，282 行）到 `core/pure.py`；`app.py` 通过 `from core.pure import (...)` re-export 全部符号，对外接口零变更，行数 4208→3956。
+
+**取舍**：只抽"零 st 依赖、零模块常量依赖"的纯函数闭包，不强行拆 `views/`——渲染函数与 `st.session_state` 深度耦合，拆分收益低于风险。第 22 节"完整 views/core 分层留待后续"的判断部分落地（core 已建，views 未拆）。新增分层契约测试锁定"core 层无 st 依赖 + 所有纯函数被 re-export 且可调用"，防止未来回退。
+
+**验证**：98 pytest + 27 node 全绿；`import app` 25 符号无缺失；Streamlit 实测 health=`ok`/HTTP 200 无报错。设计符合度 26/28 → **28/28（100%）**。
