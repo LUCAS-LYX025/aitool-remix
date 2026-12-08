@@ -17260,6 +17260,186 @@ window.APP_DATA = {
           "信息检索"
         ]
       }
+    },
+    {
+      "id": "817",
+      "name": "Klap",
+      "url": "https://klap.app",
+      "description": "长视频一键剪成 TikTok / Reels / Shorts，自动挑高光片段并加字幕",
+      "category": "AI视频",
+      "tags": [
+        "AI",
+        "视频剪辑",
+        "短视频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "视频剪辑",
+          "内容创作"
+        ]
+      }
+    },
+    {
+      "id": "818",
+      "name": "心流",
+      "url": "https://iflow.cn",
+      "description": "心流 AI 助手，把搜索、阅读与写作串成一条知识流",
+      "category": "效率工具",
+      "tags": [
+        "AI",
+        "搜索",
+        "助手"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "信息检索",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "819",
+      "name": "博查AI搜索",
+      "url": "https://bochaai.com",
+      "description": "面向开发者的多模态 AI 搜索 API，给大模型补实时可信的中文网页数据",
+      "category": "开发工具",
+      "tags": [
+        "AI",
+        "搜索",
+        "API",
+        "开发"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "信息检索",
+          "开发辅助"
+        ]
+      }
+    },
+    {
+      "id": "820",
+      "name": "讯飞译制",
+      "url": "https://yizhi.iflyrec.com",
+      "description": "讯飞的一站式视频翻译：多语种字幕、AI 配音与音画同步",
+      "category": "AI影音编辑",
+      "tags": [
+        "AI",
+        "视频翻译",
+        "配音",
+        "字幕"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "视频剪辑",
+          "音频处理"
+        ]
+      }
+    },
+    {
+      "id": "821",
+      "name": "MELO音乐",
+      "url": "https://51melo.com",
+      "description": "免费 AI 写歌工具，输入主题生成歌词、旋律与人声演唱",
+      "category": "AI语音",
+      "tags": [
+        "AI",
+        "音乐",
+        "生成"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "音频处理",
+          "内容创作"
+        ]
+      }
+    },
+    {
+      "id": "822",
+      "name": "Trancy",
+      "url": "https://trancy.org",
+      "description": "双语字幕加 AI 口语陪练，看视频学外语的浏览器扩展",
+      "category": "效率工具",
+      "tags": [
+        "AI",
+        "语言学习",
+        "字幕",
+        "浏览器扩展"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "语言学习",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "823",
+      "name": "秒悟 Meoo",
+      "url": "https://meoo.com",
+      "description": "阿里出的对话式 AI 建站工具，一句话生成网页与小程序",
+      "category": "设计工具",
+      "tags": [
+        "AI",
+        "建站",
+        "小程序"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "视觉设计",
+          "创意制作"
+        ]
+      }
+    },
+    {
+      "id": "824",
+      "name": "FastGPT",
+      "url": "https://fastgpt.cn",
+      "description": "开源的企业级 RAG 与智能体编排平台，支持知识库问答和工作流",
+      "category": "智能体",
+      "tags": [
+        "AI",
+        "RAG",
+        "智能体",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "流程自动化",
+          "智能协作"
+        ]
+      }
     }
   ],
   "prompts": [
@@ -20873,6 +21053,75 @@ window.APP_DATA = {
           "质量实践"
         ]
       }
+    },
+    {
+      "id": "tr19",
+      "name": "AMiner",
+      "url": "https://aminer.cn",
+      "description": "清华 AMiner 学术搜索，论文检索、学者画像与科技情报挖掘",
+      "tags": [
+        "学术",
+        "搜索",
+        "论文",
+        "科研"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "论文",
+          "信息检索"
+        ]
+      },
+      "category": "资讯知识库"
+    },
+    {
+      "id": "tr20",
+      "name": "fast.ai",
+      "url": "https://fast.ai",
+      "description": "经典免费深度学习课程，从可运行的代码入手讲清神经网络原理",
+      "tags": [
+        "深度学习",
+        "课程",
+        "免费",
+        "实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "深度学习",
+          "入门学习"
+        ]
+      },
+      "category": "课程平台"
+    },
+    {
+      "id": "tr21",
+      "name": "AI大学堂",
+      "url": "https://aidaxue.com",
+      "description": "讯飞 AI 大学堂，面向开发者的 AI 课程、公开课与实训路径",
+      "tags": [
+        "课程",
+        "AI",
+        "公开课",
+        "开发者"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "AI 课程",
+          "技术进阶"
+        ]
+      },
+      "category": "课程平台"
     }
   ],
   "openClaw": [
@@ -22247,6 +22496,7 @@ window.APP_DATA = {
     "135editor-com": "icons/135editor-com.png",
     "360-com": "icons/360-com.ico",
     "42plugin-com": "icons/42plugin-com.png",
+    "51melo-com": "icons/51melo-com.png",
     "51testing": "icons/51testing.png",
     "52cv-com": "icons/52cv-com.ico",
     "588ku-com": "icons/588ku-com.png",
@@ -22271,6 +22521,7 @@ window.APP_DATA = {
     "ai-youdao-com": "icons/ai-youdao-com.png",
     "aiask365-com": "icons/aiask365-com.ico",
     "aic-oceanengine-com": "icons/aic-oceanengine-com.png",
+    "aidaxue-com": "icons/aidaxue-com.ico",
     "aigaitushenqi-com": "icons/aigaitushenqi-com.svg",
     "aigc-unisound-com": "icons/aigc-unisound-com.ico",
     "aigc-yizhentv-com": "icons/aigc-yizhentv-com.png",
@@ -22290,6 +22541,7 @@ window.APP_DATA = {
     "aliyun-com": "icons/aliyun-com.ico",
     "allurereport-org": "icons/allurereport-org.ico",
     "altered-ai": "icons/altered-ai.png",
+    "aminer-cn": "icons/aminer-cn.ico",
     "amymind-com": "icons/amymind-com.png",
     "anakin-ai": "icons/anakin-ai.png",
     "anthropic-com": "icons/anthropic-com.png",
@@ -22341,6 +22593,7 @@ window.APP_DATA = {
     "blog-eimoon-com": "icons/blog-eimoon-com.ico",
     "blogs-microsoft-com": "icons/blogs-microsoft-com.jpg",
     "boardmix-cn": "icons/boardmix-cn.ico",
+    "bochaai-com": "icons/bochaai-com.png",
     "boloforms-com": "icons/boloforms-com.ico",
     "bolt-new": "icons/bolt-new.png",
     "boo-ai": "icons/boo-ai.png",
@@ -22497,6 +22750,8 @@ window.APP_DATA = {
     "faceswapper-ai": "icons/faceswapper-ai.png",
     "fakeyou-com": "icons/fakeyou-com.ico",
     "fal-ai": "icons/fal-ai.png",
+    "fast-ai": "icons/fast-ai.png",
+    "fastgpt-cn": "icons/fastgpt-cn.ico",
     "feelfish-com": "icons/feelfish-com.png",
     "feishu-cn": "icons/feishu-cn.png",
     "fiction-com": "icons/fiction-com.png",
@@ -22592,6 +22847,7 @@ window.APP_DATA = {
     "iconifyai-com": "icons/iconifyai-com.ico",
     "ideogram-ai": "icons/ideogram-ai.png",
     "idesign-alipay-com": "icons/idesign-alipay-com.ico",
+    "iflow-cn": "icons/iflow-cn.png",
     "iflyrec-com": "icons/iflyrec-com.svg",
     "ifshot-com": "icons/ifshot-com.png",
     "illostration-com": "icons/illostration-com.png",
@@ -22643,6 +22899,7 @@ window.APP_DATA = {
     "kimi-moonshot-cn": "icons/kimi-moonshot-cn.png",
     "kira-ai": "icons/kira-ai.ico",
     "kittl-com": "icons/kittl-com.png",
+    "klap-app": "icons/klap-app.ico",
     "knowme-xiaoduoai-com": "icons/knowme-xiaoduoai-com.png",
     "kouzippt-com": "icons/kouzippt-com.svg",
     "krea-ai": "icons/krea-ai.png",
@@ -22714,6 +22971,7 @@ window.APP_DATA = {
     "memo-ac": "icons/memo-ac.png",
     "mendeley-com": "icons/mendeley-com.png",
     "mengdong-com": "icons/mengdong-com.ico",
+    "meoo-com": "icons/meoo-com.png",
     "metalaw-ai": "icons/metalaw-ai.svg",
     "metaso-cn": "icons/metaso-cn.png",
     "miaoda-ai": "icons/miaoda-ai.svg",
@@ -23007,6 +23265,7 @@ window.APP_DATA = {
     "trae-ai": "icons/trae-ai.png",
     "trae-cn": "icons/trae-cn.png",
     "training-xfyun-cn": "icons/training-xfyun-cn.ico",
+    "trancy-org": "icons/trancy-org.png",
     "tricentis-com": "icons/tricentis-com.png",
     "tripo3d-com": "icons/tripo3d-com.ico",
     "tukuppt-com": "icons/tukuppt-com.png",
@@ -23102,6 +23361,7 @@ window.APP_DATA = {
     "yinian-cloud-baidu-com": "icons/yinian-cloud-baidu-com.ico",
     "yinxiang-com": "icons/yinxiang-com.ico",
     "yiyan-baidu-com": "icons/yiyan-baidu-com.png",
+    "yizhi-iflyrec-com": "icons/yizhi-iflyrec-com.png",
     "yodayo-com": "icons/yodayo-com.png",
     "you-com": "icons/you-com.png",
     "youmind-ai": "icons/youmind-ai.ico",

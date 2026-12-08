@@ -17717,6 +17717,186 @@
           "信息检索"
         ]
       }
+    },
+    {
+      "id": "817",
+      "name": "Klap",
+      "url": "https://klap.app",
+      "description": "长视频一键剪成 TikTok / Reels / Shorts，自动挑高光片段并加字幕",
+      "category": "AI视频",
+      "tags": [
+        "AI",
+        "视频剪辑",
+        "短视频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "视频剪辑",
+          "内容创作"
+        ]
+      }
+    },
+    {
+      "id": "818",
+      "name": "心流",
+      "url": "https://iflow.cn",
+      "description": "心流 AI 助手，把搜索、阅读与写作串成一条知识流",
+      "category": "效率工具",
+      "tags": [
+        "AI",
+        "搜索",
+        "助手"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "信息检索",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "819",
+      "name": "博查AI搜索",
+      "url": "https://bochaai.com",
+      "description": "面向开发者的多模态 AI 搜索 API，给大模型补实时可信的中文网页数据",
+      "category": "开发工具",
+      "tags": [
+        "AI",
+        "搜索",
+        "API",
+        "开发"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "信息检索",
+          "开发辅助"
+        ]
+      }
+    },
+    {
+      "id": "820",
+      "name": "讯飞译制",
+      "url": "https://yizhi.iflyrec.com",
+      "description": "讯飞的一站式视频翻译：多语种字幕、AI 配音与音画同步",
+      "category": "AI影音编辑",
+      "tags": [
+        "AI",
+        "视频翻译",
+        "配音",
+        "字幕"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "视频剪辑",
+          "音频处理"
+        ]
+      }
+    },
+    {
+      "id": "821",
+      "name": "MELO音乐",
+      "url": "https://51melo.com",
+      "description": "免费 AI 写歌工具，输入主题生成歌词、旋律与人声演唱",
+      "category": "AI语音",
+      "tags": [
+        "AI",
+        "音乐",
+        "生成"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "音频处理",
+          "内容创作"
+        ]
+      }
+    },
+    {
+      "id": "822",
+      "name": "Trancy",
+      "url": "https://trancy.org",
+      "description": "双语字幕加 AI 口语陪练，看视频学外语的浏览器扩展",
+      "category": "效率工具",
+      "tags": [
+        "AI",
+        "语言学习",
+        "字幕",
+        "浏览器扩展"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "语言学习",
+          "效率提升"
+        ]
+      }
+    },
+    {
+      "id": "823",
+      "name": "秒悟 Meoo",
+      "url": "https://meoo.com",
+      "description": "阿里出的对话式 AI 建站工具，一句话生成网页与小程序",
+      "category": "设计工具",
+      "tags": [
+        "AI",
+        "建站",
+        "小程序"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "视觉设计",
+          "创意制作"
+        ]
+      }
+    },
+    {
+      "id": "824",
+      "name": "FastGPT",
+      "url": "https://fastgpt.cn",
+      "description": "开源的企业级 RAG 与智能体编排平台，支持知识库问答和工作流",
+      "category": "智能体",
+      "tags": [
+        "AI",
+        "RAG",
+        "智能体",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "流程自动化",
+          "智能协作"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -21463,6 +21643,75 @@
           "质量实践"
         ]
       }
+    },
+    {
+      "id": "tr19",
+      "name": "AMiner",
+      "url": "https://aminer.cn",
+      "description": "清华 AMiner 学术搜索，论文检索、学者画像与科技情报挖掘",
+      "tags": [
+        "学术",
+        "搜索",
+        "论文",
+        "科研"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "论文",
+          "信息检索"
+        ]
+      },
+      "category": "资讯知识库"
+    },
+    {
+      "id": "tr20",
+      "name": "fast.ai",
+      "url": "https://fast.ai",
+      "description": "经典免费深度学习课程，从可运行的代码入手讲清神经网络原理",
+      "tags": [
+        "深度学习",
+        "课程",
+        "免费",
+        "实践"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "深度学习",
+          "入门学习"
+        ]
+      },
+      "category": "课程平台"
+    },
+    {
+      "id": "tr21",
+      "name": "AI大学堂",
+      "url": "https://aidaxue.com",
+      "description": "讯飞 AI 大学堂，面向开发者的 AI 课程、公开课与实训路径",
+      "tags": [
+        "课程",
+        "AI",
+        "公开课",
+        "开发者"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "AI 课程",
+          "技术进阶"
+        ]
+      },
+      "category": "课程平台"
     }
   ],
   "openClaw": [

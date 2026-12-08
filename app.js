@@ -336,6 +336,7 @@
           </div>
         </div>
         <p class="card-desc">${desc}</p>
+        <div class="card-extra">
         ${
           tags.length
             ? `<div class="tag-row">${tags.map((tagText) => `<span class="tag">${escapeHtml(tagText)}</span>`).join('')}</div>`
@@ -348,6 +349,7 @@
         </div>
         <div class="card-foot">
           <button class="card-fix" type="button" data-card-fix="${escapeHtml(item.name || '')}" title="链接失效、描述失实、分类错误都可以反馈">纠错 / 建议更新</button>
+        </div>
         </div>
       </${tag}>
     `;
