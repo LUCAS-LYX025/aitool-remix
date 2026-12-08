@@ -709,3 +709,104 @@ def test_bundled_icons_are_not_letter_placeholder_tiles():
         if all(r == g == b for (r, g, b) in cols) and cols.get((226, 226, 226), 0) >= 40000 and cols.get((120, 120, 120), 0) >= 800:
             tiles.append(path.name)
     assert not tiles, f"grey letter-tile placeholders must not be bundled: {sorted(tiles)}"
+
+
+# compare 的四个维度要能被打分器读懂：core/pure.py::_metric_from_flag 只做精确
+# 匹配，`是（独立托管模型 API）` 这种写法会退化成 None，被当成「数据不足」后
+# 连硬约束都过不去（#127）。值域一旦漂移，决策器会静默漏掉真实候选。
+FLAG_VALUES = {"是", "部分", "否", "未知", "不适用"}
+PRICE_VALUES = {"免费", "免费+付费", "免费/开源", "付费", "按量付费", "未知", "不适用"}
+
+
+def test_compare_flag_dimensions_use_canonical_values():
+    data = validate_data.load_data()
+    offenders = []
+    for key in ITEM_KEYS:
+        for item in data[key]:
+            compare = item.get("compare") or {}
+            for dim in ("openSource", "api", "chinese"):
+                value = compare.get(dim)
+                if value not in FLAG_VALUES:
+                    offenders.append(f"{item.get('name')}: {dim}={value!r}")
+    assert not offenders, "non-canonical compare flags: " + "; ".join(offenders)
+
+
+def test_compare_price_uses_canonical_values():
+    data = validate_data.load_data()
+    offenders = [
+        f"{item.get('name')}: price={(item.get('compare') or {}).get('price')!r}"
+        for key in ITEM_KEYS
+        for item in data[key]
+        if (item.get("compare") or {}).get("price") not in PRICE_VALUES
+    ]
+    assert not offenders, "non-canonical price values: " + "; ".join(offenders)
+
+
+def test_no_duplicate_urls_inside_a_section():
+    """两条卡片指向同一个页面，用户会以为是两个工具（#126 的 Kimi / PromptBase）。
+
+    跨栏目重复是允许的（同一个资源可能既属于工具又属于学习站），所以只查栏目内。
+    """
+    data = validate_data.load_data()
+    dupes = []
+    for key in ITEM_KEYS:
+        seen: dict[str, str] = {}
+        for item in data[key]:
+            url = str(item.get("url", "")).strip().rstrip("/").lower()
+            if not url:
+                continue
+            if url in seen:
+                dupes.append(f"[{key}] {seen[url]} == {item.get('name')} ({url})")
+            else:
+                seen[url] = str(item.get("name"))
+    assert not dupes, "duplicate URLs: " + "; ".join(dupes)
+
+
+def test_static_build_covers_every_tab():
+    """#128: STATIC_TABS is a whitelist, so a new tab could ship in the Streamlit
+    app and never appear on the static site. Only genuinely server-dependent
+    tabs may be excluded."""
+    data = validate_data.load_data()
+    server_only = {"🚀 前线快报"}  # 需要实时抓取新闻，静态端没有服务端
+    missing = [
+        tab
+        for tab in data.get("tabs", [])
+        if tab not in build_static_data.STATIC_TABS and tab not in server_only
+    ]
+    assert not missing, f"tabs missing from the static build: {missing}"
+    assert server_only.isdisjoint(build_static_data.STATIC_TABS), (
+        "server-only tabs must not be listed in STATIC_TABS"
+    )
+
+
+def test_toolset_copy_lives_in_data_json():
+    """两端共用一份文案，避免 Streamlit / 静态端各写一遍再漂移（#128）。"""
+    data = validate_data.load_data()
+    toolset = data.get("toolset") or {}
+    for field in ("tab", "title", "subtitle", "description", "appUrl", "repoUrl", "logo", "points"):
+        assert toolset.get(field), f"toolset.{field} is required"
+    assert toolset["tab"] in data.get("tabs", []), "toolset.tab must be a real tab"
+    assert toolset["appUrl"].startswith("https://") and toolset["repoUrl"].startswith("https://")
+    assert (ROOT / toolset["logo"]).exists(), "toolset logo must be a bundled asset"
+
+
+def test_precompressed_bundles_match_data_js():
+    """data.js.gz / data.js.br 是部署时的直出产物，宿主机会优先发它们。
+    只要有一个落后，线上就会继续吃旧数据（本轮 data.js.br 就曾落后一小时）。"""
+    import gzip
+
+    raw = build_static_data.DATA_JS.read_bytes()
+    gz_path = ROOT / "data.js.gz"
+    if gz_path.exists():
+        assert gzip.decompress(gz_path.read_bytes()) == raw, (
+            "data.js.gz is stale; run python3 scripts/build_static_data.py"
+        )
+    br_path = ROOT / "data.js.br"
+    if br_path.exists():
+        try:
+            import brotli
+        except ImportError:
+            return  # 本机没装 brotli 时跳过，CI 装了会一起校验
+        assert brotli.decompress(br_path.read_bytes()) == raw, (
+            "data.js.br is stale; rerun the brotli step in scripts/build_static_data.py"
+        )

@@ -14,7 +14,9 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import html
 import json
+import re
 import sys
 import urllib.error
 import urllib.parse
@@ -27,6 +29,28 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data.json"
 SECTIONS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126"}
+# #130: a cross-host redirect is not automatically rot — most are renames. But
+# when the landing page is a parking/gambling template the domain was sold off,
+# and the card is worse than a 404 because it looks alive. Match the <title>.
+PARKED_RE = re.compile(
+    r"slot|gacor|judi|togel|situs|maxwin|rtp\s*tinggi|bet\d{2,}|hoki\d*"
+    r"|domain (is )?for sale|buy this domain|this domain is parked|域名出售|域名停放",
+    re.I,
+)
+
+
+def _page_title(url: str, timeout: float) -> str:
+    """Best-effort <title> of a landing page; empty string when unavailable."""
+    try:
+        req = urllib.request.Request(url, headers=UA)
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            raw = resp.read(120000).decode("utf-8", "ignore")
+    except Exception:  # noqa: BLE001
+        return ""
+    m = re.search(r"<title[^>]*>(.*?)</title>", raw, re.S | re.I)
+    if not m:
+        return ""
+    return html.unescape(re.sub(r"<[^>]+>", "", m.group(1))).strip()
 
 
 def _bare_host(url: str) -> str:
@@ -50,6 +74,9 @@ def probe(url: str, timeout: float) -> tuple[str, str]:
                 if resp.status >= 400:
                     return ("soft" if resp.status == 444 else f"dead:{resp.status}"), final
                 if _bare_host(final) != _bare_host(url):
+                    title = _page_title(final, timeout)
+                    if title and PARKED_RE.search(title):
+                        return f"hijacked:{_bare_host(url)}→{_bare_host(final)}", final
                     return f"redirect:{_bare_host(url)}→{_bare_host(final)}", final
                 return "ok", final
         except urllib.error.HTTPError as e:
@@ -90,16 +117,25 @@ def main() -> int:
         status, final = probe(url, args.timeout)
         return sec, item.get("name", ""), url, status, final
 
-    dead, soft, unreachable, redirected = [], [], [], []
+    dead, soft, unreachable, redirected, hijacked = [], [], [], [], []
     snapshot_failures: dict[str, dict] = {}
     with ThreadPoolExecutor(max_workers=args.workers) as ex:
         for sec, name, url, status, final in ex.map(work, entries):
             if status == "ok":
                 continue
             row = f"[{sec}] {name}  {url}"
-            if status.startswith("redirect:"):
+            if status.startswith("hijacked:"):
+                # #130: domain now serves a parking/gambling page — worse than a
+                # 404 because the card looks alive. Always snapshot it.
+                hijacked.append((status, row + f"  -> {final}"))
+                snapshot_failures[url] = {
+                    "status": "hijacked",
+                    "reason": f"domain repurposed, settled on {final}",
+                }
+            elif status.startswith("redirect:"):
+                # Normal rebrand/relocation: report it, but keep it out of the
+                # snapshot so the UI doesn't badge healthy cards.
                 redirected.append((status, row + f"  -> {final}"))
-                snapshot_failures[url] = {"status": "redirect", "reason": f"settled on {final}"}
             elif status.startswith("dead:"):
                 dead.append((status, row))
                 snapshot_failures[url] = {"status": status.split(":", 1)[1], "reason": "likely dead"}
@@ -108,8 +144,11 @@ def main() -> int:
                 soft.append(row)
             else:
                 unreachable.append((status, row))
-                snapshot_failures[url] = {"status": "unreachable", "reason": status.split(":", 1)[-1]}
 
+    if hijacked:
+        print(f"\n== 域名已被接走/停放，落地页是菠菜或出售页 ({len(hijacked)}) ==")
+        for status, row in sorted(hijacked):
+            print(f"  {status:<30} {row}")
     if dead:
         print(f"\n== likely dead ({len(dead)}) ==")
         for status, row in sorted(dead):
@@ -127,7 +166,10 @@ def main() -> int:
         for status, row in sorted(unreachable, key=lambda x: x[1]):
             print(f"  {status:<24} {row}")
 
-    print(f"\nsummary: dead={len(dead)} soft={len(soft)} unreachable={len(unreachable)}")
+    print(
+        f"\nsummary: dead={len(dead)} hijacked={len(hijacked)} soft={len(soft)} "
+        f"redirected={len(redirected)} unreachable={len(unreachable)}"
+    )
 
     if args.snapshot:
         snapshot_path = Path(args.snapshot)
@@ -139,7 +181,7 @@ def main() -> int:
         snapshot_path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(f"wrote {snapshot_path.relative_to(ROOT)} ({len(snapshot_failures)} flagged URLs)")
 
-    return 1 if dead else 0
+    return 1 if (dead or hijacked) else 0
 
 
 if __name__ == "__main__":

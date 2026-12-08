@@ -11,6 +11,7 @@ window.APP_DATA = {
     "OpenClaw",
     "软件测试工具",
     "软件测试学习网站",
+    "测试工程师常用工具集",
     "场景配方",
     "选型决策器",
     "我的工作台",
@@ -2345,10 +2346,10 @@ window.APP_DATA = {
         "学术"
       ],
       "compare": {
-        "price": "免费试用",
-        "openSource": "部分",
-        "api": "部分",
-        "chinese": "部分",
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
         "scenarios": [
           "写作",
           "学术",
@@ -6896,28 +6897,6 @@ window.APP_DATA = {
       }
     },
     {
-      "id": "340",
-      "name": "Bing AI 作图",
-      "url": "https://www.bing.com/images/create",
-      "description": "必应图像创作器，输入文字生成图片",
-      "category": "AI图像",
-      "tags": [
-        "AI",
-        "绘图",
-        "AI图像"
-      ],
-      "compare": {
-        "price": "未知",
-        "openSource": "未知",
-        "api": "未知",
-        "chinese": "是",
-        "scenarios": [
-          "图像生成",
-          "图片编辑"
-        ]
-      }
-    },
-    {
       "id": "341",
       "name": "Bito",
       "url": "https://bito.ai/",
@@ -8634,28 +8613,6 @@ window.APP_DATA = {
       }
     },
     {
-      "id": "419",
-      "name": "Fiction",
-      "url": "https://www.fiction.com/",
-      "description": "AI照片和头像生成器",
-      "category": "设计工具",
-      "tags": [
-        "AI",
-        "设计",
-        "设计工具"
-      ],
-      "compare": {
-        "price": "未知",
-        "openSource": "未知",
-        "api": "未知",
-        "chinese": "是",
-        "scenarios": [
-          "视觉设计",
-          "创意制作"
-        ]
-      }
-    },
-    {
       "id": "420",
       "name": "FigJam AI",
       "url": "https://www.figma.com/figjam/ai/",
@@ -9932,28 +9889,6 @@ window.APP_DATA = {
       }
     },
     {
-      "id": "478",
-      "name": "Kimi 提示词生成",
-      "url": "https://www.kimi.com/",
-      "description": "Kimi 提示词生成：月之暗面 Kimi 的提示词创作与优化入口（原 kimi.moonshot.cn 已迁移至 kimi.com）",
-      "category": "效率工具",
-      "tags": [
-        "AI",
-        "提示词",
-        "效率工具"
-      ],
-      "compare": {
-        "price": "未知",
-        "openSource": "未知",
-        "api": "未知",
-        "chinese": "是",
-        "scenarios": [
-          "效率提升",
-          "流程自动化"
-        ]
-      }
-    },
-    {
       "id": "479",
       "name": "KimiClaw",
       "url": "https://www.kimi.com/bot",
@@ -10088,8 +10023,8 @@ window.APP_DATA = {
     {
       "id": "485",
       "name": "LearningPrompt",
-      "url": "https://learningprompt.wiki/",
-      "description": "是一个为ChatGPT提供提示的平台，用户可以在这里找到各种各样的提示，",
+      "url": "https://github.com/thinkingjimmy/Learning-Prompt",
+      "description": "开源提示词工程课程仓库（原 learningprompt.wiki 域名已失效）",
       "category": "效率工具",
       "tags": [
         "AI",
@@ -10522,28 +10457,6 @@ window.APP_DATA = {
         "scenarios": [
           "图像生成",
           "图片编辑"
-        ]
-      }
-    },
-    {
-      "id": "505",
-      "name": "Magician",
-      "url": "https://magician.design/",
-      "description": "一个由人工智能驱动的Figma的神奇设计工具",
-      "category": "设计工具",
-      "tags": [
-        "AI",
-        "设计",
-        "设计工具"
-      ],
-      "compare": {
-        "price": "未知",
-        "openSource": "未知",
-        "api": "未知",
-        "chinese": "是",
-        "scenarios": [
-          "视觉设计",
-          "创意制作"
         ]
       }
     },
@@ -11182,28 +11095,6 @@ window.APP_DATA = {
         "scenarios": [
           "视频剪辑",
           "音频处理"
-        ]
-      }
-    },
-    {
-      "id": "535",
-      "name": "Orchard",
-      "url": "https://www.orchard.ink/",
-      "description": "是一个文本编辑器，可以帮助作家构思、迭代和创新",
-      "category": "AI写作",
-      "tags": [
-        "AI",
-        "写作",
-        "工具"
-      ],
-      "compare": {
-        "price": "未知",
-        "openSource": "未知",
-        "api": "未知",
-        "chinese": "是",
-        "scenarios": [
-          "文案写作",
-          "内容创作"
         ]
       }
     },
@@ -12286,28 +12177,6 @@ window.APP_DATA = {
       }
     },
     {
-      "id": "585",
-      "name": "Scribble Diffusion",
-      "url": "https://scribblediffusion.com/",
-      "description": "使用AI将你的草图变成一个精致的图像",
-      "category": "AI图像",
-      "tags": [
-        "AI",
-        "绘图",
-        "AI图像"
-      ],
-      "compare": {
-        "price": "未知",
-        "openSource": "未知",
-        "api": "未知",
-        "chinese": "是",
-        "scenarios": [
-          "图像生成",
-          "图片编辑"
-        ]
-      }
-    },
-    {
       "id": "586",
       "name": "Semantic Scholar",
       "url": "https://www.semanticscholar.org/",
@@ -12332,8 +12201,8 @@ window.APP_DATA = {
     {
       "id": "587",
       "name": "Shap-E",
-      "url": "https://lablab.ai/tech/openai/shap-e",
-      "description": "可直接生成隐式函数的参数",
+      "url": "https://github.com/openai/shap-e",
+      "description": "OpenAI 官方仓库：文本/图像生成 3D 模型（原 lablab 教程页已失效）",
       "category": "AI3D",
       "tags": [
         "AI",
@@ -17250,7 +17119,7 @@ window.APP_DATA = {
       "compare": {
         "price": "免费+付费",
         "openSource": "是",
-        "api": "是（独立托管模型 API）",
+        "api": "是",
         "chinese": "是",
         "scenarios": [
           "跨来源调研",
@@ -17497,29 +17366,6 @@ window.APP_DATA = {
         ]
       },
       "category": "教程指南"
-    },
-    {
-      "id": "p11",
-      "name": "PromptBase 精选合集",
-      "url": "https://www.promptbase.com",
-      "description": "PromptGenius 域名已停放出售，替换为同类的 PromptBase 精选提示词合集入口",
-      "tags": [
-        "Prompt",
-        "生成器",
-        "工具"
-      ],
-      "compare": {
-        "price": "付费",
-        "openSource": "部分",
-        "api": "部分",
-        "chinese": "部分",
-        "scenarios": [
-          "生成器",
-          "效率提升",
-          "场景实践"
-        ]
-      },
-      "category": "提示词生成"
     },
     {
       "id": "p12",
@@ -17853,7 +17699,7 @@ window.APP_DATA = {
       ],
       "category": "评测与管理",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "是",
         "chinese": "部分",
@@ -17877,7 +17723,7 @@ window.APP_DATA = {
       ],
       "category": "评测与管理",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "是",
         "chinese": "否",
@@ -17901,7 +17747,7 @@ window.APP_DATA = {
       ],
       "category": "评测与管理",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "部分",
         "chinese": "否",
@@ -17925,7 +17771,7 @@ window.APP_DATA = {
       ],
       "category": "评测与管理",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "部分",
         "api": "是",
         "chinese": "否",
@@ -17949,7 +17795,7 @@ window.APP_DATA = {
       ],
       "category": "评测与管理",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "是",
         "chinese": "部分",
@@ -18046,7 +17892,7 @@ window.APP_DATA = {
       ],
       "category": "教程指南",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "否",
         "chinese": "部分",
@@ -18070,7 +17916,7 @@ window.APP_DATA = {
       ],
       "category": "市场",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "部分",
         "chinese": "部分",
@@ -18547,7 +18393,7 @@ window.APP_DATA = {
       ],
       "category": "市场聚合",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "部分",
         "api": "是",
         "chinese": "部分",
@@ -18695,7 +18541,7 @@ window.APP_DATA = {
       ],
       "category": "插件目录",
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "否",
         "api": "部分",
         "chinese": "部分",
@@ -18821,7 +18667,7 @@ window.APP_DATA = {
         "权限"
       ],
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "部分",
         "api": "是",
         "chinese": "部分",
@@ -18921,7 +18767,7 @@ window.APP_DATA = {
         "安全"
       ],
       "compare": {
-        "price": "部分",
+        "price": "免费+付费",
         "openSource": "部分",
         "api": "是",
         "chinese": "否",
@@ -19572,10 +19418,10 @@ window.APP_DATA = {
         "可视化"
       ],
       "compare": {
-        "price": "免费+企业版",
-        "openSource": "部分",
+        "price": "免费/开源",
+        "openSource": "是",
         "api": "部分",
-        "chinese": "部分",
+        "chinese": "否",
         "scenarios": [
           "高并发压测",
           "持续性能基准",
@@ -22021,6 +21867,22 @@ window.APP_DATA = {
       ]
     }
   ],
+  "toolset": {
+    "tab": "测试工程师常用工具集",
+    "title": "QA Toolkit · 测试工程师常用工具集",
+    "subtitle": "17 个测试工具，装进一个应用",
+    "description": "同作者的姊妹项目：把造数、写用例、接口自动化、性能压测、安全基线、日志分析等日常测试活儿，收进一个可本地运行、也能部署到云端的 Streamlit 应用。左侧选工具、右侧干活，结果统一导出 CSV / Excel / JSON / HTML；界面自带简中 / 繁中 / English / 한국어 四种语言，首访自动定位。更完整的操作手册、部署指南与更新记录都在项目仓库里。",
+    "points": [
+      "17 个工具开箱即用",
+      "本地运行 · 云端可部署",
+      "四种界面语言",
+      "结果一键导出",
+      "自带文档与运行记录"
+    ],
+    "appUrl": "https://lucas-testtool-online.streamlit.app/",
+    "repoUrl": "https://github.com/LUCAS-LYX025/qa-toolkit",
+    "logo": "icons/qa_toolkit_logo.webp"
+  },
   "tabSources": {
     "AI工具": {
       "items": "aiTools",

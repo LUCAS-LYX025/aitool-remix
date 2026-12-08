@@ -194,6 +194,47 @@ test('javascript: URLs are not turned into links', () => {
   dom.window.close();
 });
 
+test('toolset tab renders the sibling project intro card', () => {
+  // #128: the tab used to be Streamlit-only, so the static build silently lost
+  // a whole section. Copy now comes from data.json.toolset.
+  const dom = boot();
+  const { document, window } = dom.window;
+  const btn = [...document.querySelectorAll('[data-tab]')].find(
+    (b) => b.textContent === '测试工程师常用工具集'
+  );
+  assert.ok(btn, 'toolset tab should be rendered in the static build');
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  const intro = document.querySelector('.toolset-intro');
+  assert.ok(intro, 'toolset intro card should render');
+  assert.match(intro.textContent, /QA Toolkit/, 'title should come from data.json');
+  assert.ok(document.querySelector('.toolset-logo'), 'logo should render from the bundled asset');
+  const links = [...document.querySelectorAll('.toolset-btn')].map((a) => a.href);
+  assert.strictEqual(links.length, 2, 'both CTAs should render');
+  assert.ok(
+    links.every((href) => href.startsWith('https://')),
+    'CTAs must point at https URLs'
+  );
+  dom.window.close();
+});
+
+test('every data tab is either rendered or explicitly excluded', () => {
+  // Guards #128's root cause: STATIC_TABS filtered data.tabs silently, so a new
+  // tab could ship in Streamlit and never appear on the static site.
+  const tabs = [...boot().window.APP_DATA.tabs];
+  const excluded = new Set(['🚀 前线快报']); // needs the news fetcher, server-side only
+  assert.deepStrictEqual(
+    tabs.filter((t) => excluded.has(t)),
+    [],
+    'excluded tabs should not be in the static payload, they are filtered at build time'
+  );
+  const dom = boot();
+  const { document } = dom.window;
+  const rendered = [...document.querySelectorAll('[data-tab]')].map((b) => b.textContent);
+  assert.deepStrictEqual(rendered, tabs, 'rendered tabs must match the payload order');
+  dom.window.close();
+});
+
 test('scenario recipe tab renders prompts and checklists', () => {
   const dom = boot();
   const { document, window } = dom.window;

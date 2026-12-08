@@ -1,5 +1,26 @@
 {
-  "checkedAt": "2026-12-01T09:23:49Z",
-  "checked": 0,
-  "failed": {}
+  "checkedAt": "2026-12-08T08:47:46Z",
+  "checked": 932,
+  "failed": {
+    "https://texta.ai/": {
+      "status": "402",
+      "reason": "server returned an error at inspection time"
+    },
+    "https://formularizer.com/home": {
+      "status": "503",
+      "reason": "server returned an error at inspection time"
+    },
+    "https://www.haisnap.com": {
+      "status": "503",
+      "reason": "server returned an error at inspection time"
+    },
+    "https://www.ribbet.ai": {
+      "status": "500",
+      "reason": "server returned an error at inspection time"
+    },
+    "http://seaart.ai/": {
+      "status": "502",
+      "reason": "server returned an error at inspection time"
+    }
+  }
 }
