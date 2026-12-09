@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="120" viewBox="0 0 360 120" role="img" aria-label="AI工具集">
+  <g transform="translate(0.9 6.7) scale(1.06)">
+  <defs>
+    <linearGradient id="hero-petal" gradientUnits="userSpaceOnUse" x1="4" y1="12" x2="96" y2="82">
+      <stop offset="0" stop-color="#7a6af3"/>
+      <stop offset="0.5" stop-color="#a37df1"/>
+      <stop offset="1" stop-color="#d992e9"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(-2.6 5.2) scale(1.05)">
+    <!-- 左花瓣：圆顶 + 近垂直的内侧边 + 左下斜切 + 左垂直边 -->
+    <path fill="url(#hero-petal)" d="M7.6 38.4
+      C7.4 34.4 12 30.8 17.2 30.6
+      C23 30.4 30.4 31.8 34.4 34.8
+      C36.8 36.6 38.4 38.2 38.8 40.6
+      L39.6 62.2
+      C39.8 65.4 39 68 37 69.6
+      C34.4 71.6 29.6 72.2 26.4 71.4
+      C24.4 70.9 21 68.4 18.6 66.2
+      L7.4 57.6
+      C6.9 51.2 7.2 43.6 7.6 38.4 Z"/>
+
+    <!-- 右花瓣：镜像 -->
+    <path fill="url(#hero-petal)" d="M92.4 38.4
+      C92.6 34.4 88 30.8 82.8 30.6
+      C77 30.4 69.6 31.8 65.6 34.8
+      C63.2 36.6 61.6 38.2 61.2 40.6
+      L60.4 62.2
+      C60.2 65.4 61 68 63 69.6
+      C65.6 71.6 70.4 72.2 73.6 71.4
+      C75.6 70.9 79 68.4 81.4 66.2
+      L92.6 57.6
+      C93.1 51.2 92.8 43.6 92.4 38.4 Z"/>
+
+    <!-- 下圆：嵌在左右花瓣之间，边缘与之相接 -->
+    <circle fill="url(#hero-petal)" cx="50" cy="64.6" r="11.6"/>
+
+    <!-- 上圆：独立悬浮在顶部 -->
+    <circle fill="url(#hero-petal)" cx="50" cy="24.2" r="14.2"/>
+  </g>
+  </g>
+  <defs><linearGradient id="hero-word" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4b52e0"/><stop offset="1" stop-color="#7c4ddb"/></linearGradient></defs><text x="114" y="80" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="56" font-weight="800" letter-spacing="-2" fill="url(#hero-word)">AI工具集</text>
+</svg>

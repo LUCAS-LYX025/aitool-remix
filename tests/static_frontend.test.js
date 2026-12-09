@@ -87,13 +87,13 @@ test('category counts follow the current keyword', async () => {
 test('cards prefer bundled local icons instead of a Google favicon service', () => {
   const dom = boot();
   const { document } = dom.window;
-  const cards = [...document.querySelectorAll('.card')];
+  const cards = [...document.querySelectorAll('.mini-card')];
   assert.ok(cards.length > 0, 'expected cards');
 
-  const local = cards.filter((c) => (c.querySelector('.logo').getAttribute('src') || '').startsWith('icons/'));
+  const local = cards.filter((c) => (c.querySelector('.mini-icon').getAttribute('src') || '').startsWith('icons/'));
   assert.ok(local.length > 0, 'at least some cards must use icons/ assets');
 
-  const google = cards.filter((c) => (c.querySelector('.logo').getAttribute('src') || '').includes('google.com/s2/favicons'));
+  const google = cards.filter((c) => (c.querySelector('.mini-icon').getAttribute('src') || '').includes('google.com/s2/favicons'));
   assert.strictEqual(google.length, 0, 'must not depend on Google favicons for every card');
   dom.window.close();
 });
@@ -140,14 +140,14 @@ test('every bundled item resolves to a local icon (938/938, no letter placeholde
 test('cards are keyboard reachable links', () => {
   const dom = boot();
   const { document } = dom.window;
-  const cards = [...document.querySelectorAll('.card')];
-  assert.ok(cards.length > 0);
+  const hits = [...document.querySelectorAll('[data-results] .mini-hit')];
+  assert.ok(hits.length > 0, 'compact cards expose a real anchor');
 
-  for (const card of cards.slice(0, 50)) {
-    assert.strictEqual(card.tagName, 'A', 'card should be an anchor');
-    assert.ok(card.getAttribute('href'), 'card needs href');
-    assert.strictEqual(card.getAttribute('target'), '_blank');
-    assert.strictEqual(card.getAttribute('rel'), 'noopener noreferrer');
+  for (const hit of hits.slice(0, 50)) {
+    assert.strictEqual(hit.tagName, 'A', 'card link should be an anchor');
+    assert.ok(hit.getAttribute('href'), 'card needs href');
+    assert.strictEqual(hit.getAttribute('target'), '_blank');
+    assert.strictEqual(hit.getAttribute('rel'), 'noopener noreferrer');
   }
   dom.window.close();
 });
@@ -166,8 +166,12 @@ test('untrusted fields are escaped', () => {
   document.getElementById('app').innerHTML = '';
   window.eval(APP_JS);
 
-  assert.strictEqual(document.querySelectorAll('.card img[src="x"], .card script').length, 0);
-  assert.match(document.querySelector('.card-title').textContent, /<img/);
+  assert.strictEqual(document.querySelectorAll('.mini-card img[src="x"], .mini-card script').length, 0);
+  // #145: 分类板块里的紧凑卡片用的是 .mini-name；注入的条目会排进对应分类板块。
+  assert.ok(
+    [...document.querySelectorAll('[data-results] .mini-name')].some((n) => /<img/.test(n.textContent)),
+    'injected name must render as escaped text'
+  );
   dom.window.close();
 });
 
@@ -185,12 +189,11 @@ test('javascript: URLs are not turned into links', () => {
   document.getElementById('app').innerHTML = '';
   window.eval(APP_JS);
 
-  const card = [...document.querySelectorAll('.card')].find(
-    (c) => c.querySelector('.card-title').textContent === 'bad url'
+  const card = [...document.querySelectorAll('.mini-card')].find(
+    (c) => c.querySelector('.mini-name').textContent === 'bad url'
   );
   assert.ok(card, 'card rendered');
-  assert.strictEqual(card.tagName, 'ARTICLE');
-  assert.strictEqual(card.getAttribute('href'), null);
+  assert.strictEqual(card.querySelector('.mini-hit'), null, 'javascript: URL must not become a link');
   dom.window.close();
 });
 
@@ -200,7 +203,7 @@ test('toolset tab renders the sibling project intro card', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const btn = [...document.querySelectorAll('[data-tab]')].find(
-    (b) => b.textContent === '测试工程师常用工具集'
+    (b) => b.getAttribute('data-tab') === '软件测试'
   );
   assert.ok(btn, 'toolset tab should be rendered in the static build');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
@@ -238,7 +241,7 @@ test('every data tab is either rendered or explicitly excluded', () => {
 test('scenario recipe tab renders prompts and checklists', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '场景配方');
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
   assert.ok(btn, 'recipe tab should exist');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   assert.ok(document.querySelector('[data-recipe-search]'), 'recipe search should render');
@@ -251,9 +254,11 @@ test('scenario recipe tab renders prompts and checklists', () => {
 test('decision tab renders candidates and prompt', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '选型决策器');
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
   assert.ok(btn, 'decision tab should exist');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const wbView = document.querySelector('[data-workbench-view="选型决策器"]');
+  if (wbView) wbView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   assert.ok(document.querySelector('[data-decision-run]'), 'run button should render');
   assert.ok(document.querySelector('.panel-table'), 'candidate table should render');
   assert.ok(document.querySelector('[data-fav-decision]'), 'favorite button should render');
@@ -263,9 +268,11 @@ test('decision tab renders candidates and prompt', () => {
 test('workspace tab renders favorites and export actions', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '我的工作台');
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
   assert.ok(btn, 'workspace tab should exist');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const wbView = document.querySelector('[data-workbench-view="我的工作台"]');
+  if (wbView) wbView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   assert.ok(document.querySelector('[data-workspace-search]'), 'workspace search should render');
   assert.ok(document.querySelector('[data-add-fav]'), 'add favorite button should render');
   assert.ok(document.querySelector('[data-export-ws="json"]'), 'JSON export should render');
@@ -273,43 +280,35 @@ test('workspace tab renders favorites and export actions', () => {
   dom.window.close();
 });
 
-test('issue #86: first batch renders 60 cards with a load-more button', () => {
+test('issue #145: each category board shows 20 cards and expands in place', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const total = window.APP_DATA.aiTools.length;
-  const first = document.querySelectorAll('[data-results] .card').length;
-  assert.strictEqual(first, Math.min(60, total), 'initial batch should be capped at 60');
+  const sections = document.querySelectorAll('[data-results] .tool-section--cat');
+  assert.ok(sections.length > 1, 'AI工具 renders one board per category');
 
-  const btn = document.querySelector('[data-load-more]');
-  assert.ok(btn, 'load-more button should render when more results remain');
-  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  const second = document.querySelectorAll('[data-results] .card').length;
-  assert.strictEqual(second, Math.min(120, total), 'each click appends another batch');
+  const first = sections[0];
+  const cards = first.querySelectorAll('.mini-card');
+  assert.strictEqual(cards.length, 20, 'each board starts with 20 compact cards');
 
-  // after exhausting the list the button disappears
-  while (document.querySelector('[data-load-more]')) {
-    document.querySelector('[data-load-more]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  }
-  assert.strictEqual(document.querySelectorAll('[data-results] .card').length, total);
-  assert.strictEqual(document.querySelector('[data-load-more]'), null);
+  const key = first.getAttribute('data-section');
+  const more = first.querySelector('[data-section-more]');
+  assert.ok(more, '查看更多 renders when the board has more entries');
+  more.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  // 重新渲染后旧引用会脱离文档，按 data-section 重新取
+  const after = document.querySelector(`[data-results] .tool-section[data-section="${key}"]`);
+  assert.ok(after.querySelectorAll('.mini-card').length > 20, '查看更多 expands the board in place');
+  assert.strictEqual(after.querySelector('[data-section-more]').textContent, '收起');
   dom.window.close();
 });
 
-test('issue #86: searching resets pagination back to the first batch', async () => {
+test('issue #93: searching an unknown keyword falls back to the empty state', async () => {
   const dom = boot();
   const { document, window } = dom.window;
-  document.querySelector('[data-load-more]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  const grown = document.querySelectorAll('[data-results] .card').length;
-  assert.ok(grown > 60, 'batch should have grown before search');
-
   const input = document.querySelector('[data-search-input]');
   input.value = 'zzz-no-match-keyword';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await sleep(250);
-  assert.ok(
-    document.querySelector('[data-results] .empty'),
-    'after search pagination resets and empty state shows'
-  );
+  assert.ok(document.querySelector('[data-results] .empty'), 'empty state shows when nothing matches');
   dom.window.close();
 });
 
@@ -347,8 +346,10 @@ test('issue #98: decision table flags candidates with unknown dims', () => {
   document.getElementById('app').innerHTML = '';
   window.eval(APP_JS);
 
-  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '选型决策器');
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const wbDecide = document.querySelector('[data-workbench-view="选型决策器"]');
+  if (wbDecide) wbDecide.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   // Weight only the scenario axis and use a task keyword unique to the fixture,
   // so the unknown-dims candidate ranks into the visible top 8.
   const task = document.querySelector('[data-decision-task]');
@@ -387,7 +388,7 @@ test('issue #88: tablist roles and aria-selected are rendered', () => {
   const tablist = document.querySelector('[role=tablist]');
   assert.ok(tablist, 'tab bar must be a tablist');
   const tabs = [...document.querySelectorAll('[role=tab]')];
-  assert.ok(tabs.length >= 10, 'every tab is a tab');
+  assert.ok(tabs.length >= 8, 'every tab is a tab');
   const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
   assert.ok(active, 'exactly the active tab is aria-selected');
   assert.strictEqual(
@@ -415,7 +416,7 @@ test('issue #100: recipe chain can be added to workspace exactly once', () => {
   const dom = boot();
   const { document, window } = dom.window;
   window.alert = () => {};
-  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '场景配方');
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '方案中心');
   tab.click();
   const btn = document.querySelector('[data-add-recipe-chain]');
   assert.ok(btn, 'chain add button must exist on recipe cards');
@@ -440,8 +441,11 @@ test('issue #101: decision record saves constraints/weights/ranking and reuses c
   const dom = boot();
   const { document, window } = dom.window;
   window.alert = () => {};
-  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '选型决策器');
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '方案中心');
   tab.click();
+  // #149: 三个视图改成侧栏切换，先切到「选型决策器」
+  const wbView = document.querySelector('[data-workbench-view="选型决策器"]');
+  if (wbView) wbView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   document.querySelector('[data-decision-task]').value = '接口自动化测试';
   const save = document.querySelector('[data-save-decision]');
   assert.ok(save, 'save-decision button must exist');
@@ -454,8 +458,10 @@ test('issue #101: decision record saves constraints/weights/ranking and reuses c
   assert.ok(typeof record.decision.open === 'boolean', 'record has constraints');
 
   // reuse: go to workspace and click 复用配置
-  const wsTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '我的工作台');
+  const wsTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '方案中心');
   wsTab.click();
+  const wsView = document.querySelector('[data-workbench-view="我的工作台"]');
+  if (wsView) wsView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const reuse = document.querySelector('[data-reuse-decision]');
   assert.ok(reuse, 'workspace shows the reuse button for decision records');
   reuse.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
@@ -470,9 +476,9 @@ test('issue #101: decision record saves constraints/weights/ranking and reuses c
 test('issue #103: every card carries a prefilled feedback entry', () => {
   const dom = boot();
   const { document } = dom.window;
-  const cards = document.querySelectorAll('[data-results] .card');
+  const cards = document.querySelectorAll('[data-results] .mini-card');
   assert.ok(cards.length > 0, 'cards rendered');
-  const withFix = document.querySelectorAll('[data-results] [data-card-fix]');
+  const withFix = document.querySelectorAll('[data-results] .mini-card [data-card-fix]');
   assert.strictEqual(withFix.length, cards.length, 'every card has a fix button');
   const name = withFix[0].getAttribute('data-card-fix');
   assert.ok(name, 'fix button carries the entry name');
@@ -490,18 +496,19 @@ test('issue #93: empty state offers a clear-filters button', async () => {
   assert.ok(clearEmpty, 'empty state has a clear button');
   clearEmpty.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   await sleep(50);
-  assert.strictEqual(
-    document.querySelectorAll('[data-results] .card').length,
-    document.querySelectorAll('[data-results] .card').length,
-    'results area re-rendered'
+  assert.ok(
+    document.querySelectorAll('[data-results] .mini-card').length > 0,
+    'filters cleared, cards visible again'
   );
-  assert.ok(document.querySelector('[data-results] .card'), 'filters cleared, cards visible again');
   dom.window.close();
 });
 
 test('issue #91: only the first 12 cards animate, refreshes have no animation', async () => {
   const dom = boot();
   const { document, window } = dom.window;
+  // #145: AI工具 换成密排网格后不做入场动画，动画守卫改用 Prompt 栏的富卡片。
+  const promptTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'Prompt');
+  promptTab.click();
   const grid = document.querySelector('[data-results] .grid');
   assert.ok(!grid.classList.contains('no-anim'), 'initial tab render animates the first screen');
   const animated = grid.querySelectorAll('.card.anim');
@@ -554,14 +561,18 @@ test('tabSources drives every data-backed tab and getTabPayload (#118)', () => {
   assert.ok(data.tabSources, 'tabSources must be exposed to static build');
   const expected = {
     'AI工具': 'aiTools', 'Prompt': 'prompts', 'Skill': 'skills',
-    'MCP': 'mcps', 'OpenClaw': 'openClaw', '软件测试工具': 'testTools',
-    '软件测试学习网站': 'learningSites',
+    'MCP': 'mcps', 'OpenClaw': 'openClaw', '软件测试': 'testTools',
   };
   for (const [tab, key] of Object.entries(expected)) {
     assert.ok(data.tabSources[tab], `tabSources missing ${tab}`);
     assert.strictEqual(data.tabSources[tab].items, key);
     assert.ok(Array.isArray(data[key]) && data[key].length > 0, `${key} empty`);
   }
+  // #148: 软件测试 额外吃 learningSites
+  assert.ok(
+    (data.tabSources['软件测试'].extra || []).some((e) => e.items === 'learningSites'),
+    '软件测试 must also pull learningSites'
+  );
   // learningSitesCategories must now be present (was missing in static build).
   assert.ok(Array.isArray(data.learningSitesCategories) && data.learningSitesCategories.length > 0,
     'learningSitesCategories missing from static data');
@@ -580,5 +591,153 @@ test('unknown dimension is excluded from score, no NaN (#98)', () => {
   assert.ok(Number.isFinite(r.score), 'score must be finite');
   assert.strictEqual(r.metrics.price, null);
   assert.ok(r.unknown.includes('price'), 'price should be reported as unknown');
+  dom.window.close();
+});
+
+test('#140: 侧栏可收起为图标 rail，点分类后定位结果区', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const toggle = document.querySelector('[data-sidebar-toggle]');
+  assert.ok(toggle, 'sidebar toggle button must exist');
+  assert.ok(document.querySelector('[data-results-anchor]'), 'scroll anchor must exist');
+
+  toggle.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.body.classList.contains('sidebar-collapsed'), 'toggle should collapse the rail');
+  assert.strictEqual(dom.window.localStorage.getItem('aitool-sidebar-collapsed'), '1', 'collapse persists');
+  toggle.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  assert.ok(!document.body.classList.contains('sidebar-collapsed'), 'toggle should expand again');
+
+  const sideItem = document.querySelector('.sidebar .side-item[data-category="AI图像"]');
+  assert.ok(sideItem, 'sidebar category must render');
+  assert.ok(sideItem.title.includes('AI图像'), 'collapsed rail needs a title tooltip');
+  dom.window.close();
+});
+
+test('#138: ai-bot 风格首页包含居中搜索区、四色入口与热门标签', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  assert.ok(document.querySelector('.hero-title img[src$="logo-remix.svg"]'), 'hero logo must render');
+  assert.ok(document.querySelector('.hero-filters [data-search-input]'), 'search must live in hero');
+  assert.strictEqual(document.querySelectorAll('.feature-tile').length, 4, 'four quick entry tiles');
+  assert.ok(document.querySelector('.search-engines'), 'search engine hint row');
+  assert.ok(document.querySelector('.hot-pill'), 'hot tools label above the grid');
+  assert.strictEqual(document.querySelectorAll('[role="tab"]').length, (dom.window.APP_DATA.tabs || []).length,
+    'quick tiles must not be counted as tabs');
+  dom.window.close();
+});
+
+test('#141: curated sections render above results and expand in place', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+
+  const sections = document.querySelectorAll('.toolboard .tool-section');
+  assert.ok(sections.length >= 2, '热门工具 + 最新收录 should render');
+  // 分类板块的标题是 .section-title，热门/最新是 .section-pill
+  const labels = Array.from(sections).map((s) => (s.querySelector('.section-pill') || s.querySelector('.section-title')).textContent);
+  assert.ok(labels.includes('热门工具'), 'hot section present');
+  assert.ok(!labels.includes('最新收录'), 'latest board was removed in #147');
+
+  const hot = document.querySelector('[data-section="hot"]');
+  const hotCards = hot.querySelectorAll('.mini-card');
+  assert.strictEqual(hotCards.length, 6, 'hot section shows a single row');
+
+  // #147: 热门工具只铺一行当入口，不再给查看更多
+  assert.strictEqual(hot.querySelector('[data-section-more]'), null, 'hot board has no 查看更多');
+  dom.window.close();
+});
+
+test('#156: 常用组的目标切换与站外回车跳转', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+
+  const engines = Array.from(document.querySelectorAll('[data-engine]'));
+  const labels = engines.map((b) => b.textContent);
+  assert.deepStrictEqual(labels, ['站内', 'Bing', '百度', 'Google', 'DuckDuckGo']);
+  assert.ok(engines[0].classList.contains('active'), '站内 active by default');
+
+  // click switches selection without wiping the input
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'chatgpt';
+  const bing = document.querySelector('[data-engine="bing"]');
+  bing.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(bing.classList.contains('active'), 'Bing becomes active');
+  assert.ok(!engines[0].classList.contains('active'), '站内 loses active');
+  assert.strictEqual(document.querySelector('[data-search-input]').value, 'chatgpt', 'input preserved');
+
+  // Enter on an external engine opens a new tab (stub window.open)
+  let opened = null;
+  const origOpen = window.open;
+  window.open = (url, target) => { opened = { url, target }; return null; };
+  input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  window.open = origOpen;
+  assert.ok(opened, 'Enter triggers window.open');
+  assert.match(opened.url, /^https:\/\/www\.bing\.com\/search\?q=chatgpt$/);
+  assert.strictEqual(opened.target, '_blank');
+  dom.window.close();
+});
+
+test('#156: 分组标签切换下方目标行，且不整页重渲染', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+
+  const groups = Array.from(document.querySelectorAll('[data-search-group]'));
+  assert.deepStrictEqual(groups.map((b) => b.textContent), ['常用', '搜索', '社区', 'AI', '开发']);
+  assert.ok(groups[0].classList.contains('active'), '默认常用组');
+
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'chatgpt';
+
+  groups.find((b) => b.getAttribute('data-search-group') === 'community').click();
+  assert.ok(document.querySelector('[data-search-group="community"]').classList.contains('active'));
+  assert.deepStrictEqual(
+    Array.from(document.querySelectorAll('.engine-group.active [data-engine]')).map((b) => b.textContent),
+    ['GitHub', 'CSDN', '掘金', '知乎', '微博', '博客园', '百家号']
+  );
+  assert.strictEqual(document.querySelector('[data-search-input]'), input, '切组不重建搜索框');
+  assert.strictEqual(input.value, 'chatgpt', '关键词不丢');
+  assert.match(input.placeholder, /GitHub/, 'placeholder 随目标变化');
+
+  // 社区组内选知乎后回车，用它的站内搜索 URL 打开
+  let opened = null;
+  const origOpen = window.open;
+  window.open = (url, target) => { opened = { url, target }; return null; };
+  document.querySelector('[data-engine="zhihu"]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  input.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+  window.open = origOpen;
+  assert.ok(opened, '回车触发站外搜索');
+  assert.strictEqual(opened.url, 'https://www.zhihu.com/search?type=content&q=chatgpt');
+  assert.strictEqual(opened.target, '_blank');
+
+  // 切到「搜索」组：主流引擎都在
+  document.querySelector('[data-search-group="search"]').click();
+  const labels = Array.from(document.querySelectorAll('.engine-group.active [data-engine]')).map((b) => b.textContent);
+  for (const name of ['Bing', '百度', 'Google', 'DuckDuckGo', '360', '搜狗', '神马']) {
+    assert.ok(labels.includes(name), '搜索组缺少 ' + name);
+  }
+  dom.window.close();
+});
+
+test('关于我们: 四段式介绍在静态端可切换且与 Streamlit 同构', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const tabs = [...document.querySelectorAll('[data-tab]')];
+  assert.ok(tabs.some((b) => b.getAttribute('data-tab') === '关于我们'), '「关于我们」栏目必须出现在标签栏');
+  assert.ok(!tabs.some((b) => b.getAttribute('data-tab') === '公告'), '旧「公告」栏目必须下线');
+
+  tabs.find((b) => b.getAttribute('data-tab') === '关于我们').click();
+  assert.strictEqual(document.querySelector('aside.sidebar .side-title').textContent.trim(), '内容导航');
+  assert.strictEqual(document.querySelectorAll('[data-ann]').length, 4, '四个章节入口');
+  assert.strictEqual(document.querySelector('.ann-kicker').textContent.trim(), 'ABOUT US');
+  assert.match(document.querySelector('.ann-title').textContent, /aitool-remix/);
+  assert.strictEqual(document.querySelectorAll('.ann-list .ann-label').length, 4, '首章节 4 条小标题说明');
+  assert.ok(document.querySelector('.ann-footer').textContent.trim().length > 0);
+  assert.strictEqual(document.querySelector('.page-head'), null, '关于我们不要重复输出页头');
+
+  const submit = [...document.querySelectorAll('[data-ann]')].find(
+    (b) => b.getAttribute('data-ann') === 'submit'
+  );
+  submit.click();
+  assert.match(document.querySelector('.ann-title').textContent, /收录/);
+  assert.strictEqual(document.querySelectorAll('.ann-list .ann-label').length, 4);
   dom.window.close();
 });

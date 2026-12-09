@@ -154,7 +154,7 @@
 
 12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照。页面默认每 30 分钟在 `st.fragment` 局部刷新，不打断你的筛选状态。
 
-![公告栏目（含网站导览与资讯入口）](screenshots/08_announcement.jpg)
+![关于我们栏目（四段式介绍与章节导航）](screenshots/08_announcement.jpg)
 
 **Skill 热点**
 

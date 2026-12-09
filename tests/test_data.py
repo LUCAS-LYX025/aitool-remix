@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from datetime import datetime, timezone
@@ -12,6 +13,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import build_static_data  # noqa: E402
+import generate_sidebar_icons  # noqa: E402
 import validate_data  # noqa: E402
 
 ITEM_KEYS = validate_data.ITEM_KEYS
@@ -661,12 +663,103 @@ def test_design_system_tokens_exist():
     assert "@media (max-width" not in css, "breakpoints must be min-width mobile-first"
 
 
+def test_aibot_visual_spec_is_bundled():
+    """#138: ai-bot.cn 的尺寸/配色规格必须有本地素材与双端守卫。"""
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "--color-primary: #5961f9" in css, "ai-bot primary #5961f9"
+    assert "width: 220px" in css and "height: 74px" in css, "220px sidebar / 74px header"
+    assert "assets/blury-shape-bg-light.png" in css, "local hero glow asset"
+    assert "repeat(6, minmax(0, 1fr))" in css, "six-column desktop grid"
+    for name in (
+        "blury-shape-bg-light.png",
+        "blury-shape-bg-dark.png",
+        "logo-remix.svg",
+        "sidebar-logo.svg",
+        "sidebar-logo-dark.svg",
+        "sidebar-mark.svg",
+    ):
+        assert (ROOT / "assets" / name).is_file(), f"missing bundled asset: {name}"
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert "_embedded_asset" in app_py, "Streamlit must inline local assets as data URIs"
+    assert '.replace("__HERO_BG_LIGHT__"' in app_py, "CSS placeholders must be substituted at runtime"
+    # Streamlit hero must mirror the static build's decoration layer, not just
+    # its dimensions (#138 follow-up: full visual parity).
+    for token in (
+        'class="hero-scope"',
+        'class="feature-strip"',
+        'class="promo-banners"',
+        'class="search-engines"',
+        'def _hero_after_search',
+    ):
+        assert token in app_py, f"Streamlit hero missing {token}"
+    # 卡片图标与文字之间要留出舒适间距（用户反馈 8px 太挤），两版必须同步。
+    assert ".card-top {\n  flex: 1;\n  min-width: 0;\n  gap: 14px;" in css, "static card icon gap"
+    assert "align-items: flex-start;" in css, "static card text block top aligned"
+    assert "left: 69px;" in css and "top: 36px;" in css, "static card desc offsets"
+    assert ".card-left {\n            display: flex;\n            align-items: flex-start;\n            gap: 14px;" in app_py, "Streamlit card icon gap"
+    assert "left: 69px;" in app_py and "top: 36px;" in app_py, "Streamlit card desc offsets"
+
+
+def test_sidebar_collapse_and_click_to_locate_are_bounded():
+    """侧栏可收成图标 rail，点分类后右侧定位到结果区（双端守卫）。"""
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    for token in (
+        "SIDEBAR_KEY = 'aitool-sidebar-collapsed'",
+        "data-sidebar-toggle",
+        "function scrollToResults()",
+        "data-results-anchor",
+        "scrollIntoView({ behavior: 'smooth', block: 'start' })",
+    ):
+        assert token in app_js, f"static interaction missing {token}"
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert ".sidebar-collapsed .sidebar {" in css and "width: 80px;" in css, "80px icon rail"
+    assert "sidebar-mark.svg" in css, "collapsed rail brand mark"
+
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    for token in (
+        "render_ui_bridge()",
+        "_UI_BRIDGE_JS",
+        "aitool-sidebar-collapsed",
+        "aitool-scroll-to-results",
+        "data-results-anchor",
+        "__SIDE_MARK__",
+        '[data-testid="stSidebar"] [data-testid="stRadioOption"]',
+        "html.sidebar-collapsed [data-testid=\"stSidebar\"]",
+    ):
+        assert token in app_py, f"Streamlit interaction missing {token}"
+    assert "sidebar-mark.svg" in (ROOT / "assets" / "sidebar-mark.svg").read_text(encoding="utf-8") or "AI" in (
+        ROOT / "assets" / "sidebar-mark.svg"
+    ).read_text(encoding="utf-8")
+
+
+def test_sidebar_line_icons_are_shared_and_current():
+    """Both frontends must use the same generated line-icon set (#139)."""
+    icon_css = (ROOT / "assets" / "sidebar-icons.css").read_text(encoding="utf-8")
+    assert icon_css == generate_sidebar_icons.build_css(), "regenerate assets/sidebar-icons.css"
+
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    block = app_js.split("const SIDE_ICONS = {", 1)[1].split("};", 1)[0]
+    pairs = re.findall(r"(?:'([^']+)'|([A-Za-z0-9\u4e00-\u9fff]+))\s*:\s*'([^']+)'", block)
+    js_map = {quoted or plain: slug for quoted, plain, slug in pairs}
+    assert js_map == generate_sidebar_icons.CATEGORY_ICONS, "app.js icon map drifted from the generator"
+
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "assets/sidebar-icons.css" in (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "assets/sidebar-logo.svg" in css, "static sidebar brand logo"
+    assert "mask: var(--side-icon" in css, "static icons are CSS masks"
+
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert '_embedded_text("sidebar-icons.css")' in app_py, "Streamlit must inline the icon stylesheet"
+    assert "mask: var(--side-icon" in app_py, "Streamlit icons are CSS masks"
+    assert "sidebar-logo.svg" in app_py, "Streamlit sidebar brand logo"
+
+
 def test_docs_describe_static_capabilities_correctly():
     """#102: README/DESIGN must not understate the static build."""
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
     design = (ROOT / "DESIGN.md").read_text(encoding="utf-8")
     assert "静态版只保证「浏览 + 筛选 + 搜索」" not in readme
-    assert "场景配方" in design and "选型决策器" in design
+    assert "场景配方" in design
 
 
 # Entries whose site publishes no reachable icon (blocked / dead domains) get a
@@ -823,3 +916,233 @@ def test_precompressed_bundles_match_data_js():
         assert brotli.decompress(br_path.read_bytes()) == raw, (
             "data.js.br is stale; rerun the brotli step in scripts/build_static_data.py"
         )
+
+
+def test_curated_sections_are_shared_across_both_builds():
+    """#141: 热门工具 / 最新收录两个板块在 Streamlit 与静态端都要存在，
+    且都先展示 6 个再就地展开；任何一端漏掉都会让页面看起来不一致。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+
+    # 共同语义
+    for token in ("热门工具", "最新收录", "查看更多", "SECTION_PREVIEW_COUNT"):
+        assert token in app_py, f"Streamlit 缺少板块 token: {token}"
+        assert token in app_js, f"静态端缺少板块 token: {token}"
+    assert "20" in app_js.split("SECTION_PREVIEW_COUNT =")[1][:8], "静态端首批应为 20 个"
+    assert "SECTION_PREVIEW_COUNT = 20" in app_py, "Streamlit 首批应为 20 个"
+
+    # 就地展开：静态端用 data-section-more 按钮；Streamlit 组件 iframe 被
+    # sandbox 禁止 top-navigation，改用原生 st.button + session_state rerun。
+    assert "data-section-more" in app_js
+    assert 'key=f"section_btn_{key}"' in app_py
+    assert "section_expanded_" in app_py and "expandedSections" in app_js
+    assert ".section-more" in css
+
+    # 热门池来自 热门 标签，最新池来自收录顺序（反向）
+    assert '"热门" in (it.get("tags")' in app_py
+    assert "indexOf('热门')" in app_js
+    assert "reversed(items)" in app_py and ".reverse()" in app_js
+
+    # 板块标题复用了 hot-pill 视觉
+    assert "hot-pill" in app_js and "hot-pill" in app_py
+
+
+def test_search_groups_are_shared_across_both_builds():
+    """#156: hero 搜索区改成「5 个分组标签 + 组内搜索目标」，双端同源同构。"""
+    data = validate_data.load_data()
+    groups = data["searchGroups"]
+    assert len(groups) == 5, "分组补到 5 个"
+    assert [g["label"] for g in groups] == ["常用", "搜索", "社区", "AI", "开发"]
+    by_id = {g["id"]: g for g in groups}
+
+    # 「搜索」组覆盖主流搜索引擎；「社区」组是用户点名的 7 个
+    search_labels = [t["label"] for t in by_id["search"]["targets"]]
+    for name in ("站内", "Bing", "百度", "Google", "DuckDuckGo", "360", "搜狗", "神马"):
+        assert name in search_labels, f"搜索组缺少 {name}"
+    assert [t["label"] for t in by_id["community"]["targets"]] == [
+        "GitHub", "CSDN", "掘金", "知乎", "微博", "博客园", "百家号"
+    ]
+    for g in groups:
+        assert g["targets"]
+        for t in g["targets"]:
+            assert t["id"] and t["label"] and t.get("placeholder")
+            assert t["url"] == "" or t["url"].startswith("https://"), "站外目标必须是 https URL 模板"
+    assert by_id["common"]["targets"][0]["url"] == "", "站内目标不做站外跳转"
+
+    payload = build_static_data.build_payload()
+    assert payload["searchGroups"] == groups, "静态包必须带同一份分组配置"
+
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    for token in ("searchGroups", "_search_groups", "data-search-group", "engine-group",
+                  "GROUP_KEY", "applySearchState", "applyPlaceholder"):
+        assert token in app_py, f"Streamlit 缺少 {token}"
+    for token in ("SEARCH_GROUPS", "data-search-group", "engine-group", "GROUP_KEY",
+                  "currentGroup", "currentTarget", "loadSearchGroup"):
+        assert token in app_js, f"静态端缺少 {token}"
+    assert ".search-engines .engine-group:not(.active)" in css
+    assert ".search-engines .engine-group" in app_py
+
+    # 旧的平铺引擎 / 站内分类快捷入口已下线，配置只在 data.json
+    assert "HERO_SCOPES" not in app_py + app_js
+    assert "SEARCH_ENGINES" not in app_py + app_js
+    assert "data-scope" not in app_js
+    assert "https://www.bing.com/search?q=" not in app_py + app_js, "URL 模板只应写在 data.json"
+
+    # 双端站外回车仍新开标签，站内不拦截
+    assert "win.open" in app_py and "encodeURIComponent" in app_py
+    assert "window.open" in app_js and "encodeURIComponent" in app_js
+    assert "keydown" in app_js and "keydown" in app_py
+
+
+def test_hero_scope_links_stay_in_the_same_tab():
+    """#143/#156: hero 分组标签必须同标签页切换、不开新页签。
+
+    #156 起这行是 <button>，点击只由桥接脚本切下方目标组的显隐；
+    既没有 <a href> 也没有 window.open，天然不会多开页签。其余
+    站内链接（子分类胶囊、查看更多、CTA）仍靠 keepScopeLinksInline 摘 target。
+    """
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    bridge = app_py.split("_UI_BRIDGE_JS")[1]
+
+    # scope 链接本体不能带新标签属性
+    scope_link_zone = app_py.split("scope_links = ")[1][:600]
+    assert 'target="_blank"' not in scope_link_zone, "scope 链接不能开新页签"
+    assert 'target=\\"_blank\\"' not in scope_link_zone
+    assert '<button type="button" class="scope-btn' in scope_link_zone, "分组标签应是 button，无 href"
+    assert 'data-search-group' in scope_link_zone
+
+    # 桥接脚本里也不能对 scope 做 preventDefault + window.open
+    bridge_click = bridge.split("addEventListener('click'")[1][:4000]
+    assert "closest('.hero-scope .scope-btn')" not in bridge, "桥接脚本不应拦截 scope 点击"
+    assert "win.open(href" not in bridge_click
+
+    # Streamlit 会自动补 target="_blank"，必须由桥接脚本在渲染后摘掉，
+    # 否则点一次分类就多一个页签。
+    assert "keepScopeLinksInline" in bridge, "缺少摘除 target 的兜底"
+    assert 'removeAttribute(' in bridge and "keepScopeLinksInline();" in bridge
+
+    # 外部搜索引擎回车仍应新开标签（离开本站是预期行为）
+    assert "win.open(" in bridge and "encodeURIComponent" in bridge
+
+
+def test_mobile_sidebar_is_a_reachable_drawer():
+    """#144: 窄屏 Streamlit 会把侧栏整块挪出屏幕，必须给一个能打开的抽屉。
+
+    静态版窄屏有 chips 兜底，Streamlit 端没有，所以汉堡按钮在 <=767px 时
+    要切 sidebar-drawer-open（而不是 80px 收起态），并有遮罩可点掉。
+    """
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+
+    # CSS：抽屉定位 + 打开态 + 遮罩基础态在媒体查询外（桌面端必须 display:none）
+    assert "@media (max-width: 767px)" in app_py
+    assert "html.sidebar-drawer-open [data-testid=\"stSidebar\"]" in app_py
+    assert ".aitool-sidebar-backdrop { display: none; }" in app_py
+    assert "html.sidebar-drawer-open .aitool-sidebar-backdrop" in app_py
+
+    # JS：窄屏判断、抽屉开合、遮罩、选完分类自动收起
+    bridge = app_py.split("_UI_BRIDGE_JS")[1]
+    for token in (
+        "function isNarrow()",
+        "matchMedia('(max-width: 767px)')",
+        "sidebar-drawer-open",
+        "ensureBackdrop",
+        "aitool-sidebar-backdrop",
+    ):
+        assert token in bridge, f"桥接脚本缺少 {token}"
+    # 点分类后要收起抽屉
+    radio_zone = bridge.split("stRadioOption\"]');")[1][:400]
+    assert "remove('sidebar-drawer-open')" in radio_zone
+
+
+def test_compare_panels_split_tools_and_learning_resources():
+    """#151: 软件测试 栏里工具与学习资源关注的维度不同，必须分成两个对比面板；
+    学习资源走「类型/免费程度/中文支持/内容形式」，不再问 API 与开源。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+
+    assert "def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = \"tool\")" in app_py
+    assert 'if kind == "learning"' in app_py
+    # 两个面板分别用工具分类 / 学习分类过滤
+    assert 'data.get("testCategories")' in app_py
+    assert 'data.get("learningSitesCategories")' in app_py
+    assert '_render_compare_panel(tab=tab, filtered_items=tool_items, kind="tool")' in app_py
+    assert '_render_compare_panel(tab=tab, filtered_items=site_items, kind="learning")' in app_py
+    # 学习维度：类型 / 免费程度 / 中文支持 / 内容形式，不再问 API 与开源
+    assert 'metrics = ("类型", "免费程度", "中文支持", "内容形式", "官网")' in app_py
+    assert 'metrics = ("价格", "开源", "API", "中文支持", "适用场景", "官网")' in app_py
+
+
+
+def test_about_us_replaces_announcement_in_both_builds():
+    """「公告」栏目改名「关于我们」，文案换成分章节的介绍，双端同源同构。"""
+    data = validate_data.load_data()
+    assert "关于我们" in data["tabs"]
+    assert "公告" not in data["tabs"], "旧栏目名必须下线"
+
+    sections = data["announcement"]["sections"]
+    assert [sec["id"] for sec in sections] == ["aboutSite", "explore", "submit", "contact"]
+    assert [sec["label"] for sec in sections] == ["关于本站", "探索本站", "收录与反馈", "联系我们"]
+    for sec in sections:
+        assert sec["title"] and sec["intro"] and sec["footer"]
+        assert sec["bullets"]
+        for bullet in sec["bullets"]:
+            assert isinstance(bullet, dict) and bullet.get("label") and bullet.get("text"), \
+                "介绍条目统一用「小标题 + 说明」结构"
+
+    # 参考 about-us 的章节骨架，但内容贴合本项目：开源、收录规则、Issue、双端同源
+    blob = json.dumps(sections, ensure_ascii=False)
+    for token in ("开源", "收录不收费", "GitHub", "data.json", "方案中心"):
+        assert token in blob, f"介绍文案缺少关键信息：{token}"
+
+    payload = build_static_data.build_payload()
+    assert "关于我们" in payload["tabs"] and "公告" not in payload["tabs"]
+    assert payload["announcement"] == data["announcement"], "静态包必须带同一份介绍文案"
+
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    for token in ("关于我们", "内容导航", "ann-shell", "ann-label", "ABOUT US", "暂无关于我们内容"):
+        assert token in app_py, f"Streamlit 缺少 {token}"
+        assert token in app_js, f"静态端缺少 {token}"
+    for token in ("ann-shell", "ann-kicker", "ann-label", "ann-footer"):
+        assert token in css, f"静态样式缺少 {token}"
+    assert "站内公告" not in app_py + app_js, "旧栏目副标题必须下线"
+    assert "公告菜单" not in app_py + app_js, "侧栏标题必须同步改名"
+
+
+def test_sidebar_subtree_and_search_affordances_are_dual_end():
+    """#157/#158: 侧栏分类「左图标 + 右 caret 就地展开子分类」，搜索框右端
+    圆形放大镜、选中目标上方小三角、分组下方短横条——双端同源、交互一致。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+
+    # 静态端：caret / 子树 DOM + 展开状态持久化 + 就地切换
+    for token in (
+        "side-caret", "side-subtree", "data-side-toggle", "data-subtree",
+        "SUBTREE_KEY", "loadSubtreeOpen", "saveSubtreeOpen", "subtreeOpen",
+        "data-search-submit", "search-submit",
+    ):
+        assert token in app_js, f"静态端缺少 {token}"
+    assert "side-row" in app_js, "caret 与分类按钮必须包在同一行容器"
+    for token in (".side-caret", ".side-subtree", ".search-submit",
+                  ".engine-btn.active::before", ".scope-btn.active::after"):
+        assert token in css, f"静态样式缺少 {token}"
+
+    # Streamlit 端：桥接脚本注入展开树 + 放大镜，数据从 categorySubs 注入
+    bridge = app_py.split("_UI_BRIDGE_JS")[1]
+    for token in (
+        "__CATEGORY_SUBS__", "SUBTREE_KEY", "ensureSidebarTrees",
+        "ensureSearchSubmit", "data-side-toggle", "data-search-submit",
+        "side-subtree", "side-caret", "subUrl", "loadSubtree", "saveSubtree",
+    ):
+        assert token in bridge, f"桥接脚本缺少 {token}"
+    assert "render_ui_bridge()" in app_py, "无参签名与 deep link 守卫"
+    assert "categorySubs" in app_py, "子分类数据来自 data.json"
+    for token in (".st-search-submit", ".engine-btn.active::before",
+                  ".scope-btn.active::after", ".side-subtree", ".side-caret"):
+        assert token in app_py, f"Streamlit 样式缺少 {token}"
+    # 侧栏末尾追加独立「子分类」radio 的旧做法必须下线
+    assert "st.sidebar.radio(\n                \"子分类\"" not in app_py

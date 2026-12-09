@@ -240,9 +240,9 @@ flowchart LR
 | --- | --- |
 | ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
 
-| 学习网站 | 公告 |
+| 学习网站 | 关于我们 |
 | --- | --- |
-| ![学习网站](docs/screenshots/07_learning_sites.jpg) | ![公告](docs/screenshots/08_announcement.jpg) |
+| ![学习网站](docs/screenshots/07_learning_sites.jpg) | ![关于我们](docs/screenshots/08_announcement.jpg) |
 
 </details>
 
@@ -655,7 +655,7 @@ python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本�
 ```text
 aitool-remix/
 ├── app.py                      # Streamlit 主应用
-├── data.json                   # 唯一数据源：栏目、卡片、配方、倒计时、热点、公告
+├── data.json                   # 唯一数据源：栏目、卡片、配方、倒计时、热点、关于我们
 ├── link-status.json            # 每周外链巡检快照（由 Actions 更新）
 ├── index.html                  # 纯静态版入口
 ├── app.js                      # 静态版渲染逻辑

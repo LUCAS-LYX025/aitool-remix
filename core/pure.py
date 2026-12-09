@@ -76,10 +76,18 @@ def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
     source = (data.get("tabSources") or {}).get(tab, {})
     items_key = source.get("items")
     categories_key = source.get("categories")
-    return (
-        list(data.get(items_key, [])) if items_key else [],
-        list(data.get(categories_key, [])) if categories_key else [],
-    )
+    items = list(data.get(items_key, [])) if items_key else []
+    categories = list(data.get(categories_key, [])) if categories_key else []
+    # #148: 一个栏目可以吃多份数据源（「软件测试」= 测试工具 + 学习网站）
+    for extra in source.get("extra") or []:
+        extra_items = extra.get("items")
+        extra_categories = extra.get("categories")
+        if extra_items:
+            items.extend(data.get(extra_items, []))
+        for cat in data.get(extra_categories, []) if extra_categories else []:
+            if cat not in categories:
+                categories.append(cat)
+    return items, categories
 
 def _first_query_value(value: object) -> str:
     if isinstance(value, list):

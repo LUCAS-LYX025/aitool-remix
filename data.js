@@ -9,13 +9,9 @@ window.APP_DATA = {
     "Skill",
     "MCP",
     "OpenClaw",
-    "软件测试工具",
-    "软件测试学习网站",
-    "测试工程师常用工具集",
-    "场景配方",
-    "选型决策器",
-    "我的工作台",
-    "公告"
+    "软件测试",
+    "方案中心",
+    "关于我们"
   ],
   "aiUpcomingEvents": [
     {
@@ -24,6 +20,224 @@ window.APP_DATA = {
       "tag": "S级·国际顶会",
       "url": "https://neurips.cc/",
       "window_hours": 1800
+    }
+  ],
+  "searchGroups": [
+    {
+      "id": "common",
+      "label": "常用",
+      "targets": [
+        {
+          "id": "site",
+          "label": "站内",
+          "url": "",
+          "placeholder": "站内工具搜索"
+        },
+        {
+          "id": "bing",
+          "label": "Bing",
+          "url": "https://www.bing.com/search?q=",
+          "placeholder": "微软 Bing 搜索"
+        },
+        {
+          "id": "baidu",
+          "label": "百度",
+          "url": "https://www.baidu.com/s?wd=",
+          "placeholder": "百度一下"
+        },
+        {
+          "id": "google",
+          "label": "Google",
+          "url": "https://www.google.com/search?q=",
+          "placeholder": "Google 搜索"
+        },
+        {
+          "id": "duckduckgo",
+          "label": "DuckDuckGo",
+          "url": "https://duckduckgo.com/?q=",
+          "placeholder": "DuckDuckGo 搜索"
+        }
+      ]
+    },
+    {
+      "id": "search",
+      "label": "搜索",
+      "targets": [
+        {
+          "id": "site",
+          "label": "站内",
+          "url": "",
+          "placeholder": "站内工具搜索"
+        },
+        {
+          "id": "bing",
+          "label": "Bing",
+          "url": "https://www.bing.com/search?q=",
+          "placeholder": "微软 Bing 搜索"
+        },
+        {
+          "id": "baidu",
+          "label": "百度",
+          "url": "https://www.baidu.com/s?wd=",
+          "placeholder": "百度一下"
+        },
+        {
+          "id": "google",
+          "label": "Google",
+          "url": "https://www.google.com/search?q=",
+          "placeholder": "Google 搜索"
+        },
+        {
+          "id": "duckduckgo",
+          "label": "DuckDuckGo",
+          "url": "https://duckduckgo.com/?q=",
+          "placeholder": "DuckDuckGo 搜索"
+        },
+        {
+          "id": "so360",
+          "label": "360",
+          "url": "https://www.so.com/s?q=",
+          "placeholder": "360 搜索"
+        },
+        {
+          "id": "sogou",
+          "label": "搜狗",
+          "url": "https://www.sogou.com/web?query=",
+          "placeholder": "搜狗搜索"
+        },
+        {
+          "id": "shenma",
+          "label": "神马",
+          "url": "https://yz.m.sm.cn/s?q=",
+          "placeholder": "神马搜索"
+        },
+        {
+          "id": "you",
+          "label": "YOU",
+          "url": "https://you.com/search?q=",
+          "placeholder": "YOU AI 搜索"
+        }
+      ]
+    },
+    {
+      "id": "community",
+      "label": "社区",
+      "targets": [
+        {
+          "id": "github",
+          "label": "GitHub",
+          "url": "https://github.com/search?q=",
+          "placeholder": "GitHub 社区搜索"
+        },
+        {
+          "id": "csdn",
+          "label": "CSDN",
+          "url": "https://so.csdn.net/so/search?q=",
+          "placeholder": "CSDN 站内搜索"
+        },
+        {
+          "id": "juejin",
+          "label": "掘金",
+          "url": "https://juejin.cn/search?query=",
+          "placeholder": "掘金开发者社区"
+        },
+        {
+          "id": "zhihu",
+          "label": "知乎",
+          "url": "https://www.zhihu.com/search?type=content&q=",
+          "placeholder": "知乎搜索"
+        },
+        {
+          "id": "weibo",
+          "label": "微博",
+          "url": "https://s.weibo.com/weibo?q=",
+          "placeholder": "微博搜索"
+        },
+        {
+          "id": "cnblogs",
+          "label": "博客园",
+          "url": "https://zzk.cnblogs.com/s?w=",
+          "placeholder": "博客园找找看"
+        },
+        {
+          "id": "baijiahao",
+          "label": "百家号",
+          "url": "https://baijiahao.baidu.com/s?word=",
+          "placeholder": "百家号搜索"
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "targets": [
+        {
+          "id": "huggingface",
+          "label": "Hugging Face",
+          "url": "https://huggingface.co/search/full-text?q=",
+          "placeholder": "Hugging Face 模型社区"
+        },
+        {
+          "id": "modelscope",
+          "label": "魔搭",
+          "url": "https://www.modelscope.cn/search?search=",
+          "placeholder": "魔搭 ModelScope"
+        },
+        {
+          "id": "perplexity",
+          "label": "Perplexity",
+          "url": "https://www.perplexity.ai/search?q=",
+          "placeholder": "Perplexity AI 搜索"
+        },
+        {
+          "id": "metaso",
+          "label": "秘塔",
+          "url": "https://metaso.cn/?q=",
+          "placeholder": "秘塔 AI 搜索"
+        },
+        {
+          "id": "civitai",
+          "label": "Civitai",
+          "url": "https://civitai.com/?query=",
+          "placeholder": "Civitai 模型搜索"
+        }
+      ]
+    },
+    {
+      "id": "dev",
+      "label": "开发",
+      "targets": [
+        {
+          "id": "stackoverflow",
+          "label": "Stack Overflow",
+          "url": "https://stackoverflow.com/search?q=",
+          "placeholder": "Stack Overflow 搜索"
+        },
+        {
+          "id": "mdn",
+          "label": "MDN",
+          "url": "https://developer.mozilla.org/zh-CN/search?q=",
+          "placeholder": "MDN Web Docs"
+        },
+        {
+          "id": "npm",
+          "label": "npm",
+          "url": "https://www.npmjs.com/search?q=",
+          "placeholder": "npm 包搜索"
+        },
+        {
+          "id": "pypi",
+          "label": "PyPI",
+          "url": "https://pypi.org/search/?q=",
+          "placeholder": "PyPI 包搜索"
+        },
+        {
+          "id": "dockerhub",
+          "label": "Docker Hub",
+          "url": "https://hub.docker.com/search?q=",
+          "placeholder": "Docker Hub 镜像搜索"
+        }
+      ]
     }
   ],
   "aiTools": [
@@ -19489,6 +19703,31 @@ window.APP_DATA = {
           "重构"
         ]
       }
+    },
+    {
+      "id": "m24",
+      "name": "IMBA Wallet Agent API & MCP",
+      "url": "https://api-docs.imbawallet.com/agent",
+      "description": "面向 AI Agent 的开源支付 MCP：发行虚拟 Visa/Mastercard、150+ 国家旅行 eSIM 与数字礼品卡，Ed25519 签名预付额度隔离 Agent 预算，不提供提币接口",
+      "tags": [
+        "MCP",
+        "支付",
+        "虚拟卡",
+        "eSIM",
+        "开源"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "Agent 支付",
+          "虚拟卡",
+          "eSIM"
+        ]
+      },
+      "category": "支付与卡"
     }
   ],
   "testTools": [
@@ -21775,6 +22014,7 @@ window.APP_DATA = {
     "注册表导航",
     "调试工具",
     "客户端生态",
+    "支付与卡",
     "社区"
   ],
   "testCategories": [
@@ -21801,34 +22041,104 @@ window.APP_DATA = {
   "announcement": {
     "sections": [
       {
-        "id": "knowledgePlanet",
-        "label": "网站导览",
-        "title": "本站能帮你更快进入实战",
-        "intro": "这是一个为测试工程师与 AI 实践者打造的工具导航站：把高频网站、实战工具与学习资源集中整理，让你在一个页面里完成“发现工具 → 进入使用 → 持续学习”的完整闭环。",
+        "id": "aboutSite",
+        "label": "关于本站",
+        "title": "关于 aitool-remix",
+        "intro": "这是一个把 AI 工具和软件测试资源收进一个页面的导航站。收藏夹里躺着一排链接，用的时候还是得挨个猜哪个能干啥；这里给每条都补上用途说明、分类标签和结构化对比字段，让它从「书签备份」变成一个能筛、能搜、能对比的索引。",
         "bullets": [
-          "内容覆盖完整：前线快报、AI 工具、Prompt、Skill、MCP、OpenClaw、测试工具、学习网站、测试工具集九大栏目。",
-          "按工作流组织：从需求分析、测试设计、自动化落地到性能/安全进阶，按场景快速定位。",
-          "卡片即入口：每个站点都带用途说明和标签，减少“看名字猜用途”的时间成本。",
-          "精选优先：优先保留官方文档、权威社区和高质量实践站点，降低信息噪音。",
-          "持续维护更新：定期补充新资源、修复失效链接和图标，确保长期可用。",
-          "适合三类人群：入门学习者、正在做项目的测试同学、希望引入 AI 提效的团队成员。"
+          {
+            "label": "收录范围",
+            "text": "近千个条目，覆盖 AI 工具、Prompt、Skill、MCP、OpenClaw、测试工具与学习网站，另有按来源聚合的每日 AI 快报。"
+          },
+          {
+            "label": "双端同源",
+            "text": "Streamlit 全功能版和纯静态版读同一份 data.json，静态版数据由脚本自动生成，不会出现两边收录对不上的情况。"
+          },
+          {
+            "label": "开源可自建",
+            "text": "代码和数据都在 GitHub 上公开，clone 下来就能本地跑，也可以按自己的习惯改分类、加条目。"
+          },
+          {
+            "label": "为什么做它",
+            "text": "AI 工具更新太快，测试场景又分散，与其每次重新搜一遍，不如维护一份自己天天要用的清单。"
+          }
         ],
-        "footer": "建议把本站设为浏览器书签首页：每天开工先看这里，效率会明显提升。",
-        "ctaText": "开始探索工具",
-        "ctaUrl": "/"
+        "footer": "把它设成浏览器书签页，每天开工先看一眼就够了。"
       },
       {
-        "id": "aboutLucas",
-        "label": "关于Lucas",
-        "title": "关于 Lucas",
-        "intro": "从测试一线经验出发，长期输出“能直接落地”的测试内容与 AI 应用实践。",
+        "id": "explore",
+        "label": "探索本站",
+        "title": "在这里能找到什么",
+        "intro": "内容大致按「找工具 → 学用法 → 组方案」三条线组织，不用记网址，记住栏目就行。",
         "bullets": [
-          "起点：从整理问题与复盘方法开始，逐步公开输出。",
-          "观点：测试不只是找 bug，而是前置预防与质量保障。",
-          "方向：持续推进 AI 在测试场景的可执行落地。",
-          "连接：通过内容平台与学习社群提供碎片化与深度化两类价值。"
+          {
+            "label": "AI 工具",
+            "text": "按写作、绘图、编程、音视频等场景分类，卡片上直接给出价格、是否开源、API、中文支持等对比字段。"
+          },
+          {
+            "label": "测试与学习",
+            "text": "接口 / 性能 / 安全 / 用例管理 / 移动端 / AI 测试工具，加上社区、课程平台、官方文档与资讯知识库；工具和资源分开做对比。"
+          },
+          {
+            "label": "Prompt / Skill / MCP / OpenClaw",
+            "text": "提示词模板、可搜索的 Skill 索引、MCP 服务与调试工具、OpenClaw 生态资源，各自按分类独立浏览。"
+          },
+          {
+            "label": "前线快报",
+            "text": "按信源聚合的 AI 快讯，可筛信源和时间窗，用来补上「今天又出了什么」。"
+          },
+          {
+            "label": "方案中心",
+            "text": "12 套场景配方、按权重打分的选型决策器，以及把工具、配方和决策记录收进去的个人工作台。"
+          }
         ],
-        "footer": "可通过公众号与CSDN继续获取更新。"
+        "footer": "所有栏目都支持关键词搜索和分类筛选，切栏目时搜索词会保留。"
+      },
+      {
+        "id": "submit",
+        "label": "收录与反馈",
+        "title": "工具收录与内容反馈",
+        "intro": "这是一份持续维护的清单，条目不是越多越好，尽量只留真正能用、能查到出处的。",
+        "bullets": [
+          {
+            "label": "怎么提交",
+            "text": "在 GitHub 仓库开一个 Issue，按「数据反馈」模板填上名称、网址、简介和建议分类即可；卡片上也有预填好的纠错入口。"
+          },
+          {
+            "label": "收录标准",
+            "text": "优先官方文档、权威社区和能实际跑起来的项目；套壳站、镜像站、长期打不开的链接不收。"
+          },
+          {
+            "label": "发现问题",
+            "text": "描述写错、分类放偏、图标缺失、链接失效，都可以直接提 Issue，比在别处留言更容易被跟进。"
+          },
+          {
+            "label": "数据维护",
+            "text": "所有条目只写在 data.json 里，静态版自动生成；每周巡检链接状态，坏链和证书问题会单独记录复查。"
+          }
+        ],
+        "footer": "收录不收费，也没有付费排序；排得靠前只是因为更常用。"
+      },
+      {
+        "id": "contact",
+        "label": "联系我们",
+        "title": "联系我们",
+        "intro": "谢谢你翻到这一页。这个站会跟着工具和测试实践一起慢慢长，欢迎一起把它磨得更好用。",
+        "bullets": [
+          {
+            "label": "问题与建议",
+            "text": "排版不好用、想加栏目、发现数据错漏，都欢迎到 GitHub Issues 聊。"
+          },
+          {
+            "label": "工具收录",
+            "text": "同样走 Issues，附上官网和一句用途说明就够，不用写长篇介绍。"
+          },
+          {
+            "label": "内容更新",
+            "text": "测试与 AI 实践相关的整理会同步发在 CSDN 和公众号，站点这边保持精简。"
+          }
+        ],
+        "footer": "仓库：github.com/LUCAS-LYX025/aitool-remix"
       }
     ]
   },
@@ -22273,7 +22583,7 @@ window.APP_DATA = {
     }
   ],
   "toolset": {
-    "tab": "测试工程师常用工具集",
+    "tab": "软件测试",
     "title": "QA Toolkit · 测试工程师常用工具集",
     "subtitle": "17 个测试工具，装进一个应用",
     "description": "同作者的姊妹项目：把造数、写用例、接口自动化、性能压测、安全基线、日志分析等日常测试活儿，收进一个可本地运行、也能部署到云端的 Streamlit 应用。左侧选工具、右侧干活，结果统一导出 CSV / Excel / JSON / HTML；界面自带简中 / 繁中 / English / 한국어 四种语言，首访自动定位。更完整的操作手册、部署指南与更新记录都在项目仓库里。",
@@ -22309,14 +22619,422 @@ window.APP_DATA = {
       "items": "openClaw",
       "categories": "openClawCategories"
     },
-    "软件测试工具": {
+    "软件测试": {
       "items": "testTools",
-      "categories": "testCategories"
-    },
-    "软件测试学习网站": {
-      "items": "learningSites",
-      "categories": "learningSitesCategories"
+      "categories": "testCategories",
+      "extra": [
+        {
+          "items": "learningSites",
+          "categories": "learningSitesCategories"
+        }
+      ]
     }
+  },
+  "categorySubs": {
+    "AI图像": [
+      {
+        "label": "背景移除",
+        "keywords": [
+          "抠图",
+          "背景",
+          "去背"
+        ]
+      },
+      {
+        "label": "放大修复",
+        "keywords": [
+          "放大",
+          "超分",
+          "修复",
+          "老照片",
+          "清晰",
+          "增强"
+        ]
+      },
+      {
+        "label": "设计素材",
+        "keywords": [
+          "海报",
+          "模板",
+          "电商",
+          "商品图",
+          "主图",
+          "logo",
+          "设计"
+        ]
+      }
+    ],
+    "AI办公": [
+      {
+        "label": "文档处理",
+        "keywords": [
+          "文档",
+          "pdf",
+          "word",
+          "表格",
+          "excel",
+          "合同",
+          "简历",
+          "ppt"
+        ]
+      },
+      {
+        "label": "会议记录",
+        "keywords": [
+          "会议",
+          "转录",
+          "纪要",
+          "录音",
+          "听写"
+        ]
+      },
+      {
+        "label": "思维导图",
+        "keywords": [
+          "导图",
+          "脑图",
+          "mind"
+        ]
+      },
+      {
+        "label": "客户服务",
+        "keywords": [
+          "客服",
+          "客户",
+          "销售",
+          "crm",
+          "工单",
+          "支持",
+          "营销"
+        ]
+      },
+      {
+        "label": "团队协作",
+        "keywords": [
+          "协作",
+          "流程",
+          "审批",
+          "项目管理",
+          "看板",
+          "任务",
+          "知识库"
+        ]
+      }
+    ],
+    "AI影音编辑": [
+      {
+        "label": "视频生成",
+        "keywords": [
+          "视频生成",
+          "文生视频",
+          "图生视频",
+          "video",
+          "生成视频",
+          "数字人"
+        ]
+      },
+      {
+        "label": "音频处理",
+        "keywords": [
+          "音频",
+          "语音",
+          "配音",
+          "音乐",
+          "降噪",
+          "音色",
+          "变声"
+        ]
+      },
+      {
+        "label": "转录字幕",
+        "keywords": [
+          "转录",
+          "字幕",
+          "转文字",
+          "听写",
+          "翻译",
+          "歌词"
+        ]
+      },
+      {
+        "label": "剪辑后期",
+        "keywords": [
+          "剪辑",
+          "后期",
+          "特效",
+          "混剪",
+          "合成"
+        ]
+      }
+    ],
+    "AI编程": [
+      {
+        "label": "代码补全",
+        "keywords": [
+          "补全",
+          "autocomplete",
+          "copilot",
+          "代码生成",
+          "续写"
+        ]
+      },
+      {
+        "label": "AI 编辑器",
+        "keywords": [
+          "ide",
+          "编辑器",
+          "editor"
+        ]
+      },
+      {
+        "label": "代码审查",
+        "keywords": [
+          "审查",
+          "review",
+          "重构",
+          "质量",
+          "测试",
+          "调试",
+          "bug"
+        ]
+      },
+      {
+        "label": "应用生成",
+        "keywords": [
+          "应用生成",
+          "建站",
+          "页面",
+          "ui",
+          "前端",
+          "无代码",
+          "low-code",
+          "原型",
+          "组件"
+        ]
+      }
+    ],
+    "AI写作": [
+      {
+        "label": "通用写作",
+        "keywords": [
+          "文案",
+          "原创",
+          "文章",
+          "稿件",
+          "生成器",
+          "写作工具",
+          "内容创作"
+        ]
+      },
+      {
+        "label": "小说剧本",
+        "keywords": [
+          "小说",
+          "故事",
+          "剧本",
+          "网文",
+          "续写"
+        ]
+      },
+      {
+        "label": "论文科研",
+        "keywords": [
+          "论文",
+          "降重",
+          "文献",
+          "科研",
+          "学术",
+          "摘要"
+        ]
+      }
+    ],
+    "设计工具": [
+      {
+        "label": "UI 设计",
+        "keywords": [
+          "ui",
+          "界面",
+          "原型",
+          "figma",
+          "组件",
+          "交互"
+        ]
+      },
+      {
+        "label": "白板协作",
+        "keywords": [
+          "白板",
+          "协作",
+          "流程图",
+          "思维",
+          "excalidraw"
+        ]
+      },
+      {
+        "label": "绘画插画",
+        "keywords": [
+          "绘画",
+          "插画",
+          "二次元",
+          "绘图",
+          "涂鸦",
+          "风格"
+        ]
+      }
+    ],
+    "AI工具": [
+      {
+        "label": "多模态",
+        "keywords": [
+          "多模态",
+          "图像",
+          "视频",
+          "语音",
+          "文件"
+        ]
+      },
+      {
+        "label": "长文本",
+        "keywords": [
+          "长文",
+          "上下文",
+          "文档分析",
+          "100k"
+        ]
+      },
+      {
+        "label": "国产模型",
+        "keywords": [
+          "国产",
+          "中文",
+          "百度",
+          "阿里",
+          "字节",
+          "腾讯",
+          "讯飞",
+          "豆包",
+          "千问",
+          "月之暗面"
+        ]
+      }
+    ],
+    "效率工具": [
+      {
+        "label": "PPT 演示",
+        "keywords": [
+          "ppt",
+          "演示",
+          "幻灯片",
+          "slides",
+          "汇报"
+        ]
+      },
+      {
+        "label": "笔记知识",
+        "keywords": [
+          "笔记",
+          "知识库",
+          "记录",
+          "notion",
+          "文档",
+          "摘要"
+        ]
+      },
+      {
+        "label": "搜索问答",
+        "keywords": [
+          "搜索",
+          "检索",
+          "问答",
+          "查找",
+          "联网"
+        ]
+      },
+      {
+        "label": "流程自动化",
+        "keywords": [
+          "自动化",
+          "流程",
+          "批量",
+          "脚本",
+          "连接",
+          "集成"
+        ]
+      }
+    ],
+    "AI视频": [
+      {
+        "label": "数字人",
+        "keywords": [
+          "数字人",
+          "虚拟形象",
+          "口播",
+          "主播",
+          "克隆"
+        ]
+      },
+      {
+        "label": "视频编辑",
+        "keywords": [
+          "编辑",
+          "剪辑",
+          "后期",
+          "特效",
+          "风格迁移"
+        ]
+      }
+    ],
+    "智能体": [
+      {
+        "label": "智能体平台",
+        "keywords": [
+          "智能体",
+          "agent"
+        ]
+      },
+      {
+        "label": "工作流自动化",
+        "keywords": [
+          "工作流",
+          "自动化",
+          "流程",
+          "连接",
+          "zapier"
+        ]
+      },
+      {
+        "label": "开发框架",
+        "keywords": [
+          "框架",
+          "sdk",
+          "开源",
+          "langchain",
+          "api"
+        ]
+      }
+    ],
+    "AI语音": [
+      {
+        "label": "语音识别",
+        "keywords": [
+          "识别",
+          "转写",
+          "转录",
+          "字幕",
+          "听写"
+        ]
+      },
+      {
+        "label": "音乐生成",
+        "keywords": [
+          "音乐",
+          "作曲",
+          "旋律",
+          "配乐",
+          "歌曲"
+        ]
+      }
+    ]
   },
   "iconOverrides": {
     "OpenClaw 官方文档": "icons/docs-openclaw-ai.svg",
@@ -22548,6 +23266,7 @@ window.APP_DATA = {
     "antigravity-google": "icons/antigravity-google.png",
     "anythingllm-com": "icons/anythingllm-com.png",
     "apache-org": "icons/apache-org.png",
+    "api-docs-imbawallet-com": "icons/api-docs-imbawallet-com.png",
     "apifox-com": "icons/apifox-com.png",
     "apipost-cn": "icons/apipost-cn.png",
     "app-artflow-ai": "icons/app-artflow-ai.ico",

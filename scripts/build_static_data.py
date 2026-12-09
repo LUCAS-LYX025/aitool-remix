@@ -35,18 +35,38 @@ STATIC_TABS = [
     "Skill",
     "MCP",
     "OpenClaw",
-    "软件测试工具",
-    "软件测试学习网站",
-    "测试工程师常用工具集",
-    "场景配方",
-    "选型决策器",
-    "我的工作台",
-    "公告",
+    "软件测试",
+    "方案中心",
+    "关于我们",
 ]
 
 ITEM_KEYS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
 CATEGORY_KEYS = ["aiCategories", "promptCategories", "skillCategories", "mcpCategories", "testCategories", "openClawCategories", "learningSitesCategories"]
 ICON_SUFFIXES = {".png", ".ico", ".svg", ".jpg", ".jpeg", ".gif", ".webp"}
+
+
+def brotli_compress(raw: bytes) -> bytes | None:
+    """Compress with the optional python module, else fall back to Node's zlib.
+
+    Without the fallback a machine lacking `brotli` silently leaves an old
+    .js.br behind while data.js moves on (#112 follow-up).
+    """
+    if _brotli is not None:
+        return _brotli.compress(raw, quality=11)
+    import subprocess
+
+    script = (
+        "const z=require('zlib'),f=require('fs');"
+        "process.stdout.write(z.brotliCompressSync(f.readFileSync(0),"
+        "{params:{[z.constants.BROTLI_PARAM_QUALITY]:11}}));"
+    )
+    try:
+        proc = subprocess.run(
+            ["node", "-e", script], input=raw, capture_output=True, check=True
+        )
+        return proc.stdout
+    except (OSError, subprocess.CalledProcessError):
+        return None
 
 
 def icon_files() -> dict[str, str]:
@@ -76,11 +96,15 @@ def build_payload() -> dict:
         "siteMeta": data.get("siteMeta", {}),
         "tabs": [t for t in STATIC_TABS if t in data.get("tabs", [])],
         "aiUpcomingEvents": data.get("aiUpcomingEvents", []),
+        # #156: hero 搜索区「分组标签 + 组内搜索目标」和站点数据同源。
+        "searchGroups": data.get("searchGroups", []),
     }
     for key in ITEM_KEYS:
         payload[key] = data.get(key, [])
     for key in CATEGORY_KEYS:
         payload[key] = data.get(key, [])
+    # 键名沿用栏目改名前的 announcement（栏目「公告」→「关于我们」），
+    # 保持 data.json / data.js / ?ann= 深链三处共用同一标识。
     payload["announcement"] = data.get("announcement", {})
     payload["recipes"] = data.get("recipes", [])
     # #128: the toolkit tab is static content, so the static build renders the
@@ -89,6 +113,8 @@ def build_payload() -> dict:
     # #118: single source of truth for tab -> data-key routing. Both the
     # Streamlit section_payload and the static getTabPayload derive from this.
     payload["tabSources"] = data.get("tabSources", {})
+    # #154: 侧栏子分类树需要这份配置
+    payload["categorySubs"] = data.get("categorySubs", {})
     payload["iconOverrides"] = overrides
     payload["iconByStem"] = by_stem
     return payload
@@ -128,8 +154,8 @@ def main() -> int:
             f"{len(payload['iconByStem'])} icon files. "
             f"gzip {len(raw)//1024}KB -> {len(gz_bytes)//1024}KB "
             f"({100 - len(gz_bytes)*100//len(raw)}% smaller).")
-    if _brotli is not None:
-        br_bytes = _brotli.compress(raw, quality=11)
+    br_bytes = brotli_compress(raw)
+    if br_bytes is not None:
         DATA_JS.with_suffix(".js.br").write_bytes(br_bytes)
         line += f" brotli -> {len(br_bytes)//1024}KB."
     print(line)

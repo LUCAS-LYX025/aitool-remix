@@ -13,6 +13,7 @@ from urllib.parse import quote, urlencode, urljoin, urlparse
 from urllib.request import Request, urlopen
 
 import streamlit as st
+from streamlit.components.v1 import html as st_component_html
 
 # Architecture #A-1: pure helpers live in core/pure.py. Re-exported here to
 # keep app.py's public surface and all existing callers unchanged.
@@ -48,12 +49,15 @@ BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data.json"
 ICON_DIR = BASE_DIR / "icons"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
-TEST_TOOLSET_TAB = "测试工程师常用工具集"
+TEST_TOOLSET_TAB = "软件测试"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
 RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
+# #149: 三个功能栏合并成「方案中心」一栏，内部用侧栏在 配方 / 选型 / 工作台 之间切换。
+WORKBENCH_TAB = "方案中心"
+WORKBENCH_VIEWS = ("场景配方", "选型决策器", "我的工作台")
 LINK_STATUS_PATH = BASE_DIR / "link-status.json"
 AI_NEWS_FEEDS = [
     {
@@ -535,18 +539,22 @@ def _compare_flag(
 
 
 
-def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
+def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "tool") -> None:
     # The Prompt section holds communities, docs and evaluation platforms, not
     # "tools"; a neutral subject keeps the copy honest in every section (#22).
-    subject = {
-        "AI工具": "工具",
-        "Prompt": "提示词资源",
-        "Skill": "Skill 资源",
-        "MCP": "MCP 资源",
-        "OpenClaw": "OpenClaw 资源",
-        "软件测试工具": "测试工具",
-        "软件测试学习网站": "学习资源",
-    }.get(tab, "工具")
+    # #151: 学习类资源（社区 / 文档 / 课程 / 资讯）关注的是「怎么学」而不是
+    # 「能不能接 API」，所以另走一套维度，和测试工具分开对比。
+    if kind == "learning":
+        subject = "学习资源"
+    else:
+        subject = {
+            "AI工具": "工具",
+            "Prompt": "提示词资源",
+            "Skill": "Skill 资源",
+            "MCP": "MCP 资源",
+            "OpenClaw": "OpenClaw 资源",
+            "软件测试": "测试工具",
+        }.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
     for idx, item in enumerate(filtered_items, start=1):
@@ -559,7 +567,7 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
         label_to_item[label] = item
         option_labels.append(label)
 
-    compare_key = f"compare_selection_{tab}"
+    compare_key = f"compare_selection_{tab}_{kind}"
     existing = st.session_state.get(compare_key, [])
     if not isinstance(existing, list):
         existing = []
@@ -569,7 +577,10 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
         st.session_state[compare_key] = []
 
     with st.expander(f"{subject}对比（Beta）", expanded=False):
-        st.caption(f"勾选 2-3 个{subject}后，按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
+        if kind == "learning":
+            st.caption(f"勾选 2-3 个{subject}后，按类型 / 免费程度 / 中文支持 / 内容形式做横向对比。")
+        else:
+            st.caption(f"勾选 2-3 个{subject}后，按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
         multiselect_kwargs = {
             "label": f"选择待对比{subject}",
             "options": option_labels,
@@ -605,8 +616,12 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
 
         metric_rows: list[tuple[str, dict[str, str]]] = []
         hidden_metrics: list[str] = []
-        strict_metrics = {"价格", "开源", "API", "中文支持"}
-        metrics = ("价格", "开源", "API", "中文支持", "适用场景", "官网")
+        if kind == "learning":
+            strict_metrics = {"免费程度", "中文支持"}
+            metrics = ("类型", "免费程度", "中文支持", "内容形式", "官网")
+        else:
+            strict_metrics = {"价格", "开源", "API", "中文支持"}
+            metrics = ("价格", "开源", "API", "中文支持", "适用场景", "官网")
 
         def _is_unknown(value: str) -> bool:
             text = str(value or "").strip()
@@ -615,7 +630,21 @@ def _render_compare_panel(tab: str, filtered_items: list[dict]) -> None:
         for metric in metrics:
             row: dict[str, str] = {}
             for label, item in chosen:
-                if metric == "价格":
+                if metric == "类型":
+                    row[label] = str(item.get("category") or "待补充")
+                elif metric == "免费程度":
+                    row[label] = _compare_price(item)
+                elif metric == "内容形式":
+                    blob = " ".join([str(item.get("description", ""))] + [str(t) for t in item.get("tags", [])]).lower()
+                    if any(k in blob for k in ("视频", "课程", "教程", "讲座")):
+                        row[label] = "视频 / 课程"
+                    elif any(k in blob for k in ("文档", "手册", "规范", "文档库")):
+                        row[label] = "文档"
+                    elif any(k in blob for k in ("社区", "论坛", "问答", "讨论")):
+                        row[label] = "社区 / 问答"
+                    else:
+                        row[label] = "图文"
+                elif metric == "价格":
                     row[label] = _compare_price(item)
                 elif metric == "开源":
                     row[label] = _compare_flag(
@@ -2462,7 +2491,390 @@ _HEADER_CSS = r"""
             50% { opacity: 0.65; }
         }
 
+        /* #138 — ai-bot.cn 视觉规格对齐：沿用同一套背景素材、配色和卡片尺寸。 */
+        .stApp {
+            background: #f9f9f9;
+        }
+
+        .stApp > header + div::before,
+        [data-testid="stAppViewContainer"]::before {
+            height: 550px;
+            background: url('__HERO_BG_LIGHT__') center top / cover no-repeat;
+        }
+
+        [data-testid="stSidebar"] {
+            background: #f0f2f4;
+            border-right: 1px solid #e4e7ea;
+        }
+
+        .hero-shell {
+            border: 0;
+            border-radius: 0;
+            background: transparent;
+            box-shadow: none;
+            padding: 22px 0 10px;
+            text-align: center;
+        }
+
+        .hero-shell:before {
+            display: none;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            margin-bottom: 10px;
+            padding: 3px 12px;
+            border: 1px solid rgba(0, 0, 0, 0.125);
+            border-radius: 999px;
+            background: #ffffff;
+            color: #6c757d;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+        }
+
+        .hero-logo {
+            display: block;
+            width: 360px;
+            max-width: 100%;
+            height: auto;
+            margin: 0 auto;
+        }
+
+        .hero-shell .main-title {
+            margin: 0;
+            font-size: 0;
+            line-height: 0;
+        }
+
+        .hero-shell .subtitle {
+            text-align: center;
+            color: #6c757d;
+            font-size: 14px;
+            margin: 6px 0 0;
+        }
+
+        /* #138: 静态版 hero 的装饰层——scope 行 / 居中大搜索框 / 搜索引擎 /
+           四色入口 / 收录总量 / promo 横幅 / 热门工具标签。搜索框仍是真实
+           st.text_input（只改外观），所以 :has() 用 placeholder 前缀精确锁定，
+           不会误伤快报/配方/工作台自己的输入框。 */
+        .hero-scope {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2px;
+            margin-top: 10px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .hero-scope .scope-btn {
+            padding: 5px 16px;
+            border: 0;
+            background: transparent;
+            color: #6c757d;
+            font: inherit;
+            text-decoration: none;
+            cursor: pointer;
+            border-radius: 6px;
+        }
+        .hero-scope .scope-btn:hover { color: #212529; }
+        .hero-scope .scope-btn.active {
+            color: #212529;
+            font-weight: 600;
+            box-shadow: inset 0 -2px 0 #5961f9;
+        }
+
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) {
+            max-width: 800px;
+            margin: 8px auto 0;
+        }
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) [data-testid="stWidgetLabel"] {
+            display: none;
+        }
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) [data-testid="stTextInputRootElement"] {
+            background: rgba(0, 0, 0, 0.2);
+            border: 0;
+            border-radius: 50px;
+        }
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input {
+            height: 50px;
+            border: 0;
+            border-radius: 50px;
+            background: transparent;
+            color: #ffffff;
+            font-size: 16px;
+            padding: 0 20px;
+            box-shadow: none;
+        }
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input::placeholder {
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .search-engines {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 6px;
+            font-size: 14px;
+            color: #6c757d;
+        }
+        .search-engines .engine-btn {
+            border: 0;
+            background: transparent;
+            color: #6c757d;
+            font: inherit;
+            cursor: pointer;
+            padding: 2px 4px;
+            border-radius: 6px;
+        }
+        .search-engines .engine-btn:hover { color: #212529; }
+        .search-engines .engine-btn.active { color: #212529; font-weight: 600; box-shadow: inset 0 -2px 0 #5961f9; }
+        .search-engines .engine-group {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+        .search-engines .engine-group:not(.active) { display: none; }
+
+        .feature-strip {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 8px;
+            max-width: 800px;
+            margin: 14px auto 0;
+            padding: 8px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.75);
+            box-shadow: 0 0 20px -5px rgba(158, 158, 158, 0.2);
+        }
+        .feature-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            min-height: 62px;
+            border: 0;
+            border-radius: 6px;
+            font-size: 20px;
+            font-weight: 700;
+            color: #282a2d;
+            text-decoration: none;
+        }
+        .feature-mark { font-size: 22px; line-height: 1; }
+        .feature-tile.blue { background: linear-gradient(120deg, #dbeafe, #cfe4ff); }
+        .feature-tile.green { background: linear-gradient(120deg, #dcf3e2, #d4ecd9); }
+        .feature-tile.pink { background: linear-gradient(120deg, #f7e0f3, #f3d9eb); }
+        .feature-tile.cyan { background: linear-gradient(120deg, #d8f0f5, #d3e8ee); }
+
+        .hero-total {
+            text-align: center;
+            color: #6c757d;
+            font-size: 12px;
+            margin: 12px 0 0;
+        }
+        .promo-banners {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+            max-width: 800px;
+            margin: 12px auto 0;
+        }
+        .promo-banners span {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 46px;
+            border-radius: 6px;
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 700;
+        }
+        .promo-a { background: linear-gradient(100deg, #1b1e3a, #5961f9); }
+        .promo-b { background: linear-gradient(100deg, #164e63, #0ea5b7); }
+
+        .section-label { display: flex; align-items: center; margin: 6px 0 12px; }
+        .hot-pill {
+            display: inline-flex;
+            align-items: center;
+            min-height: 28px;
+            padding: 0 14px;
+            border-radius: 999px;
+            background: #5961f9;
+            color: #ffffff;
+            font-size: 14px;
+        }
+
+        /* 对比面板是 Streamlit 独有功能（静态版没有），折叠态压薄，
+           避免它在热门标签和卡片之间撑出一块显眼的空白。 */
+        [data-testid="stExpander"] details {
+            border: 0 !important;
+            border-radius: 4px !important;
+            background: rgba(255, 255, 255, 0.6) !important;
+            box-shadow: none !important;
+        }
+        [data-testid="stExpander"] summary {
+            min-height: 32px !important;
+            padding: 4px 10px !important;
+            font-size: 13px !important;
+        }
+
+        .card-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 30px;
+            row-gap: 0;
+        }
+
+        .card-cell {
+            margin-bottom: 24px;
+            z-index: auto;
+        }
+
+        .card-wrap {
+            position: relative;
+            height: 70px;
+            padding: 15px;
+            display: flex;
+            align-items: center;
+            border: 0;
+            border-radius: 4px;
+            background: #ffffff;
+            box-shadow: 0 0 20px -5px rgba(158, 158, 158, 0.2);
+        }
+
+        .card-link:hover .card-wrap {
+            transform: none;
+            border-color: transparent;
+            box-shadow: 0 0 20px -2px rgba(89, 97, 249, 0.28);
+        }
+
+        .card-top {
+            flex: 1;
+            min-width: 0;
+            margin: 0;
+            align-items: flex-start;
+        }
+
+        .card-left {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            width: 100%;
+            min-width: 0;
+        }
+
+        .card-icon,
+        .card-icon-fallback {
+            width: 40px;
+            height: 40px;
+            flex: 0 0 40px;
+            padding: 0;
+            border: 0;
+            border-radius: 50%;
+            background: rgba(128, 128, 128, 0.1);
+            color: #5961f9;
+        }
+
+        .card-title {
+            font-size: 14px;
+            line-height: 17px;
+            font-weight: 700;
+            color: #282a2d;
+            margin: 0;
+        }
+
+        .card-meta {
+            display: none;
+        }
+
+        .card-desc {
+            position: absolute;
+            left: 69px;
+            right: 15px;
+            top: 36px;
+            margin: 0;
+            font-size: 12px;
+            line-height: 18px;
+            color: #6c757d;
+            display: block;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .card-category {
+            border-color: transparent;
+            border-radius: 999px;
+            background: #5961f9;
+            color: #ffffff;
+        }
+
+        @media (min-width: 992px) {
+            .card-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1200px) {
+            .card-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+
+        @media (min-width: 1440px) {
+            .card-grid {
+                grid-template-columns: repeat(6, minmax(0, 1fr));
+            }
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .stApp > header + div::before,
+            [data-testid="stAppViewContainer"]::before {
+                background-image: url('__HERO_BG_DARK__');
+            }
+
+            .stApp {
+                background: #2c2e2f;
+            }
+
+            [data-testid="stSidebar"] {
+                background: #1f2122;
+                border-right-color: #3a3d3f;
+            }
+
+            .hero-badge {
+                background: #343739;
+                border-color: rgba(255, 255, 255, 0.12);
+                color: #aeb4ba;
+            }
+
+            .hero-scope { color: #aeb4ba; }
+            .hero-scope .scope-btn { color: #aeb4ba; }
+            .hero-scope .scope-btn:hover { color: #e9eaec; }
+            .hero-scope .scope-btn.active { color: #e9eaec; box-shadow: inset 0 -2px 0 #8b91ff; }
+            .search-engines { color: #aeb4ba; }
+            .search-engines .engine-btn { color: #aeb4ba; }
+            .search-engines .engine-btn:hover { color: #e9eaec; }
+            .search-engines .engine-btn.active { color: #e9eaec; }
+            .feature-strip { background: rgba(44, 46, 47, 0.8); }
+            .feature-tile { color: #1c1e1f; }
+
+            .card-wrap {
+                background: #343739;
+            }
+
+            .card-title,
+            .card-desc {
+                color: #e9eaec;
+            }
+        }
+
         @media (max-width: 768px) {
+            .feature-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .feature-tile { min-height: 48px; font-size: 16px; }
+            .promo-banners { grid-template-columns: 1fr; }
+
             .card-desc {
                 min-height: auto;
             }
@@ -2487,20 +2899,1111 @@ _HEADER_CSS = r"""
                 text-align: left;
             }
         }
+
+        /* 栏目单选按钮改成 ai-bot.cn 的「左侧栏 + 右侧顶栏」文字导航。 */
+        header[data-testid="stHeader"] {
+            display: none !important;
+        }
+
+        [data-testid="stSidebar"] {
+            width: 220px !important;
+            min-width: 220px !important;
+        }
+
+        [data-testid="stAppViewContainer"] .block-container {
+            max-width: none !important;
+            padding: 74px 15px 40px !important;
+        }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] {
+            position: fixed;
+            top: 0;
+            left: 220px;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            flex-wrap: nowrap;
+            align-items: center;
+            gap: 0;
+            width: auto;
+            height: 74px;
+            padding: 0 16px !important;
+            overflow-x: auto;
+            background: transparent;
+            border-bottom: 0;
+        }
+
+        /* 汉堡改成真实按钮：点击可把侧栏收成图标 rail。 */
+        [data-testid="stRadioGroup"][aria-label="栏目"]::before {
+            display: none;
+        }
+
+        .sidebar-toggle {
+            display: inline-grid;
+            place-items: center;
+            width: 40px;
+            height: 56px;
+            flex: 0 0 40px;
+            margin-left: -16px;
+            padding: 0;
+            border: 0;
+            background: transparent;
+            cursor: pointer;
+            color: #6c757d;
+        }
+        .sidebar-toggle:hover { color: #5961f9; }
+        .sidebar-toggle-bars,
+        .sidebar-toggle-bars::before,
+        .sidebar-toggle-bars::after {
+            display: block;
+            width: 18px;
+            height: 2px;
+            background: currentColor;
+            border-radius: 1px;
+        }
+        .sidebar-toggle-bars { position: relative; }
+        .sidebar-toggle-bars::before,
+        .sidebar-toggle-bars::after {
+            content: '';
+            position: absolute;
+            left: 0;
+        }
+        .sidebar-toggle-bars::before { top: -6px; }
+        .sidebar-toggle-bars::after { top: 6px; }
+
+        [data-results-anchor] { scroll-margin-top: 84px; }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] > div {
+            margin: 0 !important;
+            padding: 0 !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+        }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] label {
+            display: flex;
+            align-items: center;
+            min-height: 74px !important;
+            padding: 0 9px !important;
+            border: 0 !important;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            color: #6c757d !important;
+            font-size: 14px !important;
+            white-space: nowrap;
+        }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] [data-selected="true"] label {
+            color: #5961f9 !important;
+            font-weight: 600;
+            box-shadow: inset 0 -2px 0 #5961f9 !important;
+        }
+
+        /* 分类快选：目标站是浅灰描边胶囊 + 紫色当前项。 */
+        [role="radiogroup"][aria-label$="子标签"] {
+            flex-wrap: wrap !important;
+            gap: 8px 6px !important;
+            border-bottom: 0 !important;
+        }
+
+        [role="radiogroup"][aria-label$="子标签"] [role="radio"] {
+            display: inline-flex !important;
+            flex: 0 0 auto !important;
+            min-height: 36px !important;
+            padding: 0 14px !important;
+            border: 1px solid rgba(0, 0, 0, 0.125) !important;
+            border-radius: 999px !important;
+            background: #ffffff !important;
+            color: #6c757d !important;
+            font-size: 13px !important;
+            box-shadow: none !important;
+        }
+
+        [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"] {
+            border-color: transparent !important;
+            background: #5961f9 !important;
+            color: #ffffff !important;
+            font-weight: 600;
+            box-shadow: none !important;
+        }
+
+        [role="radiogroup"][aria-label$="子标签"] [role="radio"] p {
+            color: inherit !important;
+            margin: 0;
+        }
+
+        /* 左侧分类菜单：纵向、贴边、无描边，和 ai-bot.cn 的侧栏一致。 */
+        [data-testid="stSidebar"]::before {
+            content: '';
+            display: block;
+            height: 74px;
+            background: #ffffff url('__SIDE_LOGO__') 16px center / 156px auto no-repeat;
+            border-bottom: 1px solid #e4e7ea;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 0 !important;
+            padding: 8px 0 !important;
+            overflow: visible !important;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"],
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] {
+            position: relative;
+            display: flex !important;
+            flex: 0 0 auto !important;
+            align-items: center !important;
+            justify-content: flex-start !important;
+            width: 204px !important;
+            margin: 1.5px 8px !important;
+            padding: 10px 14px !important;
+            border: 0 !important;
+            border-radius: 9px !important;
+            background: transparent !important;
+            color: #515c6b !important;
+            font-size: 14px !important;
+            font-weight: 500 !important;
+            gap: 14px !important;
+            box-shadow: none !important;
+        }
+
+        /* Streamlit renders an empty built-in radio dot; replace it with our
+           own masked line icon (artwork injected from assets/sidebar-icons.css). */
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] > div > div:first-child {
+            display: none !important;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::before {
+            content: '';
+            display: block;
+            width: 20px;
+            height: 20px;
+            flex: 0 0 20px;
+            background: #71808f;
+            -webkit-mask: var(--side-icon, none) center / contain no-repeat;
+            mask: var(--side-icon, none) center / contain no-repeat;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"],
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"] {
+            background: #e8eaee !important;
+            color: #515c6b !important;
+            font-weight: 600 !important;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::before {
+            background: #5961f9;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::after {
+            content: '›';
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9aa1a9;
+            font-size: 18px;
+            font-weight: 400;
+        }
+
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] p {
+            color: inherit !important;
+        }
+
+        [data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
+            display: none !important;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            [data-testid="stSidebar"]::before {
+                background-image: url('__SIDE_LOGO_DARK__');
+            }
+        }
+
+        /* 侧栏收起：只留图标 rail，宽度与静态版一致（80px）。 */
+        html.sidebar-collapsed [data-testid="stSidebar"] {
+            width: 80px !important;
+            min-width: 80px !important;
+        }
+        html.sidebar-collapsed [data-testid="stRadioGroup"][aria-label="栏目"] {
+            left: 80px !important;
+        }
+        html.sidebar-collapsed [data-testid="stSidebar"]::before {
+            background: #ffffff url('__SIDE_MARK__') center center / 44px auto no-repeat;
+        }
+        /* #146 收起态对齐：容器左右内边距清零 + 条目 auto 居中，
+           否则 56px 的条目会从 x=32 开始，超出 80px 的 rail 显得歪。
+           选中项自带的 › 箭头也要藏掉，它会挤压图标导致偏心。 */
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+            align-items: center !important;
+        }
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] {
+            width: 44px !important;
+            min-height: 44px !important;
+            margin: 6px auto !important;
+            padding: 0 !important;
+            justify-content: center !important;
+            gap: 0 !important;
+        }
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::after {
+            display: none !important;
+        }
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] p {
+            display: none !important;
+        }
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::before {
+            width: 26px;
+            height: 26px;
+            flex: 0 0 26px;
+        }
+        html.sidebar-collapsed [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] {
+            display: none !important;
+        }
+
+        /* #144 窄屏（Streamlit 在 <=768 会把侧栏整个挪到屏幕外）：这里接管成
+           可控抽屉——默认隐藏在左侧，点顶栏汉堡按钮拉开，带半透明遮罩。
+           静态版窄屏有 chips 兜底，Streamlit 没有，所以必须给一个能打开的入口。 */
+        .aitool-sidebar-backdrop { display: none; }
+        @media (max-width: 767px) {
+            [data-testid="stSidebar"] {
+                position: fixed !important;
+                top: 0 !important;
+                left: 0 !important;
+                height: 100vh !important;
+                height: 100dvh !important;
+                width: 264px !important;
+                min-width: 264px !important;
+                transform: translateX(-100%) !important;
+                transition: transform .24s ease !important;
+                z-index: 1000003 !important;
+                box-shadow: 0 16px 44px rgba(15, 20, 32, .2);
+            }
+            html.sidebar-drawer-open [data-testid="stSidebar"] {
+                transform: translateX(0) !important;
+            }
+            .aitool-sidebar-backdrop {
+                position: fixed;
+                inset: 0;
+                background: rgba(16, 20, 30, .36);
+                z-index: 1000002;
+            }
+            html.sidebar-drawer-open .aitool-sidebar-backdrop {
+                display: block;
+            }
+            /* 窄屏不玩 80px 图标 rail，抽屉就是要看完整分类 */
+            html.sidebar-collapsed [data-testid="stSidebar"] {
+                width: 264px !important;
+                min-width: 264px !important;
+            }
+            html.sidebar-collapsed [data-testid="stRadioGroup"][aria-label="栏目"] {
+                left: 0 !important;
+            }
+            html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] p {
+                display: block !important;
+            }
+        }
+        __SIDE_ICONS_CSS__
+        /* issue #141: curated sections (hot / latest / category), static parity */
+        .tool-section { margin: 4px 0 22px; }
+        .section-head { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
+        .section-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 14px; border-radius: 999px; background: var(--color-primary, #5961f9); color: #fff; font-size: 14px; font-weight: 600; }
+        .section-pill--clock { background: linear-gradient(100deg, #7c4ddb, #ee9ae5); }
+        .section-count { font-size: 12px; color: var(--text-muted, #6c757d); }
+        .section-grid { margin-bottom: 8px; }
+
+        /* #145 分类板块：图标 + 名称 + 子分类胶囊（参考站版式） */
+        .tool-section--cat { margin: 2px 0 18px; scroll-margin-top: 10px; }
+        .tool-section--cat .section-head { gap: 8px; margin: 12px 0 10px; }
+        .section-icon {
+            width: 17px; height: 17px; flex: 0 0 17px; display: inline-block;
+            background: var(--color-primary, #5961f9);
+            -webkit-mask: var(--side-icon, none) center / contain no-repeat;
+            mask: var(--side-icon, none) center / contain no-repeat;
+        }
+        .section-title { font-size: 15px; font-weight: 700; color: var(--color-text, #212529); }
+        /* #146 参考站版式：胶囊条整体一个浅灰圆角容器，内部 chip 无底色，
+           选中项才变主色；右侧「查看更多」和胶囊条同一行。 */
+        .section-bar { display: flex; align-items: center; gap: 10px; margin: 0 0 10px; }
+        .section-bar-spacer { flex: 1 1 auto; }
+        .section-chips {
+            display: flex; align-items: center; gap: 2px; padding: 4px;
+            border-radius: 999px; background: #f1f3f5;
+            overflow-x: auto; max-width: 100%; scrollbar-width: none;
+        }
+        .section-chips::-webkit-scrollbar { display: none; }
+        .section-chip {
+            display: inline-flex; align-items: center; height: 24px; padding: 0 12px;
+            border-radius: 999px; background: transparent; color: #6b7280;
+            font-size: 12px; text-decoration: none; white-space: nowrap;
+        }
+        .section-chip:hover { background: #e3e6ea; color: #212529; }
+        .section-chip.active { background: var(--color-primary, #5961f9); color: #fff; font-weight: 600; }
+        .section-more {
+            font-size: 12px; color: #6b7280; text-decoration: none; white-space: nowrap;
+        }
+        .section-more:hover { color: var(--color-primary, #5961f9); }
+
+        /* #145 紧凑卡片网格：6 列、细线分隔，像参考站的表格状密排 */
+        .mini-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+            border-top: 1px solid var(--line, #e9ecef);
+            border-left: 1px solid var(--line, #e9ecef);
+            border-radius: 10px; overflow: hidden;
+        }
+        .mini-card {
+            position: relative; display: flex; align-items: center; gap: 9px;
+            padding: 11px 10px; min-width: 0; text-decoration: none; background: #fff;
+            border-right: 1px solid var(--line, #e9ecef); border-bottom: 1px solid var(--line, #e9ecef);
+            transition: background .15s ease;
+        }
+        /* 「查看更多」做成参考站那种文字入口（位置由 st.container 右对齐） */
+        [data-testid="stElementContainer"]:has(> [data-testid="stButton"]) [data-testid="stButton"] button {
+            border: 0; background: transparent; padding: 2px 4px; min-height: 0;
+            color: var(--color-primary, #5961f9); font-size: 13px; font-weight: 600;
+        }
+        [data-testid="stElementContainer"]:has(> [data-testid="stButton"]) [data-testid="stButton"] button:hover {
+            background: transparent; color: #3b45e0; text-decoration: underline;
+        }
+        .mini-card:hover { background: #f8f9fb; }
+        .mini-hit { position: absolute; inset: 0; z-index: 1; }
+        .mini-fix {
+            position: absolute; right: 6px; top: 5px; z-index: 2; opacity: 0;
+            padding: 1px 5px; border-radius: 6px; background: rgba(255,255,255,.94);
+            color: var(--text-muted, #868e96); font-size: 10px; text-decoration: none;
+            transition: opacity .15s ease;
+        }
+        .mini-card:hover .mini-fix, .mini-fix:focus-visible { opacity: 1; color: var(--color-primary, #5961f9); }
+        .mini-icon { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 7px; object-fit: contain; background: #fff; }
+        .mini-initial {
+            position: absolute; left: 10px; top: 11px; width: 26px; height: 26px; border-radius: 7px;
+            display: none; place-items: center; background: #eef0f4; color: #495057;
+            font-size: 12px; font-weight: 700;
+        }
+        .mini-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+        .mini-name {
+            font-size: 13px; font-weight: 600; color: var(--color-text, #212529);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .mini-desc {
+            font-size: 11px; line-height: 1.35; color: var(--text-muted, #868e96);
+            overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        .mini-warn {
+            position: absolute; right: 6px; top: 6px; width: 6px; height: 6px; border-radius: 50%;
+            background: #e8590c;
+        }
+        /* #152 非首页的搜索框铺满内容区，不再学 hero 居中窄条 */
+        html:not(.is-home) [data-testid="stSidebar"] ~ div [data-testid="stTextInput"] { max-width: 100% !important; }
+
+        /* #153 封面卡：浅色渐变带 + 图标 + 说明 + 右上角徽章 */
+        .page-cover {
+            position: relative; display: flex; align-items: center; justify-content: space-between;
+            gap: 16px; margin: 6px 0 14px; padding: 16px 20px;
+            border-radius: 14px;
+            background: linear-gradient(100deg, #eef1ff 0%, #f6f1ff 55%, #fdf1fa 100%);
+            border: 1px solid #e8eaf6;
+        }
+        .cover-left { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .cover-icon {
+            width: 34px; height: 34px; flex: 0 0 34px; background: var(--color-primary, #5961f9);
+            -webkit-mask: var(--side-icon, none) center / contain no-repeat;
+            mask: var(--side-icon, none) center / contain no-repeat;
+        }
+        .cover-title { font-size: 20px; font-weight: 800; color: #1f2a44; letter-spacing: -.3px; }
+        .cover-desc { margin: 3px 0 0; font-size: 13px; color: #5c6478; }
+        .cover-badge {
+            flex: 0 0 auto; padding: 5px 12px; border-radius: 999px;
+            background: rgba(255, 255, 255, .8); border: 1px solid #e3e6f3;
+            font-size: 12px; color: #4b5563; white-space: nowrap;
+        }
+
+        /* #152 非 AI工具 栏的紧凑页头 */
+        .page-head { padding: 18px 4px 10px; }
+        .page-head-row { display: flex; align-items: center; gap: 10px; }
+        .page-head-icon {
+            width: 22px; height: 22px; flex: 0 0 22px; background: var(--color-primary, #5961f9);
+            -webkit-mask: var(--side-icon, none) center / contain no-repeat;
+            mask: var(--side-icon, none) center / contain no-repeat;
+        }
+        .page-head-title { font-size: 22px; font-weight: 800; letter-spacing: -.4px; color: var(--color-text, #212529); }
+        .page-head-count { font-size: 12px; color: var(--text-muted, #868e96); }
+        .page-head-desc { margin: 6px 0 0 32px; font-size: 13px; color: var(--text-muted, #868e96); }
+
+        /* #146 「查看更多」统一成文字入口（原来的描边胶囊已经不用了） */
+        .section-more { display: inline-block; margin: 0; padding: 0; border: 0; background: transparent; color: #6b7280; font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+        .section-more:hover { background: transparent; color: var(--color-primary, #5961f9); }
+        /* Streamlit 端的切换按钮是原生 st.button，居中 placement 与静态端一致 */
+        .tool-section + [data-testid="stButton"], .card-grid + [data-testid="stButton"] { display: flex; justify-content: center; margin: 6px auto 18px; }
+        .tool-section + [data-testid="stButton"] button, .card-grid + [data-testid="stButton"] button { border-radius: 999px !important; border: 1px solid var(--color-primary, #5961f9) !important; background: transparent !important; color: var(--color-primary, #5961f9) !important; font-size: 13px; }
+
+        /* #158 交互细节：选中目标上方一个向下的小三角、分组下方短横条、
+           搜索框右端圆形放大镜。放在样式块末尾，覆盖上面的浅色/深色下划线。 */
+        .hero-scope .scope-btn { position: relative; }
+        .hero-scope .scope-btn.active { box-shadow: none !important; }
+        .hero-scope .scope-btn.active::after {
+            content: '';
+            position: absolute;
+            left: 50%; bottom: 1px;
+            transform: translateX(-50%);
+            width: 18px; height: 3px;
+            border-radius: 3px;
+            background: var(--color-primary, #5961f9);
+        }
+        .search-engines { margin-top: 16px; }
+        .search-engines .engine-btn { position: relative; }
+        .search-engines .engine-btn.active { box-shadow: none !important; }
+        .search-engines .engine-btn.active::before {
+            content: '';
+            position: absolute;
+            top: -11px; left: 50%;
+            transform: translateX(-50%);
+            width: 0; height: 0;
+            border-left: 6px solid transparent;
+            border-right: 6px solid transparent;
+            border-top: 7px solid var(--color-primary, #5961f9);
+        }
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) { position: relative; }
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input { padding-right: 58px !important; }
+        .st-search-submit {
+            position: absolute;
+            right: 9px; top: 50%;
+            transform: translateY(-50%);
+            width: 40px; height: 40px;
+            border: 0; border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            color: #4b5563;
+            cursor: pointer;
+            display: grid; place-items: center;
+            z-index: 5;
+        }
+        .st-search-submit::before {
+            content: '';
+            width: 15px; height: 15px;
+            border: 2px solid currentColor;
+            border-radius: 50%;
+            box-sizing: border-box;
+        }
+        .st-search-submit::after {
+            content: '';
+            position: absolute;
+            width: 7px; height: 2px;
+            background: currentColor;
+            border-radius: 2px;
+            transform: rotate(45deg);
+            margin: 12px 0 0 12px;
+        }
+        .st-search-submit:hover { filter: brightness(0.94); }
+        .st-search-submit:focus-visible { outline: 2px solid #5961f9; outline-offset: 2px; }
+
+        /* #157 侧栏分类树：分类项左图标（已有 ::before mask）+ 右侧 caret，
+           展开的子项在圆角容器里缩进。Streamlit 的分类项是 stRadioOption。 */
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] { position: relative !important; }
+        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"].has-subs { padding-right: 34px !important; }
+        [data-testid="stSidebar"] [data-selected="true"]::after { display: none !important; }
+        .side-caret {
+            position: absolute;
+            right: 10px; top: 50%;
+            transform: translateY(-50%);
+            width: 26px; height: 26px;
+            border-radius: 8px;
+            display: grid; place-items: center;
+            cursor: pointer;
+            color: #9aa1a9;
+            font-size: 16px; line-height: 1;
+            user-select: none;
+            z-index: 2;
+            transition: color .18s ease, background .18s ease;
+        }
+        .side-caret:hover { background: #eef1ff; color: #5961f9; }
+        .side-caret:focus-visible { outline: 2px solid #5961f9; outline-offset: 1px; }
+        .side-caret::before { content: '›'; display: block; transition: transform .18s ease; }
+        .side-caret.open::before { transform: rotate(90deg); }
+        .side-subtree {
+            margin: 2px 8px 8px 16px;
+            padding: 6px;
+            border: 1px solid #e3e6f3;
+            border-radius: 12px;
+            background: rgba(89, 97, 249, 0.04);
+            display: grid; gap: 2px;
+        }
+        .side-subtree[hidden] { display: none; }
+        .side-subtree .side-sub {
+            display: block; width: 100%;
+            padding: 7px 10px;
+            border: 0; border-radius: 8px;
+            background: transparent;
+            color: #6c757d;
+            font-size: 12.5px;
+            text-align: left;
+            cursor: pointer;
+        }
+        .side-subtree .side-sub:hover { background: #eef0f3; color: #212529; }
+        .side-subtree .side-sub.active { color: #5961f9; font-weight: 600; background: #eef1ff; }
         </style>
 """
 
-def render_header(meta: dict) -> None:
+
+def _embedded_asset(name: str) -> str:
+    """Streamlit 不托管应用目录下的静态文件，图片必须内联成 data URI。"""
+    path = Path(__file__).resolve().parent / "assets" / name
+    if not path.exists():
+        return ""
+    mime = "image/svg+xml" if path.suffix == ".svg" else "image/png"
+    return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
+def _embedded_text(name: str) -> str:
+    """Inline a generated stylesheet (Streamlit does not serve /assets)."""
+    path = Path(__file__).resolve().parent / "assets" / name
+    return path.read_text(encoding="utf-8") if path.exists() else ""
+
+
+_HEADER_CSS = (
+    _HEADER_CSS.replace("__HERO_BG_LIGHT__", _embedded_asset("blury-shape-bg-light.png"))
+    .replace("__HERO_BG_DARK__", _embedded_asset("blury-shape-bg-dark.png"))
+    .replace("__SIDE_LOGO__", _embedded_asset("sidebar-logo.svg"))
+    .replace("__SIDE_LOGO_DARK__", _embedded_asset("sidebar-logo-dark.svg"))
+    .replace("__SIDE_MARK__", _embedded_asset("sidebar-mark.svg"))
+    .replace("__SIDE_ICONS_CSS__", _embedded_text("sidebar-icons.css"))
+)
+
+
+# #156: hero 聚合搜索的「分组标签 + 组内搜索目标」唯一来源是 data.json 的
+# searchGroups；静态版由 build_static_data.py 导出到 data.js，双端不手写配置。
+def _search_groups(data: dict) -> list[dict]:
+    """只保留有 id 且有目标的分组，脏数据不会把 hero 渲染弄崩。"""
+    return [
+        g
+        for g in (data.get("searchGroups") or [])
+        if g.get("id") and g.get("targets")
+    ]
+
+
+def _site_total(data: dict) -> int:
+    """Same seven sections the static build counts in its hero (#138)."""
+    return sum(
+        len(data.get(key) or [])
+        for key in ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
+    )
+
+
+def _hero_after_search(data: dict) -> str:
+    """Static-build hero decorations rendered right after the search widget.
+
+    The search field stays a real st.text_input (widget order / deep links are
+    guarded by tests); only the decoration around it is plain HTML. Quick tiles
+    navigate via ?tab=, which the existing query hydration already understands.
+    """
+    tabs = [str(t) for t in (data.get("tabs") or [])]
+    news_tab = next((t for t in tabs if "快报" in t), "")
+    tiles = [
+        ("blue", "✦", "每日快讯", news_tab),
+        ("green", "◈", "热门工具", "AI工具"),
+        ("pink", "✎", "提示词库", "Prompt"),
+        ("cyan", "▤", "场景配方", "工具台"),
+    ]
+    tile_html = "".join(
+        f'<a class="feature-tile {tone}" href="?{urlencode({"tab": tab})}">'
+        f'<span class="feature-mark">{mark}</span>{label}</a>'
+        for tone, mark, label, tab in tiles
+        if tab in tabs
+    )
+    # #156: 5 组目标全部输出，只有 .engine-group.active 可见；桥接脚本按
+    # localStorage 切组，Streamlit rerun 后也能恢复，不用 query 重载整页。
+    def _engine_button(t: dict, ti: int) -> str:
+        url = str(t.get("url", ""))
+        label = str(t.get("label", ""))
+        ph = str(t.get("placeholder", "") or label)
+        title = "在当前站内结果中筛选" if not url else "站外搜索：" + ph
+        active = " active" if ti == 0 else ""
+        return (
+            f'<button type="button" class="engine-btn{active}" '
+            f'data-engine="{escape(str(t.get("id", "")), quote=True)}" '
+            f'data-engine-url="{escape(url, quote=True)}" '
+            f'data-engine-placeholder="{escape(ph, quote=True)}" '
+            f'title="{escape(title, quote=True)}">{escape(label)}</button>'
+        )
+
+    engine_blocks = "".join(
+        f'<div class="engine-group{" active" if gi == 0 else ""}" '
+        f'data-engine-group="{escape(str(group["id"]), quote=True)}">'
+        + "".join(_engine_button(t, ti) for ti, t in enumerate(group["targets"]))
+        + "</div>"
+        for gi, group in enumerate(_search_groups(data))
+    )
+    return (
+        f'<div class="search-engines" role="group" aria-label="搜索目标">{engine_blocks}</div>'
+        f'<div class="feature-strip" role="group" aria-label="快捷入口">{tile_html}</div>'
+        f'<p class="hero-total">共收录 {_site_total(data)} 个资源 · 每周自动巡检链接</p>'
+        '<div class="promo-banners">'
+        '<span class="promo-a">每日 AI 快报 · 实时更新</span>'
+        f'<span class="promo-b">{_site_total(data)} 个资源 · 每周自动巡检</span>'
+        '</div>'
+        # issue #141: 热门工具现在由 render_tools 里的板块呈现；这里只留滚动
+        # 锚点，不再重复显示旧标签（点侧栏分类仍需滚到结果区顶部）。
+        '<div class="section-label" data-results-anchor aria-hidden="true"></div>'
+    )
+
+
+# 侧栏交互桥：Streamlit 的 radio 点击属于原生 widget，组件脚本在父文档里
+# 挂事件委托即可同时做到「点分类后右侧定位」与「汉堡收起侧栏」，不用重排
+# widget 顺序（deep link / 搜索 key 都有回归守卫）。
+_UI_BRIDGE_JS = """
+<script>
+(function () {
+  var doc = window.parent.document;
+  var win = window.parent;
+  var KEY = 'aitool-sidebar-collapsed';
+  var SCROLL_KEY = 'aitool-scroll-to-results';
+  var ENGINE_KEY = 'aitool-search-engine';
+  var GROUP_KEY = 'aitool-search-group';
+  var SUBTREE_KEY = 'aitool-sidebar-subtrees';
+  // #157: data.json 的 categorySubs 在 render_ui_bridge 里注入，双端同源。
+  var SUBS = __CATEGORY_SUBS__;
+
+  function loadSubtree() {
+    try { return JSON.parse(win.localStorage.getItem(SUBTREE_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  function saveSubtree(m) {
+    try { win.localStorage.setItem(SUBTREE_KEY, JSON.stringify(m)); } catch (e) {}
+  }
+  function subUrl(cat, label) {
+    var p = new win.URLSearchParams(win.location.search || '');
+    p.set('subcat', cat);
+    if (label) p.set('sub', label); else p.delete('sub');
+    p.delete('open');
+    return '?' + p.toString();
+  }
+  function findTree(cat) {
+    var all = doc.querySelectorAll('.side-subtree[data-subtree]');
+    for (var i = 0; i < all.length; i++) {
+      if (all[i].getAttribute('data-subtree') === cat) return all[i];
+    }
+    return null;
+  }
+  // 每个主分类项：左图标（Streamlit 自带 ::before）+ 右侧可点 caret；
+  // 点开在父项正下方铺一棵缩进子树，展开态写 localStorage，rerun 后恢复。
+  function ensureSidebarTrees() {
+    var group = doc.querySelector('[data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"]');
+    if (!group) return;
+    var opened = loadSubtree();
+    var opts = group.querySelectorAll('[data-testid=stRadioOption]');
+    for (var i = 0; i < opts.length; i++) {
+      var opt = opts[i];
+      var p = opt.querySelector('p');
+      var cat = ((p ? p.textContent : opt.textContent) || '').split(' (')[0].trim();
+      var subs = SUBS[cat];
+      if (!subs || !subs.length || opt.querySelector('[data-side-toggle]')) continue;
+      opt.classList.add('has-subs');
+      var open = !!opened[cat];
+      var caret = doc.createElement('span');
+      caret.className = 'side-caret' + (open ? ' open' : '');
+      caret.setAttribute('data-side-toggle', cat);
+      caret.setAttribute('role', 'button');
+      caret.setAttribute('tabindex', '0');
+      caret.setAttribute('aria-expanded', String(open));
+      caret.setAttribute('aria-label', (open ? '收起' : '展开') + cat + '的子分类');
+      caret.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); this.click(); }
+      });
+      opt.appendChild(caret);
+      var tree = doc.createElement('div');
+      tree.className = 'side-subtree';
+      tree.setAttribute('data-subtree', cat);
+      tree.hidden = !open;
+      var first = doc.createElement('a');
+      first.className = 'side-sub active';
+      first.textContent = '常用' + cat + '工具';
+      first.href = subUrl(cat, '');
+      tree.appendChild(first);
+      subs.forEach(function (s) {
+        var a = doc.createElement('a');
+        a.className = 'side-sub';
+        a.textContent = (s && s.label) || '';
+        a.href = subUrl(cat, (s && s.label) || '');
+        tree.appendChild(a);
+      });
+      if (opt.parentNode) opt.parentNode.insertBefore(tree, opt.nextSibling);
+    }
+  }
+  // #158: 搜索框右端圆形放大镜（原生 st.text_input 里塞不进 HTML，靠父文档注入）。
+  function ensureSearchSubmit() {
+    var input = doc.querySelector('input[aria-label="搜索"]');
+    if (!input) return;
+    var host = input.closest('[data-testid="stTextInput"]');
+    if (!host || host.querySelector('[data-search-submit]')) return;
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'st-search-submit';
+    btn.setAttribute('data-search-submit', '');
+    btn.setAttribute('aria-label', '开始搜索');
+    btn.title = '开始搜索';
+    host.appendChild(btn);
+  }
+
+  function applyCollapsed() {
+    var collapsed = false;
+    try { collapsed = win.localStorage.getItem(KEY) === '1'; } catch (e) {}
+    doc.documentElement.classList.toggle('sidebar-collapsed', collapsed);
+  }
+  applyCollapsed();
+
+  // #144 窄屏下 Streamlit 把侧栏整块挪到屏幕外，这里改用「抽屉」：默认收起，
+  // 点汉堡拉开，点遮罩或选分类后关闭。
+  function isNarrow() {
+    try { return win.matchMedia('(max-width: 767px)').matches; } catch (e) { return false; }
+  }
+
+  function ensureBackdrop() {
+    if (doc.querySelector('.aitool-sidebar-backdrop')) return;
+    var bd = doc.createElement('div');
+    bd.className = 'aitool-sidebar-backdrop';
+    bd.setAttribute('aria-hidden', 'true');
+    bd.addEventListener('click', function () {
+      doc.documentElement.classList.remove('sidebar-drawer-open');
+    });
+    doc.body.appendChild(bd);
+  }
+
+  function ensureToggle() {
+    var bar = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
+    if (!bar || !bar.isConnected || doc.querySelector('[data-sidebar-toggle]')) return;
+    var btn = doc.createElement('button');
+    btn.type = 'button';
+    btn.className = 'sidebar-toggle';
+    btn.setAttribute('data-sidebar-toggle', '');
+    btn.setAttribute('aria-label', '收起/展开侧栏');
+    btn.title = '收起/展开侧栏';
+    btn.innerHTML = '<span class="sidebar-toggle-bars"></span>';
+    bar.insertBefore(btn, bar.firstChild);
+  }
+  ensureToggle();
+
+  doc.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    // #157: 点分类项右侧的小指向——只切这一棵子树，不 rerun、不滚动。
+    var caret = target.closest('[data-side-toggle]');
+    if (caret) {
+      event.preventDefault();
+      event.stopPropagation();
+      var cat = caret.getAttribute('data-side-toggle') || '';
+      var tree = findTree(cat);
+      var next = !caret.classList.contains('open');
+      caret.classList.toggle('open', next);
+      caret.setAttribute('aria-expanded', String(next));
+      caret.setAttribute('aria-label', (next ? '收起' : '展开') + cat + '的子分类');
+      if (tree) tree.hidden = !next;
+      var map = loadSubtree();
+      map[cat] = next;
+      saveSubtree(map);
+      return;
+    }
+    // #158: 圆形放大镜——站外目标带词新标签打开，站内目标聚焦输入框。
+    var submitBtn = target.closest('[data-search-submit]');
+    if (submitBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      var input = doc.querySelector('input[aria-label="搜索"]');
+      var activeBtn = doc.querySelector('.engine-group.active [data-engine].active')
+        || doc.querySelector('.engine-group.active [data-engine]');
+      var url = activeBtn ? (activeBtn.getAttribute('data-engine-url') || '') : '';
+      var kw = input ? (input.value || '').trim() : '';
+      if (url && kw) win.open(url + encodeURIComponent(kw), '_blank', 'noopener');
+      else if (input) input.focus();
+      return;
+    }
+    if (target.closest('[data-sidebar-toggle]')) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (isNarrow()) {
+        ensureBackdrop();
+        doc.documentElement.classList.toggle('sidebar-drawer-open');
+        return;
+      }
+      var next = !doc.documentElement.classList.contains('sidebar-collapsed');
+      doc.documentElement.classList.toggle('sidebar-collapsed', next);
+      try { win.localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+      return;
+    }
+    // #156: 切分组——只切标签与下方目标组的显隐，不 rerun、不开新页签，
+    // 搜索框里已输入的内容和焦点都保留。
+    var groupBtn = target.closest('[data-search-group]');
+    if (groupBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      var gid = groupBtn.getAttribute('data-search-group');
+      doc.querySelectorAll('[data-search-group]').forEach(function (b) {
+        b.classList.toggle('active', b === groupBtn);
+      });
+      doc.querySelectorAll('.engine-group').forEach(function (el) {
+        el.classList.toggle('active', el.getAttribute('data-engine-group') === gid);
+      });
+      var targets = doc.querySelectorAll('.engine-group.active [data-engine]');
+      targets.forEach(function (b, i) { b.classList.toggle('active', i === 0); });
+      if (targets.length) {
+        try { win.localStorage.setItem(ENGINE_KEY, targets[0].getAttribute('data-engine')); } catch (e) {}
+        applyPlaceholder(targets[0]);
+      }
+      try { win.localStorage.setItem(GROUP_KEY, gid); } catch (e) {}
+      return;
+    }
+    // #156: 组内选目标——只切选中态并持久化，不触发 rerun（不丢输入焦点）。
+    var engineBtn = target.closest('[data-engine]');
+    if (engineBtn) {
+      event.preventDefault();
+      event.stopPropagation();
+      var id = engineBtn.getAttribute('data-engine') || 'site';
+      try { win.localStorage.setItem(ENGINE_KEY, id); } catch (e) {}
+      doc.querySelectorAll('.engine-group.active [data-engine]').forEach(function (b) {
+        b.classList.toggle('active', b === engineBtn);
+      });
+      applyPlaceholder(engineBtn);
+      return;
+    }
+    // Streamlit 的分类项是 label[data-testid=stRadioOption]，不是 role=radio。
+    var sideRadio = target.closest('[data-testid="stSidebar"] [data-testid="stRadioOption"]');
+    if (sideRadio) {
+      try { win.sessionStorage.setItem(SCROLL_KEY, '1'); } catch (e) {}
+      // 选完分类把窄屏抽屉收起来，否则遮罩会挡着结果区
+      doc.documentElement.classList.remove('sidebar-drawer-open');
+    }
+  }, true);
+
+  // #156: 搜索框回车——读当前分组里选中的目标，站外则新标签跳转并阻止
+  // Streamlit 的 rerun（站内目标保持原行为，不拦截）。捕获阶段绑定。
+  doc.addEventListener('keydown', function (event) {
+    if (event.key !== 'Enter') return;
+    var el = event.target;
+    if (!el || !el.matches || !el.matches('input[aria-label="搜索"]')) return;
+    var activeBtn = doc.querySelector('.engine-group.active [data-engine].active')
+      || doc.querySelector('.engine-group.active [data-engine]');
+    if (!activeBtn) return;
+    var url = activeBtn.getAttribute('data-engine-url') || '';
+    if (!url) return; // 站内：让 Streamlit 照常处理
+    var keyword = (el.value || '').trim();
+    if (!keyword) return;
+    event.preventDefault();
+    event.stopPropagation();
+    win.open(url + encodeURIComponent(keyword), '_blank', 'noopener');
+  }, true);
+
+  function applyPlaceholder(btn) {
+    var ph = btn.getAttribute('data-engine-placeholder') || '站内工具搜索';
+    var input = doc.querySelector('input[aria-label="搜索"]');
+    if (input) input.setAttribute('placeholder', ph);
+  }
+
+  // #156: Streamlit 每次 rerun 都会重新注入 hero HTML（默认回到第一组），
+  // 所以 DOM 就绪后按 localStorage 恢复「分组 + 组内目标 + 搜索框提示」。
+  function applySearchState() {
+    var groups = doc.querySelectorAll('.engine-group');
+    if (!groups.length) return;
+    var savedGroup = 'common';
+    try { savedGroup = win.localStorage.getItem(GROUP_KEY) || 'common'; } catch (e) {}
+    var matched = false;
+    groups.forEach(function (el) {
+      var on = el.getAttribute('data-engine-group') === savedGroup;
+      el.classList.toggle('active', on);
+      if (on) matched = true;
+    });
+    if (!matched) groups[0].classList.add('active');
+    var activeId = matched ? savedGroup : groups[0].getAttribute('data-engine-group');
+    doc.querySelectorAll('[data-search-group]').forEach(function (b) {
+      b.classList.toggle('active', b.getAttribute('data-search-group') === activeId);
+    });
+
+    var saved = 'site';
+    try { saved = win.localStorage.getItem(ENGINE_KEY) || 'site'; } catch (e) {}
+    var buttons = doc.querySelectorAll('.engine-group.active [data-engine]');
+    var found = false;
+    buttons.forEach(function (b) {
+      if (b.getAttribute('data-engine') === saved) { b.classList.add('active'); found = true; }
+      else { b.classList.remove('active'); }
+    });
+    if (!found && buttons.length) buttons[0].classList.add('active');
+    var activeBtn = doc.querySelector('.engine-group.active [data-engine].active');
+    if (activeBtn) applyPlaceholder(activeBtn);
+  }
+  applySearchState();
+
+  // #143: Streamlit 会给 markdown 里的每个 <a> 补上 target="_blank"
+  // rel="noopener noreferrer"，导致点一次就多一个页签。子分类胶囊、板块
+  // 「查看更多」、关于我们 CTA 这类链接必须同标签页导航，所以渲染后把这两个
+  // 属性摘掉。#156 起 hero 分组标签改成 button（无 href/target），本规则对它
+  // 无害，保留作为以后改回链接时的兜底。
+  // #150 点分类里的子分类胶囊会重新加载页面。Streamlit 会把 URL 的 hash 抹掉，
+  // 只保留 query，所以定位信息放在 subcat 参数里：加载完成后滚到对应板块，
+  // 而不是把用户甩回页面顶部。
+  function applyTargetScroll() {
+    var cat = '';
+    try {
+      var params = new win.URLSearchParams(win.location.search || '');
+      cat = params.get('subcat') || '';
+    } catch (e) { return; }
+    if (!cat) return;
+    var el = null;
+    try { el = doc.getElementById('sec-' + cat); } catch (e) { return; }
+    if (!el) return;
+    var stamp = 'aitool-sec-scroll';
+    try {
+      if (win.sessionStorage.getItem(stamp) === cat) return;
+      win.sessionStorage.setItem(stamp, cat);
+    } catch (e) {}
+    win.setTimeout(function () {
+      // Streamlit 的内容在内部滚动容器里，window.scrollTo 不生效，必须用
+      // 元素自身的 scrollIntoView（配合 CSS 的 scroll-margin-top 留白）。
+      try { el.scrollIntoView({ block: 'start', behavior: 'auto' }); } catch (e) {}
+    }, 150);
+  }
+  applyTargetScroll();
+
+  function keepScopeLinksInline() {
+    var links = doc.querySelectorAll('.hero-scope .scope-btn[target], .section-chip[target], .section-more[target], .ann-cta-btn[target]');
+    if (!links.length) return;
+    links.forEach(function (a) {
+      a.removeAttribute('target');
+      a.removeAttribute('rel');
+    });
+  }
+  keepScopeLinksInline();
+
+  // 视口跨过 767px 时同步抽屉状态：变宽就清掉抽屉，避免遮罩留在桌面端。
+  try {
+    var narrowMq = win.matchMedia('(max-width: 767px)');
+    var onNarrowChange = function () {
+      ensureBackdrop();
+      if (!narrowMq.matches) doc.documentElement.classList.remove('sidebar-drawer-open');
+    };
+    if (narrowMq.addEventListener) narrowMq.addEventListener('change', onNarrowChange);
+    else if (narrowMq.addListener) narrowMq.addListener(onNarrowChange);
+    onNarrowChange();
+  } catch (e) {}
+
+  var observer = new win.MutationObserver(function () {
+    ensureToggle();
+    ensureSearchSubmit();
+    ensureSidebarTrees();
+    applySearchState();
+    keepScopeLinksInline();
+    applyTargetScroll();
+    try {
+      if (win.sessionStorage.getItem(SCROLL_KEY) !== '1') return;
+      var anchor = doc.querySelector('[data-results-anchor]');
+      if (!anchor) return;
+      win.sessionStorage.removeItem(SCROLL_KEY);
+      win.setTimeout(function () {
+        if (anchor.scrollIntoView) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 60);
+    } catch (e) {}
+  });
+  observer.observe(doc.body, { childList: true, subtree: true });
+})();
+</script>
+"""
+
+
+def render_ui_bridge() -> None:
+    """注入侧栏交互脚本（幂等：脚本自己用 sessionStorage / DOM 去重）。
+
+    #157: 把 data.json 的 categorySubs 注入桥接脚本，供侧栏分类展开树使用，
+    双端共用同一份数据，不在 JS 里硬编码子分类。load_data 有 cache，重复
+    读取零成本；保持无参签名，deep link / widget 顺序的回归守卫不受影响。
+    """
+    subs = (load_data().get("categorySubs") or {})
+    payload = json.dumps(subs, ensure_ascii=False).replace("</", "<\\/")
+    st_component_html(_UI_BRIDGE_JS.replace("__CATEGORY_SUBS__", payload), height=0, scrolling=False)
+
+
+# #152: 大 hero（logo + 副标题 + 分类快捷入口 + 站内搜索 + 引擎 + 四色入口 + promo）
+# 只在「AI工具」这一栏出现；其他栏目用一条更克制的页头，避免每切一栏都从头
+# 看一遍同样的巨型介绍。
+TAB_INTRO = {
+    "Prompt": ("提示词与生成器", "按场景挑模板，复制即用；含写作、编程、绘图等方向。"),
+    "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
+    "MCP": ("MCP 服务与工具链", "官方资源、开发框架、注册表与调试工具一站查。"),
+    "OpenClaw": ("OpenClaw 生态", "命名沿革、官方文档、技能市场与社区资源。"),
+    "软件测试": ("测试工具 + 学习资源", "接口/性能/安全/用例管理工具，以及社区、课程与文档。"),
+    "方案中心": ("配方 · 选型 · 收藏", "组合方案、按权重做选型、把结果收进自己的工作台。"),
+    "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
+    "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
+}
+
+
+def render_page_head(tab: str, count: int | None = None) -> None:
+    """非 AI工具 栏的紧凑页头：图标 + 栏目名 + 一句话 + 条数。"""
+    title, desc = TAB_INTRO.get(tab, (tab, ""))
+    icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
+    count_html = f"<span class='page-head-count'>{count} 个</span>" if count else ""
+    st.markdown(
+        f"<section class='page-head'>"
+        f"<div class='page-head-row'>"
+        f"<span class='side-icon page-head-icon' data-icon='{escape(icon)}' aria-hidden='true'></span>"
+        f"<span class='page-head-title'>{escape(title)}</span>{count_html}</div>"
+        f"<p class='page-head-desc'>{escape(desc)}</p></section>",
+        unsafe_allow_html=True,
+    )
+
+
+COVER_TABS = {"软件测试", "方案中心"}
+
+
+def render_page_cover(tab: str, count: int | None = None, cats: int | None = None) -> None:
+    """#153: 有引导需求的栏目用「封面卡」——浅色渐变带 + 图标 + 一句说明 +
+    右上角小徽章，比纯文字页头更有栏目感，又不至于像首页那样占满首屏。"""
+    title, desc = TAB_INTRO.get(tab, (tab, ""))
+    icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
+    badges = []
+    if count:
+        badges.append(f"{count} 个资源")
+    if cats:
+        badges.append(f"{cats} 个分类")
+    badge_html = f"<span class='cover-badge'>{escape(' · '.join(badges))}</span>" if badges else ""
+    st.markdown(
+        f"<section class='page-cover'>"
+        f"<div class='cover-left'>"
+        f"<span class='side-icon cover-icon' data-icon='{escape(icon)}' aria-hidden='true'></span>"
+        f"<div><div class='cover-title'>{escape(title)}</div>"
+        f"<p class='cover-desc'>{escape(desc)}</p></div></div>"
+        f"{badge_html}</section>",
+        unsafe_allow_html=True,
+    )
+
+
+def render_header(meta: dict, data: dict) -> None:
     st.markdown(
         _HEADER_CSS,
         unsafe_allow_html=True,
     )
+    # #152: 大 hero 只服务「AI工具」；其他栏目交给内容区的紧凑页头
+    # （render_tools 里输出，位于标签栏下方，不会浮在标签栏上面）。
+    # #156: scope 行换成「搜索分组」标签（button，不是链接）。点标签由桥接脚本
+    # 切下方目标组的显隐，不跳页签也不触发 rerun；站内分类改由侧栏 / chips 承担。
+    scope_links = "".join(
+        f'<button type="button" class="scope-btn{" active" if gi == 0 else ""}" '
+        f'data-search-group="{escape(str(group["id"]), quote=True)}" '
+        f'title="切换到「{escape(str(group["label"]))}」搜索">{escape(str(group["label"]))}</button>'
+        for gi, group in enumerate(_search_groups(data))
+    )
+    active_tab = str(st.session_state.get("active_tab", "") or "")
+    if active_tab not in ("", "AI工具"):
+        # #152: 非首页栏不再输出这套巨型 hero
+        return
     st.markdown(
         f"""
         <section class="hero-shell">
-            <div class="hero-kicker">AI & Testing Resource Hub</div>
+            <div class="hero-badge">AITOOL · REMIX</div>
+            <img class="hero-logo" src="{_embedded_asset('logo-remix.svg')}" alt="{escape(meta.get('title', '资源导航'))}" />
             <div class="main-title">{escape(meta.get('title', '资源导航'))}</div>
             <div class="subtitle">{escape(meta.get('subtitle', ''))}</div>
+            <div class="hero-scope" role="group" aria-label="搜索分组">{scope_links}</div>
         </section>
         """,
         unsafe_allow_html=True,
@@ -2508,27 +4011,43 @@ def render_header(meta: dict) -> None:
 
 
 def render_announcement(data: dict) -> None:
+    """渲染「关于我们」栏目。
+
+    数据键沿用栏目改名前的 `announcement`：它同时被 data.json、静态版
+    data.js 生成脚本和 ?ann= 深链消费，重命名会牵动多处且没有收益，
+    所以只改用户可见的栏目名与文案，内部标识保持不变。
+    """
     sections = data.get("announcement", {}).get("sections", [])
     if not sections:
-        st.info("暂无公告内容")
+        st.info("暂无关于我们内容")
         return
 
     ann_map = {s["label"]: s for s in sections}
     labels = list(ann_map.keys())
 
-    active = st.sidebar.radio("公告菜单", labels, key="ann_label")
+    active = st.sidebar.radio("内容导航", labels, key="ann_label")
     current = ann_map[active]
-    title = escape(str(current.get("title", "公告")))
+    title = escape(str(current.get("title", "关于我们")))
     intro = escape(str(current.get("intro", ""))).replace("\n", "<br/>")
     bullets = current.get("bullets", []) or []
     footer = escape(str(current.get("footer", ""))) if current.get("footer") else ""
     cta_text = escape(str(current.get("ctaText", ""))) if current.get("ctaText") else ""
     cta_url = _safe_href(str(current.get("ctaUrl", ""))) if current.get("ctaUrl") else ""
 
-    bullet_html = "".join(
-        f"<li><span class='ann-no'>{idx:02d}</span><span class='ann-line'>{escape(str(line))}</span></li>"
-        for idx, line in enumerate(bullets, start=1)
-    )
+    # bullets 支持「小标题 + 说明」两项结构（参考 about-us 的分项写法），
+    # 同时兼容早期纯字符串列表，历史数据升级后不会整段报错。
+    bullet_lines = []
+    for idx, line in enumerate(bullets, start=1):
+        if isinstance(line, dict):
+            label = escape(str(line.get("label", "")))
+            text = escape(str(line.get("text", "")))
+            body = f"<strong class='ann-label'>{label}</strong>{text}" if label else text
+        else:
+            body = escape(str(line))
+        bullet_lines.append(
+            f"<li><span class='ann-no'>{idx:02d}</span><span class='ann-line'>{body}</span></li>"
+        )
+    bullet_html = "".join(bullet_lines)
     footer_html = f"<div class='ann-footer'>{footer}</div>" if footer else ""
     cta_html = (
         f"<div class='ann-cta-wrap'><a class='ann-cta-btn' href='{cta_url}' target='_self' rel='noopener noreferrer'>{cta_text}</a></div>"
@@ -2616,6 +4135,17 @@ def render_announcement(data: dict) -> None:
             line-height: 1.52;
             font-size: 0.9rem;
         }
+        .ann-label {
+            display: inline-block;
+            margin-right: 8px;
+            color: #2f6e96;
+            font-weight: 700;
+        }
+        .ann-label::after {
+            content: " · ";
+            color: #8896a4;
+            font-weight: 400;
+        }
         .ann-footer {
             margin-top: 12px;
             border-radius: 10px;
@@ -2657,7 +4187,7 @@ def render_announcement(data: dict) -> None:
     st.markdown(
         f"""
         <section class="ann-shell">
-            <div class="ann-kicker">站点说明</div>
+            <div class="ann-kicker">ABOUT US</div>
             <div class="ann-title">{title}</div>
             <div class="ann-intro">{intro}</div>
             <ul class="ann-list">{bullet_html}</ul>
@@ -2779,8 +4309,21 @@ def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> 
         st.caption(f"自动采集提示：{len(fetch_errors)} 个仓库本轮拉取失败，已自动回退缓存/静态数据。")
 
 
-def _category_selector(label: str, options: list[str], key: str) -> str | None:
+def _category_selector(
+    label: str,
+    options: list[str],
+    key: str,
+    sidebar: bool = False,
+    format_func=None,
+) -> str | None:
     """Category pills with a fallback for the declared minimum Streamlit.
+
+    ``sidebar=True`` renders a vertical radio in the left sidebar so the
+    Streamlit build mirrors ai-bot.cn's sidebar navigation (#138). The default
+    stays in the main panel for the compatibility tests and special panels.
+
+    ``format_func`` decorates the visible label (e.g. ``AI工具 (39)``) without
+    changing the widget's stored value, mirroring the static sidebar counts.
 
     ``st.pills`` only landed in Streamlit 1.40, and ``width=`` even later,
     while requirements.txt allows 1.37. On older releases the whole tools
@@ -2788,6 +4331,15 @@ def _category_selector(label: str, options: list[str], key: str) -> str | None:
     radio there. The widget state is pre-seeded in session_state under ``key``,
     which is why no ``default``/``index`` argument is passed.
     """
+    if sidebar:
+        kwargs = {
+            "horizontal": False,
+            "label_visibility": "collapsed",
+        }
+        if format_func is not None:
+            kwargs["format_func"] = format_func
+        return st.sidebar.radio(label, options, key=key, **kwargs)
+
     if hasattr(st, "pills"):
         kwargs = {
             "label": label,
@@ -2796,22 +4348,335 @@ def _category_selector(label: str, options: list[str], key: str) -> str | None:
             "key": key,
             "label_visibility": "collapsed",
         }
+        if format_func is not None:
+            kwargs["format_func"] = format_func
         try:
             return st.pills(width="stretch", **kwargs)
         except TypeError:
             return st.pills(**kwargs)
-    return st.radio(
-        label,
-        options,
-        key=key,
-        horizontal=True,
-        label_visibility="collapsed",
+    fallback = {
+        "horizontal": True,
+        "label_visibility": "collapsed",
+    }
+    if format_func is not None:
+        fallback["format_func"] = format_func
+    return st.radio(label, options, key=key, **fallback)
+
+
+SECTION_PREVIEW_COUNT = 20
+SECTION_DEFS = (
+    ("hot", "热门工具", "hot"),
+)
+# #147: 热门工具只铺一行（6 个）当入口，不再给「查看更多」；最新收录整块下线。
+HOT_ROW_COUNT = 6
+
+# 分类 -> 线性图标 slug，和 scripts/generate_sidebar_icons.py 的 CATEGORY_ICONS
+# 保持一致（有守卫测试比对），板块标题左边用的是同一套图标。
+CATEGORY_ICON_SLUGS = {
+    "全部": "all",
+    "AI工具": "sparkle",
+    "AI图像": "image",
+    "AI视频": "video",
+    "AI写作": "pen",
+    "AI编程": "code",
+    "AI语音": "mic",
+    "数据文档": "file",
+    "本地部署": "server",
+    "智能体": "brain",
+    "效率工具": "bolt",
+    "安全合规": "shield",
+    "开发工具": "terminal",
+    "设计工具": "palette",
+    "AI3D": "cube",
+    "AI训练模型": "network",
+    "AI办公": "folder",
+    "AI影音编辑": "film",
+    "支付与卡": "card",
+    "接口/自动化测试工具": "plug",
+    "性能测试工具": "gauge",
+    "安全测试工具": "shield",
+    "缺陷/用例管理工具": "clipboard",
+    "移动端测试工具": "phone",
+    "AI测试专属工具": "flask",
+    "社区交流": "chat",
+    "课程平台": "cap",
+    "资讯知识库": "news",
+    "官方文档": "file",
+}
+
+# #145: 分类板块用紧凑卡片（参考站那种「小图标 + 名称 + 一行描述」的密排格子），
+# 所以单独一套标记，不复用宽卡片——宽卡片信息多但一屏放不下 6 列 × 20 个。
+def _mini_card_html(item: dict, link_failed: dict, local_icons: dict, name_overrides: dict) -> str:
+    item_name = escape(item.get("name", "未命名"))
+    item_url = _safe_href(item.get("url", ""))
+    forced_icon = specific_icon_override(item, local=local_icons, name_overrides=name_overrides)
+    icon_primary = escape(forced_icon, quote=True) if forced_icon else escape(
+        favicon_primary(item.get("url", "")), quote=True
+    )
+    icon_fallback_1 = escape(favicon_fallback_1(item.get("url", "")), quote=True)
+    icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
+    item_initial = escape((item.get("name", "？")[:1] or "？"))
+    item_desc = escape(item.get("description", "暂无描述"))
+    warn = "<i class='mini-warn' title='链接异常'></i>" if _link_is_bad(item.get("url", ""), link_failed) else ""
+    feedback_params = urlencode(
+        {
+            "template": "data-feedback.yml",
+            "title": f"[纠错] {item.get('name', '')}",
+            "name": item.get("name", ""),
+            "url": item.get("url", ""),
+        }
+    )
+    return (
+        f"<div class='mini-card' data-url='{item_url}'>"
+        f"<img class='mini-icon' src='{icon_primary}' data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
+        "alt='' loading='lazy' "
+        "onerror=\"if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.visibility='hidden';}\"/>"
+        f"<span class='mini-initial'>{item_initial}</span>"
+        f"<span class='mini-text'><span class='mini-name'>{item_name}</span>"
+        f"<span class='mini-desc'>{item_desc}</span></span>"
+        f"{warn}"
+        # 整卡片可点：覆盖式链接（<a> 不能嵌套，只好用绝对定位的兄弟节点）
+        f"<a class='mini-hit' href='{item_url}' target='_blank' rel='noopener noreferrer' "
+        f"aria-label='打开 {item_name}' title='{item_name} · {escape(item.get('description', ''))[:60]}'></a>"
+        f"<a class='mini-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
+        "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错</a>"
+        "</div>"
     )
 
 
-def render_tools(data: dict, tab: str) -> None:
+def _category_groups(items: list[dict]) -> list[tuple[str, list[dict]]]:
+    """Split the tab's items into per-category buckets, biggest first (#145)."""
+    buckets: dict[str, list[dict]] = {}
+    for it in items:
+        buckets.setdefault(str(it.get("category") or "未分类"), []).append(it)
+    return sorted(buckets.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+
+
+def _sub_items(items: list[dict], keywords: list[str]) -> list[dict]:
+    needles = [str(k).lower() for k in keywords if str(k).strip()]
+    if not needles:
+        return []
+    out = []
+    for it in items:
+        hay = " ".join(
+            [str(it.get("name", "")), str(it.get("description", ""))] + [str(t) for t in it.get("tags", [])]
+        ).lower()
+        if any(n in hay for n in needles):
+            out.append(it)
+    return out
+
+
+def _active_open_from_query() -> str:
+    """哪个板块处于展开态（query 里的 open=cat:xxx）。
+
+    展开/收起走链接 + query，不再用 st.button：这样「查看更多」能和子分类胶囊
+    排在同一行（参考站版式），点完也不会跳走——链接带 #sec-<分类> 锚点。
+    """
+    return str(_get_query_params().get("open", "") or "")
+
+
+def _active_sub_from_query() -> tuple[str, str]:
+    """Which (category, sub-label) chip is currently selected, straight from the
+    URL so a full-page chip navigation keeps working without session state."""
+    params = _get_query_params()
+    return str(params.get("subcat", "") or ""), str(params.get("sub", "") or "")
+
+
+def _section_chips_html(cat: str, subs: list[dict], active: str, tab: str, selected: str, open_key: str = "") -> str:
+    if not subs:
+        return ""
+    base = {"tab": tab}
+    if selected and selected != "全部":
+        base["category"] = selected
+    if open_key:
+        base["open"] = open_key
+    frag = f"#sec-{cat}"
+    chips = []
+    for label in ["全部"] + [s["label"] for s in subs]:
+        params = dict(base)
+        params["subcat"] = cat
+        if label != "全部":
+            params["sub"] = label
+        cls = "section-chip active" if (label == active) or (label == "全部" and not active) else "section-chip"
+        chips.append(f"<a class='{cls}' href='?{urlencode(params)}{frag}'>{escape(label)}</a>")
+    return f"<div class='section-chips'>{''.join(chips)}</div>"
+
+
+def _tool_card_html(item: dict, link_failed: dict, local_icons: dict, name_overrides: dict) -> str:
+    """Shared card markup (issue #141) so section grids reuse the exact same
+    structure as the main result grid — one place for icon fallbacks, hover
+    extras and the pre-filled feedback entry."""
+    item_name = escape(item.get("name", "未命名"))
+    item_url = _safe_href(item.get("url", ""))
+    item_domain = escape(get_domain(item.get("url", "")))
+    forced_icon = specific_icon_override(item, local=local_icons, name_overrides=name_overrides)
+    icon_primary = escape(forced_icon, quote=True) if forced_icon else escape(
+        favicon_primary(item.get("url", "")), quote=True
+    )
+    icon_fallback_1 = escape(favicon_fallback_1(item.get("url", "")), quote=True)
+    icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
+    item_initial = escape((item.get("name", "？")[:1] or "？"))
+    item_desc = escape(item.get("description", "暂无描述")).replace("\n", "<br/>")
+    tags = "".join(f"<span class='tag'>{escape(str(t))}</span>" for t in item.get("tags", [])[:4])
+    category_html = (
+        f"<span class='card-category'>{escape(str(item.get('category')))}</span>" if item.get("category") else ""
+    )
+    link_warn_html = (
+        "<span style='margin-left:6px;padding:1px 6px;border-radius:8px;background:#ffe4e4;color:#b42318;font-size:11px;'>链接异常</span>"
+        if _link_is_bad(item.get("url", ""), link_failed)
+        else ""
+    )
+    card_html = (
+        "<div class='card-cell'>"
+        f"<a class='card-link' href='{item_url}' target='_blank' rel='noopener noreferrer'>"
+        "<article class='card-wrap'>"
+        "<div class='card-top'>"
+        "<div class='card-left'>"
+        f"<img class='card-icon' src='{icon_primary}' data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
+        "alt='' loading='lazy' "
+        "onerror=\"if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.display='none';this.nextElementSibling.style.display='grid';}\"/>"
+        f"<span class='card-icon-fallback' style='display:none'>{item_initial}</span>"
+        "<div class='card-title-wrap'>"
+        f"<div class='card-title' title='{item_name}'>{item_name}</div>"
+        f"<div class='card-meta' title='{item_domain}'>{item_domain}</div>"
+        "</div>"
+        "</div>"
+        f"{link_warn_html}"
+        "</div>"
+        f"<div class='card-desc'>{item_desc}</div>"
+        "</article>"
+        "</a>"
+        "<div class='card-extra'>"
+        f"<div class='tags-wrap'>{tags}</div>"
+        "<div class='card-foot'>"
+        f"{category_html}"
+        "<span class='go-mark'>点击跳转</span>"
+        "</div>"
+    )
+    feedback_params = urlencode(
+        {
+            "template": "data-feedback.yml",
+            "title": f"[纠错] {item.get('name', '')}",
+            "name": item.get("name", ""),
+            "url": item.get("url", ""),
+        }
+    )
+    card_html += (
+        f"<a class='card-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
+        "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错 / 建议更新</a>"
+        "</div>"
+        "</div>"
+    )
+    return card_html
+
+
+def _section_items(data: dict, tab: str, kind: str) -> list[dict]:
+    """Build the pool for a curated section (issue #141).
+
+    Hot = entries explicitly tagged 热门 (fallback to the tab's front-runners);
+    Latest = most recently appended entries in the source data (its natural
+    collection order). Both stay within the current tab so a section never
+    advertises tools from another column."""
+    items, _ = section_payload(data, tab)
+    if kind == "hot":
+        pool = [it for it in items if "热门" in (it.get("tags") or [])]
+        return pool or items[:SECTION_PREVIEW_COUNT]
+    return list(reversed(items))[: max(24, SECTION_PREVIEW_COUNT * 4)]
+
+
+def _render_one_section(
+    key: str, title: str, icon: str, pool: list[dict], link_failed: dict, local_icons: dict, name_overrides: dict
+) -> None:
+    """One collapsible board: a compact grid + an in-place '查看更多' toggle."""
+    if not pool:
+        return
+    expanded = bool(st.session_state.get(f"section_expanded_{key}", False))
+    limit = HOT_ROW_COUNT if key == "hot" else SECTION_PREVIEW_COUNT
+    visible = pool if (expanded and key != "hot") else pool[:limit]
+    cards = "".join(_mini_card_html(it, link_failed, local_icons, name_overrides) for it in visible)
+    pill_class = "section-pill hot-pill" if key == "hot" else f"section-pill section-pill--{icon}"
+    st.markdown(
+        f"<section class='tool-section' data-section='{key}'>"
+        f"<div class='section-head'><span class='{pill_class}'>{escape(title)}</span>"
+        f"<span class='section-count'>{len(pool)} 个</span></div>"
+        f"<div class='mini-grid'>{cards}</div></section>",
+        unsafe_allow_html=True,
+    )
+    if key != "hot" and len(pool) > SECTION_PREVIEW_COUNT:
+        label = "收起" if expanded else "查看更多 »"
+        with st.container(horizontal_alignment="right"):
+            if st.button(label, key=f"section_btn_{key}"):
+                st.session_state[f"section_expanded_{key}"] = not expanded
+                st.rerun()
+
+
+def _render_category_section(
+    cat: str,
+    pool: list[dict],
+    subs: list[dict],
+    active_sub: str,
+    tab: str,
+    selected: str,
+    link_failed: dict,
+    local_icons: dict,
+    name_overrides: dict,
+    open_key: str = "",
+) -> None:
+    """#145: 一个分类一个板块——图标 + 名称 + 子分类胶囊 + 查看更多，下面是紧凑网格。"""
+    if not pool:
+        return
+    items = pool
+    effective_sub = ""
+    if active_sub:
+        rule = next((s for s in subs if s.get("label") == active_sub), None)
+        if rule:
+            matched = _sub_items(pool, rule.get("keywords") or [])
+            if matched:
+                items = matched
+                effective_sub = active_sub
+    key = f"cat:{cat}"
+    expanded = open_key == key or bool(st.session_state.get(f"section_expanded_{key}", False))
+    visible = items if expanded else items[:SECTION_PREVIEW_COUNT]
+    cards = "".join(_mini_card_html(it, link_failed, local_icons, name_overrides) for it in visible)
+    chips = _section_chips_html(cat, subs, effective_sub, tab, selected, open_key if expanded else "")
+
+    # #146 版式对齐参考站：第一行只有图标 + 分类名，第二行是「胶囊条 + 查看更多」。
+    # 查看更多做成链接（带 #sec-<分类> 锚点），点完停在当前板块，不跳走。
+    more = ""
+    if len(items) > SECTION_PREVIEW_COUNT:
+        params = {"tab": tab}
+        if selected and selected != "全部":
+            params["category"] = selected
+        if effective_sub:
+            params["subcat"] = cat
+            params["sub"] = effective_sub
+        if not expanded:
+            params["open"] = key
+        more = (
+            f"<a class='section-more' href='?{urlencode(params)}#sec-{cat}'>"
+            f"{'收起' if expanded else '查看更多 »'}</a>"
+        )
+    st.markdown(
+        f"<section class='tool-section tool-section--cat' data-section='{key}' id='sec-{escape(cat)}'>"
+        f"<div class='section-head'>"
+        f"<span class='side-icon section-icon' data-icon='{escape(CATEGORY_ICON_SLUGS.get(cat, 'sparkle'))}' aria-hidden='true'></span>"
+        f"<span class='section-title'>{escape(cat)}</span>"
+        f"<span class='section-count'>{len(items)} 个</span></div>"
+        f"<div class='section-bar'>{chips}<span class='section-bar-spacer'></span>{more}</div>"
+        f"<div class='mini-grid'>{cards}</div></section>",
+        unsafe_allow_html=True,
+    )
+
+
+def render_tools(data: dict, tab: str, head: bool = True) -> None:
     items, categories = section_payload(data, tab)
     link_failed = load_link_status().get("failed", {})
+
+    if head:
+        if tab in COVER_TABS:
+            render_page_cover(tab, len(items) or None, len(categories) or None)
+        elif tab != "AI工具":
+            render_page_head(tab, len(items) or None)
 
     if tab == "Skill":
         # The hotspot cards above are a dynamic Star leaderboard; this list is
@@ -2828,7 +4693,7 @@ def render_tools(data: dict, tab: str) -> None:
             "快速上手路径：官方文档 → 中文文档 → 技能市场（ClawHub）→ 技能总清单（awesome-openclaw-skills）。"
         )
 
-    if tab == "软件测试工具":
+    if tab == "软件测试":
         # 40+ cards is a lot to scan; give a one-line selection shortcut per
         # category so first-time visitors converge fast (#53).
         st.markdown("#### 测试工具选型速查")
@@ -2848,97 +4713,122 @@ def render_tools(data: dict, tab: str) -> None:
         category_key = f"category_{tab}"
         if category_key not in st.session_state or st.session_state[category_key] not in options:
             st.session_state[category_key] = default_category if default_category in options else "全部"
-        selected = _category_selector(f"{tab} 子标签", options, category_key)
+        # #138: 侧栏显示每个分类的条数，静态版也是按当前关键词过滤后的结果计数。
+        # 用 session_state 里的搜索词预过滤——widget 随后才渲染，但值是同一份。
+        counted = filter_items(items, str(st.session_state.get("search", "")), None)
+        counts = {"全部": len(counted)}
+        for cat in categories:
+            counts[cat] = sum(1 for it in counted if it.get("category") == cat)
+        selected = _category_selector(
+            f"{tab} 子标签",
+            options,
+            category_key,
+            sidebar=True,
+            format_func=lambda value, c=counts: f"{value} ({c.get(value, 0)})",
+        )
         if selected is None:
             selected = "全部"
         st.session_state["category_by_tab"][tab] = selected
 
-    search = st.text_input("搜索", key="search", placeholder=f"在「{tab}」下搜索名称、描述、标签")
+        # #157: 子分类不再在侧栏末尾追加一组独立 radio（那样既不是「就地展开」
+        # 也没有 caret）。改由 _UI_BRIDGE_JS 按 categorySubs 给每个主分类项
+        # 注入右侧 caret + 可收起的子树，子项走 ?subcat=&sub= 复用板块筛选，
+        # widget 顺序 / session_state / deep link 全部保持不变。
+
+    search = st.text_input("搜索", key="search", placeholder="站内工具搜索")
+    # #138: 静态版 hero 的搜索引擎/四色入口/收录量/promo/热门标签。放在搜索
+    # widget 之后输出，widget 顺序和 deep link 都不变，只有视觉装饰是 HTML。
+    # #152: 站内搜索 + 搜索引擎行 + 四色入口这一套属于首页 hero，其他栏目不带
+    if tab == "AI工具":
+        st.markdown(_hero_after_search(data), unsafe_allow_html=True)
     filtered = filter_items(items, search, selected)
-    path = f"{tab} / {selected}" if selected else tab
-    st.caption(f"当前路径：{path} · 结果：{len(filtered)} / {len(items)}")
+    # #138: 静态版把结果计数放在热门工具标签右侧（右对齐的 meta-row）；
+    # 路径信息是 Streamlit 版独有的，缩小成次要提示，不抢视觉主线。
+    st.caption(f"当前栏目：{tab} · 结果：{len(filtered)} / {len(items)}")
 
     if not filtered:
         st.warning("没有匹配项，试试更短关键词或切换分类。")
         return
 
-    _render_compare_panel(tab=tab, filtered_items=filtered)
+    # #151: 软件测试 栏里既有工具也有学习资源，两者关注的维度不同，分开对比。
+    if tab == "软件测试":
+        _tool_cats = set(data.get("testCategories") or [])
+        _site_cats = set(data.get("learningSitesCategories") or [])
+        tool_items = [it for it in filtered if str(it.get("category") or "") in _tool_cats]
+        site_items = [it for it in filtered if str(it.get("category") or "") in _site_cats]
+        if tool_items:
+            _render_compare_panel(tab=tab, filtered_items=tool_items, kind="tool")
+        if site_items:
+            _render_compare_panel(tab=tab, filtered_items=site_items, kind="learning")
+    else:
+        _render_compare_panel(tab=tab, filtered_items=filtered)
 
     local_icons = load_local_icon_paths()
     name_overrides = load_icon_name_overrides()
-    cards_html = ""
-    for i, item in enumerate(filtered):
-        item_name = escape(item.get("name", "未命名"))
-        item_url = _safe_href(item.get("url", ""))
-        item_domain = escape(get_domain(item.get("url", "")))
-        forced_icon = specific_icon_override(item, local=local_icons, name_overrides=name_overrides)
-        icon_primary = escape(forced_icon, quote=True) if forced_icon else escape(
-            favicon_primary(item.get("url", "")), quote=True
-        )
-        icon_fallback_1 = escape(favicon_fallback_1(item.get("url", "")), quote=True)
-        icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
-        item_initial = escape((item.get("name", "？")[:1] or "？"))
-        item_desc = escape(item.get("description", "暂无描述")).replace("\n", "<br/>")
-        tags = "".join(f"<span class='tag'>{escape(str(t))}</span>" for t in item.get("tags", [])[:4])
-        category_html = (
-            f"<span class='card-category'>{escape(str(item.get('category')))}</span>" if item.get("category") else ""
-        )
-        link_warn_html = (
-            "<span style='margin-left:6px;padding:1px 6px;border-radius:8px;background:#ffe4e4;color:#b42318;font-size:11px;'>链接异常</span>"
-            if _link_is_bad(item.get("url", ""), link_failed)
-            else ""
-        )
-        card_html = (
-            "<div class='card-cell'>"
-            f"<a class='card-link' href='{item_url}' target='_blank' rel='noopener noreferrer'>"
-            "<article class='card-wrap'>"
-            "<div class='card-top'>"
-            "<div class='card-left'>"
-            f"<img class='card-icon' src='{icon_primary}' data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
-            "alt='' loading='lazy' "
-            "onerror=\"if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.display='none';this.nextElementSibling.style.display='grid';}\"/>"
-            f"<span class='card-icon-fallback' style='display:none'>{item_initial}</span>"
-            "<div class='card-title-wrap'>"
-            f"<div class='card-title' title='{item_name}'>{item_name}</div>"
-            f"<div class='card-meta' title='{item_domain}'>{item_domain}</div>"
-            "</div>"
-            "</div>"
-            f"{link_warn_html}"
-            "</div>"
-            f"<div class='card-desc'>{item_desc}</div>"
-            "</article>"
-            "</a>"
-            # #137: 次级信息放在 <a> 之外（嵌套 <a> 会被浏览器拆开），整块作为
-            # hover 浮层，卡片本身只留图标 + 名称 + 一行描述。
-            "<div class='card-extra'>"
-            f"<div class='tags-wrap'>{tags}</div>"
-            "<div class='card-foot'>"
-            f"{category_html}"
-            "<span class='go-mark'>点击跳转</span>"
-            "</div>"
-        )
-        # Issue #103: card-level feedback entry. Rendered as a SIBLING of the
-        # card anchor (never nested — browsers auto-close nested <a> and the
-        # card would fall apart) with the entry name + URL pre-filled.
-        feedback_params = urlencode(
-            {
-                "template": "data-feedback.yml",
-                "title": f"[纠错] {item.get('name', '')}",
-                "name": item.get("name", ""),
-                "url": item.get("url", ""),
-            }
-        )
-        card_html += (
-            f"<a class='card-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
-            "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错 / 建议更新</a>"
-            "</div>"
-            "</div>"
-        )
-        cards_html += card_html
+
+    # issue #141: curated boards at the top of the content area, mirroring the
+    # reference site's 热门工具 / 最新收录 sections. Rendered as pure HTML so
+    # the widget order (search + category) is untouched — deep links and the
+    # existing tests rely on it.
+    subs_cfg = data.get("categorySubs") or {}
+    sub_cat, sub_label = _active_sub_from_query()
+    # 侧栏子分类优先于 URL 里的 subcat/sub
+    _side_sub_key = f"sub_{tab}_{selected}" if selected else ""
+    if _side_sub_key and st.session_state.get(_side_sub_key):
+        _picked = str(st.session_state.get(_side_sub_key))
+        if _picked and _picked != "全部":
+            sub_cat, sub_label = str(selected), _picked
+
+    # #152: 热门工具那块只属于首页，其他栏目直接进列表
+    if tab == "AI工具" and not search and selected in (None, "全部"):
+        for key, title, icon in SECTION_DEFS:
+            pool = _section_items(data, tab, key)
+            _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
+
+    # #145: AI工具 这一栏按分类拆成多个板块（参考站的版式），每个板块自带
+    # 子分类胶囊和「查看更多」；搜索或选中某个具体分类时退化成单板块。
+    if tab == "AI工具":
+        if search:
+            groups = _category_groups(filtered)
+        elif selected in (None, "全部"):
+            groups = _category_groups(filtered)
+        else:
+            groups = [(selected, [it for it in filtered if str(it.get("category") or "未分类") == selected])]
+        open_key = _active_open_from_query()
+        for cat, group in groups:
+            _render_category_section(
+                cat,
+                group,
+                subs_cfg.get(cat, []),
+                sub_label if sub_cat == cat else "",
+                tab,
+                selected or "全部",
+                link_failed,
+                local_icons,
+                name_overrides,
+                open_key,
+            )
+        return
+
+    cards_html = "".join(_tool_card_html(it, link_failed, local_icons, name_overrides) for it in filtered)
+
+    # 分类结果同样是分批展示：先 20 个，点「查看更多」就地展开该分组。
+    result_key = f"result_{tab}_{selected}"
+    result_expanded = bool(st.session_state.get(f"section_expanded_{result_key}", False))
+    if len(filtered) > SECTION_PREVIEW_COUNT:
+        result_visible = filtered if result_expanded else filtered[:SECTION_PREVIEW_COUNT]
+        cards_html = "".join(_tool_card_html(it, link_failed, local_icons, name_overrides) for it in result_visible)
 
     # #137: 固定 3 列改成 CSS 网格，列数交给 CSS 的 auto-fill 决定——
     # st.columns() 的列数写死在 Python 里，窄屏只能靠压缩卡片宽度硬扛。
     st.markdown(f"<div class='card-grid'>{cards_html}</div>", unsafe_allow_html=True)
+
+    if len(filtered) > SECTION_PREVIEW_COUNT:
+        label = "收起" if result_expanded else "查看更多 »"
+        with st.container(horizontal_alignment="right"):
+            if st.button(label, key=f"section_btn_{result_key}"):
+                st.session_state[f"section_expanded_{result_key}"] = not result_expanded
+                st.rerun()
 
 
 def _reconcile_news_options(options: list[str], prev_seen: list[str] | None, current: list[str] | None):
@@ -3354,7 +5244,8 @@ def render_test_toolset_tab() -> None:
     # 避免两端各写一遍然后慢慢漂移。
     cfg = (load_data() or {}).get("toolset") or {}
     title = str(cfg.get("title") or "QA Toolkit · 测试工程师常用工具集")
-    st.subheader(str(cfg.get("tab") or TEST_TOOLSET_TAB))
+    # #153: 栏目名已经由封面卡给出，这里不再重复一个 subheader
+
 
     logo = load_toolset_logo_data_uri()
     app_href = _safe_href(str(cfg.get("appUrl") or TEST_TOOLSET_URL))
@@ -3926,7 +5817,7 @@ def render_workspace_tab(data: dict) -> None:
                             key_name = f"decision_weight_{axis}"
                             if key_name in st.session_state or axis in DECISION_AXES:
                                 st.session_state[key_name] = int(value)
-                        st.session_state["active_tab"] = DECISION_TAB
+                        st.session_state["active_tab"] = WORKBENCH_TAB
                         st.rerun()
                 selected = st.multiselect(
                     "标签", tag_options, default=ref.get("tags", []), key=f"ws_tag_{idx}", label_visibility="collapsed"
@@ -3976,7 +5867,8 @@ def main() -> None:
     data = load_data()
     ensure_state(data)
 
-    render_header(data.get("siteMeta", {}))
+    render_header(data.get("siteMeta", {}), data)
+    render_ui_bridge()
 
     tabs = data.get("tabs", [])
     if not tabs:
@@ -3998,12 +5890,27 @@ def main() -> None:
     # Auto-refresh is now server-side fragments (news + skill hotspots); no
     # JS timer scope sync / full-page reload is needed anymore.
 
-    if active_tab == "公告":
+    if active_tab == "关于我们":
         render_announcement(data)
     elif active_tab == AI_NEWS_TAB:
         render_ai_news_tab(data)
     elif active_tab == TEST_TOOLSET_TAB:
+        # #148: 三个测试栏目合并后，这一栏既有姊妹项目介绍卡，也有工具/学习网站列表
+        # #153: 封面卡要排在最前面，所以这里先渲染，再让 render_tools 跳过页头
+        _items, _cats = section_payload(data, active_tab)
+        render_page_cover(active_tab, len(_items) or None, len(_cats) or None)
         render_test_toolset_tab()
+        render_tools(data, active_tab, head=False)
+    elif active_tab == WORKBENCH_TAB:
+        # #149: 三个视图放在侧栏切换，主区一次只渲染一个，页面不再拉得很长
+        view = st.sidebar.radio("视图", WORKBENCH_VIEWS, key="workbench_view", horizontal=False)
+        render_page_cover(WORKBENCH_TAB)
+        if view == RECIPE_TAB:
+            render_recipe_tab(data)
+        elif view == DECISION_TAB:
+            render_decision_tab(data)
+        else:
+            render_workspace_tab(data)
     elif active_tab == RECIPE_TAB:
         render_recipe_tab(data)
     elif active_tab == DECISION_TAB:
