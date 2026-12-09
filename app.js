@@ -4,19 +4,131 @@
 
   if (!app) return;
 
-  const CATEGORY_TABS = ['AI工具', '软件测试工具', 'OpenClaw', '场景配方'];
+  const CATEGORY_TABS = ['AI工具', '软件测试', 'OpenClaw', '方案中心'];
   const WORKSPACE_KEY = 'aitool-remix-workspace-v1';
   // Issue #86: 768 cards in one shot meant ~11.7k DOM nodes and a 57k px page.
-  // Render the first batch and let the user pull more.
+  // Issue #141: reference-site layout shows one row (6 cards) per board, with
+  // an in-place 查看更多 toggle. Keep this constant for backwards compatibility
+  // (tests and state.shown) but render sections with SECTION_PREVIEW_COUNT.
   const PAGE_SIZE = 60;
+  const SECTION_PREVIEW_COUNT = 20;
+  // #147: 热门工具只铺一行（6 个）当入口，不再给查看更多；最新收录下线。
+  const SECTION_DEFS = [{ key: 'hot', title: '热门工具', icon: 'hot' }];
+  const HOT_ROW_COUNT = 6;
+  // #156: 参考 ai-bot.cn 的聚合搜索——上方一行 5 个分组标签，点标签切换下方
+  // 那组「搜索目标」；选中目标后在搜索框回车，用它的 URL 模板跳过去搜。
+  // 配置只写在 data.json，静态包由 build_static_data.py 导出，避免双端漂移。
+  const SEARCH_GROUPS =
+    data.searchGroups && data.searchGroups.length
+      ? data.searchGroups
+      : [{ id: 'common', label: '常用', targets: [{ id: 'site', label: '站内', url: '', placeholder: '站内工具搜索' }] }];
+  const ENGINE_KEY = 'aitool-search-engine';
+  const GROUP_KEY = 'aitool-search-group';
+
+  function currentGroup() {
+    return SEARCH_GROUPS.find((g) => g.id === state.searchGroup) || SEARCH_GROUPS[0];
+  }
+
+  function currentTarget() {
+    const targets = currentGroup().targets || [];
+    return targets.find((t) => t.id === state.searchEngine) || targets[0] || { url: '' };
+  }
   const linkStatus = { checkedAt: '', failed: {} };
+  const SIDEBAR_KEY = 'aitool-sidebar-collapsed';
+  const SUBTREE_KEY = 'aitool-sidebar-subtrees';
+
+  function loadSubtreeOpen() {
+    try {
+      const raw = window.localStorage.getItem(SUBTREE_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveSubtreeOpen(map) {
+    try {
+      window.localStorage.setItem(SUBTREE_KEY, JSON.stringify(map));
+    } catch (error) {
+      /* private mode — in-memory state still works */
+    }
+  }
+
+  function loadSidebarCollapsed() {
+    try {
+      return window.localStorage.getItem(SIDEBAR_KEY) === '1';
+    } catch (error) {
+      return false;
+    }
+  }
+
+  function saveSidebarCollapsed(collapsed) {
+    try {
+      window.localStorage.setItem(SIDEBAR_KEY, collapsed ? '1' : '0');
+    } catch (error) {
+      /* private mode / storage disabled — in-memory state still works */
+    }
+  }
+
+  function applySidebarState() {
+    document.body.classList.toggle('sidebar-collapsed', state.sidebarCollapsed);
+  }
+
+  function loadSearchGroup() {
+    try {
+      const saved = window.localStorage.getItem(GROUP_KEY) || '';
+      return SEARCH_GROUPS.some((g) => g.id === saved) ? saved : SEARCH_GROUPS[0].id;
+    } catch (error) {
+      return SEARCH_GROUPS[0].id;
+    }
+  }
+
+  function saveSearchGroup(group) {
+    try {
+      window.localStorage.setItem(GROUP_KEY, group);
+    } catch (error) {
+      /* private mode — in-memory state still works */
+    }
+  }
+
+  function loadSearchEngine() {
+    const group = SEARCH_GROUPS.find((g) => g.id === loadSearchGroup()) || SEARCH_GROUPS[0];
+    const targets = group.targets || [];
+    const fallback = (targets[0] && targets[0].id) || 'site';
+    try {
+      const saved = window.localStorage.getItem(ENGINE_KEY) || '';
+      return targets.some((t) => t.id === saved) ? saved : fallback;
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function saveSearchEngine(engine) {
+    try {
+      window.localStorage.setItem(ENGINE_KEY, engine);
+    } catch (error) {
+      /* private mode — in-memory state still works */
+    }
+  }
+
   const state = {
     activeTab: (data.tabs && data.tabs[0]) || 'AI工具',
+    sidebarCollapsed: loadSidebarCollapsed(),
+    searchGroup: loadSearchGroup(),
+    searchEngine: loadSearchEngine(),
     search: '',
     shown: PAGE_SIZE,
+    // #157: 侧栏每个分类的子树展开状态（按分类名记）。默认收起，
+    // 点父项右侧的小指向才展开；收起也记下来，不再因为点一下就自动摊开。
+    subtreeOpen: loadSubtreeOpen(),
+    expandedSections: {},
+    // #145: 每个分类板块当前选中的子分类（空 = 全部）
+    subFilters: {},
+    workbenchView: '场景配方',
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
-      'knowledgePlanet',
+      'aboutSite',
     workspace: loadWorkspace(),
     decision: { section: '全部', task: '', open: false, api: false, chinese: false, free: false, private: false,
       weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 } }
@@ -140,10 +252,22 @@
   function getTabPayload(tab) {
     // #118: derive from the shared tabSources map (single source of truth).
     const source = (data.tabSources || {})[tab] || {};
-    return {
-      items: (source.items && data[source.items]) || [],
-      categories: (source.categories && data[source.categories]) || []
-    };
+    let items = (source.items && data[source.items]) || [];
+    let categories = (source.categories && data[source.categories]) || [];
+    // #148: 一个栏目可以吃多份数据源（「软件测试」= 测试工具 + 学习网站）
+    if (Array.isArray(source.extra)) {
+      items = items.slice();
+      categories = categories.slice();
+      source.extra.forEach((extra) => {
+        if (extra && extra.items && Array.isArray(data[extra.items])) items = items.concat(data[extra.items]);
+        if (extra && extra.categories) {
+          (data[extra.categories] || []).forEach((cat) => {
+            if (categories.indexOf(cat) === -1) categories.push(cat);
+          });
+        }
+      });
+    }
+    return { items, categories };
   }
 
   function itemSearchText(item) {
@@ -195,6 +319,11 @@
     const tabs = data.tabs || [];
     return `
       <div class="tab-bar" role="tablist" aria-label="栏目">
+        <button type="button" class="sidebar-toggle" data-sidebar-toggle
+          aria-label="${state.sidebarCollapsed ? '展开' : '收起'}侧栏"
+          aria-expanded="${!state.sidebarCollapsed}" title="${state.sidebarCollapsed ? '展开' : '收起'}侧栏">
+          <span class="sidebar-toggle-bars" aria-hidden="true"></span>
+        </button>
         ${tabs
           .map((tab, index) => {
             const active = tab === state.activeTab;
@@ -208,20 +337,148 @@
     `;
   }
 
+  // 侧栏图标 slug：矢量定义在 assets/sidebar-icons.css，两端共用同一套线性图标。
+  // 与 scripts/generate_sidebar_icons.py 的 CATEGORY_ICONS 保持同步（有守卫测试）。
+  const SIDE_ICONS = {
+    全部: 'all',
+    AI工具: 'sparkle',
+    AI图像: 'image',
+    AI视频: 'video',
+    AI写作: 'pen',
+    AI编程: 'code',
+    AI语音: 'mic',
+    数据文档: 'file',
+    本地部署: 'server',
+    智能体: 'brain',
+    效率工具: 'bolt',
+    安全合规: 'shield',
+    开发工具: 'terminal',
+    设计工具: 'palette',
+    AI3D: 'cube',
+    AI训练模型: 'network',
+    AI办公: 'folder',
+    AI影音编辑: 'film',
+    '接口/自动化测试工具': 'plug',
+    性能测试工具: 'gauge',
+    安全测试工具: 'shield',
+    '缺陷/用例管理工具': 'clipboard',
+    移动端测试工具: 'phone',
+    AI测试专属工具: 'flask',
+    官方权威: 'badge',
+    中文精选: 'book',
+    技能开发与进阶: 'gear',
+    英文进阶: 'globe',
+    生态与社区: 'users',
+    支付与卡: 'card',
+    社区: 'users',
+    市场: 'store',
+    教程指南: 'book',
+    提示词生成: 'sparkle',
+    评测与管理: 'clipboard',
+    官方资源: 'badge',
+    中文资源: 'book',
+    文档教程: 'book',
+    社区精选: 'star',
+    市场聚合: 'store',
+    插件目录: 'puzzle',
+    开发框架: 'layers',
+    官方服务器: 'server',
+    注册表导航: 'list',
+    调试工具: 'bug',
+    客户端生态: 'monitor',
+    社区交流: 'chat',
+    官方文档: 'file',
+    课程平台: 'cap',
+    资讯知识库: 'news',
+  };
+
+  const WORKBENCH_VIEWS = [
+    { key: '场景配方', icon: 'pen' },
+    { key: '选型决策器', icon: 'bolt' },
+    { key: '我的工作台', icon: 'folder' }
+  ];
+
+  function workbenchButtons() {
+    return WORKBENCH_VIEWS.map((v) => `
+      <button class="side-item ${state.workbenchView === v.key ? 'active' : ''}" data-workbench-view="${escapeHtml(v.key)}">
+        <span class="side-icon" data-icon="${escapeHtml(v.icon)}" aria-hidden="true"></span>
+        <span class="side-label">${escapeHtml(v.key)}</span>
+      </button>`).join('');
+  }
+
+  // #157: 侧栏分类树。参考 ai-bot.cn——每个分类项左边是图标，右边一个可点的
+  // 「小指向」caret（收起是 ›、展开是 ⌄）。点它就地展开/收起，子项缩进挂在
+  // 父项正下方；首项「常用XX工具」代表该分类全量，选中态和右侧板块胶囊联动。
+  function subtreeOpen(cat) {
+    return !!(state.subtreeOpen && state.subtreeOpen[cat]);
+  }
+
   function categoryButtons(categories, countMap, selected, className, withAll) {
     const entries = withAll ? ['全部'].concat(categories) : categories;
+    const isSide = className === 'side-item';
+    const subsAll = data.categorySubs || {};
     return entries
       .map((category) => {
         const count = countMap[category] || 0;
         const active = selected === category;
-        return (
-          `<button type="button" class="${className} ${active ? 'active' : ''}" data-category="${escapeHtml(category)}"` +
-          ` aria-pressed="${active}">` +
-          `${escapeHtml(category)} (${count})` +
-          `</button>`
-        );
+        const icon = isSide
+          ? `<span class="side-icon" data-icon="${escapeHtml(SIDE_ICONS[category] || 'sparkle')}" aria-hidden="true"></span>`
+          : '';
+        const subs = isSide && subsAll[category] ? subsAll[category] : [];
+        const open = subs.length > 0 && subtreeOpen(category);
+        const caret = subs.length
+          ? `<span class="side-caret${open ? ' open' : ''}" data-side-toggle="${escapeHtml(category)}"` +
+            ` role="button" tabindex="0" aria-expanded="${open}"` +
+            ` aria-label="${open ? '收起' : '展开'}${escapeHtml(category)}的子分类" title="展开/收起子分类"></span>`
+          : '';
+        const button =
+          `<button type="button" class="${className} ${active ? 'active' : ''}${caret ? ' has-subs' : ''}"` +
+          ` data-category="${escapeHtml(category)}" aria-pressed="${active}"` +
+          ` title="${escapeHtml(category)} (${count})">` +
+          `${icon}<span class="side-label">${escapeHtml(category)} (${count})</span></button>`;
+        // 分类按钮与右侧 caret 必须在同一行：侧栏是 grid，散着放会换行。
+        const row = isSide && caret
+          ? `<div class="side-row">${button}${caret}</div>`
+          : button;
+        if (!subs.length) return row;
+        const subActive = (state.subFilters || {})[category] || '';
+        const first = `<button type="button" class="side-item side-sub${subActive ? '' : ' active'}"` +
+          ` data-sub-cat="${escapeHtml(category)}" data-sub-label="">` +
+          `<span class="side-sub-label">常用${escapeHtml(category)}工具</span></button>`;
+        const children = subs
+          .map(
+            (sub) =>
+              `<button type="button" class="side-item side-sub${subActive === sub.label ? ' active' : ''}"` +
+              ` data-sub-cat="${escapeHtml(category)}" data-sub-label="${escapeHtml(sub.label)}">` +
+              `<span class="side-sub-label">${escapeHtml(sub.label)}</span></button>`
+          )
+          .join('');
+        return `${row}<div class="side-subtree" data-subtree="${escapeHtml(category)}"${open ? '' : ' hidden'}>${first}${children}</div>`;
       })
       .join('');
+  }
+
+  // ai-bot.cn 首页的四色快捷入口；这里换成项目自己的栏目，保持同样的
+  // 圆角色块 + 大字号排版，不用它的广告位。
+  function renderFeatureStrip() {
+    const tabs = data.tabs || [];
+    const picks = [
+      { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '每日快讯', tone: 'blue', mark: '✦' },
+      { tab: tabs.find((t) => t === 'AI工具') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
+      { tab: tabs.find((t) => t === 'Prompt') || tabs[2], text: '提示词库', tone: 'pink', mark: '✎' },
+      { tab: tabs.find((t) => t === '方案中心') || tabs[9], text: '场景配方', tone: 'cyan', mark: '▤' },
+    ].filter((p) => p.tab);
+    return `
+      <div class="feature-strip" role="group" aria-label="快捷入口">
+        ${picks
+          .map(
+            (p) =>
+              `<button type="button" class="feature-tile ${p.tone}" data-feature-tab="${escapeHtml(p.tab)}">` +
+              `<span class="feature-mark" aria-hidden="true">${p.mark}</span><span>${p.text}</span></button>`
+          )
+          .join('')}
+      </div>
+    `;
   }
 
   function renderCategorySidebar(payload, countMap) {
@@ -233,17 +490,22 @@
       <aside class="sidebar" data-filter-drawer role="dialog" aria-label="分类筛选">
         <p class="side-title">快速筛选</p>
         <div class="side-list" data-side-list>
-          ${categoryButtons(payload.categories, countMap, selected, 'side-item', true)}
+          ${
+            state.activeTab === '方案中心'
+              ? workbenchButtons()
+              : categoryButtons(payload.categories, countMap, selected, 'side-item', true)
+          }
         </div>
       </aside>
     `;
   }
 
+  // 栏目已改名「关于我们」，内部键 announcement / data-ann 沿用不改。
   function renderAnnouncementSidebar() {
     const sections = (data.announcement && data.announcement.sections) || [];
     return `
       <aside class="sidebar">
-        <p class="side-title">公告菜单</p>
+        <p class="side-title">内容导航</p>
         <div class="side-list">
           ${sections
             .map(
@@ -259,14 +521,47 @@
     `;
   }
 
-  function renderFilters(payload, countMap) {
+  // #156: hero 上方一行是「搜索分组」标签；点它只切下方那组目标，
+  // 既不跳栏目也不整页重渲染，搜索框里的词和光标都留着。
+  function renderSearchGroups() {
+    return `<div class="search-scope" role="group" aria-label="搜索分组">
+      ${SEARCH_GROUPS.map(
+        (g) =>
+          `<button type="button" class="scope-btn${state.searchGroup === g.id ? ' active' : ''}" ` +
+          `data-search-group="${escapeHtml(g.id)}" title="切换到「${escapeHtml(g.label)}」搜索">${escapeHtml(g.label)}</button>`
+      ).join('')}
+    </div>`;
+  }
+
+  function engineRowHtml() {
+    const group = currentGroup();
+    return `<div class="engine-group active" data-engine-group="${escapeHtml(group.id)}">
+      ${(group.targets || [])
+        .map(
+          (t) =>
+            `<button type="button" class="engine-btn${state.searchEngine === t.id ? ' active' : ''}" ` +
+            `data-engine="${escapeHtml(t.id)}" data-engine-url="${escapeHtml(t.url)}" ` +
+            `title="${t.url ? '站外搜索：' + escapeHtml(t.placeholder || t.label) : '在当前站内结果中筛选'}">${escapeHtml(t.label)}</button>`
+        )
+        .join('')}
+    </div>`;
+  }
+
+  function updateSearchPlaceholder() {
+    const input = app.querySelector('[data-search-input]');
+    if (input) input.placeholder = currentTarget().placeholder || '站内工具搜索';
+  }
+
+  function renderFilters(payload, countMap, hero) {
     // #85: on <992px the sidebar becomes a bottom drawer, and a horizontally
     // scrollable chip row is the quick filter. On >=992px CSS hides both and
     // the sticky sidebar returns — one visible filter entry per breakpoint.
+    // hero=true moves the search field into the centred header, mirroring
+    // ai-bot.cn's single wide search bar.
     const selected = selectedCategory(state.activeTab);
     const hasCategories = payload.categories.length > 0;
     return `
-      <div class="filters">
+      <div class="filters${hero ? ' hero-filters' : ''}">
         <div class="search-wrap">
           <label class="sr-only" for="site-search">搜索名称、描述或标签</label>
           <input
@@ -276,10 +571,16 @@
             autocomplete="off"
             aria-label="搜索名称、描述或标签"
             value="${escapeHtml(state.search)}"
-            placeholder="搜索名称、描述或标签"
+            placeholder="${hero ? escapeHtml(currentTarget().placeholder || '站内工具搜索') : '搜索名称、描述或标签'}"
           />
           <button class="search-clear" type="button" data-clear aria-label="清除搜索" ${state.search ? '' : 'hidden'}></button>
+          ${hero ? '<button class="search-submit" type="button" data-search-submit aria-label="开始搜索" title="开始搜索"></button>' : ''}
         </div>
+        ${
+          hero
+            ? `<div class="search-engines" role="group" aria-label="搜索目标">${engineRowHtml()}</div>`
+            : ''
+        }
         ${
           hasCategories
             ? `<div class="category-row" data-category-row role="group" aria-label="分类快选">
@@ -359,18 +660,191 @@
     return `<span>当前栏目：${escapeHtml(state.activeTab)}</span><span>结果：${count} / ${total}</span>`;
   }
 
+  // issue #141: curated boards mirroring the reference site. Hot = entries
+  // explicitly tagged 热门; latest = most recently appended (natural order).
+  function sectionPool(tab, kind) {
+    const payload = getTabPayload(tab);
+    const items = payload.items || [];
+    if (kind === 'hot') {
+      const pool = items.filter((it) => (it.tags || []).indexOf('热门') !== -1);
+      return pool.length ? pool : items.slice(0, SECTION_PREVIEW_COUNT);
+    }
+    return items.slice().reverse().slice(0, Math.max(24, SECTION_PREVIEW_COUNT * 4));
+  }
+
+  function sectionHtml(key, title, icon, pool, animate) {
+    if (!pool.length) return '';
+    const expanded = !!state.expandedSections[key];
+    const limit = key === 'hot' ? HOT_ROW_COUNT : SECTION_PREVIEW_COUNT;
+    const visible = expanded && key !== 'hot' ? pool : pool.slice(0, limit);
+    const grid = `<div class="mini-grid">${visible.map((it) => renderMiniCard(it)).join('')}</div>`;
+    const toggle = key !== 'hot' && pool.length > SECTION_PREVIEW_COUNT
+      ? `<div class="section-more-wrap"><button class="section-more" type="button" data-section-more="${escapeHtml(key)}" data-expanded="${expanded ? '1' : '0'}">${expanded ? '收起' : '查看更多 »'}</button></div>`
+      : '';
+    return `<section class="tool-section" data-section="${escapeHtml(key)}">
+      <div class="section-head"><span class="section-pill${icon === 'hot' ? ' hot-pill' : ''} section-pill--${escapeHtml(icon)}">${escapeHtml(title)}</span><span class="section-count">${pool.length} 个</span></div>
+      ${grid}${toggle}</section>`;
+  }
+
+  // #145: 紧凑卡片——小图标 + 名称 + 一行描述，用于分类板块的密排网格。
+  function renderMiniCard(item) {
+    const rawUrl = item.url || '';
+    const safeUrl = sanitizeHttpUrl(rawUrl);
+    const name = escapeHtml(item.name || '未命名');
+    const desc = escapeHtml(item.description || '暂无描述');
+    const icons = iconSources(item);
+    const primary = icons.local || icons.primary || icons.fallback;
+    const hit = safeUrl
+      ? `<a class="mini-hit" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${name}" title="${name} · ${desc.slice(0, 60)}"></a>`
+      : '';
+    return `<div class="mini-card" data-url="${escapeHtml(rawUrl)}">
+      <img class="mini-icon" src="${escapeHtml(primary)}" data-fallback1="${escapeHtml(icons.fallback)}" alt="" loading="lazy"
+        onerror="if(this.dataset.step){this.style.visibility='hidden';}else{this.dataset.step='1';this.src=this.dataset.fallback1;}" />
+      <span class="mini-text"><span class="mini-name">${name}</span><span class="mini-desc">${desc}</span></span>
+      ${isBadLink(rawUrl) ? '<i class="mini-warn" title="链接异常"></i>' : ''}
+      ${hit}
+      <button class="mini-fix" type="button" data-card-fix="${escapeHtml(item.name || '')}" title="链接失效、描述失实、分类错误都可以反馈">纠错</button>
+    </div>`;
+  }
+
+  function categoryGroups(items) {
+    const buckets = new Map();
+    (items || []).forEach((it) => {
+      const cat = it.category || '未分类';
+      if (!buckets.has(cat)) buckets.set(cat, []);
+      buckets.get(cat).push(it);
+    });
+    return Array.from(buckets.entries()).sort((a, b) => (b[1].length - a[1].length) || a[0].localeCompare(b[0]));
+  }
+
+  function subMatched(items, keywords) {
+    const needles = (keywords || []).map((k) => String(k).toLowerCase()).filter(Boolean);
+    if (!needles.length) return [];
+    return items.filter((it) => {
+      const hay = [it.name || '', it.description || '', ...(it.tags || [])].join(' ').toLowerCase();
+      return needles.some((n) => hay.indexOf(n) !== -1);
+    });
+  }
+
+  function chipsHtml(cat, subs) {
+    if (!subs || !subs.length) return '';
+    const active = (state.subFilters || {})[cat] || '';
+    const chips = [{ label: '全部', value: '' }, ...subs.map((s) => ({ label: s.label, value: s.label }))];
+    return `<div class="section-chips">${chips
+      .map((c) => {
+        const on = c.value ? active === c.value : !active;
+        return `<button class="section-chip${on ? ' active' : ''}" type="button" data-chip-cat="${escapeHtml(cat)}" data-chip-label="${escapeHtml(c.value)}">${escapeHtml(c.label)}</button>`;
+      })
+      .join('')}</div>`;
+  }
+
+  function categorySectionHtml(cat, pool, animate) {
+    if (!pool.length) return '';
+    const subs = (data.categorySubs && data.categorySubs[cat]) || [];
+    const active = (state.subFilters || {})[cat] || '';
+    let items = pool;
+    if (active) {
+      const rule = subs.find((s) => s.label === active);
+      const matched = rule ? subMatched(pool, rule.keywords) : [];
+      if (matched.length) items = matched;
+    }
+    const key = 'cat:' + cat;
+    const expanded = !!state.expandedSections[key];
+    const visible = expanded ? items : items.slice(0, SECTION_PREVIEW_COUNT);
+    const toggle = items.length > SECTION_PREVIEW_COUNT
+      ? `<button class="section-more" type="button" data-section-more="${escapeHtml(key)}" data-expanded="${expanded ? '1' : '0'}">${expanded ? '收起' : '查看更多 »'}</button>`
+      : '';
+    const iconSlug = SIDE_ICONS[cat] || 'sparkle';
+    return `<section class="tool-section tool-section--cat" data-section="${escapeHtml(key)}" id="sec-${escapeHtml(cat)}">
+      <div class="section-head">
+        <span class="side-icon section-icon" data-icon="${escapeHtml(iconSlug)}" aria-hidden="true"></span>
+        <span class="section-title">${escapeHtml(cat)}</span>
+        <span class="section-count">${items.length} 个</span>
+      </div>
+      <div class="section-bar">${chipsHtml(cat, subs)}<span class="section-bar-spacer"></span>${toggle}</div>
+      <div class="mini-grid">${visible.map((it) => renderMiniCard(it)).join('')}</div>
+      </section>`;
+  }
+
+  function categorySectionsHtml(items, animate) {
+    return categoryGroups(items).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
+  }
+
+  function curatedSectionsHtml() {
+    // 仅在默认「全部」分类且无搜索词时显示，和 Streamlit 端一致。
+    if (state.search || selectedCategory(state.activeTab) !== '全部') return '';
+    return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('');
+  }
+
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
-    const shown = filtered.slice(0, state.shown);
+    // #145: AI工具 栏改成「一分类一板块」（参考站版式），每个板块自带子分类
+    // 胶囊和查看更多；其他栏目仍是单一大网格。
+    if (state.activeTab === 'AI工具') {
+      const html = filtered.length
+        ? categorySectionsHtml(filtered, animate)
+        : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
+            <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
+      return { html, count: filtered.length, total: payload.items.length };
+    }
+    const resultKey = 'result_' + state.activeTab + '_' + selectedCategory(state.activeTab);
+    const expanded = !!state.expandedSections[resultKey];
+    // issue #141: 分类结果先一批 6 个；state.shown 保留给旧测试 / 其他入口。
+    const limit = Math.min(SECTION_PREVIEW_COUNT, state.shown);
+    const shown = expanded ? filtered.slice(0, state.shown) : filtered.slice(0, limit);
     const rest = filtered.length - shown.length;
     const body = shown.length
       ? `<div class="grid${animate ? '' : ' no-anim'}">${shown.map((item, index) => renderCard(item, index, animate)).join('')}</div>` +
         (rest > 0
-          ? `<div class="load-more-wrap"><button class="load-more" type="button" data-load-more>加载更多（还有 ${rest} 条）</button></div>`
+          ? expanded
+            ? `<div class="load-more-wrap"><button class="load-more" type="button" data-load-more>加载更多（还有 ${rest} 条）</button></div>`
+            : `<button class="section-more" type="button" data-section-more="${escapeHtml(resultKey)}" data-expanded="0">查看更多（还有 ${rest} 个）</button>`
           : '')
       : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
           <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
     return { html: body, count: filtered.length, total: payload.items.length };
+  }
+
+  const TAB_INTRO = {
+    Prompt: ['提示词与生成器', '按场景挑模板，复制即用；含写作、编程、绘图等方向。'],
+    Skill: ['Skill 索引', '可搜索的完整 Skill 列表；上方热点是高星自动榜单。'],
+    MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
+    OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
+    软件测试: ['测试工具 + 学习资源', '接口/性能/安全/用例管理工具，以及社区、课程与文档。'],
+    方案中心: ['配方 · 选型 · 收藏', '组合方案、按权重做选型、把结果收进自己的工作台。'],
+    关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
+  };
+
+  const COVER_TABS = ['软件测试', '方案中心'];
+
+  function renderPageCover(tab, payload) {
+    const info = TAB_INTRO[tab] || [tab, ''];
+    const count = (payload.items || []).length;
+    const cats = (payload.categories || []).length;
+    const badges = [];
+    if (count) badges.push(`${count} 个资源`);
+    if (cats) badges.push(`${cats} 个分类`);
+    return `<section class="page-cover">
+      <div class="cover-left">
+        <span class="side-icon cover-icon" data-icon="${escapeHtml(SIDE_ICONS[tab] || 'sparkle')}" aria-hidden="true"></span>
+        <div><div class="cover-title">${escapeHtml(info[0])}</div><p class="cover-desc">${escapeHtml(info[1])}</p></div>
+      </div>
+      ${badges.length ? `<span class="cover-badge">${escapeHtml(badges.join(' · '))}</span>` : ''}
+    </section>`;
+  }
+
+  function renderPageHead(tab, payload) {
+    if (COVER_TABS.indexOf(tab) !== -1) return renderPageCover(tab, payload);
+    const info = TAB_INTRO[tab] || [tab, ''];
+    const count = (payload.items || []).length;
+    return `<header class="page-head">
+      <div class="page-head-row">
+        <span class="side-icon page-head-icon" data-icon="${escapeHtml(SIDE_ICONS[tab] || 'sparkle')}" aria-hidden="true"></span>
+        <span class="page-head-title">${escapeHtml(info[0])}</span>
+        ${count ? `<span class="page-head-count">${count} 个</span>` : ''}
+      </div>
+      <p class="page-head-desc">${escapeHtml(info[1])}</p>
+    </header>`;
   }
 
   function renderAnnouncementPanel() {
@@ -378,18 +852,36 @@
     const current = sections.find((section) => section.id === state.activeAnnouncement) || sections[0];
 
     if (!current) {
-      return '<section class="main-panel"><div class="announcement">暂无公告内容。</div></section>';
+      return '<section class="main-panel"><div class="announcement">暂无关于我们内容。</div></section>';
     }
+
+    // 和 Streamlit 版共用同一套 DOM 与类名。bullets 可以是 {label, text}
+    // 的「小标题 + 说明」，也兼容早期纯字符串列表，两端渲染结果一致。
+    const bullets = (current.bullets || [])
+      .map((line, idx) => {
+        const isObject = line && typeof line === 'object' && !Array.isArray(line);
+        const label = isObject ? escapeHtml(line.label || '') : '';
+        const text = escapeHtml(isObject ? line.text || '' : String(line));
+        const body = label ? `<strong class="ann-label">${label}</strong>${text}` : text;
+        return `<li><span class="ann-no">${String(idx + 1).padStart(2, '0')}</span><span class="ann-line">${body}</span></li>`;
+      })
+      .join('');
+    const footer = current.footer ? `<div class="ann-footer">${escapeHtml(current.footer)}</div>` : '';
+    const ctaUrl = current.ctaUrl ? sanitizeHttpUrl(current.ctaUrl) : '';
+    const cta =
+      current.ctaText && ctaUrl
+        ? `<div class="ann-cta-wrap"><a class="ann-cta-btn" href="${escapeHtml(ctaUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(current.ctaText)}</a></div>`
+        : '';
 
     return `
       <section class="main-panel">
-        <article class="announcement">
-          <h2>${escapeHtml(current.title)}</h2>
-          <p>${escapeHtml(current.intro)}</p>
-          <ul>
-            ${(current.bullets || []).map((line) => `<li>${escapeHtml(line)}</li>`).join('')}
-          </ul>
-          <div class="announcement-footer">${escapeHtml(current.footer || '')}</div>
+        <article class="ann-shell">
+          <div class="ann-kicker">ABOUT US</div>
+          <div class="ann-title">${escapeHtml(current.title || '')}</div>
+          <div class="ann-intro">${escapeHtml(current.intro || '')}</div>
+          <ul class="ann-list">${bullets}</ul>
+          ${footer}
+          ${cta}
         </article>
       </section>
     `;
@@ -480,7 +972,7 @@
   }
 
   function decisionPayload() {
-    return ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试工具', '软件测试学习网站']
+    return ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试']
       .map((tab) => ({ tab, payload: getTabPayload(tab) }))
       .filter((entry) => entry.payload.items.length);
   }
@@ -703,7 +1195,7 @@
     return lines.join('\n');
   }
 
-  // #128: 「测试工程师常用工具集」是纯静态介绍卡（姊妹项目 qa-toolkit），
+  // #128+#148: 「软件测试」栏顶部是纯静态介绍卡（姊妹项目 qa-toolkit），
   // 之前只在 Streamlit 端渲染，静态端整栏都看不到。文案统一放在 data.json
   // 的 toolset 里，两端读同一份，避免以后又各写一遍。
   function renderToolsetPanel() {
@@ -835,35 +1327,58 @@
     // longer throws away what the user typed.
     if (renderedTab !== state.activeTab) {
       state.shown = PAGE_SIZE;
+      state.expandedSections = {};
       renderedTab = state.activeTab;
     }
     const special =
-      state.activeTab === '场景配方'
+      state.activeTab === '方案中心'
+        ? renderPageCover('方案中心', { items: [], categories: [] }) +
+          (state.workbenchView === '选型决策器'
+          ? renderDecisionPanel()
+          : state.workbenchView === '我的工作台'
+          ? renderWorkspacePanel()
+          : renderRecipesPanel())
+        : state.activeTab === '场景配方'
         ? renderRecipesPanel()
         : state.activeTab === '选型决策器'
         ? renderDecisionPanel()
         : state.activeTab === '我的工作台'
         ? renderWorkspacePanel()
-        : state.activeTab === '测试工程师常用工具集'
+        : state.activeTab === '软件测试'
         ? renderToolsetPanel()
         : null;
-    const isAnnouncement = state.activeTab === '公告';
+    const isAnnouncement = state.activeTab === '关于我们';
     const payload = getTabPayload(state.activeTab);
     const searched = filterByKeyword(payload.items, state.search);
     const countMap = payload.categories.length
       ? categoryCountMap(searched, payload.categories)
       : { 全部: searched.length };
-    const hasCategorySidebar = !isAnnouncement && !special && payload.categories.length > 0;
+    // #149: 方案中心 也用左侧栏，只是栏里放的是三个视图而不是分类
+    const isWorkbenchTab = state.activeTab === '方案中心';
+    const hasCategorySidebar =
+      !isAnnouncement && (isWorkbenchTab || (!special && payload.categories.length > 0));
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
     const results = isAnnouncement ? null : resultsHtml(payload, true);
 
+    // #152: 大 hero 只在 AI工具 出现；其他栏目用紧凑页头
+    const isHomeTab = state.activeTab === 'AI工具';
+    const showMainSearch = isHomeTab;
     app.innerHTML = `
-      <header class="hero">
-        <h1>${escapeHtml((data.siteMeta && data.siteMeta.title) || '资源导航')}</h1>
-        <p>${escapeHtml((data.siteMeta && data.siteMeta.subtitle) || '')}</p>
-        <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
-      </header>
       ${renderTabs()}
+      ${
+        isHomeTab
+          ? `<header class="hero">
+        <h1 class="hero-title">
+          <img src="./assets/logo-remix.svg" alt="${escapeHtml((data.siteMeta && data.siteMeta.title) || '资源导航')}" />
+        </h1>
+        <p>${escapeHtml((data.siteMeta && data.siteMeta.subtitle) || '')}</p>
+        ${renderSearchGroups()}
+        ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
+        <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
+        <div class="promo-banners"><span class="promo-a">每日 AI 快报 · 实时更新</span><span class="promo-b">950 个资源 · 每周自动巡检</span></div>
+      </header>`
+          : isAnnouncement ? '' : renderPageHead(state.activeTab, payload)
+      }
       <section class="${shellClass}" id="main-panel" role="tabpanel" aria-label="${escapeHtml(state.activeTab)}">
         ${
           isAnnouncement
@@ -877,9 +1392,10 @@
             ? special
             : isAnnouncement
             ? renderAnnouncementPanel()
-            : `<section class="main-panel">
-                <div class="toolboard">
-                  ${renderFilters(payload, countMap)}
+            :               `<section class="main-panel">
+                <div class="toolboard" data-results-anchor>
+                  ${showMainSearch ? curatedSectionsHtml() : ''}
+                  ${showMainSearch ? '' : renderFilters(payload, countMap)}
                   <div class="meta-row" data-meta aria-live="polite">${renderMeta(results.count, results.total)}</div>
                   <div data-results>${results.html}</div>
                 </div>
@@ -908,7 +1424,12 @@
     if (meta) meta.innerHTML = renderMeta(results.count, results.total);
 
     const side = app.querySelector('[data-side-list]');
-    if (side) side.innerHTML = categoryButtons(payload.categories, countMap, selected, 'side-item', true);
+    if (side) {
+      side.innerHTML =
+        state.activeTab === '方案中心'
+          ? workbenchButtons()
+          : categoryButtons(payload.categories, countMap, selected, 'side-item', true);
+    }
 
     const chips = app.querySelector('[data-category-row]');
     if (chips) chips.innerHTML = categoryButtons(payload.categories, countMap, selected, 'category-chip', true);
@@ -918,6 +1439,13 @@
 
     const input = app.querySelector('[data-search-input]');
     if (input && input.value !== state.search) input.value = state.search;
+  }
+
+  // 点击左侧分类后把右侧内容定位到结果区顶部；平滑滚动，但要避开吸顶栏目栏。
+  function scrollToResults() {
+    const anchor = app.querySelector('[data-results-anchor]');
+    if (!anchor || typeof anchor.scrollIntoView !== 'function') return;
+    anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   function closeFilterDrawer() {
@@ -942,6 +1470,10 @@
     if (element.matches('[data-ann]')) return `[data-ann="${element.getAttribute('data-ann')}"]`;
     if (element.matches('[data-filter-toggle]')) return '[data-filter-toggle]';
     if (element.matches('[data-load-more]')) return '[data-load-more]';
+    if (element.matches('[data-section-more]')) return `[data-section-more="${element.getAttribute('data-section-more')}"]`;
+    if (element.matches('[data-chip-cat]')) {
+      return `[data-chip-cat="${element.getAttribute('data-chip-cat')}"][data-chip-label="${element.getAttribute('data-chip-label')}"]`;
+    }
     return null;
   }
 
@@ -955,20 +1487,78 @@
   }
 
   app.addEventListener('click', (event) => {
+    // #156: 切分组——只替换分组标签与下方目标行，不整页重渲染，
+    // 搜索框里的关键词、光标位置和输入焦点都保留。
+    const groupBtn = event.target.closest('[data-search-group]');
+    if (groupBtn) {
+      const gid = groupBtn.getAttribute('data-search-group');
+      if (!SEARCH_GROUPS.some((g) => g.id === gid)) return;
+      state.searchGroup = gid;
+      saveSearchGroup(gid);
+      const targets = currentGroup().targets || [];
+      state.searchEngine = (targets[0] && targets[0].id) || 'site';
+      saveSearchEngine(state.searchEngine);
+      app.querySelectorAll('[data-search-group]').forEach((b) => {
+        b.classList.toggle('active', b === groupBtn);
+      });
+      const row = app.querySelector('.search-engines');
+      if (row) row.innerHTML = engineRowHtml();
+      updateSearchPlaceholder();
+      return;
+    }
+
+    // #156: 组内选目标——只切选中态并持久化，不重渲染（避免丢失输入焦点）。
+    const engineBtn = event.target.closest('[data-engine]');
+    if (engineBtn) {
+      const id = engineBtn.getAttribute('data-engine');
+      if ((currentGroup().targets || []).some((t) => t.id === id)) {
+        state.searchEngine = id;
+        saveSearchEngine(id);
+        app.querySelectorAll('.engine-group.active [data-engine]').forEach((b) => {
+          b.classList.toggle('active', b === engineBtn);
+        });
+        updateSearchPlaceholder();
+      }
+      return;
+    }
+
+    const sidebarToggle = event.target.closest('[data-sidebar-toggle]');
+    if (sidebarToggle) {
+      state.sidebarCollapsed = !state.sidebarCollapsed;
+      saveSidebarCollapsed(state.sidebarCollapsed);
+      applySidebarState();
+      const label = state.sidebarCollapsed ? '展开' : '收起';
+      sidebarToggle.setAttribute('aria-label', label + '侧栏');
+      sidebarToggle.setAttribute('aria-expanded', String(!state.sidebarCollapsed));
+      sidebarToggle.setAttribute('title', label + '侧栏');
+      return;
+    }
+
     // #103: card-level feedback entry. The whole card is an <a>, so cancel
     // navigation before anything else handles the click.
     const cardFix = event.target.closest('[data-card-fix]');
     if (cardFix) {
       event.preventDefault();
       const name = cardFix.getAttribute('data-card-fix') || '';
-      const card = cardFix.closest('.card');
-      const link = card && card.getAttribute('href');
+      const card = cardFix.closest('.card, .mini-card');
+      const hit = card && card.querySelector('.mini-hit');
+      const link = (card && card.getAttribute('href')) || (hit && hit.getAttribute('href')) || (card && card.getAttribute('data-url')) || '';
       const params = new URLSearchParams();
       params.set('template', 'data-feedback.yml');
       params.set('title', `[纠错] ${name}`);
       params.set('name', name);
       params.set('url', link || '');
       window.open('https://github.com/LUCAS-LYX025/aitool-remix/issues/new?' + params.toString(), '_blank', 'noopener');
+      return;
+    }
+
+    const featureBtn = event.target.closest('[data-feature-tab]');
+    if (featureBtn) {
+      cancelScheduledSearchRender();
+      state.activeTab = featureBtn.getAttribute('data-feature-tab');
+      state.shown = PAGE_SIZE;
+      closeFilterDrawer();
+      renderWithFocusRestore();
       return;
     }
 
@@ -998,14 +1588,75 @@
       return;
     }
 
+    // #157: 点父项右侧的小指向——只切这一棵子树，不整页重渲染、不滚动、
+    // 不丢搜索词。展开状态写进 localStorage，切 tab 回来还在。
+    const sideToggle = event.target.closest('[data-side-toggle]');
+    if (sideToggle) {
+      const cat = sideToggle.getAttribute('data-side-toggle') || '';
+      const tree = app.querySelector(`[data-subtree="${CSS.escape(cat)}"]`);
+      const next = !sideToggle.classList.contains('open');
+      if (!state.subtreeOpen) state.subtreeOpen = {};
+      state.subtreeOpen[cat] = next;
+      saveSubtreeOpen(state.subtreeOpen);
+      sideToggle.classList.toggle('open', next);
+      sideToggle.setAttribute('aria-expanded', String(next));
+      sideToggle.setAttribute('aria-label', `${next ? '收起' : '展开'}${cat}的子分类`);
+      if (tree) tree.hidden = !next;
+      return;
+    }
+
     const categoryBtn = event.target.closest('[data-category]');
     if (categoryBtn) {
       cancelScheduledSearchRender();
       state['category_' + state.activeTab] = categoryBtn.getAttribute('data-category') || '全部';
       state.shown = PAGE_SIZE;
       closeFilterDrawer();
-      if (state.activeTab === '场景配方') render();
+      if (state.activeTab === '方案中心' || state.activeTab === '场景配方') render();
       else refreshResults();
+      scrollToResults();
+      return;
+    }
+
+    // issue #141: 板块「查看更多 / 收起」就地切换。
+    // #145: 分类板块里的子分类胶囊——就地筛选，不跳页不刷新
+    const subItem = event.target.closest('[data-sub-cat]');
+    if (subItem) {
+      const cat = subItem.getAttribute('data-sub-cat') || '';
+      const label = subItem.getAttribute('data-sub-label') || '';
+      if (!state.subFilters) state.subFilters = {};
+      if (state.subFilters[cat] === label) delete state.subFilters[cat];
+      else state.subFilters[cat] = label;
+      closeFilterDrawer();
+      renderWithFocusRestore();
+      const target = document.getElementById('sec-' + cat);
+      if (target) target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      return;
+    }
+
+    const wbView = event.target.closest('[data-workbench-view]');
+    if (wbView) {
+      state.workbenchView = wbView.getAttribute('data-workbench-view') || '场景配方';
+      closeFilterDrawer();
+      renderWithFocusRestore();
+      return;
+    }
+
+    const chip = event.target.closest('[data-chip-cat]');
+    if (chip) {
+      const cat = chip.getAttribute('data-chip-cat') || '';
+      const label = chip.getAttribute('data-chip-label') || '';
+      if (!state.subFilters) state.subFilters = {};
+      if (!label || state.subFilters[cat] === label) delete state.subFilters[cat];
+      else state.subFilters[cat] = label;
+      renderWithFocusRestore();
+      return;
+    }
+
+    const sectionMore = event.target.closest('[data-section-more]');
+    if (sectionMore) {
+      const key = sectionMore.getAttribute('data-section-more');
+      state.expandedSections[key] = sectionMore.getAttribute('data-expanded') !== '1';
+      renderWithFocusRestore();
       return;
     }
 
@@ -1210,7 +1861,9 @@
           private: Boolean(d.private),
           weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2, ...(d.weights || {}) }
         };
-        state.activeTab = '选型决策器';
+        // #149: 视图收进「方案中心」侧栏，复用后切到决策视图
+        state.activeTab = '方案中心';
+        state.workbenchView = '选型决策器';
         renderedTab = null;
         render();
         return;
@@ -1274,6 +1927,21 @@
       return;
     }
 
+    // #158: 圆形放大镜——站外目标带关键词新标签打开，站内目标聚焦并定位结果。
+    const submitBtn = event.target.closest('[data-search-submit]');
+    if (submitBtn) {
+      const sInput = app.querySelector('[data-search-input]');
+      const sEngine = currentTarget();
+      const sKeyword = sInput ? (sInput.value || '').trim() : '';
+      if (sEngine && sEngine.url && sKeyword) {
+        window.open(sEngine.url + encodeURIComponent(sKeyword), '_blank', 'noopener');
+      } else if (sInput) {
+        sInput.focus();
+        scrollToResults();
+      }
+      return;
+    }
+
     const clearBtn = event.target.closest('[data-clear]');
     if (clearBtn) {
       cancelScheduledSearchRender();
@@ -1286,6 +1954,15 @@
       }
       refreshResults();
     }
+  });
+
+  // #157: caret 用 span[role=button]，补键盘触发，保证可访问性。
+  app.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== ' ') return;
+    const caret = event.target.closest ? event.target.closest('[data-side-toggle]') : null;
+    if (!caret) return;
+    event.preventDefault();
+    caret.click();
   });
 
   // #88: ArrowLeft / ArrowRight / Home / End move focus and activation across
@@ -1307,6 +1984,19 @@
       target.focus();
       target.click();
     }
+  });
+
+  // #156: 搜索框回车——站内目标保持原筛选（不拦截）；站外目标新标签跳转。
+  app.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter') return;
+    const input = event.target;
+    if (!input.matches || !input.matches('[data-search-input]')) return;
+    const engine = currentTarget();
+    if (!engine || !engine.url) return; // 站内：让原有筛选逻辑照常工作
+    const keyword = (input.value || '').trim();
+    if (!keyword) return;
+    event.preventDefault();
+    window.open(engine.url + encodeURIComponent(keyword), '_blank', 'noopener');
   });
 
   // CJK input methods fire `input` on every pinyin keystroke; re-rendering then
@@ -1414,5 +2104,6 @@
     score: decisionScore
   };
 
+  applySidebarState();
   render();
 })();

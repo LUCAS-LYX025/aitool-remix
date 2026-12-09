@@ -24,7 +24,7 @@ def _load_app():
 
 def test_new_tabs_and_recipes_are_published():
     data = validate_data.load_data()
-    for tab in ("场景配方", "选型决策器", "我的工作台"):
+    for tab in ("方案中心",):
         assert tab in data["tabs"]
     recipes = data["recipes"]
     assert len(recipes) >= 8
@@ -38,7 +38,7 @@ def test_new_tabs_and_recipes_are_published():
 def test_static_bundle_exposes_recipes_and_new_tabs():
     payload = build_static_data.build_payload()
     assert payload["recipes"]
-    for tab in ("场景配方", "选型决策器", "我的工作台"):
+    for tab in ("方案中心",):
         assert tab in payload["tabs"]
     ids = [r["id"] for r in payload["recipes"]]
     assert ids == [r["id"] for r in validate_data.load_data()["recipes"]]
@@ -158,8 +158,7 @@ def test_tab_sources_drives_all_sections():
     sources = data["tabSources"]
     expected = {
         "AI工具": "aiTools", "Prompt": "prompts", "Skill": "skills",
-        "MCP": "mcps", "OpenClaw": "openClaw", "软件测试工具": "testTools",
-        "软件测试学习网站": "learningSites",
+        "MCP": "mcps", "OpenClaw": "openClaw", "软件测试": "testTools",
     }
     for tab, key in expected.items():
         assert tab in sources, f"tabSources missing {tab}"
@@ -176,8 +175,14 @@ def test_section_payload_uses_tab_sources():
         items, categories = app.section_payload(data, tab)
         source = (data.get("tabSources") or {}).get(tab, {})
         if source:
-            assert len(items) == len(data[source["items"]]), f"items mismatch for {tab}"
-            assert len(categories) == len(data[source["categories"]]), f"categories mismatch for {tab}"
+            expected = len(data[source["items"]])
+            for extra in source.get("extra") or []:
+                expected += len(data.get(extra.get("items"), []))
+            assert len(items) == expected, f"items mismatch for {tab}"
+            expected_cats = len(data[source["categories"]])
+            for extra in source.get("extra") or []:
+                expected_cats += len(data.get(extra.get("categories"), []))
+            assert len(categories) == expected_cats, f"categories mismatch for {tab}"
 
 
 def test_decision_metrics_match_shared_fixtures():

@@ -300,26 +300,26 @@ def test_cold_start_has_no_exception(offline_app):
 
 def test_deep_link_restores_tab_keyword_and_category(offline_app):
     at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "软件测试工具"
+    at.query_params["tab"] = "软件测试"
     at.query_params["q"] = "selenium"
     at.query_params["category"] = "性能测试工具"
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert at.radio[0].value == "软件测试工具", "?tab= must select the section"
+    assert at.radio[0].value == "软件测试", "?tab= must select the section"
     assert _ss(at, "search") == "selenium", "?q= must survive the radio update"
-    assert _ss(at, "category_by_tab", {}).get("软件测试工具") == "性能测试工具"
+    assert _ss(at, "category_by_tab", {}).get("软件测试") == "性能测试工具"
 
 
-def test_deep_link_opens_announcement(offline_app, data):
+def test_deep_link_opens_about_us_section(offline_app, data):
     ann_id = data["announcement"]["sections"][0]["id"]
     at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "公告"
+    at.query_params["tab"] = "关于我们"
     at.query_params["ann"] = ann_id
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert at.radio[0].value == "公告"
+    assert at.radio[0].value == "关于我们"
     assert _ss(at, "ann_section") == ann_id
 
 
@@ -335,7 +335,7 @@ def test_switching_section_clears_keyword(offline_app):
 
 
 def test_new_feature_tabs_render_without_exception(offline_app):
-    for tab in ("场景配方", "选型决策器", "我的工作台"):
+    for tab in ("方案中心",):
         at = _app(offline_app / "app.py")
         at.query_params["tab"] = tab
         at.run()
@@ -344,7 +344,9 @@ def test_new_feature_tabs_render_without_exception(offline_app):
 
 
 def test_tool_cards_render_in_one_grid_block(offline_app):
-    """Tool cards ship as ONE block-level .card-grid wrapper (#19, #137).
+    """Tool cards ship as ONE block-level grid wrapper (#19/#137/#145).
+
+    AI工具 栏现在按分类拆成多个板块，每块一个 .mini-grid；其他栏目仍是 .card-grid。
 
     #137 replaced the hard-coded st.columns(3) with a CSS grid so the column
     count can respond to the viewport. The block-level <div> still matters:
@@ -359,10 +361,10 @@ def test_tool_cards_render_in_one_grid_block(offline_app):
     assert not at.exception, [str(e.value) for e in at.exception]
     # NB: match the HTML attribute, not the CSS selector — both strings also
     # appear inside <style> blocks.
-    grid_blocks = [m for m in at.markdown if "class='card-grid'" in str(m.value)]
-    assert grid_blocks, "tool cards must render inside a .card-grid block"
-    assert "class='card-cell'" in str(grid_blocks[0].value), "each card needs its own .card-cell"
-    assert str(grid_blocks[0].value).startswith("<div class='card-grid'>"), (
+    grid_blocks = [m for m in at.markdown if "class='mini-grid'" in str(m.value)]
+    assert grid_blocks, "AI工具 cards must render inside a .mini-grid block"
+    assert "class='mini-card'" in str(grid_blocks[0].value), "each card needs its own .mini-card"
+    assert str(grid_blocks[0].value).startswith("<section class='tool-section"), (
         "the grid wrapper must be a block-level div or markdown-it breaks the "
         "first card's link"
     )
@@ -403,7 +405,7 @@ def test_news_tab_deep_link_keyword(offline_app):
 
 @pytest.mark.parametrize(
     "tab",
-    ["AI工具", "Prompt", "Skill", "MCP", "OpenClaw", "软件测试工具", "软件测试学习网站"],
+    ["AI工具", "Prompt", "Skill", "MCP", "OpenClaw", "软件测试"],
 )
 def test_every_tool_section_renders(offline_app, tab):
     """Guards the st.pills compatibility fix: 1.37 has no st.pills at all."""

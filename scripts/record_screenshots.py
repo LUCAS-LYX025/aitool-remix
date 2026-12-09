@@ -40,7 +40,7 @@ SCREENSHOTS = [
     ("OpenClaw", "05_openclaw.jpg"),
     ("软件测试工具", "06_test_tools.jpg"),
     ("软件测试学习网站", "07_learning_sites.jpg"),
-    ("公告", "08_announcement.jpg"),
+    ("关于我们", "08_announcement.jpg"),
 ]
 
 GIFS = [
