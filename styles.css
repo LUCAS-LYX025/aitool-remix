@@ -2171,6 +2171,7 @@ a.card {
 /* #145 分类板块：图标 + 分类名 + 子分类胶囊（对齐 Streamlit 端） */
 .tool-section--cat {
   margin: 2px 0 18px;
+  scroll-margin-top: 84px;
 }
 
 .tool-section--cat .section-head {

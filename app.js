@@ -1543,6 +1543,15 @@
     anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
+  // #167: 点侧栏子项后，把目标分类板块滚进视口——滚到板块本身（不是页面
+  // 顶部，#163）。板块节点在 refreshSection 后仍保留，所以滚动定位安全。
+  // 用元素自身 scrollIntoView + CSS scroll-margin-top 避开吸顶栏目栏。
+  function scrollToCategory(cat) {
+    const sec = app.querySelector('[data-section="cat:' + CSS.escape(cat) + '"]');
+    if (!sec || typeof sec.scrollIntoView !== 'function') return;
+    sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
   function closeFilterDrawer() {
     const drawer = app.querySelector('[data-filter-drawer]');
     const overlay = app.querySelector('[data-drawer-overlay]');
@@ -1723,6 +1732,8 @@
       else state.subFilters[cat] = label;
       closeFilterDrawer();
       if (!refreshSection(cat)) renderWithFocusRestore();
+      // #167: 侧栏子项在视口外时把对应板块滚进来；就地筛选不变。
+      scrollToCategory(cat);
       return;
     }
 
