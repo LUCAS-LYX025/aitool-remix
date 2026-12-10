@@ -2667,3 +2667,145 @@ a.card {
   border-right: 6px solid transparent;
   border-top: 7px solid var(--color-primary);
 }
+
+/* ------------------------------------------------------------- compare */
+/* #170: 资源对比改成选项切换 + 可点 chip，样式全部走语义令牌，深色模式无需
+   另写覆盖；窄屏时选项行横向滚动，表格仍可左右滑动查看。 */
+.compare-panel {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding: 18px 20px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-surface-raised);
+  box-shadow: var(--shadow-card);
+}
+
+.compare-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.compare-head h2 {
+  margin: 0;
+  font-size: var(--text-lg);
+}
+
+.compare-switch {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: var(--color-primary-soft);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.compare-option {
+  flex: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 7px 16px;
+  background: transparent;
+  color: var(--color-text-muted);
+  font: inherit;
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.compare-option:hover {
+  color: var(--color-text);
+}
+
+.compare-option.active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.compare-hint {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.compare-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 148px;
+  overflow-y: auto;
+  padding: 2px;
+}
+
+.compare-chip {
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  padding: 6px 13px;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: var(--text-sm);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.compare-chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.compare-chip.active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.compare-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.compare-actions .panel-btn {
+  margin-top: 0;
+  min-height: 32px;
+  padding: 5px 12px;
+}
+
+.compare-table-wrap {
+  overflow-x: auto;
+}
+
+.compare-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--text-sm);
+}
+
+.compare-table th,
+.compare-table td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: top;
+  line-height: 1.6;
+}
+
+.compare-table thead th {
+  color: var(--color-text);
+  background: var(--color-primary-soft);
+}
+
+.compare-table tbody th {
+  width: 96px;
+  color: var(--color-text-muted);
+  font-weight: 600;
+  white-space: nowrap;
+}

@@ -870,3 +870,64 @@ test('#163/#167: 侧栏子项点击就地筛选当前板块，并滚到该板块
   assert.deepStrictEqual(scrollTargets, ['cat:' + cat], '只滚到目标板块，且滚动一次');
   dom.window.close();
 });
+
+test('#169: 首屏默认落在 AI工具门面，tab 顺序保持快报在前', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const active = document.querySelector('[data-tab].active');
+  assert.strictEqual(active.getAttribute('data-tab'), 'AI工具');
+  const tabs = [...document.querySelectorAll('[data-tab]')].map((b) => b.getAttribute('data-tab'));
+  assert.strictEqual(tabs[0], 'AI工具', '静态端不带服务端快报，AI工具排第一');
+  assert.ok(document.querySelector('.hero'), 'AI工具 首屏必须有 hero / 搜索分组');
+  dom.window.close();
+});
+
+test('#168: 软件测试「全部」按左侧目录全量分组，顺序一一对应', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  assert.ok(tab);
+  tab.click();
+  const sections = [...document.querySelectorAll('[data-section^="cat:"]')].map((s) =>
+    s.getAttribute('data-section').slice(4)
+  );
+  const side = [...document.querySelectorAll('[data-side-list] [data-category]')]
+    .map((b) => b.getAttribute('data-category'))
+    .filter((c) => c !== '全部');
+  assert.strictEqual(sections.length, 10, '6 类测试工具 + 4 类学习资源都要出现');
+  assert.deepStrictEqual(sections, side, '右侧板块顺序必须与左侧目录一致');
+  assert.ok(document.querySelector('.toolset-intro'), '介绍卡要保留');
+  dom.window.close();
+});
+
+test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串选', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  tab.click();
+  assert.ok(document.querySelector('[data-compare-panel]'), '软件测试要有对比面板');
+
+  const kinds = [...document.querySelectorAll('[data-compare-kind]')].map((b) => b.textContent.trim());
+  assert.deepStrictEqual(kinds, ['测试工具对比', '学习资源对比']);
+  const chips = () => [...document.querySelectorAll('[data-compare-option]')];
+  assert.ok(chips().length >= 5, '工具选项要能直接点选，而不是藏在下拉里');
+
+  for (let i = 0; i < 4; i += 1) chips()[i].click();
+  assert.strictEqual(document.querySelector('[data-compare-count]').textContent, '已选 3/3', '最多 3 个');
+  assert.ok(document.querySelector('.compare-table'), '选满 2 个后出现对比表');
+
+  document.querySelector('[data-compare-kind="learning"]').click();
+  assert.strictEqual(
+    document.querySelector('[data-compare-kind="learning"]').getAttribute('aria-pressed'),
+    'true',
+    '选项切换到学习资源'
+  );
+  assert.strictEqual(document.querySelector('[data-compare-count]').textContent, '已选 0/3', '两类选中项互不串');
+  chips()[0].click();
+  chips()[1].click();
+  assert.ok(
+    [...document.querySelectorAll('.compare-table th')].some((th) => th.textContent.includes('内容形式')),
+    '学习资源走内容形式维度，不再问 API'
+  );
+  dom.window.close();
+});

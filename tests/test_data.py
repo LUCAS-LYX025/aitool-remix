@@ -1071,17 +1071,19 @@ def test_mobile_sidebar_is_a_reachable_drawer():
 
 
 def test_compare_panels_split_tools_and_learning_resources():
-    """#151: 软件测试 栏里工具与学习资源关注的维度不同，必须分成两个对比面板；
-    学习资源走「类型/免费程度/中文支持/内容形式」，不再问 API 与开源。"""
+    """#151/#170: 工具与学习资源仍然各用一套维度，但两个面板改为选项切换，
+    一次只渲染一种；选项用 st.pills，条目也从下拉改成可点 chip。"""
     app_py = (ROOT / "app.py").read_text(encoding="utf-8")
 
     assert "def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = \"tool\")" in app_py
+    assert "def _render_compare_hub(tab: str, panels: list[tuple[str, str, list[dict]]])" in app_py
     assert 'if kind == "learning"' in app_py
-    # 两个面板分别用工具分类 / 学习分类过滤
+    # 两个对比对象分别用工具分类 / 学习分类过滤，再交给选项切换器
     assert 'data.get("testCategories")' in app_py
     assert 'data.get("learningSitesCategories")' in app_py
-    assert '_render_compare_panel(tab=tab, filtered_items=tool_items, kind="tool")' in app_py
-    assert '_render_compare_panel(tab=tab, filtered_items=site_items, kind="learning")' in app_py
+    assert '("tool", "测试工具对比", tool_items)' in app_py
+    assert '("learning", "学习资源对比", site_items)' in app_py
+    assert '"selection_mode": "multi"' in app_py
     # 学习维度：类型 / 免费程度 / 中文支持 / 内容形式，不再问 API 与开源
     assert 'metrics = ("类型", "免费程度", "中文支持", "内容形式", "官网")' in app_py
     assert 'metrics = ("价格", "开源", "API", "中文支持", "适用场景", "官网")' in app_py

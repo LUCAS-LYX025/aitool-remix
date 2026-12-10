@@ -276,3 +276,37 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 双端 `.tool-section--cat` 的 `scroll-margin-top` 统一为 84px，滚到板块时不被吸顶栏目栏遮挡。
 
 **取舍**：侧栏点击从「筛选后原地不动」改为「筛选后跳到板块」，与「点主分类会滚到结果区顶部」的心智一致（子项比主分类更精确——落到具体板块）。不整页重建的契约不变，marker / DOM 探针全部保留。
+
+## 32. 软件测试「全部」按左侧目录完整分组（#168）
+
+**问题**：软件测试是双数据源栏目（45 个测试工具 + 21 个学习资源，共 10 个分类），但它的「全部」一直是 66 张卡片平铺。右侧看到的是混在一起的一大片，左侧目录的 10 个分类没有任何对应板块，用户以为「没展示全」。根因是它在 `SECTION_TABS` 之外，被当成「独立面板」处理；静态端更极端，整个栏目只渲染了 qa-toolkit 介绍卡，条目根本没出来。
+
+**方案**：把软件测试并入统一的分类型栏目管线，和 Prompt/Skill/MCP/OpenClaw 一样「一分类一板块」：
+- Streamlit：`SECTION_TABS` 加入 `TEST_TOOLSET_TAB`，`render_tools` 走 `_category_groups(filtered, categories)` → `_render_category_section`。分类顺序来自 `tabSources.软件测试`（testCategories + extra.learningSitesCategories），即左侧目录原顺序。
+- 静态：`SECTION_TABS` 加入 `'软件测试'`；`render()` 不再用 `renderToolsetPanel()` 顶掉整个结果区，改为「介绍卡 + 筛选 + 对比 + 分组结果」同屏。`resultsHtml` 的 `categorySectionsHtml` 负责 10 个板块。
+- qa-toolkit 介绍卡保留在最上方，作为栏目背景说明，不替代列表。
+
+**取舍**：首屏 DOM 从 66 张平铺卡变成 10 个板块 × 20 张预览（共 66 张，含「查看更多」），DOM 量级不变；换来的是目录与内容的一一对应，#166 的排序规则在所有列表栏目统一生效。
+
+## 33. 首屏默认落在 AI工具门面（#169）
+
+**问题**：`data.json` 的 `tabs` 里「🚀 前线快报」排第一（它需要服务端实时抓取，静态端根本不渲染），于是所有首次进入都落在快报。用户明确：站点门面是 AI工具，首屏必须是工具墙 + hero 搜索。
+
+**方案**：新增 `DEFAULT_TAB = "AI工具"`（双端各一份常量）：
+- Streamlit `ensure_state()` 用 `_default_tab(data)`：配置里有 AI工具 就默认它，否则退回 `tabs[0]`；`?tab=` 深链仍优先，`_hydrate_state_from_query` 不变。
+- 静态 `state.activeTab = defaultTab()`：tab 列表里没有 AI工具 时才退回首项。
+- tab 顺序不动（快报仍在第一位，用户可手动切），只改「没有指定时选谁」。
+
+**取舍**：老用户已有 `session_state.active_tab` 的不会被重置，只有新会话 / 首次加载受影响，符合「第一次加载」的诉求。
+
+## 34. 对比模块改成选项切换（#170）
+
+**问题**：软件测试里「测试工具对比」和「学习资源对比」是两个折叠面板，各带一个 45 项 / 21 项的下拉多选。用户要展开两次、在两个下拉里各选一遍才能看出差异；下拉本身也不直观，选了什么、还能选什么都要点开才知道。
+
+**方案**：
+- **对象切换**：一个 `st.pills` 选项行（测试工具对比 / 学习资源对比），一次只渲染一种对比；选项 key `compare_kind_软件测试` 记住选择，切回来不丢。静态端用 `[data-compare-kind]` 按钮组实现同构。
+- **条目选择**：`st.multiselect` 下拉换成 `st.pills(selection_mode="multi")` 可点 chip（静态端 `[data-compare-option]`），最多 3 个，`on_change` 里截断；选中项按 kind 隔离（`compare_selection_软件测试_tool/learning`），切换对象不会串选。
+- **面板默认展开**，选满 2 个立即出表格；「清空对比选择」保留。
+- 维度不变：工具走价格 / 开源 / API / 中文支持 / 适用场景 / 官网；学习资源走类型 / 免费程度 / 中文支持 / 内容形式 / 官网，缺有效数据的严格维度继续隐藏。
+
+**取舍**：chip 平铺比下拉占纵向空间，但「一眼看到所有候选、点一下即选」的交互成本更低；选项区限高 148px 可滚动，避免 45 项把页面撑长。低版本 Streamlit（无 `st.pills`）自动退回 `st.multiselect`，不崩页面。

@@ -295,7 +295,8 @@ def test_cold_start_has_no_exception(offline_app):
     at = _app(offline_app / "app.py")
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert at.radio[0].value == "🚀 前线快报"
+    # #169: 门面是 AI工具，实时快报虽然排在 tab 首位但不再抢首屏。
+    assert at.radio[0].value == "AI工具"
 
 
 def test_deep_link_restores_tab_keyword_and_category(offline_app):
@@ -406,6 +407,7 @@ def test_ai_tools_data_grew_with_2026_tools(offline_app, data):
 def test_news_tab_renders_filters_and_auto_refresh_fragment(offline_app):
     """News tab must render its filter widgets inside the fragment body (#10/#11)."""
     at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "🚀 前线快报"
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
     labels = {m.label for m in at.multiselect}
@@ -497,3 +499,25 @@ def test_subfilter_cards_pre_rendered_with_markers(offline_app):
     assert "data-idx=" in blob
     assert "hidden" in blob, "超出预览数 / 不匹配当前子项的卡片初始 hidden"
     assert "data-sub-current=" in blob or any("data-sub-current=" in str(m.value) for m in at.markdown)
+
+
+def test_software_testing_all_groups_every_left_side_category(offline_app):
+    """#168: 软件测试的「全部」和次级栏目一样，按左侧目录 10 个分类铺开板块。"""
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "软件测试"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    sections = [m for m in at.markdown if "data-section='cat:" in str(m.value)]
+    assert len(sections) == 10, "6 类测试工具 + 4 类学习资源都要分组展示"
+    assert _ss(at, "category_by_tab", {}).get("软件测试") == "全部"
+
+
+def test_compare_switcher_picks_one_kind_at_a_time(offline_app):
+    """#170: 两个对比面板改成选项切换，默认测试工具，选中项按 kind 隔离。"""
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "软件测试"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    assert _ss(at, "compare_kind_软件测试") == "测试工具对比"
+    assert "compare_selection_软件测试_tool" in at.session_state
+    assert "compare_selection_软件测试_learning" not in at.session_state

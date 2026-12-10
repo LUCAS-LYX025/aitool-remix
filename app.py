@@ -61,6 +61,9 @@ ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "软件测试"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
+# #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
+# 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI工具。
+DEFAULT_TAB = "AI工具"
 RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
@@ -602,27 +605,43 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
     def _clear_compare_selection() -> None:
         st.session_state[compare_key] = []
 
-    with st.expander(f"{subject}对比（Beta）", expanded=False):
+    def _cap_compare_selection() -> None:
+        values = st.session_state.get(compare_key) or []
+        if len(values) > 3:
+            st.session_state[compare_key] = list(values)[:3]
+
+    # #170: 默认展开，直接看到可点选项；下拉多选换成 st.pills 多选 chip。
+    with st.expander(f"{subject}对比（Beta）", expanded=True):
         if kind == "learning":
-            st.caption(f"勾选 2-3 个{subject}后，按类型 / 免费程度 / 中文支持 / 内容形式做横向对比。")
+            st.caption(f"点选 2-3 个{subject}（最多 3 个），按类型 / 免费程度 / 中文支持 / 内容形式做横向对比。")
         else:
-            st.caption(f"勾选 2-3 个{subject}后，按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
-        multiselect_kwargs = {
+            st.caption(f"点选 2-3 个{subject}（最多 3 个），按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
+        pills_kwargs = {
             "label": f"选择待对比{subject}",
             "options": option_labels,
+            "selection_mode": "multi",
             "key": compare_key,
-            "placeholder": "可多选，建议 2-3 个",
-            "help": f"最多可选择 3 个{subject}进行横向对比。",
+            "format_func": lambda value: str(value).split(" · ")[0],
+            "label_visibility": "collapsed",
+            "on_change": _cap_compare_selection,
         }
         try:
-            selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
-        except TypeError:
-            # Backward compatibility for older Streamlit versions.
-            selected_labels = st.multiselect(**multiselect_kwargs)
-            if len(selected_labels) > 3:
-                keep = selected_labels[:3]
-                selected_labels = keep
-                st.warning(f"最多对比 3 个{subject}，已保留前 3 个。")
+            selected_labels = st.pills(width="stretch", **pills_kwargs)
+        except (AttributeError, TypeError):
+            # Streamlit < 1.40 has no pills at all; older ones may lack
+            # selection_mode="multi". Keep the dropdown as a safe fallback.
+            multiselect_kwargs = {
+                "label": f"选择待对比{subject}",
+                "options": option_labels,
+                "key": compare_key,
+                "placeholder": "可多选，建议 2-3 个",
+                "help": f"最多可选择 3 个{subject}进行横向对比。",
+            }
+            try:
+                selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
+            except TypeError:
+                selected_labels = st.multiselect(**multiselect_kwargs)[:3]
+        selected_labels = list(selected_labels or [])
 
         selected_count = len(selected_labels)
         st.caption(f"已选择 {selected_count}/3")
@@ -730,6 +749,49 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
 
 
 
+
+
+def _render_compare_hub(tab: str, panels: list[tuple[str, str, list[dict]]]) -> None:
+    """#170: 一个栏目有多种对比对象时，用选项切换，一次只渲染一种。
+
+    旧实现把「测试工具对比」和「学习资源对比」两个折叠面板上下叠放，用户要
+    展开两次、在两个下拉里各选一遍才知道差异。这里改成一行选项（st.pills），
+    选中哪种就只渲染哪种；每个对比对象自己的选中项仍按 kind 存在 session_state
+    里，切回来不会丢。
+    """
+    available = [(kind, label, items) for kind, label, items in panels if items]
+    if not available:
+        return
+    if len(available) == 1:
+        kind, _label, items = available[0]
+        _render_compare_panel(tab=tab, filtered_items=items, kind=kind)
+        return
+
+    key = f"compare_kind_{tab}"
+    labels = [label for _kind, label, _items in available]
+    if key not in st.session_state or st.session_state[key] not in labels:
+        st.session_state[key] = labels[0]
+    if hasattr(st, "pills"):
+        kwargs = {
+            "label": "对比对象",
+            "options": labels,
+            "selection_mode": "single",
+            "key": key,
+            "label_visibility": "collapsed",
+        }
+        try:
+            picked = st.pills(width="stretch", **kwargs)
+        except TypeError:
+            picked = st.pills(**kwargs)
+    else:
+        picked = st.radio("对比对象", labels, key=key, horizontal=True, label_visibility="collapsed")
+    if picked not in labels:
+        picked = labels[0]
+
+    for kind, label, items in available:
+        if label == picked:
+            _render_compare_panel(tab=tab, filtered_items=items, kind=kind)
+            return
 
 
 def _build_upcoming_events(data: dict | None = None) -> list[dict]:
@@ -1397,8 +1459,16 @@ def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int
     return events, errors
 
 
+def _default_tab(data: dict) -> str:
+    """#169: 门面栏目优先；配错数据时才退回列表首项。"""
+    tabs = [str(x) for x in (data.get("tabs") or [])]
+    if DEFAULT_TAB in tabs:
+        return DEFAULT_TAB
+    return tabs[0] if tabs else AI_NEWS_TAB
+
+
 def ensure_state(data: dict) -> None:
-    st.session_state.setdefault("active_tab", (data.get("tabs") or [AI_NEWS_TAB])[0])
+    st.session_state.setdefault("active_tab", _default_tab(data))
     st.session_state.setdefault("search", "")
     st.session_state.setdefault("category_by_tab", {})
     st.session_state.setdefault("news_nonce", 0)
@@ -1409,7 +1479,7 @@ def ensure_state(data: dict) -> None:
 
     tabs = data.get("tabs", [])
     if st.session_state["active_tab"] not in tabs and tabs:
-        st.session_state["active_tab"] = tabs[0]
+        st.session_state["active_tab"] = _default_tab(data)
 
     ann_sections = data.get("announcement", {}).get("sections", [])
     default_ann = ann_sections[0]["id"] if ann_sections else ""
@@ -4180,6 +4250,9 @@ _UI_BRIDGE_JS = """
     } catch (e) {}
   });
   observer.observe(doc.body, { childList: true, subtree: true });
+  // #163: 桥接就绪信号。脚本在 components.html 里加载，主文档的胶囊在此之前
+  // 还是普通链接；测试（和后续可选的前端逻辑）据此判断「就地筛选已接管」。
+  try { doc.documentElement.setAttribute('data-aitool-bridge', 'ready'); } catch (e) {}
 })();
 </script>
 """
@@ -4652,9 +4725,10 @@ def _category_selector(
 
 
 SECTION_PREVIEW_COUNT = 20
-# #160: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
-# 软件测试/方案中心是独立面板（special），不在其中。
-SECTION_TABS = ("AI工具", "Prompt", "Skill", "MCP", "OpenClaw")
+# #160/#168: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
+# 软件测试也是列表栏目（测试工具 + 学习资源共 10 个分类），「全部」必须按左侧
+# 目录分组铺开；只有方案中心是独立工作台面板。
+SECTION_TABS = ("AI工具", "Prompt", "Skill", "MCP", "OpenClaw", TEST_TOOLSET_TAB)
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
@@ -5114,10 +5188,14 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         _site_cats = set(data.get("learningSitesCategories") or [])
         tool_items = [it for it in filtered if str(it.get("category") or "") in _tool_cats]
         site_items = [it for it in filtered if str(it.get("category") or "") in _site_cats]
-        if tool_items:
-            _render_compare_panel(tab=tab, filtered_items=tool_items, kind="tool")
-        if site_items:
-            _render_compare_panel(tab=tab, filtered_items=site_items, kind="learning")
+        # #170: 两个面板改成一组选项切换，默认落在「测试工具对比」。
+        _render_compare_hub(
+            tab,
+            [
+                ("tool", "测试工具对比", tool_items),
+                ("learning", "学习资源对比", site_items),
+            ],
+        )
     else:
         _render_compare_panel(tab=tab, filtered_items=filtered)
 
