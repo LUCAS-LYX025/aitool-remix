@@ -1976,73 +1976,69 @@ html[data-theme="dark"] .hero::after {
   letter-spacing: 0.03em;
 }
 
-/* #177: 糖果色方块 → 一行幽灵描边胶囊，与 Streamlit 端保持一致。 */
+/* #179: 快捷入口回到「四块糖果色方块」版式，与 Streamlit 端同源。 */
 .feature-strip {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 8px;
-  max-width: 680px;
-  margin: 16px auto 0;
-  padding: 0;
-  background: transparent;
-  box-shadow: none;
+  max-width: 880px;
+  margin: 18px auto 0;
+  padding: 8px;
+  background: #ffffff;
+  border-radius: 14px;
+  box-shadow: 0 1px 3px rgba(24, 28, 40, 0.06);
 }
 
 .feature-tile {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 34px;
-  padding: 0 14px;
-  border: 1px solid #e3e6ea;
-  border-radius: 999px;
-  background: #ffffff;
+  gap: 8px;
+  min-height: 52px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
   font-family: inherit;
-  font-size: 13px;
-  font-weight: 500;
-  color: #515c6b;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  transition: background 0.15s ease, color 0.15s ease;
 }
 
-.feature-tile:hover {
-  background: #f6f7f9;
-  border-color: #cfd5dc;
-  color: #212529;
-}
+.feature-tile.blue { background: #e6efff; color: #22407e; }
+.feature-tile.green { background: #e6f4e9; color: #235c33; }
+.feature-tile.pink { background: #fbe8f1; color: #7d2247; }
+.feature-tile.cyan { background: #e2f2f6; color: #1a5563; }
+
+.feature-tile.blue .feature-mark { color: #2f5fd0; }
+.feature-tile.green .feature-mark { color: #2f7d46; }
+.feature-tile.pink .feature-mark { color: #b3185f; }
+.feature-tile.cyan .feature-mark { color: #14707f; }
+
+.feature-tile.blue:hover { background: #d8e6ff; }
+.feature-tile.green:hover { background: #d7ecdb; }
+.feature-tile.pink:hover { background: #f7d9e7; }
+.feature-tile.cyan:hover { background: #d2eaef; }
 
 .feature-mark {
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1;
-  opacity: 0.75;
+  color: inherit;
 }
 
-.feature-tile.blue,
-.feature-tile.green,
-.feature-tile.pink,
-.feature-tile.cyan {
-  background: #ffffff;
-}
-
-html[data-theme="dark"] .feature-tile.blue,
-html[data-theme="dark"] .feature-tile.green,
-html[data-theme="dark"] .feature-tile.pink,
-html[data-theme="dark"] .feature-tile.cyan {
+html[data-theme="dark"] .feature-strip {
   background: #1b1e22;
+  box-shadow: none;
 }
 
-html[data-theme="dark"] .feature-tile {
-  background: #1b1e22;
-  border-color: #2c3037;
-  color: #b9c0c8;
-}
+html[data-theme="dark"] .feature-tile.blue { background: #1d2740; color: #b9c6ff; }
+html[data-theme="dark"] .feature-tile.green { background: #1b2b21; color: #b4dcc0; }
+html[data-theme="dark"] .feature-tile.pink { background: #33202a; color: #f3c0d4; }
+html[data-theme="dark"] .feature-tile.cyan { background: #172a2f; color: #b6dde6; }
 
 html[data-theme="dark"] .feature-tile:hover {
-  background: #23272d;
-  border-color: #3a4048;
-  color: #eef0f2;
+  filter: brightness(1.15);
 }
 
 @media (min-width: 768px) {
@@ -2061,13 +2057,12 @@ html[data-theme="dark"] .feature-tile:hover {
   }
 
   .feature-strip {
-    margin-top: 16px;
-    min-height: 78px;
+    margin-top: 18px;
   }
 
   .feature-tile {
-    min-height: 62px;
-    font-size: 20px;
+    min-height: 54px;
+    font-size: 16px;
   }
 
   .hero-total {
@@ -2122,13 +2117,13 @@ html[data-theme="dark"] .feature-tile:hover {
 }
 
 @media (prefers-color-scheme: dark) {
-  .hero::before,
-  .feature-strip {
+  .hero::before {
     background: rgba(44, 46, 47, 0.8);
   }
 
-  .feature-tile {
-    color: #1c1e1f;
+  .feature-strip {
+    background: #1b1e22;
+    box-shadow: none;
   }
 }
 
@@ -2674,6 +2669,8 @@ html[data-theme="dark"] .feature-tile:hover {
   color: var(--color-accent-soft-text);
 }
 
+
+
 /* #158: hero 搜索框右端圆形放大镜；选中目标上方一个向下的小三角；
    分组标签下方一条短横条。参考 ai-bot.cn 的「一个图标，一个小指向」。 */
 .search-submit {
@@ -3018,13 +3015,8 @@ html[data-theme="dark"] .card {
   background: var(--color-surface-raised);
 }
 
-html[data-theme="dark"] .hero::before,
-html[data-theme="dark"] .feature-strip {
+html[data-theme="dark"] .hero::before {
   background: rgba(44, 46, 47, .8);
-}
-
-html[data-theme="dark"] .feature-tile {
-  color: #1c1e1f;
 }
 
 @media (min-width: 992px) {

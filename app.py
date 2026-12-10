@@ -64,6 +64,9 @@ AI_NEWS_TAB = "🚀 前线快报"
 # #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
 # 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI工具。
 DEFAULT_TAB = "AI工具"
+# #181 后续：MCP 已经变成 AI工具 下的一个分类，顶栏的 MCP 入口下线。老链接
+# ?tab=MCP 仍然要能打开，映射成「AI工具 + MCP 分类」。
+LEGACY_TAB_ALIASES = {"MCP": DEFAULT_TAB, "Prompt": DEFAULT_TAB, "OpenClaw": DEFAULT_TAB}
 RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
@@ -451,6 +454,16 @@ def _hydrate_state_from_query(data: dict) -> None:
 
     tabs = [str(x) for x in (data.get("tabs") or [])]
     requested_tab = params.get("tab", "").strip()
+    # #181 后续：MCP / Prompt / OpenClaw 都并进 AI工具 成了分类，顶栏不再有这三栏。
+    # 老书签/外链的 ?tab=MCP 之类仍按「AI工具 + 同名分类」落地，而不是掉回首页。
+    legacy_tab = requested_tab if requested_tab in LEGACY_TAB_ALIASES else ""
+    if legacy_tab:
+        target_tab = LEGACY_TAB_ALIASES[legacy_tab]
+        if target_tab in tabs:
+            params = dict(params)
+            params["tab"] = target_tab
+            params.setdefault("category", legacy_tab)
+            requested_tab = target_tab
     active_tab = requested_tab if requested_tab in tabs else str(st.session_state.get("active_tab", "")).strip()
     if requested_tab in tabs:
         st.session_state["active_tab"] = requested_tab
@@ -578,10 +591,7 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
     else:
         subject = {
             "AI工具": "工具",
-            "Prompt": "提示词资源",
             "Skill": "Skill 资源",
-            "MCP": "MCP 资源",
-            "OpenClaw": "OpenClaw 资源",
             "软件测试": "测试工具",
         }.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
@@ -2754,37 +2764,52 @@ _HEADER_CSS = r"""
         }
         .search-engines .engine-group:not(.active) { display: none; }
 
-        /* #177: 快捷入口原来是四块糖果色大方块（深色下浅底浅字、完全看不清），
-           改成一行幽灵描边胶囊，和 ai-bot.cn 的次级入口同一层级。 */
+        /* #179: 快捷入口回到用户偏好的「四块糖果色方块」版式——白卡里一行四格，
+           每格按栏目配色（淡蓝/淡绿/淡粉/淡青），深色下换成同色系深底，不再浅
+           底浅字看不清。 */
         .feature-strip {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
             gap: 8px;
-            max-width: 680px;
-            margin: 16px auto 0;
-            padding: 0;
-            background: transparent;
-            box-shadow: none;
+            max-width: 880px;
+            margin: 18px auto 0;
+            padding: 8px;
+            background: #ffffff;
+            border-radius: 14px;
+            box-shadow: 0 1px 3px rgba(24, 28, 40, .06);
         }
         .feature-tile {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 6px;
-            min-height: 34px;
-            padding: 0 14px;
-            border: 1px solid #e3e6ea;
-            border-radius: 999px;
-            background: #ffffff;
-            font-size: 13px;
-            font-weight: 500;
-            color: #515c6b;
+            gap: 8px;
+            min-height: 52px;
+            padding: 0 10px;
+            border: 0;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: 600;
             text-decoration: none;
-            transition: background .15s ease, border-color .15s ease, color .15s ease;
+            transition: background .15s ease, color .15s ease;
         }
-        .feature-tile:hover { background: #f6f7f9; border-color: #cfd5dc; color: #212529; }
-        .feature-mark { font-size: 13px; line-height: 1; opacity: .75; }
+        .feature-tile.blue { background: #e6efff; color: #22407e; }
+        .feature-tile.green { background: #e6f4e9; color: #235c33; }
+        .feature-tile.pink { background: #fbe8f1; color: #7d2247; }
+        .feature-tile.cyan { background: #e2f2f6; color: #1a5563; }
+        .feature-tile.blue .feature-mark { color: #2f5fd0; }
+        .feature-tile.green .feature-mark { color: #2f7d46; }
+        .feature-tile.pink .feature-mark { color: #b3185f; }
+        .feature-tile.cyan .feature-mark { color: #14707f; }
+        .feature-tile.blue:hover { background: #d8e6ff; }
+        .feature-tile.green:hover { background: #d7ecdb; }
+        .feature-tile.pink:hover { background: #f7d9e7; }
+        .feature-tile.cyan:hover { background: #d2eaef; }
+        /* Streamlit 的 a 规则优先级更高，这里用两级选择器把每格的颜色钉死 */
+        .feature-strip a.feature-tile.blue { color: #22407e; }
+        .feature-strip a.feature-tile.green { color: #235c33; }
+        .feature-strip a.feature-tile.pink { color: #7d2247; }
+        .feature-strip a.feature-tile.cyan { color: #1a5563; }
+        .feature-mark { font-size: 16px; line-height: 1; color: inherit; }
 
         .hero-total {
             text-align: center;
@@ -2980,8 +3005,7 @@ _HEADER_CSS = r"""
             .search-engines .engine-btn { color: #aeb4ba; }
             .search-engines .engine-btn:hover { color: #e9eaec; }
             .search-engines .engine-btn.active { color: #e9eaec; }
-            .feature-strip { background: rgba(44, 46, 47, 0.8); }
-            .feature-tile { color: #1c1e1f; }
+            .feature-strip { background: #1b1e22; }
 
             .card-wrap {
                 background: #343739;
@@ -3109,10 +3133,16 @@ _HEADER_CSS = r"""
         .sidebar-toggle {
             display: inline-grid;
             place-items: center;
+            /* #178: 挂在 <html> 上、fixed 对齐顶栏左缘（JS 只读 bar 的位置），
+               不再塞进 React 管理的 radio 组。 */
+            position: fixed;
+            z-index: 1001;
+            top: 9px;
+            left: 220px;
             width: 40px;
             height: 56px;
             flex: 0 0 40px;
-            margin-left: -16px;
+            margin-left: 0;
             padding: 0;
             border: 0;
             background: transparent;
@@ -3274,6 +3304,13 @@ _HEADER_CSS = r"""
             font-weight: 600 !important;
         }
 
+        /* #180: 深色下选中行不能还是浅灰底（对比跳、发白），换深靛底浅字。 */
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"],
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"] {
+            background: #2d3160 !important;
+            color: #d7dbff !important;
+        }
+
         [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::before {
             background: #5961f9;
         }
@@ -3344,6 +3381,7 @@ _HEADER_CSS = r"""
         html.sidebar-collapsed [data-testid="stSidebar"] [data-testid="stSidebarCollapseButton"] {
             display: none !important;
         }
+
 
         /* #144/#159 窄屏（Streamlit 在 <=991 会把侧栏内容裁掉、只留个空占位）：
            这里接管成可控抽屉——默认隐藏在左侧，点顶栏汉堡按钮拉开，带半透明遮罩。
@@ -3792,8 +3830,6 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .section-chip { background: #26292e !important; border-color: #343a41 !important; color: #c9ced4 !important; }
         html[data-theme="dark"] .section-chip.active { background: #2d3160 !important; color: #a9b0ff !important; border-color: #5961f9 !important; }
         html[data-theme="dark"] .tool-section h2, html[data-theme="dark"] .tool-section h3 { color: #e6e8ea !important; }
-        html[data-theme="dark"] .side-scope-link { color: #c9ced4 !important; }
-        html[data-theme="dark"] .side-scope-link:hover { background: #26292e !important; color: #8f98ff !important; }
         html[data-theme="dark"] .aitool-float-btn { background: #26292e !important; border-color: #343a41 !important; color: #c9ced4 !important; }
         html[data-theme="dark"] .aitool-float-btn:hover { color: #8f98ff !important; border-color: #5961f9 !important; }
 
@@ -3822,17 +3858,12 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .search-engines .engine-btn:hover { color: #e9eaec !important; }
         html[data-theme="dark"] .search-engines .engine-btn.active { color: #e9eaec !important; }
         html[data-theme="dark"] .engine-group { background: rgba(38, 41, 46, .9) !important; border-color: #343a41 !important; }
-        html[data-theme="dark"] .feature-strip { background: transparent !important; }
-        html[data-theme="dark"] .feature-tile {
-            background: #1b1e22 !important;
-            border-color: #2c3037 !important;
-            color: #b9c0c8 !important;
-        }
-        html[data-theme="dark"] .feature-tile:hover {
-            background: #23272d !important;
-            border-color: #3a4048 !important;
-            color: #eef0f2 !important;
-        }
+        html[data-theme="dark"] .feature-strip { background: #1b1e22 !important; box-shadow: none !important; }
+        html[data-theme="dark"] .feature-strip a.feature-tile.blue { background: #1d2740 !important; color: #b9c6ff !important; }
+        html[data-theme="dark"] .feature-strip a.feature-tile.green { background: #1b2b21 !important; color: #b4dcc0 !important; }
+        html[data-theme="dark"] .feature-strip a.feature-tile.pink { background: #33202a !important; color: #f3c0d4 !important; }
+        html[data-theme="dark"] .feature-strip a.feature-tile.cyan { background: #172a2f !important; color: #b6dde6 !important; }
+        html[data-theme="dark"] .feature-tile:hover { filter: brightness(1.15); }
         html[data-theme="dark"] .promo-banners span {
             background: #1b1e22 !important;
             border-color: #262a30 !important;
@@ -3860,36 +3891,9 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .side-subtree .side-sub:hover { background: #26292e !important; color: #e6e8ea !important; }
         html[data-theme="dark"] .side-subtree .side-sub.active { color: #a9b0ff !important; background: #2d3160 !important; }
         html[data-theme="dark"] .side-caret { border-top-color: #8b929a !important; }
-        html[data-theme="dark"] .side-caret.open { border-top-color: #a9b0ff !important; }
-        html[data-theme="dark"] .side-scope-block { border-color: #343a41 !important; }
-        html[data-theme="dark"] .side-scope-title { color: #6b7280 !important; }
 
-        /* #175: AI工具 侧栏底部「资源类型」快捷入口（纯 markdown 渲染）。 */
-        .side-scope-block {
-            margin: 14px 0 4px -6px;
-            padding: 10px 8px;
-            border: 1px dashed #d7e5f2;
-            border-radius: 12px;
-        }
-        .side-scope-title {
-            margin: 0 4px 8px;
-            font-size: 11px;
-            letter-spacing: .08em;
-            text-transform: uppercase;
-            color: #8b929a;
-        }
-        .side-scope-link {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            padding: 7px 10px;
-            border-radius: 8px;
-            font-size: 13px;
-            color: #495057;
-            text-decoration: none;
-        }
-        .side-scope-link:hover { background: #eef1ff; color: #5961f9; }
-        .side-scope-link .side-icon { flex: 0 0 auto; }
+        html[data-theme="dark"] .side-caret.open { border-top-color: #a9b0ff !important; }
+
         </style>
 """
 
@@ -3958,17 +3962,19 @@ def _hero_after_search(data: dict) -> str:
     """
     tabs = [str(t) for t in (data.get("tabs") or [])]
     news_tab = next((t for t in tabs if "快报" in t), "")
+    # #181: MCP / Prompt / OpenClaw 都并进 AI工具 成了分类，入口按「栏目 + 分类」
+    # 两级拼 URL，否则点进去只是回到 AI工具 的「全部」。
     tiles = [
-        ("blue", "✦", "每日快讯", news_tab),
-        ("green", "◈", "热门工具", "AI工具"),
-        ("pink", "✎", "提示词库", "Prompt"),
-        ("cyan", "▤", "场景配方", "工具台"),
+        ("blue", "✦", "每日快讯", {"tab": news_tab}),
+        ("green", "◈", "热门工具", {"tab": "AI工具"}),
+        ("pink", "✎", "提示词库", {"tab": "AI工具", "category": "Prompt"}),
+        ("cyan", "▤", "场景配方", {"tab": "方案中心"}),
     ]
     tile_html = "".join(
-        f'<a class="feature-tile {tone}" href="?{urlencode({"tab": tab})}">'
+        f'<a class="feature-tile {tone}" href="?{urlencode(params)}">'
         f'<span class="feature-mark">{mark}</span>{label}</a>'
-        for tone, mark, label, tab in tiles
-        if tab in tabs
+        for tone, mark, label, params in tiles
+        if params.get("tab") in tabs
     )
     # #156: 5 组目标全部输出，只有 .engine-group.active 可见；桥接脚本按
     # localStorage 切组，Streamlit rerun 后也能恢复，不用 query 重载整页。
@@ -4344,19 +4350,45 @@ _UI_BRIDGE_JS = """
     doc.body.appendChild(bd);
   }
 
+  // #178: 汉堡按钮以前用 insertBefore 塞进顶栏 radio 组（React 管理的节点），
+  // 一切栏目 React 重建子节点就抛 removeChild NotFoundError，整块 UI 半死——
+  // 用户看到的就是「切过去点就没反应」。改成挂在 documentElement 上、fixed
+  // 定位对齐顶栏左缘，只读 bar 的位置，不写进 React 子树。
+  function placeToggle(btn, bar) {
+    var r = bar.getBoundingClientRect();
+    btn.style.left = Math.max(8, Math.round(r.left)) + 'px';
+    btn.style.top = Math.round(r.top + (r.height - 56) / 2) + 'px';
+  }
+
   function ensureToggle() {
     var bar = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
-    if (!bar || !bar.isConnected || doc.querySelector('[data-sidebar-toggle]')) return;
-    var btn = doc.createElement('button');
-    btn.type = 'button';
-    btn.className = 'sidebar-toggle';
-    btn.setAttribute('data-sidebar-toggle', '');
-    btn.setAttribute('aria-label', '收起/展开侧栏');
-    btn.title = '收起/展开侧栏';
-    btn.innerHTML = '<span class="sidebar-toggle-bars"></span>';
-    bar.insertBefore(btn, bar.firstChild);
+    if (!bar || !bar.isConnected) return;
+    var btn = doc.querySelector('[data-sidebar-toggle]');
+    if (!btn) {
+      btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'sidebar-toggle';
+      btn.setAttribute('data-sidebar-toggle', '');
+      btn.setAttribute('aria-label', '收起/展开侧栏');
+      btn.title = '收起/展开侧栏';
+      btn.innerHTML = '<span class="sidebar-toggle-bars"></span>';
+      doc.documentElement.appendChild(btn);
+    } else if (btn.parentNode !== doc.documentElement) {
+      doc.documentElement.appendChild(btn); // 旧版本塞在 radio 里的，搬出来
+    }
+    placeToggle(btn, bar);
   }
   ensureToggle();
+  doc.addEventListener(
+    'scroll',
+    function () {
+      var bar = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
+      var btn = doc.querySelector('[data-sidebar-toggle]');
+      if (bar && btn) placeToggle(btn, bar);
+    },
+    { capture: true, passive: true }
+  );
+  win.addEventListener('resize', ensureToggle);
 
   doc.addEventListener('click', function (event) {
     var target = event.target;
@@ -4610,7 +4642,7 @@ _UI_BRIDGE_JS = """
   applyTargetScroll();
 
   function keepScopeLinksInline() {
-    var links = doc.querySelectorAll('.hero-scope .scope-btn[target], .section-chip[target], .section-more[target], .ann-cta-btn[target], .side-scope-link[target]');
+    var links = doc.querySelectorAll('.hero-scope .scope-btn[target], .section-chip[target], .section-more[target], .ann-cta-btn[target]');
     if (!links.length) return;
     links.forEach(function (a) {
       a.removeAttribute('target');
@@ -4684,10 +4716,7 @@ def render_ui_bridge() -> None:
 # 只在「AI工具」这一栏出现；其他栏目用一条更克制的页头，避免每切一栏都从头
 # 看一遍同样的巨型介绍。
 TAB_INTRO = {
-    "Prompt": ("提示词与生成器", "按场景挑模板，复制即用；含写作、编程、绘图等方向。"),
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
-    "MCP": ("MCP 服务与工具链", "官方资源、开发框架、注册表与调试工具一站查。"),
-    "OpenClaw": ("OpenClaw 生态", "命名沿革、官方文档、技能市场与社区资源。"),
     "软件测试": ("测试工具 + 学习资源", "接口/性能/安全/用例管理工具，以及社区、课程与文档。"),
     "方案中心": ("配方 · 选型 · 收藏", "组合方案、按权重做选型、把结果收进自己的工作台。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
@@ -5138,16 +5167,9 @@ SECTION_PREVIEW_COUNT = 20
 # #160/#168: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
 # 软件测试也是列表栏目（测试工具 + 学习资源共 10 个分类），「全部」必须按左侧
 # 目录分组铺开；只有方案中心是独立工作台面板。
-SECTION_TABS = ("AI工具", "Prompt", "Skill", "MCP", "OpenClaw", TEST_TOOLSET_TAB)
+SECTION_TABS = ("AI工具", "Skill", TEST_TOOLSET_TAB)
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
-)
-# #175: AI工具 侧栏底部「资源类型」快捷入口——三项资源各有独立页面，
-# 这里只做跳转入口（带计数），不在 AI工具 页铺全量数据。
-AI_HUB_SCOPES = (
-    ("Prompt", "Prompt 资源", "sparkle", "prompts"),
-    ("MCP", "MCP 服务", "plug", "mcps"),
-    ("OpenClaw", "OpenClaw 生态", "users", "openClaw"),
 )
 # #147: 热门工具只铺一行（6 个）当入口，不再给「查看更多」；最新收录整块下线。
 HOT_ROW_COUNT = 6
@@ -5204,8 +5226,7 @@ def _sub_labels_for(item: dict, subs: list[dict]) -> str:
     ).lower()
     labels = []
     for rule in subs:
-        needles = [str(k).lower() for k in (rule.get("keywords") or []) if str(k).strip()]
-        if needles and any(n in hay for n in needles):
+        if _sub_rule_hit(item, rule, hay):
             labels.append(str(rule.get("label", "")))
     return "|" + "|".join(labels) + "|" if labels else ""
 
@@ -5282,18 +5303,32 @@ def _category_groups(
     )
 
 
-def _sub_items(items: list[dict], keywords: list[str]) -> list[dict]:
+def _sub_rule_hit(item: dict, rule: dict, hay: str | None = None) -> bool:
+    """#181: 一条子目录规则是否命中某个条目。
+
+    两种写法并存：老规则按 keywords 在 name/description/tags 里模糊匹配；
+    ``match_sub`` 直接比 ``subcategory``（MCP 并入 AI工具后，子目录就是原本的
+    分类值，靠关键词猜不准，也会误伤）。
+    """
+    needle = str(rule.get("match_sub") or "").strip()
+    if needle:
+        return str(item.get("subcategory") or item.get("category") or "") == needle
+    keywords = rule.get("keywords") or []
     needles = [str(k).lower() for k in keywords if str(k).strip()]
     if not needles:
-        return []
-    out = []
-    for it in items:
+        return False
+    if hay is None:
         hay = " ".join(
-            [str(it.get("name", "")), str(it.get("description", ""))] + [str(t) for t in it.get("tags", [])]
+            [str(item.get("name", "")), str(item.get("description", ""))] + [str(t) for t in item.get("tags", [])]
         ).lower()
-        if any(n in hay for n in needles):
-            out.append(it)
-    return out
+    return any(n in hay for n in needles)
+
+
+def _sub_items(items: list[dict], rule: dict) -> list[dict]:
+    """按一条子目录规则筛条目；规则为空返回空列表（不过滤）。"""
+    if not (rule.get("match_sub") or rule.get("keywords")):
+        return []
+    return [it for it in items if _sub_rule_hit(it, rule)]
 
 
 def _active_open_from_query() -> str:
@@ -5462,7 +5497,7 @@ def _render_category_section(
     if active_sub:
         rule = next((s for s in subs if s.get("label") == active_sub), None)
         if rule:
-            matched = _sub_items(pool, rule.get("keywords") or [])
+            matched = _sub_items(pool, rule)
             if matched:
                 items = matched
                 effective_sub = active_sub
@@ -5533,15 +5568,6 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         st.markdown("#### Skill 全量索引")
         st.caption("上方热点是自动更新的高星榜单；这里是可搜索、可分类的完整 Skill 索引。")
 
-    if tab == "OpenClaw":
-        # Naming history drives real search traffic: tutorials still say
-        # Clawdbot/Moltbot, so surface the lineage and a starter path (#42).
-        st.markdown("#### OpenClaw 生态资源")
-        st.caption(
-            "命名沿革：Clawdbot → Moltbot → **OpenClaw**（2026-01-29 定名），搜旧名也能命中。"
-            "快速上手路径：官方文档 → 中文文档 → 技能市场（ClawHub）→ 技能总清单（awesome-openclaw-skills）。"
-        )
-
     if tab == "软件测试":
         # 40+ cards is a lot to scan; give a one-line selection shortcut per
         # category so first-time visitors converge fast (#53).
@@ -5583,21 +5609,6 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         # 也没有 caret）。改由 _UI_BRIDGE_JS 按 categorySubs 给每个主分类项
         # 注入右侧 caret + 可收起的子树，子项走 ?subcat=&sub= 复用板块筛选，
         # widget 顺序 / session_state / deep link 全部保持不变。
-
-    # #175: AI工具 侧栏底部给出三类资源的快捷入口（跳到各自完整页面）。
-    # 纯 st.sidebar.markdown 渲染，桥接只在 keepScopeLinksInline 里摘 target，
-    # 不插入/移动任何节点。
-    if tab == "AI工具":
-        links = "".join(
-            f"<a class='side-scope-link' href='?{urlencode({'tab': scope})}'>"
-            f"<span class='side-icon' data-icon='{icon}' aria-hidden='true'></span>"
-            f"<span>{label} ({len(data.get(key) or [])})</span></a>"
-            for scope, label, icon, key in AI_HUB_SCOPES
-        )
-        st.sidebar.markdown(
-            f"<div class='side-scope-block'><p class='side-scope-title'>资源类型</p>{links}</div>",
-            unsafe_allow_html=True,
-        )
 
     search = st.text_input("搜索", key="search", placeholder="站内工具搜索")
     # #138: 静态版 hero 的搜索引擎/四色入口/收录量/promo/热门标签。放在搜索

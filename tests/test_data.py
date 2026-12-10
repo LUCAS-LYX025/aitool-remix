@@ -313,10 +313,15 @@ def test_openclaw_ecosystem_entries_present():
         assert expected in names, f"missing openClaw entry: {expected}"
 
 
-def test_openclaw_compare_subject_parametrized():
-    """#40: compare panel must say 'OpenClaw 资源', not the generic '工具'."""
-    src = (ROOT / "app.py").read_text(encoding="utf-8")
-    assert '"OpenClaw": "OpenClaw 资源"' in src, "OpenClaw subject mapping missing in app.py"
+def test_openclaw_is_now_a_category_inside_ai_tools():
+    """#40 → #181: OpenClaw 从顶栏栏目降级成 AI工具 的分类，条目和子目录都要保留。"""
+    data = validate_data.load_data()
+    assert "OpenClaw" not in data["tabs"], "顶栏不该再有 OpenClaw 栏目"
+    assert "OpenClaw" in data["aiCategories"], "OpenClaw 要作为 AI工具 的分类存在"
+    assert data["openClaw"], "OpenClaw 条目不能丢"
+    subs = (data.get("categorySubs") or {}).get("OpenClaw") or []
+    assert [s["label"] for s in subs] == data["openClawCategories"]
+    assert all(s.get("match_sub") for s in subs), "子目录按键名精确匹配"
 
 
 def test_audit_dead_links_fixed():
@@ -1286,8 +1291,12 @@ def test_native_sidebar_collapse_keeps_reopen_control():
 
 def test_zero_intrusion_float_and_scope_links():
     """#175: 零侵入悬浮操作——不许挂 body、不许订阅 childList 观察器、
-    不碰 React 子树；侧栏资源类型入口只由 markdown 渲染。"""
+    不碰 React 子树。#179: 侧栏「资源类型」区块已下线，不得回归。"""
     app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+
+    # #179: 侧栏「资源类型」快捷入口已按用户要求去掉，不留残壳
+    assert "side-scope-block" not in app_py
+    assert "AI_HUB_SCOPES" not in app_py
 
     # 悬浮按钮必须挂在 documentElement（React 根树之外）
     assert "doc.documentElement.appendChild(wrap)" in app_py
@@ -1306,10 +1315,6 @@ def test_zero_intrusion_float_and_scope_links():
     assert "applyFloatTheme(_saved || (win.matchMedia" in app_py
     # 深色令牌按 testid 覆盖
     assert 'html[data-theme="dark"] .mini-card' in app_py
-    # 资源类型入口：AI_HUB_SCOPES + 纯 markdown 渲染 + 桥接只摘 target
-    assert "AI_HUB_SCOPES = (" in app_py
-    assert "side-scope-link" in app_py
-    assert ".side-scope-link[target]" in app_py
     # 静态端同构（v1.4.0 沿用，未回退）
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
     styles = (ROOT / "styles.css").read_text(encoding="utf-8")

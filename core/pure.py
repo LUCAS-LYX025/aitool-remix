@@ -79,11 +79,23 @@ def section_payload(data: dict, tab: str) -> tuple[list[dict], list[str]]:
     items = list(data.get(items_key, [])) if items_key else []
     categories = list(data.get(categories_key, [])) if categories_key else []
     # #148: 一个栏目可以吃多份数据源（「软件测试」= 测试工具 + 学习网站）
+    # #181: extra 支持 as_category——把另一份数据整体并入一个新分类
+    # （MCP 并入 AI工具，作为与 AI图像 同级的一个分类，原来的分类名下沉成子目录）。
     for extra in source.get("extra") or []:
         extra_items = extra.get("items")
         extra_categories = extra.get("categories")
+        group = str(extra.get("as_category") or "").strip()
         if extra_items:
-            items.extend(data.get(extra_items, []))
+            for it in data.get(extra_items, []) or []:
+                if not group:
+                    items.append(it)
+                    continue
+                merged = dict(it)
+                merged["subcategory"] = str(it.get("category") or "")
+                merged["category"] = group
+                items.append(merged)
+        if group and group not in categories:
+            categories.append(group)
         for cat in data.get(extra_categories, []) if extra_categories else []:
             if cat not in categories:
                 categories.append(cat)

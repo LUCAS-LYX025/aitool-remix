@@ -103,6 +103,16 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
                 if item.get("category") not in allowed:
                     errors.append(f"{where} ({name}): category {item.get('category')!r} not in {cat_key}")
 
+    # #181: 有的分类不在本份 items 里，而是由 tabSources.extra.as_category 从
+    # 另一份数据并进来（MCP 并入 AI工具），它们是有内容的，不能算空分类。
+    borrowed: dict[str, set[str]] = {}
+    for src in (data.get("tabSources") or {}).values():
+        base = (src or {}).get("categories")
+        for extra in (src or {}).get("extra") or []:
+            group = str((extra or {}).get("as_category") or "").strip()
+            if group and base:
+                borrowed.setdefault(str(base), set()).add(group)
+
     for cat_key in CATEGORY_MAP.values():
         cats = data.get(cat_key, [])
         if not isinstance(cats, list) or not cats:
@@ -112,6 +122,7 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
         # ever shows "没有匹配项" (issue #16) — keep the selector healthy.
         section = next(k for k, v in CATEGORY_MAP.items() if v == cat_key)
         used = {str(x.get("category")) for x in data.get(section, [])}
+        used |= borrowed.get(cat_key, set())
         empty = [c for c in cats if str(c) not in used]
         if empty:
             errors.append(f"{cat_key}: categories with no entries: {empty}")

@@ -4,7 +4,7 @@
 
   if (!app) return;
 
-  const CATEGORY_TABS = ['AI工具', '软件测试', 'OpenClaw', '方案中心'];
+  const CATEGORY_TABS = ['AI工具', '软件测试', '方案中心'];
   // #169: 站点门面是 AI工具。tab 列表里排第一的是实时快报（静态端没有服务端
   // 抓取），所以它不能当默认落地页；配置缺失时才退回列表首项。
   const DEFAULT_TAB = 'AI工具';
@@ -270,7 +270,17 @@
       items = items.slice();
       categories = categories.slice();
       source.extra.forEach((extra) => {
-        if (extra && extra.items && Array.isArray(data[extra.items])) items = items.concat(data[extra.items]);
+        // #181: as_category——把另一份数据整体并入一个新分类（MCP 并入 AI工具，
+        // 与 AI图像 同级；原本的分类名下沉成子目录 subcategory）。
+        const group = extra && extra.as_category ? String(extra.as_category) : '';
+        if (extra && extra.items && Array.isArray(data[extra.items])) {
+          items = items.concat(
+            group
+              ? data[extra.items].map((it) => Object.assign({}, it, { subcategory: it.category || '', category: group }))
+              : data[extra.items]
+          );
+        }
+        if (group && categories.indexOf(group) === -1) categories.push(group);
         if (extra && extra.categories) {
           (data[extra.categories] || []).forEach((cat) => {
             if (categories.indexOf(cat) === -1) categories.push(cat);
@@ -480,18 +490,21 @@
   // 圆角色块 + 大字号排版，不用它的广告位。
   function renderFeatureStrip() {
     const tabs = data.tabs || [];
+    // #181: Prompt 已并入 AI工具 成为分类，入口要带上 category，否则点进去
+    // 只是回到 AI工具 的「全部」列表。
     const picks = [
       { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '每日快讯', tone: 'blue', mark: '✦' },
       { tab: tabs.find((t) => t === 'AI工具') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
-      { tab: tabs.find((t) => t === 'Prompt') || tabs[2], text: '提示词库', tone: 'pink', mark: '✎' },
-      { tab: tabs.find((t) => t === '方案中心') || tabs[9], text: '场景配方', tone: 'cyan', mark: '▤' },
+      { tab: tabs.find((t) => t === 'AI工具') || tabs[1], category: 'Prompt', text: '提示词库', tone: 'pink', mark: '✎' },
+      { tab: tabs.find((t) => t === '方案中心') || tabs[0], text: '场景配方', tone: 'cyan', mark: '▤' },
     ].filter((p) => p.tab);
     return `
       <div class="feature-strip" role="group" aria-label="快捷入口">
         ${picks
           .map(
             (p) =>
-              `<button type="button" class="feature-tile ${p.tone}" data-feature-tab="${escapeHtml(p.tab)}">` +
+              `<button type="button" class="feature-tile ${p.tone}" data-feature-tab="${escapeHtml(p.tab)}"` +
+              `${p.category ? ` data-feature-category="${escapeHtml(p.category)}"` : ''}>` +
               `<span class="feature-mark" aria-hidden="true">${p.mark}</span><span>${p.text}</span></button>`
           )
           .join('')}
@@ -749,13 +762,20 @@
     });
   }
 
-  function subMatched(items, keywords) {
-    const needles = (keywords || []).map((k) => String(k).toLowerCase()).filter(Boolean);
-    if (!needles.length) return [];
-    return items.filter((it) => {
-      const hay = [it.name || '', it.description || '', ...(it.tags || [])].join(' ').toLowerCase();
-      return needles.some((n) => hay.indexOf(n) !== -1);
-    });
+  // #181: 子目录规则两种写法——keywords 模糊匹配（老的 AI 分类），
+  // match_sub 直接比 subcategory（MCP 并入后按原分类值分组）。
+  function subRuleHit(it, rule) {
+    const needle = String((rule && rule.match_sub) || '').trim();
+    if (needle) return String(it.subcategory || it.category || '') === needle;
+    const needles = ((rule && rule.keywords) || []).map((k) => String(k).toLowerCase()).filter(Boolean);
+    if (!needles.length) return false;
+    const hay = [it.name || '', it.description || '', ...(it.tags || [])].join(' ').toLowerCase();
+    return needles.some((n) => hay.indexOf(n) !== -1);
+  }
+
+  function subMatched(items, rule) {
+    if (!rule) return [];
+    return items.filter((it) => subRuleHit(it, rule));
   }
 
   function chipsHtml(cat, subs) {
@@ -778,7 +798,7 @@
     let items = pool;
     if (active) {
       const rule = subs.find((s) => s.label === active);
-      const matched = rule ? subMatched(pool, rule.keywords) : [];
+      const matched = rule ? subMatched(pool, rule) : [];
       if (matched.length) items = matched;
     }
     return { subs, active, items };
@@ -873,7 +893,7 @@
   // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
   // 基准的内容节奏一致；软件测试的「全部」也要按左侧 10 个分类完整分组铺开，
   // 只有方案中心是独立面板，不走 resultsHtml。
-  const SECTION_TABS = ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试'];
+  const SECTION_TABS = ['AI工具', 'Skill', '软件测试'];
 
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
@@ -1073,7 +1093,9 @@
   }
 
   function decisionPayload() {
-    return ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试']
+    // #181: 借入的分类（MCP/Prompt/OpenClaw）已经在 AI工具 的 payload 里，
+    // 这里按 tabSources 取即可，别再硬编码栏目名。
+    return Object.keys(data.tabSources || {})
       .map((tab) => ({ tab, payload: getTabPayload(tab) }))
       .filter((entry) => entry.payload.items.length);
   }
@@ -1831,6 +1853,8 @@
     if (featureBtn) {
       cancelScheduledSearchRender();
       state.activeTab = featureBtn.getAttribute('data-feature-tab');
+      const featureCat = featureBtn.getAttribute('data-feature-category');
+      if (featureCat) state['category_' + state.activeTab] = featureCat;
       state.shown = PAGE_SIZE;
       closeFilterDrawer();
       renderWithFocusRestore();
