@@ -3269,7 +3269,7 @@ _HEADER_CSS = r"""
         .section-grid { margin-bottom: 8px; }
 
         /* #145 分类板块：图标 + 名称 + 子分类胶囊（参考站版式） */
-        .tool-section--cat { margin: 2px 0 18px; scroll-margin-top: 10px; }
+        .tool-section--cat { margin: 2px 0 18px; scroll-margin-top: 84px; }
         .tool-section--cat .section-head { gap: 8px; margin: 12px 0 10px; }
         .section-icon {
             width: 17px; height: 17px; flex: 0 0 17px; display: inline-block;
@@ -3951,6 +3951,11 @@ _UI_BRIDGE_JS = """
         if (label2.indexOf('常用') === 0) label2 = '';
         applySubFilter(sec2, label2);
         syncSubUrl(cat2, label2);
+        // #167: 侧栏子项在视口外时把对应板块滚进来（就地筛选不变、不整页
+        // rerun）。用元素自身 scrollIntoView——Streamlit 的滚动容器是
+        // .stMain，window.scrollTo 无效；LOCAL_SUB_NAV 已由 syncSubUrl 置位，
+        // 这里直接滚板块，不经过 applyTargetScroll，不会互相干扰。
+        try { sec2.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
       }
       return;
     }

@@ -1167,6 +1167,13 @@ def test_sidebar_subtree_and_search_affordances_are_dual_end():
         assert token in bridge, f"桥接脚本缺 #163 局部筛选令牌 {token}"
     assert "_sub_labels_for" in app_py and "data-subs=" in app_py, "Streamlit 卡片需带子分类标记"
     assert "st.sidebar.radio(\n                \"子分类\"" not in app_py
+    # #167: 侧栏子项就地筛选后，双端都要把目标板块滚进视口（滚板块，不是页面顶部）。
+    assert "function scrollToCategory(" in app_js and "scrollToCategory(cat);" in app_js, \
+        "静态版侧栏子项点击需滚到目标板块"
+    assert ".tool-section--cat {" in css and "scroll-margin-top: 84px;" in css, \
+        "静态版板块需有避开吸顶栏的 scroll-margin-top"
+    assert "sec2.scrollIntoView({ block: 'start', behavior: 'smooth' })" in bridge, \
+        "Streamlit 桥接侧栏子项点击需滚到目标板块"
 
 
 def test_documented_entry_total_matches_data():

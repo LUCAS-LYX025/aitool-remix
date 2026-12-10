@@ -845,14 +845,16 @@ test('#166: 板块顺序跟随左侧目录 categories，而非数量倒序', () 
   dom.window.close();
 });
 
-test('#163: 侧栏子项点击只更新对应板块，且不触发 scrollIntoView', () => {
+test('#163/#167: 侧栏子项点击就地筛选当前板块，并滚到该板块（非页面顶部）', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
   homeBtn.click();
 
-  let scrollCalls = 0;
-  window.Element.prototype.scrollIntoView = function () { scrollCalls++; };
+  const scrollTargets = [];
+  window.Element.prototype.scrollIntoView = function () {
+    scrollTargets.push(this.getAttribute && this.getAttribute('data-section'));
+  };
 
   const hero = document.querySelector('.hero');
   hero.setAttribute('data-probe', 'HERO');
@@ -862,8 +864,9 @@ test('#163: 侧栏子项点击只更新对应板块，且不触发 scrollIntoVie
   sub.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 
   assert.strictEqual(document.querySelector('.hero').getAttribute('data-probe'), 'HERO', 'hero 未被重建');
-  assert.strictEqual(scrollCalls, 0, '子项点击不触发任何 scrollIntoView');
   const t = [...document.querySelectorAll('.tool-section--cat')].find((s) => s.getAttribute('data-section') === 'cat:' + cat);
   assert.ok(t, '目标板块仍存在');
+  // #167: 恰好滚到目标板块本身（data-section=cat:<cat>），不是结果区/页面顶部。
+  assert.deepStrictEqual(scrollTargets, ['cat:' + cat], '只滚到目标板块，且滚动一次');
   dom.window.close();
 });
