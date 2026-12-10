@@ -154,8 +154,13 @@ def record_learning_sites(pw, st_port: int):
 
 
 def record_demo_main(pw):
-    """Tab switch -> search -> category filter (compare is Streamlit-only)."""
-    browser, page = open_page(pw, {"width": 960, "height": 600})
+    """Tab switch -> search -> category filter (compare is Streamlit-only).
+
+    #148: recorded at the wide 1200×714 viewport so the persistent sidebar is
+    visible, matching the shipped v1.2.0 layout and the other assets. At 960px
+    the sidebar collapses into a drawer and the old footage looked outdated.
+    """
+    browser, page = open_page(pw, {"width": 1200, "height": 714})
     frames = []
     frame(page, frames, pause=400)
     page.locator('[data-tab="Prompt"]').click(); frame(page, frames)
@@ -163,9 +168,10 @@ def record_demo_main(pw):
     page.locator('[data-tab="AI工具"]').click(); frame(page, frames)
     type_slow(page, '[data-search-input]', 'ChatGPT'); frame(page, frames)
     page.locator('[data-search-input]').fill(''); page.wait_for_timeout(400)
-    # Use the visible category chip row (side list is hidden under 960px).
-    page.locator('[data-category-row] [data-category="AI图像"]').click(); frame(page, frames)
-    page.locator('[data-category-row] [data-category="全部"]').click(); frame(page, frames)
+    # Wide viewport: the category chips live in the persistent sidebar; the
+    # compact [data-category-row] copy is display:none here.
+    page.locator('aside [data-category="AI图像"]').click(); frame(page, frames)
+    page.locator('aside [data-category="全部"]').click(); frame(page, frames)
     build_gif(frames, SHOTS / "demo-main.gif")
     print(f"  gif demo-main.gif  ({len(frames)} frames)")
     browser.close()
@@ -223,8 +229,10 @@ def record_deeplink(pw, st_port: int):
     """Deep-link query hydration is a Streamlit-only feature (static app only
     writes URLs). Capture the real Streamlit instance so the demo is truthful."""
     import urllib.parse
+    # #148: use the wide viewport so the Streamlit sidebar is visible, matching
+    # the other assets and the shipped v1.2.0 layout (960px hid the sidebar).
     browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
-    page = browser.new_page(viewport={"width": 960, "height": 700})
+    page = browser.new_page(viewport={"width": 1200, "height": 714})
     url = f"http://127.0.0.1:{st_port}/?" + urllib.parse.urlencode({"tab": "AI工具", "q": "ChatGPT"})
     page.goto(url, wait_until="networkidle")
     page.wait_for_timeout(6000)  # Streamlit first render is slow
