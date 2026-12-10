@@ -1,0 +1,4 @@
+[server]
+# Serve static/ at /app/static/ so icons/CSS are cached by the browser
+# instead of being inlined into every Streamlit rerun (~4.5 MB -> ~200 KB).
+enableStaticServing = true
