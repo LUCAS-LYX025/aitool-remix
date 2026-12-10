@@ -18,7 +18,7 @@
 
 *动图演示：栏目切换 → 关键词搜索 → 分类筛选（静态版；横向对比与快报为 Streamlit 全功能版专属，见 [演示文档](docs/SCREENSHOTS.md)）*
 
-收录 AI 工具 · 软件测试工具 · Prompt · OpenClaw · Skill · MCP · 学习网站 · 前线快报
+收录 AI 工具（含 Prompt / MCP / OpenClaw 分类）· Skill · 软件测试工具 · 学习网站 · 前线快报
 
 </div>
 
@@ -176,7 +176,7 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 | **收藏夹爆炸** —— 攒了几百条链接，过两周就忘了某条是干什么的 | **用途 + 标签** —— 每个条目一句话说清「解决什么问题」，关键词一搜就出来 |
 | **候选太多难抉择** —— 同一个需求下五个工具，要一个个点开试才知道差别 | **横向对比** —— `compare` 字段覆盖价格、开源、API、中文、场景，勾选即出对比表 |
 | **追热点太累** —— 想看 AI 圈今天发生了什么，得在十几个站点之间来回切 | **前线快报** —— 12 源分层聚合，头条 + 热度趋势 + 发布会倒计时一页看全 |
-| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI 工具、测试工具、Prompt、Skill、MCP、OpenClaw 收录在同一站 |
+| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI 工具（含 Prompt / MCP / OpenClaw 分类）、Skill、测试工具、学习网站收录在同一站 |
 
 ## 工作方式
 
@@ -207,14 +207,13 @@ flowchart LR
 
 | 栏目 | 条目 | 分类数 | 说明 |
 | --- | --- | --- | --- |
-| AI 工具 | 778 | 17 | AI工具 / 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / 效率 / 安全合规 / 开发 / 设计 / AI3D / AI训练模型 / AI办公 / AI影音编辑 |
-| 软件测试工具 | 45 | 6 | 接口自动化 / 性能 / 安全 / 缺陷用例管理 / 移动端 / AI 测试 |
-| Prompt | 35 | 7 | 社区 / 市场 / 教程指南 / 提示词生成 / 评测与管理 / 官方资源 / 中文资源 |
-| OpenClaw | 23 | 5 | 官方权威 / 中文精选 / 技能开发与进阶 / 英文进阶 / 生态与社区（原 Clawdbot、Moltbot） |
+| AI 工具 | 860 | 20 | AI工具 / 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / **MCP** / **Prompt** / **OpenClaw** / 效率 / 安全合规 / 开发 / 设计 / AI3D / AI训练模型 / AI办公 / AI影音编辑 |
 | Skill | 25 | 5 | 官方资源 / 文档教程 / 社区精选 / 市场聚合 / 插件目录；另含 2 组自动更新的高星热点汇总 |
-| MCP | 24 | 7 | 官方资源 / 开发框架 / 官方服务器 / 注册表导航 / 调试工具 / 客户端生态 / 社区 |
+| 软件测试工具 | 45 | 6 | 接口自动化 / 性能 / 安全 / 缺陷用例管理 / 移动端 / AI 测试 |
 | 软件测试学习网站 | 21 | 4 | 社区交流 / 官方文档 / 课程平台 / 资讯知识库 |
 | **合计** | **951** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
+
+MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23 条 / 5 个分类）已经**不再占顶栏**，而是作为 AI 工具 的并列分类存在，它们原来的分类下沉成子目录（如 Prompt 下的 社区 / 市场 / 教程指南）。老链接 `?tab=MCP` 之类会自动落到「AI工具 + 同名分类」，不会掉回首页。
 
 > **一次全量扩充**：为对齐主流 AI 导航站的覆盖面，2026-12 一次补入 589 个工具，并新增 `AI3D` / `AI训练模型` / `AI办公` / `AI影音编辑` 四个分类。收录前按「名称 + 别名 + 归一化 URL」去重，重复条目（如文心一言、Qwen、Sora）不重复上架；失效域名（Kimi、Tabnine）已替换为当前官网。逐条明细见 [docs/added-tools-589.csv](docs/added-tools-589.csv)。
 
@@ -232,11 +231,11 @@ flowchart LR
 | --- | --- |
 | ![AI 工具](docs/screenshots/01_ai_tools.jpg) | ![软件测试工具](docs/screenshots/06_test_tools.jpg) |
 
-| Prompt | OpenClaw |
+| AI 工具 · Prompt 分类 | AI 工具 · OpenClaw 分类 |
 | --- | --- |
 | ![Prompt](docs/screenshots/02_prompts.jpg) | ![OpenClaw](docs/screenshots/05_openclaw.jpg) |
 
-| Skill | MCP |
+| Skill | AI 工具 · MCP 分类 |
 | --- | --- |
 | ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
 
@@ -254,7 +253,7 @@ flowchart LR
 | --- | --- | --- |
 | 入口 | `app.py`（6823 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 9 个 tab（含前线快报；方案中心内含三视图） | 8 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
+| 栏目 | 6 个 tab（含前线快报；方案中心内含三视图） | 5 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
 | Skill 热点 | ✅ 定时拉 GitHub Star | ❌ |
@@ -532,7 +531,7 @@ flowchart TB
 <details>
 <summary><b>项目在持续维护吗？</b></summary>
 
-在维护。近期提交集中在软件测试工具栏目修复、全站外链巡检、OpenClaw 栏目专项 QA 等。发现死链、字段失实或想加工具，按下面「参与贡献」的方式提 Issue 或 PR 即可。
+在维护。近期提交集中在软件测试工具栏目修复、全站外链巡检、OpenClaw 板块专项 QA 等。发现死链、字段失实或想加工具，按下面「参与贡献」的方式提 Issue 或 PR 即可。
 
 </details>
 
@@ -540,7 +539,7 @@ flowchart TB
 
 | 状态 | 事项 |
 | --- | --- |
-| ✅ 已完成 | 951 个条目的结构化收录，7 大栏目 + 2 个动态栏目 |
+| ✅ 已完成 | 951 个条目的结构化收录，3 个工具栏目（AI 工具 / Skill / 软件测试）+ 方案中心 / 关于我们 + 前线快报 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
@@ -582,7 +581,7 @@ flowchart TB
 
 ### 数据维护
 
-**加一个站点**：在 `data.json` 对应栏目追加对象（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `learningSites` / `openClaw`）：
+**加一个站点**：在 `data.json` 对应对象里追加条目（`aiTools` / `skills` / `testTools` / `learningSites`；`prompts` / `mcps` / `openClaw` 是借进 AI 工具 的分类，仍写各自的数组）：
 
 ```json
 {
@@ -601,7 +600,7 @@ flowchart TB
 - `id` 在同栏目内唯一
 - `tags` 控制 3~6 个，太多会稀释搜索权重
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
-- 带分类的栏目（AI 工具 / Prompt / Skill / MCP / 测试工具 / OpenClaw）必须填 `category`，且要和对应 `*Categories` 列表里的值一致
+- 带分类的栏目（AI 工具 / Skill / 软件测试）必须填 `category`，且要和对应 `*Categories` 列表里的值一致；`prompts` / `mcps` / `openClaw` 的条目 `category` 写自己的原子分类，渲染时由 `tabSources` 的 `as_category` 换成组名、原子分类落到 `subcategory`
 - `aliases` 可选（1~4 个去重非空字符串）：产品更名 / 收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染在卡片上
 - 场景配方写在 `data.json` 的 `recipes`：`tools` 必须是全站已有的工具名（渲染时回查 URL），`steps` / `checklist` 至少 2 条，`prompt` 写可直接复制的模板
 

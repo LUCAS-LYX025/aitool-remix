@@ -17,3 +17,6 @@ venv/
 # Node (static frontend tests)
 node_modules/
 tests/node_modules/
+
+# Release packages built locally for GitHub Releases (uploaded as assets, never committed)
+/dist/

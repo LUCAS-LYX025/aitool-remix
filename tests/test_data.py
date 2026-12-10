@@ -1216,13 +1216,16 @@ def test_documented_entry_total_matches_data():
     assert total_row, "README 收录表应有合计行"
     assert int(total_row.group(1)) == real, "README 表格合计与实际不符"
 
-    # 表格各分项之和也必须等于真实条数
+    # 表格各分项之和也必须等于真实条数。#181 起 Prompt/MCP/OpenClaw 是 AI 工具
+    # 的分类而不是独立栏目，收录表里只剩这四个栏目行；三个板块的条数仍然算在
+    # AI 工具 那一行里（合计必须与真实总数一致，所以漏算会立刻失败）。
     section_nums = []
-    for key in ("AI 工具", "软件测试工具", "Prompt", "OpenClaw", "Skill", "MCP", "软件测试学习网站"):
+    for key in ("AI 工具", "Skill", "软件测试工具", "软件测试学习网站"):
         row = re.search(r"\|\s*" + re.escape(key) + r"\s*\|\s*(\d+)\s*\|", readme)
         assert row, f"README 收录表缺少 {key} 行"
         section_nums.append(int(row.group(1)))
     assert sum(section_nums) == real, "README 收录表分项之和与实际不符"
+    assert not re.search(r"\|\s*Prompt\s*\|\s*\d+\s*\|", readme), "Prompt 不再是独立栏目行"
 
     # 静态版 app.js 不得硬编码总数（hero 必须用 siteTotal() 动态渲染）。
     # #177: 两条 promo 横幅已并入 hero-total 一行，检查点跟着改。

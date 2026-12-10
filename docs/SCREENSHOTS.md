@@ -28,8 +28,8 @@
 
 **怎么用**：
 
-1. 打开应用后默认进入「AI工具」栏目，顶部显示当前栏目的结果总数（如「结果 778/778」）。
-2. 点顶部栏目 tab 切换到 Prompt / Skill / MCP / OpenClaw / 软件测试等共 8 个栏目。
+1. 打开应用后默认进入「AI工具」栏目，顶部显示当前栏目的结果总数（如「结果 860/860」）。
+2. 点顶部栏目 tab 切换到 Skill / 软件测试 / 方案中心 / 关于我们（Prompt、MCP、OpenClaw 已并入 AI工具，作为侧栏分类，不再单独占一个 tab）。
 3. 在栏目内的分类 pills（如 AI图像、AI视频、AI写作）里点一个，只看这一类。
 4. 在「搜索」框输入关键词并回车，结果数实时变化；支持 `aliases` 别名，搜「通义千问」也能命中。
 5. 想多条件复用时，用深链接把当前状态存进 URL（见第五节）。
@@ -41,7 +41,7 @@
 <details>
 <summary>静态截图：AI 工具 / 软件测试工具</summary>
 
-| AI 工具（778 条） | 软件测试工具（45 条） |
+| AI 工具（860 条） | 软件测试工具（45 条） |
 | --- | --- |
 | ![AI 工具](screenshots/01_ai_tools.jpg) | ![软件测试工具](screenshots/06_test_tools.jpg) |
 
@@ -162,15 +162,15 @@ Skill 栏目的热点卡片定时去 GitHub 拉 Star 数和最近提交时间，
 
 ![Skill 栏目](screenshots/03_skills.jpg)
 
-**MCP / OpenClaw / Prompt / 软件测试（含学习资源）**
+**AI 工具 · Prompt / MCP / OpenClaw 分类，软件测试（含学习资源）**
 
 四个资料型栏目沿用同一套搜索、分类筛选、收藏交互，条目构成见 [README 收录了什么](../README.md#收录了什么)。
 
-| Prompt | MCP |
+| AI 工具 · Prompt 分类 | AI 工具 · MCP 分类 |
 | --- | --- |
 | ![Prompt](screenshots/02_prompts.jpg) | ![MCP](screenshots/04_mcp.jpg) |
 
-| OpenClaw | 软件测试（含学习资源） |
+| AI 工具 · OpenClaw 分类 | 软件测试（含学习资源） |
 | --- | --- |
 | ![OpenClaw](screenshots/05_openclaw.jpg) | ![软件测试（Streamlit）](screenshots/07_learning_sites.jpg) |
 
