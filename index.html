@@ -8,6 +8,16 @@
          font-display:swap renders instantly with the system fallback (PingFang
          SC / Microsoft YaHei / Noto) and swaps in the subset once loaded — no
          FOIT, FCP is never blocked. Regenerate with scripts/build_font_subset.py. -->
+    <!-- #172: apply the saved theme before first paint, so a dark-mode user
+         does not see a white flash while app.js is still loading. -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('aitool-theme');
+          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./assets/sidebar-icons.css" />
   </head>
