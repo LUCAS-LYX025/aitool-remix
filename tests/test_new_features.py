@@ -261,7 +261,10 @@ def test_cloud_payload_stays_small():
     app = _load_app()
     header_css = app._HEADER_CSS
     assert ";base64," not in header_css, "inline images make every rerun multi-MB"
-    assert "/app/static/sidebar-icons.css" in header_css, "icon CSS should be cached"
+    assert "/app/static/sidebar-icons." in header_css, (
+        "icon CSS 要按内容指纹引用（sidebar-icons.<hash>.css），"
+        "否则缓存里的旧副本会让新分类掉图标"
+    )
     assert app._embedded_asset("logo-remix.svg") == "/app/static/logo-remix.svg"
     assert len(header_css) < 86_000, len(header_css)  # #176 深色盲区补齐后 +40KB 上限
 

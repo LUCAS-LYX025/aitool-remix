@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import subprocess
@@ -750,6 +751,15 @@ def test_sidebar_line_icons_are_shared_and_current():
         "static/sidebar-icons.css 与 assets/ 不一致："
         "跑 python scripts/generate_sidebar_icons.py && python scripts/build_static_icons.py"
     )
+
+    # #181: 只改内容还不够——浏览器/CDN 会留住同名旧副本，索引超出旧规则数的分类
+    # 就退回灰方块。http 侧引用的是带指纹的文件名，这里锁住「指纹副本 = 当前内容」。
+    digest = hashlib.md5(static_icons.encode("utf-8")).hexdigest()[:8]
+    fingerprint = ROOT / "static" / f"sidebar-icons.{digest}.css"
+    assert fingerprint.is_file(), f"缺少 {fingerprint.name}，跑 python scripts/build_static_icons.py"
+    assert fingerprint.read_text(encoding="utf-8") == icon_css, "指纹副本内容与 assets/ 不一致"
+    stale = sorted(p.name for p in (ROOT / "static").glob("sidebar-icons.*.css"))
+    assert stale == [fingerprint.name], f"static/ 里残留旧指纹副本：{stale}"
 
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
     block = app_js.split("const SIDE_ICONS = {", 1)[1].split("};", 1)[0]
