@@ -63,6 +63,15 @@ _ICONS: dict[str, str] = {
 # Category -> icon slug. Kept in sync with SIDE_ICONS in app.js by a guard test.
 CATEGORY_ICONS: dict[str, str] = {
     "全部": "all",
+    # #160 栏目级图标：次级栏目 L2 聚焦头复用同一套线性图标（bot 不在图标集内，
+    # OpenClaw 用 users 表生态/社区）。这些 key 不会出现在任何栏目的分类列表里，
+    # 因此不影响 build_css() 生成的 Streamlit ::before 规则。
+    "Prompt": "sparkle",
+    "Skill": "brain",
+    "MCP": "plug",
+    "OpenClaw": "users",
+    "软件测试": "flask",
+    "方案中心": "layers",
     "AI工具": "sparkle",
     "AI图像": "image",
     "AI视频": "video",

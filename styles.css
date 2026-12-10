@@ -58,7 +58,7 @@
   --color-surface: #ffffff;
   --color-surface-raised: #ffffff;
   --color-text: #282a2d;
-  --color-text-muted: #6c757d;
+  --color-text-muted: #646c75;
   --color-text-faint: #8a9199;
   --color-border: rgba(0, 0, 0, 0.125);
   --color-border-strong: #adb5bd;
@@ -251,7 +251,7 @@ body {
 
 .hero .hero-total {
   margin-top: 2px;
-  color: var(--color-text-faint);
+  color: var(--color-text-muted);
   font-size: var(--text-xs);
 }
 
@@ -1461,7 +1461,7 @@ a.card {
 
 .hero-total {
   margin-top: 8px !important;
-  color: var(--color-text-faint);
+  color: var(--color-text-muted);
   font-size: 12px;
 }
 
@@ -2368,6 +2368,49 @@ a.card {
 
 
 /* #152 非 AI工具 栏的紧凑页头 */
+/* #160 L2 聚焦头：次级栏目统一层，复用 AI工具 hero 的光斑/图标/徽章/胶囊，
+   不携带搜索组与 promo（首页专属）。所有颜色走别名层，暗色模式自动适配。 */
+.spotlight {
+  position: relative;
+  margin: 6px 0 14px;
+  padding: 18px 20px 16px;
+  border-radius: 14px;
+  background: linear-gradient(100deg, var(--color-primary-soft) 0%, var(--color-surface) 46%, var(--color-accent-soft) 100%);
+  border: 1px solid var(--color-border);
+}
+.spotlight-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+.spotlight-copy { min-width: 0; }
+.spotlight-icon {
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  background: var(--color-primary);
+  -webkit-mask: var(--side-icon, none) center / contain no-repeat;
+  mask: var(--side-icon, none) center / contain no-repeat;
+}
+.spotlight-title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  letter-spacing: -.3px;
+  color: var(--color-text);
+}
+.spotlight-desc { margin: 3px 0 0; font-size: var(--text-sm); color: var(--color-text-muted); }
+.spotlight .cover-badge { margin-left: auto; }
+.spotlight-chips {
+  display: flex; gap: 8px; margin-top: 14px;
+  overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px;
+}
+.spot-chip {
+  flex: 0 0 auto; min-height: 36px; padding: 7px 14px;
+  border: 1px solid var(--color-border); border-radius: 999px;
+  background: var(--color-surface); color: var(--color-text);
+  font-size: var(--text-sm); cursor: pointer; transition: .2s ease;
+}
+.spot-chip:hover { border-color: var(--color-border-strong); transform: translateY(-2px); }
+.spot-chip.active { background: var(--color-primary); color: var(--color-on-primary); border-color: transparent; font-weight: 600; }
+.spot-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
+@media (min-width: 992px) { .spot-chip { min-height: 40px; } }
+
 .page-head {
   padding: 18px 4px 10px;
 }

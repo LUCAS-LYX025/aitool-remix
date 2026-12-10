@@ -439,3 +439,22 @@ def test_category_selector_falls_back_without_pills(app_module, monkeypatch):
     assert calls["options"] == ["全部", "A", "B"]
     assert calls["kwargs"].get("key") == "category_test"
     assert calls["kwargs"].get("horizontal") is True
+
+
+def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
+    """#160: 六个次级栏目统一 L2 聚焦头，首页 hero 与关于我们文章头不受影响。"""
+    for tab in ("Prompt", "Skill", "MCP", "OpenClaw", "软件测试", "方案中心"):
+        at = _app(offline_app / "app.py")
+        at.query_params["tab"] = tab
+        at.run()
+        assert not at.exception, (tab, [str(e.value) for e in at.exception])
+        heads = [m for m in at.markdown if "<header class='spotlight'" in str(m.value)]
+        assert len(heads) == 1, (tab, len(heads))
+        assert "spotlight-title" in str(heads[0].value)
+
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "关于我们"
+    at.run()
+    assert not any("<header class='spotlight'" in str(m.value) for m in at.markdown), (
+        "关于我们保持 L3 文章头"
+    )
