@@ -1031,13 +1031,17 @@ def test_hero_scope_links_stay_in_the_same_tab():
 def test_mobile_sidebar_is_a_reachable_drawer():
     """#144: 窄屏 Streamlit 会把侧栏整块挪出屏幕，必须给一个能打开的抽屉。
 
-    静态版窄屏有 chips 兜底，Streamlit 端没有，所以汉堡按钮在 <=767px 时
+    静态版窄屏有 chips 兜底，Streamlit 端没有，所以汉堡按钮在 <=991px 时
     要切 sidebar-drawer-open（而不是 80px 收起态），并有遮罩可点掉。
+
+    #159: 断点必须兜到 991px。原来只到 767px，而桌面样式从 992px 才开始，
+    导致 768~991px 之间侧栏既不是抽屉也不是桌面样式，裸奔成一块空白占位。
     """
     app_py = (ROOT / "app.py").read_text(encoding="utf-8")
 
     # CSS：抽屉定位 + 打开态 + 遮罩基础态在媒体查询外（桌面端必须 display:none）
-    assert "@media (max-width: 767px)" in app_py
+    assert "@media (max-width: 991px)" in app_py
+    assert "@media (min-width: 992px)" in app_py  # 与抽屉断点无缝衔接，无空档
     assert "html.sidebar-drawer-open [data-testid=\"stSidebar\"]" in app_py
     assert ".aitool-sidebar-backdrop { display: none; }" in app_py
     assert "html.sidebar-drawer-open .aitool-sidebar-backdrop" in app_py
@@ -1046,7 +1050,7 @@ def test_mobile_sidebar_is_a_reachable_drawer():
     bridge = app_py.split("_UI_BRIDGE_JS")[1]
     for token in (
         "function isNarrow()",
-        "matchMedia('(max-width: 767px)')",
+        "matchMedia('(max-width: 991px)')",
         "sidebar-drawer-open",
         "ensureBackdrop",
         "aitool-sidebar-backdrop",

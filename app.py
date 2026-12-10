@@ -3166,11 +3166,13 @@ _HEADER_CSS = r"""
             display: none !important;
         }
 
-        /* #144 窄屏（Streamlit 在 <=768 会把侧栏整个挪到屏幕外）：这里接管成
-           可控抽屉——默认隐藏在左侧，点顶栏汉堡按钮拉开，带半透明遮罩。
+        /* #144/#159 窄屏（Streamlit 在 <=991 会把侧栏内容裁掉、只留个空占位）：
+           这里接管成可控抽屉——默认隐藏在左侧，点顶栏汉堡按钮拉开，带半透明遮罩。
+           断点必须覆盖到 991px，和桌面 >=992px 无缝衔接；否则 768~991px 之间
+           侧栏既不是抽屉也不是桌面样式，会裸奔成一块空白（用户实测截图）。
            静态版窄屏有 chips 兜底，Streamlit 没有，所以必须给一个能打开的入口。 */
         .aitool-sidebar-backdrop { display: none; }
-        @media (max-width: 767px) {
+        @media (max-width: 991px) {
             [data-testid="stSidebar"] {
                 position: fixed !important;
                 top: 0 !important;
@@ -3658,7 +3660,7 @@ _UI_BRIDGE_JS = """
   // #144 窄屏下 Streamlit 把侧栏整块挪到屏幕外，这里改用「抽屉」：默认收起，
   // 点汉堡拉开，点遮罩或选分类后关闭。
   function isNarrow() {
-    try { return win.matchMedia('(max-width: 767px)').matches; } catch (e) { return false; }
+    try { return win.matchMedia('(max-width: 991px)').matches; } catch (e) { return false; }
   }
 
   function ensureBackdrop() {
@@ -3875,9 +3877,9 @@ _UI_BRIDGE_JS = """
   }
   keepScopeLinksInline();
 
-  // 视口跨过 767px 时同步抽屉状态：变宽就清掉抽屉，避免遮罩留在桌面端。
+  // 视口跨过 991px 时同步抽屉状态：变宽就清掉抽屉，避免遮罩留在桌面端。
   try {
-    var narrowMq = win.matchMedia('(max-width: 767px)');
+    var narrowMq = win.matchMedia('(max-width: 991px)');
     var onNarrowChange = function () {
       ensureBackdrop();
       if (!narrowMq.matches) doc.documentElement.classList.remove('sidebar-drawer-open');
