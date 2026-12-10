@@ -59,6 +59,13 @@ STATIC_BASE = "/app/static/"
 CDN_BASE = "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "软件测试"
+# #174: Prompt / MCP / OpenClaw 作为「资源类型」收进 AI工具：侧栏给入口，
+# 「全部」页在 AI 分类之后追加三组资源（每组一行，可原地展开）。
+AI_HUB_SCOPES = (
+    ("Prompt", "Prompt 资源", "sparkle", "prompts"),
+    ("MCP", "MCP 服务", "plug", "mcps"),
+    ("OpenClaw", "OpenClaw 生态", "users", "openClaw"),
+)
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
 # #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
@@ -605,38 +612,33 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
     def _clear_compare_selection() -> None:
         st.session_state[compare_key] = []
 
-    def _cap_compare_selection() -> None:
-        values = st.session_state.get(compare_key) or []
-        if len(values) > 3:
-            st.session_state[compare_key] = list(values)[:3]
-
     # #170: 默认展开，直接看到可点选项；下拉多选换成 st.pills 多选 chip。
     with st.expander(f"{subject}对比（Beta）", expanded=True):
         if kind == "learning":
             st.caption(f"点选 2-3 个{subject}（最多 3 个），按类型 / 免费程度 / 中文支持 / 内容形式做横向对比。")
         else:
             st.caption(f"点选 2-3 个{subject}（最多 3 个），按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
-        pills_kwargs = {
+        # #173: 40+ 选项全展开太占地方，收进「＋ 添加对比项」弹层；默认只看
+        # 已选摘要和表格。popover 在 1.4x 才有，旧版退回内联 multiselect。
+        multiselect_kwargs = {
             "label": f"选择待对比{subject}",
             "options": option_labels,
-            "selection_mode": "multi",
             "key": compare_key,
-            "format_func": lambda value: str(value).split(" · ")[0],
+            "placeholder": "搜索并勾选，最多 3 个",
             "label_visibility": "collapsed",
-            "on_change": _cap_compare_selection,
         }
+        picker = None
         try:
-            selected_labels = st.pills(width="stretch", **pills_kwargs)
+            picker = st.popover("＋ 添加对比项", width="stretch")
         except (AttributeError, TypeError):
-            # Streamlit < 1.40 has no pills at all; older ones may lack
-            # selection_mode="multi". Keep the dropdown as a safe fallback.
-            multiselect_kwargs = {
-                "label": f"选择待对比{subject}",
-                "options": option_labels,
-                "key": compare_key,
-                "placeholder": "可多选，建议 2-3 个",
-                "help": f"最多可选择 3 个{subject}进行横向对比。",
-            }
+            picker = None
+        if picker is not None:
+            with picker:
+                try:
+                    selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
+                except TypeError:
+                    selected_labels = st.multiselect(**multiselect_kwargs)[:3]
+        else:
             try:
                 selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
             except TypeError:
@@ -644,7 +646,8 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
         selected_labels = list(selected_labels or [])
 
         selected_count = len(selected_labels)
-        st.caption(f"已选择 {selected_count}/3")
+        names = "、".join(label.split(" · ")[0] for label in selected_labels)
+        st.caption(f"已选 {selected_count}/3" + (f"：{names}" if names else "（点「＋ 添加对比项」选择）"))
         if selected_count > 0:
             st.button(
                 "清空对比选择",
@@ -3637,6 +3640,32 @@ _HEADER_CSS = r"""
         .side-subtree .side-sub:hover { background: #eef0f3; color: #212529; }
         .side-subtree .side-sub.active { color: #5961f9; font-weight: 600; background: #eef1ff; }
 
+        /* #174 AI工具侧栏的「资源类型」入口。 */
+        .side-scope-block {
+            margin: 10px 8px 4px;
+            padding-top: 10px;
+            border-top: 1px solid #e4e7ea;
+        }
+        .side-scope-title {
+            margin: 0 6px 6px;
+            color: #8b929a;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .04em;
+        }
+        .side-scope-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 10px;
+            border-radius: 9px;
+            color: #515c6b;
+            font-size: 13px;
+            text-decoration: none;
+        }
+        .side-scope-link:hover { background: #eef1ff; color: #5961f9; }
+        .side-scope-link .side-icon { width: 18px; height: 18px; flex: 0 0 18px; background: currentColor; }
+
         /* #172 右下角悬浮操作：回到顶部 + 深浅色切换，与静态版同构。 */
         .aitool-float-actions {
             position: fixed;
@@ -3771,6 +3800,10 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .page-head-title { color: #e6e8ea !important; }
         html[data-theme="dark"] .page-head-desc,
         html[data-theme="dark"] .page-head-count { color: #9aa0a6 !important; }
+        html[data-theme="dark"] .side-scope-block { border-top-color: #343a41 !important; }
+        html[data-theme="dark"] .side-scope-title { color: #8b929a !important; }
+        html[data-theme="dark"] .side-scope-link { color: #c7ccd1 !important; }
+        html[data-theme="dark"] .side-scope-link:hover { background: rgba(154, 162, 255, .16) !important; color: #c3c8ff !important; }
         html[data-theme="dark"] .side-subtree { background: rgba(255, 255, 255, .04) !important; }
         html[data-theme="dark"] .side-subtree .side-sub { color: #aeb4ba !important; }
         html[data-theme="dark"] .side-subtree .side-sub:hover { background: rgba(255, 255, 255, .08) !important; color: #e9eaec !important; }
@@ -4492,7 +4525,7 @@ _UI_BRIDGE_JS = """
   applyTargetScroll();
 
   function keepScopeLinksInline() {
-    var links = doc.querySelectorAll('.hero-scope .scope-btn[target], .section-chip[target], .section-more[target], .ann-cta-btn[target]');
+    var links = doc.querySelectorAll('.hero-scope .scope-btn[target], .section-chip[target], .section-more[target], .ann-cta-btn[target], .side-scope-link[target]');
     if (!links.length) return;
     links.forEach(function (a) {
       a.removeAttribute('target');
@@ -5462,6 +5495,19 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         # 注入右侧 caret + 可收起的子树，子项走 ?subcat=&sub= 复用板块筛选，
         # widget 顺序 / session_state / deep link 全部保持不变。
 
+    # #174: AI工具侧栏底部给出三类资源的快捷入口（跳到各自完整页面）。
+    if tab == "AI工具":
+        links = "".join(
+            f"<a class='side-scope-link' href='?{urlencode({'tab': scope})}'>"
+            f"<span class='side-icon' data-icon='{icon}' aria-hidden='true'></span>"
+            f"<span>{label} ({len(data.get(key) or [])})</span></a>"
+            for scope, label, icon, key in AI_HUB_SCOPES
+        )
+        st.sidebar.markdown(
+            f"<div class='side-scope-block'><p class='side-scope-title'>资源类型</p>{links}</div>",
+            unsafe_allow_html=True,
+        )
+
     search = st.text_input("搜索", key="search", placeholder="站内工具搜索")
     # #138: 静态版 hero 的搜索引擎/四色入口/收录量/promo/热门标签。放在搜索
     # widget 之后输出，widget 顺序和 deep link 都不变，只有视觉装饰是 HTML。
@@ -5515,6 +5561,17 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         for key, title, icon in SECTION_DEFS:
             pool = _section_items(data, tab, key)
             _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
+        # #174: AI 分类之后再铺三组资源；「全部」页一屏能扫到 Prompt/MCP/OpenClaw。
+        for scope, label, icon, data_key in AI_HUB_SCOPES:
+            _render_one_section(
+                f"scope:{scope}",
+                label,
+                icon,
+                list(data.get(data_key) or []),
+                link_failed,
+                local_icons,
+                name_overrides,
+            )
 
     # #145/#160: 有分类的列表栏目统一按分类拆成多个板块（参考站版式），
     # 每个板块自带子分类胶囊和「查看更多」，与 AI工具 基准的内容节奏一致。

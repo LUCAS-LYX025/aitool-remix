@@ -1083,7 +1083,8 @@ def test_compare_panels_split_tools_and_learning_resources():
     assert 'data.get("learningSitesCategories")' in app_py
     assert '("tool", "测试工具对比", tool_items)' in app_py
     assert '("learning", "学习资源对比", site_items)' in app_py
-    assert '"selection_mode": "multi"' in app_py
+    assert 'st.popover("＋ 添加对比项"' in app_py
+    assert 'max_selections=3' in app_py
     # 学习维度：类型 / 免费程度 / 中文支持 / 内容形式，不再问 API 与开源
     assert 'metrics = ("类型", "免费程度", "中文支持", "内容形式", "官网")' in app_py
     assert 'metrics = ("价格", "开源", "API", "中文支持", "适用场景", "官网")' in app_py
@@ -1300,3 +1301,22 @@ def test_floating_actions_and_dark_mode_in_both_builds():
     assert "aitool-float-actions" in app_py
     assert 'html[data-theme="dark"] .mini-card' in app_py
     assert "applyFloatTheme(savedFloatTheme())" in app_py
+
+
+def test_ai_hub_scopes_absorb_prompt_mcp_openclaw():
+    """#174: Prompt/MCP/OpenClaw 以「资源类型」收进 AI工具，双端同源。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+
+    assert "AI_HUB_SCOPES = (" in app_py
+    assert '"Prompt", "Prompt 资源", "sparkle", "prompts"' in app_py
+    assert '"MCP", "MCP 服务", "plug", "mcps"' in app_py
+    assert '"OpenClaw", "OpenClaw 生态", "users", "openClaw"' in app_py
+    assert 'f"scope:{scope}"' in app_py
+    assert "side-scope-link" in app_py
+
+    assert "const AI_HUB_SCOPES = [" in app_js
+    assert "function scopeSectionHtml" in app_js
+    assert "function aiScopeLinks" in app_js
+    assert "data-ai-scopes" in app_js
+    assert "scope:Prompt" not in app_js, "分组 key 由 def.key 动态拼，不写死"

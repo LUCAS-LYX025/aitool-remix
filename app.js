@@ -513,6 +513,7 @@
               ? workbenchButtons()
               : categoryButtons(payload.categories, countMap, selected, 'side-item', true)
           }
+          ${state.activeTab === 'AI工具' ? aiScopeLinks() : ''}
         </div>
       </aside>
     `;
@@ -860,6 +861,29 @@
     return true;
   }
 
+  function scopeSectionHtml(def, animate) {
+    const pool = data[def.items] || [];
+    if (!pool.length) return '';
+    const visible = pool.slice(0, SECTION_PREVIEW_COUNT);
+    const key = 'scope:' + def.key;
+    return `<section class="tool-section tool-section--cat tool-section--scope" data-section="${escapeHtml(key)}" id="sec-scope-${escapeHtml(def.key)}">
+      <div class="section-head">
+        <span class="side-icon section-icon" data-icon="${escapeHtml(def.icon)}" aria-hidden="true"></span>
+        <span class="section-title">${escapeHtml(def.label)}</span>
+        <span class="section-count">${pool.length} 个</span>
+      </div>
+      <div class="section-bar"><a class="section-more" href="?tab=${encodeURIComponent(def.key)}">查看全部 ${pool.length} 个 »</a></div>
+      <div class="mini-grid${animate ? '' : ' no-anim'}">${visible.map((it, i) => renderMiniCard(it, i, animate)).join('')}</div>
+    </section>`;
+  }
+
+  function aiScopeLinks() {
+    return `<div class="side-scope-block" data-ai-scopes><p class="side-scope-title">资源类型</p>${AI_HUB_SCOPES.map((def) => {
+      const count = (data[def.items] || []).length;
+      return `<a class="side-item side-scope-link" href="?tab=${encodeURIComponent(def.key)}"><span class="side-icon" data-icon="${escapeHtml(def.icon)}" aria-hidden="true"></span><span class="side-label">${escapeHtml(def.label)} (${count})</span></a>`;
+    }).join('')}</div>`;
+  }
+
   function categorySectionsHtml(items, animate, categories) {
     return categoryGroups(items, categories).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
   }
@@ -875,13 +899,25 @@
   // 只有方案中心是独立面板，不走 resultsHtml。
   const SECTION_TABS = ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试'];
 
+  // #174: Prompt / MCP / OpenClaw 作为「资源类型」收进 AI工具：侧栏给入口，
+  // 「全部」页在 AI 分类之后追加三组资源；点入口回到各自完整页面。
+  const AI_HUB_SCOPES = [
+    { key: 'Prompt', label: 'Prompt 资源', icon: 'sparkle', items: 'prompts' },
+    { key: 'MCP', label: 'MCP 服务', icon: 'plug', items: 'mcps' },
+    { key: 'OpenClaw', label: 'OpenClaw 生态', icon: 'users', items: 'openClaw' }
+  ];
+
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
     if (SECTION_TABS.indexOf(state.activeTab) !== -1) {
       // AI工具 的大网格关闭入场动画（#145）；次级栏目首屏 12 张做 stagger（#91/#160）。
       const cardAnim = animate && state.activeTab !== 'AI工具';
-      const html = filtered.length
-        ? categorySectionsHtml(filtered, cardAnim, payload.categories)
+      const hub = state.activeTab === 'AI工具' && !state.search && selectedCategory(state.activeTab) === '全部'
+        ? AI_HUB_SCOPES.map((def) => scopeSectionHtml(def, cardAnim)).join('')
+        : '';
+      const sections = filtered.length ? categorySectionsHtml(filtered, cardAnim, payload.categories) : '';
+      const html = sections || hub
+        ? sections + hub
         : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
             <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
       return { html, count: filtered.length, total: payload.items.length };
@@ -1451,6 +1487,29 @@
       <tbody>${rows}</tbody></table></div>`;
   }
 
+  function compareSelectedHtml(ctx) {
+    if (!ctx.chosen.length) return '<div class="compare-selected compare-selected--empty"><p class="compare-hint">还没有选择，点「＋ 添加对比项」最多选 3 个。</p></div>';
+    return `<div class="compare-selected" data-compare-selected>${ctx.chosen
+      .map(
+        (label, i) =>
+          `<button type="button" class="compare-selected-chip" data-compare-remove="${i}" title="移除 ${escapeHtml(label)}">${escapeHtml(
+            label.split(' · ')[0]
+          )}<span aria-hidden="true">×</span></button>`
+      )
+      .join('')}<span class="compare-selected-count">${ctx.chosen.length}/3</span><button type="button" class="compare-clear" data-compare-clear>清空</button></div>`;
+  }
+
+  function compareOptionsHtml(ctx) {
+    return ctx.options
+      .map((o, i) => {
+        const on = ctx.chosen.indexOf(o.label) !== -1;
+        return `<button type="button" class="compare-chip${on ? ' active' : ''}" data-compare-option="${i}" data-search="${escapeHtml(
+          (o.label + ' ' + (o.item.category || '')).toLowerCase()
+        )}" aria-pressed="${on}" title="${escapeHtml(o.label)}">${escapeHtml(o.label.split(' · ')[0])}</button>`;
+      })
+      .join('');
+  }
+
   function renderComparePanel() {
     const ctx = compareContext();
     if (!ctx.options.length) return '';
@@ -1459,14 +1518,33 @@
       : '';
     return `<section class="compare-panel" data-compare-panel>
       <div class="compare-head"><h2>资源对比</h2>${switcher}</div>
-      <p class="compare-hint">点选 2-3 个${escapeHtml(ctx.pool.subject)}（最多 3 个），按维度横向对比；再点一次取消。</p>
-      <div class="compare-options" role="group" aria-label="选择待对比${escapeHtml(ctx.pool.subject)}">${ctx.options.map((o, i) => {
-        const on = ctx.chosen.indexOf(o.label) !== -1;
-        return `<button type="button" class="compare-chip${on ? ' active' : ''}" data-compare-option="${i}" aria-pressed="${on}" title="${escapeHtml(o.label)}">${escapeHtml(o.label.split(' · ')[0])}</button>`;
-      }).join('')}</div>
-      <div class="compare-actions"><span data-compare-count>已选 ${ctx.chosen.length}/3</span><button type="button" class="panel-btn subtle" data-compare-clear>清空选择</button></div>
+      <div data-compare-selected-wrap>${compareSelectedHtml(ctx)}</div>
+      <details class="compare-picker">
+        <summary>＋ 添加对比项</summary>
+        <div class="compare-picker-body">
+          <input type="search" class="compare-search" data-compare-search placeholder="搜索名称或分类" autocomplete="off" aria-label="搜索对比项" />
+          <div class="compare-options" data-compare-options role="group" aria-label="选择待对比${escapeHtml(ctx.pool.subject)}">${compareOptionsHtml(ctx)}</div>
+        </div>
+      </details>
       <div data-compare-result>${compareTableHtml(ctx)}</div>
     </section>`;
+  }
+
+  // 选中/取消只改摘要与表格，以及选项的选中态；不重建 <details>，避免弹层被关上。
+  function applyCompareSelection(ctx) {
+    const host = app.querySelector('[data-compare-panel]');
+    if (!host) return;
+    const wrap = host.querySelector('[data-compare-selected-wrap]');
+    if (wrap) wrap.innerHTML = compareSelectedHtml(ctx);
+    const result = host.querySelector('[data-compare-result]');
+    if (result) result.innerHTML = compareTableHtml(ctx);
+    host.querySelectorAll('[data-compare-option]').forEach((btn) => {
+      const idx = Number(btn.getAttribute('data-compare-option'));
+      const opt = ctx.options[idx];
+      const on = !!opt && ctx.chosen.indexOf(opt.label) !== -1;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
   }
 
   function refreshCompare() {
@@ -1926,15 +2004,27 @@
         const at = picked.indexOf(option.label);
         if (at !== -1) picked.splice(at, 1);
         else if (picked.length < 3) picked.push(option.label);
+        else return; // 已满 3 个，忽略新增
         state.compareSelection[ctx.pool.kind] = picked;
+        applyCompareSelection(compareContext());
       }
-      refreshCompare();
+      return;
+    }
+    const compareRemove = event.target.closest('[data-compare-remove]');
+    if (compareRemove) {
+      const ctx = compareContext();
+      const label = ctx.chosen[Number(compareRemove.getAttribute('data-compare-remove'))];
+      if (label) {
+        state.compareSelection[ctx.pool.kind] = ctx.chosen.filter((l) => l !== label);
+        applyCompareSelection(compareContext());
+      }
       return;
     }
     const compareClear = event.target.closest('[data-compare-clear]');
     if (compareClear) {
-      state.compareSelection[state.compareKind] = [];
-      refreshCompare();
+      const ctx = compareContext();
+      state.compareSelection[ctx.pool.kind] = [];
+      applyCompareSelection(compareContext());
       return;
     }
 
@@ -2342,6 +2432,19 @@
       searchRenderTimer = null;
       refreshResults();
     }, 120);
+  });
+
+  // #173: 对比弹层里的搜索只过滤本地选项，不重建面板、不关弹层。
+  app.addEventListener('input', (event) => {
+    const input = event.target;
+    if (!input.matches || !input.matches('[data-compare-search]')) return;
+    const term = (input.value || '').trim().toLowerCase();
+    const panel = input.closest('[data-compare-panel]');
+    if (!panel) return;
+    panel.querySelectorAll('[data-compare-option]').forEach((btn) => {
+      const hay = btn.getAttribute('data-search') || '';
+      btn.hidden = !!term && hay.indexOf(term) === -1;
+    });
   });
 
   let panelSearchTimer = null;
