@@ -1375,7 +1375,7 @@
         ${renderSearchGroups()}
         ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
         <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
-        <div class="promo-banners"><span class="promo-a">每日 AI 快报 · 实时更新</span><span class="promo-b">950 个资源 · 每周自动巡检</span></div>
+        <div class="promo-banners"><span class="promo-a">每日 AI 快报 · 实时更新</span><span class="promo-b">${siteTotal()} 个资源 · 每周自动巡检</span></div>
       </header>`
           : isAnnouncement ? '' : renderPageHead(state.activeTab, payload)
       }

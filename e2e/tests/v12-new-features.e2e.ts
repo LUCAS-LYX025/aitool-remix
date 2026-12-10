@@ -1,0 +1,46 @@
+import { test, expect } from 'e2e';
+
+test.describe('v1.2.0 新特性', () => {
+  test('搜索分组可切换且分组标签存在', async ({ app, screen }) => {
+    await app.open();
+    // hero 区域 5 个搜索分组
+    for (const g of ['常用', '搜索', '社区', 'AI', '开发']) {
+      await expect(screen.getByRole('button', g)).toBeVisible();
+    }
+    await screen.getByRole('button', 'AI').tap();
+    // 切到 AI 组后仍在当前页，搜索框保留
+    await expect(screen.getByRole('heading', 'Lucas 常用网站与工具导航')).toBeVisible();
+  });
+
+  test('软件测试栏目可展开子分类', async ({ app, screen }) => {
+    await app.open();
+    await screen.getByRole('tab', '软件测试').tap();
+    await expect(screen.getByText('测试工具 + 学习资源', { exact: false })).toBeVisible();
+  });
+
+  test('方案中心三视图可互相切换', async ({ app, screen }) => {
+    await app.open();
+    await screen.getByRole('tab', '方案中心').tap();
+
+    await screen.getByRole('button', '选型决策器').tap();
+    await expect(screen.getByRole('heading', '选型决策器')).toBeVisible();
+
+    await screen.getByRole('button', '我的工作台').tap();
+    await expect(screen.getByRole('heading', '我的工作台')).toBeVisible();
+
+    await screen.getByRole('button', '场景配方', { exact: false }).tap();
+    await expect(screen.getByRole('heading', '场景配方库')).toBeVisible();
+  });
+
+  test('首页资源计数文案一致（数据口径）', async ({ app, screen }) => {
+    await app.open();
+    // hero 动态总数与 promo 静态文案必须一致，否则用户看到两个数
+    const heroTotal = await screen.getByText('共收录', { exact: false }).first().textContent();
+    const promo = await screen.getByText('每周自动巡检', { exact: false }).last().textContent();
+    const heroNum = (heroTotal || '').match(/共收录\s*(\d+)/);
+    const promoNum = (promo || '').match(/(\d+)\s*个资源/);
+    expect(heroNum, 'hero 应含资源总数').not.toBeNull();
+    expect(promoNum, 'promo 应含资源总数').not.toBeNull();
+    expect(heroNum![1], 'hero 与 promo 的资源总数必须一致').toBe(promoNum![1]);
+  });
+});

@@ -1146,3 +1146,40 @@ def test_sidebar_subtree_and_search_affordances_are_dual_end():
         assert token in app_py, f"Streamlit 样式缺少 {token}"
     # 侧栏末尾追加独立「子分类」radio 的旧做法必须下线
     assert "st.sidebar.radio(\n                \"子分类\"" not in app_py
+
+
+def test_documented_entry_total_matches_data():
+    """#140: README/badge/表格合计必须与 data.json 真实条数一致（防止补条目后口径漂移）。"""
+    import re
+
+    payload = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    keys = ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
+    real = sum(len(payload.get(k) or []) for k in keys)
+
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    # 标题、badge、合计行三处口径
+    heading = re.search(r"##\s*(\d+)\s*个 AI", readme)
+    assert heading, "README 标题应写条目总数"
+    assert int(heading.group(1)) == real, "README 标题条目数与实际不符"
+
+    badge = re.search(r"entries-(\d+)-", readme)
+    assert badge, "README 应有 entries badge"
+    assert int(badge.group(1)) == real, "README badge 条目数与实际不符"
+
+    total_row = re.search(r"\|\s*\*\*合计\*\*\s*\|\s*\*\*(\d+)\*\*", readme)
+    assert total_row, "README 收录表应有合计行"
+    assert int(total_row.group(1)) == real, "README 表格合计与实际不符"
+
+    # 表格各分项之和也必须等于真实条数
+    section_nums = []
+    for key in ("AI 工具", "软件测试工具", "Prompt", "OpenClaw", "Skill", "MCP", "软件测试学习网站"):
+        row = re.search(r"\|\s*" + re.escape(key) + r"\s*\|\s*(\d+)\s*\|", readme)
+        assert row, f"README 收录表缺少 {key} 行"
+        section_nums.append(int(row.group(1)))
+    assert sum(section_nums) == real, "README 收录表分项之和与实际不符"
+
+    # 静态版 app.js 不得再硬编码总数（promo 必须用 siteTotal()）
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    promo = re.search(r'class="promo-b">(\d+)\s*个资源', app_js)
+    assert not promo, "app.js promo 不得硬编码资源总数，应使用 siteTotal()"
+    assert 'class="promo-b">${siteTotal()}' in app_js, "app.js promo 应使用 siteTotal() 动态渲染"
