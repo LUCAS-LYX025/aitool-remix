@@ -752,6 +752,15 @@ def test_sidebar_line_icons_are_shared_and_current():
     assert '_embedded_text("sidebar-icons.css")' in app_py, "Streamlit must inline the icon stylesheet"
     assert "mask: var(--side-icon" in app_py, "Streamlit icons are CSS masks"
     assert "sidebar-logo.svg" in app_py, "Streamlit sidebar brand logo"
+    # #160: 栏目级图标三端同源（生成器 / 静态 / Streamlit）。app.py 的映射
+    # 历史只覆盖部分分类，这里只强制 L2 栏目那几个 key 与生成器一致。
+    py_block = app_py.split("CATEGORY_ICON_SLUGS = {", 1)[1].split("}", 1)[0]
+    py_map = dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', py_block))
+    l2_tabs = ("Prompt", "Skill", "MCP", "OpenClaw", "软件测试", "方案中心")
+    for tab in l2_tabs:
+        assert py_map.get(tab) == generate_sidebar_icons.CATEGORY_ICONS[tab], (
+            f"app.py L2 图标 {tab} 与生成器不一致"
+        )
 
 
 def test_docs_describe_static_capabilities_correctly():

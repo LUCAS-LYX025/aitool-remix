@@ -341,6 +341,13 @@
   // 与 scripts/generate_sidebar_icons.py 的 CATEGORY_ICONS 保持同步（有守卫测试）。
   const SIDE_ICONS = {
     全部: 'all',
+    // #160 栏目级图标，与 generate_sidebar_icons.py 的 CATEGORY_ICONS 同步
+    Prompt: 'sparkle',
+    Skill: 'brain',
+    MCP: 'plug',
+    OpenClaw: 'users',
+    软件测试: 'flask',
+    方案中心: 'layers',
     AI工具: 'sparkle',
     AI图像: 'image',
     AI视频: 'video',
@@ -687,17 +694,21 @@
   }
 
   // #145: 紧凑卡片——小图标 + 名称 + 一行描述，用于分类板块的密排网格。
-  function renderMiniCard(item) {
+  // #160: 次级栏目板块化后，首个板块前 12 张沿用 stagger（#91）；AI工具 的
+  // 大网格仍关闭动画（#145 性能决策），由调用方决定是否传 animate。
+  function renderMiniCard(item, index, animate) {
     const rawUrl = item.url || '';
     const safeUrl = sanitizeHttpUrl(rawUrl);
     const name = escapeHtml(item.name || '未命名');
     const desc = escapeHtml(item.description || '暂无描述');
     const icons = iconSources(item);
     const primary = icons.local || icons.primary || icons.fallback;
+    const animClass = animate && index < 12 ? ' anim' : '';
+    const delayStyle = animate && index < 12 ? ` style="--delay:${index * 30}ms"` : '';
     const hit = safeUrl
       ? `<a class="mini-hit" href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" aria-label="打开 ${name}" title="${name} · ${desc.slice(0, 60)}"></a>`
       : '';
-    return `<div class="mini-card" data-url="${escapeHtml(rawUrl)}">
+    return `<div class="mini-card${animClass}" data-url="${escapeHtml(rawUrl)}"${delayStyle}>
       <img class="mini-icon" src="${escapeHtml(primary)}" data-fallback1="${escapeHtml(icons.fallback)}" alt="" loading="lazy"
         onerror="if(this.dataset.step){this.style.visibility='hidden';}else{this.dataset.step='1';this.src=this.dataset.fallback1;}" />
       <span class="mini-text"><span class="mini-name">${name}</span><span class="mini-desc">${desc}</span></span>
@@ -762,7 +773,7 @@
         <span class="section-count">${items.length} 个</span>
       </div>
       <div class="section-bar">${chipsHtml(cat, subs)}<span class="section-bar-spacer"></span>${toggle}</div>
-      <div class="mini-grid">${visible.map((it) => renderMiniCard(it)).join('')}</div>
+      <div class="mini-grid${animate ? '' : ' no-anim'}">${visible.map((it, i) => renderMiniCard(it, i, animate)).join('')}</div>
       </section>`;
   }
 
@@ -776,13 +787,17 @@
     return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('');
   }
 
+  // #160: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
+  // 基准的内容节奏一致；软件测试/方案中心是独立面板，不走 resultsHtml。
+  const SECTION_TABS = ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw'];
+
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
-    // #145: AI工具 栏改成「一分类一板块」（参考站版式），每个板块自带子分类
-    // 胶囊和查看更多；其他栏目仍是单一大网格。
-    if (state.activeTab === 'AI工具') {
+    if (SECTION_TABS.indexOf(state.activeTab) !== -1) {
+      // AI工具 的大网格关闭入场动画（#145）；次级栏目首屏 12 张做 stagger（#91/#160）。
+      const cardAnim = animate && state.activeTab !== 'AI工具';
       const html = filtered.length
-        ? categorySectionsHtml(filtered, animate)
+        ? categorySectionsHtml(filtered, cardAnim)
         : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
             <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
       return { html, count: filtered.length, total: payload.items.length };
@@ -815,36 +830,38 @@
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
 
-  const COVER_TABS = ['软件测试', '方案中心'];
-
-  function renderPageCover(tab, payload) {
+  // #160 L2 聚焦头：以 AI工具 hero 为唯一基准，抽出一个「轻量版」——
+  // 复用光斑渐变、品牌图标、标题、描述、统计徽章与分类胶囊，但不放搜索组 /
+  // 四色入口 / promo（那是首页专属）。六个次级栏目统一走这一层，消除
+  // 「一行字 + 大片留白」与基准栏目的割裂感。
+  function renderSpotlight(tab, payload) {
     const info = TAB_INTRO[tab] || [tab, ''];
-    const count = (payload.items || []).length;
-    const cats = (payload.categories || []).length;
+    const items = payload.items || [];
+    const categories = payload.categories || [];
+    const count = items.length;
+    const cats = categories.length;
     const badges = [];
     if (count) badges.push(`${count} 个资源`);
     if (cats) badges.push(`${cats} 个分类`);
-    return `<section class="page-cover">
-      <div class="cover-left">
-        <span class="side-icon cover-icon" data-icon="${escapeHtml(SIDE_ICONS[tab] || 'sparkle')}" aria-hidden="true"></span>
-        <div><div class="cover-title">${escapeHtml(info[0])}</div><p class="cover-desc">${escapeHtml(info[1])}</p></div>
+    // 高频分类做快捷 chips，点击复用 data-category 的事件路径切换分类。
+    const quick = categories.slice(0, 6)
+      .map((c) => `<button class="spot-chip${selectedCategory(tab) === c ? ' active' : ''}" type="button" data-category="${escapeHtml(c)}" aria-pressed="${selectedCategory(tab) === c}">${escapeHtml(c)}</button>`)
+      .join('');
+    return `<header class="spotlight" data-spotlight="${escapeHtml(tab)}">
+      <div class="spotlight-row">
+        <span class="side-icon spotlight-icon" data-icon="${escapeHtml(SIDE_ICONS[tab] || 'sparkle')}" aria-hidden="true"></span>
+        <div class="spotlight-copy">
+          <div class="spotlight-title">${escapeHtml(info[0])}</div>
+          <p class="spotlight-desc">${escapeHtml(info[1])}</p>
+        </div>
+        ${badges.length ? `<span class="cover-badge">${escapeHtml(badges.join(' · '))}</span>` : ''}
       </div>
-      ${badges.length ? `<span class="cover-badge">${escapeHtml(badges.join(' · '))}</span>` : ''}
-    </section>`;
+      ${quick ? `<div class="spotlight-chips" role="group" aria-label="快捷分类">${quick}</div>` : ''}
+    </header>`;
   }
 
   function renderPageHead(tab, payload) {
-    if (COVER_TABS.indexOf(tab) !== -1) return renderPageCover(tab, payload);
-    const info = TAB_INTRO[tab] || [tab, ''];
-    const count = (payload.items || []).length;
-    return `<header class="page-head">
-      <div class="page-head-row">
-        <span class="side-icon page-head-icon" data-icon="${escapeHtml(SIDE_ICONS[tab] || 'sparkle')}" aria-hidden="true"></span>
-        <span class="page-head-title">${escapeHtml(info[0])}</span>
-        ${count ? `<span class="page-head-count">${count} 个</span>` : ''}
-      </div>
-      <p class="page-head-desc">${escapeHtml(info[1])}</p>
-    </header>`;
+    return renderSpotlight(tab, payload);
   }
 
   function renderAnnouncementPanel() {
@@ -1332,8 +1349,7 @@
     }
     const special =
       state.activeTab === '方案中心'
-        ? renderPageCover('方案中心', { items: [], categories: [] }) +
-          (state.workbenchView === '选型决策器'
+        ? (state.workbenchView === '选型决策器'
           ? renderDecisionPanel()
           : state.workbenchView === '我的工作台'
           ? renderWorkspacePanel()
@@ -1433,6 +1449,13 @@
 
     const chips = app.querySelector('[data-category-row]');
     if (chips) chips.innerHTML = categoryButtons(payload.categories, countMap, selected, 'category-chip', true);
+
+    // #160: 聚焦头的快捷分类与侧栏/胶囊同步选中态（原位改类，不替换节点以保焦点）。
+    app.querySelectorAll('.spotlight-chips .spot-chip').forEach((btn) => {
+      const on = btn.getAttribute('data-category') === selected;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
 
     const clearBtn = app.querySelector('[data-clear]');
     if (clearBtn) clearBtn.hidden = !state.search;

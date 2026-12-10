@@ -3253,7 +3253,7 @@ _HEADER_CSS = r"""
         .section-head { display: flex; align-items: center; gap: 10px; margin: 10px 0 12px; flex-wrap: wrap; }
         .section-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 14px; border-radius: 999px; background: var(--color-primary, #5961f9); color: #fff; font-size: 14px; font-weight: 600; }
         .section-pill--clock { background: linear-gradient(100deg, #7c4ddb, #ee9ae5); }
-        .section-count { font-size: 12px; color: var(--text-muted, #6c757d); }
+        .section-count { font-size: 12px; color: var(--text-muted, #646c75); }
         .section-grid { margin-bottom: 8px; }
 
         /* #145 分类板块：图标 + 名称 + 子分类胶囊（参考站版式） */
@@ -3315,7 +3315,7 @@ _HEADER_CSS = r"""
         .mini-fix {
             position: absolute; right: 6px; top: 5px; z-index: 2; opacity: 0;
             padding: 1px 5px; border-radius: 6px; background: rgba(255,255,255,.94);
-            color: var(--text-muted, #868e96); font-size: 10px; text-decoration: none;
+            color: var(--text-muted, #646c75); font-size: 10px; text-decoration: none;
             transition: opacity .15s ease;
         }
         .mini-card:hover .mini-fix, .mini-fix:focus-visible { opacity: 1; color: var(--color-primary, #5961f9); }
@@ -3331,7 +3331,7 @@ _HEADER_CSS = r"""
             overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         }
         .mini-desc {
-            font-size: 11px; line-height: 1.35; color: var(--text-muted, #868e96);
+            font-size: 11px; line-height: 1.35; color: var(--text-muted, #646c75);
             overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
         }
         .mini-warn {
@@ -3340,6 +3340,34 @@ _HEADER_CSS = r"""
         }
         /* #152 非首页的搜索框铺满内容区，不再学 hero 居中窄条 */
         html:not(.is-home) [data-testid="stSidebar"] ~ div [data-testid="stTextInput"] { max-width: 100% !important; }
+
+        /* #160 L2 聚焦头：与静态版同源的光斑/图标/徽章/胶囊，六个次级栏目统一。 */
+        .spotlight {
+            position: relative; margin: 6px 0 14px; padding: 18px 20px 16px;
+            border-radius: 14px;
+            background: linear-gradient(100deg, var(--color-primary-soft, #eef0ff) 0%, var(--color-surface, #fff) 46%, var(--color-accent-soft, #fdf0fb) 100%);
+            border: 1px solid var(--color-border, rgba(0,0,0,.125));
+        }
+        .spotlight-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
+        .spotlight-copy { min-width: 0; }
+        .spotlight-icon {
+            width: 34px; height: 34px; flex: 0 0 34px;
+            background: var(--color-primary, #5961f9);
+            -webkit-mask: var(--side-icon, none) center / contain no-repeat;
+            mask: var(--side-icon, none) center / contain no-repeat;
+        }
+        .spotlight-title { font-size: 20px; font-weight: 800; letter-spacing: -.3px; color: var(--color-text, #282a2d); }
+        .spotlight-desc { margin: 3px 0 0; font-size: 14px; color: var(--text-muted, #646c75); }
+        .spotlight .cover-badge { margin-left: auto; }
+        .spotlight-chips { display: flex; gap: 8px; margin-top: 14px; overflow-x: auto; scrollbar-width: thin; padding-bottom: 4px; }
+        .spot-chip {
+            flex: 0 0 auto; min-height: 36px; padding: 7px 14px; border-radius: 999px;
+            border: 1px solid var(--color-border, rgba(0,0,0,.125)); background: var(--color-surface, #fff);
+            color: var(--color-text, #282a2d); font-size: 14px; cursor: pointer; transition: .2s ease;
+        }
+        .spot-chip:hover { border-color: var(--color-border-strong, #adb5bd); transform: translateY(-2px); }
+        .spot-chip.active { background: var(--color-primary, #5961f9); color: var(--color-on-primary, #fff); border-color: transparent; font-weight: 600; }
+        @media (min-width: 992px) { .spot-chip { min-height: 40px; } }
 
         /* #153 封面卡：浅色渐变带 + 图标 + 说明 + 右上角徽章 */
         .page-cover {
@@ -3372,8 +3400,8 @@ _HEADER_CSS = r"""
             mask: var(--side-icon, none) center / contain no-repeat;
         }
         .page-head-title { font-size: 22px; font-weight: 800; letter-spacing: -.4px; color: var(--color-text, #212529); }
-        .page-head-count { font-size: 12px; color: var(--text-muted, #868e96); }
-        .page-head-desc { margin: 6px 0 0 32px; font-size: 13px; color: var(--text-muted, #868e96); }
+        .page-head-count { font-size: 12px; color: var(--text-muted, #646c75); }
+        .page-head-desc { margin: 6px 0 0 32px; font-size: 13px; color: var(--text-muted, #646c75); }
 
         /* #146 「查看更多」统一成文字入口（原来的描边胶囊已经不用了） */
         .section-more { display: inline-block; margin: 0; padding: 0; border: 0; background: transparent; color: #6b7280; font-size: 12px; font-weight: 500; text-decoration: none; white-space: nowrap; }
@@ -3987,44 +4015,57 @@ TAB_INTRO = {
 }
 
 
-def render_page_head(tab: str, count: int | None = None) -> None:
-    """非 AI工具 栏的紧凑页头：图标 + 栏目名 + 一句话 + 条数。"""
+def render_spotlight(
+    tab: str,
+    items: int | None = None,
+    cats: int | None = None,
+    category_list: list[str] | None = None,
+    selected: str = "全部",
+) -> None:
+    """#160 L2 聚焦头：与静态版同源。复用首页 hero 的光斑/图标/徽章/胶囊，
+    六个次级栏目统一走这一层；搜索组与 promo 仍是 AI工具 首页专属。
+    快捷分类沿用 ?tab=&category= 深链，点击后由 _apply_deep_link 落到 session_state。"""
     title, desc = TAB_INTRO.get(tab, (tab, ""))
     icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
-    count_html = f"<span class='page-head-count'>{count} 个</span>" if count else ""
+    badges = []
+    if items:
+        badges.append(f"{items} 个资源")
+    if cats:
+        badges.append(f"{cats} 个分类")
+    badge_html = f"<span class='cover-badge'>{escape(' · '.join(badges))}</span>" if badges else ""
+    quick = ""
+    if category_list:
+        chips = []
+        for cat in category_list[:6]:
+            on = str(cat) == selected
+            params = urlencode({"tab": tab, "category": str(cat)})
+            chips.append(
+                f"<a class='spot-chip{' active' if on else ''}' href='?{params}' "
+                f"aria-current={'true' if on else 'false'}>{escape(str(cat))}</a>"
+            )
+        quick = f"<div class='spotlight-chips' role='group' aria-label='快捷分类'>{''.join(chips)}</div>"
     st.markdown(
-        f"<section class='page-head'>"
-        f"<div class='page-head-row'>"
-        f"<span class='side-icon page-head-icon' data-icon='{escape(icon)}' aria-hidden='true'></span>"
-        f"<span class='page-head-title'>{escape(title)}</span>{count_html}</div>"
-        f"<p class='page-head-desc'>{escape(desc)}</p></section>",
+        f"<header class='spotlight' data-spotlight='{escape(tab)}'>"
+        f"<div class='spotlight-row'>"
+        f"<span class='side-icon spotlight-icon' data-icon='{escape(icon)}' aria-hidden='true'></span>"
+        f"<div class='spotlight-copy'>"
+        f"<div class='spotlight-title'>{escape(title)}</div>"
+        f"<p class='spotlight-desc'>{escape(desc)}</p></div>{badge_html}</div>{quick}</header>",
         unsafe_allow_html=True,
     )
+
+
+def render_page_head(tab: str, count: int | None = None) -> None:
+    """兼容旧签名；实际输出统一为 L2 聚焦头（#160）。"""
+    render_spotlight(tab, items=count)
 
 
 COVER_TABS = {"软件测试", "方案中心"}
 
 
 def render_page_cover(tab: str, count: int | None = None, cats: int | None = None) -> None:
-    """#153: 有引导需求的栏目用「封面卡」——浅色渐变带 + 图标 + 一句说明 +
-    右上角小徽章，比纯文字页头更有栏目感，又不至于像首页那样占满首屏。"""
-    title, desc = TAB_INTRO.get(tab, (tab, ""))
-    icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
-    badges = []
-    if count:
-        badges.append(f"{count} 个资源")
-    if cats:
-        badges.append(f"{cats} 个分类")
-    badge_html = f"<span class='cover-badge'>{escape(' · '.join(badges))}</span>" if badges else ""
-    st.markdown(
-        f"<section class='page-cover'>"
-        f"<div class='cover-left'>"
-        f"<span class='side-icon cover-icon' data-icon='{escape(icon)}' aria-hidden='true'></span>"
-        f"<div><div class='cover-title'>{escape(title)}</div>"
-        f"<p class='cover-desc'>{escape(desc)}</p></div></div>"
-        f"{badge_html}</section>",
-        unsafe_allow_html=True,
-    )
+    """兼容旧签名；#160 起封面卡并入统一 L2 聚焦头。"""
+    render_spotlight(tab, items=count, cats=cats)
 
 
 def render_header(meta: dict, data: dict) -> None:
@@ -4414,6 +4455,9 @@ def _category_selector(
 
 
 SECTION_PREVIEW_COUNT = 20
+# #160: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
+# 软件测试/方案中心是独立面板（special），不在其中。
+SECTION_TABS = ("AI工具", "Prompt", "Skill", "MCP", "OpenClaw")
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
@@ -4424,6 +4468,13 @@ HOT_ROW_COUNT = 6
 # 保持一致（有守卫测试比对），板块标题左边用的是同一套图标。
 CATEGORY_ICON_SLUGS = {
     "全部": "all",
+    # #160 栏目级图标，与 generate_sidebar_icons.py / app.js 同源
+    "Prompt": "sparkle",
+    "Skill": "brain",
+    "MCP": "plug",
+    "OpenClaw": "users",
+    "软件测试": "flask",
+    "方案中心": "layers",
     "AI工具": "sparkle",
     "AI图像": "image",
     "AI视频": "video",
@@ -4723,10 +4774,11 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
     link_failed = load_link_status().get("failed", {})
 
     if head:
-        if tab in COVER_TABS:
-            render_page_cover(tab, len(items) or None, len(categories) or None)
-        elif tab != "AI工具":
-            render_page_head(tab, len(items) or None)
+        if tab != "AI工具":
+            # #160: 次级栏目统一 L2 聚焦头；快捷分类由 category 深链驱动。
+            _picked = str(st.session_state.get("category_by_tab", {}).get(tab, "全部") or "全部")
+            render_spotlight(tab, len(items) or None, len(categories) or None,
+                             category_list=[str(c) for c in categories], selected=_picked)
 
     if tab == "Skill":
         # The hotspot cards above are a dynamic Star leaderboard; this list is
@@ -4835,9 +4887,10 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
             pool = _section_items(data, tab, key)
             _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
 
-    # #145: AI工具 这一栏按分类拆成多个板块（参考站的版式），每个板块自带
-    # 子分类胶囊和「查看更多」；搜索或选中某个具体分类时退化成单板块。
-    if tab == "AI工具":
+    # #145/#160: 有分类的列表栏目统一按分类拆成多个板块（参考站版式），
+    # 每个板块自带子分类胶囊和「查看更多」，与 AI工具 基准的内容节奏一致。
+    # 软件测试/方案中心是独立面板（special），不走这条分支。
+    if tab in SECTION_TABS:
         if search:
             groups = _category_groups(filtered)
         elif selected in (None, "全部"):
@@ -5948,7 +6001,9 @@ def main() -> None:
         # #148: 三个测试栏目合并后，这一栏既有姊妹项目介绍卡，也有工具/学习网站列表
         # #153: 封面卡要排在最前面，所以这里先渲染，再让 render_tools 跳过页头
         _items, _cats = section_payload(data, active_tab)
-        render_page_cover(active_tab, len(_items) or None, len(_cats) or None)
+        _picked = str(st.session_state.get("category_by_tab", {}).get(active_tab, "全部") or "全部")
+        render_spotlight(active_tab, len(_items) or None, len(_cats) or None,
+                         category_list=[str(c) for c in _cats], selected=_picked)
         render_test_toolset_tab()
         render_tools(data, active_tab, head=False)
     elif active_tab == WORKBENCH_TAB:

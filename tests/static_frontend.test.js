@@ -506,14 +506,16 @@ test('issue #93: empty state offers a clear-filters button', async () => {
 test('issue #91: only the first 12 cards animate, refreshes have no animation', async () => {
   const dom = boot();
   const { document, window } = dom.window;
-  // #145: AI工具 换成密排网格后不做入场动画，动画守卫改用 Prompt 栏的富卡片。
+  // #145: AI工具 密排网格不做入场动画；#160 起 Prompt 也板块化，动画守卫改用
+  // 次级栏目首个板块的 mini-card（首屏 12 张 stagger），验证上限与刷新关闭。
   const promptTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'Prompt');
   promptTab.click();
-  const grid = document.querySelector('[data-results] .grid');
+  const grid = document.querySelector('[data-results] .mini-grid');
+  assert.ok(grid, 'Prompt renders a compact card grid');
   assert.ok(!grid.classList.contains('no-anim'), 'initial tab render animates the first screen');
-  const animated = grid.querySelectorAll('.card.anim');
+  const animated = grid.querySelectorAll('.mini-card.anim');
   assert.ok(animated.length > 0 && animated.length <= 12, 'stagger capped at 12 cards');
-  for (const card of grid.querySelectorAll('.card')) {
+  for (const card of grid.querySelectorAll('.mini-card')) {
     if (!card.classList.contains('anim')) {
       assert.strictEqual(card.style.getPropertyValue('--delay'), '', 'non-staggered cards have no delay');
     }
@@ -523,7 +525,7 @@ test('issue #91: only the first 12 cards animate, refreshes have no animation', 
   input.value = 'a';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await sleep(200);
-  const grid2 = document.querySelector('[data-results] .grid');
+  const grid2 = document.querySelector('[data-results] .mini-grid');
   assert.ok(grid2.classList.contains('no-anim'), 'filter refresh opts out of animation');
   dom.window.close();
 });
@@ -757,5 +759,41 @@ test('#140: hero 与 promo 的资源总数必须一致且等于真实条数', ()
   const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
   const real = keys.reduce((sum, k) => sum + ((d[k] || []).length || 0), 0);
   assert.strictEqual(heroNum, real, 'hero 总数必须等于 data.js 真实条数');
+  dom.window.close();
+});
+
+test('#160: 六个次级栏目统一 L2 聚焦头，方案中心不重复、关于我们保持文章头', () => {
+  const l2 = ['Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试', '方案中心'];
+  for (const tab of l2) {
+    const dom = boot();
+    const { document } = dom.window;
+    const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === tab);
+    btn.click();
+    assert.strictEqual(document.querySelectorAll('.spotlight').length, 1, `${tab} 只有一个 L2 聚焦头`);
+    assert.strictEqual(document.querySelectorAll('.page-cover, .page-head').length, 0, `${tab} 不再用旧页头`);
+    assert.ok(document.querySelector('.spotlight .spotlight-title').textContent.length > 0, `${tab} 有标题`);
+    dom.window.close();
+  }
+  const about = boot();
+  const aboutBtn = [...about.window.document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '关于我们');
+  aboutBtn.click();
+  assert.strictEqual(about.window.document.querySelectorAll('.spotlight').length, 0, '关于我们保持 L3 文章头');
+  about.window.close();
+});
+
+test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const promptBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'Prompt');
+  promptBtn.click();
+  const chips = document.querySelectorAll('.spotlight-chips .spot-chip');
+  assert.ok(chips.length > 0, 'Prompt 聚焦头有快捷分类');
+  const before = document.querySelector('[data-meta]').textContent;
+  chips[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const active = [...document.querySelectorAll('.spotlight-chips .spot-chip')].filter((c) => c.classList.contains('active'));
+  assert.strictEqual(active.length, 1, '点击后恰好一个胶囊选中');
+  assert.strictEqual(active[0].getAttribute('aria-pressed'), 'true', '选中态带 aria-pressed');
+  const after = document.querySelector('[data-meta]').textContent;
+  assert.notStrictEqual(before, after, '快捷分类改变结果计数');
   dom.window.close();
 });
