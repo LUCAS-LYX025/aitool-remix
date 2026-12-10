@@ -458,3 +458,18 @@ def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
     assert not any("<header class='spotlight'" in str(m.value) for m in at.markdown), (
         "关于我们保持 L3 文章头"
     )
+
+
+def test_subfilter_cards_pre_rendered_with_markers(offline_app):
+    """#163: Streamlit 板块把全量卡片都渲染出来并带子分类标记，
+    供前端就地显隐（不 rerun）；超出预览的初始 hidden。"""
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "AI工具"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    marked = [m for m in at.markdown if "data-subs=" in str(m.value) and "data-idx=" in str(m.value)]
+    assert marked, "应有带子分类标记的卡片"
+    blob = str(marked[0].value)
+    assert "data-idx=" in blob
+    assert "hidden" in blob, "超出预览数 / 不匹配当前子项的卡片初始 hidden"
+    assert "data-sub-current=" in blob or any("data-sub-current=" in str(m.value) for m in at.markdown)

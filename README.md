@@ -252,7 +252,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（6033 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（6199 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 9 个 tab（含前线快报；方案中心内含三视图） | 8 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
