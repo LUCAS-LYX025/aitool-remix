@@ -742,6 +742,15 @@ def test_sidebar_line_icons_are_shared_and_current():
     icon_css = (ROOT / "assets" / "sidebar-icons.css").read_text(encoding="utf-8")
     assert icon_css == generate_sidebar_icons.build_css(), "regenerate assets/sidebar-icons.css"
 
+    # #181: Streamlit 通过 /app/static/ 的 @import 加载图标样式，实际服务的是
+    # static/ 下的副本。副本没重建时新分类拿不到图标，侧栏会露出灰色方块，
+    # 而 assets/ 里的文件看起来却是对的——所以这里必须逐字节锁住两份内容。
+    static_icons = (ROOT / "static" / "sidebar-icons.css").read_text(encoding="utf-8")
+    assert static_icons == icon_css, (
+        "static/sidebar-icons.css 与 assets/ 不一致："
+        "跑 python scripts/generate_sidebar_icons.py && python scripts/build_static_icons.py"
+    )
+
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
     block = app_js.split("const SIDE_ICONS = {", 1)[1].split("};", 1)[0]
     pairs = re.findall(r"(?:'([^']+)'|([A-Za-z0-9\u4e00-\u9fff]+))\s*:\s*'([^']+)'", block)
