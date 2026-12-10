@@ -6,10 +6,7 @@
   "tabs": [
     "🚀 前线快报",
     "AI工具",
-    "Prompt",
     "Skill",
-    "MCP",
-    "OpenClaw",
     "软件测试",
     "方案中心",
     "关于我们"
@@ -18123,6 +18120,9 @@
     "数据文档",
     "本地部署",
     "智能体",
+    "MCP",
+    "Prompt",
+    "OpenClaw",
     "效率工具",
     "安全合规",
     "开发工具",
@@ -22708,23 +22708,25 @@
   "tabSources": {
     "AI工具": {
       "items": "aiTools",
-      "categories": "aiCategories"
-    },
-    "Prompt": {
-      "items": "prompts",
-      "categories": "promptCategories"
+      "categories": "aiCategories",
+      "extra": [
+        {
+          "items": "mcps",
+          "as_category": "MCP"
+        },
+        {
+          "items": "prompts",
+          "as_category": "Prompt"
+        },
+        {
+          "items": "openClaw",
+          "as_category": "OpenClaw"
+        }
+      ]
     },
     "Skill": {
       "items": "skills",
       "categories": "skillCategories"
-    },
-    "MCP": {
-      "items": "mcps",
-      "categories": "mcpCategories"
-    },
-    "OpenClaw": {
-      "items": "openClaw",
-      "categories": "openClawCategories"
     },
     "软件测试": {
       "items": "testTools",
@@ -23140,6 +23142,92 @@
           "配乐",
           "歌曲"
         ]
+      }
+    ],
+    "MCP": [
+      {
+        "label": "官方资源",
+        "match_sub": "官方资源"
+      },
+      {
+        "label": "开发框架",
+        "match_sub": "开发框架"
+      },
+      {
+        "label": "官方服务器",
+        "match_sub": "官方服务器"
+      },
+      {
+        "label": "注册表导航",
+        "match_sub": "注册表导航"
+      },
+      {
+        "label": "调试工具",
+        "match_sub": "调试工具"
+      },
+      {
+        "label": "客户端生态",
+        "match_sub": "客户端生态"
+      },
+      {
+        "label": "支付与卡",
+        "match_sub": "支付与卡"
+      },
+      {
+        "label": "社区",
+        "match_sub": "社区"
+      }
+    ],
+    "Prompt": [
+      {
+        "label": "社区",
+        "match_sub": "社区"
+      },
+      {
+        "label": "市场",
+        "match_sub": "市场"
+      },
+      {
+        "label": "教程指南",
+        "match_sub": "教程指南"
+      },
+      {
+        "label": "提示词生成",
+        "match_sub": "提示词生成"
+      },
+      {
+        "label": "评测与管理",
+        "match_sub": "评测与管理"
+      },
+      {
+        "label": "官方资源",
+        "match_sub": "官方资源"
+      },
+      {
+        "label": "中文资源",
+        "match_sub": "中文资源"
+      }
+    ],
+    "OpenClaw": [
+      {
+        "label": "官方权威",
+        "match_sub": "官方权威"
+      },
+      {
+        "label": "中文精选",
+        "match_sub": "中文精选"
+      },
+      {
+        "label": "技能开发与进阶",
+        "match_sub": "技能开发与进阶"
+      },
+      {
+        "label": "英文进阶",
+        "match_sub": "英文进阶"
+      },
+      {
+        "label": "生态与社区",
+        "match_sub": "生态与社区"
       }
     ]
   }

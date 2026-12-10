@@ -7,6 +7,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
@@ -157,8 +159,7 @@ def test_tab_sources_drives_all_sections():
     data = validate_data.load_data()
     sources = data["tabSources"]
     expected = {
-        "AI工具": "aiTools", "Prompt": "prompts", "Skill": "skills",
-        "MCP": "mcps", "OpenClaw": "openClaw", "软件测试": "testTools",
+        "AI工具": "aiTools", "Skill": "skills", "软件测试": "testTools",
     }
     for tab, key in expected.items():
         assert tab in sources, f"tabSources missing {tab}"
@@ -307,3 +308,40 @@ def test_core_pure_layer_is_streamlit_free_and_reexported():
     app = _load_app()
     for name in pure_names:
         assert callable(getattr(app, name, None)), f"{name} missing from app namespace"
+
+
+@pytest.mark.parametrize(
+    "group, items_key, cats_key",
+    [("MCP", "mcps", "mcpCategories"),
+     ("Prompt", "prompts", "promptCategories"),
+     ("OpenClaw", "openClaw", "openClawCategories")],
+)
+def test_merged_groups_are_one_category_inside_ai_tools(group, items_key, cats_key):
+    """#181: MCP / Prompt / OpenClaw 各自作为一个分类并进 AI工具（与 AI写作/AI图像
+    同级），原来的分类下沉成子目录（match_sub），深链与子筛选都要能命中。"""
+    app = _load_app()
+    data = validate_data.load_data()
+
+    items, categories = app.section_payload(data, "AI工具")
+    assert group in categories, f"AI工具 侧栏要有 {group} 这个分类"
+    assert data["aiCategories"].index(group) > 0, f"{group} 直接排在 AI 分类序列里"
+    merged = [it for it in items if it.get("category") == group]
+    assert len(merged) == len(data[items_key]), f"{group} 条目全部并入"
+    subs = (data.get("categorySubs") or {}).get(group) or []
+    assert [s["label"] for s in subs] == data[cats_key], f"子目录沿用原 {group} 分类名"
+    assert all(s.get("match_sub") for s in subs), "子目录按键名精确匹配，不靠关键词猜"
+
+    # 子筛选：match_sub 命中，且不误伤别的条目
+    rule = subs[0]
+    hit = app._sub_items(merged, rule)
+    assert hit and all(it.get("subcategory") == rule["match_sub"] for it in hit)
+    assert len(hit) < len(merged)
+    assert app._sub_items(merged, {"label": "空", "keywords": []}) == []
+
+    # 深链：?tab=AI工具&category=<group> 走同一套过滤
+    filtered = app.filter_items(items, "", group)
+    assert len(filtered) == len(merged)
+    # 顶栏入口下线，但数据条目和分类都还在（?tab=<group> 老链接由 app 侧别名兜住）
+    assert group not in data["tabs"], f"{group} 不再是顶栏栏目"
+    assert group not in data["tabSources"], f"tabSources 里不该再有 {group} 栏目"
+    assert data[items_key], f"{group} 条目仍然要保留"

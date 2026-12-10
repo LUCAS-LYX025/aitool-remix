@@ -431,7 +431,7 @@ def test_news_tab_deep_link_keyword(offline_app):
 
 @pytest.mark.parametrize(
     "tab",
-    ["AI工具", "Prompt", "Skill", "MCP", "OpenClaw", "软件测试"],
+    ["AI工具", "Skill", "软件测试"],
 )
 def test_every_tool_section_renders(offline_app, tab):
     """Guards the st.pills compatibility fix: 1.37 has no st.pills at all."""
@@ -440,6 +440,17 @@ def test_every_tool_section_renders(offline_app, tab):
     at.radio[0].set_value(tab)
     at.run()
     assert not at.exception, [f"{tab}: {e.value}" for e in at.exception]
+
+
+def test_hero_prompt_tile_deep_links_into_the_merged_category(app_module):
+    """#181: Prompt 并入 AI工具 后，提示词库入口的 URL 要带 category=Prompt，
+    否则点进去只是回到 AI工具 的「全部」列表。"""
+    data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    html = app_module._hero_after_search(data)
+    assert "category=Prompt" in html, "提示词库入口要带 Prompt 分类"
+    assert html.count("feature-tile") == 4, "四个快捷入口都要在（含提示词库）"
+    # 其余三个入口仍是纯栏目跳转
+    assert "tab=%E6%96%B9%E6%A1%88%E4%B8%AD%E5%BF%83" in html, "场景配方仍跳方案中心"
 
 
 def test_category_selector_falls_back_without_pills(app_module, monkeypatch):
@@ -468,8 +479,8 @@ def test_category_selector_falls_back_without_pills(app_module, monkeypatch):
 
 
 def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
-    """#160: 六个次级栏目统一 L2 聚焦头，首页 hero 与关于我们文章头不受影响。"""
-    for tab in ("Prompt", "Skill", "MCP", "OpenClaw", "软件测试", "方案中心"):
+    """#160: 剩下的次级栏目统一 L2 聚焦头，首页 hero 与关于我们文章头不受影响。"""
+    for tab in ("Skill", "软件测试", "方案中心"):
         at = _app(offline_app / "app.py")
         at.query_params["tab"] = tab
         at.run()
@@ -484,6 +495,22 @@ def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
     assert not any("<header class='spotlight'" in str(m.value) for m in at.markdown), (
         "关于我们保持 L3 文章头"
     )
+
+
+@pytest.mark.parametrize("gone", ["MCP", "Prompt", "OpenClaw"])
+def test_merged_tabs_left_the_top_nav_but_keep_their_old_deep_links(offline_app, gone):
+    """#181 收尾：MCP / Prompt / OpenClaw 并入 AI工具 分类后，顶栏不再有这三个入口；
+    老书签 ?tab=MCP 之类仍要落到「AI工具 + 同名分类」，不能掉回首页。"""
+    at = _app(offline_app / "app.py")
+    at.run()
+    assert gone not in list(at.radio[0].options), f"顶栏还留着 {gone} 入口"
+
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = gone
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    assert at.radio[0].value == "AI工具", f"老 {gone} 链接要落到 AI工具"
+    assert at.session_state["category_AI工具"] == gone, f"且预选 {gone} 分类"
 
 
 def test_subfilter_cards_pre_rendered_with_markers(offline_app):

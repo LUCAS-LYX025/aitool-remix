@@ -46,6 +46,14 @@ SCREENSHOTS = [
 ]
 LEARNING_SITES_SHOT = "07_learning_sites.jpg"
 
+# #181: MCP / Prompt / OpenClaw 都不再是独立栏目，入口在 AI工具 的侧栏分类里。
+# 截图这几档要「先切栏目、再点分类」，文件名保持不变，README 的图注不用改。
+DRILLDOWN = {
+    "MCP": ("AI工具", "MCP"),
+    "Prompt": ("AI工具", "Prompt"),
+    "OpenClaw": ("AI工具", "OpenClaw"),
+}
+
 GIFS = [
     "demo-main.gif",
     "tutorial-recipe.gif",
@@ -126,7 +134,10 @@ def type_slow(page, selector, text, delay=90):
 def record_screenshots(pw):
     browser, page = open_page(pw, {"width": 1440, "height": 960})
     for tab, name in SCREENSHOTS:
-        page.locator(f'[data-tab="{tab}"]').click()
+        drill = DRILLDOWN.get(tab)
+        page.locator(f'[data-tab="{drill[0] if drill else tab}"]').click()
+        if drill:
+            page.locator(f'aside [data-category="{drill[1]}"]').click()
         page.wait_for_timeout(900)  # icons + fonts settle
         shot(page, SHOTS / name)
         print(f"  screenshot {name}  ({tab})")
@@ -163,7 +174,7 @@ def record_demo_main(pw):
     browser, page = open_page(pw, {"width": 1200, "height": 714})
     frames = []
     frame(page, frames, pause=400)
-    page.locator('[data-tab="Prompt"]').click(); frame(page, frames)
+    page.locator('.feature-tile.pink').click(); frame(page, frames)  # 提示词库 = AI工具·Prompt
     page.locator('[data-tab="Skill"]').click(); frame(page, frames)
     page.locator('[data-tab="AI工具"]').click(); frame(page, frames)
     type_slow(page, '[data-search-input]', 'ChatGPT'); frame(page, frames)

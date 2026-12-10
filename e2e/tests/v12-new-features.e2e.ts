@@ -3,11 +3,13 @@ import { test, expect } from 'e2e';
 test.describe('v1.2.0 新特性', () => {
   test('搜索分组可切换且分组标签存在', async ({ app, screen }) => {
     await app.open();
-    // hero 区域 5 个搜索分组
+    // hero 区域 5 个搜索分组。#181 起侧栏子树也有「社区」之类的同名按钮，
+    // 定位必须收敛到 hero 的分组容器，否则会命中多个节点。
+    const heroGroups = screen.getByRole('group', '搜索分组');
     for (const g of ['常用', '搜索', '社区', 'AI', '开发']) {
-      await expect(screen.getByRole('button', g)).toBeVisible();
+      await expect(heroGroups.getByRole('button', g)).toBeVisible();
     }
-    await screen.getByRole('button', 'AI').tap();
+    await heroGroups.getByRole('button', 'AI').tap();
     // 切到 AI 组后仍在当前页，搜索框保留
     await expect(screen.getByRole('heading', 'Lucas 常用网站与工具导航')).toBeVisible();
   });
