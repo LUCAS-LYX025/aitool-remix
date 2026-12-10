@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Re-record README / SCREENSHOTS.md demo assets from the live static app.
 
-The old assets under docs/screenshots/ were captured when the catalogue had
-~153 entries and no Orkas / self-hosted font. This script drives the real
-static app with Playwright so the images always reflect the shipped data.
+This script drives the real static app with Playwright so the images always
+reflect the shipped data and the current UI (v1.2.0: role=tab navigation with
+the three workbench views folded into the "方案中心" tab).
 
 Usage:
     python3 scripts/record_screenshots.py            # regenerate all assets
@@ -31,17 +31,20 @@ SHOTS = ROOT / "docs" / "screenshots"
 import socket as _socket
 _s = _socket.socket(); _s.bind(("127.0.0.1", 0)); PORT = _s.getsockname()[1]; _s.close()
 
-# (tab label, output file) for the 8 static category screenshots.
+# (target selector, output file) for the 8 static screenshots.
+# v1.2.0: tabs are role=tab, "软件测试工具"/"软件测试学习网站" merged into the
+# single "软件测试" tab (learning sites are an `extra` source of that tab).
+# The learning-sites shot scrolls to that section within the tab.
 SCREENSHOTS = [
     ("AI工具", "01_ai_tools.jpg"),
     ("Prompt", "02_prompts.jpg"),
     ("Skill", "03_skills.jpg"),
     ("MCP", "04_mcp.jpg"),
     ("OpenClaw", "05_openclaw.jpg"),
-    ("软件测试工具", "06_test_tools.jpg"),
-    ("软件测试学习网站", "07_learning_sites.jpg"),
+    ("软件测试", "06_test_tools.jpg"),
     ("关于我们", "08_announcement.jpg"),
 ]
+LEARNING_SITES_SHOT = "07_learning_sites.jpg"
 
 GIFS = [
     "demo-main.gif",
@@ -130,6 +133,26 @@ def record_screenshots(pw):
     browser.close()
 
 
+def record_learning_sites(pw, st_port: int):
+    """#148: v1.2.0 merged 学习网站 into the 软件测试 tab on the static app,
+    which shows only the QA Toolkit intro card there. Capture the Streamlit
+    build instead, where the tab still lists tools + learning resources."""
+    browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+    page = browser.new_page(viewport={"width": 1440, "height": 960}, device_scale_factor=1)
+    page.goto(f"http://127.0.0.1:{st_port}/", wait_until="networkidle")
+    page.wait_for_timeout(6000)  # Streamlit first render is slow
+    # v1.2.0 tabs use role=tab; click 软件测试 via visible text fallback.
+    target = page.get_by_role("tab", name="软件测试")
+    if target.count():
+        target.first.click()
+    else:
+        page.get_by_text("软件测试", exact=True).first.click()
+    page.wait_for_timeout(1500)
+    shot(page, SHOTS / LEARNING_SITES_SHOT)
+    print(f"  screenshot {LEARNING_SITES_SHOT}  (Streamlit 软件测试 tab)")
+    browser.close()
+
+
 def record_demo_main(pw):
     """Tab switch -> search -> category filter (compare is Streamlit-only)."""
     browser, page = open_page(pw, {"width": 960, "height": 600})
@@ -148,9 +171,17 @@ def record_demo_main(pw):
     browser.close()
 
 
+def open_workbench_view(page, view: str):
+    """v1.2.0: the three workbench views live in the 方案中心 sidebar."""
+    page.locator('[data-tab="方案中心"]').click()
+    page.wait_for_timeout(500)
+    page.locator(f'[data-workbench-view="{view}"]').click()
+    page.wait_for_timeout(600)
+
+
 def record_recipe(pw):
-    browser, page = open_page(pw, {"width": 960, "height": 714})
-    page.locator('[data-tab="场景配方"]').click(); page.wait_for_timeout(600)
+    browser, page = open_page(pw, {"width": 1200, "height": 714})
+    open_workbench_view(page, "场景配方")
     frames = []
     frame(page, frames, pause=400)
     type_slow(page, '[data-recipe-search]', '接口自动化'); frame(page, frames)
@@ -166,8 +197,8 @@ def record_recipe(pw):
 
 
 def record_decision(pw):
-    browser, page = open_page(pw, {"width": 960, "height": 714})
-    page.locator('[data-tab="选型决策器"]').click(); page.wait_for_timeout(600)
+    browser, page = open_page(pw, {"width": 1200, "height": 714})
+    open_workbench_view(page, "选型决策器")
     frames = []
     frame(page, frames, pause=400)
     type_slow(page, 'input[placeholder*="接口"]', '接口自动化测试'); frame(page, frames)
@@ -201,11 +232,13 @@ def record_deeplink(pw, st_port: int):
     # Frame 1: top of page — title + hydrated search box ("ChatGPT").
     frame(page, frames, pause=500)
     # Frame 2: focus the search input to show the hydrated value clearly.
-    search = page.locator('input[value="ChatGPT"]').first
+    search = page.get_by_role("textbox").filter(has_text="ChatGPT")
+    if not search.count():
+        search = page.locator('input[value="ChatGPT"]').first
     if search.count():
-        search.click()
+        search.first.click()
     frame(page, frames, pause=500)
-    # Frame 3: scroll down to reveal the narrowed result list (8 / 770).
+    # Frame 3: scroll down to reveal the narrowed result list.
     page.evaluate("window.scrollTo(0, 520)")
     page.mouse.wheel(0, 520)
     frame(page, frames, pause=700)
@@ -215,8 +248,8 @@ def record_deeplink(pw, st_port: int):
 
 
 def record_workspace(pw):
-    browser, page = open_page(pw, {"width": 960, "height": 600})
-    page.locator('[data-tab="我的工作台"]').click(); page.wait_for_timeout(600)
+    browser, page = open_page(pw, {"width": 1200, "height": 714})
+    open_workbench_view(page, "我的工作台")
     frames = []
     frame(page, frames, pause=400)
     type_slow(page, '[data-workspace-search]', 'ChatGPT'); frame(page, frames)
@@ -244,20 +277,57 @@ def check_assets() -> int:
     import json
     data_mtime = (ROOT / "data.json").stat().st_mtime
     problems = []
-    for name in [n for _, n in SCREENSHOTS] + GIFS:
+    for name in [n for _, n in SCREENSHOTS] + [LEARNING_SITES_SHOT] + GIFS:
         p = SHOTS / name
         if not p.is_file():
             problems.append(f"missing: {name}")
         elif p.stat().st_mtime < data_mtime:
             problems.append(f"stale (older than data.json): {name}")
+
+    # #145: mtime alone can't detect "old UI, fresh timestamp". The manifest
+    # records the DOM contract (tab list + entry count) at record time; compare
+    # it with the current data.json so a v1.2.0-style redesign is caught.
+    import json
+    data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    current_contract = {
+        "tabs": data.get("tabs", []),
+        "total": sum(len(data.get(k) or []) for k in
+                     ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")),
+    }
+    manifest_path = SHOTS / ".manifest.json"
+    if not manifest_path.is_file():
+        problems.append("missing: .manifest.json (contract record; re-record required)")
+    else:
+        manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for key in ("tabs", "total"):
+            if manifest.get(key) != current_contract[key]:
+                problems.append(
+                    f"contract drift: {key} changed since recording "
+                    f"({manifest.get(key)!r} -> {current_contract[key]!r})"
+                )
     if problems:
         print("STALE assets:", file=sys.stderr)
         for p in problems:
             print("  -", p, file=sys.stderr)
         print("Regenerate: python3 scripts/record_screenshots.py", file=sys.stderr)
         return 1
-    print(f"OK: {len(SCREENSHOTS)} screenshots + {len(GIFS)} gifs are current.")
+    print(f"OK: {len(SCREENSHOTS) + 1} screenshots + {len(GIFS)} gifs are current (contract verified).")
     return 0
+
+
+def write_manifest():
+    """#145: snapshot the DOM contract so --check can detect UI redesigns."""
+    import json
+    data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    manifest = {
+        "tabs": data.get("tabs", []),
+        "total": sum(len(data.get(k) or []) for k in
+                     ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")),
+        "ui_version": "v1.2.0",
+    }
+    (SHOTS / ".manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+    )
 
 
 def main() -> int:
@@ -273,20 +343,26 @@ def main() -> int:
     SHOTS.mkdir(parents=True, exist_ok=True)
     srv = serve()
     time.sleep(0.5)
-    st_proc = None
+    st_proc, st_port = None, None
     try:
+        # Streamlit is needed for the learning-sites screenshot and deeplink GIF.
+        print("Starting Streamlit instance...")
+        st_proc, st_port = start_streamlit()
         with sync_playwright() as pw:
             if not args.gifs_only:
-                print("Recording screenshots...")
+                print("Recording screenshots (static app)...")
                 record_screenshots(pw)
+                print("Recording learning-sites screenshot (Streamlit app)...")
+                record_learning_sites(pw, st_port)
             print("Recording gifs (static app)...")
             record_demo_main(pw)
             record_recipe(pw)
             record_decision(pw)
             record_workspace(pw)
-            print("Recording deeplink (Streamlit app)...")
-            st_proc, st_port = start_streamlit()
+            print("Recording deeplink gif (Streamlit app)...")
             record_deeplink(pw, st_port)
+        if not args.gifs_only:
+            write_manifest()
     finally:
         srv.shutdown()
         if st_proc is not None:

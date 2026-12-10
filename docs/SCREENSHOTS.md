@@ -3,7 +3,7 @@
 本页用**真实运行截图 + 动图**展示 aitool-remix 的核心功能，并说明每个功能**做什么、怎么用、看什么**。
 
 > 所有素材均在本地实际启动的实例上用 Playwright 逐帧采集，不是设计稿。
-> 栏目截图、场景配方 / 选型决策器 / 主演示动图来自**静态版**；深链接演示来自 **Streamlit 版**（只有它支持 URL 参数回填）。
+> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**；深链接演示与「软件测试（含学习资源）」截图来自 **Streamlit 版**（v1.2.0 起静态版该栏目只显示姊妹项目介绍卡，完整的学习资源列表在 Streamlit 端）。
 > 动图为 GIF，无需插件，直接在浏览器或 Markdown 预览中播放。
 > 图片集中存放在 [`docs/screenshots/`](screenshots/)，README 中也引用了其中的关键几张。
 > 数据变更后用 `python3 scripts/record_screenshots.py` 一键重录（详见文末「演示说明」）。
@@ -28,8 +28,8 @@
 
 **怎么用**：
 
-1. 打开应用后默认进入「AI工具」栏目，顶部显示当前栏目的结果总数（如「结果 770/770」）。
-2. 点顶部栏目圆点切换到 Prompt / Skill / MCP / OpenClaw / 软件测试工具等共 13 个栏目。
+1. 打开应用后默认进入「AI工具」栏目，顶部显示当前栏目的结果总数（如「结果 778/778」）。
+2. 点顶部栏目 tab 切换到 Prompt / Skill / MCP / OpenClaw / 软件测试等共 8 个栏目。
 3. 在栏目内的分类 pills（如 AI图像、AI视频、AI写作）里点一个，只看这一类。
 4. 在「搜索」框输入关键词并回车，结果数实时变化；支持 `aliases` 别名，搜「通义千问」也能命中。
 5. 想多条件复用时，用深链接把当前状态存进 URL（见第五节）。
@@ -41,7 +41,7 @@
 <details>
 <summary>静态截图：AI 工具 / 软件测试工具</summary>
 
-| AI 工具（770 条） | 软件测试工具（45 条） |
+| AI 工具（778 条） | 软件测试工具（45 条） |
 | --- | --- |
 | ![AI 工具](screenshots/01_ai_tools.jpg) | ![软件测试工具](screenshots/06_test_tools.jpg) |
 
@@ -72,7 +72,7 @@
 
 **怎么用**：
 
-1. 切到「场景配方」栏目，12 套方案按场景列好。
+1. 点「方案中心」tab → 左侧栏切到「场景配方」视图，12 套方案按场景列好。
 2. 搜索框输入「接口自动化」，从 12 套缩到 1 套。
 3. 点开「接口自动化测试」折叠面板，角色、痛点、工具链全展开。
 4. 往下看「执行步骤」和「可直接复制的 Prompt」。
@@ -92,7 +92,7 @@
 
 **怎么用**：
 
-1. 切到「选型决策器」栏目，候选范围默认「全部」，可缩到单个栏目。
+1. 点「方案中心」tab → 左侧栏切到「选型决策器」视图，候选范围默认「全部」，可缩到单个栏目。
 2. 在「我要解决的问题」填场景，比如「接口自动化测试」——这一项参与「场景匹配」打分。
 3. 勾硬约束：必须开源 + 必须中文友好 + 只看免费 / 试用，不满足的候选直接被过滤。
 4. 拖六个权重滑块（0 = 不考虑，5 = 最重要）：价格、开源、API、中文支持、场景匹配、维护活跃度；分数当场重算，不用点确定。
@@ -162,7 +162,7 @@ Skill 栏目的热点卡片定时去 GitHub 拉 Star 数和最近提交时间，
 
 ![Skill 栏目](screenshots/03_skills.jpg)
 
-**MCP / OpenClaw / Prompt / 学习网站**
+**MCP / OpenClaw / Prompt / 软件测试（含学习资源）**
 
 四个资料型栏目沿用同一套搜索、分类筛选、收藏交互，条目构成见 [README 收录了什么](../README.md#收录了什么)。
 
@@ -170,9 +170,9 @@ Skill 栏目的热点卡片定时去 GitHub 拉 Star 数和最近提交时间，
 | --- | --- |
 | ![Prompt](screenshots/02_prompts.jpg) | ![MCP](screenshots/04_mcp.jpg) |
 
-| OpenClaw | 学习网站 |
+| OpenClaw | 软件测试（含学习资源） |
 | --- | --- |
-| ![OpenClaw](screenshots/05_openclaw.jpg) | ![学习网站](screenshots/07_learning_sites.jpg) |
+| ![OpenClaw](screenshots/05_openclaw.jpg) | ![软件测试（Streamlit）](screenshots/07_learning_sites.jpg) |
 
 ---
 
@@ -181,11 +181,11 @@ Skill 栏目的热点卡片定时去 GitHub 拉 Star 数和最近提交时间，
 | 项目 | 说明 |
 | --- | --- |
 | 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报 / 热点仅 Streamlit 版有 |
-| 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（决策器/配方为 960×714） |
+| 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（三视图 1200×714，方案中心侧栏在 ≥992px 常驻） |
 | 数据来源 | 仓库内 `data.json`，951 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
 | 素材位置 | `docs/screenshots/*.jpg`（截图）、`docs/screenshots/*.gif`（动图） |
 | 动图清单 | `demo-main.gif`、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
-| 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`）；`--check` 校验素材是否比 `data.json` 新 |
+| 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`）；`--check` 校验素材时效 + DOM 契约（栏目列表与条目总数，见 `docs/screenshots/.manifest.json`），UI 改版后必须重录 |
 | 复现方式 | 启动后按上文步骤操作即可；深链接是 Streamlit 功能，需启动 Streamlit 版后用文中示例 URL 打开 |
 
 > 需要新增或更新演示素材？见 [CONTRIBUTING.md](../CONTRIBUTING.md)。
