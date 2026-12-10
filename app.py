@@ -4765,12 +4765,25 @@ def _mini_card_html(
     )
 
 
-def _category_groups(items: list[dict]) -> list[tuple[str, list[dict]]]:
-    """Split the tab's items into per-category buckets, biggest first (#145)."""
+def _category_groups(
+    items: list[dict], categories: list[str] | None = None
+) -> list[tuple[str, list[dict]]]:
+    """Split items into per-category buckets, ordered like the sidebar (#166).
+
+    Board order must mirror the sidebar directory order (data.json's business
+    order), not size — otherwise the right-hand sections look shuffled and
+    "incomplete" compared with the left menu. Categories not present in the
+    directory (unexpected data) fall back to the tail, biggest first.
+    """
     buckets: dict[str, list[dict]] = {}
     for it in items:
         buckets.setdefault(str(it.get("category") or "未分类"), []).append(it)
-    return sorted(buckets.items(), key=lambda kv: (-len(kv[1]), kv[0]))
+    order = {str(c): i for i, c in enumerate(categories or [])}
+    tail = len(order)
+    return sorted(
+        buckets.items(),
+        key=lambda kv: (order.get(kv[0], tail), -len(kv[1]), kv[0]),
+    )
 
 
 def _sub_items(items: list[dict], keywords: list[str]) -> list[dict]:
@@ -5130,9 +5143,9 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
     # 软件测试/方案中心是独立面板（special），不走这条分支。
     if tab in SECTION_TABS:
         if search:
-            groups = _category_groups(filtered)
+            groups = _category_groups(filtered, categories)
         elif selected in (None, "全部"):
-            groups = _category_groups(filtered)
+            groups = _category_groups(filtered, categories)
         else:
             groups = [(selected, [it for it in filtered if str(it.get("category") or "未分类") == selected])]
         open_key = _active_open_from_query()

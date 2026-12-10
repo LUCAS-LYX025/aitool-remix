@@ -343,6 +343,30 @@ def test_new_feature_tabs_render_without_exception(offline_app):
         assert at.radio[0].value == tab
 
 
+def test_category_groups_follow_directory_order(app_module):
+    """#166: 右侧板块顺序必须等于左侧目录 categories 顺序，不是数量倒序。"""
+    items = [
+        {"name": "z", "category": "小分类"},   # 数量少
+        {"name": "a", "category": "大分类"},   # 数量多
+        {"name": "b", "category": "大分类"},
+        {"name": "c", "category": "中分类"},
+    ]
+    # 目录顺序刻意与数量倒序相反：小分类排第一、大分类排最后
+    categories = ["小分类", "中分类", "大分类"]
+    groups = app_module._category_groups(items, categories)
+    assert [cat for cat, _ in groups] == ["小分类", "中分类", "大分类"]
+
+    # 目录里没列出的分类兜底到末尾
+    groups2 = app_module._category_groups(
+        items + [{"name": "x", "category": "未登记"}], ["小分类", "中分类", "大分类"]
+    )
+    assert [cat for cat, _ in groups2][-1] == "未登记"
+
+    # 不传 categories 时保持向后兼容（数量倒序）
+    groups3 = app_module._category_groups(items)
+    assert groups3[0][0] == "大分类"
+
+
 def test_tool_cards_render_in_one_grid_block(offline_app):
     """Tool cards ship as ONE block-level grid wrapper (#19/#137/#145).
 

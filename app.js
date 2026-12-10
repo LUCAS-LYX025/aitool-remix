@@ -718,14 +718,24 @@
     </div>`;
   }
 
-  function categoryGroups(items) {
+  // #166: 板块顺序必须跟随左侧目录 categories（data.json 业务顺序），
+  // 而不是数量倒序——否则右侧看到的板块顺序和目录对不上，视觉上像「没展示全」。
+  // 目录里没列出的分类（异常数据）兜底排到末尾，仍按数量倒序。
+  function categoryGroups(items, categories) {
     const buckets = new Map();
     (items || []).forEach((it) => {
       const cat = it.category || '未分类';
       if (!buckets.has(cat)) buckets.set(cat, []);
       buckets.get(cat).push(it);
     });
-    return Array.from(buckets.entries()).sort((a, b) => (b[1].length - a[1].length) || a[0].localeCompare(b[0]));
+    const order = new Map();
+    (categories || []).forEach((c, i) => { if (!order.has(c)) order.set(c, i); });
+    const tail = order.size;
+    return Array.from(buckets.entries()).sort((a, b) => {
+      const ra = order.has(a[0]) ? order.get(a[0]) : tail;
+      const rb = order.has(b[0]) ? order.get(b[0]) : tail;
+      return (ra - rb) || (b[1].length - a[1].length) || a[0].localeCompare(b[0]);
+    });
   }
 
   function subMatched(items, keywords) {
@@ -792,7 +802,7 @@
     if (!section) return false;
     const payload = getTabPayload(state.activeTab);
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
-    const group = categoryGroups(filtered).find(([c]) => c === cat);
+    const group = categoryGroups(filtered, payload.categories).find(([c]) => c === cat);
     const pool = group ? group[1] : [];
     const { subs, active, items } = sectionResult(cat, pool);
     const key = 'cat:' + cat;
@@ -839,8 +849,8 @@
     return true;
   }
 
-  function categorySectionsHtml(items, animate) {
-    return categoryGroups(items).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
+  function categorySectionsHtml(items, animate, categories) {
+    return categoryGroups(items, categories).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
   }
 
   function curatedSectionsHtml() {
@@ -859,7 +869,7 @@
       // AI工具 的大网格关闭入场动画（#145）；次级栏目首屏 12 张做 stagger（#91/#160）。
       const cardAnim = animate && state.activeTab !== 'AI工具';
       const html = filtered.length
-        ? categorySectionsHtml(filtered, cardAnim)
+        ? categorySectionsHtml(filtered, cardAnim, payload.categories)
         : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
             <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
       return { html, count: filtered.length, total: payload.items.length };

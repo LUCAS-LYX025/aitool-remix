@@ -247,3 +247,15 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **为什么不用内联 base64 兜底**：#150 之前全量内联让每次 rerun 膨胀约 4.5MB，正是云端性能差的根因；CDN 镜像把兜底成本转移到浏览器缓存，HTML 载荷不增加。为什么不用 GitHub raw：本机实测 raw 域名连接失败，jsDelivr 可用。
 
 **取舍**：降级态下首屏图标从 CDN 拉取（依赖外网可达 jsDelivr），仅在 Cloud 静态服务失效这一异常分支发生；正常本地与正常 Cloud 仍走轻量静态 URL，性能不变。代价是引入一个外部 CDN 依赖，但它是纯兜底，不影响主路径。
+
+## 30. 板块顺序跟随左侧目录（#166）
+
+**问题**：AI工具右侧的「一分类一板块」此前按卡片数量倒序排列（AI图像 → AI办公 → AI影音编辑 → … → 本地部署 → 安全合规），而左侧目录是 data.json 的业务顺序（AI工具 → AI图像 → AI视频 → … → 开发工具 → 设计工具 → …）。两套排序规则不同，用户从上往下看右侧时，板块顺序和目录对不上，视觉上就像「没展示全 / 顺序乱了」。17 个分类其实都渲染了，只是顺序被打乱。
+
+**方案**：板块分组函数统一接收目录 `categories`（双端同源：Streamlit `section_payload()` 的第二项 / 静态版 `getTabPayload().categories`），按目录里的位置排序；目录里没登记的分类（异常数据）兜底排到末尾，仍按数量倒序。搜索状态与「全部」状态都走这条规则；选中单一分类时本来就只有一个板块，不受影响。
+
+- 静态版 `app.js`：`categoryGroups(items, categories)` 按 `categories` 索引排序，`categorySectionsHtml()` / `refreshSection()` 都把 `payload.categories` 传进去。
+- Streamlit `app.py`：`_category_groups(items, categories)` 同理，渲染调用传入 `section_payload()` 的 `categories`；不传 categories 时保持旧的「数量倒序」行为（向后兼容）。
+- 守卫：pytest 直接锁 `_category_groups` 的目录顺序 / 尾部分类 / 无参兼容三种情况；jsdom 比对渲染出的板块顺序与 `APP_DATA.aiCategories` 逐项一致。
+
+**取舍**：数量多的热门分类不再自动置顶，换来对目录的严格一致性——用户点侧栏第 N 项，右侧第 N 个板块就是它，肌肉记忆成立。热门内容仍由首页「热门工具 / 最新收录」 curated 板块承载，不依赖分类板块的排序。
