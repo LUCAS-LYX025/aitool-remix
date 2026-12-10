@@ -91,9 +91,10 @@
   --text-4xl: 3rem;     /* 48px — desktop hero */
 }
 
-/* Dark theme: override ONLY the alias layer (#93/#95). */
+/* Dark theme: override ONLY the alias layer (#93/#95).
+   #172: 支持手动切换——显式 data-theme 优先，没选过才跟随系统。 */
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-bg: #2c2e2f;
     --color-surface: #2c2e2f;
     --color-surface-raised: #343739;
@@ -122,6 +123,37 @@
     --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
     --shadow-card: 0 0 20px -5px rgba(0, 0, 0, 0.5);
   }
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --color-bg: #2c2e2f;
+  --color-surface: #2c2e2f;
+  --color-surface-raised: #343739;
+  --color-text: #e9eaec;
+  --color-text-muted: #aeb4ba;
+  --color-text-faint: #8b9096;
+  --color-border: rgba(255, 255, 255, 0.12);
+  --color-border-strong: #6b7177;
+  --color-primary: #9aa2ff;
+  --color-primary-strong: #b6bbff;
+  --color-primary-soft: rgba(154, 162, 255, 0.16);
+  --color-primary-soft-text: #c3c8ff;
+  --color-accent: #f0aee7;
+  --color-accent-soft: rgba(240, 174, 231, 0.14);
+  --color-accent-soft-text: #f0aee7;
+  --color-focus: #9aa2ff;
+  --color-on-primary: #1c1e1f;
+  --color-success: #5cc39a;
+  --color-warning: #e0a45c;
+  --color-error: #f2887c;
+  --color-info: #9aa2ff;
+  --color-icon-well: rgba(255, 255, 255, 0.10);
+  --color-glow-primary: rgba(154, 162, 255, 0.14);
+  --color-glow-accent: rgba(240, 174, 231, 0.12);
+  --color-surface-glass: rgba(44, 46, 47, 0.72);
+  --shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+  --shadow-card: 0 0 20px -5px rgba(0, 0, 0, 0.5);
 }
 
 * {
@@ -160,9 +192,13 @@ body::before {
 }
 
 @media (prefers-color-scheme: dark) {
-  body::before {
+  html:not([data-theme="light"]) body::before {
     background-image: url('./assets/blury-shape-bg-dark.png');
   }
+}
+
+html[data-theme="dark"] body::before {
+  background-image: url('./assets/blury-shape-bg-dark.png');
 }
 
 body {
@@ -2808,4 +2844,153 @@ a.card {
   color: var(--color-text-muted);
   font-weight: 600;
   white-space: nowrap;
+}
+
+/* ------------------------------------------------------- floating actions */
+/* #172: 参考站右下角的两个圆形悬浮按钮——回到顶部 + 深浅色切换。 */
+.float-actions {
+  position: fixed;
+  right: 12px;
+  bottom: 18px;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.float-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-surface-raised);
+  color: var(--color-text-muted);
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: color .15s ease, border-color .15s ease, transform .15s ease;
+}
+
+.float-btn:hover {
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.float-btn[hidden] {
+  display: none;
+}
+
+.float-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (min-width: 641px) {
+  .float-actions {
+    right: 22px;
+    bottom: 26px;
+    gap: 10px;
+  }
+  .float-btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* 深色下少数写死浅色的组件（其余走别名令牌自动适配）。 */
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .mini-card,
+html[data-theme="dark"] .hero::before,
+html[data-theme="dark"] .mini-icon {
+  background: #343739;
+}
+
+html[data-theme="dark"] .mini-card:hover {
+  background: #3b3f42;
+}
+
+html[data-theme="dark"] .section-chips {
+  background: rgba(255, 255, 255, .07);
+}
+
+html[data-theme="dark"] .section-chip {
+  color: #aeb4ba;
+}
+
+html[data-theme="dark"] .section-chip:hover {
+  background: rgba(255, 255, 255, .12);
+  color: #e9eaec;
+}
+
+html[data-theme="dark"] .mini-fix {
+  background: rgba(52, 55, 57, .94);
+}
+
+/* #172 手动深色：与 prefers-color-scheme 深色块同值，保证 data-theme=dark
+   时（系统仍是浅色）侧栏、hero、卡片等写死浅色的部分也一起变深。 */
+html[data-theme="dark"] .sidebar {
+  background: #1f2122;
+  border-right-color: #3a3d3f;
+}
+
+html[data-theme="dark"] .sidebar::before {
+  background-color: #2c2e2f;
+  background-image: url('./assets/sidebar-logo-dark.svg');
+  border-bottom-color: #3a3d3f;
+}
+
+html[data-theme="dark"] .side-item {
+  color: #c7ccd1;
+}
+
+html[data-theme="dark"] .side-item.active {
+  background: #32373c;
+  color: #c7ccd1;
+}
+
+html[data-theme="dark"] .side-item.active .side-icon {
+  color: #aeb4ba;
+}
+
+html[data-theme="dark"] .side-item:hover,
+html[data-theme="dark"] .side-item.active {
+  background: rgba(154, 162, 255, .16);
+}
+
+html[data-theme="dark"] .side-sub:hover {
+  background: rgba(255, 255, 255, .08);
+}
+
+html[data-theme="dark"] .side-sub.active {
+  background: rgba(154, 162, 255, .16);
+  color: #c3c8ff;
+}
+
+html[data-theme="dark"] .hero-filters .search-input {
+  background: rgba(255, 255, 255, .16);
+}
+
+html[data-theme="dark"] .card {
+  background: var(--color-surface-raised);
+}
+
+html[data-theme="dark"] .hero::before,
+html[data-theme="dark"] .feature-strip {
+  background: rgba(44, 46, 47, .8);
+}
+
+html[data-theme="dark"] .feature-tile {
+  color: #1c1e1f;
+}
+
+@media (min-width: 992px) {
+  html[data-theme="dark"] .sidebar-collapsed .sidebar::before {
+    background-color: #2c2e2f;
+    background-image: url('./assets/sidebar-mark.svg');
+    border-bottom-color: #3a3d3f;
+  }
 }

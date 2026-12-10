@@ -323,3 +323,16 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 自定义汉堡在原生收起态下点击时，先触发 `stExpandSidebarButton.click()` 把侧栏拉回来，再走原有的 80px 图标 rail 逻辑，避免两套收起状态打架。
 
 **取舍**：依赖 Streamlit 的 `data-collapsed` 属性与 `stExpandSidebarButton` testid，属于内部契约；已在 pytest 里锁住关键选择器，Streamlit 升级若改名会直接红。相比自己造一个浮动按钮再模拟点击，复用原生控件行为更稳（键盘焦点、动画、状态同步都由 Streamlit 负责）。
+
+## 36. 右下角悬浮操作：回到顶部 + 深浅色切换（#172）
+
+**参考**：参考站右下角竖排两个圆形小按钮——上面是「回到顶部」箭头，下面是「深色模式」月亮。两者都只在需要时出现/生效，不占正文空间。
+
+**方案**：
+- **回到顶部**：滚动超过 360px 才显示；静态版滚 `window`，Streamlit 滚 `.stMain`（scroll 不冒泡，桥接用捕获阶段监听）。点击平滑回顶。
+- **深浅色切换**：
+  - 静态版走设计系统的别名层：`data-theme="dark"` 覆盖 `--color-*` 令牌；未手动选择时仍跟随 `prefers-color-scheme`，选过就把 `light|dark` 写进 `localStorage`。`index.html` 在样式表之前预读，首屏不闪白。
+  - Streamlit 没有动态主题 API，原生组件也没有 CSS 变量，因此按 `data-testid` / `data-variant` 逐项覆盖（App 背景、侧栏、输入框、pills、expander、表格、caption、自定义卡片/板块/聚焦头）。同一份 `aitool-theme` 键持久化，桥接启动时先套用。
+- 按钮由静态 `app.js` 的 `ensureFloatingActions()` / Streamlit 桥接的 `ensureFloatActions()` 各自注入 `<body>`，tab 切换与 Streamlit rerun 都不会重复创建；图标用内联 SVG，不引外链。
+
+**取舍**：Streamlit 的深色是「尽力覆盖」而不是官方主题切换——原生组件若未来改 testid 会漏色，但 pytest 锁住了关键选择器；静态版则是完整的设计令牌切换。两端共用同一套按钮样式与交互语义（44px 圆钮、右 22px 底 26px、移动端 40px）。

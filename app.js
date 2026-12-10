@@ -2404,6 +2404,100 @@
       .catch(() => {});
   }
 
+  // #172: 右下角悬浮操作——回到顶部 + 深浅色切换。
+  // 参考站是两个圆形小按钮竖排：上面回顶，下面切主题。回到顶部只在滚动
+  // 超过一屏后出现；主题选择写 localStorage，index.html 的预置脚本会在
+  // 首屏绘制前先套上 data-theme，避免闪白。
+  const THEME_KEY = 'aitool-theme';
+  const UP_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7.2 7.6-1.8 1.7-4.1-4.3V20h-2.6V9.5l-4.1 4.3-1.8-1.7z" fill="currentColor"/></svg>';
+  const MOON_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a8.6 8.6 0 108.1 11.9 7 7 0 01-8.1-11.9z" fill="currentColor"/><path d="M6.2 4.1l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5L4.1 6.2l1.5-.6z" fill="currentColor"/><circle cx="9.1" cy="2.6" r=".7" fill="currentColor"/></svg>';
+  const SUN_SVG =
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>';
+
+  function systemPrefersDark() {
+    return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+  }
+
+  function storedTheme() {
+    try {
+      const saved = window.localStorage.getItem(THEME_KEY);
+      return saved === 'dark' || saved === 'light' ? saved : '';
+    } catch (error) {
+      return '';
+    }
+  }
+
+  function currentTheme() {
+    return document.documentElement.getAttribute('data-theme') || (systemPrefersDark() ? 'dark' : 'light');
+  }
+
+  function updateThemeButton() {
+    const btn = document.querySelector('[data-theme-toggle]');
+    if (!btn) return;
+    const dark = currentTheme() === 'dark';
+    btn.innerHTML = dark ? SUN_SVG : MOON_SVG;
+    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.title = dark ? '切换到浅色模式' : '切换到深色模式';
+  }
+
+  function applyTheme(theme) {
+    if (theme === 'dark' || theme === 'light') {
+      document.documentElement.setAttribute('data-theme', theme);
+    } else {
+      document.documentElement.removeAttribute('data-theme');
+    }
+    updateThemeButton();
+  }
+
+  function updateBackTop() {
+    const btn = document.querySelector('[data-back-top]');
+    if (!btn) return;
+    btn.hidden = (window.scrollY || window.pageYOffset || 0) < 360;
+  }
+
+  function ensureFloatingActions() {
+    if (document.querySelector('[data-float-actions]')) {
+      updateThemeButton();
+      updateBackTop();
+      return;
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'float-actions';
+    wrap.setAttribute('data-float-actions', '');
+    wrap.innerHTML =
+      `<button class="float-btn" type="button" data-back-top aria-label="回到顶部" title="回到顶部" hidden>${UP_SVG}</button>` +
+      `<button class="float-btn" type="button" data-theme-toggle aria-label="切换到深色模式" title="切换深浅色">${MOON_SVG}</button>`;
+    document.body.appendChild(wrap);
+
+    wrap.querySelector('[data-theme-toggle]').addEventListener('click', () => {
+      const next = currentTheme() === 'dark' ? 'light' : 'dark';
+      try {
+        window.localStorage.setItem(THEME_KEY, next);
+      } catch (error) {
+        /* private mode — theme still applies for this page */
+      }
+      applyTheme(next);
+    });
+    wrap.querySelector('[data-back-top]').addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    window.addEventListener('scroll', updateBackTop, { passive: true });
+    if (window.matchMedia) {
+      const mq = window.matchMedia('(prefers-color-scheme: dark)');
+      const onChange = () => {
+        if (!storedTheme()) updateThemeButton();
+      };
+      if (mq.addEventListener) mq.addEventListener('change', onChange);
+      else if (mq.addListener) mq.addListener(onChange);
+    }
+    updateThemeButton();
+    updateBackTop();
+  }
+
   // #117: read-only hook so the frontend test suite can assert that the JS
   // scorer produces the exact same metrics as the Python renderer for the
   // shared fixture set. Does not alter page behaviour.
@@ -2412,6 +2506,7 @@
     score: decisionScore
   };
 
+  ensureFloatingActions();
   applySidebarState();
   render();
 })();

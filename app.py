@@ -3636,6 +3636,153 @@ _HEADER_CSS = r"""
         }
         .side-subtree .side-sub:hover { background: #eef0f3; color: #212529; }
         .side-subtree .side-sub.active { color: #5961f9; font-weight: 600; background: #eef1ff; }
+
+        /* #172 右下角悬浮操作：回到顶部 + 深浅色切换，与静态版同构。 */
+        .aitool-float-actions {
+            position: fixed;
+            right: 12px;
+            bottom: 18px;
+            z-index: 1000010;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        .aitool-float-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            padding: 0;
+            border: 1px solid #d7e5f2;
+            border-radius: 50%;
+            background: #ffffff;
+            color: #6c757d;
+            box-shadow: 0 2px 10px rgba(16, 20, 30, .12);
+            cursor: pointer;
+            transition: color .15s ease, border-color .15s ease, transform .15s ease;
+        }
+        .aitool-float-btn:hover { color: #5961f9; border-color: #5961f9; transform: translateY(-1px); }
+        .aitool-float-btn[hidden] { display: none; }
+        .aitool-float-btn svg { width: 20px; height: 20px; }
+        @media (min-width: 641px) {
+            .aitool-float-actions { right: 22px; bottom: 26px; gap: 10px; }
+            .aitool-float-btn { width: 44px; height: 44px; }
+        }
+
+        /* #172 Streamlit 原生组件没有主题变量，深色模式按 testid/类逐项覆盖。
+           显式 data-theme 优先于系统偏好；未选择时仍跟随系统（媒体查询）。 */
+        html[data-theme="dark"] { color-scheme: dark; }
+        html[data-theme="dark"] body,
+        html[data-theme="dark"] .stApp,
+        html[data-theme="dark"] [data-testid="stAppViewContainer"],
+        html[data-theme="dark"] .stMain {
+            background: #171a1d !important;
+            color: #e6e8ea !important;
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"] {
+            background: #1f2226 !important;
+            border-right-color: #343a41 !important;
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"]::before {
+            background-image: url('__SIDE_LOGO_DARK__');
+        }
+        html[data-theme="dark"] .stApp > header + div::before,
+        html[data-theme="dark"] [data-testid="stAppViewContainer"]::before {
+            background-image: url('__HERO_BG_DARK__');
+        }
+        html[data-theme="dark"] .card-wrap { background: #343739 !important; }
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] label,
+        html[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stRadioOption"] {
+            background: #23272b !important;
+            border-color: #343a41 !important;
+            color: #d7dbdf !important;
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] label p,
+        html[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stRadioOption"] p {
+            color: #d7dbdf !important;
+        }
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label {
+            background: transparent !important;
+            border: 0 !important;
+            color: #c9d1d9 !important;
+        }
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label p { color: #c9d1d9 !important; }
+        html[data-theme="dark"] [data-baseweb="input"],
+        html[data-theme="dark"] [data-testid="stTextInput"] input {
+            background: #23272b !important;
+            color: #e6e8ea !important;
+            border-color: #3a4047 !important;
+        }
+        html[data-theme="dark"] [data-testid="stTextInput"] input::placeholder { color: #8b929a !important; }
+        html[data-theme="dark"] button[data-variant="pills"] {
+            background: #23272b !important;
+            border-color: #3a4047 !important;
+            color: #d7dbdf !important;
+        }
+        html[data-theme="dark"] button[data-variant="pills"][aria-pressed="true"] {
+            background: #9aa2ff !important;
+            border-color: #9aa2ff !important;
+            color: #1c1e1f !important;
+        }
+        html[data-theme="dark"] [data-testid="stExpander"] details {
+            background: #1f2226 !important;
+            border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] [data-testid="stExpander"] summary { color: #e6e8ea !important; }
+        html[data-theme="dark"] [data-testid="stExpander"] summary:hover { background: #262a2f !important; }
+        html[data-theme="dark"] [data-testid="stTable"] table {
+            background: #1f2226 !important;
+            color: #e6e8ea !important;
+        }
+        html[data-theme="dark"] [data-testid="stTable"] th,
+        html[data-theme="dark"] [data-testid="stTable"] td {
+            background: transparent !important;
+            border-color: #343a41 !important;
+            color: #e6e8ea !important;
+        }
+        html[data-theme="dark"] [data-testid="stTable"] thead th { background: #262a2f !important; }
+        html[data-theme="dark"] [data-testid="stCaptionContainer"],
+        html[data-theme="dark"] [data-testid="stCaptionContainer"] p { color: #9aa0a6 !important; }
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] p,
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] li,
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h1,
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h2,
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h3,
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h4 { color: #e6e8ea; }
+        html[data-theme="dark"] .mini-card { background: #262a2f !important; border-color: #343a41 !important; }
+        html[data-theme="dark"] .mini-card:hover { background: #2d3237 !important; }
+        html[data-theme="dark"] .mini-grid { border-color: #343a41 !important; }
+        html[data-theme="dark"] .mini-icon { background: #343a41 !important; }
+        html[data-theme="dark"] .mini-name { color: #e6e8ea !important; }
+        html[data-theme="dark"] .mini-desc { color: #9aa0a6 !important; }
+        html[data-theme="dark"] .mini-fix { background: rgba(38, 42, 47, .94) !important; }
+        html[data-theme="dark"] .section-title { color: #e6e8ea !important; }
+        html[data-theme="dark"] .section-count { color: #9aa0a6 !important; }
+        html[data-theme="dark"] .section-chips { background: rgba(255, 255, 255, .07) !important; }
+        html[data-theme="dark"] .section-chip { color: #aeb4ba !important; }
+        html[data-theme="dark"] .section-chip:hover { background: rgba(255, 255, 255, .12) !important; color: #e9eaec !important; }
+        html[data-theme="dark"] .section-more { color: #9aa0a6 !important; }
+        html[data-theme="dark"] .spotlight {
+            background: linear-gradient(100deg, rgba(154, 162, 255, .12) 0%, #1f2226 46%, rgba(240, 174, 231, .10) 100%) !important;
+            border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .toolset-intro { background: #23272b !important; border-color: #343a41 !important; }
+        html[data-theme="dark"] .page-head-title { color: #e6e8ea !important; }
+        html[data-theme="dark"] .page-head-desc,
+        html[data-theme="dark"] .page-head-count { color: #9aa0a6 !important; }
+        html[data-theme="dark"] .side-subtree { background: rgba(255, 255, 255, .04) !important; }
+        html[data-theme="dark"] .side-subtree .side-sub { color: #aeb4ba !important; }
+        html[data-theme="dark"] .side-subtree .side-sub:hover { background: rgba(255, 255, 255, .08) !important; color: #e9eaec !important; }
+        html[data-theme="dark"] .st-search-submit { background: rgba(255, 255, 255, .10) !important; color: #d7dbdf !important; }
+        html[data-theme="dark"] .hero-badge { background: #343739 !important; border-color: rgba(255,255,255,.12) !important; color: #aeb4ba !important; }
+        html[data-theme="dark"] .hero-scope,
+        html[data-theme="dark"] .hero-scope .scope-btn,
+        html[data-theme="dark"] .search-engines,
+        html[data-theme="dark"] .search-engines .engine-btn { color: #aeb4ba !important; }
+        html[data-theme="dark"] .hero-scope .scope-btn.active,
+        html[data-theme="dark"] .search-engines .engine-btn.active { color: #e9eaec !important; }
+        html[data-theme="dark"] .feature-strip { background: rgba(23, 26, 29, .8) !important; }
         </style>
 """
 
@@ -4203,6 +4350,84 @@ _UI_BRIDGE_JS = """
     doc.documentElement.classList.toggle('native-sidebar-collapsed', collapsed);
   }
 
+  // #172: 右下角悬浮操作——回到顶部 + 深浅色切换。按钮挂在父文档 body 上，
+  // Streamlit rerun 不会把它清掉；滚动容器是 .stMain，scroll 不冒泡，必须
+  // 用捕获阶段监听。
+  var FLOAT_THEME_KEY = 'aitool-theme';
+  var FLOAT_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7.2 7.6-1.8 1.7-4.1-4.3V20h-2.6V9.5l-4.1 4.3-1.8-1.7z" fill="currentColor"/></svg>';
+  var FLOAT_MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a8.6 8.6 0 108.1 11.9 7 7 0 01-8.1-11.9z" fill="currentColor"/><path d="M6.2 4.1l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5L4.1 6.2l1.5-.6z" fill="currentColor"/><circle cx="9.1" cy="2.6" r=".7" fill="currentColor"/></svg>';
+  var FLOAT_SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>';
+
+  function savedFloatTheme() {
+    try {
+      var t = win.localStorage.getItem(FLOAT_THEME_KEY);
+      return t === 'dark' || t === 'light' ? t : '';
+    } catch (e) { return ''; }
+  }
+
+  function floatThemeNow() {
+    var explicit = doc.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    try {
+      if (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    } catch (e) {}
+    return 'light';
+  }
+
+  function updateFloatThemeButton() {
+    var btn = doc.querySelector('[data-aitool-theme]');
+    if (!btn) return;
+    var dark = floatThemeNow() === 'dark';
+    btn.innerHTML = dark ? FLOAT_SUN_SVG : FLOAT_MOON_SVG;
+    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.title = dark ? '切换到浅色模式' : '切换到深色模式';
+  }
+
+  function applyFloatTheme(theme) {
+    if (theme === 'dark' || theme === 'light') doc.documentElement.setAttribute('data-theme', theme);
+    else doc.documentElement.removeAttribute('data-theme');
+    updateFloatThemeButton();
+  }
+
+  function updateFloatTop() {
+    var btn = doc.querySelector('[data-aitool-top]');
+    if (!btn) return;
+    var main = doc.querySelector('.stMain');
+    var y = main ? main.scrollTop : (win.pageYOffset || 0);
+    btn.hidden = y < 360;
+  }
+
+  function ensureFloatActions() {
+    if (doc.querySelector('[data-aitool-float]')) {
+      updateFloatThemeButton();
+      updateFloatTop();
+      return;
+    }
+    if (!doc.body) return;
+    var wrap = doc.createElement('div');
+    wrap.className = 'aitool-float-actions';
+    wrap.setAttribute('data-aitool-float', '');
+    wrap.innerHTML =
+      '<button class="aitool-float-btn" type="button" data-aitool-top aria-label="回到顶部" title="回到顶部" hidden>' + FLOAT_UP_SVG + '</button>' +
+      '<button class="aitool-float-btn" type="button" data-aitool-theme aria-label="切换到深色模式" title="切换深浅色">' + FLOAT_MOON_SVG + '</button>';
+    doc.body.appendChild(wrap);
+
+    wrap.querySelector('[data-aitool-top]').addEventListener('click', function () {
+      var main = doc.querySelector('.stMain');
+      if (main && main.scrollTo) main.scrollTo({ top: 0, behavior: 'smooth' });
+      else win.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    wrap.querySelector('[data-aitool-theme]').addEventListener('click', function () {
+      var next = floatThemeNow() === 'dark' ? 'light' : 'dark';
+      try { win.localStorage.setItem(FLOAT_THEME_KEY, next); } catch (e) {}
+      applyFloatTheme(next);
+    });
+    doc.addEventListener('scroll', updateFloatTop, true);
+    updateFloatThemeButton();
+    updateFloatTop();
+  }
+
   function applySearchState() {
     var groups = doc.querySelectorAll('.engine-group');
     if (!groups.length) return;
@@ -4294,6 +4519,7 @@ _UI_BRIDGE_JS = """
     ensureSidebarTrees();
     applySearchState();
     syncNativeSidebar();
+    ensureFloatActions();
     ensureStaticFallback();
     keepScopeLinksInline();
     applyTargetScroll();
@@ -4317,6 +4543,8 @@ _UI_BRIDGE_JS = """
     });
   } catch (e) {}
   syncNativeSidebar();
+  ensureFloatActions();
+  applyFloatTheme(savedFloatTheme());
   // #163: 桥接就绪信号。脚本在 components.html 里加载，主文档的胶囊在此之前
   // 还是普通链接；测试（和后续可选的前端逻辑）据此判断「就地筛选已接管」。
   try { doc.documentElement.setAttribute('data-aitool-bridge', 'ready'); } catch (e) {}

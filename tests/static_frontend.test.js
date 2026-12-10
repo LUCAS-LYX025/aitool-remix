@@ -931,3 +931,30 @@ test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串
   );
   dom.window.close();
 });
+
+test('#172: 右下角悬浮操作——回到顶部 + 深浅色切换', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  window.scrollTo = () => {};
+
+  const wrap = document.querySelector('[data-float-actions]');
+  assert.ok(wrap, '悬浮操作容器必须存在');
+  const themeBtn = document.querySelector('[data-theme-toggle]');
+  const topBtn = document.querySelector('[data-back-top]');
+  assert.ok(themeBtn, '深浅色按钮必须存在');
+  assert.ok(topBtn, '回到顶部按钮必须存在');
+  assert.strictEqual(topBtn.hidden, true, '未滚动时回到顶部隐藏');
+
+  themeBtn.click();
+  assert.strictEqual(document.documentElement.getAttribute('data-theme'), 'dark');
+  assert.strictEqual(window.localStorage.getItem('aitool-theme'), 'dark', '主题选择要持久化');
+  assert.strictEqual(themeBtn.getAttribute('aria-pressed'), 'true');
+
+  themeBtn.click();
+  assert.strictEqual(document.documentElement.getAttribute('data-theme'), 'light');
+
+  Object.defineProperty(window, 'scrollY', { value: 800, configurable: true });
+  window.dispatchEvent(new window.Event('scroll'));
+  assert.strictEqual(topBtn.hidden, false, '滚动后回到顶部出现');
+  dom.window.close();
+});

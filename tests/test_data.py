@@ -1279,3 +1279,24 @@ def test_native_sidebar_collapse_keeps_reopen_control():
     assert "function syncNativeSidebar()" in app_py
     assert "attributeFilter: ['data-collapsed']" in app_py
     assert "native-sidebar-collapsed .sidebar-toggle" in app_py
+
+
+def test_floating_actions_and_dark_mode_in_both_builds():
+    """#172: 双端都要有「回到顶部 + 深浅色切换」，主题选择持久化。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+    index = (ROOT / "index.html").read_text(encoding="utf-8")
+
+    # 静态端
+    assert "function ensureFloatingActions()" in app_js
+    assert "data-theme-toggle" in app_js and "data-back-top" in app_js
+    assert "aitool-theme" in app_js and "aitool-theme" in index
+    assert "html[data-theme=\"dark\"]" in styles
+    assert ".float-actions" in styles
+    # Streamlit 端
+    assert "function ensureFloatActions()" in app_py
+    assert "data-aitool-float" in app_py and "data-aitool-top" in app_py
+    assert "aitool-float-actions" in app_py
+    assert 'html[data-theme="dark"] .mini-card' in app_py
+    assert "applyFloatTheme(savedFloatTheme())" in app_py
