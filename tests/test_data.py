@@ -1257,3 +1257,25 @@ def test_screenshot_manifest_matches_current_contract():
     keys = ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
     assert manifest.get("tabs") == payload.get("tabs"), "素材录制时的栏目契约已变化，需重录"
     assert manifest.get("total") == sum(len(payload.get(k) or []) for k in keys), "素材录制时的条目总数已变化，需重录"
+
+
+def test_native_sidebar_collapse_keeps_reopen_control():
+    """#171: 原生「« 收起」后，header 里的 » 展开按钮不能被整体隐藏。
+
+    旧实现直接 `header { display:none }`，收起侧栏后用户没有任何入口再打开，
+    只剩一条空白窄条。这里锁住三件事：header 不再 display:none、展开按钮
+    在收起态浮出、桥接跟随 data-collapsed 打类。
+    """
+    import re
+
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    header_rule = re.search(r'header\[data-testid="stHeader"\]\s*\{([^}]*)\}', app_py)
+    assert header_rule, "缺少 header 规则"
+    body = header_rule.group(1)
+    assert "display: block !important" in body
+    assert "display: none" not in body, "header 不能整体隐藏，否则 » 展开按钮也没了"
+    assert 'header[data-testid="stHeader"] > *' in app_py
+    assert 'html.native-sidebar-collapsed header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]' in app_py
+    assert "function syncNativeSidebar()" in app_py
+    assert "attributeFilter: ['data-collapsed']" in app_py
+    assert "native-sidebar-collapsed .sidebar-toggle" in app_py

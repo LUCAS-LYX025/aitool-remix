@@ -310,3 +310,16 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 维度不变：工具走价格 / 开源 / API / 中文支持 / 适用场景 / 官网；学习资源走类型 / 免费程度 / 中文支持 / 内容形式 / 官网，缺有效数据的严格维度继续隐藏。
 
 **取舍**：chip 平铺比下拉占纵向空间，但「一眼看到所有候选、点一下即选」的交互成本更低；选项区限高 148px 可滚动，避免 45 项把页面撑长。低版本 Streamlit（无 `st.pills`）自动退回 `st.multiselect`，不崩页面。
+
+## 35. 原生「« 收起侧栏」后保留展开入口（#171）
+
+**问题**：侧栏顶部的原生 `«` 收起后，整条侧栏移出屏幕（`data-collapsed="true"`，x=-300），而我们把 `header[data-testid="stHeader"]` 整块 `display:none` 了——Streamlit 的 `»` 展开按钮恰好在这个 header 里，等于把唯一的返回入口一起隐藏。用户看到的就是一条空白窄条，只能刷新页面恢复。
+
+**根因**：隐藏 header 是为了给自定义顶栏导航让位，但用 `display:none` 连布局都一起干掉，里面的 `stExpandSidebarButton` 尺寸变成 0×0（实测 `getBoundingClientRect` 全 0，`visibility` 仍是 visible）。
+
+**方案**：
+- header 改为「零高度 + 透明 + 子元素 `visibility:hidden`」，保留布局与可访问性；展开按钮在收起态单独 `visibility:visible` + `position:fixed` 浮到左上角（40×40，白底描边，与站点控件一致）。
+- 桥接脚本监听 `[data-testid="stSidebar"]` 的 `data-collapsed` 属性（`MutationObserver` + `attributeFilter`），给 `<html>` 打 `native-sidebar-collapsed`；CSS 据此把顶栏导航从 220px 左移到 60px，并隐藏重复的自定义汉堡（此时 `»` 已负责展开）。
+- 自定义汉堡在原生收起态下点击时，先触发 `stExpandSidebarButton.click()` 把侧栏拉回来，再走原有的 80px 图标 rail 逻辑，避免两套收起状态打架。
+
+**取舍**：依赖 Streamlit 的 `data-collapsed` 属性与 `stExpandSidebarButton` testid，属于内部契约；已在 pytest 里锁住关键选择器，Streamlit 升级若改名会直接红。相比自己造一个浮动按钮再模拟点击，复用原生控件行为更稳（键盘焦点、动画、状态同步都由 Streamlit 负责）。
