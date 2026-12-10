@@ -48,6 +48,10 @@ from core.pure import (
 BASE_DIR = Path(__file__).resolve().parent
 DATA_PATH = BASE_DIR / "data.json"
 ICON_DIR = BASE_DIR / "icons"
+# Streamlit serves files under static/ at /app/static/ (#perf-cloud).
+# Browser-cacheable URLs replace base64 data URIs in every rerun's HTML.
+STATIC_DIR = BASE_DIR / "static"
+STATIC_BASE = "/app/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "软件测试"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
@@ -197,12 +201,10 @@ def _icon_mime(path: Path) -> str:
 
 @st.cache_resource(show_spinner=False)
 def load_local_icon_paths() -> dict[str, Path]:
-    """#114: keep only a lightweight stem -> path index in memory.
+    """#114: lightweight stem -> path index for the source icon files.
 
-    The previous version base64-encoded every icon up front, pinning ~14MB of
-    data URIs in RAM for 878 icons (scales linearly with the icon count). This
-    index is a few dozen KB; actual data URIs are produced on demand by
-    ``icon_data_uri`` for only the icons a rendered page needs.
+    Kept for back-compat and icon-generation tooling. Rendering uses
+    ``load_static_icon_paths`` instead so the browser can cache thumbnails.
     """
     mapping: dict[str, Path] = {}
     if not ICON_DIR.exists():
@@ -213,33 +215,45 @@ def load_local_icon_paths() -> dict[str, Path]:
     return mapping
 
 
+@st.cache_resource(show_spinner=False)
+def load_static_icon_paths() -> dict[str, str]:
+    """stem -> URL path for generated, browser-cacheable icon thumbnails."""
+    root = STATIC_DIR / "icons"
+    mapping: dict[str, str] = {}
+    if not root.is_dir():
+        return mapping
+    for path in sorted(root.iterdir(), key=lambda p: p.name.lower()):
+        if path.is_file() and path.suffix.lower() in {".svg", ".webp"}:
+            mapping.setdefault(path.stem.lower(), STATIC_BASE + "icons/" + path.name)
+    return mapping
+
+
 @st.cache_data(show_spinner=False)
 def icon_data_uri(stem: str) -> str:
-    """Convert a single icon to a data URI, cached per stem (#114)."""
-    path = load_local_icon_paths().get(str(stem).lower())
-    if path is None:
-        return ""
-    raw = path.read_bytes()
-    return f"data:{_icon_mime(path)};base64," + base64.b64encode(raw).decode("ascii")
+    """Return the cacheable static URL for an icon (name kept for callers).
+
+    Previously this returned a base64 data URI, which inflated every
+    Streamlit rerun by several MB on the AI-tools tab. Static URLs are cached
+    by the browser and make Cloud interactions much lighter.
+    """
+    return load_static_icon_paths().get(str(stem).lower(), "")
 
 
 def load_local_icon_data_uri() -> dict[str, str]:
-    """Back-compat helper: only used where a full map is explicitly required.
-
-    Callers on hot render paths should prefer ``load_local_icon_paths`` +
-    ``icon_data_uri`` so only the icons actually shown get encoded.
-    """
-    return {stem: icon_data_uri(stem) for stem in load_local_icon_paths()}
+    """Back-compat helper: stem -> static URL map."""
+    return {stem: icon_data_uri(stem) for stem in load_static_icon_paths()}
 
 
 @st.cache_resource(show_spinner=False)
 def load_toolset_logo_data_uri() -> str:
-    """本地 QA Toolkit 徽标的 data URI（webp），避免依赖外链图片。"""
-    path = ICON_DIR / "qa_toolkit_logo.webp"
-    if not path.exists():
+    """QA Toolkit 徽标：静态目录的可缓存 URL，避免每次 rerun 重复内联。"""
+    path = STATIC_DIR / "icons" / "qa_toolkit_logo.webp"
+    if path.is_file():
+        return STATIC_BASE + "icons/" + path.name
+    source = ICON_DIR / "qa_toolkit_logo.webp"
+    if not source.exists():
         return ""
-    raw = path.read_bytes()
-    return "data:image/webp;base64," + base64.b64encode(raw).decode("ascii")
+    return "data:image/webp;base64," + base64.b64encode(source.read_bytes()).decode("ascii")
 
 
 @st.cache_resource(show_spinner=False)
@@ -1213,12 +1227,35 @@ def _snapshot_bucket(include_community: bool) -> str:
     return "full" if include_community else "quick"
 
 
+def _seed_news_snapshot_from_static() -> None:
+    """Cloud cold start: seed the runtime cache from a committed snapshot.
+
+    Streamlit Cloud has no persistent writable disk. Without a seed, the
+    default news tab blocks the first paint on ~11 RSS fetches (up to ~8s).
+    The seed is only a fallback: once a live fetch succeeds the normal
+    snapshot writer takes over, and stale seeds expire via the existing TTL.
+    """
+    if NEWS_SNAPSHOT_PATH.exists():
+        return
+    seed = STATIC_DIR / "news_snapshot_seed.json"
+    if not seed.is_file():
+        return
+    try:
+        NEWS_SNAPSHOT_PATH.parent.mkdir(parents=True, exist_ok=True)
+        tmp = NEWS_SNAPSHOT_PATH.with_suffix(".seed.tmp")
+        tmp.write_bytes(seed.read_bytes())
+        tmp.replace(NEWS_SNAPSHOT_PATH)
+    except Exception:
+        return
+
+
 def _read_news_snapshot(
     include_community: bool,
     max_age_seconds: int = NEWS_SNAPSHOT_TTL_SECONDS,
     max_per_feed: int | None = None,
 ) -> list[dict] | None:
     try:
+        _seed_news_snapshot_from_static()
         if not NEWS_SNAPSHOT_PATH.exists():
             return None
         raw = json.loads(NEWS_SNAPSHOT_PATH.read_text(encoding="utf-8"))
@@ -3453,7 +3490,10 @@ _HEADER_CSS = r"""
 
 
 def _embedded_asset(name: str) -> str:
-    """Streamlit 不托管应用目录下的静态文件，图片必须内联成 data URI。"""
+    """Prefer Streamlit's cacheable /app/static/ URL; inline only as fallback."""
+    static_path = STATIC_DIR / name
+    if static_path.is_file():
+        return STATIC_BASE + name
     path = Path(__file__).resolve().parent / "assets" / name
     if not path.exists():
         return ""
@@ -3462,7 +3502,9 @@ def _embedded_asset(name: str) -> str:
 
 
 def _embedded_text(name: str) -> str:
-    """Inline a generated stylesheet (Streamlit does not serve /assets)."""
+    """Inline fallback only; the static build serves this stylesheet itself."""
+    if (STATIC_DIR / name).is_file():
+        return ""
     path = Path(__file__).resolve().parent / "assets" / name
     return path.read_text(encoding="utf-8") if path.exists() else ""
 
@@ -3475,6 +3517,12 @@ _HEADER_CSS = (
     .replace("__SIDE_MARK__", _embedded_asset("sidebar-mark.svg"))
     .replace("__SIDE_ICONS_CSS__", _embedded_text("sidebar-icons.css"))
 )
+# @import must be the first rule inside <style>; keep the 50 KB line-icon
+# stylesheet in a browser-cached file instead of resending it on every rerun.
+if (STATIC_DIR / "sidebar-icons.css").is_file():
+    _HEADER_CSS = _HEADER_CSS.replace(
+        "<style>", f'<style>\n        @import url("{STATIC_BASE}sidebar-icons.css");', 1
+    )
 
 
 # #156: hero 聚合搜索的「分组标签 + 组内搜索目标」唯一来源是 data.json 的

@@ -206,21 +206,38 @@ def test_decision_metrics_match_shared_fixtures():
                 assert abs(actual - expected) < 1e-9, f"{case['name']}.{axis}: {actual} != {expected}"
 
 
-def test_icon_loading_is_on_demand_not_full_base64():
-    """#114: the render path must keep only a lightweight stem->path index and
-    encode icons on demand, not pin all ~878 base64 URIs in memory."""
+def test_icon_loading_uses_browser_cacheable_static_urls():
+    """Cloud perf: icons must be short /app/static/ URLs, not base64 blobs
+    re-sent in every Streamlit rerun."""
     app = _load_app()
     paths = app.load_local_icon_paths()
     assert len(paths) > 100, "icon path index should be populated"
-    # Index values are paths, not base64 data URIs (the whole point of #114).
     sample = next(iter(paths.values()))
     assert not str(sample).startswith("data:"), "index must hold paths, not data URIs"
-    # On-demand encoding returns a real data URI for a known stem.
+    # Known stems resolve to a static URL served by Streamlit.
     stem = next(iter(paths))
     uri = app.icon_data_uri(stem)
-    assert uri.startswith("data:") and ";base64," in uri
+    assert uri.startswith("/app/static/icons/"), uri
+    assert ";base64," not in uri
     # Unknown stem returns empty string, never raises.
     assert app.icon_data_uri("__definitely_missing__") == ""
+
+
+def test_cloud_payload_stays_small():
+    """The Streamlit CSS and generated cards must not inline binary blobs."""
+    app = _load_app()
+    header_css = app._HEADER_CSS
+    assert ";base64," not in header_css, "inline images make every rerun multi-MB"
+    assert "/app/static/sidebar-icons.css" in header_css, "icon CSS should be cached"
+    assert app._embedded_asset("logo-remix.svg") == "/app/static/logo-remix.svg"
+    assert len(header_css) < 80_000, len(header_css)
+
+    static_icons = ROOT / "static" / "icons"
+    assert len(list(static_icons.glob("*.webp"))) > 500, "raster thumbnails missing"
+    assert len(list(static_icons.glob("*.svg"))) > 50, "SVG icons missing"
+    assert (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8").find(
+        "enableStaticServing = true"
+    ) >= 0
 
 
 def test_core_pure_layer_is_streamlit_free_and_reexported():
