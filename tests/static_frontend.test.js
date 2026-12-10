@@ -910,10 +910,16 @@ test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串
   const kinds = [...document.querySelectorAll('[data-compare-kind]')].map((b) => b.textContent.trim());
   assert.deepStrictEqual(kinds, ['测试工具对比', '学习资源对比']);
   const chips = () => [...document.querySelectorAll('[data-compare-option]')];
-  assert.ok(chips().length >= 5, '工具选项要能直接点选，而不是藏在下拉里');
+  assert.ok(chips().length >= 5, '工具选项要能直接点选');
+  assert.ok(document.querySelector('.compare-picker'), '选项收进「添加对比项」弹层');
+  assert.ok(document.querySelector('.compare-selected'), '默认只显示已选摘要');
 
   for (let i = 0; i < 4; i += 1) chips()[i].click();
-  assert.strictEqual(document.querySelector('[data-compare-count]').textContent, '已选 3/3', '最多 3 个');
+  assert.strictEqual(
+    document.querySelectorAll('.compare-selected-chip').length,
+    3,
+    '最多 3 个，第 4 个不再加入'
+  );
   assert.ok(document.querySelector('.compare-table'), '选满 2 个后出现对比表');
 
   document.querySelector('[data-compare-kind="learning"]').click();
@@ -922,7 +928,11 @@ test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串
     'true',
     '选项切换到学习资源'
   );
-  assert.strictEqual(document.querySelector('[data-compare-count]').textContent, '已选 0/3', '两类选中项互不串');
+  assert.strictEqual(
+    document.querySelectorAll('.compare-selected-chip').length,
+    0,
+    '两类选中项互不串'
+  );
   chips()[0].click();
   chips()[1].click();
   assert.ok(
@@ -956,5 +966,21 @@ test('#172: 右下角悬浮操作——回到顶部 + 深浅色切换', () => {
   Object.defineProperty(window, 'scrollY', { value: 800, configurable: true });
   window.dispatchEvent(new window.Event('scroll'));
   assert.strictEqual(topBtn.hidden, false, '滚动后回到顶部出现');
+  dom.window.close();
+});
+
+test('#174: AI工具「全部」追加 Prompt/MCP/OpenClaw 资源分组与侧栏入口', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const scopes = [...document.querySelectorAll('[data-section^="scope:"]')].map((s) =>
+    s.getAttribute('data-section')
+  );
+  assert.deepStrictEqual(scopes, ['scope:Prompt', 'scope:MCP', 'scope:OpenClaw']);
+  const links = [...document.querySelectorAll('[data-ai-scopes] a')].map((a) => a.getAttribute('href'));
+  assert.deepStrictEqual(links, ['?tab=Prompt', '?tab=MCP', '?tab=OpenClaw']);
+  assert.ok(
+    document.querySelector('[data-section="scope:Prompt"] .mini-card'),
+    'Prompt 分组要有卡片'
+  );
   dom.window.close();
 });

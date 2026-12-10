@@ -6,9 +6,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: '镜像标签（例如 v1.4.0）'
+        description: '镜像标签（例如 v1.5.0）'
         required: true
-        default: 'v1.4.0'
+        default: 'v1.5.0'
 
 env:
   REGISTRY: ghcr.io
