@@ -52,6 +52,11 @@ ICON_DIR = BASE_DIR / "icons"
 # Browser-cacheable URLs replace base64 data URIs in every rerun's HTML.
 STATIC_DIR = BASE_DIR / "static"
 STATIC_BASE = "/app/static/"
+# #164: Streamlit Community Cloud occasionally fails to serve /app/static/
+# (config not reloaded / static dir not shipped). Mirror the same files on
+# jsDelivr so a failed static URL can degrade to a cached CDN copy at runtime,
+# with zero extra bytes in each rerun's HTML.
+CDN_BASE = "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "软件测试"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
@@ -226,6 +231,13 @@ def load_static_icon_paths() -> dict[str, str]:
         if path.is_file() and path.suffix.lower() in {".svg", ".webp"}:
             mapping.setdefault(path.stem.lower(), STATIC_BASE + "icons/" + path.name)
     return mapping
+
+
+def to_cdn_url(url: str) -> str:
+    """#164: map a /app/static/ URL to its jsDelivr mirror; pass through else."""
+    if url and url.startswith(STATIC_BASE):
+        return CDN_BASE + url[len(STATIC_BASE):]
+    return ""
 
 
 @st.cache_data(show_spinner=False)
@@ -3643,6 +3655,10 @@ _UI_BRIDGE_JS = """
   var ENGINE_KEY = 'aitool-search-engine';
   var GROUP_KEY = 'aitool-search-group';
   var SUBTREE_KEY = 'aitool-sidebar-subtrees';
+  // #164: 静态资源降级——Cloud 偶尔不服务 /app/static/，用 jsDelivr 镜像兜底。
+  var STATIC_PREFIX = '/app/static/';
+  var CDN_PREFIX = 'https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/';
+  var STATIC_FALLBACK_KEY = 'aitool-static-fallback';
   // #157: data.json 的 categorySubs 在 render_ui_bridge 里注入，双端同源。
   var SUBS = __CATEGORY_SUBS__;
 
@@ -3665,6 +3681,57 @@ _UI_BRIDGE_JS = """
       if (all[i].getAttribute('data-subtree') === cat) return all[i];
     }
     return null;
+  }
+
+  // #164: 是否处于 CDN 降级模式（会话内一次探测，结果存 sessionStorage）。
+  var STATIC_USE_CDN = win.sessionStorage.getItem(STATIC_FALLBACK_KEY) === '1';
+
+  // #164: 把文档里所有 /app/static/ 引用（<style> 文本、img src、link href）
+  // 换成 CDN 前缀。幂等——已替换过的不含 STATIC_PREFIX，可反复对新注入的节点调用。
+  function applyCdnFallback() {
+    var styles = doc.querySelectorAll('style');
+    for (var s = 0; s < styles.length; s++) {
+      if (styles[s].textContent.indexOf(STATIC_PREFIX) !== -1) {
+        styles[s].textContent = styles[s].textContent.split(STATIC_PREFIX).join(CDN_PREFIX);
+      }
+    }
+    var imgs = doc.querySelectorAll('img[src^="/app/static/"], img[data-orig^="/app/static/"]');
+    for (var i = 0; i < imgs.length; i++) {
+      var src = imgs[i].getAttribute('src') || '';
+      if (src.indexOf(STATIC_PREFIX) === 0) {
+        imgs[i].setAttribute('data-orig', src);
+        imgs[i].setAttribute('src', src.replace(STATIC_PREFIX, CDN_PREFIX));
+      }
+    }
+    var links = doc.querySelectorAll('link[href^="/app/static/"]');
+    for (var l = 0; l < links.length; l++) {
+      links[l].setAttribute('href', links[l].getAttribute('href').replace(STATIC_PREFIX, CDN_PREFIX));
+    }
+  }
+
+  // #164: 探测静态服务是否可用。加载一张已知静态图标，onerror/超时则启用 CDN；
+  // 若已确认降级，则每次 DOM 变化都把新注入的静态引用再替换一遍（Streamlit
+  // rerun 会重建 markdown 节点）。
+  var STATIC_PROBE_CHECKED = false;
+  function ensureStaticFallback() {
+    if (STATIC_USE_CDN) { applyCdnFallback(); return; }
+    if (STATIC_PROBE_CHECKED) return;
+    STATIC_PROBE_CHECKED = true;
+    var probe = new win.Image();
+    var done = false;
+    var finish = function (ok) {
+      if (done) return;
+      done = true;
+      if (!ok) {
+        STATIC_USE_CDN = true;
+        win.sessionStorage.setItem(STATIC_FALLBACK_KEY, '1');
+        applyCdnFallback();
+      }
+    };
+    probe.onload = function () { finish(probe.naturalWidth > 0); };
+    probe.onerror = function () { finish(false); };
+    probe.src = STATIC_PREFIX + 'icons/qa_toolkit_logo.webp';
+    win.setTimeout(function () { finish(false); }, 3500);
   }
 
   // #163: 子项就地筛选——只改一个板块里卡片的 hidden 与胶囊/计数，不 rerun、
@@ -4094,6 +4161,7 @@ _UI_BRIDGE_JS = """
     ensureSearchSubmit();
     ensureSidebarTrees();
     applySearchState();
+    ensureStaticFallback();
     keepScopeLinksInline();
     applyTargetScroll();
     try {
@@ -4677,11 +4745,13 @@ def _mini_card_html(
     attrs = f" data-subs='{sub_labels}'" if sub_labels else ""
     if hidden:
         attrs += " hidden"
+    cdn_icon = to_cdn_url(icon_primary)
+    cdn_attr = f" data-cdn='{escape(cdn_icon, quote=True)}'" if cdn_icon else ""
     return (
         f"<div class='mini-card' data-url='{item_url}' data-idx='{int(idx)}'{attrs}>"
-        f"<img class='mini-icon' src='{icon_primary}' data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
+        f"<img class='mini-icon' src='{icon_primary}'{cdn_attr} data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
         "alt='' loading='lazy' "
-        "onerror=\"if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.visibility='hidden';}\"/>"
+        "onerror=\"if(this.dataset.cdn&&!this.dataset.triedCDN){this.dataset.triedCDN='1';this.src=this.dataset.cdn;}else if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.visibility='hidden';}\"/>"
         f"<span class='mini-initial'>{item_initial}</span>"
         f"<span class='mini-text'><span class='mini-name'>{item_name}</span>"
         f"<span class='mini-desc'>{item_desc}</span></span>"
@@ -4777,15 +4847,17 @@ def _tool_card_html(item: dict, link_failed: dict, local_icons: dict, name_overr
         if _link_is_bad(item.get("url", ""), link_failed)
         else ""
     )
+    cdn_icon = to_cdn_url(icon_primary)
+    cdn_attr = f" data-cdn='{escape(cdn_icon, quote=True)}'" if cdn_icon else ""
     card_html = (
         "<div class='card-cell'>"
         f"<a class='card-link' href='{item_url}' target='_blank' rel='noopener noreferrer'>"
         "<article class='card-wrap'>"
         "<div class='card-top'>"
         "<div class='card-left'>"
-        f"<img class='card-icon' src='{icon_primary}' data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
+        f"<img class='card-icon' src='{icon_primary}'{cdn_attr} data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
         "alt='' loading='lazy' "
-        "onerror=\"if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.display='none';this.nextElementSibling.style.display='grid';}\"/>"
+        "onerror=\"if(this.dataset.cdn&&!this.dataset.triedCDN){this.dataset.triedCDN='1';this.src=this.dataset.cdn;}else if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.display='none';this.nextElementSibling.style.display='grid';}\"/>"
         f"<span class='card-icon-fallback' style='display:none'>{item_initial}</span>"
         "<div class='card-title-wrap'>"
         f"<div class='card-title' title='{item_name}'>{item_name}</div>"
