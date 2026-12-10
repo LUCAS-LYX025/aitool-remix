@@ -3928,9 +3928,19 @@ _HEADER_CSS = (
 )
 # @import must be the first rule inside <style>; keep the 50 KB line-icon
 # stylesheet in a browser-cached file instead of resending it on every rerun.
+# #181: 规则是按「选项索引」生成的，缓存里留着旧副本时，索引超出旧规则数的分类
+# 会退回灰色方块；所以引用带内容指纹的文件名，文件一变 URL 就变，缓存自动失效。
+def _sidebar_icons_href() -> str:
+    if STATIC_DIR.is_dir():
+        fingerprinted = sorted(STATIC_DIR.glob("sidebar-icons.*.css"))
+        if fingerprinted:
+            return f"{STATIC_BASE}{fingerprinted[-1].name}"
+    return f"{STATIC_BASE}sidebar-icons.css"
+
+
 if (STATIC_DIR / "sidebar-icons.css").is_file():
     _HEADER_CSS = _HEADER_CSS.replace(
-        "<style>", f'<style>\n        @import url("{STATIC_BASE}sidebar-icons.css");', 1
+        "<style>", f'<style>\n        @import url("{_sidebar_icons_href()}");', 1
     )
 
 

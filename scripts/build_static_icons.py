@@ -15,6 +15,7 @@ Run from the repository root:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import shutil
 from pathlib import Path
 
@@ -65,6 +66,19 @@ def build() -> tuple[int, int]:
             if path.is_file():
                 shutil.copyfile(path, TARGET / path.name)
 
+    # The sidebar icon rules are keyed by the option *index*, so a stale copy is
+    # not a cosmetic issue: categories appended after the cached rule count fall
+    # back to bare grey squares. Serve the stylesheet under a content hash so a
+    # rewrite changes the URL and the browser/CDN cannot keep the old one.
+    icons_css = TARGET / "sidebar-icons.css"
+    if icons_css.is_file():
+        digest = hashlib.md5(icons_css.read_bytes()).hexdigest()[:8]
+        fingerprint = TARGET / f"sidebar-icons.{digest}.css"
+        shutil.copyfile(icons_css, fingerprint)
+        for stale in TARGET.glob("sidebar-icons.*.css"):
+            if stale.name != fingerprint.name:
+                stale.unlink()
+
     return copied, skipped
 
 
@@ -86,6 +100,11 @@ def check() -> int:
     for name in ("blury-shape-bg-light.png", "blury-shape-bg-dark.png", "sidebar-icons.css", "logo-remix.svg"):
         if not (TARGET / name).is_file():
             problems.append(f"static/{name}")
+    icons_css = TARGET / "sidebar-icons.css"
+    if icons_css.is_file():
+        digest = hashlib.md5(icons_css.read_bytes()).hexdigest()[:8]
+        if not (TARGET / f"sidebar-icons.{digest}.css").is_file():
+            problems.append(f"static/sidebar-icons.{digest}.css")
     if problems:
         print("Missing static assets:")
         for item in problems[:20]:
