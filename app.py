@@ -59,13 +59,6 @@ STATIC_BASE = "/app/static/"
 CDN_BASE = "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "软件测试"
-# #174: Prompt / MCP / OpenClaw 作为「资源类型」收进 AI工具：侧栏给入口，
-# 「全部」页在 AI 分类之后追加三组资源（每组一行，可原地展开）。
-AI_HUB_SCOPES = (
-    ("Prompt", "Prompt 资源", "sparkle", "prompts"),
-    ("MCP", "MCP 服务", "plug", "mcps"),
-    ("OpenClaw", "OpenClaw 生态", "users", "openClaw"),
-)
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
 # #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
@@ -609,58 +602,34 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
         existing = []
     st.session_state[compare_key] = [x for x in existing if x in option_labels][:3]
 
-    def _clear_compare_selection() -> None:
-        st.session_state[compare_key] = []
+    def _cap_compare_selection() -> None:
+        values = st.session_state.get(compare_key) or []
+        if len(values) > 3:
+            st.session_state[compare_key] = list(values)[:3]
 
-    # #170: 默认展开，直接看到可点选项；下拉多选换成 st.pills 多选 chip。
-    with st.expander(f"{subject}对比（Beta）", expanded=True):
-        if kind == "learning":
-            st.caption(f"点选 2-3 个{subject}（最多 3 个），按类型 / 免费程度 / 中文支持 / 内容形式做横向对比。")
-        else:
-            st.caption(f"点选 2-3 个{subject}（最多 3 个），按价格 / 开源 / API / 中文支持 / 适用场景做横向对比。")
-        # #173: 40+ 选项全展开太占地方，收进「＋ 添加对比项」弹层；默认只看
-        # 已选摘要和表格。popover 在 1.4x 才有，旧版退回内联 multiselect。
-        multiselect_kwargs = {
-            "label": f"选择待对比{subject}",
-            "options": option_labels,
-            "key": compare_key,
-            "placeholder": "搜索并勾选，最多 3 个",
-            "label_visibility": "collapsed",
-        }
-        picker = None
-        try:
-            picker = st.popover("＋ 添加对比项", width="stretch")
-        except (AttributeError, TypeError):
-            picker = None
-        if picker is not None:
-            with picker:
-                try:
-                    selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
-                except TypeError:
-                    selected_labels = st.multiselect(**multiselect_kwargs)[:3]
-        else:
-            try:
-                selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
-            except TypeError:
-                selected_labels = st.multiselect(**multiselect_kwargs)[:3]
-        selected_labels = list(selected_labels or [])
+    # #177: 之前把当前栏目的全部候选（首屏 778 个）铺成 pills，光对比区就
+    # 占了整整一屏。改成一行多选：已选项自带 chip 摘要，点开下拉再挑；
+    # 结果表格折叠在下面，只有选满 2 个才出现。
+    multiselect_kwargs = {
+        "label": f"选择待对比{subject}",
+        "options": option_labels,
+        "key": compare_key,
+        "placeholder": "＋ 添加对比项（最多 3 个）",
+        "label_visibility": "collapsed",
+        "on_change": _cap_compare_selection,
+    }
+    try:
+        selected_labels = st.multiselect(max_selections=3, **multiselect_kwargs)
+    except TypeError:
+        selected_labels = st.multiselect(**multiselect_kwargs)[:3]
+    selected_labels = list(selected_labels or [])
 
-        selected_count = len(selected_labels)
-        names = "、".join(label.split(" · ")[0] for label in selected_labels)
-        st.caption(f"已选 {selected_count}/3" + (f"：{names}" if names else "（点「＋ 添加对比项」选择）"))
-        if selected_count > 0:
-            st.button(
-                "清空对比选择",
-                key=f"{compare_key}_clear",
-                on_click=_clear_compare_selection,
-            )
+    chosen = [(label, label_to_item[label]) for label in selected_labels if label in label_to_item]
+    if len(chosen) < 2:
+        st.caption(f"选 2-3 个{subject}开始横向对比（已选 {len(chosen)}/3）")
+        return
 
-        chosen = [(label, label_to_item[label]) for label in selected_labels if label in label_to_item]
-        if 0 < len(chosen) < 2:
-            st.info(f"至少选择 2 个{subject}后显示对比结果。")
-            return
-        if len(chosen) < 2:
-            return
+    with st.expander(f"{subject}对比结果（{len(chosen)} 项）", expanded=True):
 
         metric_rows: list[tuple[str, dict[str, str]]] = []
         hidden_metrics: list[str] = []
@@ -2642,6 +2611,28 @@ _HEADER_CSS = r"""
             display: none;
         }
 
+        /* #177: hero 背后一层极淡的品牌光斑——参考站首屏的「高级感」主要来自
+           这层柔光，而不是加边框或换配色。纯 CSS 伪元素，不动任何 DOM。 */
+        .hero-shell {
+            position: relative;
+        }
+        .hero-shell::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: -34px;
+            width: min(780px, 96%);
+            height: 320px;
+            transform: translateX(-50%);
+            background: radial-gradient(50% 50% at 50% 42%, rgba(124, 131, 255, 0.14), rgba(124, 131, 255, 0) 72%);
+            pointer-events: none;
+            z-index: 0;
+        }
+        .hero-shell > * {
+            position: relative;
+            z-index: 1;
+        }
+
         .hero-badge {
             display: inline-block;
             margin-bottom: 10px;
@@ -2706,30 +2697,33 @@ _HEADER_CSS = r"""
             box-shadow: inset 0 -2px 0 #5961f9;
         }
 
-        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) {
-            max-width: 800px;
-            margin: 8px auto 0;
+        /* #177: 只有带 hero 的首屏才把搜索框做成居中的窄条；其他栏目的
+           搜索框保持铺满（上面那条 :not(:has(.hero-shell)) 负责）。 */
+        .stMain:has(.hero-shell) [data-testid="stTextInput"] {
+            max-width: 680px;
+            margin: 14px auto 0;
         }
-        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) [data-testid="stWidgetLabel"] {
+        .stMain:has(.hero-shell) [data-testid="stTextInput"] [data-testid="stWidgetLabel"] {
             display: none;
         }
-        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) [data-testid="stTextInputRootElement"] {
-            background: rgba(0, 0, 0, 0.2);
-            border: 0;
-            border-radius: 50px;
+        .stMain:has(.hero-shell) [data-testid="stTextInput"] [data-testid="stTextInputRootElement"] {
+            background: #ffffff;
+            border: 1px solid #e3e6ea;
+            border-radius: 14px;
+            box-shadow: 0 1px 2px rgba(16, 20, 30, 0.05);
         }
-        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input {
+        .stMain:has(.hero-shell) [data-testid="stTextInput"] input {
             height: 50px;
             border: 0;
-            border-radius: 50px;
+            border-radius: 14px;
             background: transparent;
-            color: #ffffff;
-            font-size: 16px;
-            padding: 0 20px;
+            color: #212529;
+            font-size: 15px;
+            padding: 0 18px;
             box-shadow: none;
         }
-        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input::placeholder {
-            color: rgba(255, 255, 255, 0.85);
+        .stMain:has(.hero-shell) [data-testid="stTextInput"] input::placeholder {
+            color: #9aa1a9;
         }
 
         .search-engines {
@@ -2760,35 +2754,37 @@ _HEADER_CSS = r"""
         }
         .search-engines .engine-group:not(.active) { display: none; }
 
+        /* #177: 快捷入口原来是四块糖果色大方块（深色下浅底浅字、完全看不清），
+           改成一行幽灵描边胶囊，和 ai-bot.cn 的次级入口同一层级。 */
         .feature-strip {
-            display: grid;
-            grid-template-columns: repeat(4, minmax(0, 1fr));
-            gap: 8px;
-            max-width: 800px;
-            margin: 14px auto 0;
-            padding: 8px;
-            border-radius: 8px;
-            background: rgba(255, 255, 255, 0.75);
-            box-shadow: 0 0 20px -5px rgba(158, 158, 158, 0.2);
-        }
-        .feature-tile {
             display: flex;
-            align-items: center;
+            flex-wrap: wrap;
             justify-content: center;
             gap: 8px;
-            min-height: 62px;
-            border: 0;
-            border-radius: 6px;
-            font-size: 20px;
-            font-weight: 700;
-            color: #282a2d;
-            text-decoration: none;
+            max-width: 680px;
+            margin: 16px auto 0;
+            padding: 0;
+            background: transparent;
+            box-shadow: none;
         }
-        .feature-mark { font-size: 22px; line-height: 1; }
-        .feature-tile.blue { background: linear-gradient(120deg, #dbeafe, #cfe4ff); }
-        .feature-tile.green { background: linear-gradient(120deg, #dcf3e2, #d4ecd9); }
-        .feature-tile.pink { background: linear-gradient(120deg, #f7e0f3, #f3d9eb); }
-        .feature-tile.cyan { background: linear-gradient(120deg, #d8f0f5, #d3e8ee); }
+        .feature-tile {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            min-height: 34px;
+            padding: 0 14px;
+            border: 1px solid #e3e6ea;
+            border-radius: 999px;
+            background: #ffffff;
+            font-size: 13px;
+            font-weight: 500;
+            color: #515c6b;
+            text-decoration: none;
+            transition: background .15s ease, border-color .15s ease, color .15s ease;
+        }
+        .feature-tile:hover { background: #f6f7f9; border-color: #cfd5dc; color: #212529; }
+        .feature-mark { font-size: 13px; line-height: 1; opacity: .75; }
 
         .hero-total {
             text-align: center;
@@ -2796,25 +2792,30 @@ _HEADER_CSS = r"""
             font-size: 12px;
             margin: 12px 0 0;
         }
+        /* #177: 两条渐变横幅（深蓝→紫、深青→青）在整个页面里最抢眼，
+           信息量却最低；降级成一行居中的弱提示，让 hero 只有一条视觉主线。 */
         .promo-banners {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 12px;
-            max-width: 800px;
-            margin: 12px auto 0;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 680px;
+            margin: 14px auto 0;
         }
         .promo-banners span {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            min-height: 46px;
-            border-radius: 6px;
-            color: #ffffff;
-            font-size: 14px;
-            font-weight: 700;
+            min-height: 26px;
+            padding: 0 12px;
+            border: 1px solid #eceff2;
+            border-radius: 999px;
+            background: #fafbfc;
+            color: #7b838c;
+            font-size: 12px;
+            font-weight: 500;
         }
-        .promo-a { background: linear-gradient(100deg, #1b1e3a, #5961f9); }
-        .promo-b { background: linear-gradient(100deg, #164e63, #0ea5b7); }
+        .promo-a, .promo-b { background: #fafbfc; }
 
         .section-label { display: flex; align-items: center; margin: 6px 0 12px; }
         .hot-pill {
@@ -3063,8 +3064,12 @@ _HEADER_CSS = r"""
             height: 74px;
             padding: 0 16px !important;
             overflow-x: auto;
-            background: transparent;
-            border-bottom: 0;
+            /* #177: 固定导航原来没有底色，滚动时正文从导航底下穿过去，
+               叠字看着很脏。补一层半透明毛玻璃 + 底部细线。 */
+            background: rgba(255, 255, 255, 0.88);
+            -webkit-backdrop-filter: blur(14px) saturate(160%);
+            backdrop-filter: blur(14px) saturate(160%);
+            border-bottom: 1px solid rgba(17, 24, 39, 0.07);
         }
 
         /* #171: Streamlit 原生收起后，把 header 里的 » 展开按钮浮到左上角，
@@ -3148,14 +3153,25 @@ _HEADER_CSS = r"""
             display: flex;
             align-items: center;
             min-height: 74px !important;
-            padding: 0 9px !important;
+            padding: 0 12px !important;
             border: 0 !important;
             border-radius: 0 !important;
             background: transparent !important;
             box-shadow: none !important;
             color: #6c757d !important;
-            font-size: 14px !important;
+            font-size: 13.5px !important;
+            font-weight: 500 !important;
+            letter-spacing: 0.01em;
             white-space: nowrap;
+        }
+
+        /* #177: 顶栏是纯文字导航，Streamlit 那个原生单选圆点必须先干掉，
+           否则会出现「○ AI工具 ○ Prompt」这种廉价感。 */
+        [data-testid="stRadioGroup"][aria-label="栏目"] [data-testid="stRadioOption"] > div > div:first-child {
+            display: none !important;
+        }
+        [data-testid="stRadioGroup"][aria-label="栏目"] [data-testid="stRadioOption"] > div {
+            gap: 0 !important;
         }
 
         [data-testid="stRadioGroup"][aria-label="栏目"] [data-selected="true"] label {
@@ -3464,8 +3480,11 @@ _HEADER_CSS = r"""
             position: absolute; right: 6px; top: 6px; width: 6px; height: 6px; border-radius: 50%;
             background: #e8590c;
         }
-        /* #152 非首页的搜索框铺满内容区，不再学 hero 居中窄条 */
-        html:not(.is-home) [data-testid="stSidebar"] ~ div [data-testid="stTextInput"] { max-width: 100% !important; }
+        /* #177 修 bug：这条原本写 `html:not(.is-home)`，但 is-home 从来没被
+           加上过，于是「非首页铺满」对所有页面生效，把 hero 的 680px 居中
+           搜索条也拉成了整屏宽——首屏看着最丑的一点就是它。改为只有真正
+           没有 hero 的栏目才铺满。 */
+        [data-testid="stSidebar"] ~ div .stMain:not(:has(.hero-shell)) [data-testid="stTextInput"] { max-width: 100% !important; }
 
         /* #160 L2 聚焦头：与静态版同源的光斑/图标/徽章/胶囊，六个次级栏目统一。 */
         .spotlight {
@@ -3640,33 +3659,8 @@ _HEADER_CSS = r"""
         .side-subtree .side-sub:hover { background: #eef0f3; color: #212529; }
         .side-subtree .side-sub.active { color: #5961f9; font-weight: 600; background: #eef1ff; }
 
-        /* #174 AI工具侧栏的「资源类型」入口。 */
-        .side-scope-block {
-            margin: 10px 8px 4px;
-            padding-top: 10px;
-            border-top: 1px solid #e4e7ea;
-        }
-        .side-scope-title {
-            margin: 0 6px 6px;
-            color: #8b929a;
-            font-size: 11px;
-            font-weight: 700;
-            letter-spacing: .04em;
-        }
-        .side-scope-link {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 8px 10px;
-            border-radius: 9px;
-            color: #515c6b;
-            font-size: 13px;
-            text-decoration: none;
-        }
-        .side-scope-link:hover { background: #eef1ff; color: #5961f9; }
-        .side-scope-link .side-icon { width: 18px; height: 18px; flex: 0 0 18px; background: currentColor; }
-
-        /* #172 右下角悬浮操作：回到顶部 + 深浅色切换，与静态版同构。 */
+        /* #175 右下角悬浮操作：回到顶部 + 深浅色切换，与静态版同构。
+           按钮挂在 <html> 直属子节点（React 根树之外），rerun 不重建。 */
         .aitool-float-actions {
             position: fixed;
             right: 12px;
@@ -3699,7 +3693,7 @@ _HEADER_CSS = r"""
             .aitool-float-btn { width: 44px; height: 44px; }
         }
 
-        /* #172 Streamlit 原生组件没有主题变量，深色模式按 testid/类逐项覆盖。
+        /* #175 Streamlit 原生组件没有主题变量，深色模式按 testid/类逐项覆盖。
            显式 data-theme 优先于系统偏好；未选择时仍跟随系统（媒体查询）。 */
         html[data-theme="dark"] { color-scheme: dark; }
         html[data-theme="dark"] body,
@@ -3714,108 +3708,188 @@ _HEADER_CSS = r"""
             border-right-color: #343a41 !important;
         }
         html[data-theme="dark"] [data-testid="stSidebar"]::before {
+            /* #177: 原来只换了 logo 图，`background` 简写里的白底还留着，
+               深色下侧栏顶部是一块突兀的白条。 */
+            background-color: #1b1e22;
             background-image: url('__SIDE_LOGO_DARK__');
+            border-bottom-color: #2c3037;
         }
-        html[data-theme="dark"] .stApp > header + div::before,
-        html[data-theme="dark"] [data-testid="stAppViewContainer"]::before {
-            background-image: url('__HERO_BG_DARK__');
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {
+            background: rgba(15, 17, 20, 0.86);
+            border-bottom-color: rgba(255, 255, 255, 0.07);
         }
-        html[data-theme="dark"] .card-wrap { background: #343739 !important; }
-        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] label,
-        html[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stRadioOption"] {
-            background: #23272b !important;
+        html[data-theme="dark"] .hero-shell::after {
+            background: radial-gradient(50% 50% at 50% 42%, rgba(124, 131, 255, 0.22), rgba(124, 131, 255, 0) 72%);
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"] p,
+        html[data-theme="dark"] [data-testid="stSidebar"] label,
+        html[data-theme="dark"] [data-testid="stSidebar"] span {
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stSidebarUserContent"] hr {
             border-color: #343a41 !important;
-            color: #d7dbdf !important;
         }
-        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] label p,
         html[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stRadioOption"] p {
-            color: #d7dbdf !important;
+            color: #c9ced4 !important;
         }
-        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label {
-            background: transparent !important;
-            border: 0 !important;
-            color: #c9d1d9 !important;
+        html[data-theme="dark"] [data-testid="stRadioOption"]:has(input:checked) p,
+        html[data-theme="dark"] [data-testid="stSidebar"] [data-testid="stRadioOption"]:hover p {
+            color: #8f98ff !important;
         }
-        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label p { color: #c9d1d9 !important; }
-        html[data-theme="dark"] [data-baseweb="input"],
         html[data-theme="dark"] [data-testid="stTextInput"] input {
-            background: #23272b !important;
+            background: #26292e !important;
             color: #e6e8ea !important;
-            border-color: #3a4047 !important;
+            border-color: #343a41 !important;
         }
-        html[data-theme="dark"] [data-testid="stTextInput"] input::placeholder { color: #8b929a !important; }
-        html[data-theme="dark"] button[data-variant="pills"] {
-            background: #23272b !important;
-            border-color: #3a4047 !important;
-            color: #d7dbdf !important;
+        html[data-theme="dark"] [data-testid="stPopoverBody"] {
+            background: #26292e !important;
+            color: #e6e8ea !important;
+            border-color: #343a41 !important;
         }
-        html[data-theme="dark"] button[data-variant="pills"][aria-pressed="true"] {
-            background: #9aa2ff !important;
-            border-color: #9aa2ff !important;
-            color: #1c1e1f !important;
+        html[data-theme="dark"] [data-testid="stBaseButton"] {
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] .stTabs [data-baseweb="tab"] {
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stPills"] [data-testid="stWidgetLabel"] p {
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stExpander"] {
+            background: #1f2226 !important;
+            border-color: #343a41 !important;
         }
         html[data-theme="dark"] [data-testid="stExpander"] details {
-            background: #1f2226 !important;
-            border-color: #343a41 !important;
+            background: rgba(255, 255, 255, 0.03) !important;
         }
-        html[data-theme="dark"] [data-testid="stExpander"] summary { color: #e6e8ea !important; }
-        html[data-theme="dark"] [data-testid="stExpander"] summary:hover { background: #262a2f !important; }
-        html[data-theme="dark"] [data-testid="stTable"] table {
-            background: #1f2226 !important;
+        html[data-theme="dark"] [data-testid="stExpander"] summary,
+        html[data-theme="dark"] [data-testid="stExpander"] p {
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stDataFrame"], 
+        html[data-theme="dark"] [data-testid="stTable"] {
             color: #e6e8ea !important;
         }
-        html[data-theme="dark"] [data-testid="stTable"] th,
-        html[data-theme="dark"] [data-testid="stTable"] td {
-            background: transparent !important;
-            border-color: #343a41 !important;
-            color: #e6e8ea !important;
-        }
-        html[data-theme="dark"] [data-testid="stTable"] thead th { background: #262a2f !important; }
-        html[data-theme="dark"] [data-testid="stCaptionContainer"],
-        html[data-theme="dark"] [data-testid="stCaptionContainer"] p { color: #9aa0a6 !important; }
         html[data-theme="dark"] [data-testid="stMarkdownContainer"] p,
-        html[data-theme="dark"] [data-testid="stMarkdownContainer"] li,
-        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h1,
-        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h2,
-        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h3,
-        html[data-theme="dark"] [data-testid="stMarkdownContainer"] h4 { color: #e6e8ea; }
-        html[data-theme="dark"] .mini-card { background: #262a2f !important; border-color: #343a41 !important; }
-        html[data-theme="dark"] .mini-card:hover { background: #2d3237 !important; }
-        html[data-theme="dark"] .mini-grid { border-color: #343a41 !important; }
-        html[data-theme="dark"] .mini-icon { background: #343a41 !important; }
-        html[data-theme="dark"] .mini-name { color: #e6e8ea !important; }
-        html[data-theme="dark"] .mini-desc { color: #9aa0a6 !important; }
-        html[data-theme="dark"] .mini-fix { background: rgba(38, 42, 47, .94) !important; }
-        html[data-theme="dark"] .section-title { color: #e6e8ea !important; }
-        html[data-theme="dark"] .section-count { color: #9aa0a6 !important; }
-        html[data-theme="dark"] .section-chips { background: rgba(255, 255, 255, .07) !important; }
-        html[data-theme="dark"] .section-chip { color: #aeb4ba !important; }
-        html[data-theme="dark"] .section-chip:hover { background: rgba(255, 255, 255, .12) !important; color: #e9eaec !important; }
-        html[data-theme="dark"] .section-more { color: #9aa0a6 !important; }
-        html[data-theme="dark"] .spotlight {
-            background: linear-gradient(100deg, rgba(154, 162, 255, .12) 0%, #1f2226 46%, rgba(240, 174, 231, .10) 100%) !important;
-            border-color: #343a41 !important;
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] span,
+        html[data-theme="dark"] [data-testid="stMarkdownContainer"] li {
+            color: #c9ced4 !important;
         }
-        html[data-theme="dark"] .toolset-intro { background: #23272b !important; border-color: #343a41 !important; }
-        html[data-theme="dark"] .page-head-title { color: #e6e8ea !important; }
-        html[data-theme="dark"] .page-head-desc,
-        html[data-theme="dark"] .page-head-count { color: #9aa0a6 !important; }
-        html[data-theme="dark"] .side-scope-block { border-top-color: #343a41 !important; }
-        html[data-theme="dark"] .side-scope-title { color: #8b929a !important; }
-        html[data-theme="dark"] .side-scope-link { color: #c7ccd1 !important; }
-        html[data-theme="dark"] .side-scope-link:hover { background: rgba(154, 162, 255, .16) !important; color: #c3c8ff !important; }
-        html[data-theme="dark"] .side-subtree { background: rgba(255, 255, 255, .04) !important; }
-        html[data-theme="dark"] .side-subtree .side-sub { color: #aeb4ba !important; }
-        html[data-theme="dark"] .side-subtree .side-sub:hover { background: rgba(255, 255, 255, .08) !important; color: #e9eaec !important; }
-        html[data-theme="dark"] .st-search-submit { background: rgba(255, 255, 255, .10) !important; color: #d7dbdf !important; }
-        html[data-theme="dark"] .hero-badge { background: #343739 !important; border-color: rgba(255,255,255,.12) !important; color: #aeb4ba !important; }
-        html[data-theme="dark"] .hero-scope,
-        html[data-theme="dark"] .hero-scope .scope-btn,
-        html[data-theme="dark"] .search-engines,
+        html[data-theme="dark"] [data-testid="stCaption"] {
+            color: #8b929a !important;
+        }
+        html[data-theme="dark"] [data-testid="stAlert"] {
+            background: #26292e !important;
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] .mini-card {
+            background: #22262b !important;
+            border-color: #343a41 !important;
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] .mini-card .mini-name { color: #e6e8ea !important; }
+        html[data-theme="dark"] .mini-card .mini-meta { color: #8b929a !important; }
+        html[data-theme="dark"] .section-chip { background: #26292e !important; border-color: #343a41 !important; color: #c9ced4 !important; }
+        html[data-theme="dark"] .section-chip.active { background: #2d3160 !important; color: #a9b0ff !important; border-color: #5961f9 !important; }
+        html[data-theme="dark"] .tool-section h2, html[data-theme="dark"] .tool-section h3 { color: #e6e8ea !important; }
+        html[data-theme="dark"] .side-scope-link { color: #c9ced4 !important; }
+        html[data-theme="dark"] .side-scope-link:hover { background: #26292e !important; color: #8f98ff !important; }
+        html[data-theme="dark"] .aitool-float-btn { background: #26292e !important; border-color: #343a41 !important; color: #c9ced4 !important; }
+        html[data-theme="dark"] .aitool-float-btn:hover { color: #8f98ff !important; border-color: #5961f9 !important; }
+
+        /* #176: 深色盲区补齐——跟随系统深色后这些浅色规则全部需要接管。 */
+        html[data-theme="dark"] .section-chips { background: #26292e !important; }
+        html[data-theme="dark"] .section-chip { background: #26292e !important; border-color: transparent !important; color: #8b929a !important; }
+        html[data-theme="dark"] .section-chip:hover { color: #c9ced4 !important; }
+        html[data-theme="dark"] .section-chip.active { background: #2d3160 !important; color: #a9b0ff !important; border-color: #5961f9 !important; }
+        html[data-theme="dark"] .section-count,
+        html[data-theme="dark"] .section-title,
+        html[data-theme="dark"] .section-more { color: #a9b0c0 !important; }
+        html[data-theme="dark"] .mini-card:hover { background: #2b3038 !important; }
+        html[data-theme="dark"] .mini-fix { background: #33373d !important; color: #c9ced4 !important; }
+        html[data-theme="dark"] .hero-badge { background: #26292e !important; border-color: rgba(255,255,255,.14) !important; color: #8b929a !important; }
+        html[data-theme="dark"] .hero-shell .subtitle { color: #8b929a !important; }
+        html[data-theme="dark"] .hero-scope { color: #aeb4ba !important; }
+        html[data-theme="dark"] .hero-scope .scope-btn { color: #aeb4ba !important; }
+        html[data-theme="dark"] .hero-scope .scope-btn:hover { color: #e9eaec !important; }
+        html[data-theme="dark"] .hero-scope .scope-btn.active { color: #e9eaec !important; box-shadow: inset 0 -2px 0 #8b91ff !important; }
+        html[data-theme="dark"] .search-box input,
+        html[data-theme="dark"] [data-testid="stTextInput"]:has(input[placeholder^="站内工具搜索"]) input {
+            background: #26292e !important; border-color: #343a41 !important; color: #e6e8ea !important;
+        }
+        html[data-theme="dark"] .search-engines { color: #aeb4ba !important; }
         html[data-theme="dark"] .search-engines .engine-btn { color: #aeb4ba !important; }
-        html[data-theme="dark"] .hero-scope .scope-btn.active,
+        html[data-theme="dark"] .search-engines .engine-btn:hover { color: #e9eaec !important; }
         html[data-theme="dark"] .search-engines .engine-btn.active { color: #e9eaec !important; }
-        html[data-theme="dark"] .feature-strip { background: rgba(23, 26, 29, .8) !important; }
+        html[data-theme="dark"] .engine-group { background: rgba(38, 41, 46, .9) !important; border-color: #343a41 !important; }
+        html[data-theme="dark"] .feature-strip { background: transparent !important; }
+        html[data-theme="dark"] .feature-tile {
+            background: #1b1e22 !important;
+            border-color: #2c3037 !important;
+            color: #b9c0c8 !important;
+        }
+        html[data-theme="dark"] .feature-tile:hover {
+            background: #23272d !important;
+            border-color: #3a4048 !important;
+            color: #eef0f2 !important;
+        }
+        html[data-theme="dark"] .promo-banners span {
+            background: #1b1e22 !important;
+            border-color: #262a30 !important;
+            color: #79818b !important;
+        }
+        html[data-theme="dark"] .promo-a, html[data-theme="dark"] .promo-b { background: #1b1e22 !important; }
+        /* #177: 首屏搜索框在深色下是深灰面板 + 细描边，不再是半透明黑条。 */
+        html[data-theme="dark"] .stMain:has(.hero-shell) [data-testid="stTextInput"] [data-testid="stTextInputRootElement"] {
+            background: #1b1e22 !important;
+            border-color: #2c3037 !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="dark"] .stMain:has(.hero-shell) [data-testid="stTextInput"] input {
+            background: transparent !important;
+            color: #e8eaec !important;
+        }
+        html[data-theme="dark"] .stMain:has(.hero-shell) [data-testid="stTextInput"] input::placeholder {
+            color: #79818b !important;
+        }
+        html[data-theme="dark"] .ann-card { background: #22262b !important; border-color: #343a41 !important; }
+        html[data-theme="dark"] .ann-title { color: #8fc7e8 !important; }
+        html[data-theme="dark"] .ann-line { color: #c3ccd4 !important; }
+        html[data-theme="dark"] .ann-label { color: #7ab8e0 !important; }
+        html[data-theme="dark"] .side-subtree .side-sub { color: #8b929a !important; }
+        html[data-theme="dark"] .side-subtree .side-sub:hover { background: #26292e !important; color: #e6e8ea !important; }
+        html[data-theme="dark"] .side-subtree .side-sub.active { color: #a9b0ff !important; background: #2d3160 !important; }
+        html[data-theme="dark"] .side-caret { border-top-color: #8b929a !important; }
+        html[data-theme="dark"] .side-caret.open { border-top-color: #a9b0ff !important; }
+        html[data-theme="dark"] .side-scope-block { border-color: #343a41 !important; }
+        html[data-theme="dark"] .side-scope-title { color: #6b7280 !important; }
+
+        /* #175: AI工具 侧栏底部「资源类型」快捷入口（纯 markdown 渲染）。 */
+        .side-scope-block {
+            margin: 14px 0 4px -6px;
+            padding: 10px 8px;
+            border: 1px dashed #d7e5f2;
+            border-radius: 12px;
+        }
+        .side-scope-title {
+            margin: 0 4px 8px;
+            font-size: 11px;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: #8b929a;
+        }
+        .side-scope-link {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 8px;
+            font-size: 13px;
+            color: #495057;
+            text-decoration: none;
+        }
+        .side-scope-link:hover { background: #eef1ff; color: #5961f9; }
+        .side-scope-link .side-icon { flex: 0 0 auto; }
         </style>
 """
 
@@ -3923,10 +3997,8 @@ def _hero_after_search(data: dict) -> str:
         f'<div class="search-engines" role="group" aria-label="搜索目标">{engine_blocks}</div>'
         f'<div class="feature-strip" role="group" aria-label="快捷入口">{tile_html}</div>'
         f'<p class="hero-total">共收录 {_site_total(data)} 个资源 · 每周自动巡检链接</p>'
-        '<div class="promo-banners">'
-        '<span class="promo-a">每日 AI 快报 · 实时更新</span>'
-        f'<span class="promo-b">{_site_total(data)} 个资源 · 每周自动巡检</span>'
-        '</div>'
+        # #177: 原来这里还有两条渐变横幅（「每日 AI 快报」「951 个资源」），
+        # 和上面这行合计重复三次同一件事，首屏噪音太大，已并入 hero-total。
         # issue #141: 热门工具现在由 render_tools 里的板块呈现；这里只留滚动
         # 锚点，不再重复显示旧标签（点侧栏分类仍需滚到结果区顶部）。
         '<div class="section-label" data-results-anchor aria-hidden="true"></div>'
@@ -4164,6 +4236,97 @@ _UI_BRIDGE_JS = """
   }
   applyCollapsed();
 
+  // #175: 右下角悬浮操作——回到顶部 + 深浅色切换。
+  // 与旧实现（#172，已回退）的关键区别：
+  //   1. 不订阅 childList MutationObserver（那个会与 React 增量渲染赛跑，
+  //      在 React commit 前往其子树里 insertBefore/remove，触发
+  //      removeChild NotFoundError）。
+  //   2. 按钮一次性注入到 documentElement 直属层（React 根 #root 之外），
+  //      Streamlit rerun 永远不会动它；重复执行只做幂等刷新。
+  //   3. 滚动监听挂在 document 捕获阶段（.stMain 的 scroll 不冒泡），
+  //      passive，一次注册永久有效。
+  var FLOAT_THEME_KEY = 'aitool-theme';
+  var FLOAT_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7.2 7.6-1.8 1.7-4.1-4.3V20h-2.6V9.5l-4.1 4.3-1.8-1.7z" fill="currentColor"/></svg>';
+  var FLOAT_MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a8.6 8.6 0 108.1 11.9 7 7 0 01-8.1-11.9z" fill="currentColor"/><path d="M6.2 4.1l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5L4.1 6.2l1.5-.6z" fill="currentColor"/><circle cx="9.1" cy="2.6" r=".7" fill="currentColor"/></svg>';
+  var FLOAT_SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>';
+
+  function savedFloatTheme() {
+    try {
+      var t = win.localStorage.getItem(FLOAT_THEME_KEY);
+      return t === 'dark' || t === 'light' ? t : '';
+    } catch (e) { return ''; }
+  }
+
+  function floatThemeNow() {
+    var explicit = doc.documentElement.getAttribute('data-theme');
+    if (explicit === 'dark' || explicit === 'light') return explicit;
+    try {
+      if (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
+    } catch (e) {}
+    return 'light';
+  }
+
+  function updateFloatThemeButton() {
+    var btn = doc.querySelector('[data-aitool-theme]');
+    if (!btn) return;
+    var dark = floatThemeNow() === 'dark';
+    btn.innerHTML = dark ? FLOAT_SUN_SVG : FLOAT_MOON_SVG;
+    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
+    btn.setAttribute('aria-pressed', String(dark));
+    btn.title = dark ? '切换到浅色模式' : '切换到深色模式';
+  }
+
+  function applyFloatTheme(theme) {
+    if (theme === 'dark' || theme === 'light') doc.documentElement.setAttribute('data-theme', theme);
+    else doc.documentElement.removeAttribute('data-theme');
+    updateFloatThemeButton();
+  }
+
+  function updateFloatTop() {
+    var btn = doc.querySelector('[data-aitool-top]');
+    if (!btn) return;
+    var main = doc.querySelector('.stMain');
+    var y = main ? main.scrollTop : (win.pageYOffset || 0);
+    btn.hidden = y < 360;
+  }
+
+  function ensureFloatActions() {
+    if (doc.querySelector('[data-aitool-float]')) {
+      updateFloatThemeButton();
+      updateFloatTop();
+      return;
+    }
+    if (!doc.documentElement) return;
+    // 挂在 <html> 直属层（React 根树之外）：只改自己创建的节点，
+    // 不碰 React 管的任何子树，removeChild 冲突从结构上不可能发生。
+    var wrap = doc.createElement('div');
+    wrap.className = 'aitool-float-actions';
+    wrap.setAttribute('data-aitool-float', '');
+    wrap.innerHTML =
+      '<button class="aitool-float-btn" type="button" data-aitool-top aria-label="回到顶部" title="回到顶部" hidden>' + FLOAT_UP_SVG + '</button>' +
+      '<button class="aitool-float-btn" type="button" data-aitool-theme aria-label="切换到深色模式" title="切换深浅色">' + FLOAT_MOON_SVG + '</button>';
+    doc.documentElement.appendChild(wrap);
+
+    wrap.querySelector('[data-aitool-top]').addEventListener('click', function () {
+      var main = doc.querySelector('.stMain');
+      if (main && main.scrollTo) main.scrollTo({ top: 0, behavior: 'smooth' });
+      else win.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    wrap.querySelector('[data-aitool-theme]').addEventListener('click', function () {
+      var next = floatThemeNow() === 'dark' ? 'light' : 'dark';
+      try { win.localStorage.setItem(FLOAT_THEME_KEY, next); } catch (e) {}
+      applyFloatTheme(next);
+    });
+    doc.addEventListener('scroll', updateFloatTop, { capture: true, passive: true });
+    updateFloatThemeButton();
+    updateFloatTop();
+  }
+  ensureFloatActions();
+  // #176: 未显式选择主题时跟随系统深色——Streamlit 端给 <html> 打上
+  // data-theme，卡片/胶囊等浅色规则才会被深色覆盖接管（静态端逻辑同源）。
+  var _saved = savedFloatTheme();
+  applyFloatTheme(_saved || (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : ''));
+
   // #144 窄屏下 Streamlit 把侧栏整块挪到屏幕外，这里改用「抽屉」：默认收起，
   // 点汉堡拉开，点遮罩或选分类后关闭。
   function isNarrow() {
@@ -4383,84 +4546,6 @@ _UI_BRIDGE_JS = """
     doc.documentElement.classList.toggle('native-sidebar-collapsed', collapsed);
   }
 
-  // #172: 右下角悬浮操作——回到顶部 + 深浅色切换。按钮挂在父文档 body 上，
-  // Streamlit rerun 不会把它清掉；滚动容器是 .stMain，scroll 不冒泡，必须
-  // 用捕获阶段监听。
-  var FLOAT_THEME_KEY = 'aitool-theme';
-  var FLOAT_UP_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.5l7.2 7.6-1.8 1.7-4.1-4.3V20h-2.6V9.5l-4.1 4.3-1.8-1.7z" fill="currentColor"/></svg>';
-  var FLOAT_MOON_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 3.2a8.6 8.6 0 108.1 11.9 7 7 0 01-8.1-11.9z" fill="currentColor"/><path d="M6.2 4.1l.6 1.5 1.5.6-1.5.6-.6 1.5-.6-1.5L4.1 6.2l1.5-.6z" fill="currentColor"/><circle cx="9.1" cy="2.6" r=".7" fill="currentColor"/></svg>';
-  var FLOAT_SUN_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></g></svg>';
-
-  function savedFloatTheme() {
-    try {
-      var t = win.localStorage.getItem(FLOAT_THEME_KEY);
-      return t === 'dark' || t === 'light' ? t : '';
-    } catch (e) { return ''; }
-  }
-
-  function floatThemeNow() {
-    var explicit = doc.documentElement.getAttribute('data-theme');
-    if (explicit === 'dark' || explicit === 'light') return explicit;
-    try {
-      if (win.matchMedia && win.matchMedia('(prefers-color-scheme: dark)').matches) return 'dark';
-    } catch (e) {}
-    return 'light';
-  }
-
-  function updateFloatThemeButton() {
-    var btn = doc.querySelector('[data-aitool-theme]');
-    if (!btn) return;
-    var dark = floatThemeNow() === 'dark';
-    btn.innerHTML = dark ? FLOAT_SUN_SVG : FLOAT_MOON_SVG;
-    btn.setAttribute('aria-label', dark ? '切换到浅色模式' : '切换到深色模式');
-    btn.setAttribute('aria-pressed', String(dark));
-    btn.title = dark ? '切换到浅色模式' : '切换到深色模式';
-  }
-
-  function applyFloatTheme(theme) {
-    if (theme === 'dark' || theme === 'light') doc.documentElement.setAttribute('data-theme', theme);
-    else doc.documentElement.removeAttribute('data-theme');
-    updateFloatThemeButton();
-  }
-
-  function updateFloatTop() {
-    var btn = doc.querySelector('[data-aitool-top]');
-    if (!btn) return;
-    var main = doc.querySelector('.stMain');
-    var y = main ? main.scrollTop : (win.pageYOffset || 0);
-    btn.hidden = y < 360;
-  }
-
-  function ensureFloatActions() {
-    if (doc.querySelector('[data-aitool-float]')) {
-      updateFloatThemeButton();
-      updateFloatTop();
-      return;
-    }
-    if (!doc.body) return;
-    var wrap = doc.createElement('div');
-    wrap.className = 'aitool-float-actions';
-    wrap.setAttribute('data-aitool-float', '');
-    wrap.innerHTML =
-      '<button class="aitool-float-btn" type="button" data-aitool-top aria-label="回到顶部" title="回到顶部" hidden>' + FLOAT_UP_SVG + '</button>' +
-      '<button class="aitool-float-btn" type="button" data-aitool-theme aria-label="切换到深色模式" title="切换深浅色">' + FLOAT_MOON_SVG + '</button>';
-    doc.body.appendChild(wrap);
-
-    wrap.querySelector('[data-aitool-top]').addEventListener('click', function () {
-      var main = doc.querySelector('.stMain');
-      if (main && main.scrollTo) main.scrollTo({ top: 0, behavior: 'smooth' });
-      else win.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    wrap.querySelector('[data-aitool-theme]').addEventListener('click', function () {
-      var next = floatThemeNow() === 'dark' ? 'light' : 'dark';
-      try { win.localStorage.setItem(FLOAT_THEME_KEY, next); } catch (e) {}
-      applyFloatTheme(next);
-    });
-    doc.addEventListener('scroll', updateFloatTop, true);
-    updateFloatThemeButton();
-    updateFloatTop();
-  }
-
   function applySearchState() {
     var groups = doc.querySelectorAll('.engine-group');
     if (!groups.length) return;
@@ -4552,7 +4637,6 @@ _UI_BRIDGE_JS = """
     ensureSidebarTrees();
     applySearchState();
     syncNativeSidebar();
-    ensureFloatActions();
     ensureStaticFallback();
     keepScopeLinksInline();
     applyTargetScroll();
@@ -4576,8 +4660,6 @@ _UI_BRIDGE_JS = """
     });
   } catch (e) {}
   syncNativeSidebar();
-  ensureFloatActions();
-  applyFloatTheme(savedFloatTheme());
   // #163: 桥接就绪信号。脚本在 components.html 里加载，主文档的胶囊在此之前
   // 还是普通链接；测试（和后续可选的前端逻辑）据此判断「就地筛选已接管」。
   try { doc.documentElement.setAttribute('data-aitool-bridge', 'ready'); } catch (e) {}
@@ -5060,6 +5142,13 @@ SECTION_TABS = ("AI工具", "Prompt", "Skill", "MCP", "OpenClaw", TEST_TOOLSET_T
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
+# #175: AI工具 侧栏底部「资源类型」快捷入口——三项资源各有独立页面，
+# 这里只做跳转入口（带计数），不在 AI工具 页铺全量数据。
+AI_HUB_SCOPES = (
+    ("Prompt", "Prompt 资源", "sparkle", "prompts"),
+    ("MCP", "MCP 服务", "plug", "mcps"),
+    ("OpenClaw", "OpenClaw 生态", "users", "openClaw"),
+)
 # #147: 热门工具只铺一行（6 个）当入口，不再给「查看更多」；最新收录整块下线。
 HOT_ROW_COUNT = 6
 
@@ -5495,7 +5584,9 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         # 注入右侧 caret + 可收起的子树，子项走 ?subcat=&sub= 复用板块筛选，
         # widget 顺序 / session_state / deep link 全部保持不变。
 
-    # #174: AI工具侧栏底部给出三类资源的快捷入口（跳到各自完整页面）。
+    # #175: AI工具 侧栏底部给出三类资源的快捷入口（跳到各自完整页面）。
+    # 纯 st.sidebar.markdown 渲染，桥接只在 keepScopeLinksInline 里摘 target，
+    # 不插入/移动任何节点。
     if tab == "AI工具":
         links = "".join(
             f"<a class='side-scope-link' href='?{urlencode({'tab': scope})}'>"
@@ -5561,17 +5652,6 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         for key, title, icon in SECTION_DEFS:
             pool = _section_items(data, tab, key)
             _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
-        # #174: AI 分类之后再铺三组资源；「全部」页一屏能扫到 Prompt/MCP/OpenClaw。
-        for scope, label, icon, data_key in AI_HUB_SCOPES:
-            _render_one_section(
-                f"scope:{scope}",
-                label,
-                icon,
-                list(data.get(data_key) or []),
-                link_failed,
-                local_icons,
-                name_overrides,
-            )
 
     # #145/#160: 有分类的列表栏目统一按分类拆成多个板块（参考站版式），
     # 每个板块自带子分类胶囊和「查看更多」，与 AI工具 基准的内容节奏一致。
@@ -6669,6 +6749,19 @@ def main() -> None:
     active_tab = st.radio(
         "栏目", tabs, key="active_tab", horizontal=True, label_visibility="collapsed"
     )
+
+    # #177: 地址栏的 ?tab= 之前只在首次加载读一次，之后切栏目就停在旧值——
+    # 用户在 AI工具 点侧栏入口跳到 Prompt，再用顶栏切回 AI工具，URL 还写着
+    # Prompt，刷新/分享就回到错的栏目。这里把 ?tab= 与当前栏目对齐（只有不一致
+    # 时才写，避免无谓的 rerun）。
+    try:
+        _qp = _get_query_params()
+        if _qp.get("tab") != active_tab:
+            _next = {k: v for k, v in _qp.items() if k not in ("tab", "subcat", "sub", "open")}
+            _next["tab"] = active_tab
+            st.query_params.from_dict(_next)
+    except Exception:
+        pass
 
     # Issue #93: switching tabs keeps the search keyword — users often want to
     # hunt the same term across columns. Only a fresh ?q= deep link seeds it.
