@@ -797,3 +797,55 @@ test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
   assert.notStrictEqual(before, after, '快捷分类改变结果计数');
   dom.window.close();
 });
+
+test('#163: 子项查询只重建当前板块，hero 与其他板块节点引用保持不变', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
+  homeBtn.click();
+
+  const hero = document.querySelector('.hero');
+  hero.setAttribute('data-probe', 'HERO');
+  const allSections = [...document.querySelectorAll('.tool-section--cat')];
+  allSections.forEach((s, i) => s.setAttribute('data-probe', 'SEC' + i));
+
+  const target = allSections.find((s) => s.querySelector('[data-chip-cat]:not(.active)'));
+  const key = target.getAttribute('data-section');
+  const chip = target.querySelector('[data-chip-cat]:not(.active)');
+  const label = chip.textContent.trim();
+  chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  // hero 与所有板块的探针都还在 —— 没有整页重建
+  assert.strictEqual(document.querySelector('.hero').getAttribute('data-probe'), 'HERO');
+  const after = [...document.querySelectorAll('.tool-section--cat')];
+  assert.strictEqual(after.length, allSections.length);
+  assert.deepStrictEqual(after.map((s) => s.getAttribute('data-probe')), allSections.map((s) => s.getAttribute('data-probe')));
+  // 目标板块内容确实变了
+  const t = after.find((s) => s.getAttribute('data-section') === key);
+  assert.strictEqual(t.querySelector('.section-chip.active').textContent.trim(), label);
+  assert.ok(Number.parseInt(t.querySelector('.section-count').textContent, 10) < 120);
+  dom.window.close();
+});
+
+test('#163: 侧栏子项点击只更新对应板块，且不触发 scrollIntoView', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
+  homeBtn.click();
+
+  let scrollCalls = 0;
+  window.Element.prototype.scrollIntoView = function () { scrollCalls++; };
+
+  const hero = document.querySelector('.hero');
+  hero.setAttribute('data-probe', 'HERO');
+  const sub = document.querySelector('[data-sub-cat][data-sub-label]:not(.active)');
+  assert.ok(sub, '存在可点的侧栏子项');
+  const cat = sub.getAttribute('data-sub-cat');
+  sub.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  assert.strictEqual(document.querySelector('.hero').getAttribute('data-probe'), 'HERO', 'hero 未被重建');
+  assert.strictEqual(scrollCalls, 0, '子项点击不触发任何 scrollIntoView');
+  const t = [...document.querySelectorAll('.tool-section--cat')].find((s) => s.getAttribute('data-section') === 'cat:' + cat);
+  assert.ok(t, '目标板块仍存在');
+  dom.window.close();
+});

@@ -1157,7 +1157,15 @@ def test_sidebar_subtree_and_search_affordances_are_dual_end():
     for token in (".st-search-submit", ".engine-btn.active::before",
                   ".scope-btn.active::after", ".side-subtree", ".side-caret"):
         assert token in app_py, f"Streamlit 样式缺少 {token}"
-    # 侧栏末尾追加独立「子分类」radio 的旧做法必须下线
+    # #163: 子项就地筛选——静态端只重建当前板块，Streamlit 端预渲染全量卡片 + 前端显隐
+    for token in ("function refreshSection(", "data-subtree=", "data-chip-cat"):
+        assert token in app_js, f"静态端子项局部刷新缺少 {token}"
+    for token in (
+        "function applySubFilter(", "function syncSubUrl(", "LOCAL_SUB_NAV",
+        "data-section-more-local", "data-sub-current",
+    ):
+        assert token in bridge, f"桥接脚本缺 #163 局部筛选令牌 {token}"
+    assert "_sub_labels_for" in app_py and "data-subs=" in app_py, "Streamlit 卡片需带子分类标记"
     assert "st.sidebar.radio(\n                \"子分类\"" not in app_py
 
 

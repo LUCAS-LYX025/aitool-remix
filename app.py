@@ -3666,6 +3666,79 @@ _UI_BRIDGE_JS = """
     }
     return null;
   }
+
+  // #163: 子项就地筛选——只改一个板块里卡片的 hidden 与胶囊/计数，不 rerun、
+  // 不导航、不滚动。卡片在服务端已全量渲染并带 data-subs / data-idx。
+  function applySubFilter(sec, label) {
+    if (!sec) return;
+    var cat = sec.getAttribute('data-cat') || '';
+    var expanded = sec.getAttribute('data-expanded') === '1';
+    var preview = parseInt(sec.getAttribute('data-preview') || '20', 10);
+    var cards = sec.querySelectorAll('.mini-card');
+    var shown = 0;
+    for (var i = 0; i < cards.length; i++) {
+      var card = cards[i];
+      var subs = card.getAttribute('data-subs') || '';
+      var match = !label || subs.indexOf('|' + label + '|') !== -1;
+      var visible = match && (expanded || shown < preview);
+      if (match) shown++;
+      card.hidden = !visible;
+    }
+    var count = sec.querySelector('.section-count');
+    if (count) count.textContent = shown + ' 个';
+    sec.setAttribute('data-sub-current', label || '');
+    // 胶囊选中态（原位改类，不替换节点）
+    var chips = sec.querySelectorAll('.section-chip');
+    for (var j = 0; j < chips.length; j++) {
+      var ch = chips[j];
+      var on = label ? ch.textContent === label : ch.textContent === '全部';
+      ch.classList.toggle('active', on);
+    }
+    // 侧栏子树选中态
+    var tree = findTree(cat);
+    if (tree) {
+      var subs2 = tree.querySelectorAll('.side-sub');
+      for (var k = 0; k < subs2.length; k++) {
+        var sb = subs2[k];
+        var wanted = label ? sb.textContent === label : sb.textContent.indexOf('常用') === 0;
+        sb.classList.toggle('active', wanted);
+      }
+    }
+    // 「查看更多」按筛选结果数量出现 / 消失
+    var bar = sec.querySelector('.section-bar');
+    if (bar) {
+      var old = bar.querySelector('.section-more');
+      if (shown > preview) {
+        if (!old) {
+          var more = doc.createElement('a');
+          more.className = 'section-more';
+          more.setAttribute('href', 'javascript:void(0)');
+          more.textContent = '查看更多 »';
+          more.setAttribute('data-section-more-local', cat);
+          bar.appendChild(more);
+        } else {
+          old.textContent = expanded ? '收起' : '查看更多 »';
+        }
+      } else if (old) old.remove();
+    }
+  }
+
+  // #163: 本地子项切换只改当前板块，绝不能让 applyTargetScroll 再把页面
+  // 滚到板块顶部（那正是用户说的「跳到顶部」）。置位后由 applyTargetScroll
+  // 读取并清掉，仅跳过这一次。
+  var LOCAL_SUB_NAV = false;
+
+  // 用 replaceState 同步深链，不触发导航 / rerun。
+  function syncSubUrl(cat, label) {
+    LOCAL_SUB_NAV = true;
+    try {
+      var p = new win.URLSearchParams(win.location.search || '');
+      if (cat && label) { p.set('subcat', cat); p.set('sub', label); }
+      else { p.delete('subcat'); p.delete('sub'); }
+      p.delete('open');
+      win.history.replaceState(null, '', '?' + p.toString());
+    } catch (e) {}
+  }
   // 每个主分类项：左图标（Streamlit 自带 ::before）+ 右侧可点 caret；
   // 点开在父项正下方铺一棵缩进子树，展开态写 localStorage，rerun 后恢复。
   function ensureSidebarTrees() {
@@ -3782,6 +3855,56 @@ _UI_BRIDGE_JS = """
       var map = loadSubtree();
       map[cat] = next;
       saveSubtree(map);
+      return;
+    }
+    // #163: 页面板块里的子分类胶囊——就地筛选当前板块，不 rerun / 不导航 / 不滚动。
+    var chip = target.closest('.section-chip');
+    if (chip) {
+      var sec = chip.closest('.tool-section--cat[data-cat]');
+      if (sec) {
+        event.preventDefault();
+        event.stopPropagation();
+        var label = (chip.textContent || '').trim();
+        if (label === '全部') label = '';
+        applySubFilter(sec, label);
+        syncSubUrl(sec.getAttribute('data-cat'), label);
+      }
+      return;
+    }
+    // #163: 侧栏子项（含「常用XX工具」）——就地筛选对应板块。
+    var sideSub = target.closest('.side-sub');
+    if (sideSub) {
+      event.preventDefault();
+      event.stopPropagation();
+      var cat2 = (sideSub.closest('[data-subtree]') || {}).getAttribute
+        ? sideSub.closest('[data-subtree]').getAttribute('data-subtree') : '';
+      var sec2 = doc.querySelector('[data-section="cat:' + cat2 + '"]');
+      if (sec2) {
+        var label2 = (sideSub.textContent || '').trim();
+        if (label2.indexOf('常用') === 0) label2 = '';
+        applySubFilter(sec2, label2);
+        syncSubUrl(cat2, label2);
+      }
+      return;
+    }
+    // #163: 板块「查看更多」就地展开，只显隐当前板块的超出卡片，不导航 / 不滚动。
+    var localMore = target.closest('[data-section-more-local], .section-more');
+    if (localMore) {
+      var secMore = localMore.closest('.tool-section--cat[data-cat]');
+      if (secMore) {
+        event.preventDefault();
+        event.stopPropagation();
+        var cat3 = secMore.getAttribute('data-cat');
+        var expanded3 = secMore.getAttribute('data-expanded') === '1';
+        secMore.setAttribute('data-expanded', expanded3 ? '0' : '1');
+        applySubFilter(secMore, secMore.getAttribute('data-sub-current') || '');
+        // 同步 open 参数但不触发滚动 / rerun
+        try {
+          var pm = new win.URLSearchParams(win.location.search || '');
+          if (!expanded3) pm.set('open', 'cat:' + cat3); else pm.delete('open');
+          win.history.replaceState(null, '', '?' + pm.toString());
+        } catch (e) {}
+      }
       return;
     }
     // #158: 圆形放大镜——站外目标带词新标签打开，站内目标聚焦输入框。
@@ -3921,6 +4044,7 @@ _UI_BRIDGE_JS = """
   // 只保留 query，所以定位信息放在 subcat 参数里：加载完成后滚到对应板块，
   // 而不是把用户甩回页面顶部。
   function applyTargetScroll() {
+    if (LOCAL_SUB_NAV) { LOCAL_SUB_NAV = false; return; }
     var cat = '';
     try {
       var params = new win.URLSearchParams(win.location.search || '');
@@ -4507,7 +4631,30 @@ CATEGORY_ICON_SLUGS = {
 
 # #145: 分类板块用紧凑卡片（参考站那种「小图标 + 名称 + 一行描述」的密排格子），
 # 所以单独一套标记，不复用宽卡片——宽卡片信息多但一屏放不下 6 列 × 20 个。
-def _mini_card_html(item: dict, link_failed: dict, local_icons: dict, name_overrides: dict) -> str:
+def _sub_labels_for(item: dict, subs: list[dict]) -> str:
+    """#163: 这张卡片匹配哪些子分类标签（用 | 分隔），供前端就地筛选。
+    与 _sub_items 用同一套关键词规则，保证前端显隐和服务端筛选结果一致。"""
+    hay = " ".join(
+        [str(item.get("name", "")), str(item.get("description", ""))]
+        + [str(t) for t in item.get("tags", [])]
+    ).lower()
+    labels = []
+    for rule in subs:
+        needles = [str(k).lower() for k in (rule.get("keywords") or []) if str(k).strip()]
+        if needles and any(n in hay for n in needles):
+            labels.append(str(rule.get("label", "")))
+    return "|" + "|".join(labels) + "|" if labels else ""
+
+
+def _mini_card_html(
+    item: dict,
+    link_failed: dict,
+    local_icons: dict,
+    name_overrides: dict,
+    sub_labels: str = "",
+    idx: int = 0,
+    hidden: bool = False,
+) -> str:
     item_name = escape(item.get("name", "未命名"))
     item_url = _safe_href(item.get("url", ""))
     forced_icon = specific_icon_override(item, local=local_icons, name_overrides=name_overrides)
@@ -4527,8 +4674,11 @@ def _mini_card_html(item: dict, link_failed: dict, local_icons: dict, name_overr
             "url": item.get("url", ""),
         }
     )
+    attrs = f" data-subs='{sub_labels}'" if sub_labels else ""
+    if hidden:
+        attrs += " hidden"
     return (
-        f"<div class='mini-card' data-url='{item_url}'>"
+        f"<div class='mini-card' data-url='{item_url}' data-idx='{int(idx)}'{attrs}>"
         f"<img class='mini-icon' src='{icon_primary}' data-fallback1='{icon_fallback_1}' data-fallback2='{icon_fallback_2}' "
         "alt='' loading='lazy' "
         "onerror=\"if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.visibility='hidden';}\"/>"
@@ -4737,8 +4887,22 @@ def _render_category_section(
                 effective_sub = active_sub
     key = f"cat:{cat}"
     expanded = open_key == key or bool(st.session_state.get(f"section_expanded_{key}", False))
-    visible = items if expanded else items[:SECTION_PREVIEW_COUNT]
-    cards = "".join(_mini_card_html(it, link_failed, local_icons, name_overrides) for it in visible)
+    # #163: 把整个 pool 的卡片都渲染出来（带子分类标记 + 初始 hidden），
+    # 前端据此就地筛选，不 rerun、不整页重建。服务端先按当前 active_sub /
+    # 展开态算好初始显隐，没有 JS 时也正确；JS 接管后切子项只改 hidden。
+    visible_ids = {id(it) for it in (items if expanded else items[:SECTION_PREVIEW_COUNT])}
+    cards = "".join(
+        _mini_card_html(
+            it,
+            link_failed,
+            local_icons,
+            name_overrides,
+            sub_labels=_sub_labels_for(it, subs),
+            idx=i,
+            hidden=id(it) not in visible_ids,
+        )
+        for i, it in enumerate(pool)
+    )
     chips = _section_chips_html(cat, subs, effective_sub, tab, selected, open_key if expanded else "")
 
     # #146 版式对齐参考站：第一行只有图标 + 分类名，第二行是「胶囊条 + 查看更多」。
@@ -4758,7 +4922,9 @@ def _render_category_section(
             f"{'收起' if expanded else '查看更多 »'}</a>"
         )
     st.markdown(
-        f"<section class='tool-section tool-section--cat' data-section='{key}' id='sec-{escape(cat)}'>"
+        f"<section class='tool-section tool-section--cat' data-section='{key}' id='sec-{escape(cat)}' "
+        f"data-cat='{escape(cat, quote=True)}' data-sub-current='{escape(effective_sub, quote=True)}' "
+        f"data-expanded='{'1' if expanded else '0'}' data-preview='{SECTION_PREVIEW_COUNT}'>"
         f"<div class='section-head'>"
         f"<span class='side-icon section-icon' data-icon='{escape(CATEGORY_ICON_SLUGS.get(cat, 'sparkle'))}' aria-hidden='true'></span>"
         f"<span class='section-title'>{escape(cat)}</span>"

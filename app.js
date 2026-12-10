@@ -749,8 +749,9 @@
       .join('')}</div>`;
   }
 
-  function categorySectionHtml(cat, pool, animate) {
-    if (!pool.length) return '';
+  // 一个板块的「子分类结果」——给 render() 建整页用，也给 refreshSection()
+  // 只重建这一个板块用，保证两条路径算出的卡片与计数完全一致。
+  function sectionResult(cat, pool) {
     const subs = (data.categorySubs && data.categorySubs[cat]) || [];
     const active = (state.subFilters || {})[cat] || '';
     let items = pool;
@@ -759,6 +760,12 @@
       const matched = rule ? subMatched(pool, rule.keywords) : [];
       if (matched.length) items = matched;
     }
+    return { subs, active, items };
+  }
+
+  function categorySectionHtml(cat, pool, animate) {
+    if (!pool.length) return '';
+    const { subs, active, items } = sectionResult(cat, pool);
     const key = 'cat:' + cat;
     const expanded = !!state.expandedSections[key];
     const visible = expanded ? items : items.slice(0, SECTION_PREVIEW_COUNT);
@@ -775,6 +782,61 @@
       <div class="section-bar">${chipsHtml(cat, subs)}<span class="section-bar-spacer"></span>${toggle}</div>
       <div class="mini-grid${animate ? '' : ' no-anim'}">${visible.map((it, i) => renderMiniCard(it, i, animate)).join('')}</div>
       </section>`;
+  }
+
+  // #163: 侧栏子项 / 页面子分类胶囊点击后只重建「这一个」板块：卡片网格、
+  // 计数、胶囊选中态、侧栏子项选中态就地更新。hero、搜索框、其他板块和
+  // 侧栏树全部原样保留，不触发整页 render()，也绝不滚动页面。
+  function refreshSection(cat) {
+    const section = app.querySelector('[data-section="cat:' + CSS.escape(cat) + '"]');
+    if (!section) return false;
+    const payload = getTabPayload(state.activeTab);
+    const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
+    const group = categoryGroups(filtered).find(([c]) => c === cat);
+    const pool = group ? group[1] : [];
+    const { subs, active, items } = sectionResult(cat, pool);
+    const key = 'cat:' + cat;
+    const expanded = !!state.expandedSections[key];
+    const visible = expanded ? items : items.slice(0, SECTION_PREVIEW_COUNT);
+
+    const grid = section.querySelector('.mini-grid');
+    if (grid) {
+      grid.innerHTML = visible.map((it, i) => renderMiniCard(it, i, false)).join('');
+      grid.classList.add('no-anim');
+    }
+    const count = section.querySelector('.section-count');
+    if (count) count.textContent = items.length + ' 个';
+
+    // 胶囊：原位改类，不替换节点（保住焦点与横向滚动位置）。
+    section.querySelectorAll('[data-chip-cat]').forEach((btn) => {
+      const val = btn.getAttribute('data-chip-label') || '';
+      const on = val ? active === val : !active;
+      btn.classList.toggle('active', on);
+      btn.setAttribute('aria-pressed', String(on));
+    });
+    // 侧栏子树：原位改类，不重建侧栏。
+    app.querySelectorAll('[data-subtree="' + CSS.escape(cat) + '"] [data-sub-cat]').forEach((btn) => {
+      const val = btn.getAttribute('data-sub-label') || '';
+      btn.classList.toggle('active', val === active);
+    });
+
+    // 「查看更多」按钮随新的结果数量出现 / 消失 / 改文案。
+    const bar = section.querySelector('.section-bar');
+    if (bar) {
+      const old = bar.querySelector('[data-section-more]');
+      if (items.length > SECTION_PREVIEW_COUNT) {
+        if (old) {
+          old.textContent = expanded ? '收起' : '查看更多 »';
+          old.setAttribute('data-expanded', expanded ? '1' : '0');
+        } else {
+          bar.insertAdjacentHTML(
+            'beforeend',
+            `<button class="section-more" type="button" data-section-more="${escapeHtml(key)}" data-expanded="${expanded ? '1' : '0'}">${expanded ? '收起' : '查看更多 »'}</button>`
+          );
+        }
+      } else if (old) old.remove();
+    }
+    return true;
   }
 
   function categorySectionsHtml(items, animate) {
@@ -1641,7 +1703,7 @@
     }
 
     // issue #141: 板块「查看更多 / 收起」就地切换。
-    // #145: 分类板块里的子分类胶囊——就地筛选，不跳页不刷新
+    // #145/#163: 分类板块里的子分类胶囊——只重建当前板块，不整页刷新、不滚动。
     const subItem = event.target.closest('[data-sub-cat]');
     if (subItem) {
       const cat = subItem.getAttribute('data-sub-cat') || '';
@@ -1650,9 +1712,7 @@
       if (state.subFilters[cat] === label) delete state.subFilters[cat];
       else state.subFilters[cat] = label;
       closeFilterDrawer();
-      renderWithFocusRestore();
-      const target = document.getElementById('sec-' + cat);
-      if (target) target.scrollIntoView({ block: 'start', behavior: 'smooth' });
+      if (!refreshSection(cat)) renderWithFocusRestore();
       return;
     }
 
@@ -1664,6 +1724,7 @@
       return;
     }
 
+    // #163: 页面板块里的子分类胶囊——只重建当前板块，保留焦点与滚动位置。
     const chip = event.target.closest('[data-chip-cat]');
     if (chip) {
       const cat = chip.getAttribute('data-chip-cat') || '';
@@ -1671,15 +1732,17 @@
       if (!state.subFilters) state.subFilters = {};
       if (!label || state.subFilters[cat] === label) delete state.subFilters[cat];
       else state.subFilters[cat] = label;
-      renderWithFocusRestore();
+      if (!refreshSection(cat)) renderWithFocusRestore();
       return;
     }
 
+    // #163: 「查看更多 / 收起」同样只重建当前板块，不整页刷新、不滚动。
     const sectionMore = event.target.closest('[data-section-more]');
     if (sectionMore) {
       const key = sectionMore.getAttribute('data-section-more');
       state.expandedSections[key] = sectionMore.getAttribute('data-expanded') !== '1';
-      renderWithFocusRestore();
+      const cat = key.indexOf('cat:') === 0 ? key.slice(4) : '';
+      if (!cat || !refreshSection(cat)) renderWithFocusRestore();
       return;
     }
 
