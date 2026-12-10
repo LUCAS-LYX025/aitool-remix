@@ -5,6 +5,13 @@
   if (!app) return;
 
   const CATEGORY_TABS = ['AI工具', '软件测试', 'OpenClaw', '方案中心'];
+  // #169: 站点门面是 AI工具。tab 列表里排第一的是实时快报（静态端没有服务端
+  // 抓取），所以它不能当默认落地页；配置缺失时才退回列表首项。
+  const DEFAULT_TAB = 'AI工具';
+  function defaultTab() {
+    const tabs = data.tabs || [];
+    return tabs.indexOf(DEFAULT_TAB) !== -1 ? DEFAULT_TAB : tabs[0] || DEFAULT_TAB;
+  }
   const WORKSPACE_KEY = 'aitool-remix-workspace-v1';
   // Issue #86: 768 cards in one shot meant ~11.7k DOM nodes and a 57k px page.
   // Issue #141: reference-site layout shows one row (6 cards) per board, with
@@ -113,7 +120,7 @@
   }
 
   const state = {
-    activeTab: (data.tabs && data.tabs[0]) || 'AI工具',
+    activeTab: defaultTab(),
     sidebarCollapsed: loadSidebarCollapsed(),
     searchGroup: loadSearchGroup(),
     searchEngine: loadSearchEngine(),
@@ -125,6 +132,10 @@
     expandedSections: {},
     // #145: 每个分类板块当前选中的子分类（空 = 全部）
     subFilters: {},
+    // #168/#170: 对比模块用「选项切换」——测试工具 / 学习资源两个选项一次
+    // 只显示一种；选中项按 kind 记住，切回时还在，最多 3 个。
+    compareKind: 'tool',
+    compareSelection: { tool: [], learning: [] },
     workbenchView: '场景配方',
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
@@ -859,9 +870,10 @@
     return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('');
   }
 
-  // #160: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
-  // 基准的内容节奏一致；软件测试/方案中心是独立面板，不走 resultsHtml。
-  const SECTION_TABS = ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw'];
+  // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
+  // 基准的内容节奏一致；软件测试的「全部」也要按左侧 10 个分类完整分组铺开，
+  // 只有方案中心是独立面板，不走 resultsHtml。
+  const SECTION_TABS = ['AI工具', 'Prompt', 'Skill', 'MCP', 'OpenClaw', '软件测试'];
 
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
@@ -1317,6 +1329,160 @@
     `;
   }
 
+  // #170: 资源对比从「两个折叠面板各填一次下拉」改成一组选项切换：测试工具 /
+  // 学习资源一次只显示一种，条目用可点 chip 勾选（最多 3 个）。Streamlit 端
+  // 同步用 st.pills 实现，两端结构 / 维度 / 选中上限一致。
+  const COMPARE_SUBJECTS = { tool: '测试工具', learning: '学习资源' };
+  const COMPARE_METRICS = {
+    tool: ['价格', '开源', 'API', '中文支持', '适用场景', '官网'],
+    learning: ['类型', '免费程度', '中文支持', '内容形式', '官网']
+  };
+
+  function comparePools(payload, filtered) {
+    if (state.activeTab !== '软件测试') return [{ kind: 'tool', subject: '资源', items: filtered }];
+    const toolCats = data.testCategories || [];
+    const siteCats = data.learningSitesCategories || [];
+    return [
+      { kind: 'tool', subject: COMPARE_SUBJECTS.tool, items: filtered.filter((it) => toolCats.indexOf(it.category) !== -1) },
+      { kind: 'learning', subject: COMPARE_SUBJECTS.learning, items: filtered.filter((it) => siteCats.indexOf(it.category) !== -1) }
+    ].filter((p) => p.items.length);
+  }
+
+  function compareLabel(item, suffix) {
+    const name = String(item.name || '未命名').trim() || '未命名';
+    const domain = getDomain(item.url || '') || '未知域名';
+    return name + ' · ' + domain + (suffix ? ' (' + suffix + ')' : '');
+  }
+
+  function compareContext() {
+    const payload = getTabPayload(state.activeTab);
+    const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
+    const pools = comparePools(payload, filtered);
+    const pool = pools.find((p) => p.kind === state.compareKind) || pools[0] || { kind: 'tool', subject: '资源', items: [] };
+    const seen = new Set();
+    const options = pool.items.map((item, i) => {
+      const base = compareLabel(item, 0);
+      const label = seen.has(base) ? compareLabel(item, i + 1) : base;
+      seen.add(label);
+      return { label: label, item: item };
+    });
+    const chosen = (state.compareSelection[pool.kind] || []).filter((l) => seen.has(l)).slice(0, 3);
+    state.compareSelection[pool.kind] = chosen;
+    return { pools: pools, pool: pool, options: options, chosen: chosen };
+  }
+
+  function comparePrice(item) {
+    const compare = item.compare || {};
+    const raw = String(compare.price || '').trim();
+    if (raw) return raw;
+    const tags = (item.tags || []).map((t) => String(t).trim().toLowerCase()).filter(Boolean);
+    const tagBlob = tags.join(' ');
+    const outer = ['priceModel', 'pricing', 'price', 'billing'].map((key) => String(item[key] || '').trim()).find(Boolean);
+    if (outer) return outer;
+    if (/免费|free|trial|试用/.test(tagBlob)) return /试用|trial/.test(tagBlob) ? '免费试用' : '免费';
+    if (/开源|open source|opensource/.test(tagBlob)) return '免费/开源';
+    if (/付费|收费|订阅|pro/.test(tagBlob)) return '付费';
+    const blob = itemSearchText(item).toLowerCase();
+    if (/免费试用|free trial/.test(blob)) return '免费试用';
+    if (/开源|免费|free|opensource|open source/.test(blob)) return '免费/开源';
+    if (/付费|收费|订阅|pro|subscription/.test(blob)) return '付费';
+    return '待补充';
+  }
+
+  function compareFlag(item, key, positive, negative) {
+    const compare = item.compare || {};
+    if (Object.prototype.hasOwnProperty.call(compare, key)) {
+      const raw = compare[key];
+      if (typeof raw === 'boolean') return raw ? '是' : '否';
+      const text = String(raw || '').trim();
+      if (text) return text;
+    }
+    const tags = (item.tags || []).map((t) => String(t).trim().toLowerCase()).join(' ');
+    if (positive.some((k) => tags.indexOf(k) !== -1)) return '是';
+    if (negative.some((k) => tags.indexOf(k) !== -1)) return '否';
+    const blob = (itemSearchText(item) + ' ' + JSON.stringify(compare)).toLowerCase();
+    if (positive.some((k) => blob.indexOf(k) !== -1)) return '是';
+    if (negative.some((k) => blob.indexOf(k) !== -1)) return '否';
+    return '待补充';
+  }
+
+  function compareValue(item, metric) {
+    const compare = item.compare || {};
+    if (metric === '类型') return String(item.category || '待补充');
+    if (metric === '价格' || metric === '免费程度') return comparePrice(item);
+    if (metric === '开源') return compareFlag(item, 'openSource', ['开源', 'open source', 'opensource', 'github', 'apache', 'mit'], ['闭源', 'closed source', 'proprietary', '商业版']);
+    if (metric === 'API') return compareFlag(item, 'api', ['api', 'sdk', '开发者', 'developer', '接口', 'rest'], ['无api', 'no api']);
+    if (metric === '中文支持') return compareFlag(item, 'chinese', ['中文', '国产', '国内', 'china', 'zh'], ['english only', '仅英文', '英文', 'english']);
+    if (metric === '内容形式') {
+      const blob = (String(item.description || '') + ' ' + (item.tags || []).join(' ')).toLowerCase();
+      if (/视频|课程|教程|讲座/.test(blob)) return '视频 / 课程';
+      if (/文档|手册|规范|文档库/.test(blob)) return '文档';
+      if (/社区|论坛|问答|讨论/.test(blob)) return '社区 / 问答';
+      return '图文';
+    }
+    if (metric === '适用场景') {
+      const scenarios = compare.scenarios;
+      if (Array.isArray(scenarios) && scenarios.length) return scenarios.slice(0, 3).join(' / ');
+      return scenarios ? String(scenarios) : '待补充';
+    }
+    if (metric === '官网') return getDomain(item.url || '') || '待补充';
+    return '待补充';
+  }
+
+  function compareUnknown(value) {
+    const text = String(value || '').trim();
+    return !text || ['待补充', '未知', 'N/A', '-'].indexOf(text) !== -1;
+  }
+
+  function compareTableHtml(ctx) {
+    const chosen = ctx.chosen.map((label) => ctx.options.find((o) => o.label === label)).filter(Boolean);
+    if (chosen.length < 2) return `<p class="compare-hint">再选 1 个${escapeHtml(ctx.pool.subject)}即可查看横向对比。</p>`;
+    const strict = ctx.pool.kind === 'learning' ? ['免费程度', '中文支持'] : ['价格', '开源', 'API', '中文支持'];
+    const rows = (COMPARE_METRICS[ctx.pool.kind] || COMPARE_METRICS.tool)
+      .map((metric) => {
+        const values = chosen.map((c) => compareValue(c.item, metric));
+        if (strict.indexOf(metric) !== -1 && values.every(compareUnknown)) return '';
+        return `<tr><th>${escapeHtml(metric)}</th>${values.map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`;
+      })
+      .filter(Boolean)
+      .join('');
+    return `<div class="compare-table-wrap"><table class="compare-table">
+      <thead><tr><th>对比维度</th>${chosen.map((c) => `<th>${escapeHtml(c.label.split(' · ')[0])}</th>`).join('')}</tr></thead>
+      <tbody>${rows}</tbody></table></div>`;
+  }
+
+  function renderComparePanel() {
+    const ctx = compareContext();
+    if (!ctx.options.length) return '';
+    const switcher = ctx.pools.length > 1
+      ? `<div class="compare-switch" role="group" aria-label="对比对象">${ctx.pools.map((p) => `<button type="button" class="compare-option${p.kind === ctx.pool.kind ? ' active' : ''}" data-compare-kind="${escapeHtml(p.kind)}" aria-pressed="${p.kind === ctx.pool.kind}">${escapeHtml(p.subject)}对比</button>`).join('')}</div>`
+      : '';
+    return `<section class="compare-panel" data-compare-panel>
+      <div class="compare-head"><h2>资源对比</h2>${switcher}</div>
+      <p class="compare-hint">点选 2-3 个${escapeHtml(ctx.pool.subject)}（最多 3 个），按维度横向对比；再点一次取消。</p>
+      <div class="compare-options" role="group" aria-label="选择待对比${escapeHtml(ctx.pool.subject)}">${ctx.options.map((o, i) => {
+        const on = ctx.chosen.indexOf(o.label) !== -1;
+        return `<button type="button" class="compare-chip${on ? ' active' : ''}" data-compare-option="${i}" aria-pressed="${on}" title="${escapeHtml(o.label)}">${escapeHtml(o.label.split(' · ')[0])}</button>`;
+      }).join('')}</div>
+      <div class="compare-actions"><span data-compare-count>已选 ${ctx.chosen.length}/3</span><button type="button" class="panel-btn subtle" data-compare-clear>清空选择</button></div>
+      <div data-compare-result>${compareTableHtml(ctx)}</div>
+    </section>`;
+  }
+
+  function refreshCompare() {
+    const host = app.querySelector('[data-compare-panel]');
+    if (!host) return false;
+    const html = renderComparePanel();
+    if (!html) {
+      host.remove();
+      return false;
+    }
+    const holder = document.createElement('div');
+    holder.innerHTML = html;
+    host.innerHTML = holder.firstElementChild.innerHTML;
+    return true;
+  }
+
   function renderWorkspacePanel() {
     state.workspaceSearch = state.workspaceSearch || '';
     const key = state.workspaceSearch.trim().toLowerCase();
@@ -1432,9 +1598,10 @@
         ? renderDecisionPanel()
         : state.activeTab === '我的工作台'
         ? renderWorkspacePanel()
-        : state.activeTab === '软件测试'
-        ? renderToolsetPanel()
         : null;
+    // #168: 软件测试不再是「只显示介绍卡」的 special 面板：介绍卡 + 对比 +
+    // 按左侧目录分组的全部条目，都要出现在同一个结果区里。
+    const isToolset = state.activeTab === '软件测试';
     const isAnnouncement = state.activeTab === '关于我们';
     const payload = getTabPayload(state.activeTab);
     const searched = filterByKeyword(payload.items, state.search);
@@ -1480,10 +1647,12 @@
             ? special
             : isAnnouncement
             ? renderAnnouncementPanel()
-            :               `<section class="main-panel">
+            :               `${isToolset ? renderToolsetPanel() : ''}
+              <section class="main-panel">
                 <div class="toolboard" data-results-anchor>
                   ${showMainSearch ? curatedSectionsHtml() : ''}
                   ${showMainSearch ? '' : renderFilters(payload, countMap)}
+                  ${isToolset ? renderComparePanel() : ''}
                   <div class="meta-row" data-meta aria-live="polite">${renderMeta(results.count, results.total)}</div>
                   <div data-results>${results.html}</div>
                 </div>
@@ -1528,6 +1697,9 @@
       btn.classList.toggle('active', on);
       btn.setAttribute('aria-pressed', String(on));
     });
+
+    // #170: 搜索 / 分类变化后对比的可选项也要跟着变，但选中状态按 kind 保留。
+    if (state.activeTab === '软件测试') refreshCompare();
 
     const clearBtn = app.querySelector('[data-clear]');
     if (clearBtn) clearBtn.hidden = !state.search;
@@ -1734,6 +1906,35 @@
       if (!refreshSection(cat)) renderWithFocusRestore();
       // #167: 侧栏子项在视口外时把对应板块滚进来；就地筛选不变。
       scrollToCategory(cat);
+      return;
+    }
+
+    // #170: 对比选项切换 / chip 勾选——只重建对比面板，不整页刷新、不滚动。
+    const compareKind = event.target.closest('[data-compare-kind]');
+    if (compareKind) {
+      state.compareKind = compareKind.getAttribute('data-compare-kind') || 'tool';
+      refreshCompare();
+      return;
+    }
+    const compareOption = event.target.closest('[data-compare-option]');
+    if (compareOption) {
+      const ctx = compareContext();
+      const index = Number(compareOption.getAttribute('data-compare-option'));
+      const option = ctx.options[index];
+      if (option) {
+        const picked = ctx.chosen.slice();
+        const at = picked.indexOf(option.label);
+        if (at !== -1) picked.splice(at, 1);
+        else if (picked.length < 3) picked.push(option.label);
+        state.compareSelection[ctx.pool.kind] = picked;
+      }
+      refreshCompare();
+      return;
+    }
+    const compareClear = event.target.closest('[data-compare-clear]');
+    if (compareClear) {
+      state.compareSelection[state.compareKind] = [];
+      refreshCompare();
       return;
     }
 
