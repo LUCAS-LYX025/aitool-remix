@@ -1187,3 +1187,47 @@ def test_documented_entry_total_matches_data():
     promo = re.search(r'class="promo-b">(\d+)\s*个资源', app_js)
     assert not promo, "app.js promo 不得硬编码资源总数，应使用 siteTotal()"
     assert 'class="promo-b">${siteTotal()}' in app_js, "app.js promo 应使用 siteTotal() 动态渲染"
+
+
+def test_documented_icon_count_matches_data():
+    """#146: README 图标数（badge/正文/目录树）必须与 icons/ 实际图片文件数一致。"""
+    import re
+
+    # 口径与 img badge / 目录树一致：png + svg + ico（webp 是展示用徽标，不计入）
+    icon_exts = (".png", ".svg", ".ico")
+    actual = sum(
+        1 for p in (ROOT / "icons").iterdir()
+        if p.is_file() and p.name.lower().endswith(icon_exts)
+    )
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    badge = re.search(r"local%20icons-(\d+)-blue", readme)
+    assert badge, "README 应有 local icons badge"
+    assert int(badge.group(1)) == actual, "README badge 图标数与实际不符"
+    body = re.search(r"现有 (\d+) 个图标文件", readme)
+    assert body and int(body.group(1)) == actual, "README 正文图标数与实际不符"
+    tree = re.search(r"├── icons/\s+# (\d+) 个本地图标", readme)
+    assert tree and int(tree.group(1)) == actual, "README 目录树图标数与实际不符"
+
+
+def test_documented_app_py_lines_match():
+    """#146: README 记录的 app.py 行数应与实际一致（防止重构后文档漂移）。"""
+    import re
+
+    actual = len((ROOT / "app.py").read_text(encoding="utf-8").splitlines())
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    m = re.search(r"`app\.py`（(\d+) 行）", readme)
+    assert m, "README 应记录 app.py 行数"
+    assert int(m.group(1)) == actual, f"README app.py 行数 {m.group(1)} 与实际 {actual} 不符"
+
+
+def test_screenshot_manifest_matches_current_contract():
+    """#145: 素材 manifest 记录的 DOM 契约（tabs + 总数）必须与当前 data.json 一致。"""
+    import json as _json
+
+    manifest_path = ROOT / "docs" / "screenshots" / ".manifest.json"
+    assert manifest_path.is_file(), "缺少 docs/screenshots/.manifest.json（素材契约记录）"
+    manifest = _json.loads(manifest_path.read_text(encoding="utf-8"))
+    payload = _json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    keys = ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
+    assert manifest.get("tabs") == payload.get("tabs"), "素材录制时的栏目契约已变化，需重录"
+    assert manifest.get("total") == sum(len(payload.get(k) or []) for k in keys), "素材录制时的条目总数已变化，需重录"

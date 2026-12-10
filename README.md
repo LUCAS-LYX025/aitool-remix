@@ -61,7 +61,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.2.0
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![entries](https://img.shields.io/badge/entries-951-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-879-blue)](#图标)
+[![icons](https://img.shields.io/badge/local%20icons-892-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -240,9 +240,9 @@ flowchart LR
 | --- | --- |
 | ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
 
-| 学习网站 | 关于我们 |
+| 软件测试（含学习资源） | 关于我们 |
 | --- | --- |
-| ![学习网站](docs/screenshots/07_learning_sites.jpg) | ![关于我们](docs/screenshots/08_announcement.jpg) |
+| ![软件测试（Streamlit）](docs/screenshots/07_learning_sites.jpg) | ![关于我们](docs/screenshots/08_announcement.jpg) |
 
 </details>
 
@@ -252,9 +252,9 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（4184 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（5930 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 13 个 | 12 个（少「前线快报」，它依赖实时新闻抓取；含场景配方 / 选型决策器 / 我的工作台） |
+| 栏目 | 9 个 tab（含前线快报；方案中心内含三视图） | 8 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
 | Skill 热点 | ✅ 定时拉 GitHub Star | ❌ |
@@ -334,7 +334,7 @@ flowchart LR
 
 ![场景配方操作演示：搜索、展开配方、查看 Prompt、收藏到工作台](docs/screenshots/tutorial-recipe.gif)
 
-1. 切到「场景配方」栏目，12 套方案按场景列好
+1. 点「方案中心」tab → 左侧栏切到「场景配方」视图，12 套方案按场景列好
 2. 搜索框输入「接口自动化」，从 12 套缩到 1 套
 3. 点开「接口自动化测试」折叠面板，角色、痛点、工具链全展开
 4. 往下看「执行步骤」和「可直接复制的 Prompt」
@@ -352,7 +352,7 @@ flowchart LR
 
 ![选型决策器操作演示：填场景、勾硬约束、调权重、看推荐](docs/screenshots/tutorial-decision.gif)
 
-1. 切到「选型决策器」栏目，候选范围默认「全部」，可缩到单个栏目
+1. 点「方案中心」tab → 左侧栏切到「选型决策器」视图，候选范围默认「全部」，可缩到单个栏目
 2. 在「我要解决的问题」填场景，比如「接口自动化测试」——这一项参与「场景匹配」打分
 3. 勾硬约束：必须开源 + 必须中文友好 + 只看免费 / 试用，不满足的候选直接被过滤，不进候选池
 4. 拖六个权重滑块（0 = 不考虑，5 = 最重要），分数当场重算，不用点确定
@@ -388,7 +388,7 @@ flowchart LR
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 879 个图标文件、175 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 892 个图标文件、175 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -661,7 +661,7 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 879 个本地图标
+├── icons/                      # 892 个本地图标
 │   ├── name_overrides.json     # 名称 → 图标文件名映射（175 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
