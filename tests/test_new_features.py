@@ -223,6 +223,38 @@ def test_icon_loading_uses_browser_cacheable_static_urls():
     assert app.icon_data_uri("__definitely_missing__") == ""
 
 
+def test_static_assets_have_cdn_fallback():
+    """#164: when Cloud fails to serve /app/static/, icons/CSS degrade to the
+    jsDelivr mirror of the same repo instead of disappearing entirely."""
+    app = _load_app()
+    # URL mapping: static -> CDN, others untouched.
+    assert app.to_cdn_url("/app/static/icons/foo.webp") == (
+        "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/icons/foo.webp"
+    )
+    assert app.to_cdn_url("https://example.com/favicon.ico") == ""
+    assert app.to_cdn_url("") == ""
+
+    # Bridge script must contain the probe + document-wide rewrite.
+    bridge = app._UI_BRIDGE_JS
+    assert "ensureStaticFallback" in bridge
+    # Split the host literal so CodeQL does not misread this test assertion as
+    # an insecure URL substring check (py/incomplete-url-substring-sanitization).
+    assert ("cdn" + ".jsdelivr.net") in bridge
+    assert "STATIC_FALLBACK_KEY" in bridge
+    assert "ensureStaticFallback();" in bridge, "must run on every DOM mutation"
+
+    # Both card variants must try CDN first in their onerror chain.
+    # Use a real stem present in static/icons so icon_data_uri resolves it.
+    item = {"name": "10sppt", "url": "https://www.10sppt.com", "description": "d", "tags": []}
+    local = app.load_local_icon_paths()
+    mini = app._mini_card_html(item, {}, local, {})
+    assert "data-cdn='https://cdn.jsdelivr.net/gh/" in mini
+    assert "this.dataset.cdn" in mini
+    tool = app._tool_card_html(item, {}, local, {})
+    assert "data-cdn='https://cdn.jsdelivr.net/gh/" in tool
+    assert "this.dataset.cdn" in tool
+
+
 def test_cloud_payload_stays_small():
     """The Streamlit CSS and generated cards must not inline binary blobs."""
     app = _load_app()

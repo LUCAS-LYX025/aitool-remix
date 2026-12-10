@@ -233,3 +233,17 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **为什么不用前端纯 CSS 显隐代替重新生成**：实测多个子分类匹配数超过预览阈值 20（音频处理 48、文档处理 32、智能体平台 28），必须从完整数据里取前 N，不能只在已渲染的 20 张里过滤；所以静态端用数据重算、Streamlit 端预渲染全量，两条路都保证结果完整。
 
 **取舍**：Streamlit 端首屏一次性多渲染了超出预览数的卡片（带 hidden），首次 HTML 略增，换来后续所有子项切换零 rerun——对云端交互体验是净收益（延续 #150 的「传输一次、多次复用」思路）。深链（带 subcat/sub 直接打开）仍由服务端按 URL 算初始显隐，无 JS 时也正确。
+
+## 29. 静态资源 CDN 兜底：Cloud 静态服务失效不丢图标（#164）
+
+**问题**：线上 Streamlit Cloud 出现「所有图标都没了」。根因是 #150 的性能优化把图标、logo、侧栏 CSS 全部从 base64 内联改成 `/app/static/` 静态 URL，且**没有任何失败兜底**。一旦 Cloud 端的 `enableStaticServing` 未生效或静态目录未被服务：卡片 `icon_data_uri()` 返回空串 → `<img src=''>` 既不显示也不触发 `onerror`，连原有的 favicon 三级兜底都用不上；CSS 的 `@import url('/app/static/sidebar-icons.css')` 直接加载失败，侧栏线性图标全丢——于是整站图标归零。
+
+**方案**：静态优先 + 运行时探测降级，正常路径零额外字节。
+- 引入 `CDN_BASE`，指向同一 GitHub 仓库静态目录的 jsDelivr 镜像（`@main/static/`），实测图标/CSS 均 200 且 MIME 正确。
+- 桥接脚本加载一张已知静态图标做探针：`onload` 且 `naturalWidth>0` 视为静态服务正常，什么都不做；`onerror` 或 3.5s 超时则进入降级态，把整个文档内的 `/app/static/` 引用（`<style>` 文本、`img[src]`、`link[href]`）整体替换为 CDN 前缀。
+- 两类卡片图标的 `onerror` 链在最前面插入 `data-cdn` 尝试，即使探针尚未完成，单张图片也能自救；其后才走原来的外部 favicon 兜底。
+- 降级态写入 `sessionStorage`，Streamlit 每次 rerun 重建 markdown 节点后由 MutationObserver 幂等重替换（已含 CDN 前缀的不再命中 `/app/static/`，可安全重复执行）。
+
+**为什么不用内联 base64 兜底**：#150 之前全量内联让每次 rerun 膨胀约 4.5MB，正是云端性能差的根因；CDN 镜像把兜底成本转移到浏览器缓存，HTML 载荷不增加。为什么不用 GitHub raw：本机实测 raw 域名连接失败，jsDelivr 可用。
+
+**取舍**：降级态下首屏图标从 CDN 拉取（依赖外网可达 jsDelivr），仅在 Cloud 静态服务失效这一异常分支发生；正常本地与正常 Cloud 仍走轻量静态 URL，性能不变。代价是引入一个外部 CDN 依赖，但它是纯兜底，不影响主路径。
