@@ -741,3 +741,21 @@ test('关于我们: 四段式介绍在静态端可切换且与 Streamlit 同构'
   assert.strictEqual(document.querySelectorAll('.ann-list .ann-label').length, 4);
   dom.window.close();
 });
+
+test('#140: hero 与 promo 的资源总数必须一致且等于真实条数', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const heroText = document.querySelector('.hero-total').textContent;
+  const promoText = document.querySelector('.promo-b').textContent;
+  const heroNum = Number((heroText.match(/共收录\s*(\d+)/) || [])[1]);
+  const promoNum = Number((promoText.match(/(\d+)\s*个资源/) || [])[1]);
+  assert.ok(heroNum > 0, 'hero 应含资源总数');
+  assert.strictEqual(promoNum, heroNum, 'promo 文案的数值必须与 hero 动态总数一致（禁止硬编码）');
+
+  // 数值必须等于 data.js 里七个栏目的真实条数之和
+  const d = window.APP_DATA;
+  const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
+  const real = keys.reduce((sum, k) => sum + ((d[k] || []).length || 0), 0);
+  assert.strictEqual(heroNum, real, 'hero 总数必须等于 data.js 真实条数');
+  dom.window.close();
+});

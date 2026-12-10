@@ -52,3 +52,37 @@ jobs:
 
       - name: Run frontend tests
         run: cd tests && node --test static_frontend.test.js
+
+  # E2E browser regression gate (issue #141): the suite was formerly outside
+  # the repo with a hardcoded APP_ROOT, so the v1.2.0 UI rewrite broke all 17
+  # cases without anyone noticing. It now lives in e2e/ and blocks merges.
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22.22.3'
+
+      - name: Install E2E deps
+        working-directory: e2e
+        run: npm ci
+
+      - name: Install Chromium
+        working-directory: e2e
+        run: npx e2e-web install chromium
+
+      - name: Environment doctor
+        working-directory: e2e
+        run: npx e2e doctor
+
+      - name: Run E2E regression suite
+        working-directory: e2e
+        run: npx e2e run

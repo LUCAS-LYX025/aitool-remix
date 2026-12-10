@@ -1,0 +1,14 @@
+{
+  "name": "aitool-remix-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "E2E regression suite for the static frontend (e2e framework + Chromium)",
+  "scripts": {
+    "test": "e2e run",
+    "doctor": "e2e doctor"
+  },
+  "devDependencies": {
+    "@e2e-dev/web": "^0.17.1",
+    "e2e": "^0.26.0"
+  }
+}
