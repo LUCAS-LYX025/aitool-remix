@@ -266,7 +266,7 @@ def test_cloud_payload_stays_small():
         "否则缓存里的旧副本会让新分类掉图标"
     )
     assert app._embedded_asset("logo-remix.svg") == "/app/static/logo-remix.svg"
-    assert len(header_css) < 86_000, len(header_css)  # #176 深色盲区补齐后 +40KB 上限
+    assert len(header_css) < 88_000, len(header_css)  # #176 深色盲区 +40KB；#183 侧栏头收敛 +0.4KB
 
     static_icons = ROOT / "static" / "icons"
     assert len(list(static_icons.glob("*.webp"))) > 500, "raster thumbnails missing"

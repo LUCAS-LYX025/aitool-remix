@@ -3130,6 +3130,15 @@ _HEADER_CSS = r"""
             display: none;
         }
 
+        /* #183: 侧栏顶部那一块是 Streamlit 自带的「« 收起」区（60px 高 + 16px 间距），
+           顶栏已经有汉堡按钮管收起/展开（窄屏还是抽屉入口），这里重复且占着大片空白，
+           直接整块不渲染，分类列表整体上移 76px。
+           用 html.has-sidebar-toggle 兜底：万一桥接脚本没跑起来，原生按钮仍在，
+           不至于让人没有收起入口。 */
+        html.has-sidebar-toggle [data-testid="stSidebarHeader"] {
+            display: none !important;
+        }
+
         .sidebar-toggle {
             display: inline-grid;
             place-items: center;
@@ -3405,6 +3414,17 @@ _HEADER_CSS = r"""
             }
             html.sidebar-drawer-open [data-testid="stSidebar"] {
                 transform: translateX(0) !important;
+            }
+            /* 抽屉从左上角盖过来时，汉堡要压在它上面——否则抽屉一开就没有关闭入口了
+               （侧栏自带的「«」已经随 header 一起去掉）。抽屉左上角是品牌 logo，
+               所以按钮挪到抽屉右上，避免两条紫杠压在 logo 上。 */
+            html.sidebar-drawer-open .sidebar-toggle {
+                left: 216px !important;
+                z-index: 1000004 !important;
+            }
+            /* 窄屏只留汉堡这一个入口：原生 » 收起，两个按钮会叠在导航上。 */
+            html.has-sidebar-toggle header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] {
+                display: none !important;
             }
             .aitool-sidebar-backdrop {
                 position: fixed;
@@ -4366,13 +4386,17 @@ _UI_BRIDGE_JS = """
   // 定位对齐顶栏左缘，只读 bar 的位置，不写进 React 子树。
   function placeToggle(btn, bar) {
     var r = bar.getBoundingClientRect();
-    btn.style.left = Math.max(8, Math.round(r.left)) + 'px';
+    // 窄屏顶栏被品牌 logo 挤到右边，跟着 bar 走会把汉堡压到导航文字上——固定左上角。
+    btn.style.left = isNarrow() ? '8px' : Math.max(8, Math.round(r.left)) + 'px';
     btn.style.top = Math.round(r.top + (r.height - 56) / 2) + 'px';
   }
 
   function ensureToggle() {
     var bar = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
     if (!bar || !bar.isConnected) return;
+    // #183: 只有确认汉堡真的挂上了，才允许 CSS 把原生「« 收起」那块 header 去掉，
+    // 否则保留原入口，别把人锁死在展开状态。
+    doc.documentElement.classList.add('has-sidebar-toggle');
     var btn = doc.querySelector('[data-sidebar-toggle]');
     if (!btn) {
       btn = doc.createElement('button');

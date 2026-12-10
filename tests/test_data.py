@@ -1094,6 +1094,29 @@ def test_mobile_sidebar_is_a_reachable_drawer():
     assert "remove('sidebar-drawer-open')" in radio_zone
 
 
+def test_sidebar_header_is_removed_in_favour_of_the_toggle():
+    """#183: 侧栏顶部 Streamlit 自带的「« 收起」区（60px 高 + 16px 间距）是重复入口，
+    顶栏汉堡已经能收起/展开（窄屏还是抽屉入口），整块不再渲染，分类列表上移 76px。
+
+    同时锁住两个兜底：CSS 只在 JS 确认汉堡挂上（html.has-sidebar-toggle）后才隐藏；
+    窄屏抽屉打开时汉堡必须压在抽屉上（z-index），否则抽屉一开就没有关闭入口。
+    """
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+
+    assert 'html.has-sidebar-toggle [data-testid="stSidebarHeader"]' in app_py
+    assert "classList.add('has-sidebar-toggle')" in app_py, "桥接脚本要自己加这个类"
+    # 原生 » 展开按钮仍要留（宽屏极端情况回退），只收掉重复的汉堡/» 之一
+    assert "native-sidebar-collapsed .sidebar-toggle" in app_py
+
+    drawer_toggle = app_py.split("html.sidebar-drawer-open .sidebar-toggle", 1)[1][:220]
+    assert "z-index: 1000004" in drawer_toggle, "抽屉里汉堡要压在侧栏之上"
+    assert "left: 216px" in drawer_toggle, "抽屉左上角是品牌 logo，按钮挪到右上"
+
+    narrow = app_py.split("@media (max-width: 991px)", 1)[1]
+    assert 'html.has-sidebar-toggle header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"]' in narrow, \
+        "窄屏原生 » 与汉堡重复，要收起一个"
+
+
 def test_compare_panels_split_tools_and_learning_resources():
     """#151/#170: 工具与学习资源仍然各用一套维度，但两个面板改为选项切换，
     一次只渲染一种；选项用 st.pills，条目也从下拉改成可点 chip。"""
