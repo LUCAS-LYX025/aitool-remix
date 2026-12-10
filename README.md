@@ -50,7 +50,7 @@ Windows 用户把 `source .venv/bin/activate` 换成 `.venv\Scripts\activate`。
 Docker 版（免装 Python 依赖）：
 
 ```bash
-docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.0
+docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 # 打开 http://localhost:8501
 ```
 
@@ -252,7 +252,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（6367 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（6434 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 9 个 tab（含前线快报；方案中心内含三视图） | 8 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |

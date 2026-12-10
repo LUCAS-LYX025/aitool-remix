@@ -3019,9 +3019,21 @@ _HEADER_CSS = r"""
             }
         }
 
-        /* 栏目单选按钮改成 ai-bot.cn 的「左侧栏 + 右侧顶栏」文字导航。 */
+        /* 栏目单选按钮改成 ai-bot.cn 的「左侧栏 + 右侧顶栏」文字导航。
+           #171: 顶栏内容要藏，但整个 header 不能 display:none——原生
+           「« 收起侧栏」后，重新展开的 » 按钮就在 header 里；直接隐藏会让
+           用户收起后没有任何入口再打开（只剩一条空白窄条）。改成零高度 +
+           子元素 visibility:hidden，展开按钮再单独浮出来。 */
         header[data-testid="stHeader"] {
-            display: none !important;
+            display: block !important;
+            height: 0 !important;
+            min-height: 0 !important;
+            background: transparent !important;
+            border: 0 !important;
+            pointer-events: none !important;
+        }
+        header[data-testid="stHeader"] > * {
+            visibility: hidden !important;
         }
 
         [data-testid="stSidebar"] {
@@ -3050,6 +3062,35 @@ _HEADER_CSS = r"""
             overflow-x: auto;
             background: transparent;
             border-bottom: 0;
+        }
+
+        /* #171: Streamlit 原生收起后，把 header 里的 » 展开按钮浮到左上角，
+           顶栏导航同步左移，避免留出 220px 空白。 */
+        html.native-sidebar-collapsed header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] {
+            visibility: visible !important;
+            pointer-events: auto !important;
+            position: fixed !important;
+            top: 17px !important;
+            left: 12px !important;
+            width: 40px !important;
+            height: 40px !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            border-radius: 10px !important;
+            background: #ffffff !important;
+            border: 1px solid #d7e5f2 !important;
+            box-shadow: 0 2px 8px rgba(16, 20, 30, .08) !important;
+            z-index: 1002 !important;
+        }
+        @media (min-width: 992px) {
+            html.native-sidebar-collapsed [data-testid="stRadioGroup"][aria-label="栏目"] {
+                left: 60px !important;
+            }
+            /* 原生收起态下 » 已经负责展开，汉堡再显示就是两个重复入口。 */
+            html.native-sidebar-collapsed .sidebar-toggle {
+                display: none !important;
+            }
         }
 
         /* 汉堡改成真实按钮：点击可把侧栏收成图标 rail。 */
@@ -4071,6 +4112,13 @@ _UI_BRIDGE_JS = """
         doc.documentElement.classList.toggle('sidebar-drawer-open');
         return;
       }
+      // #171: 原生「« 收起」后侧栏是整体移出屏幕，先把它展开回来，
+      // 再让后续点击走 80px 图标 rail 的自定义收起。
+      var sbNow = doc.querySelector('[data-testid="stSidebar"]');
+      if (sbNow && sbNow.getAttribute('data-collapsed') === 'true') {
+        var expandNow = doc.querySelector('[data-testid="stExpandSidebarButton"]');
+        if (expandNow) { expandNow.click(); return; }
+      }
       var next = !doc.documentElement.classList.contains('sidebar-collapsed');
       doc.documentElement.classList.toggle('sidebar-collapsed', next);
       try { win.localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
@@ -4146,6 +4194,15 @@ _UI_BRIDGE_JS = """
 
   // #156: Streamlit 每次 rerun 都会重新注入 hero HTML（默认回到第一组），
   // 所以 DOM 就绪后按 localStorage 恢复「分组 + 组内目标 + 搜索框提示」。
+  // #171: 跟随 Streamlit 原生侧栏的 data-collapsed 状态打类，CSS 据此把
+  // 顶部导航左移、把 » 展开按钮浮出来。收起/展开是属性变化，不触发 rerun，
+  // 所以单独监听 body 的 attributes（subtree）即可，节点重建也能自动跟上。
+  function syncNativeSidebar() {
+    var sb = doc.querySelector('[data-testid="stSidebar"]');
+    var collapsed = !!sb && sb.getAttribute('data-collapsed') === 'true';
+    doc.documentElement.classList.toggle('native-sidebar-collapsed', collapsed);
+  }
+
   function applySearchState() {
     var groups = doc.querySelectorAll('.engine-group');
     if (!groups.length) return;
@@ -4236,6 +4293,7 @@ _UI_BRIDGE_JS = """
     ensureSearchSubmit();
     ensureSidebarTrees();
     applySearchState();
+    syncNativeSidebar();
     ensureStaticFallback();
     keepScopeLinksInline();
     applyTargetScroll();
@@ -4250,6 +4308,15 @@ _UI_BRIDGE_JS = """
     } catch (e) {}
   });
   observer.observe(doc.body, { childList: true, subtree: true });
+  // #171: 侧栏 data-collapsed 是属性变化（不触发 childList），单独监听。
+  try {
+    new win.MutationObserver(syncNativeSidebar).observe(doc.body, {
+      attributes: true,
+      attributeFilter: ['data-collapsed'],
+      subtree: true,
+    });
+  } catch (e) {}
+  syncNativeSidebar();
   // #163: 桥接就绪信号。脚本在 components.html 里加载，主文档的胶囊在此之前
   // 还是普通链接；测试（和后续可选的前端逻辑）据此判断「就地筛选已接管」。
   try { doc.documentElement.setAttribute('data-aitool-bridge', 'ready'); } catch (e) {}
