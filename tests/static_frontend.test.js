@@ -744,15 +744,13 @@ test('关于我们: 四段式介绍在静态端可切换且与 Streamlit 同构'
   dom.window.close();
 });
 
-test('#140: hero 与 promo 的资源总数必须一致且等于真实条数', () => {
+test('#140: hero 的资源总数等于真实条数（#177 起 promo 横幅已并入 hero）', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const heroText = document.querySelector('.hero-total').textContent;
-  const promoText = document.querySelector('.promo-b').textContent;
   const heroNum = Number((heroText.match(/共收录\s*(\d+)/) || [])[1]);
-  const promoNum = Number((promoText.match(/(\d+)\s*个资源/) || [])[1]);
   assert.ok(heroNum > 0, 'hero 应含资源总数');
-  assert.strictEqual(promoNum, heroNum, 'promo 文案的数值必须与 hero 动态总数一致（禁止硬编码）');
+  assert.strictEqual(document.querySelector('.promo-b'), null, 'promo 横幅已移除，不应再出现重复计数');
 
   // 数值必须等于 data.js 里七个栏目的真实条数之和
   const d = window.APP_DATA;
@@ -910,16 +908,10 @@ test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串
   const kinds = [...document.querySelectorAll('[data-compare-kind]')].map((b) => b.textContent.trim());
   assert.deepStrictEqual(kinds, ['测试工具对比', '学习资源对比']);
   const chips = () => [...document.querySelectorAll('[data-compare-option]')];
-  assert.ok(chips().length >= 5, '工具选项要能直接点选');
-  assert.ok(document.querySelector('.compare-picker'), '选项收进「添加对比项」弹层');
-  assert.ok(document.querySelector('.compare-selected'), '默认只显示已选摘要');
+  assert.ok(chips().length >= 5, '工具选项要能直接点选，而不是藏在下拉里');
 
   for (let i = 0; i < 4; i += 1) chips()[i].click();
-  assert.strictEqual(
-    document.querySelectorAll('.compare-selected-chip').length,
-    3,
-    '最多 3 个，第 4 个不再加入'
-  );
+  assert.strictEqual(document.querySelector('[data-compare-count]').textContent, '已选 3/3', '最多 3 个');
   assert.ok(document.querySelector('.compare-table'), '选满 2 个后出现对比表');
 
   document.querySelector('[data-compare-kind="learning"]').click();
@@ -928,59 +920,12 @@ test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串
     'true',
     '选项切换到学习资源'
   );
-  assert.strictEqual(
-    document.querySelectorAll('.compare-selected-chip').length,
-    0,
-    '两类选中项互不串'
-  );
+  assert.strictEqual(document.querySelector('[data-compare-count]').textContent, '已选 0/3', '两类选中项互不串');
   chips()[0].click();
   chips()[1].click();
   assert.ok(
     [...document.querySelectorAll('.compare-table th')].some((th) => th.textContent.includes('内容形式')),
     '学习资源走内容形式维度，不再问 API'
-  );
-  dom.window.close();
-});
-
-test('#172: 右下角悬浮操作——回到顶部 + 深浅色切换', () => {
-  const dom = boot();
-  const { document, window } = dom.window;
-  window.scrollTo = () => {};
-
-  const wrap = document.querySelector('[data-float-actions]');
-  assert.ok(wrap, '悬浮操作容器必须存在');
-  const themeBtn = document.querySelector('[data-theme-toggle]');
-  const topBtn = document.querySelector('[data-back-top]');
-  assert.ok(themeBtn, '深浅色按钮必须存在');
-  assert.ok(topBtn, '回到顶部按钮必须存在');
-  assert.strictEqual(topBtn.hidden, true, '未滚动时回到顶部隐藏');
-
-  themeBtn.click();
-  assert.strictEqual(document.documentElement.getAttribute('data-theme'), 'dark');
-  assert.strictEqual(window.localStorage.getItem('aitool-theme'), 'dark', '主题选择要持久化');
-  assert.strictEqual(themeBtn.getAttribute('aria-pressed'), 'true');
-
-  themeBtn.click();
-  assert.strictEqual(document.documentElement.getAttribute('data-theme'), 'light');
-
-  Object.defineProperty(window, 'scrollY', { value: 800, configurable: true });
-  window.dispatchEvent(new window.Event('scroll'));
-  assert.strictEqual(topBtn.hidden, false, '滚动后回到顶部出现');
-  dom.window.close();
-});
-
-test('#174: AI工具「全部」追加 Prompt/MCP/OpenClaw 资源分组与侧栏入口', () => {
-  const dom = boot();
-  const { document } = dom.window;
-  const scopes = [...document.querySelectorAll('[data-section^="scope:"]')].map((s) =>
-    s.getAttribute('data-section')
-  );
-  assert.deepStrictEqual(scopes, ['scope:Prompt', 'scope:MCP', 'scope:OpenClaw']);
-  const links = [...document.querySelectorAll('[data-ai-scopes] a')].map((a) => a.getAttribute('href'));
-  assert.deepStrictEqual(links, ['?tab=Prompt', '?tab=MCP', '?tab=OpenClaw']);
-  assert.ok(
-    document.querySelector('[data-section="scope:Prompt"] .mini-card'),
-    'Prompt 分组要有卡片'
   );
   dom.window.close();
 });

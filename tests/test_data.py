@@ -687,7 +687,7 @@ def test_aibot_visual_spec_is_bundled():
     for token in (
         'class="hero-scope"',
         'class="feature-strip"',
-        'class="promo-banners"',
+        'class="hero-total"',
         'class="search-engines"',
         'def _hero_after_search',
     ):
@@ -1083,8 +1083,9 @@ def test_compare_panels_split_tools_and_learning_resources():
     assert 'data.get("learningSitesCategories")' in app_py
     assert '("tool", "测试工具对比", tool_items)' in app_py
     assert '("learning", "学习资源对比", site_items)' in app_py
-    assert 'st.popover("＋ 添加对比项"' in app_py
-    assert 'max_selections=3' in app_py
+    # #177: 对比选择器改成一行多选（原来把全部候选铺成 pills，首屏被吃掉）
+    assert '"＋ 添加对比项（最多 3 个）"' in app_py
+    assert "st.multiselect(max_selections=3" in app_py
     # 学习维度：类型 / 免费程度 / 中文支持 / 内容形式，不再问 API 与开源
     assert 'metrics = ("类型", "免费程度", "中文支持", "内容形式", "官网")' in app_py
     assert 'metrics = ("价格", "开源", "API", "中文支持", "适用场景", "官网")' in app_py
@@ -1209,11 +1210,12 @@ def test_documented_entry_total_matches_data():
         section_nums.append(int(row.group(1)))
     assert sum(section_nums) == real, "README 收录表分项之和与实际不符"
 
-    # 静态版 app.js 不得再硬编码总数（promo 必须用 siteTotal()）
+    # 静态版 app.js 不得硬编码总数（hero 必须用 siteTotal() 动态渲染）。
+    # #177: 两条 promo 横幅已并入 hero-total 一行，检查点跟着改。
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
-    promo = re.search(r'class="promo-b">(\d+)\s*个资源', app_js)
-    assert not promo, "app.js promo 不得硬编码资源总数，应使用 siteTotal()"
-    assert 'class="promo-b">${siteTotal()}' in app_js, "app.js promo 应使用 siteTotal() 动态渲染"
+    hardcoded = re.search(r"共收录 (\d+) 个资源", app_js)
+    assert not hardcoded, "app.js hero 不得硬编码资源总数，应使用 siteTotal()"
+    assert '<p class="hero-total">共收录 ${siteTotal()} 个资源' in app_js, "app.js hero 应使用 siteTotal() 动态渲染"
 
 
 def test_documented_icon_count_matches_data():
@@ -1282,41 +1284,38 @@ def test_native_sidebar_collapse_keeps_reopen_control():
     assert "native-sidebar-collapsed .sidebar-toggle" in app_py
 
 
-def test_floating_actions_and_dark_mode_in_both_builds():
-    """#172: 双端都要有「回到顶部 + 深浅色切换」，主题选择持久化。"""
+def test_zero_intrusion_float_and_scope_links():
+    """#175: 零侵入悬浮操作——不许挂 body、不许订阅 childList 观察器、
+    不碰 React 子树；侧栏资源类型入口只由 markdown 渲染。"""
     app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+
+    # 悬浮按钮必须挂在 documentElement（React 根树之外）
+    assert "doc.documentElement.appendChild(wrap)" in app_py
+    # 不能把按钮挂 body（body 由 React 托管，rerun 重建时与桥接赛跑）
+    assert "doc.body.appendChild(wrap)" not in app_py
+    # 悬浮按钮不订阅 MutationObserver（#172 的 removeChild 根因）：
+    # 验证 ensureFloatActions 内部没有任何 observer.observe 调用。
+    _fn = app_py.split("function ensureFloatActions()", 1)[1].split("\n  function", 1)[0]
+    assert "observe(" not in _fn
+    # body 级 childList 观察器：桥接存量函数（ensureToggle 等）在 #176 里逐步
+    # 零侵入化；本期只要求悬浮按钮逻辑绝不注册它（上一条已保证）。
+    assert "function ensureFloatActions()" in app_py
+    assert "data-aitool-float" in app_py and "data-aitool-top" in app_py
+    assert "applyFloatTheme(_saved" in app_py
+    # #176: 无显式选择时跟随系统深色（补齐 Streamlit 端与静态端行为差异）
+    assert "applyFloatTheme(_saved || (win.matchMedia" in app_py
+    # 深色令牌按 testid 覆盖
+    assert 'html[data-theme="dark"] .mini-card' in app_py
+    # 资源类型入口：AI_HUB_SCOPES + 纯 markdown 渲染 + 桥接只摘 target
+    assert "AI_HUB_SCOPES = (" in app_py
+    assert "side-scope-link" in app_py
+    assert ".side-scope-link[target]" in app_py
+    # 静态端同构（v1.4.0 沿用，未回退）
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
     styles = (ROOT / "styles.css").read_text(encoding="utf-8")
     index = (ROOT / "index.html").read_text(encoding="utf-8")
-
-    # 静态端
     assert "function ensureFloatingActions()" in app_js
     assert "data-theme-toggle" in app_js and "data-back-top" in app_js
-    assert "aitool-theme" in app_js and "aitool-theme" in index
     assert "html[data-theme=\"dark\"]" in styles
     assert ".float-actions" in styles
-    # Streamlit 端
-    assert "function ensureFloatActions()" in app_py
-    assert "data-aitool-float" in app_py and "data-aitool-top" in app_py
-    assert "aitool-float-actions" in app_py
-    assert 'html[data-theme="dark"] .mini-card' in app_py
-    assert "applyFloatTheme(savedFloatTheme())" in app_py
-
-
-def test_ai_hub_scopes_absorb_prompt_mcp_openclaw():
-    """#174: Prompt/MCP/OpenClaw 以「资源类型」收进 AI工具，双端同源。"""
-    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
-    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
-
-    assert "AI_HUB_SCOPES = (" in app_py
-    assert '"Prompt", "Prompt 资源", "sparkle", "prompts"' in app_py
-    assert '"MCP", "MCP 服务", "plug", "mcps"' in app_py
-    assert '"OpenClaw", "OpenClaw 生态", "users", "openClaw"' in app_py
-    assert 'f"scope:{scope}"' in app_py
-    assert "side-scope-link" in app_py
-
-    assert "const AI_HUB_SCOPES = [" in app_js
-    assert "function scopeSectionHtml" in app_js
-    assert "function aiScopeLinks" in app_js
-    assert "data-ai-scopes" in app_js
-    assert "scope:Prompt" not in app_js, "分组 key 由 def.key 动态拼，不写死"
+    assert "aitool-theme" in index

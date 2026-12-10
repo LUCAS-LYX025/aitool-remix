@@ -1476,6 +1476,30 @@ a.card {
 .hero {
   padding: 22px 0 10px;
   text-align: center;
+  position: relative;
+}
+
+/* #177: 与 Streamlit 端同源的 hero 柔光（静态站首屏焦点）。 */
+.hero::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -34px;
+  width: min(780px, 96%);
+  height: 320px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 42%, rgba(124, 131, 255, 0.14), rgba(124, 131, 255, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hero > * {
+  position: relative;
+  z-index: 1;
+}
+
+html[data-theme="dark"] .hero::after {
+  background: radial-gradient(50% 50% at 50% 42%, rgba(124, 131, 255, 0.22), rgba(124, 131, 255, 0) 72%);
 }
 
 .hero-title {
@@ -1952,57 +1976,73 @@ a.card {
   letter-spacing: 0.03em;
 }
 
+/* #177: 糖果色方块 → 一行幽灵描边胶囊，与 Streamlit 端保持一致。 */
 .feature-strip {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 8px;
-  max-width: 800px;
-  margin: 14px auto 0;
-  padding: 8px;
-  border-radius: 8px;
-  background: rgba(255, 255, 255, 0.75);
-  box-shadow: var(--shadow-card);
+  max-width: 680px;
+  margin: 16px auto 0;
+  padding: 0;
+  background: transparent;
+  box-shadow: none;
 }
 
 .feature-tile {
-  display: flex;
+  display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 52px;
-  border: 0;
-  border-radius: 6px;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border: 1px solid #e3e6ea;
+  border-radius: 999px;
+  background: #ffffff;
   font-family: inherit;
-  font-size: 18px;
-  font-weight: 700;
-  color: #282a2d;
+  font-size: 13px;
+  font-weight: 500;
+  color: #515c6b;
   cursor: pointer;
-  transition: transform 0.16s ease;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .feature-tile:hover {
-  transform: translateY(-2px);
+  background: #f6f7f9;
+  border-color: #cfd5dc;
+  color: #212529;
 }
 
 .feature-mark {
-  font-size: 22px;
+  font-size: 13px;
   line-height: 1;
+  opacity: 0.75;
 }
 
-.feature-tile.blue {
-  background: linear-gradient(120deg, #dbeafe, #cfe4ff);
-}
-
-.feature-tile.green {
-  background: linear-gradient(120deg, #dcf3e2, #d4ecd9);
-}
-
-.feature-tile.pink {
-  background: linear-gradient(120deg, #f7e0f3, #f3d9eb);
-}
-
+.feature-tile.blue,
+.feature-tile.green,
+.feature-tile.pink,
 .feature-tile.cyan {
-  background: linear-gradient(120deg, #d8f0f5, #d3e8ee);
+  background: #ffffff;
+}
+
+html[data-theme="dark"] .feature-tile.blue,
+html[data-theme="dark"] .feature-tile.green,
+html[data-theme="dark"] .feature-tile.pink,
+html[data-theme="dark"] .feature-tile.cyan {
+  background: #1b1e22;
+}
+
+html[data-theme="dark"] .feature-tile {
+  background: #1b1e22;
+  border-color: #2c3037;
+  color: #b9c0c8;
+}
+
+html[data-theme="dark"] .feature-tile:hover {
+  background: #23272d;
+  border-color: #3a4048;
+  color: #eef0f2;
 }
 
 @media (min-width: 768px) {
@@ -2993,135 +3033,4 @@ html[data-theme="dark"] .feature-tile {
     background-image: url('./assets/sidebar-mark.svg');
     border-bottom-color: #3a3d3f;
   }
-}
-
-/* #173 对比紧凑化：默认只显示已选摘要 + 「＋ 添加对比项」弹层，
-   选项藏在弹层里搜索/勾选，避免 40+ chip 把页面撑高。 */
-.compare-selected {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-}
-
-.compare-selected-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border: 1px solid var(--color-primary);
-  border-radius: 999px;
-  background: var(--color-primary-soft);
-  color: var(--color-primary-soft-text);
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-.compare-selected-chip span {
-  font-size: 14px;
-  line-height: 1;
-}
-
-.compare-selected-count {
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-}
-
-.compare-clear {
-  margin-left: auto;
-  border: 0;
-  background: transparent;
-  color: var(--color-text-muted);
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-
-.compare-clear:hover {
-  color: var(--color-error);
-}
-
-.compare-picker {
-  position: relative;
-}
-
-.compare-picker > summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  border: 1px dashed var(--color-border-strong);
-  border-radius: 999px;
-  color: var(--color-text-muted);
-  font-size: var(--text-sm);
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-}
-
-.compare-picker > summary::-webkit-details-marker {
-  display: none;
-}
-
-.compare-picker > summary:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-}
-
-.compare-picker-body {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(100% + 6px);
-  z-index: 20;
-  display: grid;
-  gap: 8px;
-  padding: 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  background: var(--color-surface-raised);
-  box-shadow: var(--shadow);
-}
-
-.compare-search {
-  width: 100%;
-  min-height: 36px;
-  padding: 6px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: 8px;
-  background: var(--color-surface);
-  color: var(--color-text);
-  font: inherit;
-  font-size: var(--text-sm);
-}
-
-.compare-picker .compare-options {
-  max-height: 220px;
-  overflow-y: auto;
-  padding: 2px;
-}
-
-/* #174 AI工具侧栏的「资源类型」入口：Prompt / MCP / OpenClaw。 */
-.side-scope-block {
-  margin: 10px 8px 4px;
-  padding-top: 10px;
-  border-top: 1px solid var(--color-border);
-}
-
-.side-scope-title {
-  margin: 0 6px 6px;
-  color: var(--color-text-faint);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .04em;
-}
-
-.side-scope-link {
-  text-decoration: none;
-  color: var(--color-text-muted);
-}
-
-.side-scope-link:hover {
-  color: var(--color-primary);
 }
