@@ -827,6 +827,24 @@ test('#163: 子项查询只重建当前板块，hero 与其他板块节点引用
   dom.window.close();
 });
 
+test('#166: 板块顺序跟随左侧目录 categories，而非数量倒序', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
+  homeBtn.click();
+
+  const expected = (window.APP_DATA && window.APP_DATA.aiCategories) || [];
+  assert.ok(expected.length > 0, '目录 aiCategories 必须存在');
+  const rendered = [...document.querySelectorAll('[data-results] .tool-section--cat')]
+    .map((s) => s.getAttribute('data-section').replace(/^cat:/, ''))
+    .filter((c) => expected.indexOf(c) !== -1);
+  // 渲染出的板块顺序必须等于目录顺序（逐项对齐，不允许数量倒序打乱）
+  const expectedRendered = Array.from(expected).filter((c) => rendered.indexOf(c) !== -1);
+  assert.deepStrictEqual(rendered, expectedRendered,
+    '板块顺序必须与左侧目录一致');
+  dom.window.close();
+});
+
 test('#163: 侧栏子项点击只更新对应板块，且不触发 scrollIntoView', () => {
   const dom = boot();
   const { document, window } = dom.window;
