@@ -8,7 +8,7 @@
 
 # aitool-remix
 
-## 951 个 AI / 测试工具，收进一个能筛、能搜、能对比的页面
+## 952 个 AI / 测试工具，收进一个能筛、能搜、能对比的页面
 
 **收藏夹只是一堆链接；这里给每个条目补上用途说明、标签和结构化对比字段，让它从「书签备份」变成真正能用的索引。**
 
@@ -60,7 +60,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![entries](https://img.shields.io/badge/entries-951-4CAF50)](#收录了什么)
+[![entries](https://img.shields.io/badge/entries-952-4CAF50)](#收录了什么)
 [![icons](https://img.shields.io/badge/local%20icons-892-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
@@ -70,7 +70,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 
 | | |
 | --- | --- |
-| **记住每个工具是干什么的** | 951 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
+| **记住每个工具是干什么的** | 952 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
 | **同类工具直接横着比** | 勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出对比表，不用一个个点开试 |
 | **AI 圈的动静集中看** | 前线快报聚合 12 个新闻源，实时头条 + 热度趋势 + 发布会倒计时，不用在十几个站点之间来回切 |
 | **按场景直接抄作业** | 12 套场景配方把工具、步骤、Prompt、验收清单串起来，从「找工具」变成「能落地」 |
@@ -87,7 +87,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 
 **每条链接都补上用途、标签和对比字段。**
 
-- 951 个条目统一数据结构，带 `compare` 对比字段
+- 952 个条目统一数据结构，带 `compare` 对比字段
 - 分类筛选 + 关键词搜索，找东西不用翻收藏夹
 - 产品更名 / 收购后的旧名也能搜到（`aliases`）
 - 场景配方跨栏目串联工具、步骤、Prompt 与验收清单
@@ -111,7 +111,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 **热点和资讯会自动更新，不是死快照。**
 
 - 前线快报 12 源分层加权、快照 TTL 15 分钟
-- Skill 热点定时拉 GitHub Star 和最近提交
+- Skill 热点定时拉 GitHub Star 和最近提交；热门工具池按小时轮换一批 12 个
 - 外链每周自动巡检并生成 `link-status.json`，双端卡片直接标记异常链接
 - 数据契约校验与 `data.js` 一致性检查随测试运行
 
@@ -208,10 +208,10 @@ flowchart LR
 | 栏目 | 条目 | 分类数 | 说明 |
 | --- | --- | --- | --- |
 | AI 工具 | 860 | 20 | AI工具 / 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / **MCP** / **Prompt** / **OpenClaw** / 效率 / 安全合规 / 开发 / 设计 / AI3D / AI训练模型 / AI办公 / AI影音编辑 |
-| Skill | 25 | 5 | 官方资源 / 文档教程 / 社区精选 / 市场聚合 / 插件目录；另含 2 组自动更新的高星热点汇总 |
+| Skill | 26 | 5 | 官方资源 / 文档教程 / 社区精选 / 市场聚合 / 插件目录；高星热点汇总已并入「AI 工具」首页热门看板 |
 | 软件测试工具 | 45 | 6 | 接口自动化 / 性能 / 安全 / 缺陷用例管理 / 移动端 / AI 测试 |
 | 软件测试学习网站 | 21 | 4 | 社区交流 / 官方文档 / 课程平台 / 资讯知识库 |
-| **合计** | **951** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
+| **合计** | **952** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
 
 MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23 条 / 5 个分类）已经**不再占顶栏**，而是作为 AI 工具 的并列分类存在，它们原来的分类下沉成子目录（如 Prompt 下的 社区 / 市场 / 教程指南）。老链接 `?tab=MCP` 之类会自动落到「AI工具 + 同名分类」，不会掉回首页。
 
@@ -251,12 +251,12 @@ MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（6944 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（6978 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 6 个 tab（含前线快报；方案中心内含三视图） | 5 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
-| Skill 热点 | ✅ 定时拉 GitHub Star | ❌ |
+| Skill 热点 | ✅ 定时拉 GitHub Star | ✅ 内置快照静态展示（无定时拉取） |
 | 分类筛选 / 搜索 | ✅ | ✅ |
 | 场景配方 / 选型决策器 / 我的工作台 | ✅ | ✅（同款交互，收藏存 localStorage） |
 | 卡片纠错入口 | ✅ | ✅（预填 Issue 模板） |
@@ -377,7 +377,7 @@ MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23
 
 ### Skill 热点
 
-`Skill` 栏目的热点卡片会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
+「AI 工具」首页热门看板里，热点 Skill 与热门工具上下堆叠；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
 
 - 刷新间隔 60 分钟，6 个线程并发
 - 结果缓存到 `.cache/skill_hotspots_snapshot.json`，最长容忍 30 天陈旧数据
@@ -539,7 +539,7 @@ flowchart TB
 
 | 状态 | 事项 |
 | --- | --- |
-| ✅ 已完成 | 951 个条目的结构化收录，3 个工具栏目（AI 工具 / Skill / 软件测试）+ 方案中心 / 关于我们 + 前线快报 |
+| ✅ 已完成 | 952 个条目的结构化收录，3 个工具栏目（AI 工具 / Skill / 软件测试）+ 方案中心 / 关于我们 + 前线快报 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
@@ -635,7 +635,7 @@ python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本�
 
 `title` 和 `target_at` 必填，`target_at` 用带时区的 ISO 时间，`window_hours` 决定提前多久开始展示。
 
-**加 Skill 热点分组**：在 `data.json` 的 `skillHotspots` 里按分类维护：
+**加 Skill 热点分组**：在 `data.json` 的 `skillHotspots` 里按分类维护（渲染在「AI 工具」首页热门看板）：
 
 ```json
 {

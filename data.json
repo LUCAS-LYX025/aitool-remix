@@ -19602,6 +19602,31 @@
           "中文"
         ]
       }
+    },
+    {
+      "id": "s36",
+      "name": "Akii: SEO & AI Search Optimizer",
+      "url": "https://github.com/akii-technologies-ltd/akii-seo-ai-search-optimizer",
+      "description": "MIT 许可证的开源 Claude Code 插件，检查网站 SEO 与 AI 搜索可见性，提供结构化数据检查与内容规划；从仓库安装，需 Claude Code 2.0+，沿用当前会话模型，无需单独注册账号，Ahrefs Brand Radar MCP 为可选集成",
+      "tags": [
+        "Skill",
+        "SEO",
+        "AI搜索",
+        "插件",
+        "GitHub"
+      ],
+      "category": "社区精选",
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "SEO 检查",
+          "AI 搜索可见性",
+          "结构化数据"
+        ]
+      }
     }
   ],
   "skillHotspots": [

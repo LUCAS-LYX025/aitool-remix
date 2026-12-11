@@ -2134,6 +2134,124 @@ html[data-theme="dark"] .feature-tile:hover {
   font-weight: 600;
 }
 
+/* #188: 热点 Skill 搬进 AI工具 热门看板，与 Streamlit 端同源同构。 */
+.skillhot-shell {
+  border: 1px solid #d8e6f2;
+  border-radius: 16px;
+  background: linear-gradient(155deg, #ffffff, #f5fbff);
+  box-shadow: 0 10px 22px rgba(21, 48, 79, 0.08);
+  padding: 12px;
+  margin-bottom: 12px;
+}
+
+.skillhot-head {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: #1b2e42;
+  margin-bottom: 8px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.skillhot-status {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted, #6c757d);
+}
+
+.tool-section[data-section="hot"] { margin-bottom: 0; }
+.skillhot-shell { margin-top: 6px; }
+
+.skillhot-group { margin-bottom: 12px; }
+.skillhot-group:last-child { margin-bottom: 0; }
+
+.skillhot-group-title {
+  font-size: 0.86rem;
+  color: #45607a;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+
+.skillhot-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.skillhot-card {
+  border: 1px solid #d9e7f3;
+  border-radius: 12px;
+  background: #ffffff;
+  padding: 10px;
+  display: grid;
+  gap: 7px;
+}
+
+.skillhot-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.skillhot-name { font-size: 0.92rem; font-weight: 800; color: #1f3449; line-height: 1.3; }
+
+.skillhot-archived {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 6px;
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: #7a7f87;
+  background: #eef0f3;
+  border: 1px solid #d7dbe0;
+  border-radius: 999px;
+  vertical-align: middle;
+}
+
+.skillhot-star {
+  font-size: 0.73rem;
+  font-weight: 800;
+  color: #8b4e1c;
+  background: #fff3e8;
+  border: 1px solid #ffd2ae;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.skillhot-desc { color: #4a6178; font-size: 0.82rem; line-height: 1.45; }
+.skillhot-row { font-size: 0.78rem; color: #5f7488; line-height: 1.4; }
+.skillhot-row a { color: #0f5f95 !important; text-decoration: none !important; font-weight: 700; }
+.skillhot-row a:hover { text-decoration: underline !important; }
+.skillhot-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.skillhot-tag {
+  font-size: 0.72rem;
+  color: #597087;
+  background: #f1f7ff;
+  border: 1px solid #d2e2f2;
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+@media (min-width: 768px) {
+  .skillhot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+html[data-theme="dark"] .skillhot-shell {
+  border-color: #2f3c4b;
+  background: linear-gradient(155deg, #1b222b, #182029);
+}
+
+html[data-theme="dark"] .skillhot-head { color: #e9eaec; }
+html[data-theme="dark"] .skillhot-group-title { color: #b9c6d3; }
+html[data-theme="dark"] .skillhot-desc,
+html[data-theme="dark"] .skillhot-row { color: #aab6c2; }
+html[data-theme="dark"] .skillhot-card { background: #1f2833; border-color: #334252; }
+
 @media (prefers-color-scheme: dark) {
   .hero::before {
     background: rgba(44, 46, 47, 0.8);
@@ -2231,6 +2349,39 @@ html[data-theme="dark"] .feature-tile:hover {
 .section-count {
   font-size: 12px;
   color: var(--text-muted, #6c757d);
+}
+
+/* #188: 热门池按小时轮换，标题右侧给出批次时间与 Skill 索引入口。 */
+.section-rotated {
+  font-size: 12px;
+  color: var(--text-muted, #6c757d);
+}
+
+.section-skill-link {
+  margin-left: auto;
+  text-decoration: none;
+  color: var(--color-primary);
+  font-weight: 600;
+}
+
+.section-skill-link:hover {
+  text-decoration: underline;
+}
+
+.tool-section[data-section="hot"] .mini-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (min-width: 640px) {
+  .tool-section[data-section="hot"] .mini-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 992px) {
+  .tool-section[data-section="hot"] .mini-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
 
 .section-grid {

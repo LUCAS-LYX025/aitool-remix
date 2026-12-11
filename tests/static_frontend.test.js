@@ -640,10 +640,45 @@ test('#141: curated sections render above results and expand in place', () => {
 
   const hot = document.querySelector('[data-section="hot"]');
   const hotCards = hot.querySelectorAll('.mini-card');
-  assert.strictEqual(hotCards.length, 6, 'hot section shows a single row');
+  assert.strictEqual(hotCards.length, 12, '#188: hot section shows two rows of six');
 
-  // #147: 热门工具只铺一行当入口，不再给查看更多
+  // #147: 热门工具只铺固定入口，不再给查看更多
   assert.strictEqual(hot.querySelector('[data-section-more]'), null, 'hot board has no 查看更多');
+
+  // #188: 轮换批次时间 + Skill 全量索引快捷入口（Skill 顶栏保留）
+  assert.ok(hot.querySelector('.section-rotated'), 'rotation timestamp present');
+  const skillLink = hot.querySelector('.section-skill-link');
+  assert.ok(skillLink, 'Skill quick entry present in hot board');
+  assert.strictEqual(skillLink.getAttribute('data-feature-tab'), 'Skill');
+
+  // #188: 热点 Skill 与热门工具上下堆叠，静态端也有同源的种子看板
+  const hotspots = document.querySelector('.skillhot-shell');
+  assert.ok(hotspots, 'hot Skill board rendered next to the hot tools board');
+  assert.ok(hotspots.querySelectorAll('.skillhot-card').length >= 4, 'hotspot cards present');
+  dom.window.close();
+});
+
+test('#188: hot batch rotates by hour and labels the window in Asia/Shanghai', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const before = document.querySelector('[data-section="hot"] .section-rotated').textContent;
+  const firstNames = [...document.querySelectorAll('[data-section="hot"] .mini-card .mini-name')]
+    .map((n) => n.textContent).join('|');
+  // 同一个小时窗口里内容稳定，跨窗口必须换一批。
+  window.Date.now = () => 1_800_000_000_000;
+  window.dispatchEvent(new window.Event('resize'));
+  const api = window.__hotRotationTest;
+  assert.ok(api, 'rotation helper exposed for parity tests');
+  const ts = 1_800_000_000_000;
+  const a = api(ts);
+  const b = api(ts + 59 * 60 * 1000);
+  const c = api(ts + 61 * 60 * 1000);
+  assert.strictEqual(a.items.length, 12, 'batch has 12 entries');
+  assert.strictEqual(a.refreshedAt, b.refreshedAt, 'same hour keeps the same label');
+  assert.notStrictEqual(a.refreshedAt, c.refreshedAt, 'next hour advances the label');
+  assert.notStrictEqual(a.items.map((x) => x.name).join('|'), c.items.map((x) => x.name).join('|'), 'next hour rotates the batch');
+  assert.ok(firstNames.length > 0, 'initial batch rendered');
+  assert.ok(before.includes('轮换更新于'), 'initial label rendered');
   dom.window.close();
 });
 

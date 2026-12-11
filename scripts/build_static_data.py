@@ -113,6 +113,9 @@ def build_payload() -> dict:
     payload["tabSources"] = data.get("tabSources", {})
     # #154: 侧栏子分类树需要这份配置
     payload["categorySubs"] = data.get("categorySubs", {})
+    # #188: 热点 Skill 搬进 AI工具 热门看板；静态端用同一份种子数据渲染，
+    # 定时拉取仍只在 Streamlit 端做（静态站没有服务端）。
+    payload["skillHotspots"] = data.get("skillHotspots", [])
     payload["iconOverrides"] = overrides
     payload["iconByStem"] = by_stem
     return payload

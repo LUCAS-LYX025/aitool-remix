@@ -12,6 +12,33 @@ from email.utils import parsedate_to_datetime
 from html import escape, unescape
 from urllib.parse import urlparse
 
+HOT_BATCH_SIZE = 12
+HOT_ROTATE_SECONDS = 3600
+_HOT_LABEL_TZ = timezone(timedelta(hours=8))
+
+
+def hot_rotation_batch(
+    items: list, now_ts: float, size: int = HOT_BATCH_SIZE, window_seconds: int = HOT_ROTATE_SECONDS
+) -> tuple[list, str]:
+    """#188: pick a time-boxed slice of the hot pool plus its refresh label.
+
+    The pool stays curated (data.json 热门 tags); only the visible 12 rotate,
+    so the board looks alive without a backend. Both builds call this with
+    ``time.time()`` / ``Date.now()/1000`` and get the same window because the
+    bucket is derived from the Unix epoch, not a local midnight.
+    """
+    pool = list(items or [])
+    if not pool:
+        return [], ""
+    span = max(1, int(window_seconds))
+    bucket = int(now_ts // span)
+    start = (bucket * max(1, int(size))) % len(pool)
+    count = min(max(1, int(size)), len(pool))
+    batch = [pool[(start + i) % len(pool)] for i in range(count)]
+    window_start = datetime.fromtimestamp(bucket * span, _HOT_LABEL_TZ)
+    return batch, window_start.strftime("%Y-%m-%d %H:%M")
+
+
 def get_domain(url: str) -> str:
     try:
         return urlparse(url).netloc.replace("www.", "") or url
