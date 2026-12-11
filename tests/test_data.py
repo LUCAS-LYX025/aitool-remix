@@ -333,7 +333,8 @@ def test_skill_is_now_a_category_inside_ai_tools():
     assert "Skill" not in data["tabs"], "顶栏不该再有 Skill 栏目"
     assert "Skill" not in data["tabSources"], "Skill 不再是独立数据源栏目"
     assert "Skill" in data["resourceCategories"], "Skill 要作为 AI资源库 的分类存在"
-    assert data["tabSources"]["AI资源库"]["items"] == "aiResources"
+    extra = data["tabSources"]["AI资源库"].get("extra") or []
+    assert any(e.get("items") == "aiResources" for e in extra), "AI资源库 要吃 aiResources 这份资源数据"
     assert len(data["skills"]) >= 26, "Skill 条目不能丢"
     subs = (data.get("categorySubs") or {}).get("Skill") or []
     assert [s["label"] for s in subs] == data["skillCategories"]
@@ -794,7 +795,7 @@ def test_sidebar_line_icons_are_shared_and_current():
     # 历史只覆盖部分分类，这里只强制 L2 栏目那几个 key 与生成器一致。
     py_block = app_py.split("CATEGORY_ICON_SLUGS = {", 1)[1].split("}", 1)[0]
     py_map = dict(re.findall(r'"([^"]+)"\s*:\s*"([^"]+)"', py_block))
-    l2_tabs = ("Prompt", "Skill", "MCP", "OpenClaw", "软件测试", "方案中心")
+    l2_tabs = ("Prompt", "Skill", "MCP", "OpenClaw", "技术资源库", "方案中心")
     for tab in l2_tabs:
         assert py_map.get(tab) == generate_sidebar_icons.CATEGORY_ICONS[tab], (
             f"app.py L2 图标 {tab} 与生成器不一致"
@@ -1291,7 +1292,7 @@ def test_documented_entry_total_matches_data():
     import re
 
     payload = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    keys = ("aiTools", "aiResources", "testTools", "learningSites")
+    keys = ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
     real = sum(len(payload.get(k) or []) for k in keys)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -1308,11 +1309,11 @@ def test_documented_entry_total_matches_data():
     assert total_row, "README 收录表应有合计行"
     assert int(total_row.group(1)) == real, "README 表格合计与实际不符"
 
-    # 表格各分项之和也必须等于真实条数。#181 起 Prompt/MCP/OpenClaw 是 AI 工具
-    # 的分类而不是独立栏目，收录表里只剩这三行；四个板块的条数仍然算在
-    # AI 工具 那一行里（合计必须与真实总数一致，所以漏算会立刻失败）。
+    # 表格各分项之和也必须等于真实条数。#195 起顶栏合并成两个工具栏目：
+    # AI 资源库 吃掉 AI 工具 + 提示词/模型/MCP/Skill，技术资源库 吃掉软件测试
+    # 工具、学习网站与开发/数据资源，所以收录表只剩这两行。
     section_nums = []
-    for key in ("AI 工具", "AI 资源库", "软件测试工具", "软件测试学习网站"):
+    for key in ("AI 资源库", "技术资源库"):
         row = re.search(r"\|\s*" + re.escape(key) + r"\s*\|\s*(\d+)\s*\|", readme)
         assert row, f"README 收录表缺少 {key} 行"
         section_nums.append(int(row.group(1)))
@@ -1366,7 +1367,7 @@ def test_screenshot_manifest_matches_current_contract():
     assert manifest_path.is_file(), "缺少 docs/screenshots/.manifest.json（素材契约记录）"
     manifest = _json.loads(manifest_path.read_text(encoding="utf-8"))
     payload = _json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    keys = ("aiTools", "aiResources", "testTools", "learningSites")
+    keys = ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
     assert manifest.get("tabs") == payload.get("tabs"), "素材录制时的栏目契约已变化，需重录"
     assert manifest.get("total") == sum(len(payload.get(k) or []) for k in keys), "素材录制时的条目总数已变化，需重录"
 

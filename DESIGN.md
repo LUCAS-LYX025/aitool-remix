@@ -421,3 +421,15 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - `ITEM_KEYS` 收窄为 4 个唯一数据源（aiTools / aiResources / testTools / learningSites）：prompts / skills / mcps / openClaw 已整体并入 aiResources，再计入会把站点总数算成 1576（实际 1468）。
 
 **取舍**：分类名从「我们自己习惯的」换成「用户在其他导航站见过的」，认知成本更低；代价是历史深链 `?tab=Prompt` 需要 `LEGACY_CATEGORY_ALIASES` 把 `Prompt` 映射到 `AI提示指令`，以及一轮全量重排测试基线。
+
+## 44. 顶栏收成两个工具栏目：AI资源库 / 技术资源库
+
+**问题**：上一轮把分类对齐 ai-bot.cn 之后，顶栏是「AI工具（1257）+ AI资源库（145）+ 软件测试（66）」三栏。AI资源库 这个名字只装得下 145 条资源，真正的 AI 工具却在「AI工具」里；软件测试那栏又混着学习网站，而「不干 AI 活的开发工具、榜单文献站」被塞在 AI资源库 里凑数。三栏的命名和内容都对不上。
+
+**方案**：
+- 顶栏合并为两栏：**AI资源库** = 原 AI工具 的 12 类场景工具 + AI提示指令 / AI训练模型 / MCP / OpenClaw / Skill，共 1388 条 / 17 类；**技术资源库** = 软件测试 6 类 + 学习资源 4 类 + 开发工具 / 数据文档，共 80 条 / 12 类。
+- 数据层把 `aiResources` 里 `开发工具`、`数据文档` 两组拆到新数组 `techResources`（14 条），配 `techCategories`；`tabSources` 用既有的 `extra` 机制合并：AI资源库 吃 aiTools + aiResources，技术资源库 吃 testTools + learningSites + techResources。
+- 老深链全部保留：`?tab=AI工具` → AI资源库、`?tab=软件测试` → 技术资源库，`?tab=MCP/Prompt/Skill/openClaw` 仍是「AI资源库 + 同名分类」。
+- 站点总数口径改成 5 个唯一数据源（aiTools / aiResources / techResources / testTools / learningSites），仍是 1468，不重复计算。
+
+**取舍**：两个栏目都叫「…资源库」，语义上更像「一个大站的两个书架」；代价是 tab 键改名，所有 pytest/jsdom 基线、README 收录表（从 4 行收成 2 行）、截图 manifest 都要跟着动一轮。

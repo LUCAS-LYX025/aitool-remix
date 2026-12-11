@@ -161,7 +161,7 @@ test('untrusted fields are escaped', () => {
     url: 'https://example.com',
     description: '<script>alert(2)</script>',
     tags: ['<b>x</b>'],
-    category: 'AI工具',
+    category: 'AI写作',
   });
   document.getElementById('app').innerHTML = '';
   window.eval(APP_JS);
@@ -184,7 +184,7 @@ test('javascript: URLs are not turned into links', () => {
     url: 'javascript:alert(1)',
     description: 'x',
     tags: ['a', 'b', 'c'],
-    category: 'AI工具',
+    category: 'AI写作',
   });
   document.getElementById('app').innerHTML = '';
   window.eval(APP_JS);
@@ -203,7 +203,7 @@ test('toolset tab renders the sibling project intro card', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const btn = [...document.querySelectorAll('[data-tab]')].find(
-    (b) => b.getAttribute('data-tab') === '软件测试'
+    (b) => b.getAttribute('data-tab') === '技术资源库'
   );
   assert.ok(btn, 'toolset tab should be rendered in the static build');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
@@ -340,7 +340,7 @@ test('issue #98: decision table flags candidates with unknown dims', () => {
     url: 'https://example.com',
     description: '一个价格与开源状态未核实的工具，用于未知维度测试',
     tags: ['未知', '占位', '测试'],
-    category: 'AI工具',
+    category: 'AI写作',
     compare: { price: '未知', openSource: '未知', api: '未知', chinese: '是', scenarios: ['未知维度测试'] },
   });
   document.getElementById('app').innerHTML = '';
@@ -375,7 +375,7 @@ test('issue #93: search keyword survives switching tabs', async () => {
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await sleep(200);
 
-  const target = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  const target = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '技术资源库');
   target.click();
   const nextInput = document.querySelector('[data-search-input]');
   assert.strictEqual(nextInput.value, '测试', 'tab switch must keep the search keyword');
@@ -510,7 +510,7 @@ test('issue #91: only the first 12 cards animate, refreshes have no animation', 
   const { document, window } = dom.window;
   // #145: AI工具 密排网格不做入场动画；#160 起次级栏目也板块化，动画守卫改用
   // 软件测试栏目首个板块的 mini-card（首屏 12 张 stagger），验证上限与刷新关闭。
-  const qaTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  const qaTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '技术资源库');
   qaTab.click();
   const grid = document.querySelector('[data-results] .mini-grid');
   assert.ok(grid, '软件测试 renders a compact card grid');
@@ -563,7 +563,7 @@ test('tabSources drives every data-backed tab and getTabPayload (#118)', () => {
   const dom = boot();
   const data = dom.window.APP_DATA;
   assert.ok(data.tabSources, 'tabSources must be exposed to static build');
-  const expected = {'AI工具': 'aiTools', 'AI资源库': 'aiResources', '软件测试': 'testTools'};
+  const expected = {'AI资源库': 'aiTools', '技术资源库': 'testTools'};
   for (const [tab, key] of Object.entries(expected)) {
     assert.ok(data.tabSources[tab], `tabSources missing ${tab}`);
     assert.strictEqual(data.tabSources[tab].items, key);
@@ -571,10 +571,14 @@ test('tabSources drives every data-backed tab and getTabPayload (#118)', () => {
   }
   // MCP / Prompt / OpenClaw / Skill 四组资源统一收在 AI资源库
   assert.ok(Array.isArray(data.aiResources) && data.aiResources.length > 0, 'aiResources empty');
-  // #148: 软件测试 额外吃 learningSites
+  // #148/#195: 技术资源库 = 测试工具 + 学习网站 + 与 AI 无关的开发/数据资源
   assert.ok(
-    (data.tabSources['软件测试'].extra || []).some((e) => e.items === 'learningSites'),
-    '软件测试 must also pull learningSites'
+    (data.tabSources['技术资源库'].extra || []).some((e) => e.items === 'learningSites'),
+    '技术资源库 must also pull learningSites'
+  );
+  assert.ok(
+    (data.tabSources['技术资源库'].extra || []).some((e) => e.items === 'techResources'),
+    '技术资源库 must also pull techResources'
   );
   // learningSitesCategories must now be present (was missing in static build).
   assert.ok(Array.isArray(data.learningSitesCategories) && data.learningSitesCategories.length > 0,
@@ -786,16 +790,16 @@ test('#140: hero 的资源总数等于真实条数（#177 起 promo 横幅已并
   assert.ok(heroNum > 0, 'hero 应含资源总数');
   assert.strictEqual(document.querySelector('.promo-b'), null, 'promo 横幅已移除，不应再出现重复计数');
 
-  // 数值必须等于 data.js 里七个栏目的真实条数之和
+  // 数值必须等于 data.js 里五个唯一数据源的条数之和（资源组已并入 aiResources）
   const d = window.APP_DATA;
-  const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
+  const keys = ['aiTools', 'aiResources', 'techResources', 'testTools', 'learningSites'];
   const real = keys.reduce((sum, k) => sum + ((d[k] || []).length || 0), 0);
   assert.strictEqual(heroNum, real, 'hero 总数必须等于 data.js 真实条数');
   dom.window.close();
 });
 
 test('#160: 剩下的次级栏目统一 L2 聚焦头，方案中心不重复、关于我们保持文章头', () => {
-  const l2 = ['软件测试', '方案中心'];
+  const l2 = ['技术资源库', '方案中心'];
   for (const tab of l2) {
     const dom = boot();
     const { document } = dom.window;
@@ -816,7 +820,7 @@ test('#160: 剩下的次级栏目统一 L2 聚焦头，方案中心不重复、�
 test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const qaBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  const qaBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '技术资源库');
   qaBtn.click();
   const chips = document.querySelectorAll('.spotlight-chips .spot-chip');
   assert.ok(chips.length > 0, '软件测试聚焦头有快捷分类');
@@ -833,7 +837,7 @@ test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
 test('#163: 子项查询只重建当前板块，hero 与其他板块节点引用保持不变', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
+  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI资源库');
   homeBtn.click();
 
   const hero = document.querySelector('.hero');
@@ -862,7 +866,7 @@ test('#163: 子项查询只重建当前板块，hero 与其他板块节点引用
 test('#166: 板块顺序跟随左侧目录 categories，而非数量倒序', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
+  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI资源库');
   homeBtn.click();
 
   const expected = (window.APP_DATA && window.APP_DATA.aiCategories) || [];
@@ -880,7 +884,7 @@ test('#166: 板块顺序跟随左侧目录 categories，而非数量倒序', () 
 test('#163/#167: 侧栏子项点击就地筛选当前板块，并滚到该板块（非页面顶部）', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI工具');
+  const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI资源库');
   homeBtn.click();
 
   const scrollTargets = [];
@@ -907,9 +911,9 @@ test('#169: 首屏默认落在 AI工具门面，tab 顺序保持快报在前', (
   const dom = boot();
   const { document } = dom.window;
   const active = document.querySelector('[data-tab].active');
-  assert.strictEqual(active.getAttribute('data-tab'), 'AI工具');
+  assert.strictEqual(active.getAttribute('data-tab'), 'AI资源库');
   const tabs = [...document.querySelectorAll('[data-tab]')].map((b) => b.getAttribute('data-tab'));
-  assert.strictEqual(tabs[0], 'AI工具', '静态端不带服务端快报，AI工具排第一');
+  assert.strictEqual(tabs[0], 'AI资源库', '静态端不带服务端快报，AI工具排第一');
   assert.ok(document.querySelector('.hero'), 'AI工具 首屏必须有 hero / 搜索分组');
   dom.window.close();
 });
@@ -917,7 +921,7 @@ test('#169: 首屏默认落在 AI工具门面，tab 顺序保持快报在前', (
 test('#168: 软件测试「全部」按左侧目录全量分组，顺序一一对应', () => {
   const dom = boot();
   const { document } = dom.window;
-  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '技术资源库');
   assert.ok(tab);
   tab.click();
   const sections = [...document.querySelectorAll('[data-section^="cat:"]')].map((s) =>
@@ -926,7 +930,7 @@ test('#168: 软件测试「全部」按左侧目录全量分组，顺序一一�
   const side = [...document.querySelectorAll('[data-side-list] [data-category]')]
     .map((b) => b.getAttribute('data-category'))
     .filter((c) => c !== '全部');
-  assert.strictEqual(sections.length, 10, '6 类测试工具 + 4 类学习资源都要出现');
+  assert.strictEqual(sections.length, 12, '6 类测试工具 + 4 类学习资源 + 开发工具/数据文档都要出现');
   assert.deepStrictEqual(sections, side, '右侧板块顺序必须与左侧目录一致');
   assert.ok(document.querySelector('.toolset-intro'), '介绍卡要保留');
   dom.window.close();
@@ -935,7 +939,7 @@ test('#168: 软件测试「全部」按左侧目录全量分组，顺序一一�
 test('#170: 对比改成选项切换 + chip 勾选，最多 3 个且两类不串选', () => {
   const dom = boot();
   const { document } = dom.window;
-  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '技术资源库');
   tab.click();
   assert.ok(document.querySelector('[data-compare-panel]'), '软件测试要有对比面板');
 
@@ -985,7 +989,9 @@ test('#181: MCP 收在 AI资源库，点分类就地筛选', () => {
   assert.ok(active && active.className.includes('active'), 'MCP 侧栏项进入选中态');
 
   const names = data.aiResources.filter((i) => i.category === 'MCP').map((i) => i.name);
-  const cards = [...document.querySelectorAll('.grid .card')];
+  const section = document.querySelector('[data-section="cat:MCP"]');
+  assert.ok(section, 'MCP 板块要渲染');
+  const cards = [...section.querySelectorAll('.mini-card')];
   assert.ok(cards.length > 0, 'MCP 分类下要有卡片');
   assert.ok(
     cards.every((c) => names.some((n) => c.textContent.includes(n))),

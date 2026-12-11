@@ -159,7 +159,7 @@ def test_tab_sources_drives_all_sections():
     data = validate_data.load_data()
     sources = data["tabSources"]
     expected = {
-        "AI工具": "aiTools", "软件测试": "testTools",
+        "AI资源库": "aiTools", "技术资源库": "testTools",
     }
     for tab, key in expected.items():
         assert tab in sources, f"tabSources missing {tab}"
