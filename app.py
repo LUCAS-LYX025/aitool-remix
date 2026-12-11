@@ -3105,7 +3105,10 @@ _HEADER_CSS = r"""
             gap: 0;
             width: auto;
             height: 74px;
-            padding: 0 16px !important;
+            /* #192: 汉堡固定在 left:220px、宽 40px（占 220–260px），左边距
+               原来只有 16px 会让首个栏目「前线快报」贴到汉堡上。留 60px
+              （40px 按钮 + 20px 呼吸区），收起态 integrate 由下方 left 覆盖。 */
+            padding: 0 16px 0 60px !important;
             overflow-x: auto;
             /* #177: 固定导航原来没有底色，滚动时正文从导航底下穿过去，
                叠字看着很脏。补一层半透明毛玻璃 + 底部细线。 */
@@ -4599,7 +4602,9 @@ _UI_BRIDGE_JS = """
       }
       return;
     }
-    // #158: 圆形放大镜——站外目标带词新标签打开，站内目标聚焦输入框。
+    // #158/#193: 圆形放大镜——站外目标带词新标签打开；站内目标必须真的
+    // 「触发搜索」：输入即筛选，但页面停在 hero 看不到结果，所以点一下就
+    // 滚到结果区（与静态端 scrollToResults 行为一致），而不只是 focus。
     var submitBtn = target.closest('[data-search-submit]');
     if (submitBtn) {
       event.preventDefault();
@@ -4609,8 +4614,19 @@ _UI_BRIDGE_JS = """
         || doc.querySelector('.engine-group.active [data-engine]');
       var url = activeBtn ? (activeBtn.getAttribute('data-engine-url') || '') : '';
       var kw = input ? (input.value || '').trim() : '';
-      if (url && kw) win.open(url + encodeURIComponent(kw), '_blank', 'noopener');
-      else if (input) input.focus();
+      if (url && kw) {
+        win.open(url + encodeURIComponent(kw), '_blank', 'noopener');
+      } else if (input) {
+        // #193: Streamlit 的 st.text_input 只有 Enter 才提交（输入变化不
+        // rerun），所以站内点击要模拟一次 Enter，让结果真的筛出来；站内
+        // 的 keydown 捕获监听器不会拦截，Streamlit 会照常处理。先留滚动
+        // 标记，rerun 后 observer 把结果区滚进视口。
+        try { win.sessionStorage.setItem(SCROLL_KEY, '1'); } catch (e) {}
+        input.focus();
+        input.dispatchEvent(new win.KeyboardEvent('keydown', {
+          key: 'Enter', code: 'Enter', keyCode: 13, which: 13, bubbles: true, cancelable: true
+        }));
+      }
       return;
     }
     if (target.closest('[data-sidebar-toggle]')) {
@@ -5137,30 +5153,42 @@ def render_skill_hotspots(data: dict) -> None:
     seed_groups = data.get("skillHotspots", [])
     if not seed_groups:
         return
-
-    # Settings stay OUTSIDE the fragment (like the news tab): a timed refresh
-    # re-runs only the data/hosting area below, never the whole page, so the
-    # search box / compare selections on this tab survive (#26).
-    with st.sidebar:
-        # #188/#190: 热点板块搬进 AI工具 首页热门看板，设置入口也跟着改名，
-        # 避免用户以为它是独立 Skill 栏的残留开关。
-        st.markdown("### 热门看板设置")
-        auto_collect = st.toggle(
-            "热点 Skill 定时更新",
-            value=True,
-            key="skillhot_auto_collect",
-            help=f"开启后每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟自动拉取一次热点 Skill 仓库信息。",
-        )
-        if st.button("刷新热点 Skill", key="skillhot_refresh"):
-            st.session_state["skillhot_nonce"] = int(st.session_state.get("skillhot_nonce", 0)) + 1
-
-    _render_skill_hotspots_body(seed_groups=seed_groups, auto_collect=auto_collect)
+    # #192: 设置开关从侧栏底部搬进热门看板标题行右侧（与静态端一致），
+    # 整块都在 fragment 内——定时刷新只重跑这段，搜索框/对比选择不受影响（#26）。
+    _render_skill_hotspots_body(seed_groups=seed_groups)
 
 
 @_fragment_run_every(SKILL_HOTSPOT_REFRESH_INTERVAL_SECONDS)
-def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> None:
+def _render_skill_hotspots_body(seed_groups: list[dict]) -> None:
     """Render the hotspot cards. Runs in a server-side fragment so the
     periodic re-pull never issues a full-page reload (#26)."""
+    # #192: 「定时更新 / 刷新」从侧栏底部搬进看板标题行右侧，与标题同一排。
+    # Streamlit 控件不能嵌进 st.markdown 的 HTML，所以用 columns：左列出标题，
+    # 右列放原生控件。控件必须先读（auto_collect 决定要不要拉数据），标题
+    # 等状态算完再写回左列——同一列允许重复 with，DOM 顺序仍是「先标题后卡片」。
+    _head_left, _head_right = st.columns([1, 1], vertical_alignment="center")
+    # 左列先放占位符：标题文案要等 fetch 完算出「自动/缓存」状态才知道，
+    # 用 empty() 占住左列位置，后面再回填，才能和右列控件真正同一行。
+    _title_slot = _head_left.empty()
+    with _head_right:
+        # 再嵌一层列把控件推到最右，贴合用户给的「标题行右侧」位置。
+        _spacer, _settings = st.columns([1, 1], vertical_alignment="center")
+        with _settings:
+            # 开关与刷新按钮并排一行，整组与左侧标题齐平；不要上下堆叠把
+            # 标题行撑成两行高（#192）。
+            _toggle_col, _button_col = st.columns([2, 1], vertical_alignment="center")
+            with _toggle_col:
+                auto_collect = st.toggle(
+                    "定时更新",
+                    value=True,
+                    key="skillhot_auto_collect",
+                    help=f"开启后每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟自动拉取一次热点 Skill 仓库信息。",
+                )
+            with _button_col:
+                _refresh_help = "手动重新拉取热点 Skill 仓库信息，并更新本看板。"
+                if st.button("刷新", key="skillhot_refresh", help=_refresh_help):
+                    st.session_state["skillhot_nonce"] = int(st.session_state.get("skillhot_nonce", 0)) + 1
+
     if auto_collect:
         _bump_skillhot_nonce_if_new_window()
 
@@ -5189,6 +5217,10 @@ def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> 
     if used_stale_snapshot:
         status += " · 已加载本地缓存，可手动刷新"
     status_html = f"<span class='skillhot-status'>{escape(status)}</span>"
+    _title_slot.markdown(
+        f"<div class='skillhot-head'>热点 Skill 分类汇总{status_html}</div>",
+        unsafe_allow_html=True,
+    )
 
     group_html: list[str] = []
     for group in groups:
@@ -5235,14 +5267,9 @@ def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> 
             "</section>"
         )
 
+    # #192: 标题已移到上面的 columns 左列，这里只渲染卡片网格。
     st.markdown(
-        (
-            "<section class='skillhot-shell'>"
-            "<div class='skillhot-head'>热点 Skill 分类汇总"
-            f"{status_html}</div>"
-            f"{''.join(group_html)}"
-            "</section>"
-        ),
+        f"<section class='skillhot-shell'>{''.join(group_html)}</section>",
         unsafe_allow_html=True,
     )
     if fetch_errors:
