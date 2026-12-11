@@ -577,3 +577,27 @@ def test_compare_switcher_picks_one_kind_at_a_time(offline_app):
     assert _ss(at, "compare_kind_技术资源库") == "测试工具对比"
     assert "compare_selection_技术资源库_tool" in at.session_state
     assert "compare_selection_技术资源库_learning" not in at.session_state
+
+
+def test_pick_news_image_prefers_media_thumbnail(app_module):
+    """#197: 封面图优先 media:*, 其次正文首个 <img>, logo/图标不当作封面。"""
+    import xml.etree.ElementTree as ET
+
+    pick = app_module._pick_news_image
+
+    rss = (
+        '<item xmlns:media="http://search.yahoo.com/mrss/">'
+        "<title>T</title>"
+        '<description>&lt;img src="/img/cover.jpg"&gt;</description>'
+        '<media:thumbnail url="https://cdn.example.com/thumb.png"/>'
+        "</item>"
+    )
+    assert pick(ET.fromstring(rss), "", "https://example.com/") == "https://cdn.example.com/thumb.png"
+
+    body_only = ET.fromstring('<item><description>&lt;img src="/img/a.png"&gt;</description></item>')
+    assert pick(body_only, "", "https://example.com/") == "https://example.com/img/a.png"
+
+    logo = ET.fromstring('<item><description>&lt;img src="/static/logo.png"&gt;</description></item>')
+    assert pick(logo, "", "https://example.com/") == ""
+
+    assert pick(ET.fromstring("<item><title>T</title></item>"), "", "") == ""
