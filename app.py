@@ -9,6 +9,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
 from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote, urlencode, urljoin, urlparse, urlsplit
 from urllib.request import Request, urlopen
 
@@ -1235,42 +1236,76 @@ def _pick_news_image(node: ET.Element, desc_raw: str, base_url: str = "") -> str
     return ""
 
 
-# 国内直连不出去的图床（Google / Medium 等）用 wsrv.nl 免费缩图代理兜底，
-# 只做 200px 缩略图，单张 3~8KB。
+# 封面图统一走 wsrv.nl 缩图代理（200px、webp，单张 3~8KB）：既绕开国内直连
+# 不出去的图床，也能在服务端用 HEAD 先验活，避免把死链渲染到页面上。
 _IMG_PROXY = "https://wsrv.nl/?w=200&h=200&fit=cover&output=webp&url="
-# 这些图床在国内直连会一直挂着（不是立刻报错），别让浏览器干等，直接走代理
-_BLOCKED_IMG_HOSTS = ("googleusercontent.com", "ggpht.com")
+
+
+def _proxied_image_url(url: str) -> str:
+    return _IMG_PROXY + quote(str(url or "").strip(), safe="")
+
+
+@st.cache_data(ttl=6 * 3600, show_spinner=False)
+def _image_alive(proxied_url: str) -> bool:
+    """HEAD 探测代理图是否真的取得到；死链在渲染前就被剔除。"""
+    try:
+        req = Request(proxied_url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
+        with urlopen(req, timeout=4.0) as resp:
+            ctype = str(resp.headers.get("Content-Type", ""))
+            return int(getattr(resp, "status", 200)) == 200 and ctype.startswith("image/")
+    except Exception:
+        return False
+
+
+def _attach_verified_images(events: list[dict]) -> list[dict]:
+    """把事件里的封面换成绩效可用的代理地址；验活失败就清空（页面不显示）。"""
+    targets = [ev for ev in events if str(ev.get("image", "") or "").strip()]
+    if not targets:
+        return events
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        futures = [(ev, pool.submit(_image_alive, _proxied_image_url(ev["image"]))) for ev in targets]
+        for ev, fut in futures:
+            try:
+                ok = bool(fut.result(timeout=8))
+            except Exception:
+                ok = False
+            ev["image"] = _proxied_image_url(ev["image"]) if ok else ""
+    return events
 
 
 def _news_thumb_html(image: str, cls: str = "news-thumb") -> str:
-    """封面图：先直连，失败换缩图代理，再失败整块隐藏，不留破图占位。"""
-    url = str(image or "").strip()
-    if not url:
-        return ""
-    href = _safe_href(url)
+    """只渲染已验活的图；没有图返回空串，调用方自然不留占位。
+
+    注意：src 里不能做 HTML 实体转义——整段 HTML 还要过一遍 Streamlit 的
+    markdown，`&amp;` 会被二次转义成 `&amp;amp;`，代理参数就废了、图全裂。
+    这里只把引号转成 %27/%22，`&` 交给浏览器正常解析。
+    """
+    href = _safe_href(str(image or "").strip())
     if href == "#":
         return ""
-    proxy = _safe_href(_IMG_PROXY + quote(href, safe=""))
-    onerror = "this.parentNode.style.display='none'"
-    if proxy != "#":
-        onerror = (
-            "if(this.dataset.fb&&!this.dataset.rt){this.dataset.rt='1';this.src=this.dataset.fb;}"
-            "else{this.parentNode.style.display='none';}"
-        )
-    host = (urlsplit(href).hostname or "").lower()
-    if proxy != "#" and any(host.endswith(b) for b in _BLOCKED_IMG_HOSTS):
-        return (
-            f"<span class='{cls}'>"
-            f"<img src='{escape(proxy, quote=True)}' alt='' loading='lazy' referrerpolicy='no-referrer' "
-            "onerror=\"this.parentNode.style.display='none'\">"
-            "</span>"
-        )
-    return (
-        f"<span class='{cls}'>"
-        f"<img src='{escape(href, quote=True)}' data-fb='{escape(proxy, quote=True)}' alt='' "
-        f"loading='lazy' referrerpolicy='no-referrer' onerror=\"{onerror}\">"
-        "</span>"
-    )
+    src = href.replace("'", "%27").replace('"', "%22")
+    return f"<span class='{cls}'><img src='{src}' alt='' loading='lazy' referrerpolicy='no-referrer'></span>"
+
+
+# 每日快讯的栏目分类：按标题+摘要关键词分流，够用即可，不做模型裁决。
+NEWS_CATEGORIES = ["全部", "大模型", "产品功能", "行业动态", "研究论文", "开源工具"]
+_NEWS_CAT_RULES = (
+    ("大模型", ("大模型", "模型发布", "gpt", "claude", "gemini", "llama", "qwen", "deepseek", "kimi",
+                "参数", "上下文", "多模态", "推理模型", "foundation model", "llm")),
+    ("研究论文", ("论文", "研究", "arxiv", "benchmark", "实验", "abstract", "数据集", "paper", "study")),
+    ("开源工具", ("开源", "github", "框架", "sdk", "代码库", "工具链", "open source", "cli")),
+    ("产品功能", ("上线", "功能", "更新", "新版", "推出", "支持", "集成", "升级", "插件")),
+    ("行业动态", ("融资", "收购", "合作", "财报", "市场", "投资", "估值", "裁员", "政策", "营收", "股价")),
+)
+
+
+def _news_category(ev: dict) -> str:
+    """给一条快讯打栏目分类；匹配不上归「行业动态」，保证 5 个分类都有人。"""
+    blob = f"{ev.get('title', '')} {ev.get('summary', '')}".lower()
+    for name, keywords in _NEWS_CAT_RULES:
+        if any(k in blob for k in keywords):
+            return name
+    return "行业动态"
 
 
 def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TIMEOUT) -> list[dict]:
@@ -2705,7 +2740,8 @@ _HEADER_CSS = r"""
             overflow: hidden;
         }
         .daily-digest-head {
-            padding: 12px 18px;
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 18px;
             border-bottom: 1px solid #e5eff8;
             background: linear-gradient(90deg, #eef0ff, #fdf4fb);
             color: #4b52e0;
@@ -2736,36 +2772,57 @@ _HEADER_CSS = r"""
             border-radius: 2px;
             background: #5961f9;
         }
-        .digest-list {
-            margin: 0 0 0 4px;
-            padding: 0 0 4px 18px;
-            border-left: 2px solid #e4e9fb;
+        .digest-list { margin: 0; padding: 0; border-left: none; }
+        /* #198：每日快讯改成图文卡片行——左图右文，标题放大，底部一行分类/来源/时间 */
+        .digest-item {
+            display: flex; gap: 16px; align-items: stretch;
+            padding: 16px 18px; border-bottom: 1px solid #eef1f6;
+            transition: background-color .15s ease;
         }
-        .digest-item { position: relative; padding: 10px 0 14px 4px; display: flex; gap: 12px; align-items: flex-start; }
-        .digest-body { flex: 1 1 auto; min-width: 0; }
-        /* #197：有封面图才渲染缩略图，加载失败由 onerror 整块隐藏 */
+        .digest-item:last-child { border-bottom: none; }
+        .digest-item:hover { background: #fafbff; }
+        .digest-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+        .digest-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .digest-tabs {
+            display: flex; align-items: center; gap: 2px; margin-left: auto;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .digest-tabs::-webkit-scrollbar { display: none; }
+        .digest-tab {
+            padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+            font-size: .78rem; font-weight: 500; color: #5f6673 !important;
+            text-decoration: none !important; transition: background-color .15s ease, color .15s ease;
+        }
+        .digest-tab:hover { background: #eef1f6; color: #212529 !important; }
+        .digest-tab.active,
+        .digest-tab.active:hover { background: var(--color-primary, #5961f9) !important; color: #fff !important; font-weight: 600; }
+        html[data-theme="dark"] .digest-tab { color: #8b929a !important; }
+        html[data-theme="dark"] .digest-tab:hover { background: #2b3038 !important; color: #e6e8ea !important; }
+        html[data-theme="dark"] .digest-tab.active,
+        html[data-theme="dark"] .digest-tab.active:hover { background: #5961f9 !important; color: #fff !important; }
+        html[data-theme="dark"] .digest-cat { background: #2d3160 !important; color: #a9b0ff !important; }
+        .digest-cat {
+            padding: 2px 9px; border-radius: 999px; background: #eef0ff;
+            color: #5961f9 !important; font-size: .72rem; font-weight: 600; white-space: nowrap;
+        }
+        /* 有封面图才渲染，加载失败/尺寸异常由脚本隐藏，不留破图 */
         .news-thumb {
-            flex: 0 0 auto; display: block; width: 76px; height: 76px; border-radius: 10px;
-            overflow: hidden; background: #eef2f7; border: 1px solid #e7eef6;
+            flex: 0 0 auto; display: block; border-radius: 10px;
+            overflow: hidden; background: #eef2f7;
         }
         .news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .digest-thumb { flex: 0 0 240px; width: 240px; height: 150px; }
         .hot-card .news-thumb { width: 62px; height: 62px; border-radius: 9px; }
         .hot-body { display: flex; gap: 10px; align-items: flex-start; }
         .hot-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
-        .digest-item::before {
-            content: "";
-            position: absolute;
-            left: -25px;
-            top: 17px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid #5961f9;
+        @media (max-width: 720px) {
+            .digest-item { padding: 14px 12px; gap: 12px; }
+            .digest-thumb { flex: 0 0 120px; width: 120px; height: 84px; }
         }
+
         .digest-title {
-            margin: 0 0 6px !important;
-            font-size: 0.95rem !important;
+            margin: 0 !important;
+            font-size: 1.05rem !important;
             font-weight: 600 !important;
             line-height: 1.5 !important;
         }
@@ -2775,15 +2832,15 @@ _HEADER_CSS = r"""
         }
         .digest-title a:hover { color: #5961f9 !important; }
         .digest-summary {
-            margin: 0 0 7px !important;
+            margin: 0 !important;
             font-size: 0.84rem !important;
-            line-height: 1.6;
+            line-height: 1.62;
             color: #5b636d !important;
-            /* 摘要统一展示三行，避免长短参差把时间轴撑得松紧不一 */
+            /* 卡片行内摘要两行足够，超出省略，保证每行高度一致 */
             display: -webkit-box;
             -webkit-box-orient: vertical;
-            -webkit-line-clamp: 3;
-            line-clamp: 3;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
             overflow: hidden;
         }
         .digest-source { font-size: 0.75rem !important; color: #8a9199 !important; }
@@ -4477,6 +4534,23 @@ def _hero_after_search(data: dict) -> str:
 # 挂事件委托即可同时做到「点分类后右侧定位」与「汉堡收起侧栏」，不用重排
 # widget 顺序（deep link / 搜索 key 都有回归守卫）。
 _UI_BRIDGE_JS = """
+/* #198: 快讯封面兜底——Streamlit 会重渲染，用捕获阶段监听，覆盖后插入的节点 */
+(function () {
+  var hide = function (img) {
+    var box = img && img.closest ? img.closest('.news-thumb') : null;
+    if (box) { box.style.display = 'none'; }
+  };
+  document.addEventListener('error', function (e) {
+    var t = e.target;
+    if (t && t.tagName === 'IMG') { hide(t); }
+  }, true);
+  document.addEventListener('load', function (e) {
+    var t = e.target;
+    if (!t || t.tagName !== 'IMG' || !t.closest || !t.closest('.news-thumb')) { return; }
+    if (!t.naturalWidth || t.naturalWidth < 80 || t.naturalHeight < 50) { hide(t); }
+  }, true);
+})();
+
 <script>
 (function () {
   var doc = window.parent.document;
@@ -6488,6 +6562,8 @@ def _render_news_body(
         now_ts=now_ts,
     )
 
+    filtered = _attach_verified_images(filtered)
+
     if not filtered:
         st.warning("当前没有可展示的快报，请放宽筛选条件或点击“刷新快报”。")
         st.caption("提示：来源/区域筛选留空表示不筛选；选择具体「时间范围」时会排除发布时间无法解析的条目。")
@@ -6689,6 +6765,19 @@ def _render_news_body(
         unsafe_allow_html=True,
     )
 
+    def _news_tabs_html(tab_name: str, active: str) -> str:
+        chips = []
+        for cat in NEWS_CATEGORIES:
+            on = " active" if (cat == active or (cat == "全部" and not active)) else ""
+            params = {"tab": tab_name}
+            if cat != "全部":
+                params["ncat"] = cat
+            chips.append(
+                f"<a class='digest-tab{on}' href='?{urlencode(params)}' target='_self' "
+                f"aria-current={'true' if on else 'false'}>{escape(cat)}</a>"
+            )
+        return f"<div class='digest-tabs' role='tablist' aria-label='快讯分类'>{''.join(chips)}</div>"
+
     def _digest_entry(ev: dict) -> str:
         """参考 ai-bot.cn：18px 标题 + 摘要 + 来源，左侧时间轴圆点。"""
         link = _safe_href(str(ev.get("link", "")))
@@ -6699,17 +6788,24 @@ def _render_news_body(
         source = str(ev.get("source", "未知来源") or "未知来源")
         rel = str(ev.get("relative_time", "") or "")
         title = escape(str(ev.get("title", "无标题")))
-        time_html = f"<span class='digest-time'>· {escape(rel)}</span>" if rel else ""
+        time_html = f"<span class='digest-time'>{escape(rel)}</span>" if rel else ""
         thumb = _news_thumb_html(str(ev.get("image", "") or ""), "news-thumb digest-thumb")
         return (
             f"<article class='digest-item'>"
+            f"{thumb}"
             f"<div class='digest-body'>"
             f"<h3 class='digest-title'><a href='{link}' target='_blank' rel='noopener noreferrer'>{title}</a></h3>"
             f"<p class='digest-summary'>{escape(summary)}</p>"
-            f"<div class='digest-source'>来源：{escape(source)}{time_html}</div>"
-            f"</div>{thumb}</article>"
+            f"<div class='digest-foot'>"
+            f"<span class='digest-cat'>{escape(_news_category(ev))}</span>"
+            f"<span class='digest-source'>来源：{escape(source)}</span>"
+            f"{time_html}</div>"
+            f"</div></article>"
         )
 
+    active_cat = str(_get_query_params().get("ncat", "") or "").strip()
+    if active_cat and active_cat != "全部":
+        tail_events = [ev for ev in tail_events if _news_category(ev) == active_cat]
     day_groups = _group_news_by_day(tail_events)
     digest_html = []
     for day_label, day_events in day_groups:
@@ -6723,7 +6819,8 @@ def _render_news_body(
     st.markdown(
         (
             "<section class='daily-digest'>"
-            "<div class='daily-digest-head'>每日快讯 <span>按日期归档 · 实时更新</span></div>"
+            f"<div class='daily-digest-head'>每日快讯 <span>按日期归档 · 实时更新</span>"
+            f"{_news_tabs_html(AI_NEWS_TAB, active_cat)}</div>"
             + "".join(digest_html)
             + "</section>"
         ),
