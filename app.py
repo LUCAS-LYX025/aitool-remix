@@ -1245,32 +1245,51 @@ def _proxied_image_url(url: str) -> str:
     return _IMG_PROXY + quote(str(url or "").strip(), safe="")
 
 
-@st.cache_data(ttl=6 * 3600, show_spinner=False)
+@st.cache_data(ttl=24 * 3600, show_spinner=False)
 def _image_alive(proxied_url: str) -> bool:
-    """HEAD 探测代理图是否真的取得到；死链在渲染前就被剔除。"""
-    try:
-        req = Request(proxied_url, method="HEAD", headers={"User-Agent": "Mozilla/5.0"})
-        with urlopen(req, timeout=4.0) as resp:
-            ctype = str(resp.headers.get("Content-Type", ""))
-            return int(getattr(resp, "status", 200)) == 200 and ctype.startswith("image/")
-    except Exception:
-        return False
+    """探测代理图能不能真的取回来：优先 GET 取首字节，失败再退回 HEAD。
+
+    只用 HEAD 会被部分上游/CDN 判为不支持而误杀，所以先 Range GET；
+    两种情况都失败才算死链。
+    """
+    common = {"User-Agent": "Mozilla/5.0", "Range": "bytes=0-1"}
+    for method, headers, timeout in (("GET", common, 6.0), ("HEAD", {"User-Agent": "Mozilla/5.0"}, 6.0)):
+        try:
+            req = Request(proxied_url, method=method, headers=headers)
+            with urlopen(req, timeout=timeout) as resp:
+                status = int(getattr(resp, "status", 200))
+                ctype = str(resp.headers.get("Content-Type", ""))
+                if status in (200, 206) and ctype.startswith("image/"):
+                    return True
+        except Exception:
+            continue
+    return False
 
 
 def _attach_verified_images(events: list[dict]) -> list[dict]:
-    """把事件里的封面换成绩效可用的代理地址；验活失败就清空（页面不显示）。"""
+    """复制一份事件再挂封面地址，绝不改原对象——否则清空结果会被写进快照，
+    下次刷新就永久没有图了（v1.8.1 踩过这个坑）。"""
     targets = [ev for ev in events if str(ev.get("image", "") or "").strip()]
     if not targets:
         return events
+    safe: dict[int, str] = {}
     with ThreadPoolExecutor(max_workers=8) as pool:
-        futures = [(ev, pool.submit(_image_alive, _proxied_image_url(ev["image"]))) for ev in targets]
-        for ev, fut in futures:
+        futures = [(id(ev), pool.submit(_image_alive, _proxied_image_url(ev["image"]))) for ev in targets]
+        for key, fut in futures:
             try:
-                ok = bool(fut.result(timeout=8))
+                ok = bool(fut.result(timeout=10))
             except Exception:
                 ok = False
-            ev["image"] = _proxied_image_url(ev["image"]) if ok else ""
-    return events
+            safe[key] = ok
+    out = []
+    for ev in events:
+        if id(ev) not in safe:
+            out.append(ev)
+            continue
+        clone = dict(ev)
+        clone["image"] = _proxied_image_url(ev["image"]) if safe[id(ev)] else ""
+        out.append(clone)
+    return out
 
 
 def _news_thumb_html(image: str, cls: str = "news-thumb") -> str:
@@ -2783,23 +2802,25 @@ _HEADER_CSS = r"""
         .digest-item:hover { background: #fafbff; }
         .digest-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
         .digest-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-        .digest-tabs {
-            display: flex; align-items: center; gap: 2px; margin-left: auto;
-            overflow-x: auto; scrollbar-width: none;
+        /* 快讯分类：st.pills 就地切换（fragment 内 rerun，不跳回顶部） */
+        [data-testid="stButtonGroup"] [role="radiogroup"] {
+            gap: 2px !important; flex-wrap: wrap !important;
+            padding: 3px !important; background: #f1f3f5; border-radius: 999px;
+            width: fit-content; margin: 0 16px 8px;
         }
-        .digest-tabs::-webkit-scrollbar { display: none; }
-        .digest-tab {
-            padding: 4px 11px; border-radius: 999px; white-space: nowrap;
-            font-size: .78rem; font-weight: 500; color: #5f6673 !important;
-            text-decoration: none !important; transition: background-color .15s ease, color .15s ease;
+        [data-testid="stButtonGroup"] [role="radiogroup"] button {
+            min-height: 26px !important; padding: 2px 12px !important;
+            border-radius: 999px !important; font-size: .78rem !important; font-weight: 500 !important;
+            color: #5f6673 !important; background: transparent !important; border: none !important;
         }
-        .digest-tab:hover { background: #eef1f6; color: #212529 !important; }
-        .digest-tab.active,
-        .digest-tab.active:hover { background: var(--color-primary, #5961f9) !important; color: #fff !important; font-weight: 600; }
-        html[data-theme="dark"] .digest-tab { color: #8b929a !important; }
-        html[data-theme="dark"] .digest-tab:hover { background: #2b3038 !important; color: #e6e8ea !important; }
-        html[data-theme="dark"] .digest-tab.active,
-        html[data-theme="dark"] .digest-tab.active:hover { background: #5961f9 !important; color: #fff !important; }
+        [data-testid="stButtonGroup"] [role="radiogroup"] button[aria-checked="true"] {
+            background: var(--color-primary, #5961f9) !important; color: #fff !important; font-weight: 600 !important;
+        }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [role="radiogroup"] { background: #26292e !important; }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [role="radiogroup"] button { color: #8b929a !important; }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [role="radiogroup"] button[aria-checked="true"] {
+            background: #5961f9 !important; color: #fff !important;
+        }
         html[data-theme="dark"] .digest-cat { background: #2d3160 !important; color: #a9b0ff !important; }
         .digest-cat {
             padding: 2px 9px; border-radius: 999px; background: #eef0ff;
@@ -6765,19 +6786,6 @@ def _render_news_body(
         unsafe_allow_html=True,
     )
 
-    def _news_tabs_html(tab_name: str, active: str) -> str:
-        chips = []
-        for cat in NEWS_CATEGORIES:
-            on = " active" if (cat == active or (cat == "全部" and not active)) else ""
-            params = {"tab": tab_name}
-            if cat != "全部":
-                params["ncat"] = cat
-            chips.append(
-                f"<a class='digest-tab{on}' href='?{urlencode(params)}' target='_self' "
-                f"aria-current={'true' if on else 'false'}>{escape(cat)}</a>"
-            )
-        return f"<div class='digest-tabs' role='tablist' aria-label='快讯分类'>{''.join(chips)}</div>"
-
     def _digest_entry(ev: dict) -> str:
         """参考 ai-bot.cn：18px 标题 + 摘要 + 来源，左侧时间轴圆点。"""
         link = _safe_href(str(ev.get("link", "")))
@@ -6803,8 +6811,25 @@ def _render_news_body(
             f"</div></article>"
         )
 
-    active_cat = str(_get_query_params().get("ncat", "") or "").strip()
-    if active_cat and active_cat != "全部":
+    # #199: 栏目用 st.pills 就地切换——fragment 内 rerun，页面不跳回顶部；
+    # 条数为 0 的栏目直接不出现（比如某天没有开源工具类条目）。
+    cat_counts: dict[str, int] = {}
+    for _ev in tail_events:
+        _c = _news_category(_ev)
+        cat_counts[_c] = cat_counts.get(_c, 0) + 1
+    visible_cats = [c for c in NEWS_CATEGORIES if c == "全部" or cat_counts.get(c, 0) > 0]
+    st.markdown(
+        "<div class='daily-digest-head'>每日快讯 <span>按日期归档 · 实时更新</span></div>",
+        unsafe_allow_html=True,
+    )
+    picked_cat = st.pills(
+        "快讯分类",
+        visible_cats,
+        key="news_digest_cat",
+        label_visibility="collapsed",
+    )
+    active_cat = picked_cat or "全部"
+    if active_cat != "全部":
         tail_events = [ev for ev in tail_events if _news_category(ev) == active_cat]
     day_groups = _group_news_by_day(tail_events)
     digest_html = []
@@ -6817,13 +6842,7 @@ def _render_news_body(
             "</section>"
         )
     st.markdown(
-        (
-            "<section class='daily-digest'>"
-            f"<div class='daily-digest-head'>每日快讯 <span>按日期归档 · 实时更新</span>"
-            f"{_news_tabs_html(AI_NEWS_TAB, active_cat)}</div>"
-            + "".join(digest_html)
-            + "</section>"
-        ),
+        "<section class='daily-digest'>" + "".join(digest_html) + "</section>",
         unsafe_allow_html=True,
     )
 
