@@ -15,6 +15,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -34,10 +35,34 @@ def _load_header_css() -> str:
 
 
 def _css_body(css: str) -> str:
-    """从 <style>...</style> 取出样式本体；@import 保持在最前。"""
+    """从 <style>...</style> 取出样式本体。
+
+    关键：把 sidebar-icons 的 @import 展开成本文件内容，做成**自包含**样式表。
+    CSS 规范要求 @import 必须出现在所有规则之前，而 Streamlit 通过
+    `st.markdown` 把 `<style>@import url(header.css)</style>` 注入到页面时，
+    header.css 内部再 @import sidebar-icons（二级 @import）在部分部署环境
+    （Cloud 代理/CDN）下不会生效，导致 `--side-icon` 未定义、侧栏图标变灰块。
+    内联后只剩一层 @import，图标规则与主样式一定同时生效。
+    """
     if "<style>" in css and "</style>" in css:
-        return css.split("<style>", 1)[1].split("</style>", 1)[0]
-    return css
+        body = css.split("<style>", 1)[1].split("</style>", 1)[0]
+    else:
+        body = css
+
+    # 找到 fingerprinted 的 sidebar-icons 文件并展开进 body 首位。
+    icons = sorted(STATIC_DIR.glob("sidebar-icons.*.css"))
+    if not icons:
+        icons = sorted(STATIC_DIR.glob("sidebar-icons.css"))
+    if icons:
+        icon_css = icons[-1].read_text(encoding="utf-8")
+        # 移除 body 里原有的 @import sidebar-icons 那一行，换成文件本体。
+        body = re.sub(
+            r'@import\s+url\([^)]*sidebar-icons[^)]*\)\s*;',
+            icon_css,
+            body,
+            count=1,
+        )
+    return body
 
 
 def main() -> int:
