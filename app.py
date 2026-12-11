@@ -2515,6 +2515,173 @@ _HEADER_CSS = r"""
             color: #7a8ea1;
         }
 
+        /* ===== 参考 ai-bot.cn 每日快讯：hero + 按日期时间轴 ===== */
+        .daily-hero {
+            margin: 4px 0 16px;
+            padding: 18px 20px 20px;
+            border: 1px solid #dbe4f0;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 8px 24px rgba(21, 48, 79, 0.06);
+        }
+        .daily-hero-head { margin-bottom: 14px; }
+        .daily-hero-title {
+            font-size: 1.55rem;
+            font-weight: 700;
+            color: #282a2d;
+            line-height: 1.25;
+        }
+        .daily-hero-meta {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 7px;
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: #646c75;
+        }
+        .daily-hero-cat {
+            display: inline-block;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: #eef0ff;
+            color: #4b52e0;
+            font-weight: 600;
+        }
+        .daily-hero-dot { color: #aeb4ba; }
+        .daily-hero-stats { margin-left: auto; color: #8a9199; }
+        .daily-banner {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            min-height: 108px;
+            padding: 18px 24px;
+            border-radius: 14px;
+            overflow: hidden;
+            background: linear-gradient(115deg, #5961f9 0%, #7b6cf3 48%, #ee9ae5 100%);
+            color: #ffffff;
+        }
+        .daily-banner::after {
+            content: "";
+            position: absolute;
+            right: -30px;
+            bottom: -60px;
+            width: 190px;
+            height: 190px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.14);
+        }
+        .daily-banner-paper {
+            position: relative;
+            z-index: 1;
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: 78px;
+            height: 68px;
+            border-radius: 10px;
+            background: #ffffff;
+            color: #5961f9;
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: 1px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+        }
+        .daily-banner-copy { position: relative; z-index: 1; display: grid; gap: 6px; }
+        .daily-banner-copy b { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; }
+        .daily-banner-copy small { font-size: 0.82rem; opacity: 0.94; }
+        .daily-intro {
+            margin: 14px 0 0;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: #4b5563;
+        }
+
+        .daily-digest {
+            margin-top: 14px;
+            border: 1px solid #dbe7f2;
+            border-radius: 14px;
+            background: #ffffff;
+            overflow: hidden;
+        }
+        .daily-digest-head {
+            padding: 12px 18px;
+            border-bottom: 1px solid #e5eff8;
+            background: linear-gradient(90deg, #eef0ff, #fdf4fb);
+            color: #4b52e0;
+            font-weight: 800;
+            font-size: 0.98rem;
+        }
+        .daily-digest-head span {
+            margin-left: 8px;
+            font-size: 0.76rem;
+            font-weight: 500;
+            color: #8a9199;
+        }
+        .digest-day { padding: 4px 20px 8px; }
+        .digest-day-label {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 18px 0 6px;
+            font-size: 1.02rem;
+            font-weight: 700;
+            color: #4b52e0;
+        }
+        .digest-day-mark {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            border-radius: 2px;
+            background: #5961f9;
+        }
+        .digest-list {
+            margin: 0 0 0 4px;
+            padding: 0 0 4px 18px;
+            border-left: 2px solid #e4e9fb;
+        }
+        .digest-item { position: relative; padding: 10px 0 14px 4px; }
+        .digest-item::before {
+            content: "";
+            position: absolute;
+            left: -25px;
+            top: 17px;
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #ffffff;
+            border: 2px solid #5961f9;
+        }
+        .digest-title {
+            margin: 0 0 5px;
+            font-size: 1.06rem;
+            font-weight: 600;
+            line-height: 1.45;
+        }
+        .digest-title a {
+            color: #282a2d !important;
+            text-decoration: none !important;
+        }
+        .digest-title a:hover { color: #5961f9 !important; }
+        .digest-summary {
+            margin: 0 0 7px;
+            font-size: 0.86rem;
+            line-height: 1.6;
+            color: #5b636d;
+        }
+        .digest-source { font-size: 0.78rem; color: #8a9199; }
+        .digest-time { margin-left: 6px; color: #aeb4ba; }
+        @media (max-width: 640px) {
+            .daily-hero { padding: 14px; }
+            .daily-hero-title { font-size: 1.3rem; }
+            .daily-hero-stats { margin-left: 0; flex-basis: 100%; }
+            .daily-banner { gap: 12px; padding: 14px 16px; min-height: 88px; }
+            .daily-banner-paper { width: 60px; height: 54px; font-size: 0.85rem; }
+            .daily-banner-copy b { font-size: 1.3rem; }
+            .digest-day { padding: 4px 12px 8px; }
+        }
+
         .timeline-wrap {
             margin-top: 14px;
             border: 1px solid #dbe7f2;
@@ -5979,6 +6146,69 @@ def _filter_news_events(
     return out
 
 
+_WEEKDAY_CN = ("周一", "周二", "周三", "周四", "周五", "周六", "周日")
+_CHINA_TZ = timezone(timedelta(hours=8))
+
+
+def _news_day_label(ev: dict) -> tuple[str, float]:
+    """Return (日标签如 '12月11·周五', 事件时间戳). 参考 ai-bot.cn 每日快讯的日期分组."""
+    ts = 0.0
+    try:
+        ts = float(ev.get("timestamp", 0) or 0)
+    except (ValueError, TypeError):
+        ts = 0.0
+    dt = None
+    if ts > 0:
+        try:
+            dt = datetime.fromtimestamp(ts, tz=_CHINA_TZ)
+        except (ValueError, OSError, OverflowError):
+            dt = None
+    if dt is None:
+        # 回退：从 published_at 'YYYY-MM-DD HH:MM' 解析
+        raw = str(ev.get("published_at", "") or "")
+        match = re.match(r"(\d{4})-(\d{2})-(\d{2})", raw)
+        if match:
+            try:
+                dt = datetime(int(match.group(1)), int(match.group(2)), int(match.group(3)), tzinfo=_CHINA_TZ)
+            except ValueError:
+                dt = None
+    if dt is None:
+        return ("更早", ts)
+    return (f"{dt.month}月{dt.day}·{_WEEKDAY_CN[dt.weekday()]}", ts)
+
+
+def _group_news_by_day(events: list[dict]) -> list[tuple[str, list[dict]]]:
+    """按中国时区日期分组，最新日期在前；组内维持调用方给的顺序(已是时间倒序)."""
+    buckets: dict[str, list[dict]] = {}
+    for ev in events:
+        label, _ = _news_day_label(ev)
+        buckets.setdefault(label, []).append(ev)
+    return list(buckets.items())
+
+
+def _daily_hero_html(total: int, source_count: int) -> str:
+    """参考 ai-bot.cn/daily-ai-news 的头部：标题 + meta + 蓝色 NEWS 横幅 + 简介."""
+    updated = datetime.now(_CHINA_TZ).strftime("%m月%d日 %H:%M")
+    return (
+        "<section class='daily-hero'>"
+        "<div class='daily-hero-head'>"
+        "<div class='daily-hero-title'>每日AI快讯热闻</div>"
+        "<div class='daily-hero-meta'>"
+        "<span class='daily-hero-cat'>AI快讯</span>"
+        f"<span class='daily-hero-dot'>·</span><span>{escape(updated)}更新</span>"
+        "<span class='daily-hero-dot'>·</span><span>AI小集</span>"
+        f"<span class='daily-hero-stats'>{source_count} 源 · {total} 条</span>"
+        "</div>"
+        "</div>"
+        "<div class='daily-banner' role='img' aria-label='每日AI快讯'>"
+        "<span class='daily-banner-paper' aria-hidden='true'>NEWS</span>"
+        "<span class='daily-banner-copy'><b>每日AI快讯</b><small>AI行业资讯 · 热点 · 融资 · 产品动态</small></span>"
+        "</div>"
+        "<p class='daily-intro'>实时聚合 AI 行业的最新资讯、热点、融资与产品动态，按日期归档，助你一页看全人工智能领域的最新趋势与重大事件。</p>"
+        "</section>"
+    )
+
+
 @_fragment_run_every(NEWS_AUTO_REFRESH_INTERVAL_SECONDS)
 def _render_news_body(
     data: dict | None,
@@ -5992,9 +6222,6 @@ def _render_news_body(
     """Render the news tab content. Runs inside a 30-min server-side fragment:
     the timed pull no longer reloads the page, so filters/settings survive."""
     _bump_news_nonce_if_new_window()
-
-    st.subheader(AI_NEWS_TAB)
-    st.caption("实时滚动头条 + 热度趋势榜 + 长尾时间流，聚合多源 AI 资讯并自动去重（每30分钟自动刷新并拉取）。")
 
     nonce = int(st.session_state.get("news_nonce", 0))
     nonce_applied = int(st.session_state.get("news_nonce_applied", 0))
@@ -6012,6 +6239,10 @@ def _render_news_body(
         events, errors = fetch_ai_news(max_per_feed=max_per_feed, include_community=include_community, nonce=query_nonce)
     used_stale_snapshot = STALE_NEWS_SNAPSHOT_MARK in errors
     errors = [x for x in errors if x != STALE_NEWS_SNAPSHOT_MARK]
+
+    # 参考 ai-bot.cn 每日快讯：顶部标题 + meta + 蓝色 NEWS 横幅 + 简介。
+    hero_sources = len({str(src) for ev in events for src in ev.get("sources", []) if str(src).strip()})
+    st.markdown(_daily_hero_html(len(events), hero_sources), unsafe_allow_html=True)
 
     source_options = sorted({str(src) for ev in events for src in ev.get("sources", []) if str(src).strip()})
     _reconcile_news_multiselect("news_seen_sources", "news_sources_filter", source_options)
@@ -6247,31 +6478,41 @@ def _render_news_body(
         unsafe_allow_html=True,
     )
 
-    def _timeline_item(ev: dict) -> str:
-        related = int(ev.get("related_count", 0))
-        related_html = f"<div class='timeline-related'>其他{related}家媒体也报道了</div>" if related > 0 else ""
+    def _digest_entry(ev: dict) -> str:
+        """参考 ai-bot.cn：18px 标题 + 摘要 + 来源，左侧时间轴圆点。"""
         link = _safe_href(str(ev.get("link", "")))
+        summary = str(ev.get("summary", "") or "")
+        summary = summary.replace("核心看点：", "", 1).strip()
+        if not summary:
+            summary = "点击标题查看完整内容。"
+        source = str(ev.get("source", "未知来源") or "未知来源")
+        rel = str(ev.get("relative_time", "") or "")
+        title = escape(str(ev.get("title", "无标题")))
         return (
-            f"<article class='timeline-item'>"
-            f"<div class='hot-meta-line'>"
-            f"<span class='hot-tier'>{escape(str(ev.get('source', '未知来源')))}</span>"
-            f"<span class='news-time'>{escape(str(ev.get('relative_time', '时间未知')))}</span>"
-            f"</div>"
-            f"<a class='news-link' href='{link}' target='_blank' rel='noopener noreferrer'>"
-            f"{escape(str(ev.get('title', '无标题')))}</a>"
-            f"<div class='news-summary'>{escape(str(ev.get('summary', '核心看点：点击查看详情。')))}</div>"
-            f"<div class='news-source-line'>参考来源：{escape(str(ev.get('source_line', '未知来源')))}</div>"
-            f"{related_html}"
-            f"</article>"
+            f"<article class='digest-item'>"
+            f"<h3 class='digest-title'><a href='{link}' target='_blank' rel='noopener noreferrer'>{title}</a></h3>"
+            f"<p class='digest-summary'>{escape(summary)}</p>"
+            f"<div class='digest-source'>来源：{escape(source)}"
+            + (f"<span class='digest-time'>· {escape(rel)}</span>" if rel else "")
+            + "</div></article>"
         )
 
-    timeline_rows = "".join(_timeline_item(ev) for ev in tail_events)
+    day_groups = _group_news_by_day(tail_events)
+    digest_html = []
+    for day_label, day_events in day_groups:
+        entries = "".join(_digest_entry(ev) for ev in day_events)
+        digest_html.append(
+            f"<section class='digest-day'>"
+            f"<h2 class='digest-day-label'><span class='digest-day-mark' aria-hidden='true'></span>{escape(day_label)}</h2>"
+            f"<div class='digest-list'>{entries}</div>"
+            "</section>"
+        )
     st.markdown(
         (
-            "<section class='timeline-wrap'>"
-            "<div class='timeline-head'>普通时间流</div>"
-            f"<div class='timeline-list'>{timeline_rows}</div>"
-            "</section>"
+            "<section class='daily-digest'>"
+            "<div class='daily-digest-head'>每日快讯 <span>按日期归档 · 实时更新</span></div>"
+            + "".join(digest_html)
+            + "</section>"
         ),
         unsafe_allow_html=True,
     )
