@@ -28,8 +28,8 @@
 
 **怎么用**：
 
-1. 打开应用后默认进入「AI工具」栏目，顶部显示当前栏目的结果总数（如「结果 887/887」）。
-2. 点顶部栏目 tab 切换到 软件测试 / 方案中心 / 关于我们（Prompt、MCP、OpenClaw、Skill 已并入 AI工具，作为侧栏分类，不再单独占一个 tab）。
+1. 打开应用后默认进入「AI资源库」栏目，顶部显示当前栏目的结果总数（如「结果 1388/1388」）。
+2. 点顶部栏目 tab 切换到 软件测试 / 方案中心 / 关于我们（Prompt、MCP、OpenClaw、Skill 已并入 AI资源库，作为侧栏分类，不再单独占一个 tab）。
 3. 在栏目内的分类 pills（如 AI图像、AI视频、AI写作）里点一个，只看这一类。
 4. 在「搜索」框输入关键词并回车，结果数实时变化；支持 `aliases` 别名，搜「通义千问」也能命中。
 5. 想多条件复用时，用深链接把当前状态存进 URL（见第五节）。
@@ -39,11 +39,11 @@
 ![栏目切换、搜索、分类筛选与横向对比演示](screenshots/demo-main.gif)
 
 <details>
-<summary>静态截图：AI 工具 / 软件测试工具</summary>
+<summary>静态截图：AI资源库 / 软件测试工具</summary>
 
-| AI 工具（860 条） | 软件测试工具（45 条） |
+| AI资源库（1388 条） | 软件测试工具（45 条） |
 | --- | --- |
-| ![AI 工具](screenshots/01_ai_tools.jpg) | ![软件测试工具](screenshots/06_test_tools.jpg) |
+| ![AI资源库](screenshots/01_ai_tools.jpg) | ![软件测试工具](screenshots/06_test_tools.jpg) |
 
 </details>
 
@@ -55,7 +55,7 @@
 
 **怎么用**：
 
-1. 进任一栏目（如「AI工具」）。
+1. 进任一栏目（如「AI资源库」）。
 2. 点开卡片区顶部的「工具对比（Beta）」折叠条。
 3. 在下拉里勾选最多 3 个工具（如 ChatGPT / Claude / Gemini）。
 4. 对比表按五个维度并排展示；字段缺失时会从标签和描述里推断，不会直接空白。
@@ -116,13 +116,13 @@
 2. 复制浏览器地址栏的 URL，例如：
 
    ```text
-   http://localhost:8501/?tab=AI工具&q=ChatGPT&category=对话
+   http://localhost:8501/?tab=AI资源库&q=ChatGPT&category=对话
    ```
 
 3. 发给别人，对方打开就是同一个视图。
 4. 源码里对应的函数是 `_hydrate_state_from_query()`，启动时读 `tab`、`q`、`category`、`ann` 四个参数回填状态。
 
-**看什么**：下图用 `?tab=AI工具&q=ChatGPT` 打开，栏目自动选中「AI工具」、搜索框自动填入 ChatGPT、结果收敛到个位数。
+**看什么**：下图用 `?tab=AI资源库&q=ChatGPT` 打开，栏目自动选中「AI资源库」、搜索框自动填入 ChatGPT、结果收敛到个位数。
 
 ![深链接还原筛选状态演示](screenshots/tutorial-deeplink.gif)
 
@@ -158,19 +158,19 @@
 
 **Skill 热点**
 
-「AI 工具」首页热门看板里，热点 Skill 与热门工具上下堆叠。Streamlit 版定时去 GitHub 拉 Star 数和最近提交时间，6 线程并发，缓存 60 分钟；快照写入失败不影响渲染，只退化成静态数据。静态版用同一份种子数据展示，不拉取。
+「AI资源库」首页热门看板里，热点 Skill 与热门工具上下堆叠。Streamlit 版定时去 GitHub 拉 Star 数和最近提交时间，6 线程并发，缓存 60 分钟；快照写入失败不影响渲染，只退化成静态数据。静态版用同一份种子数据展示，不拉取。
 
-![AI 工具 · Skill 分类](screenshots/03_skills.jpg)
+![AI资源库 · Skill 分类](screenshots/03_skills.jpg)
 
-**AI 工具 · Prompt / MCP / OpenClaw 分类，软件测试（含学习资源）**
+**AI资源库 · Prompt / MCP / OpenClaw 分类，软件测试（含学习资源）**
 
 四个资料型栏目沿用同一套搜索、分类筛选、收藏交互，条目构成见 [README 收录了什么](../README.md#收录了什么)。
 
-| AI 工具 · Prompt 分类 | AI 工具 · MCP 分类 |
+| AI资源库 · Prompt 分类 | AI资源库 · MCP 分类 |
 | --- | --- |
 | ![Prompt](screenshots/02_prompts.jpg) | ![MCP](screenshots/04_mcp.jpg) |
 
-| AI 工具 · OpenClaw 分类 | 软件测试（含学习资源） |
+| AI资源库 · OpenClaw 分类 | 软件测试（含学习资源） |
 | --- | --- |
 | ![OpenClaw](screenshots/05_openclaw.jpg) | ![软件测试（Streamlit）](screenshots/07_learning_sites.jpg) |
 
