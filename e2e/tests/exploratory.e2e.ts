@@ -20,9 +20,9 @@ test.describe('探索性：响应式与可访问性', () => {
   test('键盘 Tab 可达栏目并 Enter 切换', async ({ app, browser, screen }) => {
     await app.open();
     // 用键盘聚焦第一个 tab 并按回车
-    await screen.getByRole('tab', 'AI工具').focus();
+    await screen.getByRole('tab', 'AI资源库').focus();
     await browser.keyboard.press('Enter');
-    await expect(screen.getByText('当前栏目：AI工具', { exact: false })).toBeVisible();
+    await expect(screen.getByText('当前栏目：AI资源库', { exact: false })).toBeVisible();
   });
 
   test('skip link 键盘可达', async ({ app, screen }) => {
