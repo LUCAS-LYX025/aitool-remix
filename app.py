@@ -2655,7 +2655,7 @@ _HEADER_CSS = r"""
         }
         .digest-title {
             margin: 0 0 5px;
-            font-size: 1.06rem;
+            font-size: 0.98rem;
             font-weight: 600;
             line-height: 1.45;
         }
@@ -2669,6 +2669,12 @@ _HEADER_CSS = r"""
             font-size: 0.86rem;
             line-height: 1.6;
             color: #5b636d;
+            /* 摘要统一展示三行，避免长短参差把时间轴撑得松紧不一 */
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
         }
         .digest-source { font-size: 0.78rem; color: #8a9199; }
         .digest-time { margin-left: 6px; color: #aeb4ba; }
@@ -4259,12 +4265,13 @@ def _hero_after_search(data: dict) -> str:
     """
     tabs = [str(t) for t in (data.get("tabs") or [])]
     news_tab = next((t for t in tabs if "快报" in t), "")
-    # MCP / Prompt / OpenClaw / Skill 收在「AI资源库」，入口按「栏目 + 分类」
-    # 两级拼 URL，否则点进去只是回到栏目的「全部」。
+    # 四个快捷入口与栏目名一一对应，名实相符：
+    # 前线快报 → 快报栏目；热门工具 → AI资源库；技术资源库 → 技术资源库栏目；
+    # 场景配方 → 方案中心。入口名不再用旧称「每日快讯 / 提示词库」。
     tiles = [
-        ("blue", "✦", "每日快讯", {"tab": news_tab}),
+        ("blue", "✦", "前线快报", {"tab": news_tab}),
         ("green", "◈", "热门工具", {"tab": "AI资源库"}),
-        ("pink", "✎", "提示词库", {"tab": "AI资源库", "category": "AI提示指令"}),
+        ("pink", "✎", "技术资源库", {"tab": TEST_TOOLSET_TAB}),
         ("cyan", "▤", "场景配方", {"tab": "方案中心"}),
     ]
     tile_html = "".join(

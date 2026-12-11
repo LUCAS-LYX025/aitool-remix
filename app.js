@@ -515,12 +515,11 @@
   // 圆角色块 + 大字号排版，不用它的广告位。
   function renderFeatureStrip() {
     const tabs = data.tabs || [];
-    // Prompt 收在 AI资源库 的 AI提示指令 分类，入口要带上 category，否则点进去
-    // 只是回到栏目的「全部」列表。
+    // 四个快捷入口与栏目名一一对应，名实相符，不再用旧称「每日快讯 / 提示词库」。
     const picks = [
-      { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '每日快讯', tone: 'blue', mark: '✦' },
+      { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '前线快报', tone: 'blue', mark: '✦' },
       { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
-      { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], category: 'AI提示指令', text: '提示词库', tone: 'pink', mark: '✎' },
+      { tab: tabs.find((t) => t === '技术资源库') || tabs[1], text: '技术资源库', tone: 'pink', mark: '✎' },
       { tab: tabs.find((t) => t === '方案中心') || tabs[0], text: '场景配方', tone: 'cyan', mark: '▤' },
     ].filter((p) => p.tab);
     return `
