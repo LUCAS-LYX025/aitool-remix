@@ -167,6 +167,20 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 
 </details>
 
+<details>
+<summary><b>Streamlit 版的首屏样式为什么要生成一次？</b></summary>
+
+`app.py` 的 ~98KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。改完 `app.py` 里的 `_HEADER_CSS` 后要重新生成一次：
+
+```bash
+python3 scripts/build_header_css.py          # 重新生成 static/header.<hash>.css
+python3 scripts/build_header_css.py --check  # 只检查外置包是否已同步（CI 用）
+```
+
+文件名带 md5 指纹，内容一变 URL 就变、缓存自动失效；漏跑生成脚本会在 CI 的 `build_header_css.py --check` 和 `tests/test_new_features.py` 里失败。
+
+</details>
+
 ## 为什么是 aitool-remix
 
 把链接收进一个页面只是第一步，**让它能被找到、能被比较、能跟上变化**才是重点。日常用工具时通常卡在这几处：
@@ -249,7 +263,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（7305 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（7331 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 5 个 tab（含前线快报；方案中心内含三视图） | 4 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |

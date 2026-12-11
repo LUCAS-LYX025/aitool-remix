@@ -445,3 +445,15 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 快报设置重排为「常用区 + 高级折叠」：常用区只放三件看得懂的操作——置顶的「立即刷新快报」主按钮、`信息量` 预设（精简/标准/丰富）、`极速模式`（开关配白话说明）；四个数量滑块收进默认收起的 `st.expander「高级设置」`，每个配 `help` 解释控制什么。预设经 `_apply_news_density()` 在滑块实例化前同步到四个滑块（记录 `news_density_applied` 避免覆盖手动微调），不用 `on_change` 回调——AppTest 的 `set_value` 不触发回调，检测式同步两种环境都覆盖。滑块 key 与 label 均不变，深链/测试兼容。
 
 **取舍**：失去「一键直达 AI提示指令」的快捷路径，换来入口名与栏目名一致、认知无歧义；设置项从「五个技术滑块」变成「三个常用操作 + 折叠高级」，新手零认知负担、进阶用户仍可微调，代价是多一层预设与滑块的同步状态需要维护。三类内容（Prompt/MCP/Skill）仍可从 AI资源库 侧栏进入。
+
+## 46. 主 CSS 外置：每次 rerun 从 98KB 降到一行 @import（#197）
+
+**问题**：线上压测（见 `aitool-remix-perf-benchmark-2026-12-11.md`）确认瓶颈约 85% 在 Streamlit Cloud 平台层（冷启动 + 认证跳转 + 框架资源），应用代码本身是毫秒级。但应用层仍有一处确定的浪费：`render_header` 每次 rerun 都用 `st.markdown(_HEADER_CSS, unsafe_allow_html=True)` 把 ~98KB（100,707 bytes）内联 CSS 整块重发，服务端 markdown-it 解析实测 7.7ms/次。一次会话点几十次分类/搜索，累计重传近 10MB。
+
+**方案**：
+- 新增 `scripts/build_header_css.py`，把 `_HEADER_CSS` 的 `<style>` body 写成 `static/header.<md5前8位>.css`；文件名带内容指纹，CSS 一变 URL 就变、浏览器缓存自动失效。这与第 39 条已有的 `sidebar-icons.<hash>.css` 外置完全同构。
+- `render_header` 改为注入一行 `<style>@import url("/app/static/header.<hash>.css")</style>`（约 100 字节），CSS 本体走 `/app/static/` 浏览器缓存，跨 rerun 零重传；静态文件缺失时回退到内联 `_HEADER_CSS`，保证样式不丢。
+- 外置 CSS 以 `sidebar-icons` 的 `@import` 为首条规则（CSS 规范要求 @import 在最前），图标功能不受影响。
+- CI 新增 `build_header_css.py --check` 门禁 + `tests/test_new_features.py` 逐字比对，改了 CSS 忘重新生成会直接失败。
+
+**取舍**：首屏多一次同源静态请求（可被 CDN/浏览器缓存），换来交互阶段每次 rerun 少传 98KB + 少 7.7ms 解析——对「切分类/搜索频繁」的导航站，收益远大于成本。这不改变部署形态，冷启动那 85% 仍需靠静态版边缘部署解决（见压测报告建议一）。
