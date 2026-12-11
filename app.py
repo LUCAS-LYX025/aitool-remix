@@ -2613,7 +2613,11 @@ _HEADER_CSS = r"""
             border-radius: 0;
             background: transparent;
             box-shadow: none;
-            padding: 22px 0 10px;
+            /* #186: 底部留白和 section 自带的 0.8rem 下边距一起去掉，
+               否则和 Streamlit 的 16px flex gap 叠起来，scope 行到搜索框
+               会空出近 70px。 */
+            padding: 22px 0 0;
+            margin: 0 !important;
             text-align: center;
         }
 
@@ -2711,7 +2715,14 @@ _HEADER_CSS = r"""
            搜索框保持铺满（上面那条 :not(:has(.hero-shell)) 负责）。 */
         .stMain:has(.hero-shell) [data-testid="stTextInput"] {
             max-width: 680px;
-            margin: 14px auto 0;
+            margin: 4px auto 0;
+        }
+
+        /* #186: hero 容器自身还揣着 section 的收尾留白，加上 flex gap 之后
+           scope 行到底下搜索框仍空出 60px+。这里把容器尾巴收掉，让短横线
+           到搜索框只留一行呼吸空间。 */
+        .stMain:has(.hero-shell) [data-testid="stElementContainer"]:has(.hero-shell) {
+            margin-bottom: -22px;
         }
         .stMain:has(.hero-shell) [data-testid="stTextInput"] [data-testid="stWidgetLabel"] {
             display: none;
@@ -3217,6 +3228,70 @@ _HEADER_CSS = r"""
             color: #5961f9 !important;
             font-weight: 600;
             box-shadow: inset 0 -2px 0 #5961f9 !important;
+        }
+
+        /* #185: 顶栏这几项是按钮不是链接。个别环境（浏览器扩展、字体回退、
+           focus 态）会给 label 里的文字补一条下划线，长度只盖住文字，
+           和真正选中的 inset 指示条叠在一起，看着就像两个栏目同时选中。
+           这里显式清掉下划线，并把交互反馈补齐：hover 变深、按下下沉、
+           rerun 之前先挂 pending 高亮（否则点完要等半秒才有变化，很像没点动）。 */
+        [data-testid="stRadioGroup"][aria-label="栏目"] label,
+        [data-testid="stRadioGroup"][aria-label="栏目"] label * {
+            text-decoration: none !important;
+            border-bottom: 0 !important;
+            cursor: pointer !important;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            /* 颜色要打到 p 上：深色主题下 Streamlit 给 label 里的 p 单独
+               设置了 color，只改 label 会被 p 自己的声明盖掉。 */
+            [data-testid="stRadioGroup"][aria-label="栏目"] label:hover,
+            [data-testid="stRadioGroup"][aria-label="栏目"] label:hover * {
+                color: #3f46d6 !important;
+            }
+            [data-testid="stRadioGroup"][aria-label="栏目"] [data-selected="true"]:hover label,
+            [data-testid="stRadioGroup"][aria-label="栏目"] [data-selected="true"]:hover label * {
+                color: #5961f9 !important;
+            }
+        }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] label:active {
+            transform: translateY(1px);
+        }
+
+        /* 点击即时反馈：用伪元素闪一条紫线再自己淡出。
+           不直接把颜色/下划线写在 label 上——rerun 之后 React 会把 class
+           复制到新节点，而桥接脚本里的定时器随 iframe 重建一起没了，
+           残留的高亮会让两个栏目同时「选中」。动画结束后 opacity 归零，
+           class 留着也不会有视觉副作用。 */
+        @keyframes nav-pending-fade {
+            0% { opacity: 0.95; }
+            70% { opacity: 0.55; }
+            100% { opacity: 0; }
+        }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] label {
+            position: relative;
+        }
+
+        [data-testid="stRadioGroup"][aria-label="栏目"] label.nav-tab-pending::after {
+            content: '';
+            position: absolute;
+            left: 12px;
+            right: 12px;
+            bottom: 0;
+            height: 2px;
+            border-radius: 2px;
+            background: #5961f9;
+            animation: nav-pending-fade 1.3s ease-out forwards;
+        }
+
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label:hover,
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label:hover * {
+            color: #8f98ff !important;
+        }
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] label.nav-tab-pending::after {
+            background: #8f98ff;
         }
 
         /* 分类快选：目标站是浅灰描边胶囊 + 紫色当前项。 */
@@ -4427,6 +4502,18 @@ _UI_BRIDGE_JS = """
   doc.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.closest) return;
+    // #185: 顶栏栏目点下去要等一次 rerun 才换色，中间那半秒毫无反馈，
+    // 手感上就跟「按钮坏了」一样。这里在点击瞬间先给被点的项挂个
+    // pending 类（只改 class、不碰 React 子树），rerun 完成后节点重建，
+    // 这个类自然消失；万一点击没被受理，3 秒后也会自己摘掉。
+    var navLabel = target.closest('[data-testid="stRadioGroup"][aria-label="栏目"] label');
+    if (navLabel) {
+      var stale = doc.querySelectorAll('.nav-tab-pending');
+      for (var si = 0; si < stale.length; si++) stale[si].classList.remove('nav-tab-pending');
+      navLabel.classList.add('nav-tab-pending');
+      // 这个类只是给伪元素触发一次淡出动画，动画跑完自己收尾，不用定时器
+      // 清理——桥接脚本在 iframe 里，rerun 时定时器会跟着上下文一起消失。
+    }
     // #157: 点分类项右侧的小指向——只切这一棵子树，不 rerun、不滚动。
     var caret = target.closest('[data-side-toggle]');
     if (caret) {

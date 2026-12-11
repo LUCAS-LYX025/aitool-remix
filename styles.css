@@ -1473,6 +1473,24 @@ a.card {
   box-shadow: inset 0 -2px 0 var(--color-primary);
 }
 
+/* #185：顶栏这几项是按钮，不是链接。显式清掉下划线，并补上悬停/按下反馈
+   ——原来 hover 只改 border-color，而这层 border 已经是 0，等于没反应，
+   点下去也要等重渲染才变色，手感很像「按钮坏了」。 */
+.tab-bar .tab-btn {
+  text-decoration: none;
+  transition: color 0.15s ease, transform 0.1s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tab-bar .tab-btn:hover {
+    color: var(--color-primary);
+  }
+}
+
+.tab-bar .tab-btn:active {
+  transform: translateY(1px);
+}
+
 .hero {
   padding: 22px 0 10px;
   text-align: center;
