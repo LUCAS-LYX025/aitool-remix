@@ -65,11 +65,13 @@ AI_NEWS_TAB = "🚀 前线快报"
 # #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
 # 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI工具。
 DEFAULT_TAB = "AI工具"
-# #181/#190：MCP / Prompt / OpenClaw / Skill 都变成 AI工具 下的分类，顶栏入口下线。
-# 老链接 ?tab=MCP、?tab=Skill 仍要能打开，映射成「AI工具 + 同名分类」。
+# MCP / Prompt / OpenClaw / Skill 已作为「AI资源库」大分类迁出 AI工具；老链接保留。
+RESOURCE_TAB = "AI资源库"
 LEGACY_TAB_ALIASES = {
-    "MCP": DEFAULT_TAB, "Prompt": DEFAULT_TAB, "OpenClaw": DEFAULT_TAB, "Skill": DEFAULT_TAB
+    "MCP": RESOURCE_TAB, "Prompt": RESOURCE_TAB, "OpenClaw": RESOURCE_TAB, "Skill": RESOURCE_TAB
 }
+# Prompt 分类统一改名为 ai-bot.cn 的「AI提示指令」，老深链仍指向旧分类名。
+LEGACY_CATEGORY_ALIASES = {"Prompt": "AI提示指令"}
 RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
@@ -457,15 +459,14 @@ def _hydrate_state_from_query(data: dict) -> None:
 
     tabs = [str(x) for x in (data.get("tabs") or [])]
     requested_tab = params.get("tab", "").strip()
-    # #181/#190：MCP / Prompt / OpenClaw / Skill 都并进 AI工具 成了分类，顶栏不再有这些栏。
-    # 老书签/外链的 ?tab=MCP、?tab=Skill 之类仍按「AI工具 + 同名分类」落地，而不是掉回首页。
+    # MCP / Prompt / OpenClaw / Skill 已迁到「AI资源库」；老深链按「AI资源库 + 同名分类」落地。
     legacy_tab = requested_tab if requested_tab in LEGACY_TAB_ALIASES else ""
     if legacy_tab:
         target_tab = LEGACY_TAB_ALIASES[legacy_tab]
         if target_tab in tabs:
             params = dict(params)
             params["tab"] = target_tab
-            params.setdefault("category", legacy_tab)
+            params.setdefault("category", LEGACY_CATEGORY_ALIASES.get(legacy_tab, legacy_tab))
             requested_tab = target_tab
     active_tab = requested_tab if requested_tab in tabs else str(st.session_state.get("active_tab", "")).strip()
     if requested_tab in tabs:
@@ -3540,10 +3541,8 @@ _HEADER_CSS = r"""
         .section-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 14px; border-radius: 999px; background: var(--color-primary, #5961f9); color: #fff; font-size: 14px; font-weight: 600; }
         .section-pill--clock { background: linear-gradient(100deg, #7c4ddb, #ee9ae5); }
         .section-count { font-size: 12px; color: var(--text-muted, #646c75); }
-        /* #188: 热门池按小时轮换，标题右侧给出批次时间与 Skill 索引入口。 */
+        /* #188: 热门池按小时轮换，标题右侧给出批次时间。 */
         .section-rotated { font-size: 12px; color: var(--text-muted, #646c75); }
-        .section-skill-link { margin-left: auto; text-decoration: none; color: var(--color-primary, #5961f9); font-weight: 600; }
-        .section-skill-link:hover { text-decoration: underline; }
         .tool-section[data-section="hot"] .mini-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
         .section-grid { margin-bottom: 8px; }
 
@@ -4067,10 +4066,14 @@ def _search_groups(data: dict) -> list[dict]:
 
 
 def _site_total(data: dict) -> int:
-    """Same seven sections the static build counts in its hero (#138)."""
+    """Same four sections the static build counts in its hero (#138).
+
+    prompts / skills / mcps / openClaw are folded into aiResources, so counting
+    them separately would double-count those entries.
+    """
     return sum(
         len(data.get(key) or [])
-        for key in ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
+        for key in ("aiTools", "aiResources", "testTools", "learningSites")
     )
 
 
@@ -4083,12 +4086,12 @@ def _hero_after_search(data: dict) -> str:
     """
     tabs = [str(t) for t in (data.get("tabs") or [])]
     news_tab = next((t for t in tabs if "快报" in t), "")
-    # #181/#190: MCP / Prompt / OpenClaw / Skill 都并进 AI工具 成了分类，入口按
-    # 「栏目 + 分类」两级拼 URL，否则点进去只是回到 AI工具 的「全部」。
+    # MCP / Prompt / OpenClaw / Skill 收在「AI资源库」，入口按「栏目 + 分类」
+    # 两级拼 URL，否则点进去只是回到栏目的「全部」。
     tiles = [
         ("blue", "✦", "每日快讯", {"tab": news_tab}),
         ("green", "◈", "热门工具", {"tab": "AI工具"}),
-        ("pink", "✎", "提示词库", {"tab": "AI工具", "category": "Prompt"}),
+        ("pink", "✎", "提示词库", {"tab": "AI资源库", "category": "AI提示指令"}),
         ("cyan", "▤", "场景配方", {"tab": "方案中心"}),
     ]
     tile_html = "".join(
@@ -5334,7 +5337,7 @@ SECTION_PREVIEW_COUNT = 20
 # #160/#168: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
 # 软件测试也是列表栏目（测试工具 + 学习资源共 10 个分类），「全部」必须按左侧
 # 目录分组铺开；只有方案中心是独立工作台面板。
-SECTION_TABS = ("AI工具", TEST_TOOLSET_TAB)
+SECTION_TABS = ("AI工具", RESOURCE_TAB, TEST_TOOLSET_TAB)
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
@@ -5355,6 +5358,15 @@ CATEGORY_ICON_SLUGS = {
     "软件测试": "flask",
     "方案中心": "layers",
     "AI工具": "sparkle",
+    "AI资源库": "folder",
+    "AI开发": "code",
+    "AI聊天助手": "chat",
+    "AI智能体": "brain",
+    "AI设计": "palette",
+    "AI音频": "mic",
+    "AI搜索": "globe",
+    "AI内容检测": "shield",
+    "AI提示指令": "sparkle",
     "AI图像": "image",
     "AI视频": "video",
     "AI写作": "pen",
@@ -5369,6 +5381,8 @@ CATEGORY_ICON_SLUGS = {
     "设计工具": "palette",
     "AI3D": "cube",
     "AI训练模型": "network",
+    "AI开发平台": "network",
+    "模型社区": "network",
     "AI办公": "folder",
     "AI影音编辑": "film",
     "支付与卡": "card",
@@ -5634,11 +5648,7 @@ def _render_one_section(
         visible, refreshed_at = hot_rotation_batch(
             pool, datetime.now(timezone.utc).timestamp(), window_seconds=HOT_ROTATE_SECONDS
         )
-        refresh_note = (
-            f"<span class='section-rotated'>轮换更新于 {escape(refreshed_at)} · 池内 {len(pool)} 个</span>"
-            "<a class='section-more section-skill-link' href='?tab=AI工具&category=Skill' "
-            "title='Skill 完整索引已并入 AI工具·Skill 分类'>Skill 全量索引 »</a>"
-        )
+        refresh_note = f"<span class='section-rotated'>轮换更新于 {escape(refreshed_at)} · 池内 {len(pool)} 个</span>"
     else:
         visible = pool if expanded else pool[:SECTION_PREVIEW_COUNT]
     cards = "".join(_mini_card_html(it, link_failed, local_icons, name_overrides) for it in visible)

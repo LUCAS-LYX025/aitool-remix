@@ -400,7 +400,7 @@ def test_ai_tools_data_grew_with_2026_tools(offline_app, data):
     tools = {t["name"] for t in data["aiTools"]}
     for required in ("Manus", "Claude Code", "OpenAI Codex", "Suno", "Grok", "Gamma", "Dify"):
         assert required in tools, f"{required} missing from aiTools"
-    agents = [t for t in data["aiTools"] if t["category"] == "智能体"]
+    agents = [t for t in data["aiTools"] if t["category"] == "AI智能体"]
     assert len(agents) >= 10, "智能体 category should no longer be a stub"
 
 
@@ -443,11 +443,11 @@ def test_every_tool_section_renders(offline_app, tab):
 
 
 def test_hero_prompt_tile_deep_links_into_the_merged_category(app_module):
-    """#181: Prompt 并入 AI工具 后，提示词库入口的 URL 要带 category=Prompt，
-    否则点进去只是回到 AI工具 的「全部」列表。"""
+    """提示词库入口要落到「AI资源库 + AI提示指令」分类，
+    否则点进去只是回到栏目的「全部」列表。"""
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     html = app_module._hero_after_search(data)
-    assert "category=Prompt" in html, "提示词库入口要带 Prompt 分类"
+    assert "category=AI%E6%8F%90%E7%A4%BA%E6%8C%87%E4%BB%A4" in html, "提示词库入口要带 AI提示指令 分类"
     assert html.count("feature-tile") == 4, "四个快捷入口都要在（含提示词库）"
     # 其余三个入口仍是纯栏目跳转
     assert "tab=%E6%96%B9%E6%A1%88%E4%B8%AD%E5%BF%83" in html, "场景配方仍跳方案中心"
@@ -499,8 +499,8 @@ def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
 
 @pytest.mark.parametrize("gone", ["MCP", "Prompt", "OpenClaw", "Skill"])
 def test_merged_tabs_left_the_top_nav_but_keep_their_old_deep_links(offline_app, gone):
-    """#181/#190 收尾：MCP / Prompt / OpenClaw / Skill 并入 AI工具 分类后，顶栏不再有
-    这些入口；老书签 ?tab=MCP、?tab=Skill 之类仍要落到「AI工具 + 同名分类」。"""
+    """MCP / Prompt / OpenClaw / Skill 已迁到「AI资源库」大分类，顶栏不再有这些入口；
+    老书签 ?tab=MCP、?tab=Skill 之类仍要落到「AI资源库 + 同名分类」。"""
     at = _app(offline_app / "app.py")
     at.run()
     assert gone not in list(at.radio[0].options), f"顶栏还留着 {gone} 入口"
@@ -509,8 +509,9 @@ def test_merged_tabs_left_the_top_nav_but_keep_their_old_deep_links(offline_app,
     at.query_params["tab"] = gone
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert at.radio[0].value == "AI工具", f"老 {gone} 链接要落到 AI工具"
-    assert at.session_state["category_AI工具"] == gone, f"且预选 {gone} 分类"
+    assert at.radio[0].value == "AI资源库", f"老 {gone} 链接要落到 AI资源库"
+    expected = {"Prompt": "AI提示指令"}.get(gone, gone)
+    assert at.session_state["category_AI资源库"] == expected, f"且预选 {expected} 分类"
 
 
 def test_subfilter_cards_pre_rendered_with_markers(offline_app):

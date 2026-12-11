@@ -18,14 +18,14 @@ ROOT = Path(__file__).resolve().parent.parent
 DATA_JSON = ROOT / "data.json"
 DATA_JS = ROOT / "data.js"
 
-ITEM_KEYS = ["aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw"]
+# 4 unique data sources. prompts / skills / mcps / openClaw are folded into
+# aiResources (each entry carries a `category` of MCP / Prompt / OpenClaw / Skill),
+# so counting them again would double the site total.
+ITEM_KEYS = ["aiTools", "aiResources", "testTools", "learningSites"]
 CATEGORY_MAP = {
     "aiTools": "aiCategories",
-    "prompts": "promptCategories",
-    "skills": "skillCategories",
-    "mcps": "mcpCategories",
+    "aiResources": "resourceCategories",
     "testTools": "testCategories",
-    "openClaw": "openClawCategories",
     "learningSites": "learningSitesCategories",
 }
 COMPARE_FIELDS = ("price", "openSource", "api", "chinese", "scenarios")
