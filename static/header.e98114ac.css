@@ -1204,7 +1204,8 @@
             overflow: hidden;
         }
         .daily-digest-head {
-            padding: 12px 18px;
+            display: flex; align-items: center; gap: 12px;
+            padding: 10px 18px;
             border-bottom: 1px solid #e5eff8;
             background: linear-gradient(90deg, #eef0ff, #fdf4fb);
             color: #4b52e0;
@@ -1235,36 +1236,57 @@
             border-radius: 2px;
             background: #5961f9;
         }
-        .digest-list {
-            margin: 0 0 0 4px;
-            padding: 0 0 4px 18px;
-            border-left: 2px solid #e4e9fb;
+        .digest-list { margin: 0; padding: 0; border-left: none; }
+        /* #198：每日快讯改成图文卡片行——左图右文，标题放大，底部一行分类/来源/时间 */
+        .digest-item {
+            display: flex; gap: 16px; align-items: stretch;
+            padding: 16px 18px; border-bottom: 1px solid #eef1f6;
+            transition: background-color .15s ease;
         }
-        .digest-item { position: relative; padding: 10px 0 14px 4px; display: flex; gap: 12px; align-items: flex-start; }
-        .digest-body { flex: 1 1 auto; min-width: 0; }
-        /* #197：有封面图才渲染缩略图，加载失败由 onerror 整块隐藏 */
+        .digest-item:last-child { border-bottom: none; }
+        .digest-item:hover { background: #fafbff; }
+        .digest-body { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+        .digest-foot { margin-top: auto; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .digest-tabs {
+            display: flex; align-items: center; gap: 2px; margin-left: auto;
+            overflow-x: auto; scrollbar-width: none;
+        }
+        .digest-tabs::-webkit-scrollbar { display: none; }
+        .digest-tab {
+            padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+            font-size: .78rem; font-weight: 500; color: #5f6673 !important;
+            text-decoration: none !important; transition: background-color .15s ease, color .15s ease;
+        }
+        .digest-tab:hover { background: #eef1f6; color: #212529 !important; }
+        .digest-tab.active,
+        .digest-tab.active:hover { background: var(--color-primary, #5961f9) !important; color: #fff !important; font-weight: 600; }
+        html[data-theme="dark"] .digest-tab { color: #8b929a !important; }
+        html[data-theme="dark"] .digest-tab:hover { background: #2b3038 !important; color: #e6e8ea !important; }
+        html[data-theme="dark"] .digest-tab.active,
+        html[data-theme="dark"] .digest-tab.active:hover { background: #5961f9 !important; color: #fff !important; }
+        html[data-theme="dark"] .digest-cat { background: #2d3160 !important; color: #a9b0ff !important; }
+        .digest-cat {
+            padding: 2px 9px; border-radius: 999px; background: #eef0ff;
+            color: #5961f9 !important; font-size: .72rem; font-weight: 600; white-space: nowrap;
+        }
+        /* 有封面图才渲染，加载失败/尺寸异常由脚本隐藏，不留破图 */
         .news-thumb {
-            flex: 0 0 auto; display: block; width: 76px; height: 76px; border-radius: 10px;
-            overflow: hidden; background: #eef2f7; border: 1px solid #e7eef6;
+            flex: 0 0 auto; display: block; border-radius: 10px;
+            overflow: hidden; background: #eef2f7;
         }
         .news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .digest-thumb { flex: 0 0 240px; width: 240px; height: 150px; }
         .hot-card .news-thumb { width: 62px; height: 62px; border-radius: 9px; }
         .hot-body { display: flex; gap: 10px; align-items: flex-start; }
         .hot-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
-        .digest-item::before {
-            content: "";
-            position: absolute;
-            left: -25px;
-            top: 17px;
-            width: 9px;
-            height: 9px;
-            border-radius: 50%;
-            background: #ffffff;
-            border: 2px solid #5961f9;
+        @media (max-width: 720px) {
+            .digest-item { padding: 14px 12px; gap: 12px; }
+            .digest-thumb { flex: 0 0 120px; width: 120px; height: 84px; }
         }
+
         .digest-title {
-            margin: 0 0 6px !important;
-            font-size: 0.95rem !important;
+            margin: 0 !important;
+            font-size: 1.05rem !important;
             font-weight: 600 !important;
             line-height: 1.5 !important;
         }
@@ -1274,15 +1296,15 @@
         }
         .digest-title a:hover { color: #5961f9 !important; }
         .digest-summary {
-            margin: 0 0 7px !important;
+            margin: 0 !important;
             font-size: 0.84rem !important;
-            line-height: 1.6;
+            line-height: 1.62;
             color: #5b636d !important;
-            /* 摘要统一展示三行，避免长短参差把时间轴撑得松紧不一 */
+            /* 卡片行内摘要两行足够，超出省略，保证每行高度一致 */
             display: -webkit-box;
             -webkit-box-orient: vertical;
-            -webkit-line-clamp: 3;
-            line-clamp: 3;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
             overflow: hidden;
         }
         .digest-source { font-size: 0.75rem !important; color: #8a9199 !important; }

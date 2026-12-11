@@ -601,3 +601,15 @@ def test_pick_news_image_prefers_media_thumbnail(app_module):
     assert pick(logo, "", "https://example.com/") == ""
 
     assert pick(ET.fromstring("<item><title>T</title></item>"), "", "") == ""
+
+
+def test_news_category_covers_six_tabs(app_module):
+    """#198: 每日快讯分五类 + 全部，关键词分流要落到对应分类。"""
+    cats = app_module.NEWS_CATEGORIES
+    assert cats[0] == "全部" and len(cats) == 6
+    cls = app_module._news_category
+    assert cls({"title": "OpenAI releases GPT-5.2 with longer context", "summary": ""}) == "大模型"
+    assert cls({"title": "arXiv paper proposes a new benchmark", "summary": "实验结果"}) == "研究论文"
+    assert cls({"title": "开源 agent 框架上线 GitHub", "summary": ""}) == "开源工具"
+    assert cls({"title": "某公司完成 3 亿融资，估值翻倍", "summary": ""}) == "行业动态"
+    assert cls({"title": "无关键词的一条快讯", "summary": ""}) == "行业动态"
