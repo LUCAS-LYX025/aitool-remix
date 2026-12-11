@@ -11,7 +11,7 @@ test.describe('v1.2.0 新特性', () => {
     }
     await heroGroups.getByRole('button', 'AI').tap();
     // 切到 AI 组后仍在当前页，搜索框保留
-    await expect(screen.getByRole('heading', 'Lucas 常用网站与工具导航')).toBeVisible();
+    await expect(screen.getByRole('heading', 'AI资源库 · Lucas 的网站与工具导航')).toBeVisible();
   });
 
   test('技术资源库栏目可展开子分类', async ({ app, screen }) => {

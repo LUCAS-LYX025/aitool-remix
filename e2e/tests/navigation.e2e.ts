@@ -18,7 +18,7 @@ test.describe('栏目导航', () => {
     await app.open();
     await screen.getByRole('tab', 'AI资源库').tap();
 
-    await expect(screen.getByRole('heading', 'Lucas 常用网站与工具导航')).toBeVisible();
+    await expect(screen.getByRole('heading', 'AI资源库 · Lucas 的网站与工具导航')).toBeVisible();
     await expect(screen.getByText('当前栏目：AI资源库', { exact: false })).toBeVisible();
     // v1.2.0 首页是精选分组卡片墙，验证热门工具分组与卡片链接出现
     await expect(screen.getByText('热门工具', { exact: false }).first()).toBeVisible();
