@@ -1000,15 +1000,23 @@ test('#181: MCP 收在 AI资源库，点分类就地筛选', () => {
   dom.window.close();
 });
 
-test('#181: Prompt / OpenClaw 收在 AI资源库，提示词库入口带分类', () => {
+test('#196: 快捷入口名实相符，Prompt / OpenClaw 收在 AI资源库', () => {
   const dom = boot();
   const { document } = dom.window;
   const data = dom.window.APP_DATA;
-  const tile = [...document.querySelectorAll('.feature-tile')].find((t) => t.textContent.includes('提示词库'));
-  assert.ok(tile, '提示词库入口还在（指向 AI资源库 的 AI提示指令 分类）');
-  assert.strictEqual(tile.getAttribute('data-feature-tab'), 'AI资源库', '入口先切到 AI资源库');
-  assert.strictEqual(tile.getAttribute('data-feature-category'), 'AI提示指令', '入口要带上 AI提示指令 分类');
-  tile.click();
+  const tiles = [...document.querySelectorAll('.feature-tile')];
+  const names = tiles.map((t) => t.textContent);
+  assert.ok(names.some((n) => n.includes('前线快报')), '前线快报 入口在（不是旧名「每日快讯」）');
+  assert.ok(names.some((n) => n.includes('技术资源库')), '技术资源库 入口在（不是旧名「提示词库」）');
+  assert.ok(!names.some((n) => n.includes('每日快讯')), '旧的「每日快讯」入口名不应再出现');
+  assert.ok(!names.some((n) => n.includes('提示词库')), '旧的「提示词库」入口名不应再出现');
+  const techTile = tiles.find((t) => t.textContent.includes('技术资源库'));
+  assert.strictEqual(techTile.getAttribute('data-feature-tab'), '技术资源库', '入口落到技术资源库栏目');
+  assert.strictEqual(techTile.getAttribute('data-feature-category'), null, '入口不再带旧分类深链');
+
+  // AI提示指令 / OpenClaw 仍收在 AI资源库：切到该栏目后侧栏可见、计数正确。
+  const aiTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI资源库');
+  aiTab.click();
   const cats = [...document.querySelectorAll('[data-side-list] [data-category]')].map((b) =>
     b.getAttribute('data-category')
   );
@@ -1023,9 +1031,5 @@ test('#181: Prompt / OpenClaw 收在 AI资源库，提示词库入口带分类',
     (b) => b.getAttribute('data-category') === 'OpenClaw'
   );
   assert.ok(clawBtn.textContent.includes('(23)'), 'OpenClaw 计数等于 23 条');
-  const active = [...document.querySelectorAll('[data-side-list] [data-category]')].filter(
-    (b) => b.getAttribute('aria-pressed') === 'true'
-  );
-  assert.deepStrictEqual(active.map((b) => b.getAttribute('data-category')), ['AI提示指令'], '落地就是 AI提示指令 分类');
   dom.window.close();
 });

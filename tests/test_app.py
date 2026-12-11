@@ -419,6 +419,29 @@ def test_news_tab_renders_filters_and_auto_refresh_fragment(offline_app):
     assert {"每个来源抓取条数", "页面最多展示事件", "热榜展示条数"} <= sliders
 
 
+def test_news_sidebar_density_preset_updates_sliders(offline_app):
+    """#196: 信息量预设是一级操作，切换后批量写入高级滑块的值。"""
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "🚀 前线快报"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    density = next((s for s in at.selectbox if s.label == "信息量"), None)
+    assert density is not None, "常用区要有「信息量」预设"
+    assert "标准（推荐）" in density.options, "预设要有标准档"
+    # 切到「精简」应把四个滑块改到精简档
+    density.set_value("精简（加载更快）")
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    by_key = {s.key: s.value for s in at.slider}
+    assert by_key.get("news_per_feed") == 4
+    assert by_key.get("news_max_total") == 20
+    assert by_key.get("news_hot_count") == 6
+    assert by_key.get("news_agent_focus_count") == 4
+    # 刷新按钮与极速开关都在常用区
+    assert any(b.label == "立即刷新快报" for b in at.button), "刷新按钮要在侧栏"
+    assert any(t.label == "极速模式（推荐）" for t in at.toggle), "极速模式开关要在侧栏"
+
+
 def test_news_tab_deep_link_keyword(offline_app):
     at = _app(offline_app / "app.py")
     at.query_params["tab"] = "🚀 前线快报"
@@ -442,14 +465,19 @@ def test_every_tool_section_renders(offline_app, tab):
     assert not at.exception, [f"{tab}: {e.value}" for e in at.exception]
 
 
-def test_hero_prompt_tile_deep_links_into_the_merged_category(app_module):
-    """提示词库入口要落到「AI资源库 + AI提示指令」分类，
-    否则点进去只是回到栏目的「全部」列表。"""
+def test_hero_quick_tiles_match_tab_names(app_module):
+    """四个快捷入口名实相符：前线快报/热门工具/技术资源库/场景配方，
+    不再用旧称「每日快讯 / 提示词库」，且都落到对应栏目。"""
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     html = app_module._hero_after_search(data)
-    assert "category=AI%E6%8F%90%E7%A4%BA%E6%8C%87%E4%BB%A4" in html, "提示词库入口要带 AI提示指令 分类"
-    assert html.count("feature-tile") == 4, "四个快捷入口都要在（含提示词库）"
-    # 其余三个入口仍是纯栏目跳转
+    assert html.count("feature-tile") == 4, "四个快捷入口都要在"
+    assert "前线快报" in html, "前线快报 入口在（不是旧名「每日快讯」）"
+    assert "技术资源库" in html, "技术资源库 入口在（不是旧名「提示词库」）"
+    assert "每日快讯" not in html, "旧的「每日快讯」入口名不应再出现"
+    assert "提示词库" not in html, "旧的「提示词库」入口名不应再出现"
+    # 技术资源库入口落到技术资源库栏目，不再带 AI提示指令 分类
+    assert "tab=%E6%8A%80%E6%9C%AF%E8%B5%84%E6%BA%90%E5%BA%93" in html, "技术资源库入口要跳技术资源库栏目"
+    assert "category=AI%E6%8F%90%E7%A4%BA%E6%8C%87%E4%BB%A4" not in html, "入口不再带旧分类深链"
     assert "tab=%E6%96%B9%E6%A1%88%E4%B8%AD%E5%BF%83" in html, "场景配方仍跳方案中心"
 
 

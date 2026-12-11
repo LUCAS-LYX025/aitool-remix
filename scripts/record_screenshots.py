@@ -175,7 +175,9 @@ def record_demo_main(pw):
     browser, page = open_page(pw, {"width": 1200, "height": 714})
     frames = []
     frame(page, frames, pause=400)
-    page.locator('.feature-tile.pink').click(); frame(page, frames)  # 提示词库 = AI资源库·Prompt
+    # quick tiles now map 1:1 to tabs; Prompt/Skill live in AI资源库's sidebar.
+    page.locator('[data-tab="AI资源库"]').click(); frame(page, frames)
+    page.locator('aside [data-category="AI提示指令"]').click(); frame(page, frames)
     page.locator('aside [data-category="Skill"]').click(); frame(page, frames)
     page.locator('[data-tab="AI资源库"]').click(); frame(page, frames)
     type_slow(page, '[data-search-input]', 'ChatGPT'); frame(page, frames)

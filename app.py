@@ -2655,7 +2655,7 @@ _HEADER_CSS = r"""
         }
         .digest-title {
             margin: 0 0 5px;
-            font-size: 1.06rem;
+            font-size: 0.98rem;
             font-weight: 600;
             line-height: 1.45;
         }
@@ -2669,6 +2669,12 @@ _HEADER_CSS = r"""
             font-size: 0.86rem;
             line-height: 1.6;
             color: #5b636d;
+            /* 摘要统一展示三行，避免长短参差把时间轴撑得松紧不一 */
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
         }
         .digest-source { font-size: 0.78rem; color: #8a9199; }
         .digest-time { margin-left: 6px; color: #aeb4ba; }
@@ -4259,12 +4265,13 @@ def _hero_after_search(data: dict) -> str:
     """
     tabs = [str(t) for t in (data.get("tabs") or [])]
     news_tab = next((t for t in tabs if "快报" in t), "")
-    # MCP / Prompt / OpenClaw / Skill 收在「AI资源库」，入口按「栏目 + 分类」
-    # 两级拼 URL，否则点进去只是回到栏目的「全部」。
+    # 四个快捷入口与栏目名一一对应，名实相符：
+    # 前线快报 → 快报栏目；热门工具 → AI资源库；技术资源库 → 技术资源库栏目；
+    # 场景配方 → 方案中心。入口名不再用旧称「每日快讯 / 提示词库」。
     tiles = [
-        ("blue", "✦", "每日快讯", {"tab": news_tab}),
+        ("blue", "✦", "前线快报", {"tab": news_tab}),
         ("green", "◈", "热门工具", {"tab": "AI资源库"}),
-        ("pink", "✎", "提示词库", {"tab": "AI资源库", "category": "AI提示指令"}),
+        ("pink", "✎", "技术资源库", {"tab": TEST_TOOLSET_TAB}),
         ("cyan", "▤", "场景配方", {"tab": "方案中心"}),
     ]
     tile_html = "".join(
@@ -6518,30 +6525,75 @@ def _render_news_body(
     )
 
 
+# #196: 侧栏设置从「五个裸滑块」重排为「常用区 + 高级折叠」。信息量预设
+# 一键设定下面四个数值滑块的规模，滑块 key 保持不变（深链/测试兼容）。
+_NEWS_DENSITY_PRESETS = {
+    "标准（推荐）": {"news_per_feed": 8, "news_max_total": 70, "news_hot_count": 12, "news_agent_focus_count": 10},
+    "精简（加载更快）": {"news_per_feed": 4, "news_max_total": 20, "news_hot_count": 6, "news_agent_focus_count": 4},
+    "丰富（看得更全）": {"news_per_feed": 15, "news_max_total": 120, "news_hot_count": 20, "news_agent_focus_count": 18},
+}
+
+
+def _apply_news_density() -> None:
+    """预设变更时，把该档的数值写进高级滑块。
+
+    在滑块实例化之前调用（见 render_ai_news_tab），用「已应用档位」记录
+    避免每轮 rerun 都覆盖用户手动微调过的高级滑块。不用 on_change 回调：
+    AppTest 的 set_value 不触发回调，检测式同步两种环境都能覆盖。
+    """
+    density = st.session_state.get("news_density", "")
+    if st.session_state.get("news_density_applied") == density:
+        return
+    preset = _NEWS_DENSITY_PRESETS.get(density)
+    if preset:
+        for key, value in preset.items():
+            st.session_state[key] = value
+        st.session_state["news_density_applied"] = density
+
+
 def render_ai_news_tab(data: dict | None = None) -> None:
     # Sidebar settings live OUTSIDE the auto-refresh fragment: the timed pull
     # re-renders only _render_news_body, so keyword/sources/regions/sliders
     # keep their state instead of being wiped by a full-page reload (#10).
+    # #196: 常用区只放「刷新 / 信息量 / 极速模式」三个看得懂的操作，
+    # 四个数量滑块收进「高级设置」折叠区，各自配 help 解释控制什么。
     with st.sidebar:
         st.markdown("### 快报设置")
-        max_per_feed = st.slider("每个来源抓取条数", min_value=4, max_value=30, value=8, key="news_per_feed")
+        st.caption("调整下面的选项，快报会按你的选择重新聚合。")
+        if st.button("立即刷新快报", key="news_refresh", use_container_width=True, type="primary"):
+            st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
+        st.selectbox(
+            "信息量",
+            list(_NEWS_DENSITY_PRESETS),
+            key="news_density",
+            help="一键决定看多少条：精简=加载更快，丰富=覆盖更全。想精确控制请展开下方高级设置。",
+        )
+        # 预设变化后、滑块实例化前同步数值（见 _apply_news_density 注释）。
+        _apply_news_density()
         quick_mode = st.toggle(
             "极速模式（推荐）",
             value=True,
             key="news_quick_mode",
-            help="开启后仅抓取官方与媒体源，页面加载更快。",
+            help="开启：只看官方和媒体来源，加载更快。关闭：额外抓取社交平台的讨论，更全但更慢。",
         )
-        max_total = st.slider("页面最多展示事件", min_value=20, max_value=140, value=70, key="news_max_total")
-        hot_count = st.slider("热榜展示条数", min_value=6, max_value=25, value=12, key="news_hot_count")
-        agent_focus_count = st.slider(
-            "Claude/Codex 专区条数",
-            min_value=4,
-            max_value=24,
-            value=10,
-            key="news_agent_focus_count",
-        )
-        if st.button("刷新快报", key="news_refresh"):
-            st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
+        with st.expander("高级设置（数量微调）", expanded=False):
+            st.caption("一般不用改。拖动滑块可覆盖上方「信息量」预设。")
+            max_per_feed = st.slider(
+                "每个来源抓取条数", min_value=4, max_value=30, value=8, key="news_per_feed",
+                help="每个新闻源最多抓几条。数字越大越全，但加载越慢。",
+            )
+            max_total = st.slider(
+                "页面最多展示事件", min_value=20, max_value=140, value=70, key="news_max_total",
+                help="整个快报页最多显示多少条新闻。",
+            )
+            hot_count = st.slider(
+                "热榜展示条数", min_value=6, max_value=25, value=12, key="news_hot_count",
+                help="顶部「热度榜」里显示几条。",
+            )
+            agent_focus_count = st.slider(
+                "Claude/Codex 专区条数", min_value=4, max_value=24, value=10, key="news_agent_focus_count",
+                help="专门讲 Claude / Codex 的板块显示几条。",
+            )
     _render_news_body(
         data,
         max_per_feed=max_per_feed,
