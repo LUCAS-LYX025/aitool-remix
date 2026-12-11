@@ -3504,6 +3504,11 @@ _HEADER_CSS = r"""
             box-shadow: 0 2px 8px rgba(16, 20, 30, .08) !important;
             z-index: 1002 !important;
         }
+        /* header 的子元素整体 visibility:hidden 会连图标一起藏掉，
+           只剩一个空白圆角框（用户眼里就是「一个没内容的方块」）。 */
+        html.native-sidebar-collapsed header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] * {
+            visibility: visible !important;
+        }
         @media (min-width: 992px) {
             html.native-sidebar-collapsed [data-testid="stRadioGroup"][aria-label="栏目"] {
                 left: 60px !important;
@@ -3511,6 +3516,12 @@ _HEADER_CSS = r"""
             /* 原生收起态下 » 已经负责展开，汉堡再显示就是两个重复入口。 */
             html.native-sidebar-collapsed .sidebar-toggle {
                 display: none !important;
+            }
+            /* #199: 侧栏收成 80px rail 后，导航左缘从 220 变成 80，汉堡必须
+               一起左移；否则它停在 220 压在第一个栏目「前线快报」上，左边
+               还空出 60px 一条白。 */
+            html.sidebar-collapsed .sidebar-toggle {
+                left: 80px !important;
             }
         }
 
@@ -3852,6 +3863,12 @@ _HEADER_CSS = r"""
            静态版窄屏有 chips 兜底，Streamlit 没有，所以必须给一个能打开的入口。 */
         .aitool-sidebar-backdrop { display: none; }
         @media (max-width: 991px) {
+            /* #199: 窄屏的侧栏是覆盖式抽屉（默认 translateX(-100%) 藏在屏外），
+               但顶栏导航 left 还停在桌面端的 220px，抽屉收着的时候左上角就
+               空出一大块白板。抽屉态下顶栏贴左，60px 左内边距正好给汉堡让位。 */
+            [data-testid="stRadioGroup"][aria-label="栏目"] {
+                left: 0 !important;
+            }
             [data-testid="stSidebar"] {
                 position: fixed !important;
                 top: 0 !important;
@@ -5116,6 +5133,13 @@ _UI_BRIDGE_JS = """
       var next = !doc.documentElement.classList.contains('sidebar-collapsed');
       doc.documentElement.classList.toggle('sidebar-collapsed', next);
       try { win.localStorage.setItem(KEY, next ? '1' : '0'); } catch (e) {}
+      // #199: 折叠会把导航左缘 220 ↔ 80 来回挪，汉堡不跟着走就会停在旧
+      // 位置压在栏目文字上。等一帧让新布局落定，再按导航实际左缘重贴。
+      win.requestAnimationFrame(function () {
+        var b2 = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
+        var t2 = doc.querySelector('[data-sidebar-toggle]');
+        if (b2 && t2) placeToggle(t2, b2);
+      });
       return;
     }
     // #156: 切分组——只切标签与下方目标组的显隐，不 rerun、不开新页签，
