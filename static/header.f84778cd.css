@@ -2113,7 +2113,7 @@
             content: '';
             display: block;
             height: 74px;
-            background: #ffffff url('/app/static/sidebar-logo.svg') 16px center / 156px auto no-repeat;
+            background: #ffffff url('/app/static/sidebar-logo.a2b6a4fa.svg') 16px center / 156px auto no-repeat;
             border-bottom: 1px solid #e4e7ea;
         }
 
@@ -2201,7 +2201,7 @@
 
         @media (prefers-color-scheme: dark) {
             [data-testid="stSidebar"]::before {
-                background-image: url('/app/static/sidebar-logo-dark.svg');
+                background-image: url('/app/static/sidebar-logo-dark.809a9f87.svg');
             }
         }
 
@@ -2628,7 +2628,7 @@
             /* #177: 原来只换了 logo 图，`background` 简写里的白底还留着，
                深色下侧栏顶部是一块突兀的白条。 */
             background-color: #1b1e22;
-            background-image: url('/app/static/sidebar-logo-dark.svg');
+            background-image: url('/app/static/sidebar-logo-dark.809a9f87.svg');
             border-bottom-color: #2c3037;
         }
         html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {

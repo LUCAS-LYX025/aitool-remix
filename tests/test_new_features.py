@@ -266,7 +266,9 @@ def test_cloud_payload_stays_small():
         "icon CSS 要按内容指纹引用（sidebar-icons.<hash>.css），"
         "否则缓存里的旧副本会让新分类掉图标"
     )
-    assert app._embedded_asset("logo-remix.svg") == "/app/static/logo-remix.svg"
+    # #198: 品牌 logo 必须带内容指纹，否则 CDN 缓存旧字（线上曾长期显示「AI工具集」）。
+    logo_href = app._embedded_asset("logo-remix.svg")
+    assert logo_href.startswith("/app/static/logo-remix.") and logo_href.endswith(".svg"), logo_href
     assert len(header_css) < 97_000, len(header_css)  # #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB
 
     static_icons = ROOT / "static" / "icons"
@@ -324,6 +326,26 @@ def test_render_header_uses_import_when_static_css_available():
     import_html = f'<style>@import url("{href}");</style>'
     assert len(import_html) < 200, "外置注入必须远小于 98KB 内联块"
     assert "/app/static/header." in import_html
+
+
+def test_brand_svgs_are_fingerprinted():
+    """#198: 品牌 SVG 必须带内容指纹，否则 CDN 缓存旧字（线上「AI工具集」）。"""
+    import hashlib
+
+    app = _load_app()
+    for name in ("logo-remix.svg", "sidebar-logo.svg", "sidebar-logo-dark.svg"):
+        href = app._embedded_asset(name)
+        stem, _, ext = name.rpartition(".")
+        # 必须是 logo-remix.<hash>.svg 形态，不能是裸 logo-remix.svg。
+        assert href.startswith(f"/app/static/{stem}.") and href.endswith(f".{ext}"), (
+            f"{name} 未带内容指纹: {href}"
+        )
+        digest = hashlib.md5((ROOT / "static" / name).read_bytes()).hexdigest()[:8]
+        assert href == f"/app/static/{stem}.{digest}.{ext}", f"{name} 指纹不符: {href}"
+        assert (ROOT / "static" / f"{stem}.{digest}.{ext}").is_file(), "指纹文件缺失"
+
+    # 非品牌资源仍走原名，避免误伤（背景图没有改名缓存问题）。
+    assert app._embedded_asset("blury-shape-bg-light.png") == "/app/static/blury-shape-bg-light.png"
 
 
 def test_top_nav_tabs_behave_like_buttons():

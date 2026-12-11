@@ -4186,10 +4186,32 @@ _HEADER_CSS = r"""
 """
 
 
+# #198: 品牌 SVG 也像图标 CSS / 主 CSS 一样带内容指纹。改名（AI工具集 →
+# AI资源库）后，无指纹的 URL 被 CDN 长期缓存，导航/CSS 都新了唯独 logo 还是旧字。
+_BRAND_SVG_NAMES = ("logo-remix.svg", "sidebar-logo.svg", "sidebar-logo-dark.svg")
+
+
+def _brand_svg_href(name: str) -> str | None:
+    """带内容指纹的品牌 SVG URL；找不到指纹文件时返回 None 走回退。"""
+    stem, dot, ext = name.rpartition(".")
+    if not dot:
+        return None
+    if STATIC_DIR.is_dir():
+        fingerprints = sorted(STATIC_DIR.glob(f"{stem}.*.{ext}"))
+        if fingerprints:
+            return f"{STATIC_BASE}{fingerprints[-1].name}"
+    return None
+
+
 def _embedded_asset(name: str) -> str:
     """Prefer Streamlit's cacheable /app/static/ URL; inline only as fallback."""
     static_path = STATIC_DIR / name
     if static_path.is_file():
+        # #198: 品牌 SVG 优先用指纹 URL 破缓存；其余资源保持原名。
+        if name in _BRAND_SVG_NAMES:
+            href = _brand_svg_href(name)
+            if href:
+                return href
         return STATIC_BASE + name
     path = Path(__file__).resolve().parent / "assets" / name
     if not path.exists():
@@ -4673,10 +4695,43 @@ _UI_BRIDGE_JS = """
   // 一切栏目 React 重建子节点就抛 removeChild NotFoundError，整块 UI 半死——
   // 用户看到的就是「切过去点就没反应」。改成挂在 documentElement 上、fixed
   // 定位对齐顶栏左缘，只读 bar 的位置，不写进 React 子树。
+  // #198: 主 CSS 改成 <style>@import header.css</style> 后是异步加载的。桥接脚本
+  // 可能在样式生效前就跑到 placeToggle，此时 radio group 还没 position:fixed，
+  // getBoundingClientRect().left 读到的是文档流坐标（约 460px），汉堡就被写到
+  // 「AI资源库」文字上面。合法锚点只有：窄屏 8px、宽屏展开 220px、收起 80px/0。
+  // 读到明显越界的值时显式回退到 220px，并延迟重试到读到合法锚点。
   function placeToggle(btn, bar) {
     var r = bar.getBoundingClientRect();
-    // 窄屏顶栏被品牌 logo 挤到右边，跟着 bar 走会把汉堡压到导航文字上——固定左上角。
-    btn.style.left = isNarrow() ? '8px' : Math.max(8, Math.round(r.left)) + 'px';
+    if (isNarrow()) {
+      btn.style.left = '8px';
+      btn.style.top = Math.round(r.top + (r.height - 56) / 2) + 'px';
+      return;
+    }
+    var left = Math.round(r.left);
+    // >300 = radio group 还在流式布局（CSS 未生效）；0–260 才是真实锚点。
+    if (left < 0 || left > 260) {
+      // 显式给 220px 而不是清空靠 CSS 级联——CDN 降级/样式半加载时更稳。
+      btn.style.left = '220px';
+      btn.style.top = '9px';
+      var retry = 0;
+      var realign = function () {
+        var b = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
+        var t = doc.querySelector('[data-sidebar-toggle]');
+        if (b && t) {
+          var lr = b.getBoundingClientRect();
+          var lv = Math.round(lr.left);
+          if (lv >= 0 && lv <= 260) {
+            t.style.left = Math.max(8, lv) + 'px';
+            t.style.top = Math.round(lr.top + (lr.height - 56) / 2) + 'px';
+            return;
+          }
+        }
+        if (++retry < 20) win.setTimeout(realign, 100);
+      };
+      win.setTimeout(realign, 100);
+      return;
+    }
+    btn.style.left = Math.max(8, left) + 'px';
     btn.style.top = Math.round(r.top + (r.height - 56) / 2) + 'px';
   }
 
