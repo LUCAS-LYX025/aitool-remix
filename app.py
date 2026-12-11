@@ -9,7 +9,7 @@ from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
 from pathlib import Path
-from urllib.parse import quote, urlencode, urljoin, urlparse
+from urllib.parse import quote, urlencode, urljoin, urlparse, urlsplit
 from urllib.request import Request, urlopen
 
 import streamlit as st
@@ -1145,6 +1145,9 @@ def _build_news_events(items: list[dict]) -> list[dict]:
         summary = str(primary.get("summary", "")).strip()
         summary = summary if summary else _truncate(str(primary.get("title", "")), 120)
         summary = "核心看点：" + summary
+        image = str(primary.get("image", "") or "").strip()
+        if not image:
+            image = next((str(x.get("image", "")).strip() for x in c_items if str(x.get("image", "")).strip()), "")
         source_line = " | ".join(source_names[:3]) + (" | ..." if len(source_names) > 3 else "")
         related_count = max(0, len(source_names) - 1)
         is_breaking = age_hours <= 2.0 and _tier_rank(tier) >= _tier_rank("A")
@@ -1157,6 +1160,7 @@ def _build_news_events(items: list[dict]) -> list[dict]:
                 "title": str(primary.get("title", "无标题")),
                 "link": str(primary.get("link", "")),
                 "summary": summary,
+                "image": image,
                 "source": str(primary.get("source", "未知来源")),
                 "sources": source_names,
                 "source_line": source_line,
@@ -1183,6 +1187,90 @@ def _fetch_text(url: str, timeout: float = 6.0) -> str:
     req = Request(url, headers={"User-Agent": "Mozilla/5.0"})
     with urlopen(req, timeout=timeout) as resp:
         return resp.read().decode("utf-8", errors="ignore")
+
+
+_NEWS_IMG_SRC_RE = re.compile(r"<img\b[^>]*?\bsrc\s*=\s*['\"]([^'\"]+)['\"]", re.I)
+# 站点 logo / 图标 / 头像这类图当封面会很糊，宁可不显示
+_NEWS_IMG_SKIP_RE = re.compile(r"(sprite|icon|emoji|avatar|logo|badge)[-_.0-9a-z]*(\.(png|jpe?g|gif|webp|svg))?$", re.I)
+_MRSS = "{http://search.yahoo.com/mrss/}"
+
+
+def _pick_news_image(node: ET.Element, desc_raw: str, base_url: str = "") -> str:
+    """挑一张条目封面图；没有就返回空串（列表按「有图才显示」处理）。
+
+    优先 media:content / media:thumbnail，其次 image 类型 enclosure，
+    最后从正文 HTML 里取第一张 <img>——很多博客只在 content 里放图。
+    """
+    candidates: list[str] = []
+    for el in node.findall(_MRSS + "content"):
+        if (el.attrib.get("medium") or el.attrib.get("type") or "").lower() in {"", "image"} or str(
+            el.attrib.get("type", "")
+        ).lower().startswith("image/"):
+            candidates.append(el.attrib.get("url", ""))
+    for el in node.findall(_MRSS + "thumbnail"):
+        candidates.append(el.attrib.get("url", ""))
+    for el in node.findall(_MRSS + "group"):
+        for sub in el.findall(_MRSS + "content"):
+            candidates.append(sub.attrib.get("url", ""))
+    for el in node.findall("enclosure") + node.findall("{*}enclosure"):
+        if (el.attrib.get("type") or "").lower().startswith("image/"):
+            candidates.append(el.attrib.get("url") or el.attrib.get("href") or "")
+    if not desc_raw:
+        desc_raw = (
+            node.findtext("description")
+            or node.findtext("{*}description")
+            or node.findtext("{*}summary")
+            or node.findtext("{*}content")
+            or ""
+        )
+    if desc_raw:
+        candidates.extend(_NEWS_IMG_SRC_RE.findall(desc_raw))
+    for raw_url in candidates:
+        url = str(raw_url or "").strip()
+        if not url or url.startswith("data:"):
+            continue
+        if _NEWS_IMG_SKIP_RE.search(urlsplit(url).path or url):
+            continue
+        return urljoin(base_url, url)
+    return ""
+
+
+# 国内直连不出去的图床（Google / Medium 等）用 wsrv.nl 免费缩图代理兜底，
+# 只做 200px 缩略图，单张 3~8KB。
+_IMG_PROXY = "https://wsrv.nl/?w=200&h=200&fit=cover&output=webp&url="
+# 这些图床在国内直连会一直挂着（不是立刻报错），别让浏览器干等，直接走代理
+_BLOCKED_IMG_HOSTS = ("googleusercontent.com", "ggpht.com")
+
+
+def _news_thumb_html(image: str, cls: str = "news-thumb") -> str:
+    """封面图：先直连，失败换缩图代理，再失败整块隐藏，不留破图占位。"""
+    url = str(image or "").strip()
+    if not url:
+        return ""
+    href = _safe_href(url)
+    if href == "#":
+        return ""
+    proxy = _safe_href(_IMG_PROXY + quote(href, safe=""))
+    onerror = "this.parentNode.style.display='none'"
+    if proxy != "#":
+        onerror = (
+            "if(this.dataset.fb&&!this.dataset.rt){this.dataset.rt='1';this.src=this.dataset.fb;}"
+            "else{this.parentNode.style.display='none';}"
+        )
+    host = (urlsplit(href).hostname or "").lower()
+    if proxy != "#" and any(host.endswith(b) for b in _BLOCKED_IMG_HOSTS):
+        return (
+            f"<span class='{cls}'>"
+            f"<img src='{escape(proxy, quote=True)}' alt='' loading='lazy' referrerpolicy='no-referrer' "
+            "onerror=\"this.parentNode.style.display='none'\">"
+            "</span>"
+        )
+    return (
+        f"<span class='{cls}'>"
+        f"<img src='{escape(href, quote=True)}' data-fb='{escape(proxy, quote=True)}' alt='' "
+        f"loading='lazy' referrerpolicy='no-referrer' onerror=\"{onerror}\">"
+        "</span>"
+    )
 
 
 def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TIMEOUT) -> list[dict]:
@@ -1224,13 +1312,15 @@ def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TI
                 or ""
             )
             dt = _parse_news_time(raw_time)
-            summary = _truncate(_strip_html(desc_raw), 140)
+            summary = _truncate(_strip_html(desc_raw), 300)
+            image = _pick_news_image(node, desc_raw, source_url)
             if title and link and link not in seen_links:
                 seen_links.add(link)
                 items.append(
                     {
                         "title": title,
                         "link": link,
+                        "image": image,
                         "source": source_name,
                         "tier": tier,
                         "source_weight": source_weight,
@@ -1261,13 +1351,15 @@ def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TI
         raw_time = (entry.findtext("{*}published") or entry.findtext("{*}updated") or "").strip()
         desc_raw = (entry.findtext("{*}summary") or entry.findtext("{*}content") or "").strip()
         dt = _parse_news_time(raw_time)
-        summary = _truncate(_strip_html(desc_raw), 140)
+        summary = _truncate(_strip_html(desc_raw), 300)
+        image = _pick_news_image(entry, desc_raw, source_url)
         if title and link and link not in seen_links:
             seen_links.add(link)
             items.append(
                 {
                     "title": title,
                     "link": urljoin(source_url, link),
+                    "image": image,
                     "source": source_name,
                     "tier": tier,
                     "source_weight": source_weight,
@@ -2358,10 +2450,17 @@ _HEADER_CSS = r"""
             text-decoration: underline !important;
         }
 
+        /* #197: Streamlit 的 .stMarkdown p / h3 规则会盖掉类选择器，字号必须
+           显式 !important；摘要统一最多三行，超出用省略号截断，卡片高度才齐。 */
         .news-summary {
             color: #4b6177;
-            font-size: 0.86rem;
-            line-height: 1.48;
+            font-size: 0.84rem !important;
+            line-height: 1.55;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 3;
+            line-clamp: 3;
+            overflow: hidden;
         }
 
         .news-source-line {
@@ -2624,10 +2723,11 @@ _HEADER_CSS = r"""
             display: flex;
             align-items: center;
             gap: 9px;
-            margin: 18px 0 6px;
-            font-size: 1.02rem;
-            font-weight: 700;
-            color: #4b52e0;
+            margin: 18px 0 6px !important;
+            font-size: 1rem !important;
+            font-weight: 700 !important;
+            line-height: 1.4 !important;
+            color: #4b52e0 !important;
         }
         .digest-day-mark {
             display: inline-block;
@@ -2641,7 +2741,17 @@ _HEADER_CSS = r"""
             padding: 0 0 4px 18px;
             border-left: 2px solid #e4e9fb;
         }
-        .digest-item { position: relative; padding: 10px 0 14px 4px; }
+        .digest-item { position: relative; padding: 10px 0 14px 4px; display: flex; gap: 12px; align-items: flex-start; }
+        .digest-body { flex: 1 1 auto; min-width: 0; }
+        /* #197：有封面图才渲染缩略图，加载失败由 onerror 整块隐藏 */
+        .news-thumb {
+            flex: 0 0 auto; display: block; width: 76px; height: 76px; border-radius: 10px;
+            overflow: hidden; background: #eef2f7; border: 1px solid #e7eef6;
+        }
+        .news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hot-card .news-thumb { width: 62px; height: 62px; border-radius: 9px; }
+        .hot-body { display: flex; gap: 10px; align-items: flex-start; }
+        .hot-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
         .digest-item::before {
             content: "";
             position: absolute;
@@ -2654,10 +2764,10 @@ _HEADER_CSS = r"""
             border: 2px solid #5961f9;
         }
         .digest-title {
-            margin: 0 0 5px;
-            font-size: 0.98rem;
-            font-weight: 600;
-            line-height: 1.45;
+            margin: 0 0 6px !important;
+            font-size: 0.95rem !important;
+            font-weight: 600 !important;
+            line-height: 1.5 !important;
         }
         .digest-title a {
             color: #282a2d !important;
@@ -2665,10 +2775,10 @@ _HEADER_CSS = r"""
         }
         .digest-title a:hover { color: #5961f9 !important; }
         .digest-summary {
-            margin: 0 0 7px;
-            font-size: 0.86rem;
+            margin: 0 0 7px !important;
+            font-size: 0.84rem !important;
             line-height: 1.6;
-            color: #5b636d;
+            color: #5b636d !important;
             /* 摘要统一展示三行，避免长短参差把时间轴撑得松紧不一 */
             display: -webkit-box;
             -webkit-box-orient: vertical;
@@ -2676,7 +2786,7 @@ _HEADER_CSS = r"""
             line-clamp: 3;
             overflow: hidden;
         }
-        .digest-source { font-size: 0.78rem; color: #8a9199; }
+        .digest-source { font-size: 0.75rem !important; color: #8a9199 !important; }
         .digest-time { margin-left: 6px; color: #aeb4ba; }
         @media (max-width: 640px) {
             .daily-hero { padding: 14px; }
@@ -3744,17 +3854,25 @@ _HEADER_CSS = r"""
             overflow-x: auto; max-width: 100%; scrollbar-width: none;
         }
         .section-chips::-webkit-scrollbar { display: none; }
+        /* #197: chip 是 <a>，Streamlit 的 .stMarkdown a 会染成蓝色并加下划线，
+           这里全部 !important 压回去，做成分段控件：胶囊轨道 + 选中实心主色。 */
         .section-chip {
-            display: inline-flex; align-items: center; height: 24px; padding: 0 12px;
-            border-radius: 999px; background: transparent; color: #6b7280;
-            font-size: 12px; text-decoration: none; white-space: nowrap;
+            display: inline-flex; align-items: center; height: 26px; padding: 0 13px;
+            border-radius: 999px; background: transparent; color: #5f6673 !important;
+            font-size: 12px; font-weight: 500; line-height: 1;
+            text-decoration: none !important; white-space: nowrap;
+            transition: background-color 0.15s ease, color 0.15s ease;
         }
-        .section-chip:hover { background: #e3e6ea; color: #212529; }
-        .section-chip.active { background: var(--color-primary, #5961f9); color: #fff; font-weight: 600; }
+        .section-chip:hover { background: #e4e7eb; color: #212529 !important; text-decoration: none !important; }
+        .section-chip.active,
+        .section-chip.active:hover {
+            background: var(--color-primary, #5961f9) !important;
+            color: #fff !important; font-weight: 600;
+        }
         .section-more {
-            font-size: 12px; color: #6b7280; text-decoration: none; white-space: nowrap;
+            font-size: 12px; color: #6b7280 !important; text-decoration: none !important; white-space: nowrap;
         }
-        .section-more:hover { color: var(--color-primary, #5961f9); }
+        .section-more:hover { color: var(--color-primary, #5961f9) !important; text-decoration: none !important; }
 
         /* #145 紧凑卡片网格：6 列、细线分隔，像参考站的表格状密排 */
         .mini-grid {
@@ -3834,10 +3952,12 @@ _HEADER_CSS = r"""
         .spot-chip {
             flex: 0 0 auto; min-height: 36px; padding: 7px 14px; border-radius: 999px;
             border: 1px solid var(--color-border, rgba(0,0,0,.125)); background: var(--color-surface, #fff);
-            color: var(--color-text, #282a2d); font-size: 14px; cursor: pointer; transition: .2s ease;
+            color: var(--color-text, #282a2d) !important; font-size: 14px; cursor: pointer; transition: .2s ease;
+            text-decoration: none !important; display: inline-flex; align-items: center;
         }
-        .spot-chip:hover { border-color: var(--color-border-strong, #adb5bd); transform: translateY(-2px); }
-        .spot-chip.active { background: var(--color-primary, #5961f9); color: var(--color-on-primary, #fff); border-color: transparent; font-weight: 600; }
+        .spot-chip:hover { border-color: var(--color-border-strong, #adb5bd); transform: translateY(-2px); color: var(--color-text, #282a2d) !important; }
+        .spot-chip.active,
+        .spot-chip.active:hover { background: var(--color-primary, #5961f9) !important; color: #fff !important; border-color: transparent; font-weight: 600; }
         @media (min-width: 992px) { .spot-chip { min-height: 40px; } }
 
         /* #153 封面卡：浅色渐变带 + 图标 + 说明 + 右上角徽章 */
@@ -4122,6 +4242,7 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .aitool-float-btn:hover { color: #8f98ff !important; border-color: #5961f9 !important; }
 
         /* #176: 深色盲区补齐——跟随系统深色后这些浅色规则全部需要接管。 */
+        html[data-theme="dark"] .news-thumb { background: #262b33 !important; border-color: #343a41 !important; }
         html[data-theme="dark"] .section-chips { background: #26292e !important; }
         html[data-theme="dark"] .section-chip { background: #26292e !important; border-color: transparent !important; color: #8b929a !important; }
         html[data-theme="dark"] .section-chip:hover { color: #c9ced4 !important; }
@@ -6536,8 +6657,10 @@ def _render_news_body(
             f"</div>"
             f"<span class='hot-score'>{escape(str(ev.get('hot_emoji', '')))} 热度 {int(ev.get('heat_score', 0))}</span>"
             f"</div>"
+            f"<div class='hot-body'><div class='hot-main'>"
             f"<div class='hot-title'>{escape(str(ev.get('title', '无标题')))}</div>"
             f"<div class='news-summary'>{escape(str(ev.get('summary', '核心看点：点击查看详情。')))}</div>"
+            f"</div>{_news_thumb_html(str(ev.get('image', '') or ''))}</div>"
             f"<div class='hot-tags'>"
             f"<span class='hot-tag'>{escape(str(ev.get('emotion_tag', '💡 观察')))}</span>"
             f"{just_tag}{cross_tag}"
@@ -6576,13 +6699,15 @@ def _render_news_body(
         source = str(ev.get("source", "未知来源") or "未知来源")
         rel = str(ev.get("relative_time", "") or "")
         title = escape(str(ev.get("title", "无标题")))
+        time_html = f"<span class='digest-time'>· {escape(rel)}</span>" if rel else ""
+        thumb = _news_thumb_html(str(ev.get("image", "") or ""), "news-thumb digest-thumb")
         return (
             f"<article class='digest-item'>"
+            f"<div class='digest-body'>"
             f"<h3 class='digest-title'><a href='{link}' target='_blank' rel='noopener noreferrer'>{title}</a></h3>"
             f"<p class='digest-summary'>{escape(summary)}</p>"
-            f"<div class='digest-source'>来源：{escape(source)}"
-            + (f"<span class='digest-time'>· {escape(rel)}</span>" if rel else "")
-            + "</div></article>"
+            f"<div class='digest-source'>来源：{escape(source)}{time_html}</div>"
+            f"</div>{thumb}</article>"
         )
 
     day_groups = _group_news_by_day(tail_events)
