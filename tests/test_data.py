@@ -127,7 +127,9 @@ def test_every_prompt_has_a_resolvable_local_icon():
     overrides = payload["iconOverrides"]
     by_stem = payload["iconByStem"]
     missing = []
-    for item in payload["prompts"]:
+    prompt_items = [i for i in payload["aiResources"] if i.get("category") == "AI提示指令"]
+    assert prompt_items, "AI提示指令 分类不能为空"
+    for item in prompt_items:
         name = str(item.get("name", ""))
         host = urlparse(str(item.get("url", ""))).netloc.lower()
         if host.startswith("www."):
@@ -315,10 +317,10 @@ def test_openclaw_ecosystem_entries_present():
 
 
 def test_openclaw_is_now_a_category_inside_ai_tools():
-    """#40 → #181: OpenClaw 从顶栏栏目降级成 AI工具 的分类，条目和子目录都要保留。"""
+    """OpenClaw 从顶栏栏目迁到「AI资源库」大分类，条目和子目录都要保留。"""
     data = validate_data.load_data()
     assert "OpenClaw" not in data["tabs"], "顶栏不该再有 OpenClaw 栏目"
-    assert "OpenClaw" in data["aiCategories"], "OpenClaw 要作为 AI工具 的分类存在"
+    assert "OpenClaw" in data["resourceCategories"], "OpenClaw 要作为 AI资源库 的分类存在"
     assert data["openClaw"], "OpenClaw 条目不能丢"
     subs = (data.get("categorySubs") or {}).get("OpenClaw") or []
     assert [s["label"] for s in subs] == data["openClawCategories"]
@@ -326,13 +328,12 @@ def test_openclaw_is_now_a_category_inside_ai_tools():
 
 
 def test_skill_is_now_a_category_inside_ai_tools():
-    """#190: Skill 从顶栏栏目降级成 AI工具 的分类，条目和子目录都要保留。"""
+    """Skill 从顶栏栏目迁到「AI资源库」大分类，条目和子目录都要保留。"""
     data = validate_data.load_data()
     assert "Skill" not in data["tabs"], "顶栏不该再有 Skill 栏目"
     assert "Skill" not in data["tabSources"], "Skill 不再是独立数据源栏目"
-    assert "Skill" in data["aiCategories"], "Skill 要作为 AI工具 的分类存在"
-    extra = (data["tabSources"]["AI工具"].get("extra") or [])
-    assert any(e.get("items") == "skills" and e.get("as_category") == "Skill" for e in extra)
+    assert "Skill" in data["resourceCategories"], "Skill 要作为 AI资源库 的分类存在"
+    assert data["tabSources"]["AI资源库"]["items"] == "aiResources"
     assert len(data["skills"]) >= 26, "Skill 条目不能丢"
     subs = (data.get("categorySubs") or {}).get("Skill") or []
     assert [s["label"] for s in subs] == data["skillCategories"]
@@ -361,8 +362,7 @@ def test_audit_dead_links_fixed():
         "youware.ai",                    # youware.com
         "www.tongyi.com/wanxiang",       # tongyi.aliyun.com/wan/
     ]
-    urls = [m.get("url", "").lower() for m in
-            data["aiTools"] + data["testTools"] + data["skills"] + data["prompts"]]
+    urls = [m.get("url", "").lower() for key in validate_data.ITEM_KEYS for m in data.get(key, [])]
     for frag in stale:
         assert not any(frag in u for u in urls), f"stale URL fragment still present: {frag!r}"
     for good in ["https://smithery.ai/servers", "https://www.selenium.dev/selenium-ide/",
@@ -375,7 +375,7 @@ def test_audit_dead_links_fixed():
 def test_renamed_products_keep_old_names_searchable():
     """#46/#47: renamed brands must stay findable through aliases."""
     data = validate_data.load_data()
-    by_name = {m.get("name", ""): m for m in data["aiTools"]}
+    by_name = {m.get("name", ""): m for key in validate_data.ITEM_KEYS for m in data.get(key, [])}
     checks = {
         "千问大模型": {"通义千问", "Qwen"},
         "百度文心助手": {"文心一言", "yiyan"},
@@ -1002,12 +1002,13 @@ def test_hot_rotation_and_skill_hotspots_are_shared_across_both_builds():
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
     static = validate_data.load_static_data()
 
-    for token in ("HOT_ROW_COUNT = 12", "hot_rotation_batch", "section-rotated", "section-skill-link",
-                  "render_skill_hotspots(data)", "skillHotspots", '"Skill": DEFAULT_TAB'):
+    for token in ("HOT_ROW_COUNT = 12", "hot_rotation_batch", "section-rotated",
+                  "render_skill_hotspots(data)", "skillHotspots", '"Skill": RESOURCE_TAB'):
         assert token in app_py, f"Streamlit 缺少: {token}"
-    for token in ("HOT_ROW_COUNT = 12", "hotRotationBatch", "section-rotated", "section-skill-link",
-                  'data-feature-tab="AI工具" data-feature-category="Skill"', "skillHotspotsHtml"):
+    for token in ("HOT_ROW_COUNT = 12", "hotRotationBatch", "section-rotated", "skillHotspotsHtml"):
         assert token in app_js, f"静态端缺少: {token}"
+    for source in (app_py, app_js):
+        assert "Skill 全量索引" not in source, "热门看板不应再保留 Skill 全量索引入口"
     assert "HOT_ROTATE_SECONDS = 3600" in app_py and "HOT_ROTATE_SECONDS = 3600" in app_js
     assert "skillhot-shell" in css and "skillhot-grid" in css, "静态端缺热点 Skill 样式"
     assert static.get("skillHotspots"), "静态数据缺热点 Skill 种子"
@@ -1290,7 +1291,7 @@ def test_documented_entry_total_matches_data():
     import re
 
     payload = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    keys = ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
+    keys = ("aiTools", "aiResources", "testTools", "learningSites")
     real = sum(len(payload.get(k) or []) for k in keys)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -1311,7 +1312,7 @@ def test_documented_entry_total_matches_data():
     # 的分类而不是独立栏目，收录表里只剩这三行；四个板块的条数仍然算在
     # AI 工具 那一行里（合计必须与真实总数一致，所以漏算会立刻失败）。
     section_nums = []
-    for key in ("AI 工具", "软件测试工具", "软件测试学习网站"):
+    for key in ("AI 工具", "AI 资源库", "软件测试工具", "软件测试学习网站"):
         row = re.search(r"\|\s*" + re.escape(key) + r"\s*\|\s*(\d+)\s*\|", readme)
         assert row, f"README 收录表缺少 {key} 行"
         section_nums.append(int(row.group(1)))
@@ -1365,7 +1366,7 @@ def test_screenshot_manifest_matches_current_contract():
     assert manifest_path.is_file(), "缺少 docs/screenshots/.manifest.json（素材契约记录）"
     manifest = _json.loads(manifest_path.read_text(encoding="utf-8"))
     payload = _json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    keys = ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")
+    keys = ("aiTools", "aiResources", "testTools", "learningSites")
     assert manifest.get("tabs") == payload.get("tabs"), "素材录制时的栏目契约已变化，需重录"
     assert manifest.get("total") == sum(len(payload.get(k) or []) for k in keys), "素材录制时的条目总数已变化，需重录"
 

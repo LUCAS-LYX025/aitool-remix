@@ -2351,21 +2351,10 @@ html[data-theme="dark"] .skillhot-card { background: #1f2833; border-color: #334
   color: var(--text-muted, #6c757d);
 }
 
-/* #188: 热门池按小时轮换，标题右侧给出批次时间与 Skill 索引入口。 */
+/* #188: 热门池按小时轮换，标题右侧给出批次时间。 */
 .section-rotated {
   font-size: 12px;
   color: var(--text-muted, #6c757d);
-}
-
-.section-skill-link {
-  margin-left: auto;
-  text-decoration: none;
-  color: var(--color-primary);
-  font-weight: 600;
-}
-
-.section-skill-link:hover {
-  text-decoration: underline;
 }
 
 .tool-section[data-section="hot"] .mini-grid {

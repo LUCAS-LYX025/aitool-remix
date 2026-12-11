@@ -386,6 +386,15 @@
     软件测试: 'flask',
     方案中心: 'layers',
     AI工具: 'sparkle',
+    AI资源库: 'folder',
+    AI开发: 'code',
+    AI聊天助手: 'chat',
+    AI智能体: 'brain',
+    AI设计: 'palette',
+    AI音频: 'mic',
+    AI搜索: 'globe',
+    AI内容检测: 'shield',
+    AI提示指令: 'sparkle',
     AI图像: 'image',
     AI视频: 'video',
     AI写作: 'pen',
@@ -400,6 +409,8 @@
     设计工具: 'palette',
     AI3D: 'cube',
     AI训练模型: 'network',
+    AI开发平台: 'network',
+    模型社区: 'network',
     AI办公: 'folder',
     AI影音编辑: 'film',
     '接口/自动化测试工具': 'plug',
@@ -506,12 +517,12 @@
   // 圆角色块 + 大字号排版，不用它的广告位。
   function renderFeatureStrip() {
     const tabs = data.tabs || [];
-    // #181: Prompt 已并入 AI工具 成为分类，入口要带上 category，否则点进去
-    // 只是回到 AI工具 的「全部」列表。
+    // Prompt 收在 AI资源库 的 AI提示指令 分类，入口要带上 category，否则点进去
+    // 只是回到栏目的「全部」列表。
     const picks = [
       { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '每日快讯', tone: 'blue', mark: '✦' },
       { tab: tabs.find((t) => t === 'AI工具') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
-      { tab: tabs.find((t) => t === 'AI工具') || tabs[1], category: 'Prompt', text: '提示词库', tone: 'pink', mark: '✎' },
+      { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], category: 'AI提示指令', text: '提示词库', tone: 'pink', mark: '✎' },
       { tab: tabs.find((t) => t === '方案中心') || tabs[0], text: '场景配方', tone: 'cyan', mark: '▤' },
     ].filter((p) => p.tab);
     return `
@@ -727,8 +738,7 @@
     if (key === 'hot') {
       const batch = hotRotationBatch(pool, Date.now());
       visible = batch.items;
-      refreshNote = `<span class="section-rotated">轮换更新于 ${escapeHtml(batch.refreshedAt)} · 池内 ${pool.length} 个</span>` +
-        `<button type="button" class="section-more section-skill-link" data-feature-tab="AI工具" data-feature-category="Skill" title="Skill 完整索引已并入 AI工具·Skill 分类">Skill 全量索引 »</button>`;
+      refreshNote = `<span class="section-rotated">轮换更新于 ${escapeHtml(batch.refreshedAt)} · 池内 ${pool.length} 个</span>`;
     } else {
       visible = expanded ? pool : pool.slice(0, SECTION_PREVIEW_COUNT);
     }

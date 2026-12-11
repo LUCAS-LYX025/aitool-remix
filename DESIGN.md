@@ -389,7 +389,7 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **问题**：热门工具只铺一行 6 个，49 个打了「热门」标签的条目里有 43 个永远看不到；热点 Skill 单独占着 Skill 顶栏的上半屏，用户要在两个栏目之间来回跳才能看全「热门」这件事。
 
 **方案（按确认的组合）**：
-- 当时决定顶栏保留 Skill，作为完整 Skill 索引入口；AI工具 首页新增「Skill 全量索引 »」文字入口。后续 #190 改为把 Skill 也并入 AI工具 分类（见 §42），入口仍保留在热门看板。
+- 当时决定顶栏保留 Skill，作为完整 Skill 索引入口；AI工具 首页曾新增「Skill 全量索引 »」文字入口。后续 #190 把 Skill 也并入 AI工具 分类（见 §42），该文字入口最近也按反馈移除，完整索引只从侧栏 Skill 分类进入。
 - 热门池来自 `data.json` 的 `热门` 标签，仍由人工维护；展示层按 Unix epoch 小时桶取 12 个（两行），轮换只改展示窗口，不改池子。Python 与 JS 都用 `bucket = now // 3600`，跨时区同一时刻拿到同一批。
 - 板块头右端给出「轮换更新于 YYYY-MM-DD HH:MM · 池内 N 个」，让用户知道这批什么时候换的。
 - 热点 Skill 从 Skill 栏搬到 AI工具 首页，紧跟热门工具网格上下堆叠：原来三条刷新说明 `st.caption` 撑出近 100px 空白，合并成热点头右侧的小字状态；两边视觉上是一个连续看板。
@@ -405,6 +405,19 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 复用 `tabSources["AI工具"].extra` 的 `{items: "skills", as_category: "Skill"}` 声明，26 条 Skill 整体变成 AI工具 的一个分类；`aiCategories` 里紧跟 OpenClaw，`categorySubs.Skill` 用 `match_sub` 精确对应原来的 5 个原子分类。
 - `data.json` 的 `tabs` 与 `tabSources` 都删掉 Skill 键；静态 `STATIC_TABS` 同步去掉，静态站从 5 个 tab 降到 4 个。
 - `LEGACY_TAB_ALIASES` 加上 `"Skill": "AI工具"`，老书签 `?tab=Skill` 仍落到「AI工具 + Skill 分类」。
-- 热门看板里的「Skill 全量索引 »」从 `?tab=Skill` 改成两级入口（Streamlit 用 `?tab=AI工具&category=Skill`，静态用 `data-feature-category="Skill"`）；`SECTION_TABS`、L2 聚焦头和录制脚本里残留的 Skill 栏目分支一并清掉。
+- 热门看板里的「Skill 全量索引 »」曾从 `?tab=Skill` 改成两级入口（Streamlit 用 `?tab=AI工具&category=Skill`，静态用 `data-feature-category="Skill"`）；后来按反馈整块移除，`SECTION_TABS`、L2 聚焦头和录制脚本里残留的 Skill 栏目分支也一并清掉。
 
 **取舍**：Skill 的曝光从「一个顶栏栏目」降到「侧栏分类 + 热门看板文字入口」，第一次来的用户更容易发现，但深度检索仍在同一套分类/筛选管线里，没有第二套 UI 要维护。
+
+## 43. 分类口径对齐 ai-bot.cn：按使用场景重排，撤掉「AI开发」栏目
+
+**问题**：前几轮把 MCP / Prompt / OpenClaw / Skill 收进 AI资源库 之后，AI工具 下的分类还是历史拼出来的——`AI工具`（其实全是聊天助手）、`效率工具`、`AI影音编辑`、`AI3D`、`安全合规` 这些名字既不是行业通用叫法，也互相重叠（影音编辑里的视频、音频、转录混在一类）。同时为了安置 AI编程 / AI开发平台 又额外拆了一个「AI开发」tab，导航层级反而更碎。
+
+**方案**：
+- 分类口径整体参考 [ai-bot.cn](https://ai-bot.cn/) 的使用场景划分，AI工具 下固定 12 类：`AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测`。
+- 撤销「AI开发」栏目，编程 / 开发平台 / 本地部署 / 开发工具合回 AI工具；`tabSources` 只剩 AI工具 / AI资源库 / 软件测试 三个工具栏目 + 方案中心 / 关于我们 + 前线快报。
+- AI资源库 收 7 类：`AI提示指令`（原 Prompt）、`AI训练模型`（原模型社区 + 模型类条目）、`MCP / OpenClaw / Skill / 开发工具 / 数据文档`。和 AI 完全不沾边的 VS Code / Vite / Vercel / GitHub 归「开发工具」，榜单与文献站归「数据文档」，不硬塞进 AI 分类。
+- 新收录的 526 条按 ai-bot.cn 原始分类（`first_cat`）落位，原有条目按旧分类映射；`AI影音编辑` 拆成视频 / 音频 / 转录三份，`AI工具` 里的搜索与检测类拆到 `AI搜索` / `AI内容检测`。关键词分流只对混杂的旧分类生效，避免 Gemini 这类描述里带「语音」的条目被误判。
+- `ITEM_KEYS` 收窄为 4 个唯一数据源（aiTools / aiResources / testTools / learningSites）：prompts / skills / mcps / openClaw 已整体并入 aiResources，再计入会把站点总数算成 1576（实际 1468）。
+
+**取舍**：分类名从「我们自己习惯的」换成「用户在其他导航站见过的」，认知成本更低；代价是历史深链 `?tab=Prompt` 需要 `LEGACY_CATEGORY_ALIASES` 把 `Prompt` 映射到 `AI提示指令`，以及一轮全量重排测试基线。

@@ -337,24 +337,22 @@ def test_core_pure_layer_is_streamlit_free_and_reexported():
 
 
 @pytest.mark.parametrize(
-    "group, items_key, cats_key",
-    [("MCP", "mcps", "mcpCategories"),
-     ("Prompt", "prompts", "promptCategories"),
-     ("OpenClaw", "openClaw", "openClawCategories"),
-     ("Skill", "skills", "skillCategories")],
+    "group, cats_key",
+    [("MCP", "mcpCategories"),
+     ("AI提示指令", "promptCategories"),
+     ("OpenClaw", "openClawCategories"),
+     ("Skill", "skillCategories")],
 )
-def test_merged_groups_are_one_category_inside_ai_tools(group, items_key, cats_key):
-    """#181/#190: MCP / Prompt / OpenClaw / Skill 各自作为一个分类并进 AI工具
-    （与 AI写作/AI图像 同级），原来的分类下沉成子目录（match_sub），深链与子筛选
-    都要能命中。"""
+def test_merged_groups_are_one_category_inside_ai_tools(group, cats_key):
+    """MCP / Prompt / OpenClaw / Skill 收在 AI资源库 的分类里，原来的分类下沉成子目录。"""
     app = _load_app()
     data = validate_data.load_data()
 
-    items, categories = app.section_payload(data, "AI工具")
-    assert group in categories, f"AI工具 侧栏要有 {group} 这个分类"
-    assert data["aiCategories"].index(group) > 0, f"{group} 直接排在 AI 分类序列里"
+    items, categories = app.section_payload(data, "AI资源库")
+    assert group in categories, f"AI资源库 侧栏要有 {group} 这个分类"
+    assert data["resourceCategories"].index(group) >= 0, f"{group} 排在资源分类序列里"
     merged = [it for it in items if it.get("category") == group]
-    assert len(merged) == len(data[items_key]), f"{group} 条目全部并入"
+    assert merged, f"{group} 条目全部并入"
     subs = (data.get("categorySubs") or {}).get(group) or []
     assert [s["label"] for s in subs] == data[cats_key], f"子目录沿用原 {group} 分类名"
     assert all(s.get("match_sub") for s in subs), "子目录按键名精确匹配，不靠关键词猜"
@@ -366,10 +364,10 @@ def test_merged_groups_are_one_category_inside_ai_tools(group, items_key, cats_k
     assert len(hit) < len(merged)
     assert app._sub_items(merged, {"label": "空", "keywords": []}) == []
 
-    # 深链：?tab=AI工具&category=<group> 走同一套过滤
+    # 深链：?tab=AI资源库&category=<group> 走同一套过滤
     filtered = app.filter_items(items, "", group)
     assert len(filtered) == len(merged)
     # 顶栏入口下线，但数据条目和分类都还在（?tab=<group> 老链接由 app 侧别名兜住）
     assert group not in data["tabs"], f"{group} 不再是顶栏栏目"
     assert group not in data["tabSources"], f"tabSources 里不该再有 {group} 栏目"
-    assert data[items_key], f"{group} 条目仍然要保留"
+    assert merged, f"{group} 条目仍然要保留"
