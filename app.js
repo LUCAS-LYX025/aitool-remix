@@ -4,10 +4,10 @@
 
   if (!app) return;
 
-  const CATEGORY_TABS = ['AI工具', '软件测试', '方案中心'];
-  // #169: 站点门面是 AI工具。tab 列表里排第一的是实时快报（静态端没有服务端
+  const CATEGORY_TABS = ['AI资源库', '技术资源库', '方案中心'];
+  // #169: 站点门面是 AI资源库。tab 列表里排第一的是实时快报（静态端没有服务端
   // 抓取），所以它不能当默认落地页；配置缺失时才退回列表首项。
-  const DEFAULT_TAB = 'AI工具';
+  const DEFAULT_TAB = 'AI资源库';
   function defaultTab() {
     const tabs = data.tabs || [];
     return tabs.indexOf(DEFAULT_TAB) !== -1 ? DEFAULT_TAB : tabs[0] || DEFAULT_TAB;
@@ -21,7 +21,7 @@
   const SECTION_PREVIEW_COUNT = 20;
   // #147/#188/#190: 「最新收录」板块已下线；热门工具按小时轮换一批 12 个（两行），
   // 池子仍来自 data.json 的「热门」标签；热点 Skill 与它上下堆叠共用一个热门
-  // 板块，Skill 已并进 AI工具 的 Skill 分类。
+  // 板块，Skill 已并进 AI资源库 的 Skill 分类。
   const SECTION_DEFS = [{ key: 'hot', title: '热门工具', icon: 'hot' }];
   const HOT_ROW_COUNT = 12;
   const HOT_ROTATE_SECONDS = 3600;
@@ -191,7 +191,7 @@
   function findItemByName(name) {
     const wanted = String(name || '').trim();
     if (!wanted) return null;
-    const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
+    const keys = ['aiTools', 'aiResources', 'techResources', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
     for (const key of keys) {
       const found = (data[key] || []).find((item) => item.name === wanted);
       if (found) return { section: key, item: found };
@@ -281,12 +281,12 @@
     const source = (data.tabSources || {})[tab] || {};
     let items = (source.items && data[source.items]) || [];
     let categories = (source.categories && data[source.categories]) || [];
-    // #148: 一个栏目可以吃多份数据源（「软件测试」= 测试工具 + 学习网站）
+    // #148: 一个栏目可以吃多份数据源（「技术资源库」= 测试工具 + 学习网站）
     if (Array.isArray(source.extra)) {
       items = items.slice();
       categories = categories.slice();
       source.extra.forEach((extra) => {
-        // #181: as_category——把另一份数据整体并入一个新分类（MCP 并入 AI工具，
+        // #181: as_category——把另一份数据整体并入一个新分类（MCP 并入 AI资源库，
         // 与 AI图像 同级；原本的分类名下沉成子目录 subcategory）。
         const group = extra && extra.as_category ? String(extra.as_category) : '';
         if (extra && extra.items && Array.isArray(data[extra.items])) {
@@ -383,11 +383,9 @@
     Skill: 'brain',
     MCP: 'plug',
     OpenClaw: 'users',
-    软件测试: 'flask',
+    技术资源库: 'flask',
     方案中心: 'layers',
-    AI工具: 'sparkle',
-    AI资源库: 'folder',
-    AI开发: 'code',
+    AI资源库: 'sparkle',
     AI聊天助手: 'chat',
     AI智能体: 'brain',
     AI设计: 'palette',
@@ -521,7 +519,7 @@
     // 只是回到栏目的「全部」列表。
     const picks = [
       { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '每日快讯', tone: 'blue', mark: '✦' },
-      { tab: tabs.find((t) => t === 'AI工具') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
+      { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
       { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], category: 'AI提示指令', text: '提示词库', tone: 'pink', mark: '✎' },
       { tab: tabs.find((t) => t === '方案中心') || tabs[0], text: '场景配方', tone: 'cyan', mark: '▤' },
     ].filter((p) => p.tab);
@@ -752,7 +750,7 @@
   }
 
   // #145: 紧凑卡片——小图标 + 名称 + 一行描述，用于分类板块的密排网格。
-  // #160: 次级栏目板块化后，首个板块前 12 张沿用 stagger（#91）；AI工具 的
+  // #160: 次级栏目板块化后，首个板块前 12 张沿用 stagger（#91）；AI资源库 的
   // 大网格仍关闭动画（#145 性能决策），由调用方决定是否传 animate。
   function renderMiniCard(item, index, animate) {
     const rawUrl = item.url || '';
@@ -918,12 +916,12 @@
     return categoryGroups(items, categories).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
   }
 
-  // #188/#190: 热点 Skill 搬到 AI工具 首页，与热门工具上下堆叠共用热门看板；
-  // Skill 条目本身已并入 AI工具 的同名分类。静态端没有服务端定时拉取，用与
+  // #188/#190: 热点 Skill 搬到 AI资源库 首页，与热门工具上下堆叠共用热门看板；
+  // Skill 条目本身已并入 AI资源库 的同名分类。静态端没有服务端定时拉取，用与
   // Streamlit 相同的 data.json 种子。
   function skillHotspotsHtml() {
     const groups = data.skillHotspots || [];
-    if (!groups.length || state.activeTab !== 'AI工具') return '';
+    if (!groups.length || state.activeTab !== 'AI资源库') return '';
     const sections = groups.map((group) => {
       const cards = (group.items || []).map((item) => {
         const name = escapeHtml(item.name || '未命名 Skill');
@@ -961,16 +959,16 @@
       + skillHotspotsHtml();
   }
 
-  // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
-  // 基准的内容节奏一致；软件测试的「全部」也要按左侧 10 个分类完整分组铺开，
+  // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI资源库
+  // 基准的内容节奏一致；技术资源库的「全部」也要按左侧 10 个分类完整分组铺开，
   // 只有方案中心是独立面板，不走 resultsHtml。
-  const SECTION_TABS = ['AI工具', '软件测试'];
+  const SECTION_TABS = ['AI资源库', '技术资源库'];
 
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
     if (SECTION_TABS.indexOf(state.activeTab) !== -1) {
-      // AI工具 的大网格关闭入场动画（#145）；次级栏目首屏 12 张做 stagger（#91/#160）。
-      const cardAnim = animate && state.activeTab !== 'AI工具';
+      // AI资源库 的大网格关闭入场动画（#145）；次级栏目首屏 12 张做 stagger（#91/#160）。
+      const cardAnim = animate && state.activeTab !== 'AI资源库';
       const html = filtered.length
         ? categorySectionsHtml(filtered, cardAnim, payload.categories)
         : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
@@ -1000,12 +998,12 @@
     Skill: ['Skill 索引', '可搜索的完整 Skill 列表；上方热点是高星自动榜单。'],
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
-    软件测试: ['测试工具 + 学习资源', '接口/性能/安全/用例管理工具，以及社区、课程与文档。'],
+    技术资源库: ['测试工具 + 学习资源 + 开发资源', '接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。'],
     方案中心: ['配方 · 选型 · 收藏', '组合方案、按权重做选型、把结果收进自己的工作台。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
 
-  // #160 L2 聚焦头：以 AI工具 hero 为唯一基准，抽出一个「轻量版」——
+  // #160 L2 聚焦头：以 AI资源库 hero 为唯一基准，抽出一个「轻量版」——
   // 复用光斑渐变、品牌图标、标题、描述、统计徽章与分类胶囊，但不放搜索组 /
   // 四色入口 / promo（那是首页专属）。六个次级栏目统一走这一层，消除
   // 「一行字 + 大片留白」与基准栏目的割裂感。
@@ -1164,7 +1162,7 @@
   }
 
   function decisionPayload() {
-    // #181: 借入的分类（MCP/Prompt/OpenClaw）已经在 AI工具 的 payload 里，
+    // #181: 借入的分类（MCP/Prompt/OpenClaw）已经在 AI资源库 的 payload 里，
     // 这里按 tabSources 取即可，别再硬编码栏目名。
     return Object.keys(data.tabSources || {})
       .map((tab) => ({ tab, payload: getTabPayload(tab) }))
@@ -1389,7 +1387,7 @@
     return lines.join('\n');
   }
 
-  // #128+#148: 「软件测试」栏顶部是纯静态介绍卡（姊妹项目 qa-toolkit），
+  // #128+#148: 「技术资源库」栏顶部是纯静态介绍卡（姊妹项目 qa-toolkit），
   // 之前只在 Streamlit 端渲染，静态端整栏都看不到。文案统一放在 data.json
   // 的 toolset 里，两端读同一份，避免以后又各写一遍。
   function renderToolsetPanel() {
@@ -1432,7 +1430,7 @@
   };
 
   function comparePools(payload, filtered) {
-    if (state.activeTab !== '软件测试') return [{ kind: 'tool', subject: '资源', items: filtered }];
+    if (state.activeTab !== '技术资源库') return [{ kind: 'tool', subject: '资源', items: filtered }];
     const toolCats = data.testCategories || [];
     const siteCats = data.learningSitesCategories || [];
     return [
@@ -1665,7 +1663,7 @@
   let renderedTab = null;
 
   function siteTotal() {
-    const keys = ['aiTools', 'prompts', 'skills', 'mcps', 'testTools', 'learningSites', 'openClaw'];
+    const keys = ['aiTools', 'aiResources', 'techResources', 'testTools', 'learningSites'];
     return keys.reduce((sum, key) => sum + ((data[key] || []).length || 0), 0);
   }
 
@@ -1692,9 +1690,9 @@
         : state.activeTab === '我的工作台'
         ? renderWorkspacePanel()
         : null;
-    // #168: 软件测试不再是「只显示介绍卡」的 special 面板：介绍卡 + 对比 +
+    // #168: 技术资源库不再是「只显示介绍卡」的 special 面板：介绍卡 + 对比 +
     // 按左侧目录分组的全部条目，都要出现在同一个结果区里。
-    const isToolset = state.activeTab === '软件测试';
+    const isToolset = state.activeTab === '技术资源库';
     const isAnnouncement = state.activeTab === '关于我们';
     const payload = getTabPayload(state.activeTab);
     const searched = filterByKeyword(payload.items, state.search);
@@ -1708,8 +1706,8 @@
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
     const results = isAnnouncement ? null : resultsHtml(payload, true);
 
-    // #152: 大 hero 只在 AI工具 出现；其他栏目用紧凑页头
-    const isHomeTab = state.activeTab === 'AI工具';
+    // #152: 大 hero 只在 AI资源库 出现；其他栏目用紧凑页头
+    const isHomeTab = state.activeTab === 'AI资源库';
     const showMainSearch = isHomeTab;
     app.innerHTML = `
       ${renderTabs()}
@@ -1791,7 +1789,7 @@
     });
 
     // #170: 搜索 / 分类变化后对比的可选项也要跟着变，但选中状态按 kind 保留。
-    if (state.activeTab === '软件测试') refreshCompare();
+    if (state.activeTab === '技术资源库') refreshCompare();
 
     const clearBtn = app.querySelector('[data-clear]');
     if (clearBtn) clearBtn.hidden = !state.search;
@@ -2602,7 +2600,7 @@
   // #188: 只读钩子——让 jsdom 端可以直接断言轮换批次，和 Python
   // hot_rotation_batch 共用同一个 epoch 桶语义。
   window.__hotRotationTest = (nowMs) =>
-    hotRotationBatch(sectionPool('AI工具', 'hot'), nowMs == null ? Date.now() : nowMs);
+    hotRotationBatch(sectionPool('AI资源库', 'hot'), nowMs == null ? Date.now() : nowMs);
 
   ensureFloatingActions();
   applySidebarState();

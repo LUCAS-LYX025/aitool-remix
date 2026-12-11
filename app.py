@@ -59,16 +59,21 @@ STATIC_BASE = "/app/static/"
 # with zero extra bytes in each rerun's HTML.
 CDN_BASE = "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
-TEST_TOOLSET_TAB = "软件测试"
+TEST_TOOLSET_TAB = "技术资源库"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
 AI_NEWS_TAB = "🚀 前线快报"
-# #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
-# 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI工具。
-DEFAULT_TAB = "AI工具"
-# MCP / Prompt / OpenClaw / Skill 已作为「AI资源库」大分类迁出 AI工具；老链接保留。
-RESOURCE_TAB = "AI资源库"
+# #169: 站点门面是 AI资源库，不是 tab 列表里排第一的实时快报；快报仍然保留，
+# 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI资源库。
+DEFAULT_TAB = "AI资源库"
+# #195: 顶栏合并成「AI资源库 / 技术资源库」两栏后，AI资源库 既是门面也是
+# MCP / Prompt / OpenClaw / Skill 的容器；两者指向同一个 tab。
+RESOURCE_TAB = DEFAULT_TAB
+# #195: 顶栏两个工具栏目合并重命名后，老深链也要能落地：
+# ?tab=AI工具 → AI资源库（整个栏目），?tab=软件测试 → 技术资源库；
+# MCP / Prompt / OpenClaw / Skill 仍是「AI资源库 + 同名分类」。
 LEGACY_TAB_ALIASES = {
-    "MCP": RESOURCE_TAB, "Prompt": RESOURCE_TAB, "OpenClaw": RESOURCE_TAB, "Skill": RESOURCE_TAB
+    "MCP": RESOURCE_TAB, "Prompt": RESOURCE_TAB, "OpenClaw": RESOURCE_TAB, "Skill": RESOURCE_TAB,
+    "AI工具": DEFAULT_TAB, "软件测试": TEST_TOOLSET_TAB,
 }
 # Prompt 分类统一改名为 ai-bot.cn 的「AI提示指令」，老深链仍指向旧分类名。
 LEGACY_CATEGORY_ALIASES = {"Prompt": "AI提示指令"}
@@ -594,9 +599,9 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
         subject = "学习资源"
     else:
         subject = {
-            "AI工具": "工具",
+            "AI资源库": "工具",
             "Skill": "Skill 资源",
-            "软件测试": "测试工具",
+            "技术资源库": "测试工具",
         }.get(tab, "工具")
     label_to_item: dict[str, dict] = {}
     option_labels: list[str] = []
@@ -3228,7 +3233,7 @@ _HEADER_CSS = r"""
         }
 
         /* #177: 顶栏是纯文字导航，Streamlit 那个原生单选圆点必须先干掉，
-           否则会出现「○ AI工具 ○ Prompt」这种廉价感。 */
+           否则会出现「○ AI资源库 ○ Prompt」这种廉价感。 */
         [data-testid="stRadioGroup"][aria-label="栏目"] [data-testid="stRadioOption"] > div > div:first-child {
             display: none !important;
         }
@@ -3684,7 +3689,7 @@ _HEADER_CSS = r"""
             font-size: 12px; color: #4b5563; white-space: nowrap;
         }
 
-        /* #152 非 AI工具 栏的紧凑页头 */
+        /* #152 非 AI资源库 栏的紧凑页头 */
         .page-head { padding: 18px 4px 10px; }
         .page-head-row { display: flex; align-items: center; gap: 10px; }
         .page-head-icon {
@@ -4069,11 +4074,12 @@ def _site_total(data: dict) -> int:
     """Same four sections the static build counts in its hero (#138).
 
     prompts / skills / mcps / openClaw are folded into aiResources, so counting
-    them separately would double-count those entries.
+    them separately would double-count those entries; techResources holds the
+    non-AI dev/doc resources that now sit in 技术资源库.
     """
     return sum(
         len(data.get(key) or [])
-        for key in ("aiTools", "aiResources", "testTools", "learningSites")
+        for key in ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
     )
 
 
@@ -4090,7 +4096,7 @@ def _hero_after_search(data: dict) -> str:
     # 两级拼 URL，否则点进去只是回到栏目的「全部」。
     tiles = [
         ("blue", "✦", "每日快讯", {"tab": news_tab}),
-        ("green", "◈", "热门工具", {"tab": "AI工具"}),
+        ("green", "◈", "热门工具", {"tab": "AI资源库"}),
         ("pink", "✎", "提示词库", {"tab": "AI资源库", "category": "AI提示指令"}),
         ("cyan", "▤", "场景配方", {"tab": "方案中心"}),
     ]
@@ -4866,11 +4872,11 @@ def render_ui_bridge() -> None:
 
 
 # #152: 大 hero（logo + 副标题 + 分类快捷入口 + 站内搜索 + 引擎 + 四色入口 + promo）
-# 只在「AI工具」这一栏出现；其他栏目用一条更克制的页头，避免每切一栏都从头
+# 只在「AI资源库」这一栏出现；其他栏目用一条更克制的页头，避免每切一栏都从头
 # 看一遍同样的巨型介绍。
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
-    "软件测试": ("测试工具 + 学习资源", "接口/性能/安全/用例管理工具，以及社区、课程与文档。"),
+    "技术资源库": ("测试工具 + 学习资源 + 开发资源", "接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。"),
     "方案中心": ("配方 · 选型 · 收藏", "组合方案、按权重做选型、把结果收进自己的工作台。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
@@ -4885,7 +4891,7 @@ def render_spotlight(
     selected: str = "全部",
 ) -> None:
     """#160 L2 聚焦头：与静态版同源。复用首页 hero 的光斑/图标/徽章/胶囊，
-    六个次级栏目统一走这一层；搜索组与 promo 仍是 AI工具 首页专属。
+    六个次级栏目统一走这一层；搜索组与 promo 仍是 AI资源库 首页专属。
     快捷分类沿用 ?tab=&category= 深链，点击后由 _apply_deep_link 落到 session_state。"""
     title, desc = TAB_INTRO.get(tab, (tab, ""))
     icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
@@ -4922,7 +4928,7 @@ def render_page_head(tab: str, count: int | None = None) -> None:
     render_spotlight(tab, items=count)
 
 
-COVER_TABS = {"软件测试", "方案中心"}
+COVER_TABS = {"技术资源库", "方案中心"}
 
 
 def render_page_cover(tab: str, count: int | None = None, cats: int | None = None) -> None:
@@ -4935,7 +4941,7 @@ def render_header(meta: dict, data: dict) -> None:
         _HEADER_CSS,
         unsafe_allow_html=True,
     )
-    # #152: 大 hero 只服务「AI工具」；其他栏目交给内容区的紧凑页头
+    # #152: 大 hero 只服务「AI资源库」；其他栏目交给内容区的紧凑页头
     # （render_tools 里输出，位于标签栏下方，不会浮在标签栏上面）。
     # #156: scope 行换成「搜索分组」标签（button，不是链接）。点标签由桥接脚本
     # 切下方目标组的显隐，不跳页签也不触发 rerun；站内分类改由侧栏 / chips 承担。
@@ -4946,7 +4952,7 @@ def render_header(meta: dict, data: dict) -> None:
         for gi, group in enumerate(_search_groups(data))
     )
     active_tab = str(st.session_state.get("active_tab", "") or "")
-    if active_tab not in ("", "AI工具"):
+    if active_tab not in ("", "AI资源库"):
         # #152: 非首页栏不再输出这套巨型 hero
         return
     st.markdown(
@@ -5292,7 +5298,7 @@ def _category_selector(
     Streamlit build mirrors ai-bot.cn's sidebar navigation (#138). The default
     stays in the main panel for the compatibility tests and special panels.
 
-    ``format_func`` decorates the visible label (e.g. ``AI工具 (39)``) without
+    ``format_func`` decorates the visible label (e.g. ``AI资源库 (39)``) without
     changing the widget's stored value, mirroring the static sidebar counts.
 
     ``st.pills`` only landed in Streamlit 1.40, and ``width=`` even later,
@@ -5335,9 +5341,9 @@ def _category_selector(
 
 SECTION_PREVIEW_COUNT = 20
 # #160/#168: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
-# 软件测试也是列表栏目（测试工具 + 学习资源共 10 个分类），「全部」必须按左侧
+# 技术资源库也是列表栏目（测试工具 + 学习资源共 10 个分类），「全部」必须按左侧
 # 目录分组铺开；只有方案中心是独立工作台面板。
-SECTION_TABS = ("AI工具", RESOURCE_TAB, TEST_TOOLSET_TAB)
+SECTION_TABS = ("AI资源库", TEST_TOOLSET_TAB)
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
@@ -5355,11 +5361,9 @@ CATEGORY_ICON_SLUGS = {
     "Skill": "brain",
     "MCP": "plug",
     "OpenClaw": "users",
-    "软件测试": "flask",
+    "技术资源库": "flask",
     "方案中心": "layers",
-    "AI工具": "sparkle",
-    "AI资源库": "folder",
-    "AI开发": "code",
+    "AI资源库": "sparkle",
     "AI聊天助手": "chat",
     "AI智能体": "brain",
     "AI设计": "palette",
@@ -5490,7 +5494,7 @@ def _sub_rule_hit(item: dict, rule: dict, hay: str | None = None) -> bool:
     """#181: 一条子目录规则是否命中某个条目。
 
     两种写法并存：老规则按 keywords 在 name/description/tags 里模糊匹配；
-    ``match_sub`` 直接比 ``subcategory``（MCP 并入 AI工具后，子目录就是原本的
+    ``match_sub`` 直接比 ``subcategory``（MCP 并入 AI资源库后，子目录就是原本的
     分类值，靠关键词猜不准，也会误伤）。
     """
     needle = str(rule.get("match_sub") or "").strip()
@@ -5747,13 +5751,13 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
     link_failed = load_link_status().get("failed", {})
 
     if head:
-        if tab != "AI工具":
+        if tab != "AI资源库":
             # #160: 次级栏目统一 L2 聚焦头；快捷分类由 category 深链驱动。
             _picked = str(st.session_state.get("category_by_tab", {}).get(tab, "全部") or "全部")
             render_spotlight(tab, len(items) or None, len(categories) or None,
                              category_list=[str(c) for c in categories], selected=_picked)
 
-    if tab == "软件测试":
+    if tab == "技术资源库":
         # 40+ cards is a lot to scan; give a one-line selection shortcut per
         # category so first-time visitors converge fast (#53).
         st.markdown("#### 测试工具选型速查")
@@ -5799,7 +5803,7 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
     # #138: 静态版 hero 的搜索引擎/四色入口/收录量/promo/热门标签。放在搜索
     # widget 之后输出，widget 顺序和 deep link 都不变，只有视觉装饰是 HTML。
     # #152: 站内搜索 + 搜索引擎行 + 四色入口这一套属于首页 hero，其他栏目不带
-    if tab == "AI工具":
+    if tab == "AI资源库":
         st.markdown(_hero_after_search(data), unsafe_allow_html=True)
     filtered = filter_items(items, search, selected)
     # #138: 静态版把结果计数放在热门工具标签右侧（右对齐的 meta-row）；
@@ -5810,8 +5814,8 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         st.warning("没有匹配项，试试更短关键词或切换分类。")
         return
 
-    # #151: 软件测试 栏里既有工具也有学习资源，两者关注的维度不同，分开对比。
-    if tab == "软件测试":
+    # #151: 技术资源库 栏里既有工具也有学习资源，两者关注的维度不同，分开对比。
+    if tab == "技术资源库":
         _tool_cats = set(data.get("testCategories") or [])
         _site_cats = set(data.get("learningSitesCategories") or [])
         tool_items = [it for it in filtered if str(it.get("category") or "") in _tool_cats]
@@ -5845,16 +5849,16 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
 
     # #152: 热门工具那块只属于首页，其他栏目直接进列表
     # #188/#190: 热点 Skill 搬进这块「热门」看板，与热门工具上下堆叠共用一个板块头；
-    # Skill 已并进 AI工具 的 Skill 分类，顶栏入口下线，全量索引从侧栏分类进入。
-    if tab == "AI工具" and not search and selected in (None, "全部"):
+    # Skill 已并进 AI资源库 的 Skill 分类，顶栏入口下线，全量索引从侧栏分类进入。
+    if tab == "AI资源库" and not search and selected in (None, "全部"):
         for key, title, icon in SECTION_DEFS:
             pool = _section_items(data, tab, key)
             _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
         render_skill_hotspots(data)
 
     # #145/#160: 有分类的列表栏目统一按分类拆成多个板块（参考站版式），
-    # 每个板块自带子分类胶囊和「查看更多」，与 AI工具 基准的内容节奏一致。
-    # 软件测试/方案中心是独立面板（special），不走这条分支。
+    # 每个板块自带子分类胶囊和「查看更多」，与 AI资源库 基准的内容节奏一致。
+    # 技术资源库/方案中心是独立面板（special），不走这条分支。
     if tab in SECTION_TABS:
         if search:
             groups = _category_groups(filtered, categories)
@@ -6931,7 +6935,7 @@ def render_workspace_tab(data: dict) -> None:
 
 
 def main() -> None:
-    st.set_page_config(page_title="Lucas 常用网站与工具导航", page_icon="🧭", layout="wide")
+    st.set_page_config(page_title="AI资源库 · Lucas 的网站与工具导航", page_icon="🧭", layout="wide")
     data = load_data()
     ensure_state(data)
 
@@ -6950,7 +6954,7 @@ def main() -> None:
     )
 
     # #177: 地址栏的 ?tab= 之前只在首次加载读一次，之后切栏目就停在旧值——
-    # 用户在 AI工具 点侧栏入口跳到 Prompt，再用顶栏切回 AI工具，URL 还写着
+    # 用户在 AI资源库 点侧栏入口跳到 Prompt，再用顶栏切回 AI资源库，URL 还写着
     # Prompt，刷新/分享就回到错的栏目。这里把 ?tab= 与当前栏目对齐（只有不一致
     # 时才写，避免无谓的 rerun）。
     try:

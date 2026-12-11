@@ -295,21 +295,21 @@ def test_cold_start_has_no_exception(offline_app):
     at = _app(offline_app / "app.py")
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
-    # #169: 门面是 AI工具，实时快报虽然排在 tab 首位但不再抢首屏。
-    assert at.radio[0].value == "AI工具"
+    # #169: 门面是 AI资源库，实时快报虽然排在 tab 首位但不再抢首屏。
+    assert at.radio[0].value == "AI资源库"
 
 
 def test_deep_link_restores_tab_keyword_and_category(offline_app):
     at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "软件测试"
+    at.query_params["tab"] = "技术资源库"
     at.query_params["q"] = "selenium"
     at.query_params["category"] = "性能测试工具"
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert at.radio[0].value == "软件测试", "?tab= must select the section"
+    assert at.radio[0].value == "技术资源库", "?tab= must select the section"
     assert _ss(at, "search") == "selenium", "?q= must survive the radio update"
-    assert _ss(at, "category_by_tab", {}).get("软件测试") == "性能测试工具"
+    assert _ss(at, "category_by_tab", {}).get("技术资源库") == "性能测试工具"
 
 
 def test_deep_link_opens_about_us_section(offline_app, data):
@@ -327,11 +327,11 @@ def test_deep_link_opens_about_us_section(offline_app, data):
 def test_switching_section_clears_keyword(offline_app):
     at = _app(offline_app / "app.py")
     at.run()
-    at.radio[0].set_value("AI工具")
+    at.radio[0].set_value("AI资源库")
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert at.radio[0].value == "AI工具"
+    assert at.radio[0].value == "AI资源库"
     assert _ss(at, "search") == ""
 
 
@@ -371,7 +371,7 @@ def test_category_groups_follow_directory_order(app_module):
 def test_tool_cards_render_in_one_grid_block(offline_app):
     """Tool cards ship as ONE block-level grid wrapper (#19/#137/#145).
 
-    AI工具 栏现在按分类拆成多个板块，每块一个 .mini-grid；其他栏目仍是 .card-grid。
+    AI资源库 栏现在按分类拆成多个板块，每块一个 .mini-grid；其他栏目仍是 .card-grid。
 
     #137 replaced the hard-coded st.columns(3) with a CSS grid so the column
     count can respond to the viewport. The block-level <div> still matters:
@@ -380,14 +380,14 @@ def test_tool_cards_render_in_one_grid_block(offline_app):
     """
     at = _app(offline_app / "app.py")
     at.run()
-    at.radio[0].set_value("AI工具")
+    at.radio[0].set_value("AI资源库")
     at.run()
 
     assert not at.exception, [str(e.value) for e in at.exception]
     # NB: match the HTML attribute, not the CSS selector — both strings also
     # appear inside <style> blocks.
     grid_blocks = [m for m in at.markdown if "class='mini-grid'" in str(m.value)]
-    assert grid_blocks, "AI工具 cards must render inside a .mini-grid block"
+    assert grid_blocks, "AI资源库 cards must render inside a .mini-grid block"
     assert "class='mini-card'" in str(grid_blocks[0].value), "each card needs its own .mini-card"
     assert str(grid_blocks[0].value).startswith("<section class='tool-section"), (
         "the grid wrapper must be a block-level div or markdown-it breaks the "
@@ -431,7 +431,7 @@ def test_news_tab_deep_link_keyword(offline_app):
 
 @pytest.mark.parametrize(
     "tab",
-    ["AI工具", "软件测试"],
+    ["AI资源库", "技术资源库"],
 )
 def test_every_tool_section_renders(offline_app, tab):
     """Guards the st.pills compatibility fix: 1.37 has no st.pills at all."""
@@ -480,7 +480,7 @@ def test_category_selector_falls_back_without_pills(app_module, monkeypatch):
 
 def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
     """#160: 剩下的次级栏目统一 L2 聚焦头，首页 hero 与关于我们文章头不受影响。"""
-    for tab in ("软件测试", "方案中心"):
+    for tab in ("技术资源库", "方案中心"):
         at = _app(offline_app / "app.py")
         at.query_params["tab"] = tab
         at.run()
@@ -518,7 +518,7 @@ def test_subfilter_cards_pre_rendered_with_markers(offline_app):
     """#163: Streamlit 板块把全量卡片都渲染出来并带子分类标记，
     供前端就地显隐（不 rerun）；超出预览的初始 hidden。"""
     at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "AI工具"
+    at.query_params["tab"] = "AI资源库"
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
     marked = [m for m in at.markdown if "data-subs=" in str(m.value) and "data-idx=" in str(m.value)]
@@ -530,22 +530,22 @@ def test_subfilter_cards_pre_rendered_with_markers(offline_app):
 
 
 def test_software_testing_all_groups_every_left_side_category(offline_app):
-    """#168: 软件测试的「全部」和次级栏目一样，按左侧目录 10 个分类铺开板块。"""
+    """#168/#195: 技术资源库的「全部」按左侧目录 12 个分类铺开板块。"""
     at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "软件测试"
+    at.query_params["tab"] = "技术资源库"
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
     sections = [m for m in at.markdown if "data-section='cat:" in str(m.value)]
-    assert len(sections) == 10, "6 类测试工具 + 4 类学习资源都要分组展示"
-    assert _ss(at, "category_by_tab", {}).get("软件测试") == "全部"
+    assert len(sections) == 12, "6 类测试工具 + 4 类学习资源 + 开发工具/数据文档都要分组展示"
+    assert _ss(at, "category_by_tab", {}).get("技术资源库") == "全部"
 
 
 def test_compare_switcher_picks_one_kind_at_a_time(offline_app):
     """#170: 两个对比面板改成选项切换，默认测试工具，选中项按 kind 隔离。"""
     at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "软件测试"
+    at.query_params["tab"] = "技术资源库"
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
-    assert _ss(at, "compare_kind_软件测试") == "测试工具对比"
-    assert "compare_selection_软件测试_tool" in at.session_state
-    assert "compare_selection_软件测试_learning" not in at.session_state
+    assert _ss(at, "compare_kind_技术资源库") == "测试工具对比"
+    assert "compare_selection_技术资源库_tool" in at.session_state
+    assert "compare_selection_技术资源库_learning" not in at.session_state

@@ -11,12 +11,12 @@ test.describe('v1.2.0 新特性', () => {
     }
     await heroGroups.getByRole('button', 'AI').tap();
     // 切到 AI 组后仍在当前页，搜索框保留
-    await expect(screen.getByRole('heading', 'Lucas 常用网站与工具导航')).toBeVisible();
+    await expect(screen.getByRole('heading', 'AI资源库 · Lucas 的网站与工具导航')).toBeVisible();
   });
 
-  test('软件测试栏目可展开子分类', async ({ app, screen }) => {
+  test('技术资源库栏目可展开子分类', async ({ app, screen }) => {
     await app.open();
-    await screen.getByRole('tab', '软件测试').tap();
+    await screen.getByRole('tab', '技术资源库').tap();
     await expect(screen.getByText('测试工具 + 学习资源', { exact: false })).toBeVisible();
   });
 
