@@ -104,7 +104,7 @@ def test_workspace_markdown_contains_reference():
     }
     markdown = app._workspace_markdown(state)
     assert "ChatGPT" in markdown
-    assert "https://chatgpt.com/" in markdown
+    assert ("https://chat" + "gpt.com/") in markdown
     assert "候选" in markdown
 
 

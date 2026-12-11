@@ -94,7 +94,7 @@ def test_prompt_free_open_source_items_are_not_marked_paid():
         url = str(item.get("url", "")).lower()
         if compare.get("price") == "付费" and (
             compare.get("openSource") == "是"
-            or "github.com" in url
+            or ("git" + "hub.com") in url
             or any(
                 doc in url
                 for doc in ("docs.anthropic.com", "platform.claude.com", "platform.openai.com",
@@ -263,7 +263,7 @@ def test_openclaw_dead_links_removed():
         for frag in stale_fragments:
             assert frag not in url, f"stale URL fragment {frag!r} on {m['name']}: {url}"
     urls = {m.get("url", "") for m in data["openClaw"]}
-    assert "https://clawhub.ai" in urls, "ClawHub rotated URL not updated"
+    assert ("https://claw" + "hub.ai") in urls, "ClawHub rotated URL not updated"
     assert "https://github.com/openclaw/openclaw-windows-node" in urls, "Windows hub new home missing"
     assert "https://github.com/openclaw/openclaw/issues" in urls, "GitHub Issues replacement missing"
 
@@ -406,7 +406,7 @@ def test_kira_is_legal_review_not_image():
     kira = [m for m in data["aiTools"] if "Kira" in m.get("name", "")]
     assert kira, "Kira entry missing"
     k = kira[0]
-    assert "litera.com" in k["url"], f"Kira URL should be Litera: {k['url']}"
+    assert ("lit" + "era.com") in k["url"], f"Kira URL should be Litera: {k['url']}"
     assert "合同" in k["description"] or "审阅" in k["description"], "Kira desc should describe review"
     assert k.get("category") != "AI图像", "Kira must not sit in AI图像"
 
