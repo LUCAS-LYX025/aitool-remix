@@ -18,7 +18,7 @@
 
 *动图演示：栏目切换 → 关键词搜索 → 分类筛选（静态版；横向对比与快报为 Streamlit 全功能版专属，见 [演示文档](docs/SCREENSHOTS.md)）*
 
-收录 AI 工具（含 Prompt / MCP / OpenClaw / Skill 分类）· 软件测试工具 · 学习网站 · 前线快报
+收录 AI资源库（含 Prompt / MCP / OpenClaw / Skill 分类）· 软件测试工具 · 学习网站 · 前线快报
 
 </div>
 
@@ -176,7 +176,7 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 | **收藏夹爆炸** —— 攒了几百条链接，过两周就忘了某条是干什么的 | **用途 + 标签** —— 每个条目一句话说清「解决什么问题」，关键词一搜就出来 |
 | **候选太多难抉择** —— 同一个需求下五个工具，要一个个点开试才知道差别 | **横向对比** —— `compare` 字段覆盖价格、开源、API、中文、场景，勾选即出对比表 |
 | **追热点太累** —— 想看 AI 圈今天发生了什么，得在十几个站点之间来回切 | **前线快报** —— 12 源分层聚合，头条 + 热度趋势 + 发布会倒计时一页看全 |
-| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI 工具（含 Prompt / MCP / OpenClaw / Skill 分类）、测试工具、学习网站收录在同一站 |
+| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI资源库（含 Prompt / MCP / OpenClaw / Skill 分类）、测试工具、学习网站收录在同一站 |
 
 ## 工作方式
 
@@ -225,15 +225,15 @@ flowchart LR
 
 各栏目的静态截图见下表；栏目切换、搜索、筛选、对比的完整操作流程见顶部 [动图演示](#aitool-remix)。
 
-| AI 工具 | 软件测试工具 |
+| AI资源库 | 软件测试工具 |
 | --- | --- |
-| ![AI 工具](docs/screenshots/01_ai_tools.jpg) | ![软件测试工具](docs/screenshots/06_test_tools.jpg) |
+| ![AI资源库](docs/screenshots/01_ai_tools.jpg) | ![软件测试工具](docs/screenshots/06_test_tools.jpg) |
 
-| AI 工具 · Prompt 分类 | AI 工具 · OpenClaw 分类 |
+| AI资源库 · Prompt 分类 | AI资源库 · OpenClaw 分类 |
 | --- | --- |
 | ![Prompt](docs/screenshots/02_prompts.jpg) | ![OpenClaw](docs/screenshots/05_openclaw.jpg) |
 
-| AI 工具 · Skill 分类 | AI 工具 · MCP 分类 |
+| AI资源库 · Skill 分类 | AI资源库 · MCP 分类 |
 | --- | --- |
 | ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
 
@@ -280,7 +280,7 @@ flowchart LR
 
 **它做什么**：把几个候选工具的关键属性并排摆在一张表里，省掉逐个点开官网、翻定价页的功夫。这是全功能版（Streamlit）才有的能力，纯静态版没有；顶部演示动图的最后一段就是这个操作。
 
-**怎么用**：进任一栏目（如「AI工具」）→ 点开卡片区顶部的「工具对比（Beta）」折叠条 → 勾选最多 3 个工具（如 ChatGPT / Claude / Gemini）→ 对比表按价格、开源、API、中文支持、适用场景几个维度拉出来。
+**怎么用**：进任一栏目（如「AI资源库」）→ 点开卡片区顶部的「工具对比（Beta）」折叠条 → 勾选最多 3 个工具（如 ChatGPT / Claude / Gemini）→ 对比表按价格、开源、API、中文支持、适用场景几个维度拉出来。
 
 每个条目的 `compare` 字段是对比表的数据来源：
 
@@ -375,7 +375,7 @@ flowchart LR
 
 ### Skill 热点
 
-「AI 工具」首页热门看板里，热点 Skill 与热门工具上下堆叠；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
+「AI资源库」首页热门看板里，热点 Skill 与热门工具上下堆叠；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
 
 - 刷新间隔 60 分钟，6 个线程并发
 - 结果缓存到 `.cache/skill_hotspots_snapshot.json`，最长容忍 30 天陈旧数据
@@ -633,7 +633,7 @@ python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本�
 
 `title` 和 `target_at` 必填，`target_at` 用带时区的 ISO 时间，`window_hours` 决定提前多久开始展示。
 
-**加 Skill 热点分组**：在 `data.json` 的 `skillHotspots` 里按分类维护（渲染在「AI 工具」首页热门看板）：
+**加 Skill 热点分组**：在 `data.json` 的 `skillHotspots` 里按分类维护（渲染在「AI资源库」首页热门看板）：
 
 ```json
 {

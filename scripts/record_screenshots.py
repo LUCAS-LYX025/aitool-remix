@@ -36,23 +36,23 @@ _s = _socket.socket(); _s.bind(("127.0.0.1", 0)); PORT = _s.getsockname()[1]; _s
 # single "软件测试" tab (learning sites are an `extra` source of that tab).
 # The learning-sites shot scrolls to that section within the tab.
 SCREENSHOTS = [
-    ("AI工具", "01_ai_tools.jpg"),
+    ("AI资源库", "01_ai_tools.jpg"),
     ("Prompt", "02_prompts.jpg"),
     ("Skill", "03_skills.jpg"),
     ("MCP", "04_mcp.jpg"),
     ("OpenClaw", "05_openclaw.jpg"),
-    ("软件测试", "06_test_tools.jpg"),
+    ("技术资源库", "06_test_tools.jpg"),
     ("关于我们", "08_announcement.jpg"),
 ]
 LEARNING_SITES_SHOT = "07_learning_sites.jpg"
 
-# #181/#190: MCP / Prompt / OpenClaw / Skill 都不再是独立栏目，入口在 AI工具 的侧栏分类里。
+# #181/#190: MCP / Prompt / OpenClaw / Skill 都不再是独立栏目，入口在 AI资源库 的侧栏分类里。
 # 截图这几档要「先切栏目、再点分类」，文件名保持不变，README 的图注跟着改。
 DRILLDOWN = {
-    "MCP": ("AI工具", "MCP"),
-    "Prompt": ("AI工具", "Prompt"),
-    "OpenClaw": ("AI工具", "OpenClaw"),
-    "Skill": ("AI工具", "Skill"),
+    "MCP": ("AI资源库", "MCP"),
+    "Prompt": ("AI资源库", "AI提示指令"),
+    "OpenClaw": ("AI资源库", "OpenClaw"),
+    "Skill": ("AI资源库", "Skill"),
 }
 
 GIFS = [
@@ -153,15 +153,15 @@ def record_learning_sites(pw, st_port: int):
     page = browser.new_page(viewport={"width": 1440, "height": 960}, device_scale_factor=1)
     page.goto(f"http://127.0.0.1:{st_port}/", wait_until="networkidle")
     page.wait_for_timeout(6000)  # Streamlit first render is slow
-    # v1.2.0 tabs use role=tab; click 软件测试 via visible text fallback.
-    target = page.get_by_role("tab", name="软件测试")
+    # tabs use role=tab; click 技术资源库 via visible text fallback.
+    target = page.get_by_role("tab", name="技术资源库")
     if target.count():
         target.first.click()
     else:
-        page.get_by_text("软件测试", exact=True).first.click()
+        page.get_by_text("技术资源库", exact=True).first.click()
     page.wait_for_timeout(1500)
     shot(page, SHOTS / LEARNING_SITES_SHOT)
-    print(f"  screenshot {LEARNING_SITES_SHOT}  (Streamlit 软件测试 tab)")
+    print(f"  screenshot {LEARNING_SITES_SHOT}  (Streamlit 技术资源库 tab)")
     browser.close()
 
 
@@ -175,9 +175,9 @@ def record_demo_main(pw):
     browser, page = open_page(pw, {"width": 1200, "height": 714})
     frames = []
     frame(page, frames, pause=400)
-    page.locator('.feature-tile.pink').click(); frame(page, frames)  # 提示词库 = AI工具·Prompt
+    page.locator('.feature-tile.pink').click(); frame(page, frames)  # 提示词库 = AI资源库·Prompt
     page.locator('aside [data-category="Skill"]').click(); frame(page, frames)
-    page.locator('[data-tab="AI工具"]').click(); frame(page, frames)
+    page.locator('[data-tab="AI资源库"]').click(); frame(page, frames)
     type_slow(page, '[data-search-input]', 'ChatGPT'); frame(page, frames)
     page.locator('[data-search-input]').fill(''); page.wait_for_timeout(400)
     # Wide viewport: the category chips live in the persistent sidebar; the
@@ -245,7 +245,7 @@ def record_deeplink(pw, st_port: int):
     # the other assets and the shipped v1.2.0 layout (960px hid the sidebar).
     browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
     page = browser.new_page(viewport={"width": 1200, "height": 714})
-    url = f"http://127.0.0.1:{st_port}/?" + urllib.parse.urlencode({"tab": "AI工具", "q": "ChatGPT"})
+    url = f"http://127.0.0.1:{st_port}/?" + urllib.parse.urlencode({"tab": "AI资源库", "q": "ChatGPT"})
     page.goto(url, wait_until="networkidle")
     page.wait_for_timeout(6000)  # Streamlit first render is slow
     frames = []
@@ -311,8 +311,12 @@ def check_assets() -> int:
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     current_contract = {
         "tabs": data.get("tabs", []),
+        # #178: same 5-key口径 as app.js siteTotal / app.py _site_total.
+        # prompts/skills/mcps/openClaw are folded into aiTools as categories;
+        # counting them again would double-count. aiResources + techResources
+        # are real sections that the old 7-key口径 missed (1431 vs 1468).
         "total": sum(len(data.get(k) or []) for k in
-                     ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")),
+                     ("aiTools", "aiResources", "techResources", "testTools", "learningSites")),
     }
     manifest_path = SHOTS / ".manifest.json"
     if not manifest_path.is_file():
@@ -341,8 +345,12 @@ def write_manifest():
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     manifest = {
         "tabs": data.get("tabs", []),
+        # #178: same 5-key口径 as app.js siteTotal / app.py _site_total.
+        # prompts/skills/mcps/openClaw are folded into aiTools as categories;
+        # counting them again would double-count. aiResources + techResources
+        # are real sections that the old 7-key口径 missed (1431 vs 1468).
         "total": sum(len(data.get(k) or []) for k in
-                     ("aiTools", "prompts", "skills", "mcps", "testTools", "learningSites", "openClaw")),
+                     ("aiTools", "aiResources", "techResources", "testTools", "learningSites")),
         "ui_version": "v1.2.0",
     }
     (SHOTS / ".manifest.json").write_text(

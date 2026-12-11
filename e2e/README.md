@@ -27,7 +27,7 @@ npx e2e run tests/smoke.e2e.ts   # 单文件
 | 文件 | 覆盖 |
 | --- | --- |
 | `smoke.e2e.ts` | 冒烟：标题与 8 个栏目 tab |
-| `navigation.e2e.ts` | 栏目渲染、AI工具切换、关于我们 |
+| `navigation.e2e.ts` | 栏目渲染、AI资源库切换、关于我们 |
 | `search-filter.e2e.ts` | 名称/别名搜索、空态、清除、切栏保留词 |
 | `recipes.e2e.ts` | 配方搜索、收藏持久化 |
 | `decision.e2e.ts` | 排序、硬约束、收藏一致性（守护 issue #75） |
