@@ -170,7 +170,7 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 <details>
 <summary><b>Streamlit 版的首屏样式为什么要生成一次？</b></summary>
 
-`app.py` 的 ~98KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。改完 `app.py` 里的 `_HEADER_CSS` 后要重新生成一次：
+`app.py` 的 ~98KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。外置文件是**自包含**的——侧栏图标 CSS 也已内联进去，不依赖二级 `@import`（Cloud 代理下二级 @import 不生效会让图标变灰块）。改完 `app.py` 里的 `_HEADER_CSS` 或侧栏图标后要重新生成一次：
 
 ```bash
 python3 scripts/build_header_css.py          # 重新生成 static/header.<hash>.css

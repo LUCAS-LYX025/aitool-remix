@@ -12,6 +12,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import build_header_css  # noqa: E402
 import build_static_data  # noqa: E402
 import validate_data  # noqa: E402
 
@@ -288,9 +289,9 @@ def test_header_css_externalized_with_fingerprint():
     assert len(bundles) == 1, f"应恰好有一个带指纹的主 CSS，发现 {bundles}"
     bundle = bundles[0]
 
-    # 外置内容必须与 _HEADER_CSS 的 <style> body 逐字一致——否则改了 CSS 忘了
-    # 重新生成，线上就是旧样式。build_header_css.py --check 在 CI 里守同一条。
-    body = app._HEADER_CSS.split("<style>", 1)[1].split("</style>", 1)[0]
+    # 外置内容必须与「_HEADER_CSS body 内联图标后的形态」逐字一致——否则改了
+    # CSS 忘了重新生成，线上就是旧样式。build_header_css.py --check 守同一条。
+    body = build_header_css._css_body(app._HEADER_CSS)
     assert bundle.read_text(encoding="utf-8") == body, "外置 CSS 与源码不同步，请运行 build_header_css.py"
 
     # 指纹必须随内容变化（缓存失效的前提）。
@@ -299,10 +300,18 @@ def test_header_css_externalized_with_fingerprint():
     expected = hashlib.md5(body.encode("utf-8")).hexdigest()[:8]
     assert bundle.name == f"header.{expected}.css", "CSS 指纹与内容不符，缓存不会失效"
 
-    # @import 保持为样式表首条规则，确保 sidebar-icons 图标仍被加载。
-    assert bundle.read_text(encoding="utf-8").lstrip().startswith("@import url(\"/app/static/sidebar-icons."), (
-        "外置 CSS 必须以 sidebar-icons @import 开头"
+    # #197 回归修复：图标 CSS 必须内联进外置文件本身，不能留二级 @import。
+    # 线上 Cloud 代理下 `<style>@import header.css</style>` 里的 header.css 再
+    # @import sidebar-icons 不生效，会让 --side-icon 未定义、图标全变灰块。
+    text = bundle.read_text(encoding="utf-8")
+    import re
+
+    real_imports = re.findall(r'^\s*@import\s+url\(', text, flags=re.MULTILINE)
+    assert not real_imports, "外置 CSS 不得含真正的 @import 规则（必须自包含）；注释提及不算"
+    assert ".side-icon[data-icon=" in text and "--side-icon" in text, (
+        "图标规则必须内联进外置 CSS，否则侧栏图标丢失"
     )
+    assert 'url("data:image/svg+xml;base64,' in text, "图标 base64 数据必须内联"
 
 
 def test_render_header_uses_import_when_static_css_available():
