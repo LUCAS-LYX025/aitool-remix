@@ -19,9 +19,9 @@
   // (tests and state.shown) but render sections with SECTION_PREVIEW_COUNT.
   const PAGE_SIZE = 60;
   const SECTION_PREVIEW_COUNT = 20;
-  // #147/#188: 「最新收录」板块已下线；热门工具按小时轮换一批 12 个（两行），
+  // #147/#188/#190: 「最新收录」板块已下线；热门工具按小时轮换一批 12 个（两行），
   // 池子仍来自 data.json 的「热门」标签；热点 Skill 与它上下堆叠共用一个热门
-  // 板块，Skill 顶栏保留为全量索引。
+  // 板块，Skill 已并进 AI工具 的 Skill 分类。
   const SECTION_DEFS = [{ key: 'hot', title: '热门工具', icon: 'hot' }];
   const HOT_ROW_COUNT = 12;
   const HOT_ROTATE_SECONDS = 3600;
@@ -728,7 +728,7 @@
       const batch = hotRotationBatch(pool, Date.now());
       visible = batch.items;
       refreshNote = `<span class="section-rotated">轮换更新于 ${escapeHtml(batch.refreshedAt)} · 池内 ${pool.length} 个</span>` +
-        `<button type="button" class="section-more section-skill-link" data-feature-tab="Skill" title="Skill 全量索引仍在独立栏目">Skill 全量索引 »</button>`;
+        `<button type="button" class="section-more section-skill-link" data-feature-tab="AI工具" data-feature-category="Skill" title="Skill 完整索引已并入 AI工具·Skill 分类">Skill 全量索引 »</button>`;
     } else {
       visible = expanded ? pool : pool.slice(0, SECTION_PREVIEW_COUNT);
     }
@@ -908,8 +908,9 @@
     return categoryGroups(items, categories).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
   }
 
-  // #188: 热点 Skill 从 Skill 栏搬到 AI工具 首页，与热门工具上下堆叠共用
-  // 热门看板。静态端没有服务端定时拉取，用与 Streamlit 相同的 data.json 种子。
+  // #188/#190: 热点 Skill 搬到 AI工具 首页，与热门工具上下堆叠共用热门看板；
+  // Skill 条目本身已并入 AI工具 的同名分类。静态端没有服务端定时拉取，用与
+  // Streamlit 相同的 data.json 种子。
   function skillHotspotsHtml() {
     const groups = data.skillHotspots || [];
     if (!groups.length || state.activeTab !== 'AI工具') return '';
@@ -953,7 +954,7 @@
   // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
   // 基准的内容节奏一致；软件测试的「全部」也要按左侧 10 个分类完整分组铺开，
   // 只有方案中心是独立面板，不走 resultsHtml。
-  const SECTION_TABS = ['AI工具', 'Skill', '软件测试'];
+  const SECTION_TABS = ['AI工具', '软件测试'];
 
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));

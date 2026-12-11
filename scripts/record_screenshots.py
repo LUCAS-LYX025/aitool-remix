@@ -46,12 +46,13 @@ SCREENSHOTS = [
 ]
 LEARNING_SITES_SHOT = "07_learning_sites.jpg"
 
-# #181: MCP / Prompt / OpenClaw 都不再是独立栏目，入口在 AI工具 的侧栏分类里。
-# 截图这几档要「先切栏目、再点分类」，文件名保持不变，README 的图注不用改。
+# #181/#190: MCP / Prompt / OpenClaw / Skill 都不再是独立栏目，入口在 AI工具 的侧栏分类里。
+# 截图这几档要「先切栏目、再点分类」，文件名保持不变，README 的图注跟着改。
 DRILLDOWN = {
     "MCP": ("AI工具", "MCP"),
     "Prompt": ("AI工具", "Prompt"),
     "OpenClaw": ("AI工具", "OpenClaw"),
+    "Skill": ("AI工具", "Skill"),
 }
 
 GIFS = [
@@ -175,7 +176,7 @@ def record_demo_main(pw):
     frames = []
     frame(page, frames, pause=400)
     page.locator('.feature-tile.pink').click(); frame(page, frames)  # 提示词库 = AI工具·Prompt
-    page.locator('[data-tab="Skill"]').click(); frame(page, frames)
+    page.locator('aside [data-category="Skill"]').click(); frame(page, frames)
     page.locator('[data-tab="AI工具"]').click(); frame(page, frames)
     type_slow(page, '[data-search-input]', 'ChatGPT'); frame(page, frames)
     page.locator('[data-search-input]').fill(''); page.wait_for_timeout(400)

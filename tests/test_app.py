@@ -431,7 +431,7 @@ def test_news_tab_deep_link_keyword(offline_app):
 
 @pytest.mark.parametrize(
     "tab",
-    ["AI工具", "Skill", "软件测试"],
+    ["AI工具", "软件测试"],
 )
 def test_every_tool_section_renders(offline_app, tab):
     """Guards the st.pills compatibility fix: 1.37 has no st.pills at all."""
@@ -480,7 +480,7 @@ def test_category_selector_falls_back_without_pills(app_module, monkeypatch):
 
 def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
     """#160: 剩下的次级栏目统一 L2 聚焦头，首页 hero 与关于我们文章头不受影响。"""
-    for tab in ("Skill", "软件测试", "方案中心"):
+    for tab in ("软件测试", "方案中心"):
         at = _app(offline_app / "app.py")
         at.query_params["tab"] = tab
         at.run()
@@ -497,10 +497,10 @@ def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
     )
 
 
-@pytest.mark.parametrize("gone", ["MCP", "Prompt", "OpenClaw"])
+@pytest.mark.parametrize("gone", ["MCP", "Prompt", "OpenClaw", "Skill"])
 def test_merged_tabs_left_the_top_nav_but_keep_their_old_deep_links(offline_app, gone):
-    """#181 收尾：MCP / Prompt / OpenClaw 并入 AI工具 分类后，顶栏不再有这三个入口；
-    老书签 ?tab=MCP 之类仍要落到「AI工具 + 同名分类」，不能掉回首页。"""
+    """#181/#190 收尾：MCP / Prompt / OpenClaw / Skill 并入 AI工具 分类后，顶栏不再有
+    这些入口；老书签 ?tab=MCP、?tab=Skill 之类仍要落到「AI工具 + 同名分类」。"""
     at = _app(offline_app / "app.py")
     at.run()
     assert gone not in list(at.radio[0].options), f"顶栏还留着 {gone} 入口"

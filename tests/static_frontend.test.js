@@ -375,7 +375,7 @@ test('issue #93: search keyword survives switching tabs', async () => {
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await sleep(200);
 
-  const target = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'Skill');
+  const target = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
   target.click();
   const nextInput = document.querySelector('[data-search-input]');
   assert.strictEqual(nextInput.value, '测试', 'tab switch must keep the search keyword');
@@ -388,9 +388,9 @@ test('issue #88: tablist roles and aria-selected are rendered', () => {
   const tablist = document.querySelector('[role=tablist]');
   assert.ok(tablist, 'tab bar must be a tablist');
   const tabs = [...document.querySelectorAll('[role=tab]')];
-  // 静态包没有「🚀 前线快报」（实时快报靠服务端抓取），MCP/Prompt/OpenClaw
-  // 都已并入 AI工具 分类（#181），剩下 AI工具 / Skill / 软件测试 / 方案中心 / 关于我们。
-  assert.ok(tabs.length >= 5, 'every tab is a tab');
+  // 静态包没有「🚀 前线快报」（实时快报靠服务端抓取），MCP/Prompt/OpenClaw/Skill
+  // 都已并入 AI工具 分类（#181/#190），剩下 AI工具 / 软件测试 / 方案中心 / 关于我们。
+  assert.ok(tabs.length >= 4, 'every tab is a tab');
   const active = tabs.find((t) => t.getAttribute('aria-selected') === 'true');
   assert.ok(active, 'exactly the active tab is aria-selected');
   assert.strictEqual(
@@ -509,11 +509,11 @@ test('issue #91: only the first 12 cards animate, refreshes have no animation', 
   const dom = boot();
   const { document, window } = dom.window;
   // #145: AI工具 密排网格不做入场动画；#160 起次级栏目也板块化，动画守卫改用
-  // Skill 栏目首个板块的 mini-card（首屏 12 张 stagger），验证上限与刷新关闭。
-  const skillTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'Skill');
-  skillTab.click();
+  // 软件测试栏目首个板块的 mini-card（首屏 12 张 stagger），验证上限与刷新关闭。
+  const qaTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  qaTab.click();
   const grid = document.querySelector('[data-results] .mini-grid');
-  assert.ok(grid, 'Skill renders a compact card grid');
+  assert.ok(grid, '软件测试 renders a compact card grid');
   assert.ok(!grid.classList.contains('no-anim'), 'initial tab render animates the first screen');
   const animated = grid.querySelectorAll('.mini-card.anim');
   assert.ok(animated.length > 0 && animated.length <= 12, 'stagger capped at 12 cards');
@@ -563,12 +563,17 @@ test('tabSources drives every data-backed tab and getTabPayload (#118)', () => {
   const dom = boot();
   const data = dom.window.APP_DATA;
   assert.ok(data.tabSources, 'tabSources must be exposed to static build');
-  const expected = {'AI工具': 'aiTools', 'Skill': 'skills', '软件测试': 'testTools'};
+  const expected = {'AI工具': 'aiTools', '软件测试': 'testTools'};
   for (const [tab, key] of Object.entries(expected)) {
     assert.ok(data.tabSources[tab], `tabSources missing ${tab}`);
     assert.strictEqual(data.tabSources[tab].items, key);
     assert.ok(Array.isArray(data[key]) && data[key].length > 0, `${key} empty`);
   }
+  // #190: Skill 与 MCP/Prompt/OpenClaw 一样并进 AI工具 分类
+  assert.ok(
+    (data.tabSources['AI工具'].extra || []).some((e) => e.items === 'skills' && e.as_category === 'Skill'),
+    'AI工具 must pull skills as the Skill category'
+  );
   // #148: 软件测试 额外吃 learningSites
   assert.ok(
     (data.tabSources['软件测试'].extra || []).some((e) => e.items === 'learningSites'),
@@ -645,11 +650,12 @@ test('#141: curated sections render above results and expand in place', () => {
   // #147: 热门工具只铺固定入口，不再给查看更多
   assert.strictEqual(hot.querySelector('[data-section-more]'), null, 'hot board has no 查看更多');
 
-  // #188: 轮换批次时间 + Skill 全量索引快捷入口（Skill 顶栏保留）
+  // #188/#190: 轮换批次时间 + Skill 全量索引快捷入口（已并入 AI工具·Skill 分类）
   assert.ok(hot.querySelector('.section-rotated'), 'rotation timestamp present');
   const skillLink = hot.querySelector('.section-skill-link');
   assert.ok(skillLink, 'Skill quick entry present in hot board');
-  assert.strictEqual(skillLink.getAttribute('data-feature-tab'), 'Skill');
+  assert.strictEqual(skillLink.getAttribute('data-feature-tab'), 'AI工具');
+  assert.strictEqual(skillLink.getAttribute('data-feature-category'), 'Skill');
 
   // #188: 热点 Skill 与热门工具上下堆叠，静态端也有同源的种子看板
   const hotspots = document.querySelector('.skillhot-shell');
@@ -795,7 +801,7 @@ test('#140: hero 的资源总数等于真实条数（#177 起 promo 横幅已并
 });
 
 test('#160: 剩下的次级栏目统一 L2 聚焦头，方案中心不重复、关于我们保持文章头', () => {
-  const l2 = ['Skill', '软件测试', '方案中心'];
+  const l2 = ['软件测试', '方案中心'];
   for (const tab of l2) {
     const dom = boot();
     const { document } = dom.window;
@@ -816,10 +822,10 @@ test('#160: 剩下的次级栏目统一 L2 聚焦头，方案中心不重复、�
 test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const skillBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'Skill');
-  skillBtn.click();
+  const qaBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '软件测试');
+  qaBtn.click();
   const chips = document.querySelectorAll('.spotlight-chips .spot-chip');
-  assert.ok(chips.length > 0, 'Skill 聚焦头有快捷分类');
+  assert.ok(chips.length > 0, '软件测试聚焦头有快捷分类');
   const before = document.querySelector('[data-meta]').textContent;
   chips[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const active = [...document.querySelectorAll('.spotlight-chips .spot-chip')].filter((c) => c.classList.contains('active'));

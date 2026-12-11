@@ -1,12 +1,12 @@
 import { test, expect } from 'e2e';
 
-// 静态版 5 个栏目（tab 角色）：
+// 静态版 4 个栏目（tab 角色）：
 // 测试工具与学习网站合并为「软件测试」，三个工作台视图收进「方案中心」，「公告」改名「关于我们」；
-// #181 起 MCP / Prompt / OpenClaw 不再是栏目，作为 AI工具 的侧栏分类存在。
-const TABS = ['AI工具', 'Skill', '软件测试', '方案中心', '关于我们'];
+// #181/#190 起 MCP / Prompt / OpenClaw / Skill 不再是栏目，作为 AI工具 的侧栏分类存在。
+const TABS = ['AI工具', '软件测试', '方案中心', '关于我们'];
 
 test.describe('栏目导航', () => {
-  test('渲染静态版全部 5 个栏目 tab', async ({ app, screen }) => {
+  test('渲染静态版全部 4 个栏目 tab', async ({ app, screen }) => {
     await app.open();
 
     for (const tab of TABS) {
