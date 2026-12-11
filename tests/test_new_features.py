@@ -279,6 +279,22 @@ def test_cloud_payload_stays_small():
     ) >= 0
 
 
+def test_header_css_assets_are_relative():
+    """#200: 主 CSS 里的图片必须写成相对文件名。
+
+    主样式外置后有两个加载来源：正常态 `/app/static/header.<hash>.css`，
+    以及 Cloud 不服务静态目录时桥接脚本换上的 jsDelivr 同路径。写死
+    `/app/static/sidebar-logo.svg` 这类绝对路径，降级后会继续打失效的
+    /app/static/，侧栏顶部就剩一条白板（线上无痕模式实测）。
+    """
+    app = _load_app()
+    css = app._HEADER_CSS
+    for name in ("sidebar-logo", "sidebar-logo-dark", "sidebar-mark", "blury-shape-bg"):
+        assert f"/app/static/{name}" not in css, f"{name} 仍写成绝对路径，CDN 降级后会 404"
+    assert "url('sidebar-logo." in css, "侧栏 logo 应引用带指纹的相对文件名"
+    assert '/app/static/header.' not in css, "主 CSS 自身不该再被相对化"
+
+
 def test_header_css_externalized_with_fingerprint():
     """#197: 主 CSS 外置成浏览器可缓存的静态文件，每次 rerun 只发一行 @import。"""
     app = _load_app()

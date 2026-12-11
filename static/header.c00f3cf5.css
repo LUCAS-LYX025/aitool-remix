@@ -1420,7 +1420,7 @@
         .stApp > header + div::before,
         [data-testid="stAppViewContainer"]::before {
             height: 550px;
-            background: url('/app/static/blury-shape-bg-light.png') center top / cover no-repeat;
+            background: url('blury-shape-bg-light.png') center top / cover no-repeat;
         }
 
         [data-testid="stSidebar"] {
@@ -1810,7 +1810,7 @@
         @media (prefers-color-scheme: dark) {
             .stApp > header + div::before,
             [data-testid="stAppViewContainer"]::before {
-                background-image: url('/app/static/blury-shape-bg-dark.png');
+                background-image: url('blury-shape-bg-dark.png');
             }
 
             .stApp {
@@ -2166,7 +2166,7 @@
             content: '';
             display: block;
             height: 74px;
-            background: #ffffff url('/app/static/sidebar-logo.a2b6a4fa.svg') 16px center / 156px auto no-repeat;
+            background: #ffffff url('sidebar-logo.a2b6a4fa.svg') 16px center / 156px auto no-repeat;
             border-bottom: 1px solid #e4e7ea;
         }
 
@@ -2254,7 +2254,7 @@
 
         @media (prefers-color-scheme: dark) {
             [data-testid="stSidebar"]::before {
-                background-image: url('/app/static/sidebar-logo-dark.809a9f87.svg');
+                background-image: url('sidebar-logo-dark.809a9f87.svg');
             }
         }
 
@@ -2267,7 +2267,7 @@
             left: 80px !important;
         }
         html.sidebar-collapsed [data-testid="stSidebar"]::before {
-            background: #ffffff url('/app/static/sidebar-mark.svg') center center / 44px auto no-repeat;
+            background: #ffffff url('sidebar-mark.svg') center center / 44px auto no-repeat;
         }
         /* #146 收起态对齐：容器左右内边距清零 + 条目 auto 居中，
            否则 56px 的条目会从 x=32 开始，超出 80px 的 rail 显得歪。
@@ -2697,7 +2697,7 @@
             /* #177: 原来只换了 logo 图，`background` 简写里的白底还留着，
                深色下侧栏顶部是一块突兀的白条。 */
             background-color: #1b1e22;
-            background-image: url('/app/static/sidebar-logo-dark.809a9f87.svg');
+            background-image: url('sidebar-logo-dark.809a9f87.svg');
             border-bottom-color: #2c3037;
         }
         html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {

@@ -4436,6 +4436,32 @@ def _embedded_asset(name: str) -> str:
     return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
+def _css_asset(name: str) -> str:
+    """#200: 主 CSS 里的图片引用，一律写成**相对文件名**。
+
+    主样式已经外置到 header.<hash>.css，可能从两个地方加载：
+      1. 正常态 `/app/static/header.<hash>.css`；
+      2. Cloud 不服务 /app/static/ 时，桥接脚本把 @import 换成 jsDelivr 的
+         `.../static/header.<hash>.css`。
+    之前这里写死 `/app/static/sidebar-logo.svg` 这类绝对路径——降级到 CDN 后
+    样式本身能下来，图片却还在打已经失效的 /app/static/，侧栏顶部就剩一条
+    白板（用户截图红框）。相对路径在两种加载方式下都指向「CSS 所在目录」，
+    天然跟着走；内联回退（static 目录缺失）时下面的 data URI 兜底。
+    """
+    static_path = STATIC_DIR / name
+    if static_path.is_file():
+        if name in _BRAND_SVG_NAMES:
+            href = _brand_svg_href(name)
+            if href:
+                return href.rsplit("/", 1)[-1]
+        return name
+    path = Path(__file__).resolve().parent / "assets" / name
+    if not path.exists():
+        return ""
+    mime = "image/svg+xml" if path.suffix == ".svg" else "image/png"
+    return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+
+
 def _embedded_text(name: str) -> str:
     """Inline fallback only; the static build serves this stylesheet itself."""
     if (STATIC_DIR / name).is_file():
@@ -4445,11 +4471,11 @@ def _embedded_text(name: str) -> str:
 
 
 _HEADER_CSS = (
-    _HEADER_CSS.replace("__HERO_BG_LIGHT__", _embedded_asset("blury-shape-bg-light.png"))
-    .replace("__HERO_BG_DARK__", _embedded_asset("blury-shape-bg-dark.png"))
-    .replace("__SIDE_LOGO__", _embedded_asset("sidebar-logo.svg"))
-    .replace("__SIDE_LOGO_DARK__", _embedded_asset("sidebar-logo-dark.svg"))
-    .replace("__SIDE_MARK__", _embedded_asset("sidebar-mark.svg"))
+    _HEADER_CSS.replace("__HERO_BG_LIGHT__", _css_asset("blury-shape-bg-light.png"))
+    .replace("__HERO_BG_DARK__", _css_asset("blury-shape-bg-dark.png"))
+    .replace("__SIDE_LOGO__", _css_asset("sidebar-logo.svg"))
+    .replace("__SIDE_LOGO_DARK__", _css_asset("sidebar-logo-dark.svg"))
+    .replace("__SIDE_MARK__", _css_asset("sidebar-mark.svg"))
     .replace("__SIDE_ICONS_CSS__", _embedded_text("sidebar-icons.css"))
 )
 # @import must be the first rule inside <style>; keep the 50 KB line-icon
