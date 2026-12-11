@@ -29,6 +29,9 @@ ICON_TARGET = TARGET / "icons"
 RASTER_EXTS = {".png", ".ico", ".jpg", ".jpeg", ".webp", ".gif"}
 SVG_EXTS = {".svg"}
 THUMB_SIZE = (64, 64)
+# #198: 品牌 SVG 也是 /app/static/ 资源，改名后必须像图标 CSS 一样带内容指纹，
+# 否则 CDN 会一直吐旧字（线上「AI工具集」迟迟不变就是这个原因）。
+BRAND_SVGS = ("logo-remix.svg", "sidebar-logo.svg", "sidebar-logo-dark.svg")
 
 
 def build() -> tuple[int, int]:
@@ -79,6 +82,23 @@ def build() -> tuple[int, int]:
             if stale.name != fingerprint.name:
                 stale.unlink()
 
+    # #198: brand SVGs (hero wordmark + sidebar logos) are also served from
+    # /app/static/ and were the last un-fingerprinted assets. After a rename
+    # (AI工具集 → AI资源库) the CDN kept serving the old bytes long after every
+    # other asset refreshed. Fingerprint them the same way as the icon CSS so
+    # a content change always changes the URL and busts the browser/CDN cache.
+    for name in BRAND_SVGS:
+        brand = TARGET / name
+        if not brand.is_file():
+            continue
+        digest = hashlib.md5(brand.read_bytes()).hexdigest()[:8]
+        stem, ext = name.rsplit(".", 1)
+        fingerprint = TARGET / f"{stem}.{digest}.{ext}"
+        shutil.copyfile(brand, fingerprint)
+        for stale in TARGET.glob(f"{stem}.*.{ext}"):
+            if stale.name != fingerprint.name:
+                stale.unlink()
+
     return copied, skipped
 
 
@@ -105,6 +125,13 @@ def check() -> int:
         digest = hashlib.md5(icons_css.read_bytes()).hexdigest()[:8]
         if not (TARGET / f"sidebar-icons.{digest}.css").is_file():
             problems.append(f"static/sidebar-icons.{digest}.css")
+    for name in BRAND_SVGS:
+        brand = TARGET / name
+        if brand.is_file():
+            digest = hashlib.md5(brand.read_bytes()).hexdigest()[:8]
+            stem, ext = name.rsplit(".", 1)
+            if not (TARGET / f"{stem}.{digest}.{ext}").is_file():
+                problems.append(f"static/{stem}.{digest}.{ext}")
     if problems:
         print("Missing static assets:")
         for item in problems[:20]:

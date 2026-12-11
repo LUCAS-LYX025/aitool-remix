@@ -37,6 +37,9 @@ jobs:
       - name: Check externalized header CSS is in sync
         run: python3 scripts/build_header_css.py --check
 
+      - name: Check static icons and fingerprinted brand SVGs are in sync
+        run: python3 scripts/build_static_icons.py --check
+
       - name: Check font subset covers all app characters
         run: |
           python -m pip install 'fonttools[brotli]'

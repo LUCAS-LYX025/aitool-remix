@@ -458,3 +458,18 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **回归与修复（上线当天）**：首次上线后侧栏分类图标全变灰块。根因是外置 CSS 里留了二级 `@import`——`<style>@import header.css</style>` 注入页面后，`header.css` 内部再 `@import sidebar-icons.css` 在 Streamlit Cloud 的代理/CDN 环境下不生效，而 `--side-icon` 变量恰好只定义在 sidebar-icons 里，于是所有 mask 图标失效。本地直连静态服务时二级 @import 正常，所以本地测不出来。修复：`build_header_css.py` 生成时把图标 CSS **内联进** header.css 做成自包含单文件，彻底去掉二级 @import，只剩页面一层。本地浏览器复验：仅请求 1 个 CSS、17/17 图标全部解析出 base64 mask。测试同步改为断言外置文件无真实 @import 且含图标规则本体。
 
 **取舍**：首屏多一次同源静态请求（可被 CDN/浏览器缓存），换来交互阶段每次 rerun 少传 98KB + 少 7.7ms 解析——对「切分类/搜索频繁」的导航站，收益远大于成本。自包含让外置文件多 ~35KB（图标 CSS 内联），但换来跨环境可靠性，仍远小于原来的全量内联。这不改变部署形态，冷启动那 85% 仍需靠静态版边缘部署解决（见压测报告建议一）。
+
+## 47. 品牌 SVG 内容指纹 + 汉堡定位时序修复（#198）
+
+**问题**：#181/#182 外置主 CSS 上线后，用户反馈三处异常：① hero 大字仍是旧名「AI工具集」（源码在 #175 早已改成「AI资源库」）；② 侧栏顶部 logo 空白；③ 顶栏汉堡 ☰ 压在「AI资源库」文字上。本地全部正常、线上全部异常，是关键线索。
+
+**根因**：
+- 主 CSS 带 md5 指纹、图标 CSS 带指纹，所以导航名/样式/图标都是新的；但 `logo-remix.svg` / `sidebar-logo.svg` / `sidebar-logo-dark.svg` 走 `/app/static/` **没有指纹**。桥接脚本在静态服务不可用时会把 `/app/static/` 改写成 jsDelivr `@main`，而 CDN 长期缓存了 #175 之前的旧 SVG——于是全站只有 logo 是旧字、侧栏 logo 加载成旧版/空白。
+- 汉堡错位：`placeToggle` 用 inline `left` 覆盖 CSS 写死的 `left:220px`。主 CSS 改 `<style>@import</style>` 后是异步加载，桥接脚本可能在样式生效前就执行，此时 radio group 还没 `position:fixed`，`getBoundingClientRect().left` 读到文档流坐标（≈460px，正是截图里 ☰ 压住导航文字的位置）。
+
+**方案**：
+- `build_static_icons.py` 为三个品牌 SVG 生成带 md5 的副本（`logo-remix.<hash>.svg` 等），`--check` 同步校验；`_embedded_asset` 对品牌 SVG 优先返回指纹 URL，其余资源不变。CDN 降级时指纹文件名原样带到 jsDelivr，内容一变 URL 就变、缓存自动失效。
+- `placeToggle` 加合法性校验：宽屏读到的 left 若越界（<0 或 >260，说明 CSS 未生效、radio group 还在流式布局），显式回退 `left:220px; top:9px` 并延迟重试到读到合法锚点（220 展开 / 80、0 收起）；窄屏仍固定左上角 8px。
+- CI 新增 `build_static_icons.py --check` 门禁；`test_new_features.py` 新增品牌 SVG 指纹一致性测试。
+
+**取舍**：品牌 SVG 多出 3 个指纹副本（各 ~2KB，忽略不计），换来改名后线上不再被陈旧 CDN 内容拖住；汉堡校验多一层边界判断，但保住了收起态跟随 radio group left 变化的能力（220→80→0）。
