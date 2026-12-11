@@ -19,9 +19,25 @@
   // (tests and state.shown) but render sections with SECTION_PREVIEW_COUNT.
   const PAGE_SIZE = 60;
   const SECTION_PREVIEW_COUNT = 20;
-  // #147: 热门工具只铺一行（6 个）当入口，不再给查看更多；最新收录下线。
+  // #147/#188: 「最新收录」板块已下线；热门工具按小时轮换一批 12 个（两行），
+  // 池子仍来自 data.json 的「热门」标签；热点 Skill 与它上下堆叠共用一个热门
+  // 板块，Skill 顶栏保留为全量索引。
   const SECTION_DEFS = [{ key: 'hot', title: '热门工具', icon: 'hot' }];
-  const HOT_ROW_COUNT = 6;
+  const HOT_ROW_COUNT = 12;
+  const HOT_ROTATE_SECONDS = 3600;
+  function hotRotationBatch(items, nowMs) {
+    const pool = items || [];
+    if (!pool.length) return { items: [], refreshedAt: '' };
+    const bucket = Math.floor(nowMs / 1000 / HOT_ROTATE_SECONDS);
+    const start = (bucket * HOT_ROW_COUNT) % pool.length;
+    const count = Math.min(HOT_ROW_COUNT, pool.length);
+    const batch = [];
+    for (let i = 0; i < count; i++) batch.push(pool[(start + i) % pool.length]);
+    // +8 与 Python 端的 Asia/Shanghai 标签对齐（epoch 桶，不用本地午夜）。
+    const win = new Date(bucket * HOT_ROTATE_SECONDS * 1000 + 8 * 3600 * 1000);
+    const iso = win.toISOString();
+    return { items: batch, refreshedAt: iso.slice(0, 16).replace('T', ' ') };
+  }
   // #156: 参考 ai-bot.cn 的聚合搜索——上方一行 5 个分组标签，点标签切换下方
   // 那组「搜索目标」；选中目标后在搜索框回车，用它的 URL 模板跳过去搜。
   // 配置只写在 data.json，静态包由 build_static_data.py 导出，避免双端漂移。
@@ -706,14 +722,22 @@
   function sectionHtml(key, title, icon, pool, animate) {
     if (!pool.length) return '';
     const expanded = !!state.expandedSections[key];
-    const limit = key === 'hot' ? HOT_ROW_COUNT : SECTION_PREVIEW_COUNT;
-    const visible = expanded && key !== 'hot' ? pool : pool.slice(0, limit);
+    let visible;
+    let refreshNote = '';
+    if (key === 'hot') {
+      const batch = hotRotationBatch(pool, Date.now());
+      visible = batch.items;
+      refreshNote = `<span class="section-rotated">轮换更新于 ${escapeHtml(batch.refreshedAt)} · 池内 ${pool.length} 个</span>` +
+        `<button type="button" class="section-more section-skill-link" data-feature-tab="Skill" title="Skill 全量索引仍在独立栏目">Skill 全量索引 »</button>`;
+    } else {
+      visible = expanded ? pool : pool.slice(0, SECTION_PREVIEW_COUNT);
+    }
     const grid = `<div class="mini-grid">${visible.map((it) => renderMiniCard(it)).join('')}</div>`;
     const toggle = key !== 'hot' && pool.length > SECTION_PREVIEW_COUNT
       ? `<div class="section-more-wrap"><button class="section-more" type="button" data-section-more="${escapeHtml(key)}" data-expanded="${expanded ? '1' : '0'}">${expanded ? '收起' : '查看更多 »'}</button></div>`
       : '';
     return `<section class="tool-section" data-section="${escapeHtml(key)}">
-      <div class="section-head"><span class="section-pill${icon === 'hot' ? ' hot-pill' : ''} section-pill--${escapeHtml(icon)}">${escapeHtml(title)}</span><span class="section-count">${pool.length} 个</span></div>
+      <div class="section-head"><span class="section-pill${icon === 'hot' ? ' hot-pill' : ''} section-pill--${escapeHtml(icon)}">${escapeHtml(title)}</span><span class="section-count">${visible.length} 个</span>${refreshNote}</div>
       ${grid}${toggle}</section>`;
   }
 
@@ -884,10 +908,46 @@
     return categoryGroups(items, categories).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
   }
 
+  // #188: 热点 Skill 从 Skill 栏搬到 AI工具 首页，与热门工具上下堆叠共用
+  // 热门看板。静态端没有服务端定时拉取，用与 Streamlit 相同的 data.json 种子。
+  function skillHotspotsHtml() {
+    const groups = data.skillHotspots || [];
+    if (!groups.length || state.activeTab !== 'AI工具') return '';
+    const sections = groups.map((group) => {
+      const cards = (group.items || []).map((item) => {
+        const name = escapeHtml(item.name || '未命名 Skill');
+        const star = escapeHtml(item.star || 'N/A');
+        const archived = item.archived ? '<span class="skillhot-archived">已归档</span>' : '';
+        const url = sanitizeHttpUrl(item.downloadUrl || '');
+        const download = url
+          ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">下载地址</a>`
+          : '下载地址待补充';
+        const cmd = item.downloadCmd
+          ? `<div class="skillhot-row">命令：<code>${escapeHtml(item.downloadCmd)}</code></div>`
+          : '';
+        const tags = (item.scenarios || []).slice(0, 5)
+          .map((x) => `<span class="skillhot-tag">${escapeHtml(x)}</span>`).join('');
+        return `<article class="skillhot-card">
+          <div class="skillhot-top"><div class="skillhot-name">${name}${archived}</div><span class="skillhot-star">⭐ ${star}</span></div>
+          <div class="skillhot-desc">${escapeHtml(item.summary || '暂无说明')}</div>
+          <div class="skillhot-row">下载：${download}</div>${cmd}
+          <div class="skillhot-tags">${tags}</div></article>`;
+      }).join('');
+      const stamp = group.updatedAt ? ` · 更新于 ${escapeHtml(group.updatedAt)}` : '';
+      return `<section class="skillhot-group">
+        <div class="skillhot-group-title">${escapeHtml(group.category || '热点分类')}${stamp}</div>
+        <div class="skillhot-grid">${cards}</div></section>`;
+    }).join('');
+    return `<section class="skillhot-shell">
+      <div class="skillhot-head">热点 Skill 分类汇总<span class="skillhot-status">按 Star 初筛 · 静态版按内置快照展示，Streamlit 版定时拉取更新</span></div>
+      ${sections}</section>`;
+  }
+
   function curatedSectionsHtml() {
     // 仅在默认「全部」分类且无搜索词时显示，和 Streamlit 端一致。
     if (state.search || selectedCategory(state.activeTab) !== '全部') return '';
-    return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('');
+    return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('')
+      + skillHotspotsHtml();
   }
 
   // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI工具
@@ -2528,6 +2588,10 @@
     metrics: decisionMetrics,
     score: decisionScore
   };
+  // #188: 只读钩子——让 jsdom 端可以直接断言轮换批次，和 Python
+  // hot_rotation_batch 共用同一个 epoch 桶语义。
+  window.__hotRotationTest = (nowMs) =>
+    hotRotationBatch(sectionPool('AI工具', 'hot'), nowMs == null ? Date.now() : nowMs);
 
   ensureFloatingActions();
   applySidebarState();

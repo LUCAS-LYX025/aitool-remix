@@ -981,6 +981,48 @@ def test_curated_sections_are_shared_across_both_builds():
     assert "hot-pill" in app_js and "hot-pill" in app_py
 
 
+def test_hot_rotation_and_skill_hotspots_are_shared_across_both_builds():
+    """#188: 热门池按小时轮换 12 个；热点 Skill 搬进 AI工具 热门看板。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    static = validate_data.load_static_data()
+
+    for token in ("HOT_ROW_COUNT = 12", "hot_rotation_batch", "section-rotated", "section-skill-link",
+                  "render_skill_hotspots(data)", "skillHotspots"):
+        assert token in app_py, f"Streamlit 缺少: {token}"
+    for token in ("HOT_ROW_COUNT = 12", "hotRotationBatch", "section-rotated", "section-skill-link",
+                  'data-feature-tab="Skill"', "skillHotspotsHtml"):
+        assert token in app_js, f"静态端缺少: {token}"
+    assert "HOT_ROTATE_SECONDS = 3600" in app_py and "HOT_ROTATE_SECONDS = 3600" in app_js
+    assert "skillhot-shell" in css and "skillhot-grid" in css, "静态端缺热点 Skill 样式"
+    assert static.get("skillHotspots"), "静态数据缺热点 Skill 种子"
+
+    data = validate_data.load_data()
+    pool = [it for it in data["aiTools"] if "热门" in (it.get("tags") or [])]
+    assert len(pool) >= 12, "热门池至少要能铺满两行"
+
+    import sys
+    sys.path.insert(0, str(ROOT))
+    from core.pure import hot_rotation_batch
+
+    ts = 1_800_000_000.0
+    a, label_a = hot_rotation_batch(pool, ts)
+    b, label_b = hot_rotation_batch(pool, ts + 59 * 60)
+    c, label_c = hot_rotation_batch(pool, ts + 61 * 60)
+    assert len(a) == 12, "一批 12 个"
+    assert label_a == label_b, "同一小时标签不变"
+    assert label_c != label_a, "跨小时标签前进"
+    assert [x["id"] for x in a] != [x["id"] for x in c], "跨小时换一批"
+    assert len({x["id"] for x in a}) == 12, "一批里不重复"
+    # 轮换只改展示窗口，不丢任何池内条目
+    seen = set()
+    for i in range(len(pool) + 1):
+        batch, _ = hot_rotation_batch(pool, ts + i * 3600)
+        seen.update(x["id"] for x in batch)
+    assert seen == {x["id"] for x in pool}, "多批轮换应覆盖整个热门池"
+
+
 def test_search_groups_are_shared_across_both_builds():
     """#156: hero 搜索区改成「5 个分组标签 + 组内搜索目标」，双端同源同构。"""
     data = validate_data.load_data()

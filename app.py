@@ -41,6 +41,7 @@ from core.pure import (
     contains_term,
     get_domain,
     get_hostname,
+    hot_rotation_batch,
     section_payload,
     text_blob,
 )
@@ -2002,7 +2003,12 @@ _HEADER_CSS = r"""
             font-weight: 800;
             color: #1b2e42;
             margin-bottom: 8px;
+            display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap;
         }
+        .skillhot-status { font-size: 12px; font-weight: 500; color: var(--text-muted, #646c75); }
+        /* 与上方热门工具网格贴合成一个看板（#188） */
+        .tool-section[data-section="hot"] { margin-bottom: 0; }
+        .skillhot-shell { margin-top: 6px; }
 
         .skillhot-group {
             margin-bottom: 12px;
@@ -3529,6 +3535,11 @@ _HEADER_CSS = r"""
         .section-pill { display: inline-flex; align-items: center; min-height: 28px; padding: 0 14px; border-radius: 999px; background: var(--color-primary, #5961f9); color: #fff; font-size: 14px; font-weight: 600; }
         .section-pill--clock { background: linear-gradient(100deg, #7c4ddb, #ee9ae5); }
         .section-count { font-size: 12px; color: var(--text-muted, #646c75); }
+        /* #188: 热门池按小时轮换，标题右侧给出批次时间与 Skill 索引入口。 */
+        .section-rotated { font-size: 12px; color: var(--text-muted, #646c75); }
+        .section-skill-link { margin-left: auto; text-decoration: none; color: var(--color-primary, #5961f9); font-weight: 600; }
+        .section-skill-link:hover { text-decoration: underline; }
+        .tool-section[data-section="hot"] .mini-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
         .section-grid { margin-bottom: 8px; }
 
         /* #145 分类板块：图标 + 名称 + 子分类胶囊（参考站版式） */
@@ -5129,9 +5140,11 @@ def render_skill_hotspots(data: dict) -> None:
     # re-runs only the data/hosting area below, never the whole page, so the
     # search box / compare selections on this tab survive (#26).
     with st.sidebar:
-        st.markdown("### Skill 热点设置")
+        # #188: 热点板块搬进 AI工具 首页热门看板，设置入口也跟着改名，
+        # 避免用户以为它是 Skill 栏的残留开关。
+        st.markdown("### 热门看板设置")
         auto_collect = st.toggle(
-            "定时收集更新",
+            "热点 Skill 定时更新",
             value=True,
             key="skillhot_auto_collect",
             help=f"开启后每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟自动拉取一次热点 Skill 仓库信息。",
@@ -5165,12 +5178,15 @@ def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> 
     used_stale_snapshot = STALE_SKILLHOT_SNAPSHOT_MARK in fetch_errors
     fetch_errors = [x for x in fetch_errors if x != STALE_SKILLHOT_SNAPSHOT_MARK]
 
+    # #188: 原来这里三条 st.caption 把热门工具网格和热点看板撑开近 100px。
+    # 挪进同一个板块头下的小字，两块紧贴成一个连续看板。
     if auto_collect:
-        st.caption(f"自动收集间隔：每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟（局部刷新，不打断当前操作；支持手动刷新）")
+        status = f"按 Star 初筛 · 每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟自动更新"
     else:
-        st.caption("当前使用静态热点 Skill 数据（已关闭定时收集）")
+        status = "按 Star 初筛 · 当前为静态数据"
     if used_stale_snapshot:
-        st.caption("已快速加载本地热点缓存，可点击“刷新热点 Skill”立即拉取最新仓库信息。")
+        status += " · 已加载本地缓存，可手动刷新"
+    status_html = f"<span class='skillhot-status'>{escape(status)}</span>"
 
     group_html: list[str] = []
     for group in groups:
@@ -5220,7 +5236,8 @@ def _render_skill_hotspots_body(seed_groups: list[dict], auto_collect: bool) -> 
     st.markdown(
         (
             "<section class='skillhot-shell'>"
-            "<div class='skillhot-head'>热点 Skill 分类汇总（按 Star 初筛，自动更新）</div>"
+            "<div class='skillhot-head'>热点 Skill 分类汇总"
+            f"{status_html}</div>"
             f"{''.join(group_html)}"
             "</section>"
         ),
@@ -5292,8 +5309,10 @@ SECTION_TABS = ("AI工具", "Skill", TEST_TOOLSET_TAB)
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
-# #147: 热门工具只铺一行（6 个）当入口，不再给「查看更多」；最新收录整块下线。
-HOT_ROW_COUNT = 6
+# #147: 热门工具只给固定入口，不给「查看更多」；最新收录整块下线。
+# #188: 12 个（两行）为一批，按小时轮换展示；池子仍来自 data.json 的「热门」标签。
+HOT_ROW_COUNT = 12
+HOT_ROTATE_SECONDS = 3600
 
 # 分类 -> 线性图标 slug，和 scripts/generate_sidebar_icons.py 的 CATEGORY_ICONS
 # 保持一致（有守卫测试比对），板块标题左边用的是同一套图标。
@@ -5579,14 +5598,26 @@ def _render_one_section(
     if not pool:
         return
     expanded = bool(st.session_state.get(f"section_expanded_{key}", False))
-    limit = HOT_ROW_COUNT if key == "hot" else SECTION_PREVIEW_COUNT
-    visible = pool if (expanded and key != "hot") else pool[:limit]
+    refresh_note = ""
+    if key == "hot":
+        # #188: 49 个热门标签条目里轮流展示 12 个；池子仍是维护在 data.json
+        # 的标签，展示层按小时换一批并给出时间戳，用户不再只看到最前面那 12 个。
+        visible, refreshed_at = hot_rotation_batch(
+            pool, datetime.now(timezone.utc).timestamp(), window_seconds=HOT_ROTATE_SECONDS
+        )
+        refresh_note = (
+            f"<span class='section-rotated'>轮换更新于 {escape(refreshed_at)} · 池内 {len(pool)} 个</span>"
+            "<a class='section-more section-skill-link' href='?tab=Skill' "
+            "title='Skill 全量索引仍在独立栏目'>Skill 全量索引 »</a>"
+        )
+    else:
+        visible = pool if expanded else pool[:SECTION_PREVIEW_COUNT]
     cards = "".join(_mini_card_html(it, link_failed, local_icons, name_overrides) for it in visible)
     pill_class = "section-pill hot-pill" if key == "hot" else f"section-pill section-pill--{icon}"
     st.markdown(
         f"<section class='tool-section' data-section='{key}'>"
         f"<div class='section-head'><span class='{pill_class}'>{escape(title)}</span>"
-        f"<span class='section-count'>{len(pool)} 个</span></div>"
+        f"<span class='section-count'>{len(visible)} 个</span>{refresh_note}</div>"
         f"<div class='mini-grid'>{cards}</div></section>",
         unsafe_allow_html=True,
     )
@@ -5684,10 +5715,10 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
                              category_list=[str(c) for c in categories], selected=_picked)
 
     if tab == "Skill":
-        # The hotspot cards above are a dynamic Star leaderboard; this list is
-        # the full searchable index. Make the distinction explicit (#28).
+        # #188: 热点看板已搬进 AI工具 首页，与热门工具上下堆叠；这里保留
+        # 可搜索、可分类的完整 Skill 索引，作为独立栏目继续服务深度检索。
         st.markdown("#### Skill 全量索引")
-        st.caption("上方热点是自动更新的高星榜单；这里是可搜索、可分类的完整 Skill 索引。")
+        st.caption("高星热点榜单已并入「AI工具」首页的热门看板；这里是可搜索、可分类的完整 Skill 索引。")
 
     if tab == "软件测试":
         # 40+ cards is a lot to scan; give a one-line selection shortcut per
@@ -5780,10 +5811,13 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
             sub_cat, sub_label = str(selected), _picked
 
     # #152: 热门工具那块只属于首页，其他栏目直接进列表
+    # #188: 热点 Skill 搬进这块「热门」看板，与热门工具上下堆叠共用一个板块头；
+    # Skill 顶栏保留，作为完整索引入口（侧栏 / hero 均可直达）。
     if tab == "AI工具" and not search and selected in (None, "全部"):
         for key, title, icon in SECTION_DEFS:
             pool = _section_items(data, tab, key)
             _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
+        render_skill_hotspots(data)
 
     # #145/#160: 有分类的列表栏目统一按分类拆成多个板块（参考站版式），
     # 每个板块自带子分类胶囊和「查看更多」，与 AI工具 基准的内容节奏一致。
@@ -6934,7 +6968,7 @@ def main() -> None:
     elif active_tab == WORKSPACE_TAB:
         render_workspace_tab(data)
     elif active_tab == "Skill":
-        render_skill_hotspots(data)
+        # #188: 热点 Skill 搬到 AI工具 首页热门看板，Skill 栏只留全量索引。
         render_tools(data, active_tab)
     else:
         render_tools(data, active_tab)
