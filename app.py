@@ -4232,6 +4232,21 @@ if (STATIC_DIR / "sidebar-icons.css").is_file():
     )
 
 
+def _header_css_href() -> str:
+    """#197: 带内容指纹的主 CSS URL。
+
+    主样式已外置到 /app/static/header.<hash>.css（由
+    `scripts/build_header_css.py` 生成，随内容变化换指纹），这样每次 rerun
+    只发一行 @import（~100 字节）而不是整块 ~98KB 的 <style>，浏览器缓存后
+    跨 rerun 零重传。外置文件缺失时返回空串，render_header 回退到内联。
+    """
+    if STATIC_DIR.is_dir():
+        fingerprinted = sorted(STATIC_DIR.glob("header.*.css"))
+        if fingerprinted:
+            return f"{STATIC_BASE}{fingerprinted[-1].name}"
+    return ""
+
+
 # #156: hero 聚合搜索的「分组标签 + 组内搜索目标」唯一来源是 data.json 的
 # searchGroups；静态版由 build_static_data.py 导出到 data.js，双端不手写配置。
 def _search_groups(data: dict) -> list[dict]:
@@ -5111,10 +5126,21 @@ def render_page_cover(tab: str, count: int | None = None, cats: int | None = Non
 
 
 def render_header(meta: dict, data: dict) -> None:
-    st.markdown(
-        _HEADER_CSS,
-        unsafe_allow_html=True,
-    )
+    # #197: 主 CSS 外置到浏览器可缓存的静态文件（内容指纹防陈旧）。
+    # 外置成功时只发一行 @import（~100 字节），避免每次 rerun 重传 ~98KB
+    # style 块 + markdown-it 解析；文件缺失时回退到内联，保证本地/无静态目录
+    # 环境仍能看到完整样式。
+    css_href = _header_css_href()
+    if css_href:
+        st.markdown(
+            f'<style>@import url("{css_href}");</style>',
+            unsafe_allow_html=True,
+        )
+    else:
+        st.markdown(
+            _HEADER_CSS,
+            unsafe_allow_html=True,
+        )
     # #152: 大 hero 只服务「AI资源库」；其他栏目交给内容区的紧凑页头
     # （render_tools 里输出，位于标签栏下方，不会浮在标签栏上面）。
     # #156: scope 行换成「搜索分组」标签（button，不是链接）。点标签由桥接脚本

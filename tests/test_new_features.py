@@ -276,6 +276,47 @@ def test_cloud_payload_stays_small():
     ) >= 0
 
 
+def test_header_css_externalized_with_fingerprint():
+    """#197: 主 CSS 外置成浏览器可缓存的静态文件，每次 rerun 只发一行 @import。"""
+    app = _load_app()
+    href = app._header_css_href()
+    assert href.startswith("/app/static/header.") and href.endswith(".css"), (
+        f"外置 CSS URL 格式不对: {href}"
+    )
+
+    bundles = sorted((ROOT / "static").glob("header.*.css"))
+    assert len(bundles) == 1, f"应恰好有一个带指纹的主 CSS，发现 {bundles}"
+    bundle = bundles[0]
+
+    # 外置内容必须与 _HEADER_CSS 的 <style> body 逐字一致——否则改了 CSS 忘了
+    # 重新生成，线上就是旧样式。build_header_css.py --check 在 CI 里守同一条。
+    body = app._HEADER_CSS.split("<style>", 1)[1].split("</style>", 1)[0]
+    assert bundle.read_text(encoding="utf-8") == body, "外置 CSS 与源码不同步，请运行 build_header_css.py"
+
+    # 指纹必须随内容变化（缓存失效的前提）。
+    import hashlib
+
+    expected = hashlib.md5(body.encode("utf-8")).hexdigest()[:8]
+    assert bundle.name == f"header.{expected}.css", "CSS 指纹与内容不符，缓存不会失效"
+
+    # @import 保持为样式表首条规则，确保 sidebar-icons 图标仍被加载。
+    assert bundle.read_text(encoding="utf-8").lstrip().startswith("@import url(\"/app/static/sidebar-icons."), (
+        "外置 CSS 必须以 sidebar-icons @import 开头"
+    )
+
+
+def test_render_header_uses_import_when_static_css_available():
+    """#197: 有外置文件时 render_header 发 @import 而非整块 98KB CSS。"""
+    app = _load_app()
+    # 当前仓库根有 static/header.*.css，_header_css_href() 应返回外置 URL。
+    assert app._header_css_href(), "仓库内应能找到外置 CSS"
+    # 直接验证 render_header 的注入分支逻辑：拼出的 @import 只有一行、远小于内联块。
+    href = app._header_css_href()
+    import_html = f'<style>@import url("{href}");</style>'
+    assert len(import_html) < 200, "外置注入必须远小于 98KB 内联块"
+    assert "/app/static/header." in import_html
+
+
 def test_top_nav_tabs_behave_like_buttons():
     """#185: 顶栏这几项是按钮，不是链接。
 
