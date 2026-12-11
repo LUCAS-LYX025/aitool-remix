@@ -1257,6 +1257,8 @@ def test_sidebar_subtree_and_search_affordances_are_dual_end():
         "__CATEGORY_SUBS__", "SUBTREE_KEY", "ensureSidebarTrees",
         "ensureSearchSubmit", "data-side-toggle", "data-search-submit",
         "side-subtree", "side-caret", "subUrl", "loadSubtree", "saveSubtree",
+        # #193: 站内点放大镜要模拟 Enter 提交 st.text_input，再滚到结果区
+        "new win.KeyboardEvent('keydown'", "SCROLL_KEY, '1'",
     ):
         assert token in bridge, f"桥接脚本缺少 {token}"
     assert "render_ui_bridge()" in app_py, "无参签名与 deep link 守卫"
