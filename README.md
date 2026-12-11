@@ -8,7 +8,7 @@
 
 # aitool-remix
 
-## 952 个 AI / 测试工具，收进一个能筛、能搜、能对比的页面
+## 953 个 AI / 测试工具，收进一个能筛、能搜、能对比的页面
 
 **收藏夹只是一堆链接；这里给每个条目补上用途说明、标签和结构化对比字段，让它从「书签备份」变成真正能用的索引。**
 
@@ -18,7 +18,7 @@
 
 *动图演示：栏目切换 → 关键词搜索 → 分类筛选（静态版；横向对比与快报为 Streamlit 全功能版专属，见 [演示文档](docs/SCREENSHOTS.md)）*
 
-收录 AI 工具（含 Prompt / MCP / OpenClaw 分类）· Skill · 软件测试工具 · 学习网站 · 前线快报
+收录 AI 工具（含 Prompt / MCP / OpenClaw / Skill 分类）· 软件测试工具 · 学习网站 · 前线快报
 
 </div>
 
@@ -60,8 +60,8 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![entries](https://img.shields.io/badge/entries-952-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-892-blue)](#图标)
+[![entries](https://img.shields.io/badge/entries-953-4CAF50)](#收录了什么)
+[![icons](https://img.shields.io/badge/local%20icons-893-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -70,7 +70,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 
 | | |
 | --- | --- |
-| **记住每个工具是干什么的** | 952 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
+| **记住每个工具是干什么的** | 953 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
 | **同类工具直接横着比** | 勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出对比表，不用一个个点开试 |
 | **AI 圈的动静集中看** | 前线快报聚合 12 个新闻源，实时头条 + 热度趋势 + 发布会倒计时，不用在十几个站点之间来回切 |
 | **按场景直接抄作业** | 12 套场景配方把工具、步骤、Prompt、验收清单串起来，从「找工具」变成「能落地」 |
@@ -87,7 +87,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
 
 **每条链接都补上用途、标签和对比字段。**
 
-- 952 个条目统一数据结构，带 `compare` 对比字段
+- 953 个条目统一数据结构，带 `compare` 对比字段
 - 分类筛选 + 关键词搜索，找东西不用翻收藏夹
 - 产品更名 / 收购后的旧名也能搜到（`aliases`）
 - 场景配方跨栏目串联工具、步骤、Prompt 与验收清单
@@ -176,7 +176,7 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 | **收藏夹爆炸** —— 攒了几百条链接，过两周就忘了某条是干什么的 | **用途 + 标签** —— 每个条目一句话说清「解决什么问题」，关键词一搜就出来 |
 | **候选太多难抉择** —— 同一个需求下五个工具，要一个个点开试才知道差别 | **横向对比** —— `compare` 字段覆盖价格、开源、API、中文、场景，勾选即出对比表 |
 | **追热点太累** —— 想看 AI 圈今天发生了什么，得在十几个站点之间来回切 | **前线快报** —— 12 源分层聚合，头条 + 热度趋势 + 发布会倒计时一页看全 |
-| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI 工具（含 Prompt / MCP / OpenClaw 分类）、Skill、测试工具、学习网站收录在同一站 |
+| **测试工具和 AI 工具散在两处** —— 找的时候想不起放哪了 | **统一索引** —— AI 工具（含 Prompt / MCP / OpenClaw / Skill 分类）、测试工具、学习网站收录在同一站 |
 
 ## 工作方式
 
@@ -207,13 +207,12 @@ flowchart LR
 
 | 栏目 | 条目 | 分类数 | 说明 |
 | --- | --- | --- | --- |
-| AI 工具 | 860 | 20 | AI工具 / 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / **MCP** / **Prompt** / **OpenClaw** / 效率 / 安全合规 / 开发 / 设计 / AI3D / AI训练模型 / AI办公 / AI影音编辑 |
-| Skill | 26 | 5 | 官方资源 / 文档教程 / 社区精选 / 市场聚合 / 插件目录；高星热点汇总已并入「AI 工具」首页热门看板 |
+| AI 工具 | 887 | 21 | AI工具 / 图像 / 视频 / 写作 / 编程 / 语音 / 数据文档 / 本地部署 / 智能体 / **MCP** / **Prompt** / **OpenClaw** / **Skill** / 效率 / 安全合规 / 开发 / 设计 / AI3D / AI训练模型 / AI办公 / AI影音编辑（Skill 下再分官方资源 / 文档教程 / 社区精选 / 市场聚合 / 插件目录；高星热点在首页热门看板） |
 | 软件测试工具 | 45 | 6 | 接口自动化 / 性能 / 安全 / 缺陷用例管理 / 移动端 / AI 测试 |
 | 软件测试学习网站 | 21 | 4 | 社区交流 / 官方文档 / 课程平台 / 资讯知识库 |
-| **合计** | **952** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
+| **合计** | **953** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
 
-MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23 条 / 5 个分类）已经**不再占顶栏**，而是作为 AI 工具 的并列分类存在，它们原来的分类下沉成子目录（如 Prompt 下的 社区 / 市场 / 教程指南）。老链接 `?tab=MCP` 之类会自动落到「AI工具 + 同名分类」，不会掉回首页。
+MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23 条 / 5 个分类）、Skill（26 条 / 5 个分类）已经**不再占顶栏**，而是作为 AI 工具 的并列分类存在，它们原来的分类下沉成子目录（如 Prompt 下的 社区 / 市场 / 教程指南）。老链接 `?tab=MCP`、`?tab=Skill` 之类会自动落到「AI工具 + 同名分类」，不会掉回首页。
 
 > **一次全量扩充**：为对齐主流 AI 导航站的覆盖面，2026-12 一次补入 589 个工具，并新增 `AI3D` / `AI训练模型` / `AI办公` / `AI影音编辑` 四个分类。收录前按「名称 + 别名 + 归一化 URL」去重，重复条目（如文心一言、Qwen、Sora）不重复上架；失效域名（Kimi、Tabnine）已替换为当前官网。逐条明细见 [docs/added-tools-589.csv](docs/added-tools-589.csv)。
 
@@ -235,7 +234,7 @@ MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23
 | --- | --- |
 | ![Prompt](docs/screenshots/02_prompts.jpg) | ![OpenClaw](docs/screenshots/05_openclaw.jpg) |
 
-| Skill | AI 工具 · MCP 分类 |
+| AI 工具 · Skill 分类 | AI 工具 · MCP 分类 |
 | --- | --- |
 | ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
 
@@ -251,9 +250,9 @@ MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（6978 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（6971 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 6 个 tab（含前线快报；方案中心内含三视图） | 5 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
+| 栏目 | 5 个 tab（含前线快报；方案中心内含三视图） | 4 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
 | Skill 热点 | ✅ 定时拉 GitHub Star | ✅ 内置快照静态展示（无定时拉取） |
@@ -387,7 +386,7 @@ MCP（24 条 / 7 个分类）、Prompt（35 条 / 7 个分类）、OpenClaw（23
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 892 个图标文件、175 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 893 个图标文件、175 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -539,7 +538,7 @@ flowchart TB
 
 | 状态 | 事项 |
 | --- | --- |
-| ✅ 已完成 | 952 个条目的结构化收录，3 个工具栏目（AI 工具 / Skill / 软件测试）+ 方案中心 / 关于我们 + 前线快报 |
+| ✅ 已完成 | 953 个条目的结构化收录，2 个工具栏目（AI 工具 / 软件测试；Skill / Prompt / MCP / OpenClaw 为 AI 工具下的分类）+ 方案中心 / 关于我们 + 前线快报 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
@@ -600,7 +599,7 @@ flowchart TB
 - `id` 在同栏目内唯一
 - `tags` 控制 3~6 个，太多会稀释搜索权重
 - `description` 写「解决什么问题」，不要写「很强大」这类空话
-- 带分类的栏目（AI 工具 / Skill / 软件测试）必须填 `category`，且要和对应 `*Categories` 列表里的值一致；`prompts` / `mcps` / `openClaw` 的条目 `category` 写自己的原子分类，渲染时由 `tabSources` 的 `as_category` 换成组名、原子分类落到 `subcategory`
+- 带分类的栏目（AI 工具 / 软件测试）必须填 `category`，且要和对应 `*Categories` 列表里的值一致；`prompts` / `mcps` / `openClaw` / `skills` 的条目 `category` 写自己的原子分类，渲染时由 `tabSources` 的 `as_category` 换成组名、原子分类落到 `subcategory`
 - `aliases` 可选（1~4 个去重非空字符串）：产品更名 / 收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染在卡片上
 - 场景配方写在 `data.json` 的 `recipes`：`tools` 必须是全站已有的工具名（渲染时回查 URL），`steps` / `checklist` 至少 2 条，`prompt` 写可直接复制的模板
 
@@ -660,7 +659,7 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 892 个本地图标
+├── icons/                      # 893 个本地图标
 │   ├── name_overrides.json     # 名称 → 图标文件名映射（175 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数

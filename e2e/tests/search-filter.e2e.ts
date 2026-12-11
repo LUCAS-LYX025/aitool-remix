@@ -48,8 +48,8 @@ test.describe('搜索与筛选', () => {
     await app.open();
     await screen.getByRole('tab', 'AI工具').tap();
     await search(screen, 'ChatGPT');
-    // #181: MCP 已并入 AI工具，切栏目用 Skill 验证搜索词保留
-    await screen.getByRole('tab', 'Skill').tap();
+    // #181/#190: MCP / Skill 已并入 AI工具，切栏目用软件测试验证搜索词保留
+    await screen.getByRole('tab', '软件测试').tap();
 
     // v1.2.0 起切栏不再清空搜索词
     await expect(screen.getByRole('textbox', '搜索名称、描述或标签').first()).toHaveValue('ChatGPT');

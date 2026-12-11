@@ -325,6 +325,20 @@ def test_openclaw_is_now_a_category_inside_ai_tools():
     assert all(s.get("match_sub") for s in subs), "子目录按键名精确匹配"
 
 
+def test_skill_is_now_a_category_inside_ai_tools():
+    """#190: Skill 从顶栏栏目降级成 AI工具 的分类，条目和子目录都要保留。"""
+    data = validate_data.load_data()
+    assert "Skill" not in data["tabs"], "顶栏不该再有 Skill 栏目"
+    assert "Skill" not in data["tabSources"], "Skill 不再是独立数据源栏目"
+    assert "Skill" in data["aiCategories"], "Skill 要作为 AI工具 的分类存在"
+    extra = (data["tabSources"]["AI工具"].get("extra") or [])
+    assert any(e.get("items") == "skills" and e.get("as_category") == "Skill" for e in extra)
+    assert len(data["skills"]) >= 26, "Skill 条目不能丢"
+    subs = (data.get("categorySubs") or {}).get("Skill") or []
+    assert [s["label"] for s in subs] == data["skillCategories"]
+    assert all(s.get("match_sub") for s in subs), "子目录按键名精确匹配"
+
+
 def test_audit_dead_links_fixed():
     """#44/#45: rotated/dead hosts from the full-site audit must be gone."""
     data = validate_data.load_data()
@@ -989,10 +1003,10 @@ def test_hot_rotation_and_skill_hotspots_are_shared_across_both_builds():
     static = validate_data.load_static_data()
 
     for token in ("HOT_ROW_COUNT = 12", "hot_rotation_batch", "section-rotated", "section-skill-link",
-                  "render_skill_hotspots(data)", "skillHotspots"):
+                  "render_skill_hotspots(data)", "skillHotspots", '"Skill": DEFAULT_TAB'):
         assert token in app_py, f"Streamlit 缺少: {token}"
     for token in ("HOT_ROW_COUNT = 12", "hotRotationBatch", "section-rotated", "section-skill-link",
-                  'data-feature-tab="Skill"', "skillHotspotsHtml"):
+                  'data-feature-tab="AI工具" data-feature-category="Skill"', "skillHotspotsHtml"):
         assert token in app_js, f"静态端缺少: {token}"
     assert "HOT_ROTATE_SECONDS = 3600" in app_py and "HOT_ROTATE_SECONDS = 3600" in app_js
     assert "skillhot-shell" in css and "skillhot-grid" in css, "静态端缺热点 Skill 样式"
@@ -1292,10 +1306,10 @@ def test_documented_entry_total_matches_data():
     assert int(total_row.group(1)) == real, "README 表格合计与实际不符"
 
     # 表格各分项之和也必须等于真实条数。#181 起 Prompt/MCP/OpenClaw 是 AI 工具
-    # 的分类而不是独立栏目，收录表里只剩这四个栏目行；三个板块的条数仍然算在
+    # 的分类而不是独立栏目，收录表里只剩这三行；四个板块的条数仍然算在
     # AI 工具 那一行里（合计必须与真实总数一致，所以漏算会立刻失败）。
     section_nums = []
-    for key in ("AI 工具", "Skill", "软件测试工具", "软件测试学习网站"):
+    for key in ("AI 工具", "软件测试工具", "软件测试学习网站"):
         row = re.search(r"\|\s*" + re.escape(key) + r"\s*\|\s*(\d+)\s*\|", readme)
         assert row, f"README 收录表缺少 {key} 行"
         section_nums.append(int(row.group(1)))

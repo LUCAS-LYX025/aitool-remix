@@ -5,7 +5,6 @@ window.APP_DATA = {
   },
   "tabs": [
     "AI工具",
-    "Skill",
     "软件测试",
     "方案中心",
     "关于我们"
@@ -17651,6 +17650,33 @@ window.APP_DATA = {
           "智能协作"
         ]
       }
+    },
+    {
+      "id": "825",
+      "name": "Improvado AI Agent",
+      "url": "https://improvado.io/products/ai-agent",
+      "description": "连接广告、分析与 CRM 数据源的营销智能体，用对话回答营销问题，例如在一个会话里对比各渠道花费与转化成本",
+      "category": "智能体",
+      "tags": [
+        "AI",
+        "智能体",
+        "营销分析",
+        "数据集成"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "营销问答",
+          "跨渠道数据对比",
+          "转化成本分析"
+        ]
+      },
+      "aliases": [
+        "Improvado"
+      ]
     }
   ],
   "prompts": [
@@ -22007,6 +22033,7 @@ window.APP_DATA = {
     "MCP",
     "Prompt",
     "OpenClaw",
+    "Skill",
     "效率工具",
     "安全合规",
     "开发工具",
@@ -22639,12 +22666,12 @@ window.APP_DATA = {
         {
           "items": "openClaw",
           "as_category": "OpenClaw"
+        },
+        {
+          "items": "skills",
+          "as_category": "Skill"
         }
       ]
-    },
-    "Skill": {
-      "items": "skills",
-      "categories": "skillCategories"
     },
     "软件测试": {
       "items": "testTools",
@@ -23146,6 +23173,28 @@ window.APP_DATA = {
       {
         "label": "生态与社区",
         "match_sub": "生态与社区"
+      }
+    ],
+    "Skill": [
+      {
+        "label": "官方资源",
+        "match_sub": "官方资源"
+      },
+      {
+        "label": "文档教程",
+        "match_sub": "文档教程"
+      },
+      {
+        "label": "社区精选",
+        "match_sub": "社区精选"
+      },
+      {
+        "label": "市场聚合",
+        "match_sub": "市场聚合"
+      },
+      {
+        "label": "插件目录",
+        "match_sub": "插件目录"
       }
     ]
   },
@@ -23796,6 +23845,7 @@ window.APP_DATA = {
     "imgcook-com": "icons/imgcook-com.png",
     "imglarger-com": "icons/imglarger-com.png",
     "imiaoban-com": "icons/imiaoban-com.png",
+    "improvado-io": "icons/improvado-io.svg",
     "infoq-cn": "icons/infoq-cn.png",
     "infoq": "icons/infoq.png",
     "ingestai-io": "icons/ingestai-io.png",

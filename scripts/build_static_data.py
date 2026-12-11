@@ -29,10 +29,9 @@ ICON_DIR = ROOT / "icons"
 OVERRIDES = ICON_DIR / "name_overrides.json"
 
 # Tabs the static frontend can actually render (see getTabPayload in app.js).
-# MCP / Prompt / OpenClaw 都并进了 AI工具 分类（#181），不再单独占一栏。
+# MCP / Prompt / OpenClaw / Skill 都并进了 AI工具 分类（#181/#190），不再单独占一栏。
 STATIC_TABS = [
     "AI工具",
-    "Skill",
     "软件测试",
     "方案中心",
     "关于我们",

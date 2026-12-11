@@ -65,9 +65,11 @@ AI_NEWS_TAB = "🚀 前线快报"
 # #169: 站点门面是 AI工具，不是 tab 列表里排第一的实时快报；快报仍然保留，
 # 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI工具。
 DEFAULT_TAB = "AI工具"
-# #181 后续：MCP 已经变成 AI工具 下的一个分类，顶栏的 MCP 入口下线。老链接
-# ?tab=MCP 仍然要能打开，映射成「AI工具 + MCP 分类」。
-LEGACY_TAB_ALIASES = {"MCP": DEFAULT_TAB, "Prompt": DEFAULT_TAB, "OpenClaw": DEFAULT_TAB}
+# #181/#190：MCP / Prompt / OpenClaw / Skill 都变成 AI工具 下的分类，顶栏入口下线。
+# 老链接 ?tab=MCP、?tab=Skill 仍要能打开，映射成「AI工具 + 同名分类」。
+LEGACY_TAB_ALIASES = {
+    "MCP": DEFAULT_TAB, "Prompt": DEFAULT_TAB, "OpenClaw": DEFAULT_TAB, "Skill": DEFAULT_TAB
+}
 RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
@@ -455,8 +457,8 @@ def _hydrate_state_from_query(data: dict) -> None:
 
     tabs = [str(x) for x in (data.get("tabs") or [])]
     requested_tab = params.get("tab", "").strip()
-    # #181 后续：MCP / Prompt / OpenClaw 都并进 AI工具 成了分类，顶栏不再有这三栏。
-    # 老书签/外链的 ?tab=MCP 之类仍按「AI工具 + 同名分类」落地，而不是掉回首页。
+    # #181/#190：MCP / Prompt / OpenClaw / Skill 都并进 AI工具 成了分类，顶栏不再有这些栏。
+    # 老书签/外链的 ?tab=MCP、?tab=Skill 之类仍按「AI工具 + 同名分类」落地，而不是掉回首页。
     legacy_tab = requested_tab if requested_tab in LEGACY_TAB_ALIASES else ""
     if legacy_tab:
         target_tab = LEGACY_TAB_ALIASES[legacy_tab]
@@ -4078,8 +4080,8 @@ def _hero_after_search(data: dict) -> str:
     """
     tabs = [str(t) for t in (data.get("tabs") or [])]
     news_tab = next((t for t in tabs if "快报" in t), "")
-    # #181: MCP / Prompt / OpenClaw 都并进 AI工具 成了分类，入口按「栏目 + 分类」
-    # 两级拼 URL，否则点进去只是回到 AI工具 的「全部」。
+    # #181/#190: MCP / Prompt / OpenClaw / Skill 都并进 AI工具 成了分类，入口按
+    # 「栏目 + 分类」两级拼 URL，否则点进去只是回到 AI工具 的「全部」。
     tiles = [
         ("blue", "✦", "每日快讯", {"tab": news_tab}),
         ("green", "◈", "热门工具", {"tab": "AI工具"}),
@@ -5140,8 +5142,8 @@ def render_skill_hotspots(data: dict) -> None:
     # re-runs only the data/hosting area below, never the whole page, so the
     # search box / compare selections on this tab survive (#26).
     with st.sidebar:
-        # #188: 热点板块搬进 AI工具 首页热门看板，设置入口也跟着改名，
-        # 避免用户以为它是 Skill 栏的残留开关。
+        # #188/#190: 热点板块搬进 AI工具 首页热门看板，设置入口也跟着改名，
+        # 避免用户以为它是独立 Skill 栏的残留开关。
         st.markdown("### 热门看板设置")
         auto_collect = st.toggle(
             "热点 Skill 定时更新",
@@ -5305,7 +5307,7 @@ SECTION_PREVIEW_COUNT = 20
 # #160/#168: 有分类的列表栏目统一走「一分类一板块」，与静态版 SECTION_TABS 同步。
 # 软件测试也是列表栏目（测试工具 + 学习资源共 10 个分类），「全部」必须按左侧
 # 目录分组铺开；只有方案中心是独立工作台面板。
-SECTION_TABS = ("AI工具", "Skill", TEST_TOOLSET_TAB)
+SECTION_TABS = ("AI工具", TEST_TOOLSET_TAB)
 SECTION_DEFS = (
     ("hot", "热门工具", "hot"),
 )
@@ -5607,8 +5609,8 @@ def _render_one_section(
         )
         refresh_note = (
             f"<span class='section-rotated'>轮换更新于 {escape(refreshed_at)} · 池内 {len(pool)} 个</span>"
-            "<a class='section-more section-skill-link' href='?tab=Skill' "
-            "title='Skill 全量索引仍在独立栏目'>Skill 全量索引 »</a>"
+            "<a class='section-more section-skill-link' href='?tab=AI工具&category=Skill' "
+            "title='Skill 完整索引已并入 AI工具·Skill 分类'>Skill 全量索引 »</a>"
         )
     else:
         visible = pool if expanded else pool[:SECTION_PREVIEW_COUNT]
@@ -5714,12 +5716,6 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
             render_spotlight(tab, len(items) or None, len(categories) or None,
                              category_list=[str(c) for c in categories], selected=_picked)
 
-    if tab == "Skill":
-        # #188: 热点看板已搬进 AI工具 首页，与热门工具上下堆叠；这里保留
-        # 可搜索、可分类的完整 Skill 索引，作为独立栏目继续服务深度检索。
-        st.markdown("#### Skill 全量索引")
-        st.caption("高星热点榜单已并入「AI工具」首页的热门看板；这里是可搜索、可分类的完整 Skill 索引。")
-
     if tab == "软件测试":
         # 40+ cards is a lot to scan; give a one-line selection shortcut per
         # category so first-time visitors converge fast (#53).
@@ -5811,8 +5807,8 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
             sub_cat, sub_label = str(selected), _picked
 
     # #152: 热门工具那块只属于首页，其他栏目直接进列表
-    # #188: 热点 Skill 搬进这块「热门」看板，与热门工具上下堆叠共用一个板块头；
-    # Skill 顶栏保留，作为完整索引入口（侧栏 / hero 均可直达）。
+    # #188/#190: 热点 Skill 搬进这块「热门」看板，与热门工具上下堆叠共用一个板块头；
+    # Skill 已并进 AI工具 的 Skill 分类，顶栏入口下线，全量索引从侧栏分类进入。
     if tab == "AI工具" and not search and selected in (None, "全部"):
         for key, title, icon in SECTION_DEFS:
             pool = _section_items(data, tab, key)
@@ -6967,9 +6963,6 @@ def main() -> None:
         render_decision_tab(data)
     elif active_tab == WORKSPACE_TAB:
         render_workspace_tab(data)
-    elif active_tab == "Skill":
-        # #188: 热点 Skill 搬到 AI工具 首页热门看板，Skill 栏只留全量索引。
-        render_tools(data, active_tab)
     else:
         render_tools(data, active_tab)
 

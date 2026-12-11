@@ -159,7 +159,7 @@ def test_tab_sources_drives_all_sections():
     data = validate_data.load_data()
     sources = data["tabSources"]
     expected = {
-        "AI工具": "aiTools", "Skill": "skills", "软件测试": "testTools",
+        "AI工具": "aiTools", "软件测试": "testTools",
     }
     for tab, key in expected.items():
         assert tab in sources, f"tabSources missing {tab}"
@@ -340,11 +340,13 @@ def test_core_pure_layer_is_streamlit_free_and_reexported():
     "group, items_key, cats_key",
     [("MCP", "mcps", "mcpCategories"),
      ("Prompt", "prompts", "promptCategories"),
-     ("OpenClaw", "openClaw", "openClawCategories")],
+     ("OpenClaw", "openClaw", "openClawCategories"),
+     ("Skill", "skills", "skillCategories")],
 )
 def test_merged_groups_are_one_category_inside_ai_tools(group, items_key, cats_key):
-    """#181: MCP / Prompt / OpenClaw 各自作为一个分类并进 AI工具（与 AI写作/AI图像
-    同级），原来的分类下沉成子目录（match_sub），深链与子筛选都要能命中。"""
+    """#181/#190: MCP / Prompt / OpenClaw / Skill 各自作为一个分类并进 AI工具
+    （与 AI写作/AI图像 同级），原来的分类下沉成子目录（match_sub），深链与子筛选
+    都要能命中。"""
     app = _load_app()
     data = validate_data.load_data()
 
