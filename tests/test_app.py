@@ -419,6 +419,29 @@ def test_news_tab_renders_filters_and_auto_refresh_fragment(offline_app):
     assert {"每个来源抓取条数", "页面最多展示事件", "热榜展示条数"} <= sliders
 
 
+def test_news_sidebar_density_preset_updates_sliders(offline_app):
+    """#196: 信息量预设是一级操作，切换后批量写入高级滑块的值。"""
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "🚀 前线快报"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    density = next((s for s in at.selectbox if s.label == "信息量"), None)
+    assert density is not None, "常用区要有「信息量」预设"
+    assert "标准（推荐）" in density.options, "预设要有标准档"
+    # 切到「精简」应把四个滑块改到精简档
+    density.set_value("精简（加载更快）")
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    by_key = {s.key: s.value for s in at.slider}
+    assert by_key.get("news_per_feed") == 4
+    assert by_key.get("news_max_total") == 20
+    assert by_key.get("news_hot_count") == 6
+    assert by_key.get("news_agent_focus_count") == 4
+    # 刷新按钮与极速开关都在常用区
+    assert any(b.label == "立即刷新快报" for b in at.button), "刷新按钮要在侧栏"
+    assert any(t.label == "极速模式（推荐）" for t in at.toggle), "极速模式开关要在侧栏"
+
+
 def test_news_tab_deep_link_keyword(offline_app):
     at = _app(offline_app / "app.py")
     at.query_params["tab"] = "🚀 前线快报"
