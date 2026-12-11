@@ -266,7 +266,7 @@ def test_cloud_payload_stays_small():
         "否则缓存里的旧副本会让新分类掉图标"
     )
     assert app._embedded_asset("logo-remix.svg") == "/app/static/logo-remix.svg"
-    assert len(header_css) < 88_000, len(header_css)  # #176 深色盲区 +40KB；#183 侧栏头收敛 +0.4KB
+    assert len(header_css) < 90_000, len(header_css)  # #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB
 
     static_icons = ROOT / "static" / "icons"
     assert len(list(static_icons.glob("*.webp"))) > 500, "raster thumbnails missing"
@@ -274,6 +274,29 @@ def test_cloud_payload_stays_small():
     assert (ROOT / ".streamlit" / "config.toml").read_text(encoding="utf-8").find(
         "enableStaticServing = true"
     ) >= 0
+
+
+def test_top_nav_tabs_behave_like_buttons():
+    """#185: 顶栏这几项是按钮，不是链接。
+
+    之前 label 里的文字在某些环境下会被补一条下划线（长度刚好盖住文字），
+    叠在真正的选中指示条上，看着像两个栏目同时选中。这里锁住三件事：
+    显式清掉下划线、hover/按下有反馈、点下去先闪一下再等 rerun。
+    """
+    app = _load_app()
+    css = app._HEADER_CSS
+    assert 'aria-label="栏目"] label *' in css, "顶栏 label 及其子节点要一起清下划线"
+    assert "text-decoration: none !important;" in css
+    assert "label:hover" in css and "label:active" in css, "悬停/按下要有反馈"
+    assert "nav-tab-pending" in css and "nav-pending-fade" in css, "点按反馈动画缺失"
+    js = app._UI_BRIDGE_JS
+    assert "nav-tab-pending" in js, "点击时要给被点的栏目挂反馈类"
+    assert "label.nav-tab-pending::after" in css, "反馈用伪元素，不能改 label 自身颜色"
+
+    # 静态版同源：按钮不是链接，也要有 hover/按下反馈。
+    static_css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert ".tab-bar .tab-btn {\n  text-decoration: none;" in static_css
+    assert ".tab-bar .tab-btn:active" in static_css
 
 
 def test_core_pure_layer_is_streamlit_free_and_reexported():
