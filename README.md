@@ -50,7 +50,7 @@ Windows 用户把 `source .venv/bin/activate` 换成 `.venv\Scripts\activate`。
 Docker 版（免装 Python 依赖）：
 
 ```bash
-docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:v1.3.1
+docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 # 打开 http://localhost:8501
 ```
 
@@ -149,7 +149,7 @@ python3 -m http.server 8080
 # 打开 http://localhost:8080/index.html
 ```
 
-因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版的能力清单：**浏览、筛选、搜索、场景配方、选型决策器、我的工作台**都可用（与 Streamlit 版同源同逻辑）；只有依赖 Python 运行期的**工具对比、前线快报、Skill 热点**不在静态版。
+因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版的能力清单：**浏览、筛选、搜索、场景配方、选型决策器、我的工作台**都可用（与 Streamlit 版同源同逻辑）；只有依赖 Python 运行期的**工具对比、前线快报**不在静态版；**Skill 热点**在静态版以 `data.json` 快照静态展示（不定时拉取）。
 
 </details>
 
@@ -170,7 +170,7 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 <details>
 <summary><b>Streamlit 版的首屏样式为什么要生成一次？</b></summary>
 
-`app.py` 的 ~103KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。外置文件是**自包含**的——侧栏图标 CSS 也已内联进去，不依赖二级 `@import`（Cloud 代理下二级 @import 不生效会让图标变灰块）。改完 `app.py` 里的 `_HEADER_CSS` 或侧栏图标后要重新生成一次：
+`app.py` 的 ~121KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。外置文件是**自包含**的——侧栏图标 CSS 也已内联进去，不依赖二级 `@import`（Cloud 代理下二级 @import 不生效会让图标变灰块）。改完 `app.py` 里的 `_HEADER_CSS` 或侧栏图标后要重新生成一次：
 
 ```bash
 python3 scripts/build_header_css.py          # 重新生成 static/header.<hash>.css
@@ -280,7 +280,7 @@ flowchart LR
 
 ### 前线快报
 
-12 个源按 tier 分层加权，S 级（[OI]、DeepMind、arXiv cs.AI、Hugging Face）权重最高，A 级次之，社区源（Reddit 两个板块）兜底：
+12 个源按 tier 分层加权，S 级（OpenAI News、DeepMind、arXiv cs.AI、Hugging Face）权重最高，A 级次之，社区源（Reddit 两个板块）兜底：
 
 - 抓取超时 4.2 秒、12 个线程并发，避免某个源挂掉拖垮整页
 - 结果落盘到 `.cache/ai_news_snapshot.json`，快照 TTL 15 分钟；快照会记录生成时的「每源条数」，拖动侧边栏滑杆立即按新设置重新抓取，不会再被旧快照挡住
@@ -490,7 +490,7 @@ flowchart TB
 <details>
 <summary>使用边界</summary>
 
-- 静态版支持浏览、筛选、搜索、场景配方、选型决策器和工作台；工具对比、前线快报、Skill 热点这三项依赖 Python 运行期，只在 Streamlit 版可用。
+- 静态版支持浏览、筛选、搜索、场景配方、选型决策器和工作台；工具对比、前线快报这两项依赖 Python 运行期，只在 Streamlit 版可用；Skill 热点静态版用快照展示、不定时拉取。
 - 新闻源和站点链接都可能失效，发现 404 欢迎提 issue，附上条目名称即可。
 - `compare` 字段是人工整理的判断，仅供参考，工具能力以官方为准。
 - `.icon_targets.tsv` 和 `docs/screenshots/` 是维护工具产物，不影响运行。
@@ -515,7 +515,7 @@ flowchart TB
 <details>
 <summary><b>静态版和 Streamlit 版该选哪个？</b></summary>
 
-想零依赖、扔到 GitHub Pages 就跑 → 静态版（配方、决策器、工作台都能用）；还要工具对比、前线快报、Skill 热点 → Streamlit 版。两者共用数据，收藏和筛选体验一致。
+想零依赖、扔到 GitHub Pages 就跑 → 静态版（配方、决策器、工作台都能用）；还要工具对比、前线快报、实时刷新的 Skill 热点 → Streamlit 版（静态版的热点用内置快照展示）。两者共用数据，收藏和筛选体验一致。
 
 </details>
 
@@ -676,7 +676,7 @@ aitool-remix/
 │   ├── name_overrides.json     # 名称 → 图标文件名映射（175 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
-│   └── pure.py                 # 从 app.py 抽出的 25 个零副作用函数（文本/时间/评分）
+│   └── pure.py                 # 从 app.py 抽出的 26 个零副作用函数（文本/时间/评分）
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
 │   ├── build_font_subset.py    # 从 data.json 文本子集化 woff2 字体（--check 校验）
@@ -716,7 +716,7 @@ aitool-remix/
 
 **Streamlit Community Cloud**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建。
 
-**纯静态版**：把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 一起上传到 GitHub Pages / Vercel / 对象存储即可，不需要任何服务端。缓存头、文本压缩与离线缓存的部署约定见 [docs/DEPLOY.md](docs/DEPLOY.md)（仓库已内置 `_headers` / `vercel.json` / `nginx.conf.example` / `sw.js`）。`data.js.gz`（gzip 77KB）与 `data.js.br`（brotli 59KB）由构建脚本自动生成，供托管直接服务。
+**纯静态版**：把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 一起上传到 GitHub Pages / Vercel / 对象存储即可，不需要任何服务端。缓存头、文本压缩与离线缓存的部署约定见 [docs/DEPLOY.md](docs/DEPLOY.md)（仓库已内置 `_headers` / `vercel.json` / `nginx.conf.example` / `sw.js`）。`data.js.gz`（gzip 163KB）与 `data.js.br`（brotli 124KB）由构建脚本自动生成，供托管直接服务。
 
 **防休眠**：Community Cloud 会在应用约 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 4 小时用真实浏览器（Playwright + Chromium）访问一次线上应用。判定状态用 `/~/+/_stcore/health` 端点：醒着返回 `200 + ok`，休眠返回 `400`（主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断）。落在休眠门时脚本会点掉「Yes, get this app back up!」按钮，并轮询 health 直到重新返回 ok（冷启动实测 2~5 分钟）——只有真正唤醒才算成功，否则 CI 标红报警，不会静默假成功。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
 

@@ -22,8 +22,8 @@
 
 `scripts/build_static_data.py` 在生成 `data.js` 时会同步输出：
 
-- `data.js.gz`（gzip，-87%，559KB → 77KB）
-- `data.js.br`（brotli，-89%，→ 59KB）
+- `data.js.gz`（gzip，约 -84%，1MB → 163KB）
+- `data.js.br`（brotli，约 -88%，→ 124KB）
 
 多数托管（Netlify / Cloudflare / Vercel / nginx `gzip on`）会自动开启压缩，无需手动配置；预压缩副本供不支持自动压缩的托管直接服务。验收口径：首屏 JS 传输 < 150KB。
 
@@ -42,4 +42,4 @@
 
 ## 图标内存（#114）
 
-Streamlit 版图标改为**按需 base64**：内存里只保留 `stem → 文件路径` 的轻量索引（约 377KB），仅对当前渲染命中的图标转成 data URI 并按 stem 缓存。旧方案把全部 878 个图标（约 28MB base64）常驻内存；新方案渲染一页（60 张）约 1MB，内存不再随图标总数线性膨胀。
+Streamlit 版图标改为**浏览器可缓存的静态 URL**（#114 起按需加载，#164 后由 base64 改为 `/app/static/` 静态路径 + jsDelivr CDN 兜底）：内存里只保留 `stem → 路径` 的轻量索引，渲染时按命中的 stem 取静态 URL，浏览器缓存后跨 rerun 零重传。早期方案把全部图标以 base64 常驻内存、每次 rerun 膨胀数 MB；改为静态 URL 后 HTML 载荷与内存都显著下降。
