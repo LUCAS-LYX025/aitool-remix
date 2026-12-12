@@ -53,7 +53,7 @@ cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+�
 
 ### 加一个条目
 
-在 `data.json` 对应栏目追加对象（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `learningSites` / `openClaw`）：
+在 `data.json` 对应栏目追加对象（`aiTools` / `aiResources` / `techResources` / `testTools` / `learningSites`；`prompts` / `mcps` / `openClaw` / `skills` 是借进 AI资源库 的分类，仍写各自的数组）：
 
 ```json
 {
@@ -72,10 +72,10 @@ cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+�
 - `id` 在同栏目内唯一；`url` 必须是 http(s) 的可访问地址
 - `tags` 控制 3~6 个，太多会稀释搜索权重
 - `description` 写「解决什么问题」，不要写空话
-- 带分类的栏目（`aiTools` / `prompts` / `skills` / `mcps` / `testTools` / `openClaw`）必须填 `category`，且值要在对应 `*Categories` 列表里，**不允许留空**
+- 带分类的栏目（`aiTools` / `aiResources` / `techResources` / `prompts` / `skills` / `mcps` / `testTools` / `learningSites` / `openClaw`）必须填 `category`，且值要在对应 `*Categories` 列表里，**不允许留空**
 - `compare` 五个字段尽量齐全；缺失时页面会按 `tags` / `description` 推断，但对比结果会不准
 - `aliases` 可选（1~4 个去重非空字符串）：产品更名 / 收购后的旧名检索别名（如 Clawdbot、通义千问、v0.dev），只参与搜索不渲染
-- `aiTools` 的 `category` 目前可选 17 类：`AI工具 / AI图像 / AI视频 / AI写作 / AI编程 / AI语音 / 数据文档 / 本地部署 / 智能体 / 效率工具 / 安全合规 / 开发工具 / 设计工具 / AI3D / AI训练模型 / AI办公 / AI影音编辑`。一个工具跨多个领域时，优先归到更具体的分类（如同时属于「作图 / 影音编辑」的归 `AI影音编辑`）
+- `aiTools` 的 `category` 目前是 12 个 ai-bot.cn 场景分类：`AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测`。一个工具跨多个领域时，优先归到更具体的分类；非 AI 的开发工具 / 数据文档进「技术资源库」的 `techResources`
 
 批量收录时先去重：按「规范化名称（小写、去空格与标点）+ 别名」和「归一化 URL（去 utm 等跟踪参数、去 www）」双重比对现有条目，命中任一即视为已收录，避免同一产品重复上架。失效域名（产品更名 / 被收购）要换成当前官网，并在 `description` 里注明。
 ### 加图标

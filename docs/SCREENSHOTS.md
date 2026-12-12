@@ -3,7 +3,7 @@
 本页用**真实运行截图 + 动图**展示 aitool-remix 的核心功能，并说明每个功能**做什么、怎么用、看什么**。
 
 > 所有素材均在本地实际启动的实例上用 Playwright 逐帧采集，不是设计稿。
-> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**；深链接演示与「技术资源库（含学习资源）」截图来自 **Streamlit 版**（静态版该栏目只显示姊妹项目介绍卡，完整的学习资源列表在 Streamlit 端）。
+> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**；深链接演示与「技术资源库（含学习资源）」截图来自 **Streamlit 版**（静态版该栏目 #168 后也已显示完整分组列表，此处保留 Streamlit 截图仅为演示两端一致）。
 > 动图为 GIF，无需插件，直接在浏览器或 Markdown 预览中播放。
 > 图片集中存放在 [`docs/screenshots/`](screenshots/)，README 中也引用了其中的关键几张。
 > 数据变更后用 `python3 scripts/record_screenshots.py` 一键重录（详见文末「演示说明」）。
@@ -116,7 +116,7 @@
 2. 复制浏览器地址栏的 URL，例如：
 
    ```text
-   http://localhost:8501/?tab=AI资源库&q=ChatGPT&category=对话
+   http://localhost:8501/?tab=AI资源库&q=ChatGPT&category=AI聊天助手
    ```
 
 3. 发给别人，对方打开就是同一个视图。
@@ -182,7 +182,7 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报 / 热点仅 Streamlit 版有 |
+| 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报仅 Streamlit 版有，热点静态版为快照展示 |
 | 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（三视图 1200×714，方案中心侧栏在 ≥992px 常驻） |
 | 数据来源 | 仓库内 `data.json`，1481 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
 | 素材位置 | `docs/screenshots/*.jpg`（截图）、`docs/screenshots/*.gif`（动图） |
