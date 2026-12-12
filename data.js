@@ -28213,6 +28213,64 @@ window.APP_DATA = {
           "AI开发平台"
         ]
       }
+    },
+    {
+      "id": "1341",
+      "name": "北洛API",
+      "url": "https://beiluoxi.xyz/",
+      "description": "多模型 API 中转网关，用北洛 API Key 和接口地址在应用中调用模型，也可把 Codex、Claude Code、Gemini CLI 接入该网关，具体可用模型由密钥分组决定",
+      "category": "AI开发平台",
+      "tags": [
+        "API网关",
+        "模型接入",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "模型调用",
+          "API中转",
+          "客户端接入"
+        ]
+      },
+      "aliases": [
+        "北洛",
+        "Beiluo API",
+        "beiluoxi"
+      ]
+    },
+    {
+      "id": "1342",
+      "name": "帧灵 FrameSprite",
+      "url": "https://cn.framesprite.com/",
+      "description": "面向 2D 游戏开发者的 AI 精灵图与角色动作生成工具，可文生角色/道具/图标精灵图，或上传立绘一键生成行走、跑步、攻击等动作帧，自动去背导出透明 PNG 序列帧、GIF 与图集，适配 Unity、Godot、Cocos",
+      "category": "AI图像",
+      "tags": [
+        "精灵图",
+        "游戏素材",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "精灵图生成",
+          "角色动作",
+          "游戏开发"
+        ]
+      },
+      "aliases": [
+        "帧灵",
+        "FrameSprite",
+        "framesprite.com"
+      ]
     }
   ],
   "aiResources": [
@@ -35032,6 +35090,7 @@ window.APP_DATA = {
     "beacons-ai": "icons/beacons-ai.png",
     "beatoven-ai": "icons/beatoven-ai.png",
     "beautiful-ai": "icons/beautiful-ai.png",
+    "beiluoxi-xyz": "icons/beiluoxi-xyz.svg",
     "beta-dreamstudio-ai": "icons/beta-dreamstudio-ai.png",
     "betteryeah-com": "icons/betteryeah-com.png",
     "bfl-ai": "icons/bfl-ai.png",
@@ -35131,6 +35190,7 @@ window.APP_DATA = {
     "cloud-siliconflow-cn": "icons/cloud-siliconflow-cn.png",
     "cloud-tencent-com": "icons/cloud-tencent-com.png",
     "cn-bing-com": "icons/cn-bing-com.png",
+    "cn-framesprite-com": "icons/cn-framesprite-com.png",
     "coda-io": "icons/coda-io.png",
     "code-claude-com": "icons/code-claude-com.png",
     "code-fittentech-com": "icons/code-fittentech-com.png",
