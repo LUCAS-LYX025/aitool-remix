@@ -215,6 +215,44 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
             if not str(alt.get("reason") or "").strip():
                 errors.append(f"{where}: reason must be non-empty")
 
+    # #203: 学习路径节点必须引用真实条目或配方 id，kind 合法，label 非空。
+    paths = data.get("learningPaths", [])
+    if not isinstance(paths, list) or not paths:
+        errors.append("learningPaths: missing or empty")
+    else:
+        recipe_ids = {str(r.get("id")) for r in data.get("recipes", [])}
+        valid_step_ids = known_ids | recipe_ids
+        valid_kinds = {"tool", "learning", "recipe", "site"}
+        seen_path_ids: set[str] = set()
+        for i, path in enumerate(paths):
+            where = f"learningPaths[{i}]"
+            if not isinstance(path, dict):
+                errors.append(f"{where}: must be an object")
+                continue
+            if not str(path.get("title") or "").strip():
+                errors.append(f"{where}: missing title")
+            pid = str(path.get("id") or "")
+            if not pid or pid in seen_path_ids:
+                errors.append(f"{where}: missing/duplicate id {pid!r}")
+            seen_path_ids.add(pid)
+            steps = path.get("steps")
+            if not isinstance(steps, list) or not steps:
+                errors.append(f"{where}: steps must be a non-empty list")
+                continue
+            for j, step in enumerate(steps):
+                sw = f"{where}.steps[{j}]"
+                if not isinstance(step, dict):
+                    errors.append(f"{sw}: must be an object")
+                    continue
+                if not str(step.get("label") or "").strip():
+                    errors.append(f"{sw}: missing label")
+                kind = str(step.get("kind") or "")
+                if kind not in valid_kinds:
+                    errors.append(f"{sw}: invalid kind {kind!r}")
+                sid = str(step.get("id") or "")
+                if sid and sid not in valid_step_ids:
+                    errors.append(f"{sw}: id {sid!r} not found in items/recipes")
+
     for i, ev in enumerate(data.get("aiUpcomingEvents", [])):
         raw = str(ev.get("target_at") or "")
         dt = _parse_event_time(raw)
@@ -241,6 +279,10 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
         dst_alts = [str((x.get("target") or {}).get("id")) for x in static.get("alternatives", [])]
         if src_alts != dst_alts:
             errors.append(f"data.js out of sync for alternatives: {len(src_alts)} vs {len(dst_alts)} groups")
+        src_paths = [str(x.get("id")) for x in data.get("learningPaths", [])]
+        dst_paths = [str(x.get("id")) for x in static.get("learningPaths", [])]
+        if src_paths != dst_paths:
+            errors.append(f"data.js out of sync for learningPaths: {len(src_paths)} vs {len(dst_paths)} paths")
 
     return errors
 
