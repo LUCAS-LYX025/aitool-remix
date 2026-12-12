@@ -501,3 +501,252 @@ def snapshot_date_text(checked_at: str) -> str:
     if len(parts) == 3 and all(p.isdigit() for p in parts):
         return f"{parts[0]}-{parts[1]}-{parts[2]}"
     return ""
+
+
+# --- 场景配方：角色筛选 + 执行进度（双端同构）-----------------------------
+# 配方的验收清单本质上是「可勾选的执行进度」，但此前两端都只是静态展示，
+# 用户无法跟着做完、也无法按角色快速定位。以下纯函数把过滤与进度口径
+# 收敛到一处：Python 端 AppTest 可直接断言，静态端在 app.js 写同构实现。
+
+def recipe_roles(recipes: list[dict]) -> list[str]:
+    """Stable, de-duplicated role list in first-seen order for filter chips."""
+    seen: list[str] = []
+    for recipe in recipes or []:
+        if not isinstance(recipe, dict):
+            continue
+        for role in recipe.get("roles", []) or []:
+            role = str(role).strip()
+            if role and role not in seen:
+                seen.append(role)
+    return seen
+
+
+def filter_recipes(
+    recipes: list[dict], keyword: str = "", category: str = "", role: str = ""
+) -> list[dict]:
+    """Filter recipes by keyword (scene/pain/tags/tools/roles), category and role."""
+    kw = str(keyword or "").strip().lower()
+    cat = str(category or "").strip()
+    wanted_role = str(role or "").strip()
+    out = []
+    for recipe in recipes or []:
+        if not isinstance(recipe, dict):
+            continue
+        if cat and cat != "全部" and str(recipe.get("category", "")) != cat:
+            continue
+        roles = [str(x) for x in (recipe.get("roles", []) or [])]
+        if wanted_role and wanted_role != "全部" and wanted_role not in roles:
+            continue
+        if kw:
+            blob = " ".join(
+                [str(recipe.get("scene", "")), str(recipe.get("pain", "")),
+                 str(recipe.get("category", "")), " ".join(map(str, recipe.get("tags", []) or [])),
+                 " ".join(map(str, recipe.get("tools", []) or [])), " ".join(roles)]
+            ).lower()
+            if kw not in blob:
+                continue
+        out.append(recipe)
+    return out
+
+
+def recipe_progress(recipe: dict, done: object) -> dict:
+    """Summarize checklist completion. `done` maps id -> {index: bool} (or list of bool).
+
+    Returns {'done': int, 'total': int, 'percent': int 0-100}. Robust to
+    legacy/missing state so a stale localStorage entry never breaks rendering.
+    """
+    checklist = (recipe or {}).get("checklist", []) or []
+    total = len(checklist)
+    ident = str((recipe or {}).get("id", ""))
+    marks = (done or {}).get(ident, {}) if isinstance(done, dict) else {}
+    completed = 0
+    for i in range(total):
+        if isinstance(marks, dict):
+            value = marks.get(str(i), marks.get(i, False))
+        elif isinstance(marks, list):
+            value = i < len(marks) and marks[i]
+        else:
+            value = False
+        if value:
+            completed += 1
+    percent = int(completed * 100 / total) if total else 0
+    return {"done": completed, "total": total, "percent": percent}
+
+
+# --- 每日发现 + 学习路径（双端同构）----------------------------------------
+# 每日发现用日期字符串作种子做确定性挑选：同一天所有人看到同一批结果，
+# 可分享、可复现；不依赖后端，也不读取实时状态。
+
+def daily_picks(items: list[dict], date_str: str, count: int = 3) -> list[dict]:
+    """Deterministically pick `count` items from `items` keyed by a date string.
+
+    Same (items, date, count) always yields the same picks, so a "today's
+    discovery" is shareable and stable across reloads. Robust to empty input.
+    """
+    valid = [it for it in (items or []) if isinstance(it, dict) and it.get("name")]
+    if not valid or count <= 0:
+        return []
+    seed = 0
+    for ch in str(date_str or ""):
+        seed = (seed * 31 + ord(ch)) & 0xFFFFFFFF
+    n = min(count, len(valid))
+    if n == len(valid):
+        return list(valid[:n])
+    # 用种子做步长，线性同余取模映射，保证不重复且确定。
+    step = (seed % (len(valid) - 1)) + 1
+    start = seed % len(valid)
+    picked = []
+    seen = set()
+    i = start
+    while len(picked) < n and len(seen) < len(valid):
+        if i not in seen:
+            seen.add(i)
+            picked.append(valid[i])
+        i = (i + step) % len(valid)
+    return picked
+
+
+def normalized_learning_paths(data: dict) -> list[dict]:
+    """Return well-formed learning paths, tolerating missing/legacy data."""
+    out = []
+    for path in data.get("learningPaths", []) or []:
+        if not isinstance(path, dict):
+            continue
+        title = str(path.get("title") or "").strip()
+        steps = path.get("steps")
+        if not title or not isinstance(steps, list) or not steps:
+            continue
+        clean_steps = []
+        for step in steps:
+            if not isinstance(step, dict):
+                continue
+            label = str(step.get("label") or "").strip()
+            name = str(step.get("name") or "").strip()
+            if not (label or name):
+                continue
+            clean_steps.append({
+                "label": label or name,
+                "name": name,
+                "id": str(step.get("id") or ""),
+                "url": str(step.get("url") or ""),
+                "kind": str(step.get("kind") or "tool"),
+            })
+        if not clean_steps:
+            continue
+        roles = path.get("roles", []) or []
+        out.append({
+            "id": str(path.get("id") or ""),
+            "title": title,
+            "roles": [str(r) for r in roles] if isinstance(roles, list) else [str(roles)],
+            "summary": str(path.get("desc") or path.get("summary") or ""),
+            "steps": clean_steps,
+        })
+    return out
+
+
+# --- 决策方案对比回放（双端同构）--------------------------------------------
+# 工作台里可能存了多份「决策记录」（约束/权重/排名各不同）。用户想并列看
+# 「这几份方案到底选了谁、权重怎么设的」，而不是逐个点开。以下纯函数把
+# 多条记录转成一张对比表，缺字段容错，双端共用口径。
+
+_DECISION_AXIS_LABELS = {
+    "price": "价格", "openSource": "开源", "api": "API/SDK",
+    "chinese": "中文", "scenario": "场景", "maintenance": "维护",
+}
+
+
+def decision_replay_table(records: list[dict]) -> str:
+    """Build a GFM table comparing saved decision records side by side.
+
+    Each record: {'name': str, 'decision': {...}}. Returns '' when fewer than
+    two usable records, so the caller can hide the section entirely.
+    """
+    usable = []
+    for rec in records or []:
+        if not isinstance(rec, dict):
+            continue
+        decision = rec.get("decision")
+        if not isinstance(decision, dict):
+            continue
+        usable.append((str(rec.get("name") or "未命名方案"), decision))
+    if len(usable) < 2:
+        return ""
+
+    def top_line(dec: dict) -> str:
+        ranking = dec.get("ranking", []) or []
+        if not ranking or not isinstance(ranking, list):
+            return "（无排名）"
+        first = ranking[0]
+        if not isinstance(first, dict):
+            return "（无排名）"
+        name = str(first.get("name") or "")
+        score = first.get("score")
+        return f"{name}（{score} 分）" if score is not None else name
+
+    def constraint_line(dec: dict) -> str:
+        labels = [("open", "开源"), ("api", "API/SDK"), ("chinese", "中文"),
+                  ("free", "免费"), ("private", "私有部署")]
+        active = [label for key, label in labels if dec.get(key)]
+        return "、".join(active) if active else "无"
+
+    def weight_line(dec: dict) -> str:
+        weights = dec.get("weights", {}) or {}
+        parts = []
+        for key, label in _DECISION_AXIS_LABELS.items():
+            if key in weights:
+                parts.append(f"{label}{weights[key]}")
+        return "、".join(parts) if parts else "未设置"
+
+    headers = [name for name, _ in usable]
+    lines = [
+        "| 对比项 | " + " | ".join(_md_cell(h) for h in headers) + " |",
+        "| --- | " + " | ".join("---" for _ in headers) + " |",
+    ]
+    dims = [
+        ("解决场景", lambda d: str(d.get("task") or "").strip() or "（未填写）"),
+        ("硬约束", constraint_line),
+        ("权重设置", weight_line),
+        ("首选方案", top_line),
+    ]
+    for label, fn in dims:
+        cells = [_md_cell(fn(d)) for _, d in usable]
+        lines.append("| " + label + " | " + " | ".join(cells) + " |")
+    return "\n".join(lines) + "\n"
+
+
+# --- 价格 / 许可徽标（双端同构）---------------------------------------------
+# compare.price / compare.openSource 是人工整理且「仅供参考」的字段；这里只
+# 把它们原样映射成可展示的只读徽标，不做任何能力推断，也不编造免费额度。
+
+def price_license_badges(item: dict) -> list[dict]:
+    """Return read-only price/license badges from compare fields.
+
+    Each badge: {'text': str, 'tone': 'free'|'paid'|'open'|'closed'|'na'}.
+    Unknown/missing values produce a single '待核实' badge, never a guess.
+    """
+    compare = (item or {}).get("compare", {}) or {}
+    if not isinstance(compare, dict):
+        compare = {}
+    badges: list[dict] = []
+    price = str(compare.get("price") or "").strip()
+    if price and not any(x in price for x in ("未知", "未核实", "不适用")):
+        if "免费" in price and "付费" in price:
+            tone = "free"
+        elif "免费" in price:
+            tone = "free"
+        elif "付费" in price or "订阅" in price:
+            tone = "paid"
+        else:
+            tone = "na"
+        badges.append({"text": price, "tone": tone})
+    opensource = str(compare.get("openSource") or "").strip()
+    if opensource and not any(x in opensource for x in ("未知", "未核实", "不适用")):
+        if opensource == "是":
+            badges.append({"text": "开源", "tone": "open"})
+        elif opensource == "部分":
+            badges.append({"text": "部分开源", "tone": "open"})
+        elif opensource == "否":
+            badges.append({"text": "闭源", "tone": "closed"})
+    if not badges:
+        badges.append({"text": "价格/许可待核实", "tone": "na"})
+    return badges

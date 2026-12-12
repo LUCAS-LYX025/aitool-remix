@@ -713,3 +713,147 @@ def test_hero_shows_real_snapshot_date(app_module, offline_app, data):
     hero = app_module._hero_after_search(data)
     assert f"最近核验 {expected}" in hero
     assert "每周自动巡检链接" in hero
+
+
+# --------------------------------------------------------------------------- #
+# #202 场景配方：角色筛选 + 执行进度
+# --------------------------------------------------------------------------- #
+def test_recipe_roles_and_filter(app_module, data):
+    recipes = data["recipes"]
+    roles = app_module.recipe_roles(recipes)
+    assert "测试工程师" in roles and "产品经理" in roles
+    assert len(roles) == len(set(roles))  # 去重
+    # 角色过滤
+    qa = app_module.filter_recipes(recipes, role="测试工程师")
+    assert qa and all("测试工程师" in r.get("roles", []) for r in qa)
+    # 角色 + 关键词 + 分类组合
+    combo = app_module.filter_recipes(recipes, keyword="接口", category="接口测试", role="测试工程师")
+    assert any(r["scene"] == "接口自动化测试" for r in combo)
+    assert app_module.filter_recipes(recipes, role="不存在的角色") == []
+    assert len(app_module.filter_recipes(recipes, role="全部")) == len(recipes)
+
+
+def test_recipe_progress_stats(app_module, data):
+    recipe = data["recipes"][0]
+    ident = recipe["id"]
+    total = len(recipe.get("checklist", []))
+    assert total > 0
+    assert app_module.recipe_progress(recipe, {}) == {"done": 0, "total": total, "percent": 0}
+    marks = {ident: {"0": True, "1": True}}
+    stats = app_module.recipe_progress(recipe, marks)
+    assert stats["done"] == 2 and stats["total"] == total
+    assert stats["percent"] == int(2 * 100 / total)
+    # 容忍脏数据（list 形态、None）
+    assert app_module.recipe_progress(recipe, {ident: [True, False]})["done"] == 1
+    assert app_module.recipe_progress(recipe, None)["done"] == 0
+
+
+def test_recipe_role_is_rendered_in_workbench(offline_app, app_module, data):
+    # 方案中心默认落在场景配方视图，渲染无异常；角色筛选下拉由 recipe_role key 驱动。
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "方案中心"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    # session_state 里预置角色选择后，渲染函数仍可用（过滤口径由 core 覆盖）。
+    at.session_state["recipe_role"] = "测试工程师"
+    app_module.render_recipe_tab(data)
+    assert not at.exception, [str(e.value) for e in at.exception]
+
+
+# --------------------------------------------------------------------------- #
+# #203 每日发现 + 学习路径
+# --------------------------------------------------------------------------- #
+def test_daily_picks_is_deterministic_and_unique(app_module, data):
+    items = data["aiTools"]
+    a = app_module.daily_picks(items, "2026-12-12", 3)
+    b = app_module.daily_picks(items, "2026-12-12", 3)
+    c = app_module.daily_picks(items, "2026-12-13", 3)
+    assert [x["name"] for x in a] == [x["name"] for x in b]
+    assert len({x["id"] for x in a}) == len(a) == 3
+    assert [x["name"] for x in a] != [x["name"] for x in c]
+    assert app_module.daily_picks([], "2026-12-12", 3) == []
+    assert app_module.daily_picks(items, "2026-12-12", 0) == []
+
+
+def test_learning_paths_reference_real_items(app_module, data):
+    paths = app_module.normalized_learning_paths(data)
+    assert len(paths) >= 3
+    item_keys = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
+    known_ids = {str(t["id"]) for key in item_keys for t in data.get(key, [])}
+    recipe_ids = {str(r["id"]) for r in data.get("recipes", [])}
+    for path in paths:
+        assert path["title"] and path["steps"]
+        for step in path["steps"]:
+            assert step["label"]
+            assert step["id"] in known_ids | recipe_ids
+            assert step["kind"] in {"tool", "learning", "recipe", "site"}
+
+
+def test_new_workbench_views_registered(app_module):
+    assert app_module.DISCOVER_TAB == "每日发现"
+    assert app_module.PATHS_TAB == "学习路径"
+    assert "每日发现" in app_module.WORKBENCH_VIEWS
+    assert "学习路径" in app_module.WORKBENCH_VIEWS
+
+
+def test_discover_and_paths_render_without_exception(offline_app, app_module, data):
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "方案中心"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    app_module.render_discover_tab(data)
+    assert not at.exception, [str(e.value) for e in at.exception]
+    app_module.render_paths_tab(data)
+    assert not at.exception, [str(e.value) for e in at.exception]
+
+
+# --------------------------------------------------------------------------- #
+# #204 决策方案对比回放
+# --------------------------------------------------------------------------- #
+def test_decision_replay_table_compares_records(app_module):
+    records = [
+        {"name": "方案A·快速", "decision": {"task": "接口自动化", "open": True,
+            "weights": {"price": 3, "openSource": 5}, "ranking": [{"name": "DeepSeek", "score": 18}]}},
+        {"name": "方案B·商用", "decision": {"task": "接口自动化", "private": True,
+            "weights": {"price": 1, "api": 4}, "ranking": [{"name": "GitHub Copilot", "score": 21}]}},
+    ]
+    md = app_module.decision_replay_table(records)
+    assert "| 对比项 | 方案A·快速 | 方案B·商用 |" in md
+    assert "接口自动化" in md
+    assert "DeepSeek（18 分）" in md
+    assert "GitHub Copilot（21 分）" in md
+    assert "开源" in md and "私有部署" in md
+    # 少于两份返回空串
+    assert app_module.decision_replay_table(records[:1]) == ""
+    assert app_module.decision_replay_table([]) == ""
+
+
+def test_decision_replay_table_tolerates_dirty_data(app_module):
+    records = [
+        {"name": "A", "decision": {"ranking": []}},
+        {"name": "B", "decision": {"ranking": [{"name": "X", "score": 5}], "weights": {"price": 0}}},
+    ]
+    md = app_module.decision_replay_table(records)
+    assert "（无排名）" in md
+    assert "X（5 分）" in md
+
+
+# --------------------------------------------------------------------------- #
+# #206 价格 / 许可徽标
+# --------------------------------------------------------------------------- #
+def test_price_license_badges_from_compare(app_module, data):
+    byname = {t["name"]: t for t in data["aiTools"]}
+    chatgpt = app_module.price_license_badges(byname["ChatGPT"])
+    assert any(b["text"] == "免费+付费" and b["tone"] == "free" for b in chatgpt)
+    assert any(b["text"] == "闭源" and b["tone"] == "closed" for b in chatgpt)
+    ds = app_module.price_license_badges(byname["DeepSeek"])
+    assert any(b["text"] == "开源" and b["tone"] == "open" for b in ds)
+
+
+def test_price_license_badges_fallback_and_tolerance(app_module):
+    assert app_module.price_license_badges({"name": "x"}) == [
+        {"text": "价格/许可待核实", "tone": "na"}
+    ]
+    assert app_module.price_license_badges({"compare": "bad"})[0]["tone"] == "na"
+    unknown = app_module.price_license_badges({"compare": {"price": "未知", "openSource": "未核实"}})
+    assert unknown[0]["text"] == "价格/许可待核实"

@@ -44,11 +44,18 @@ from core.pure import (
     alternative_categories,
     comparison_markdown,
     contains_term,
+    daily_picks,
+    decision_replay_table,
     filter_alternatives,
     get_domain,
     get_hostname,
+    filter_recipes,
     hot_rotation_batch,
     normalized_alternatives,
+    normalized_learning_paths,
+    price_license_badges,
+    recipe_progress,
+    recipe_roles,
     reverse_alternatives,
     section_payload,
     snapshot_date_text,
@@ -90,9 +97,11 @@ RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
 ALTERNATIVES_TAB = "平替雷达"
+DISCOVER_TAB = "每日发现"
+PATHS_TAB = "学习路径"
 # #149: 四个功能视图合并成「方案中心」一栏，内部用侧栏在 配方 / 平替 / 选型 / 工作台 之间切换。
 WORKBENCH_TAB = "方案中心"
-WORKBENCH_VIEWS = ("场景配方", ALTERNATIVES_TAB, "选型决策器", "我的工作台")
+WORKBENCH_VIEWS = ("场景配方", ALTERNATIVES_TAB, "选型决策器", "我的工作台", DISCOVER_TAB, PATHS_TAB)
 LINK_STATUS_PATH = BASE_DIR / "link-status.json"
 AI_NEWS_FEEDS = [
     {
@@ -1973,6 +1982,14 @@ _HEADER_CSS = r"""
             overflow: hidden;
             text-overflow: ellipsis;
         }
+
+        /* #206 价格/许可徽标（仅供参考） */
+        .card-badges,.mini-badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+        .pl-badge{display:inline-block;padding:1px 7px;border-radius:8px;font-size:.72rem;font-weight:600;border:1px solid transparent}
+        .pl-free{background:#e8f6ec;color:#1e7a3c;border-color:#bfe3ca}
+        .pl-paid{background:#fff2e3;color:#a35b00;border-color:#f4d6a8}
+        .pl-open{background:#e9f4ff;color:#175f96;border-color:#bcdcf5}
+        .pl-closed,.pl-na{background:#f2f3f5;color:#6b7280;border-color:#dfe2e6}
 
         .card-category {
             font-size: 0.72rem;
@@ -5727,7 +5744,7 @@ def render_ui_bridge() -> None:
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
     "技术资源库": ("测试工具 + 学习资源 + 开发资源", "接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。"),
-    "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 我的工作台：把工具组合成方案，为商业工具找开源平替，按权重选型，收进工作台。"),
+    "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
 }
@@ -6298,6 +6315,12 @@ def _mini_card_html(
     icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
     item_initial = escape((item.get("name", "？")[:1] or "？"))
     item_desc = escape(item.get("description", "暂无描述"))
+    # #206: 价格/许可徽标——只映射 compare 里现成的字段，不推断能力。
+    _badges = price_license_badges(item)
+    _badge_html = "".join(
+        f"<span class='pl-badge pl-{escape(b['tone'])}' title='价格/许可由人工整理，仅供参考'>{escape(b['text'])}</span>"
+        for b in _badges
+    )
     warn = "<i class='mini-warn' title='链接异常'></i>" if _link_is_bad(item.get("url", ""), link_failed) else ""
     feedback_params = urlencode(
         {
@@ -6319,14 +6342,18 @@ def _mini_card_html(
         "onerror=\"if(this.dataset.cdn&&!this.dataset.triedCDN){this.dataset.triedCDN='1';this.src=this.dataset.cdn;}else if(!this.dataset.tried1){this.dataset.tried1='1';this.src=this.dataset.fallback1;}else if(!this.dataset.tried2){this.dataset.tried2='1';this.src=this.dataset.fallback2;}else{this.style.visibility='hidden';}\"/>"
         f"<span class='mini-initial'>{item_initial}</span>"
         f"<span class='mini-text'><span class='mini-name'>{item_name}</span>"
-        f"<span class='mini-desc'>{item_desc}</span></span>"
+        f"<span class='mini-desc'>{item_desc}</span>"
+        f"<span class='mini-badges'>{_badge_html}</span></span>"
         f"{warn}"
         # 整卡片可点：覆盖式链接（<a> 不能嵌套，只好用绝对定位的兄弟节点）
         f"<a class='mini-hit' href='{item_url}' target='_blank' rel='noopener noreferrer' "
         f"aria-label='打开 {item_name}' title='{item_name} · {escape(item.get('description', ''))[:60]}'></a>"
         f"<a class='mini-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
         "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错</a>"
-        "</div>"
+        # #206: 版本雷达诚实版——本站不收录版本日志，直接去官网看更新。
+        + (f"<a class='mini-update' href='{item_url}' target='_blank' rel='noopener noreferrer' "
+           "title='本站不收录工具版本日志；去官网查看最新更新'>查更新</a>" if item_url != "#" else "")
+        + "</div>"
     )
 
 
@@ -6430,6 +6457,11 @@ def _tool_card_html(item: dict, link_failed: dict, local_icons: dict, name_overr
     icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
     item_initial = escape((item.get("name", "？")[:1] or "？"))
     item_desc = escape(item.get("description", "暂无描述")).replace("\n", "<br/>")
+    # #206: 价格/许可只读徽标（compare 现成字段，仅供参考）。
+    badge_html = "".join(
+        f"<span class='pl-badge pl-{escape(b['tone'])}' title='价格/许可由人工整理，仅供参考'>{escape(b['text'])}</span>"
+        for b in price_license_badges(item)
+    )
     tags = "".join(f"<span class='tag'>{escape(str(t))}</span>" for t in item.get("tags", [])[:4])
     category_html = (
         f"<span class='card-category'>{escape(str(item.get('category')))}</span>" if item.get("category") else ""
@@ -6462,6 +6494,7 @@ def _tool_card_html(item: dict, link_failed: dict, local_icons: dict, name_overr
         "</article>"
         "</a>"
         "<div class='card-extra'>"
+        f"<div class='card-badges'>{badge_html}</div>"
         f"<div class='tags-wrap'>{tags}</div>"
         "<div class='card-foot'>"
         f"{category_html}"
@@ -6671,8 +6704,17 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
     # 路径信息是 Streamlit 版独有的，缩小成次要提示，不抢视觉主线。
     st.caption(f"当前栏目：{tab} · 结果：{len(filtered)} / {len(items)}")
 
+    # #205: 筛选态常驻提示——长列表里始终可见「我在看什么」。
+    _active = []
+    if search.strip():
+        _active.append(f"关键词：{search.strip()}")
+    if selected and selected != "全部":
+        _active.append(f"分类：{selected}")
+    if _active:
+        st.caption("当前筛选 · " + " / ".join(_active) + " · 清空搜索框或切回「全部」可清除")
+
     if not filtered:
-        st.warning("没有匹配项，试试更短关键词或切换分类。")
+        st.warning("没有匹配项：可以试试更短的关键词、换个同义词，或把分类切回「全部」。")
         return
 
     # #151: 技术资源库 栏里既有工具也有学习资源，两者关注的维度不同，分开对比。
@@ -7616,6 +7658,81 @@ def render_alternatives_tab(data: dict) -> None:
             st.success("已加入「我的工作台」。" if added else "这组平替已在工作台中。")
 
 
+def _all_items_for_discovery(data: dict) -> list[dict]:
+    items = []
+    for key in ("aiTools", "aiResources", "techResources", "testTools", "learningSites"):
+        for item in data.get(key, []) or []:
+            if isinstance(item, dict) and item.get("name"):
+                items.append(item)
+    return items
+
+
+def render_discover_tab(data: dict) -> None:
+    """#203 每日发现：按日期确定性挑工具，同日所有人看到同一批，可分享。"""
+    st.markdown("#### 每日发现")
+    china_tz = timezone(timedelta(hours=8))
+    today = datetime.now(china_tz).strftime("%Y-%m-%d")
+    st.caption(f"今天的发现（{today}）——按日期从全站条目里稳定挑选，刷新不变，可分享给同事。")
+
+    items = _all_items_for_discovery(data)
+    picks = daily_picks(items, today, count=3)
+    if not picks:
+        st.info("暂无可发现的条目。")
+        return
+    for item in picks:
+        name = str(item.get("name", ""))
+        url = _safe_href(str(item.get("url", "")))
+        desc = str(item.get("description", "") or "")
+        with st.container(border=True):
+            st.markdown(f"### [{escape(name)}]({url})")
+            if desc:
+                st.caption(escape(_truncate(desc, 120)))
+            tags = item.get("tags", []) or []
+            if tags:
+                st.caption("标签：" + " / ".join(escape(str(t)) for t in tags[:6]))
+            if st.button(f"收藏 {name}", key=f"discover_fav_{item.get('id', name)}"):
+                added = _workspace_add(
+                    _workspace_ref("每日发现", "每日发现", name, url, tags=[str(t) for t in tags[:6]])
+                )
+                st.success("已加入「我的工作台」。" if added else "已在工作台中。")
+
+    # 换一批：换日期种子，仍确定性。
+    if st.button("看看昨天的发现", key="discover_prev_day"):
+        yesterday = (datetime.now(china_tz) - timedelta(days=1)).strftime("%Y-%m-%d")
+        st.caption(f"昨天（{yesterday}）的发现：")
+        for item in daily_picks(items, yesterday, count=3):
+            st.markdown(f"- [{escape(str(item.get('name','')))}]({_safe_href(str(item.get('url','')))})")
+
+
+def render_paths_tab(data: dict) -> None:
+    """#203 学习路径：用真实条目把学习网站 / 工具 / 配方串成可跟做的路线。"""
+    st.markdown("#### 学习路径")
+    st.caption("把学习网站、工具与场景配方按先后顺序串成一条路线，照着走就能从入门到落地。节点链接全部复用全站真实条目。")
+    paths = normalized_learning_paths(data)
+    if not paths:
+        st.info("暂无学习路径。")
+        return
+    failed = load_link_status().get("failed", {})
+    for path in paths:
+        with st.expander(f"{escape(path['title'])} · {' / '.join(path['roles'])}", expanded=False):
+            if path["summary"]:
+                st.caption(escape(path["summary"]))
+            for i, step in enumerate(path["steps"], 1):
+                name = step["name"] or step["label"]
+                if step["url"]:
+                    url = _safe_href(step["url"])
+                    badge = " ⚠️ 链接异常" if _link_is_bad(step["url"], failed) else ""
+                    line = f"{i}. **{step['kind']}** [{escape(name)}]({url}){badge} — {escape(step['label'])}"
+                else:
+                    line = f"{i}. **{step['kind']}** {escape(name)} — {escape(step['label'])}"
+                st.markdown(line)
+            if st.button(f"收藏此路径：{path['title']}", key=f"path_fav_{path['id']}"):
+                added = _workspace_add(
+                    _workspace_ref("学习路径", "学习路径", path["title"], tags=path["roles"])
+                )
+                st.success("已加入「我的工作台」。" if added else "已在工作台中。")
+
+
 def render_recipe_tab(data: dict) -> None:
     recipes = data.get("recipes", []) or []
     failed = load_link_status().get("failed", {})
@@ -7628,20 +7745,33 @@ def render_recipe_tab(data: dict) -> None:
     search = st.text_input("搜索配方", key="recipe_search", placeholder="搜索场景、痛点、标签或工具名")
     categories = ["全部", *sorted({str(r.get("category", "")) for r in recipes if r.get("category")})]
     category = st.selectbox("配方分类", categories, key="recipe_category")
+    # #202: 角色筛选 + 进度概览——按适用角色快速定位，并汇总已勾选的验收清单。
+    roles = ["全部", *recipe_roles(recipes)]
+    role = st.selectbox("适用角色", roles, key="recipe_role")
     keyword = search.strip().lower()
-    shown = []
-    for recipe in recipes:
-        blob = " ".join(
-            [str(recipe.get("scene", "")), str(recipe.get("pain", "")), " ".join(map(str, recipe.get("tags", []))),
-             " ".join(map(str, recipe.get("tools", []))), " ".join(map(str, recipe.get("roles", [])))]
-        ).lower()
-        if keyword and keyword not in blob:
-            continue
-        if category != "全部" and recipe.get("category") != category:
-            continue
-        shown.append(recipe)
+    shown = filter_recipes(recipes, keyword=keyword, category=category, role=role)
 
-    st.caption(f"当前展示 {len(shown)} / {len(recipes)} 个配方")
+    # 全站配方进度（验收清单勾选状态由 st.checkbox 的 key 存在 session_state）。
+    progress_marks = {}
+    for r in recipes:
+        ident = str(r.get("id", ""))
+        marks = {}
+        for i in range(len(r.get("checklist", []) or [])):
+            marks[str(i)] = bool(st.session_state.get(f"recipe_check_{ident}_{i}", False))
+        progress_marks[ident] = marks
+    total_items = sum(len(r.get("checklist", []) or []) for r in recipes)
+    done_items = sum(recipe_progress(r, progress_marks)["done"] for r in recipes)
+    st.caption(f"当前展示 {len(shown)} / {len(recipes)} 个配方 · 验收进度 {done_items}/{total_items} 项")
+
+    active_filters = []
+    if category != "全部":
+        active_filters.append(f"分类：{category}")
+    if role != "全部":
+        active_filters.append(f"角色：{role}")
+    if keyword:
+        active_filters.append(f"关键词：{search.strip()}")
+    if active_filters:
+        st.caption("当前筛选 · " + " / ".join(active_filters) + " · 下方下拉切回「全部」可清除")
     if not shown:
         st.info("没有匹配配方，换个关键词或分类试试。")
         return
@@ -7675,9 +7805,12 @@ def render_recipe_tab(data: dict) -> None:
                 mime="text/plain",
                 key=f"recipe_prompt_{ident}",
             )
-            st.markdown("**验收清单**")
+            st.markdown("**验收清单**（勾选即记录执行进度）")
             for i, item_text in enumerate(recipe.get("checklist", [])):
                 st.checkbox(str(item_text), key=f"recipe_check_{ident}_{i}")
+            _prog = recipe_progress(recipe, progress_marks)
+            if _prog["total"]:
+                st.progress(_prog["percent"] / 100, text=f"已完成 {_prog['done']}/{_prog['total']} 项（{_prog['percent']}%）")
             if st.button("收藏此配方到工作台", key=f"recipe_fav_{ident}"):
                 added = _workspace_add(
                     _workspace_ref("配方", "场景配方", str(recipe.get("scene", ident)), tags=recipe.get("tags", []))
@@ -7822,11 +7955,14 @@ def render_decision_tab(data: dict) -> None:
         )
         st.success("已加入「我的工作台」。" if added else "该首选方案已在工作台中。")
 
-    # Issue #101: persist the whole decision — constraints, weights, ranking
-    # and verdict — so the judgment is reusable instead of one-shot.
+    # Issue #101 + #204: persist the whole decision — constraints, weights,
+    # ranking and verdict — so the judgment is reusable and comparable.
+    plan_name = st.text_input("给这份方案起个名字（便于回放对比）", key="decision_plan_name",
+                              placeholder="例如：优先开源 / 只看免费")
     if st.button("保存决策记录（约束 / 权重 / 排名）", key="decision_save_record"):
         stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
-        name_text = f"决策：{task.strip() or '未命名场景'} · {stamp}"
+        custom = plan_name.strip()
+        name_text = f"决策：{custom or (task.strip() or '未命名场景')} · {stamp}"
         record = _workspace_ref(
             "决策记录", "选型决策器", name_text, tags=[task.strip()] if task.strip() else []
         )
@@ -7851,6 +7987,23 @@ def render_decision_tab(data: dict) -> None:
         }
         added = _workspace_add(record)
         st.success("决策记录已保存到「我的工作台」，可随时复用配置。" if added else "同名决策记录已存在。")
+
+    # #204 方案回放对比：把工作台里所有决策记录并列成一张表。
+    ws_state = st.session_state.get("workspace_v1", {})
+    saved_records = [r for r in ws_state.get("favorites", []) if r.get("kind") == "决策记录"]
+    if len(saved_records) >= 2:
+        st.markdown("**方案回放对比**（工作台里已保存的决策记录）")
+        with st.expander(f"并列对比 {len(saved_records)} 份方案", expanded=False):
+            names = [str(r.get("name", "未命名")) for r in saved_records]
+            picked = st.multiselect("选择要对比的方案（≥2）", names, default=names[:2], key="decision_replay_pick")
+            chosen_records = [r for r in saved_records if str(r.get("name", "")) in set(picked)]
+            replay_md = decision_replay_table(chosen_records)
+            if replay_md:
+                st.markdown(replay_md)
+            else:
+                st.caption("请至少勾选 2 份方案。")
+    elif len(saved_records) == 1:
+        st.caption("方案回放：再保存一份不同配置的决策记录，即可并列对比。")
 
 
 def _workspace_markdown(state: dict) -> str:
@@ -8078,6 +8231,10 @@ def main() -> None:
             render_alternatives_tab(data)
         elif view == DECISION_TAB:
             render_decision_tab(data)
+        elif view == DISCOVER_TAB:
+            render_discover_tab(data)
+        elif view == PATHS_TAB:
+            render_paths_tab(data)
         else:
             render_workspace_tab(data)
     elif active_tab == ALTERNATIVES_TAB:

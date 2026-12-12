@@ -13,6 +13,8 @@
     return tabs.indexOf(DEFAULT_TAB) !== -1 ? DEFAULT_TAB : tabs[0] || DEFAULT_TAB;
   }
   const WORKSPACE_KEY = 'aitool-remix-workspace-v1';
+  // #202: 场景配方执行进度（验收清单勾选）持久化，key 带版本号便于将来迁移。
+  const RECIPE_PROGRESS_KEY = 'aitool-remix-recipe-progress-v1';
   // Issue #86: 768 cards in one shot meant ~11.7k DOM nodes and a 57k px page.
   // Issue #141: reference-site layout shows one row (6 cards) per board, with
   // an in-place 查看更多 toggle. Keep this constant for backwards compatibility
@@ -155,13 +157,19 @@
     // #200: 平替雷达的搜索词与场景分类
     altKeyword: '',
     altCategory: '全部',
+    // #202: 场景配方角色筛选与执行进度
+    recipeRole: '全部',
+    recipeProgress: loadRecipeProgress(),
     workbenchView: '场景配方',
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
       'aboutSite',
     workspace: loadWorkspace(),
     decision: { section: '全部', task: '', open: false, api: false, chinese: false, free: false, private: false,
-      weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 } }
+      weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 } },
+    // #204: 命名决策方案 + 对比回放选中项
+    decisionPlanName: '',
+    decisionReplayPicks: []
   };
   CATEGORY_TABS.forEach((tab) => {
     state['category_' + tab] = state['category_' + tab] || '全部';
@@ -184,6 +192,24 @@
       window.localStorage.setItem(WORKSPACE_KEY, JSON.stringify(state.workspace));
     } catch (error) {
       // Private browsing / storage disabled: keep the in-memory copy only.
+    }
+  }
+
+  function loadRecipeProgress() {
+    try {
+      const raw = window.localStorage.getItem(RECIPE_PROGRESS_KEY);
+      const parsed = raw ? JSON.parse(raw) : null;
+      return parsed && typeof parsed === 'object' && !Array.isArray(parsed) ? parsed : {};
+    } catch (error) {
+      return {};
+    }
+  }
+
+  function saveRecipeProgress() {
+    try {
+      window.localStorage.setItem(RECIPE_PROGRESS_KEY, JSON.stringify(state.recipeProgress));
+    } catch (error) {
+      // private mode — keep the in-memory copy only.
     }
   }
 
@@ -452,6 +478,8 @@
     { key: '场景配方', icon: 'pen' },
     { key: '平替雷达', icon: 'network' },
     { key: '选型决策器', icon: 'bolt' },
+    { key: '每日发现', icon: 'sparkle' },
+    { key: '学习路径', icon: 'book' },
     { key: '我的工作台', icon: 'folder' }
   ];
 
@@ -662,6 +690,26 @@
     return 'https://github.com/LUCAS-LYX025/aitool-remix/issues/new?' + params.toString();
   }
 
+  // #206: 与 core/pure.py 同构——价格/许可只读徽标（不推断能力）。
+  function priceLicenseBadges(item) {
+    const compare = (item && item.compare) || {};
+    const badges = [];
+    const price = String(compare.price || '').trim();
+    if (price && !/未知|未核实|不适用/.test(price)) {
+      const tone = price.indexOf('免费') !== -1 ? 'free'
+        : (/付费|订阅/.test(price) ? 'paid' : 'na');
+      badges.push({ text: price, tone });
+    }
+    const os = String(compare.openSource || '').trim();
+    if (os && !/未知|未核实|不适用/.test(os)) {
+      if (os === '是') badges.push({ text: '开源', tone: 'open' });
+      else if (os === '部分') badges.push({ text: '部分开源', tone: 'open' });
+      else if (os === '否') badges.push({ text: '闭源', tone: 'closed' });
+    }
+    if (!badges.length) badges.push({ text: '价格/许可待核实', tone: 'na' });
+    return badges;
+  }
+
   function renderCard(item, index, animate) {
     const rawUrl = item.url || '';
     const safeUrl = sanitizeHttpUrl(rawUrl);
@@ -697,6 +745,7 @@
         </div>
         <p class="card-desc">${desc}</p>
         <div class="card-extra">
+        <div class="card-badges">${priceLicenseBadges(item).map((b) => `<span class="pl-badge pl-${b.tone}" title="价格/许可由人工整理，仅供参考">${escapeHtml(b.text)}</span>`).join('')}</div>
         ${
           tags.length
             ? `<div class="tag-row">${tags.map((tagText) => `<span class="tag">${escapeHtml(tagText)}</span>`).join('')}</div>`
@@ -770,7 +819,8 @@
     return `<div class="mini-card${animClass}" data-url="${escapeHtml(rawUrl)}"${delayStyle}>
       <img class="mini-icon" src="${escapeHtml(primary)}" data-fallback1="${escapeHtml(icons.fallback)}" alt="" loading="lazy"
         onerror="if(this.dataset.step){this.style.visibility='hidden';}else{this.dataset.step='1';this.src=this.dataset.fallback1;}" />
-      <span class="mini-text"><span class="mini-name">${name}</span><span class="mini-desc">${desc}</span></span>
+      <span class="mini-text"><span class="mini-name">${name}</span><span class="mini-desc">${desc}</span>
+        <span class="mini-badges">${priceLicenseBadges(item).map((b) => `<span class="pl-badge pl-${b.tone}" title="价格/许可由人工整理，仅供参考">${escapeHtml(b.text)}</span>`).join('')}</span></span>
       ${isBadLink(rawUrl) ? '<i class="mini-warn" title="链接异常"></i>' : ''}
       ${hit}
       <button class="mini-fix" type="button" data-card-fix="${escapeHtml(item.name || '')}" title="链接失效、描述失实、分类错误都可以反馈">纠错</button>
@@ -967,6 +1017,17 @@
   // 只有方案中心是独立面板，不走 resultsHtml。
   const SECTION_TABS = ['AI资源库', '技术资源库'];
 
+  // #205: 筛选态常驻提示——让用户在长列表里始终知道「我在看什么」。
+  function filterStatusHtml() {
+    const chips = [];
+    const kw = String(state.search || '').trim();
+    const cat = selectedCategory(state.activeTab);
+    if (kw) chips.push('关键词：' + kw);
+    if (cat && cat !== '全部') chips.push('分类：' + cat);
+    if (!chips.length) return '';
+    return `<div class="filter-banner" role="status">当前筛选：${chips.map((c) => `<span class="filter-tag">${escapeHtml(c)}</span>`).join('')}<button type="button" class="filter-clear" data-global-filter-clear>清除筛选</button></div>`;
+  }
+
   function resultsHtml(payload, animate) {
     const filtered = filterItems(payload.items, state.search, selectedCategory(state.activeTab));
     if (SECTION_TABS.indexOf(state.activeTab) !== -1) {
@@ -974,8 +1035,8 @@
       const cardAnim = animate && state.activeTab !== 'AI资源库';
       const html = filtered.length
         ? categorySectionsHtml(filtered, cardAnim, payload.categories)
-        : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
-            <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
+        : `<div class="empty"><strong>没有匹配项</strong><p>可以试试更短的关键词、换个同义词，或切回「全部」分类再找。</p>
+            <button class="load-more" type="button" data-clear-empty>清除筛选条件，看全部</button></div>`;
       return { html, count: filtered.length, total: payload.items.length };
     }
     const resultKey = 'result_' + state.activeTab + '_' + selectedCategory(state.activeTab);
@@ -991,8 +1052,8 @@
             ? `<div class="load-more-wrap"><button class="load-more" type="button" data-load-more>加载更多（还有 ${rest} 条）</button></div>`
             : `<button class="section-more" type="button" data-section-more="${escapeHtml(resultKey)}" data-expanded="0">查看更多（还有 ${rest} 个）</button>`
           : '')
-      : `<div class="empty">没有匹配项，试试更短关键词或切换分类。
-          <button class="load-more" type="button" data-clear-empty>清除筛选条件</button></div>`;
+      : `<div class="empty"><strong>没有匹配项</strong><p>可以试试更短的关键词、换个同义词，或切回「全部」分类再找。</p>
+          <button class="load-more" type="button" data-clear-empty>清除筛选条件，看全部</button></div>`;
     return { html: body, count: filtered.length, total: payload.items.length };
   }
 
@@ -1002,7 +1063,7 @@
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
     技术资源库: ['测试工具 + 学习资源 + 开发资源', '接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。'],
-    方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 我的工作台：把工具组合成方案，为商业工具找开源平替，按权重选型，收进工作台。'],
+    方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
 
@@ -1167,24 +1228,254 @@
     </section>`;
   }
 
+  // #202: 与 core/pure.py 同构——角色列表 / 过滤 / 进度统计共用同一口径。
+  function recipeRoles(recipes) {
+    const seen = [];
+    (recipes || []).forEach((r) => {
+      (r.roles || []).forEach((role) => {
+        const text = String(role).trim();
+        if (text && seen.indexOf(text) === -1) seen.push(text);
+      });
+    });
+    return seen;
+  }
+
+  function filterRecipes(recipes, keyword, category, role) {
+    const kw = String(keyword || '').trim().toLowerCase();
+    const cat = String(category || '').trim();
+    const wantedRole = String(role || '').trim();
+    return (recipes || []).filter((r) => {
+      if (cat && cat !== '全部' && String(r.category || '') !== cat) return false;
+      const roles = (r.roles || []).map((x) => String(x));
+      if (wantedRole && wantedRole !== '全部' && roles.indexOf(wantedRole) === -1) return false;
+      if (!kw) return true;
+      const blob = [r.scene, r.pain, r.category, (r.tags || []).join(' '), (r.tools || []).join(' '), roles.join(' ')]
+        .join(' ')
+        .toLowerCase();
+      return blob.includes(kw);
+    });
+  }
+
+  function recipeProgress(recipe, done) {
+    const checklist = (recipe && recipe.checklist) || [];
+    const ident = String((recipe && recipe.id) || '');
+    const marks = done && typeof done === 'object' && !Array.isArray(done) ? done[ident] || {} : {};
+    let completed = 0;
+    checklist.forEach((_, i) => {
+      const value = Array.isArray(marks) ? (i < marks.length && Boolean(marks[i]))
+        : Boolean(marks[String(i)] == null ? marks[i] : marks[String(i)]);
+      if (value) completed += 1;
+    });
+    const total = checklist.length;
+    return { done: completed, total, percent: total ? Math.round(completed * 100 / total) : 0 };
+  }
+
+  // #203: 与 core/pure.py 同构——确定性每日发现 + 学习路径归一化。
+  function dailyPicks(items, dateStr, count) {
+    const valid = (items || []).filter((it) => it && it.name);
+    count = count || 3;
+    if (!valid.length || count <= 0) return [];
+    let seed = 0;
+    const key = String(dateStr || '');
+    for (let i = 0; i < key.length; i += 1) seed = (seed * 31 + key.charCodeAt(i)) >>> 0;
+    const n = Math.min(count, valid.length);
+    if (n === valid.length) return valid.slice(0, n);
+    const step = (seed % (valid.length - 1)) + 1;
+    let i = seed % valid.length;
+    const picked = [];
+    const seen = {};
+    while (picked.length < n && Object.keys(seen).length < valid.length) {
+      if (!seen[i]) { seen[i] = true; picked.push(valid[i]); }
+      i = (i + step) % valid.length;
+    }
+    return picked;
+  }
+
+  function normalizedLearningPaths() {
+    return (data.learningPaths || []).filter((p) => p && p.title && Array.isArray(p.steps) && p.steps.length)
+      .map((p) => ({
+        id: String(p.id || ''),
+        title: String(p.title),
+        roles: Array.isArray(p.roles) ? p.roles.map(String) : [String(p.roles || '')],
+        summary: String(p.desc || p.summary || ''),
+        steps: p.steps.filter((s) => s && (s.label || s.name)).map((s) => ({
+          label: String(s.label || s.name || ''),
+          name: String(s.name || ''),
+          id: String(s.id || ''),
+          url: String(s.url || ''),
+          kind: String(s.kind || 'tool'),
+        })),
+      }));
+  }
+
+  // #203 每日发现：按日期确定性挑选，同日稳定、可分享。
+  function todayCn() {
+    const now = new Date();
+    const cn = new Date(now.getTime() + 8 * 60 * 60 * 1000);
+    return cn.toISOString().slice(0, 10);
+  }
+
+  function allItemsForDiscovery() {
+    const items = [];
+    ['aiTools', 'aiResources', 'techResources', 'testTools', 'learningSites'].forEach((key) => {
+      (data[key] || []).forEach((item) => { if (item && item.name) items.push(item); });
+    });
+    return items;
+  }
+
+  function renderDiscoverPanel() {
+    const today = todayCn();
+    const picks = dailyPicks(allItemsForDiscovery(), today, 3);
+    const cards = picks.length
+      ? picks.map((item) => {
+          const name = escapeHtml(item.name || '');
+          const safe = item.url ? sanitizeHttpUrl(item.url) : '';
+          const desc = escapeHtml(String(item.description || '').slice(0, 120));
+          const tags = (item.tags || []).slice(0, 6).map((t) => `<span class="panel-badge">${escapeHtml(t)}</span>`).join('');
+          const link = safe ? `<a class="panel-btn" href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">打开工具 ↗</a>` : '';
+          return `<article class="panel-card discover-card">
+            <div class="panel-card-head"><h3>${name}</h3>${tags}</div>
+            <p class="panel-desc">${desc}</p>
+            <div class="panel-actions">${link}<button class="panel-btn subtle" type="button" data-add-discover="${escapeHtml(item.id || item.name)}">收藏</button></div>
+          </article>`;
+        }).join('')
+      : '<div class="empty">暂无可发现的条目。</div>';
+    return `<section class="main-panel"><div class="toolboard">
+      <div class="panel-intro"><h2>每日发现</h2>
+        <p>今天的发现（${today}）——按日期从全站条目里稳定挑选，刷新不变，可分享给同事。</p></div>
+      <div class="panel-grid">${cards}</div>
+    </div></section>`;
+  }
+
+  function renderPathsPanel() {
+    const paths = normalizedLearningPaths();
+    const cards = paths.length
+      ? paths.map((path) => {
+          const steps = path.steps.map((step, i) => {
+            const safe = step.url ? sanitizeHttpUrl(step.url) : '';
+            const name = escapeHtml(step.name || step.label);
+            const bad = step.url && isBadLink(step.url);
+            const label = escapeHtml(step.label);
+            const node = safe
+              ? `<a href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${name}</a>${bad ? ' <span class="mini-warn">⚠️ 链接异常</span>' : ''}`
+              : name;
+            return `<li><span class="path-step-kind">${escapeHtml(step.kind)}</span> ${node}<div class="path-step-label">${label}</div></li>`;
+          }).join('');
+          return `<article class="panel-card path-card">
+            <div class="panel-card-head"><h3>${escapeHtml(path.title)}</h3><span class="panel-badge">${escapeHtml(path.roles.join(' / '))}</span></div>
+            <p class="panel-desc">${escapeHtml(path.summary)}</p>
+            <ol class="panel-list path-steps">${steps}</ol>
+            <button class="panel-btn subtle" type="button" data-add-path="${escapeHtml(path.id)}">收藏此路径</button>
+          </article>`;
+        }).join('')
+      : '<div class="empty">暂无学习路径。</div>';
+    return `<section class="main-panel"><div class="toolboard">
+      <div class="panel-intro"><h2>学习路径</h2>
+        <p>把学习网站、工具与场景配方按先后顺序串成路线，照着走就能从入门到落地。节点链接复用全站真实条目。</p></div>
+      <div class="panel-grid">${cards}</div>
+    </div></section>`;
+  }
+
+  // #204: 与 core/pure.py 同构——决策方案对比回放（Markdown）。
+  const DECISION_AXIS_LABELS = {
+    price: '价格', openSource: '开源', api: 'API/SDK', chinese: '中文', scenario: '场景', maintenance: '维护'
+  };
+
+  function decisionReplayTable(records) {
+    const usable = (records || []).filter((r) => r && r.decision && typeof r.decision === 'object')
+      .map((r) => ({ name: String(r.name || '未命名方案'), decision: r.decision }));
+    if (usable.length < 2) return '';
+    const mdCell = (v) => String(v == null ? '' : v).trim().replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r?\n/g, ' ') || '待补充';
+    const topLine = (d) => {
+      const r = Array.isArray(d.ranking) ? d.ranking[0] : null;
+      if (!r) return '（无排名）';
+      return r.score != null ? `${r.name}（${r.score} 分）` : String(r.name || '');
+    };
+    const constraintLine = (d) => {
+      const labels = [['open', '开源'], ['api', 'API/SDK'], ['chinese', '中文'], ['free', '免费'], ['private', '私有部署']];
+      const active = labels.filter(([k]) => d[k]).map(([, l]) => l);
+      return active.length ? active.join('、') : '无';
+    };
+    const weightLine = (d) => {
+      const w = d.weights || {};
+      const parts = Object.keys(DECISION_AXIS_LABELS).filter((k) => k in w).map((k) => `${DECISION_AXIS_LABELS[k]}${w[k]}`);
+      return parts.length ? parts.join('、') : '未设置';
+    };
+    const headers = usable.map((u) => u.name);
+    const lines = [
+      '| 对比项 | ' + headers.map(mdCell).join(' | ') + ' |',
+      '| --- | ' + headers.map(() => '---').join(' | ') + ' |'
+    ];
+    const dims = [
+      ['解决场景', (d) => String(d.task || '').trim() || '（未填写）'],
+      ['硬约束', constraintLine],
+      ['权重设置', weightLine],
+      ['首选方案', topLine]
+    ];
+    dims.forEach(([label, fn]) => {
+      lines.push('| ' + label + ' | ' + usable.map((u) => mdCell(fn(u.decision))).join(' | ') + ' |');
+    });
+    return lines.join('\n') + '\n';
+  }
+
+  function markdownToHtml(md) {
+    // 只用于回放表：转义后按行/单元格拼一个简单表格，避免引入完整 Markdown 依赖。
+    const rows = md.split('\n').filter((line) => line.trim().startsWith('|'));
+    if (!rows.length) return '';
+    const cells = (line) => line.split('|').slice(1, -1).map((c) => c.trim().replace(/\\\|/g, '|'));
+    const isSep = (line) => line.replace(/[|\s-]/g, '') === '';
+    let html = '<table class="replay-table"><thead><tr>';
+    cells(rows[0]).forEach((c) => { html += `<th>${escapeHtml(c)}</th>`; });
+    html += '</tr></thead><tbody>';
+    rows.slice(1).forEach((line) => {
+      if (isSep(line)) return;
+      html += '<tr>';
+      cells(line).forEach((c) => { html += `<td>${escapeHtml(c)}</td>`; });
+      html += '</tr>';
+    });
+    return html + '</tbody></table>';
+  }
+
+  function decisionReplayHtml() {
+    const records = state.workspace.favorites.filter((f) => f.kind === '决策记录');
+    if (records.length < 2) {
+      return records.length === 1
+        ? '<p class="panel-note">方案回放：再保存一份不同配置的决策记录，即可并列对比。</p>'
+        : '';
+    }
+    const checked = new Set(state.decisionReplayPicks || []);
+    const picks = records.filter((r) => checked.has(String(r.key))).length >= 2
+      ? records.filter((r) => checked.has(r.key))
+      : records.slice(0, 2);
+    const md = decisionReplayTable(picks);
+    const toggles = records.map((r, i) => `<label class="replay-pick"><input type="checkbox" data-replay-pick="${escapeHtml(r.key)}" ${picks.some((p) => p.key === r.key) ? 'checked' : ''} /> ${escapeHtml(r.name)}</label>`).join('');
+    return `<div class="decision-replay"><p class="panel-label">方案回放对比（工作台里已保存的决策记录）</p>
+      <div class="replay-picks">${toggles}</div>${md ? markdownToHtml(md) : '<p class="panel-note">请至少勾选 2 份方案。</p>'}</div>`;
+  }
+
   function renderRecipesPanel() {
     const recipes = data.recipes || [];
     state.recipeSearch = state.recipeSearch || '';
+    state.recipeRole = state.recipeRole || '全部';
     const key = state.recipeSearch.trim().toLowerCase();
     const categories = ['全部', ...Array.from(new Set(recipes.map((r) => r.category).filter(Boolean)))];
     const selected = selectedCategory('场景配方');
-    const matched = recipes.filter((r) => {
-      if (selected !== '全部' && r.category !== selected) return false;
-      if (!key) return true;
-      const blob = [r.scene, r.pain, r.category, (r.tags || []).join(' '), (r.tools || []).join(' '), (r.roles || []).join(' ')]
-        .join(' ')
-        .toLowerCase();
-      return blob.includes(key);
-    });
+    const matched = filterRecipes(recipes, key, selected, state.recipeRole);
+    const roles = ['全部', ...recipeRoles(recipes)];
     const countMap = { 全部: recipes.length };
     categories.forEach((category) => {
       countMap[category] = recipes.filter((r) => r.category === category).length;
     });
+    const roleCountMap = { 全部: recipes.length };
+    roles.forEach((role) => {
+      roleCountMap[role] = recipes.filter((r) => (r.roles || []).indexOf(role) !== -1).length;
+    });
+    const allDone = recipes.reduce((sum, r) => sum + recipeProgress(r, state.recipeProgress).done, 0);
+    const allTotal = recipes.reduce((sum, r) => sum + ((r.checklist || []).length), 0);
+    const activeFilters = [];
+    if (selected !== '全部') activeFilters.push('分类：' + selected);
+    if (state.recipeRole !== '全部') activeFilters.push('角色：' + state.recipeRole);
+    if (key) activeFilters.push('关键词：' + state.recipeSearch.trim());
 
     const cards = matched.length
       ? matched
@@ -1204,8 +1495,12 @@
                 <ol class="panel-list">${(recipe.steps || []).map((step) => `<li>${escapeHtml(step)}</li>`).join('')}</ol>
                 <p class="panel-label">Prompt（可直接复制）</p>
                 <pre class="panel-pre">${escapeHtml(recipe.prompt || '')}</pre>
-                <p class="panel-label">验收清单</p>
-                <ul class="panel-list checklist">${(recipe.checklist || []).map((item) => `<li>${escapeHtml(item)}</li>`).join('')}</ul>
+                <p class="panel-label">验收清单（勾选即记录执行进度）</p>
+                <ul class="panel-list checklist">${(recipe.checklist || []).map((item, stepIdx) => {
+                  const checked = Boolean((state.recipeProgress[id] || {})[String(stepIdx)]);
+                  return `<li><label class="check-item"><input type="checkbox" data-recipe-step="${id}" data-step-index="${stepIdx}" ${checked ? 'checked' : ''} /><span>${escapeHtml(item)}</span></label></li>`;
+                }).join('')}</ul>
+                ${(() => { const p = recipeProgress(recipe, state.recipeProgress); return p.total ? `<div class="recipe-progress" role="progressbar" aria-valuenow="${p.percent}" aria-valuemin="0" aria-valuemax="100"><div class="recipe-progress-bar" style="width:${p.percent}%"></div><span>已完成 ${p.done}/${p.total} 项（${p.percent}%）</span></div>` : ''; })()}
                 <button class="panel-btn" type="button" data-add-recipe-chain="${id}">整套加入工作台</button>
                 <button class="panel-btn subtle" type="button" data-fav-recipe="${id}">收藏配方本身</button>
               </article>
@@ -1228,8 +1523,13 @@
             <div class="category-row" data-recipe-category-row>
               ${categoryButtons(categories, countMap, selected, 'category-chip', false)}
             </div>
+            <div class="alt-cats" role="group" aria-label="适用角色">
+              <span class="alt-cats-label">适用角色：</span>
+              ${roles.map((role) => `<button type="button" class="alt-chip${state.recipeRole === role ? ' active' : ''}" data-recipe-role="${escapeHtml(role)}" aria-pressed="${state.recipeRole === role}">${escapeHtml(role)} <span class="chip-count">${roleCountMap[role] || 0}</span></button>`).join('')}
+            </div>
           </div>
-          <div class="meta-row"><span>当前栏目：场景配方</span><span>结果：${matched.length} / ${recipes.length}</span></div>
+          <div class="meta-row"><span>当前栏目：场景配方</span><span>结果：${matched.length} / ${recipes.length} · 验收进度 ${allDone}/${allTotal} 项</span></div>
+          ${activeFilters.length ? `<div class="filter-banner" role="status">当前筛选：${activeFilters.map((f) => `<span class="filter-tag">${escapeHtml(f)}</span>`).join('')}<button type="button" class="filter-clear" data-recipe-filter-clear>清除筛选</button></div>` : ''}
           <div class="panel-grid">${cards}</div>
         </div>
       </section>
@@ -1418,10 +1718,14 @@
           ${table}
           <p class="panel-label">一键生成选型 Prompt</p>
           <pre class="panel-pre">${escapeHtml(promptText)}</pre>
+          <label class="decision-name-field">给这份方案起个名字（便于回放对比）
+            <input class="search-input" data-decision-plan-name value="${escapeHtml(state.decisionPlanName)}" placeholder="例如：优先开源 / 只看免费" />
+          </label>
           <div class="decision-actions">
             <button class="panel-btn" type="button" data-fav-decision>把首选方案加入工作台</button>
             <button class="panel-btn subtle" type="button" data-save-decision>保存决策记录（约束 / 权重 / 排名）</button>
           </div>
+          ${decisionReplayHtml()}
         </div>
       </section>
     `;
@@ -1798,6 +2102,10 @@
           ? renderAlternativesPanel()
           : state.workbenchView === '选型决策器'
           ? renderDecisionPanel()
+          : state.workbenchView === '每日发现'
+          ? renderDiscoverPanel()
+          : state.workbenchView === '学习路径'
+          ? renderPathsPanel()
           : state.workbenchView === '我的工作台'
           ? renderWorkspacePanel()
           : renderRecipesPanel())
@@ -1864,6 +2172,7 @@
                   ${showMainSearch ? '' : renderFilters(payload, countMap)}
                   ${isToolset ? renderComparePanel() : ''}
                   <div class="meta-row" data-meta aria-live="polite">${renderMeta(results.count, results.total)}</div>
+                  <div data-filter-status>${filterStatusHtml()}</div>
                   <div data-results>${results.html}</div>
                 </div>
               </section>`
@@ -1889,6 +2198,10 @@
 
     const meta = app.querySelector('[data-meta]');
     if (meta) meta.innerHTML = renderMeta(results.count, results.total);
+
+    // #205: 筛选态 banner 也随局部刷新更新（搜索输入走的是 refreshResults）。
+    const filterHost = app.querySelector('[data-filter-status]');
+    if (filterHost) filterHost.innerHTML = filterStatusHtml();
 
     const side = app.querySelector('[data-side-list]');
     if (side) {
@@ -2176,6 +2489,24 @@
       return;
     }
 
+    // #202 场景配方：适用角色 chip
+    const recipeRoleBtn = event.target.closest('[data-recipe-role]');
+    if (recipeRoleBtn) {
+      state.recipeRole = recipeRoleBtn.getAttribute('data-recipe-role') || '全部';
+      renderWithFocusRestore();
+      return;
+    }
+
+    // #202 场景配方：清除筛选（分类 / 角色 / 关键词）
+    const recipeClear = event.target.closest('[data-recipe-filter-clear]');
+    if (recipeClear) {
+      state.recipeRole = '全部';
+      state.recipeSearch = '';
+      Object.keys(state).filter((k) => k.indexOf('category_') === 0).forEach((k) => { state[k] = '全部'; });
+      renderWithFocusRestore();
+      return;
+    }
+
     // #200 平替雷达：收藏这组平替，复用工作台收藏机制（按 key 幂等）。
     const addAlt = event.target.closest('[data-add-alt]');
     if (addAlt) {
@@ -2239,6 +2570,17 @@
       state['category_' + state.activeTab] = '全部';
       state.shown = PAGE_SIZE;
       refreshResults();
+      return;
+    }
+
+    // #205: 常驻筛选态的「清除筛选」——整页重渲染以移除 banner。
+    const globalClear = event.target.closest('[data-global-filter-clear]');
+    if (globalClear) {
+      cancelScheduledSearchRender();
+      state.search = '';
+      state['category_' + state.activeTab] = '全部';
+      state.shown = PAGE_SIZE;
+      renderWithFocusRestore();
       return;
     }
 
@@ -2378,7 +2720,8 @@
         return;
       }
       const stamp = new Date().toLocaleString('zh-CN', { hour12: false });
-      const nameText = '决策：' + (cfg.task.trim() || '未命名场景') + ' · ' + stamp;
+      const custom = (state.decisionPlanName || '').trim();
+      const nameText = '决策：' + (custom || cfg.task.trim() || '未命名场景') + ' · ' + stamp;
       state.workspace.favorites.push({
         key: '决策记录:' + nameText,
         kind: '决策记录',
@@ -2459,6 +2802,28 @@
       saveWorkspace();
       render();
       return;
+    }
+
+    // #203 每日发现 / 学习路径：收藏进工作台（按 key 幂等）。
+    const addDiscover = event.target.closest('[data-add-discover]');
+    if (addDiscover) {
+      const name = addDiscover.getAttribute('data-add-discover') || '';
+      const item = allItemsForDiscovery().find((it) => String(it.id || it.name) === name);
+      const key = '每日发现:每日发现:' + name;
+      if (state.workspace.favorites.some((f) => f.key === key)) { window.alert('已在工作台中。'); return; }
+      state.workspace.favorites.push({ key, kind: '每日发现', section: '每日发现', name,
+        url: item && item.url ? item.url : '', tags: (item && item.tags || []).slice(0, 6) });
+      saveWorkspace(); render(); return;
+    }
+    const addPath = event.target.closest('[data-add-path]');
+    if (addPath) {
+      const pid = addPath.getAttribute('data-add-path') || '';
+      const path = normalizedLearningPaths().find((p) => p.id === pid);
+      if (!path) return;
+      const key = '学习路径:学习路径:' + path.title;
+      if (state.workspace.favorites.some((f) => f.key === key)) { window.alert('已在工作台中。'); return; }
+      state.workspace.favorites.push({ key, kind: '学习路径', section: '学习路径', name: path.title, url: '', tags: path.roles });
+      saveWorkspace(); render(); return;
     }
 
     const addTag = event.target.closest('[data-add-tag]');
@@ -2604,6 +2969,8 @@
   app.addEventListener('input', (event) => {
     const input = event.target;
     if (!input.matches || input.isComposing) return;
+    // #204: 方案命名只写入 state，不重渲染（避免输入时焦点丢失）。
+    if (input.matches('[data-decision-plan-name]')) { state.decisionPlanName = input.value || ''; return; }
     if (input.matches('[data-recipe-search]')) state.recipeSearch = input.value || '';
     else if (input.matches('[data-workspace-search]')) state.workspaceSearch = input.value || '';
     else if (input.matches('[data-alt-keyword]')) state.altKeyword = input.value || '';
@@ -2625,6 +2992,29 @@
         }
       }
     }, 180);
+  });
+
+  // #202 场景配方：验收清单勾选记录执行进度（写入 localStorage 后局部刷新）。
+  app.addEventListener('change', (event) => {
+    const step = event.target;
+    if (!step.matches || !step.matches('[data-recipe-step]')) return;
+    const rid = step.getAttribute('data-recipe-step') || '';
+    const idx = String(step.getAttribute('data-step-index') || '0');
+    if (!state.recipeProgress[rid]) state.recipeProgress[rid] = {};
+    state.recipeProgress[rid][idx] = Boolean(step.checked);
+    saveRecipeProgress();
+    renderWithFocusRestore();
+  });
+
+  // #204: 回放对比勾选（选中 ≥2 份方案）
+  app.addEventListener('change', (event) => {
+    const pick = event.target;
+    if (!pick.matches || !pick.matches('[data-replay-pick]')) return;
+    const key = pick.getAttribute('data-replay-pick') || '';
+    const set = new Set(state.decisionReplayPicks || []);
+    if (pick.checked) set.add(key); else set.delete(key);
+    state.decisionReplayPicks = [...set];
+    renderWithFocusRestore();
   });
 
   app.addEventListener('change', (event) => {

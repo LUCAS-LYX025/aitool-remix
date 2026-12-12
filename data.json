@@ -38010,5 +38010,154 @@
       ],
       "reason": "语音相关开源替代：Whisper 免费开源做语音转写，vLLM 开源可自托管推理。"
     }
+  ],
+  "learningPaths": [
+    {
+      "id": "path-AI 应用开发入门",
+      "title": "AI 应用开发入门",
+      "desc": "从零搭建一个可本地运行的 AI 应用：先了解大模型能力，再学编排框架，最后本地部署。",
+      "roles": [
+        "开发者",
+        "产品经理"
+      ],
+      "steps": [
+        {
+          "id": "8",
+          "kind": "tool",
+          "name": "DeepSeek",
+          "url": "https://www.deepseek.com",
+          "label": "先跑通大模型：用 DeepSeek 熟悉提示词与模型能力边界"
+        },
+        {
+          "id": "tr3",
+          "kind": "learning",
+          "name": "InfoQ",
+          "url": "https://www.infoq.cn",
+          "label": "补背景知识：InfoQ 的 AI 工程实践文章"
+        },
+        {
+          "id": "44",
+          "kind": "tool",
+          "name": "LangChain",
+          "url": "https://www.langchain.com",
+          "label": "学编排：用 LangChain 把模型、工具、数据串成链路"
+        },
+        {
+          "id": "41",
+          "kind": "tool",
+          "name": "Ollama",
+          "url": "https://ollama.com",
+          "label": "本地部署：用 Ollama 在自己机器上跑开源模型"
+        }
+      ]
+    },
+    {
+      "id": "path-测试工程师进阶",
+      "title": "测试工程师进阶",
+      "desc": "系统化提升自动化测试能力：从课程体系入手，对照官方文档，再用一套配方落地。",
+      "roles": [
+        "测试工程师"
+      ],
+      "steps": [
+        {
+          "id": "tr10",
+          "kind": "learning",
+          "name": "Test Automation University",
+          "url": "https://testautomationu.applitools.com/",
+          "label": "系统课程：Test Automation University 按主题学习"
+        },
+        {
+          "id": "tr13",
+          "kind": "learning",
+          "name": "Selenium 官方文档",
+          "url": "https://www.selenium.dev/documentation/",
+          "label": "对照官方文档：Selenium Documentation 校验用法"
+        },
+        {
+          "id": "recipe-api-automation",
+          "kind": "recipe",
+          "name": "接口自动化测试",
+          "url": "",
+          "label": "动手落地：按「接口自动化测试」配方串起工具链"
+        },
+        {
+          "id": "tr14",
+          "kind": "learning",
+          "name": "TesterHome（测试之家）",
+          "url": "https://testerhome.com",
+          "label": "进阶社区：TesterHome 看实战经验"
+        }
+      ]
+    },
+    {
+      "id": "path-AI 绘画创作",
+      "title": "AI 绘画创作",
+      "desc": "从工具到社区：掌握生成式绘画的主流工具与提示词思路。",
+      "roles": [
+        "内容运营",
+        "自媒体作者"
+      ],
+      "steps": [
+        {
+          "id": "10",
+          "kind": "tool",
+          "name": "Stable Diffusion",
+          "url": "https://stability.ai/stable-diffusion",
+          "label": "开源入门：Stable Diffusion 了解生成原理与本地部署"
+        },
+        {
+          "id": "9",
+          "kind": "tool",
+          "name": "Midjourney",
+          "url": "https://www.midjourney.com",
+          "label": "进阶工具：Midjourney 打磨提示词与风格"
+        },
+        {
+          "id": "tr6",
+          "kind": "learning",
+          "name": "掘金",
+          "url": "https://juejin.cn",
+          "label": "看案例：掘金上的 AI 绘画实战分享"
+        },
+        {
+          "id": "recipe-ai-content",
+          "kind": "recipe",
+          "name": "AI 辅助内容创作",
+          "url": "",
+          "label": "落地配方：按「AI 辅助内容创作」串起内容生产链"
+        }
+      ]
+    },
+    {
+      "id": "path-语音应用开发",
+      "title": "语音应用开发",
+      "desc": "从语音转写到本地推理，搭一条语音处理链路。",
+      "roles": [
+        "开发者"
+      ],
+      "steps": [
+        {
+          "id": "29",
+          "kind": "tool",
+          "name": "Whisper",
+          "url": "https://openai.com/research/whisper",
+          "label": "语音转写：Whisper 跑通音频转文字"
+        },
+        {
+          "id": "41",
+          "kind": "tool",
+          "name": "Ollama",
+          "url": "https://ollama.com",
+          "label": "本地推理：Ollama 部署本地模型"
+        },
+        {
+          "id": "tr21",
+          "kind": "learning",
+          "name": "AI大学堂",
+          "url": "https://aidaxue.com",
+          "label": "补给：AI大学堂的中文课程"
+        }
+      ]
+    }
   ]
 }

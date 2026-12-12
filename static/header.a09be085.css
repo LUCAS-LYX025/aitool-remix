@@ -392,6 +392,14 @@
             text-overflow: ellipsis;
         }
 
+        /* #206 价格/许可徽标（仅供参考） */
+        .card-badges,.mini-badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+        .pl-badge{display:inline-block;padding:1px 7px;border-radius:8px;font-size:.72rem;font-weight:600;border:1px solid transparent}
+        .pl-free{background:#e8f6ec;color:#1e7a3c;border-color:#bfe3ca}
+        .pl-paid{background:#fff2e3;color:#a35b00;border-color:#f4d6a8}
+        .pl-open{background:#e9f4ff;color:#175f96;border-color:#bcdcf5}
+        .pl-closed,.pl-na{background:#f2f3f5;color:#6b7280;border-color:#dfe2e6}
+
         .card-category {
             font-size: 0.72rem;
             font-weight: 700;

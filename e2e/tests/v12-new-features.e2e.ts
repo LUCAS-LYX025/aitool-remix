@@ -20,7 +20,7 @@ test.describe('v1.2.0 新特性', () => {
     await expect(screen.getByText('测试工具 + 学习资源', { exact: false })).toBeVisible();
   });
 
-  test('方案中心四个视图可互相切换', async ({ app, screen }) => {
+  test('方案中心多个视图可互相切换', async ({ app, screen }) => {
     await app.open();
     await screen.getByRole('tab', '方案中心').tap();
 

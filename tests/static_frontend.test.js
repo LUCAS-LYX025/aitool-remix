@@ -1170,3 +1170,216 @@ test('#201: hero 在无快照时显示兜底文案，有 checkedAt 时显示核�
     'hero shows either fallback or a real snapshot date');
   dom.window.close();
 });
+
+// #202 场景配方：角色筛选 + 验收清单进度持久化
+function openRecipeView() {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  // 确保落在场景配方视图（默认即场景配方，但显式点击以稳定测试）
+  const recipeView = document.querySelector('[data-workbench-view="场景配方"]');
+  if (recipeView) recipeView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  return dom;
+}
+
+test('#202: 场景配方渲染适用角色筛选 chips 与可勾选验收清单', () => {
+  const dom = openRecipeView();
+  const { document } = dom.window;
+  assert.ok(document.querySelector('[data-recipe-role]'), 'role chips should render');
+  const roleChips = [...document.querySelectorAll('[data-recipe-role]')];
+  assert.ok(roleChips.some((c) => c.getAttribute('data-recipe-role') === '测试工程师'));
+  assert.ok(document.querySelector('[data-recipe-step]'), 'checklist checkbox should render');
+  assert.ok(document.querySelector('.recipe-progress'), 'progress bar should render');
+  dom.window.close();
+});
+
+test('#202: 点角色 chip 过滤配方并显示筛选态', () => {
+  const dom = openRecipeView();
+  const { document, window } = dom.window;
+  const chip = [...document.querySelectorAll('[data-recipe-role]')].find((c) => c.getAttribute('data-recipe-role') === '产品经理');
+  assert.ok(chip);
+  chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const banner = document.querySelector('.filter-banner');
+  assert.ok(banner, 'filter banner should appear');
+  assert.ok(banner.textContent.includes('角色：产品经理'));
+  const cards = [...document.querySelectorAll('.recipe-card')];
+  assert.ok(cards.length > 0);
+  assert.ok(cards.every((c) => c.textContent.includes('产品经理')), 'only matching role recipes remain');
+  dom.window.close();
+});
+
+test('#202: 勾选验收清单写入 localStorage 并更新进度', () => {
+  const dom = openRecipeView();
+  const { document, window } = dom.window;
+  const step = document.querySelector('[data-recipe-step]');
+  assert.ok(step);
+  assert.strictEqual(step.checked, false);
+  step.checked = true;
+  step.dispatchEvent(new window.Event('change', { bubbles: true }));
+  const raw = window.localStorage.getItem('aitool-remix-recipe-progress-v1');
+  assert.ok(raw, 'progress should persist to localStorage');
+  const parsed = JSON.parse(raw);
+  const rid = step.getAttribute('data-recipe-step');
+  assert.strictEqual(parsed[rid][step.getAttribute('data-step-index')], true);
+  dom.window.close();
+});
+
+test('#202: 清除筛选恢复全部配方', () => {
+  const dom = openRecipeView();
+  const { document, window } = dom.window;
+  const chip = [...document.querySelectorAll('[data-recipe-role]')].find((c) => c.getAttribute('data-recipe-role') === '数据分析师');
+  chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('.filter-banner'));
+  const clear = document.querySelector('[data-recipe-filter-clear]');
+  assert.ok(clear);
+  clear.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.strictEqual(document.querySelector('.filter-banner'), null, 'banner gone after clear');
+  dom.window.close();
+});
+
+// #203 每日发现 + 学习路径：方案中心第 5/6 个视图
+function openWorkbenchView(label) {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const view = document.querySelector(`[data-workbench-view="${label}"]`);
+  assert.ok(view, `${label} view button should exist`);
+  view.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  return dom;
+}
+
+test('#203: 方案中心注册每日发现与学习路径两个视图', () => {
+  const dom = boot();
+  const { document } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  tab.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-workbench-view="每日发现"]'));
+  assert.ok(document.querySelector('[data-workbench-view="学习路径"]'));
+  dom.window.close();
+});
+
+test('#203: 每日发现渲染 3 张确定性卡片与收藏按钮', () => {
+  const dom = openWorkbenchView('每日发现');
+  const { document } = dom.window;
+  assert.ok(document.querySelector('.discover-card'), 'discover card renders');
+  assert.ok(document.querySelector('[data-add-discover]'), 'favorite button renders');
+  const heading = [...document.querySelectorAll('h2')].find((h) => h.textContent.includes('每日发现'));
+  assert.ok(heading, 'heading renders');
+  // 确定性：同一天重开得到相同卡片名
+  const names1 = [...document.querySelectorAll('.discover-card h3')].map((h) => h.textContent);
+  dom.window.close();
+  const dom2 = openWorkbenchView('每日发现');
+  const names2 = [...dom2.window.document.querySelectorAll('.discover-card h3')].map((h) => h.textContent);
+  assert.deepStrictEqual(names1, names2, 'same-day picks should be stable');
+  dom2.window.close();
+});
+
+test('#203: 学习路径渲染路线、步骤节点与收藏按钮', () => {
+  const dom = openWorkbenchView('学习路径');
+  const { document } = dom.window;
+  assert.ok(document.querySelector('.path-card'), 'path card renders');
+  assert.ok(document.querySelector('.path-steps li'), 'path step renders');
+  assert.ok(document.querySelector('[data-add-path]'), 'path favorite button renders');
+  const stepLinks = [...document.querySelectorAll('.path-steps a')];
+  assert.ok(stepLinks.length > 0, 'at least one node links to a real item');
+  assert.ok(stepLinks.every((a) => /^https?:/.test(a.getAttribute('href'))), 'step links are safe http(s)');
+  dom.window.close();
+});
+
+// #204 决策方案命名与对比回放
+test('#204: 命名方案保存后可并列回放对比', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  window.alert = () => {};
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const wbView = document.querySelector('[data-workbench-view="选型决策器"]');
+  wbView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  // 命名输入框存在
+  const nameInput = document.querySelector('[data-decision-plan-name]');
+  assert.ok(nameInput, 'plan name input should render');
+
+  // 保存第一份（命名 A）
+  document.querySelector('[data-decision-task]').value = '接口自动化测试';
+  nameInput.value = '优先开源';
+  nameInput.dispatchEvent(new window.Event('input', { bubbles: true }));
+  document.querySelector('[data-save-decision]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  // 保存第二份（命名 B，改权重）
+  const nameInput2 = document.querySelector('[data-decision-plan-name]');
+  nameInput2.value = '优先免费';
+  nameInput2.dispatchEvent(new window.Event('input', { bubbles: true }));
+  document.querySelector('[data-save-decision]').dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  // 出现回放表，含两份方案名
+  const replay = document.querySelector('.replay-table');
+  assert.ok(replay, 'replay comparison table renders with 2 saved plans');
+  assert.ok(replay.textContent.includes('优先开源'), 'first plan name in replay');
+  assert.ok(replay.textContent.includes('优先免费'), 'second plan name in replay');
+  assert.ok(replay.textContent.includes('首选方案'), 'replay has top-pick row');
+  dom.window.close();
+});
+
+test('#204: 少于两份方案时不显示回放表', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  window.alert = () => {};
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const wbView = document.querySelector('[data-workbench-view="选型决策器"]');
+  wbView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.strictEqual(document.querySelector('.replay-table'), null, 'no replay table before 2 plans saved');
+  dom.window.close();
+});
+
+// #205 全局筛选态提示与引导式空状态
+test('#205: 输入搜索词后显示常驻筛选态，清除后消失', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'ChatGPT';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  const banner = document.querySelector('.filter-banner[data-global-filter-clear], .filter-banner:has([data-global-filter-clear])');
+  const globalBanner = [...document.querySelectorAll('.filter-banner')].find((b) => b.querySelector('[data-global-filter-clear]'));
+  assert.ok(globalBanner, 'global filter banner should appear');
+  assert.ok(globalBanner.textContent.includes('关键词：ChatGPT'));
+  const clear = globalBanner.querySelector('[data-global-filter-clear]');
+  clear.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const after = [...document.querySelectorAll('.filter-banner')].find((b) => b.querySelector('[data-global-filter-clear]'));
+  assert.strictEqual(after, undefined, 'banner gone after clear');
+  dom.window.close();
+});
+
+test('#205: 空结果时给出引导式提示', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-search-input]');
+  input.value = 'zzzzz不存在的关键词xyzzy';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  const empty = document.querySelector('.empty');
+  assert.ok(empty, 'empty state renders');
+  assert.ok(empty.textContent.includes('换个同义词') || empty.textContent.includes('更短'), 'empty state gives actionable hint');
+  const clear = empty.querySelector('[data-clear-empty]');
+  assert.ok(clear, 'empty state offers one-click reset');
+  dom.window.close();
+});
+
+// #206 价格/许可徽标
+test('#206: 工具卡片渲染价格/许可只读徽标', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  // 技术资源库走标准 renderCard 网格（首页首屏是 curated 板块，结构不同）
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '技术资源库');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const badges = [...document.querySelectorAll('.card-badges .pl-badge, .mini-badges .pl-badge')];
+  assert.ok(badges.length > 0, 'price/license badges render on cards');
+  assert.ok(badges.some((b) => /免费|付费/.test(b.textContent)), 'a price badge is shown');
+  assert.ok(badges.every((b) => b.getAttribute('title') && b.getAttribute('title').includes('仅供参考')),
+    'badges are marked as reference-only');
+  dom.window.close();
+});
