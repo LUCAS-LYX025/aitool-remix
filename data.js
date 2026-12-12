@@ -28271,6 +28271,316 @@ window.APP_DATA = {
         "FrameSprite",
         "framesprite.com"
       ]
+    },
+    {
+      "id": "1343",
+      "name": "PixVerse",
+      "url": "https://pixverse.ai/",
+      "description": "AI 视频生成平台，输入文字或图片即可生成运镜流畅的短视频，支持首尾帧控制、特效模板与多模型切换",
+      "category": "AI视频",
+      "tags": [
+        "视频生成",
+        "图生视频",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "文生视频",
+          "图生视频",
+          "特效短片"
+        ]
+      },
+      "aliases": [
+        "PixVerse AI",
+        "pixverse"
+      ]
+    },
+    {
+      "id": "1344",
+      "name": "Fliki",
+      "url": "https://fliki.ai/",
+      "description": "文字转视频工具，把博客、脚本或文案一键转成带真人级配音和素材的视频，适合自媒体与营销短视频批量生产",
+      "category": "AI视频",
+      "tags": [
+        "文生视频",
+        "AI配音",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "文案转视频",
+          "配音",
+          "营销短视频"
+        ]
+      },
+      "aliases": [
+        "Fliki AI",
+        "fliki.ai"
+      ]
+    },
+    {
+      "id": "1345",
+      "name": "Jotform AI Agents",
+      "url": "https://www.jotform.com/ai/agents/",
+      "description": "Jotform 推出的 AI 客服机器人搭建平台，用表单和知识库训练机器人，可部署到网站、WhatsApp 等多渠道处理咨询与线索收集",
+      "category": "AI智能体",
+      "tags": [
+        "客服机器人",
+        "表单",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "智能客服",
+          "线索收集",
+          "多渠道应答"
+        ]
+      },
+      "aliases": [
+        "Jotform",
+        "jotform.com"
+      ]
+    },
+    {
+      "id": "1346",
+      "name": "Wayground",
+      "url": "https://wayground.com/",
+      "description": "原 Quizizz，面向 K12 的 AI 教学与测评平台，可自动生成测验、互动练习和课件，并按学生表现给出反馈",
+      "category": "AI办公",
+      "tags": [
+        "教育",
+        "测评",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "课堂互动",
+          "自动出题",
+          "学习测评"
+        ]
+      },
+      "aliases": [
+        "Quizizz",
+        "Wayground (formerly Quizizz)",
+        "wayground.com"
+      ]
+    },
+    {
+      "id": "1347",
+      "name": "Saner.AI",
+      "url": "https://saner.ai/",
+      "description": "AI 知识管理工具，自动抓取笔记、网页与文档并建立关联，支持自然语言检索和生成洞察，主打低整理成本的个人信息库",
+      "category": "AI办公",
+      "tags": [
+        "知识管理",
+        "笔记",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "笔记整理",
+          "知识检索",
+          "信息洞察"
+        ]
+      },
+      "aliases": [
+        "Saner",
+        "saner.ai"
+      ]
+    },
+    {
+      "id": "1348",
+      "name": "LockedIn AI",
+      "url": "https://www.lockedinai.com/",
+      "description": "面试与会议实时辅助工具，听题后即时生成回答建议，也提供面试模拟练习与反馈",
+      "category": "AI办公",
+      "tags": [
+        "面试辅助",
+        "会议",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "面试练习",
+          "实时问答",
+          "会议辅助"
+        ]
+      },
+      "aliases": [
+        "LockedIn",
+        "lockedinai.com",
+        "LockedIn AI 面试助手"
+      ]
+    },
+    {
+      "id": "1349",
+      "name": "Ashby",
+      "url": "https://www.ashbyhq.com/",
+      "description": "一体化招聘平台，把 ATS、CRM、面试排期与数据分析放在一起，并用 AI 辅助筛选简历和撰写职位说明",
+      "category": "AI办公",
+      "tags": [
+        "招聘",
+        "ATS",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "招聘管理",
+          "简历筛选",
+          "面试排期"
+        ]
+      },
+      "aliases": [
+        "Ashby HQ",
+        "ashbyhq.com"
+      ]
+    },
+    {
+      "id": "1350",
+      "name": "Getflow",
+      "url": "https://www.getflow.com/",
+      "description": "免费 AI 工作区，可总结 PDF、文章和 YouTube 视频，与文档对话并转换文件格式，无需注册即可使用",
+      "category": "AI办公",
+      "tags": [
+        "文档总结",
+        "PDF",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "PDF 阅读",
+          "视频总结",
+          "文档对话"
+        ]
+      },
+      "aliases": [
+        "Getflow AI",
+        "getflow.com"
+      ]
+    },
+    {
+      "id": "1351",
+      "name": "SelectTranslate",
+      "url": "https://selecttranslate.com/",
+      "description": "浏览器翻译插件，划词即可用 20 多种大模型翻译网页、PDF、图片，并支持实时视频与会议字幕，主打无广告",
+      "category": "AI办公",
+      "tags": [
+        "翻译",
+        "浏览器插件",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "网页翻译",
+          "划词翻译",
+          "实时字幕"
+        ]
+      },
+      "aliases": [
+        "Select Translate",
+        "selecttranslate.com"
+      ]
+    },
+    {
+      "id": "1352",
+      "name": "Framebreaker",
+      "url": "https://framebreaker.co/",
+      "description": "面向 AI 影视创作的分镜工作台，把剧本拆成镜头并按导演思路组织生成流程，便于控制构图与叙事节奏",
+      "category": "AI视频",
+      "tags": [
+        "分镜",
+        "影视",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "分镜设计",
+          "剧本拆解",
+          "AI 影视"
+        ]
+      },
+      "aliases": [
+        "Framebreaker AI",
+        "framebreaker.co"
+      ]
+    },
+    {
+      "id": "1353",
+      "name": "MySummaries",
+      "url": "https://mysummaries.app/",
+      "description": "面向学习者的 AI 平台，把自有笔记、PDF 和录音转成闪卡、模拟试卷、音频讲义与 AI 导师，用于复习备考",
+      "category": "AI办公",
+      "tags": [
+        "学习",
+        "闪卡",
+        "新收录",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "笔记转闪卡",
+          "模拟考试",
+          "AI 导师"
+        ]
+      },
+      "aliases": [
+        "My Summaries",
+        "mysummaries.app"
+      ]
     }
   ],
   "aiResources": [
@@ -35068,6 +35378,7 @@ window.APP_DATA = {
     "artbreeder-com": "icons/artbreeder-com.png",
     "arthub-ai": "icons/arthub-ai.png",
     "artificialanalysis-ai": "icons/artificialanalysis-ai.png",
+    "ashbyhq-com": "icons/ashbyhq-com.png",
     "askcodi-com": "icons/askcodi-com.ico",
     "astria-ai": "icons/astria-ai.ico",
     "astron-claw-cgref-cn": "icons/astron-claw-cgref-cn.png",
@@ -35350,6 +35661,7 @@ window.APP_DATA = {
     "fireflies-ai": "icons/fireflies-ai.png",
     "firefly-adobe-com": "icons/firefly-adobe-com.png",
     "flair-ai": "icons/flair-ai.png",
+    "fliki-ai": "icons/fliki-ai.png",
     "floatboat-ai": "icons/floatboat-ai.png",
     "florafauna-ai": "icons/florafauna-ai.ico",
     "flova-tv": "icons/flova-tv.png",
@@ -35361,6 +35673,7 @@ window.APP_DATA = {
     "formularizer-com": "icons/formularizer-com.png",
     "formx-ai": "icons/formx-ai.png",
     "fotor-com": "icons/fotor-com.png",
+    "framebreaker-co": "icons/framebreaker-co.png",
     "framer-com": "icons/framer-com.png",
     "frase-io": "icons/frase-io.png",
     "freepik-com": "icons/freepik-com.png",
@@ -35380,6 +35693,7 @@ window.APP_DATA = {
     "genmo-ai": "icons/genmo-ai.png",
     "genspark-ai": "icons/genspark-ai.png",
     "getdraft-ai": "icons/getdraft-ai.png",
+    "getflow-com": "icons/getflow-com.png",
     "getimg-ai": "icons/getimg-ai.png",
     "getliner-com": "icons/getliner-com.png",
     "getmerlin-in": "icons/getmerlin-in.png",
@@ -35500,6 +35814,7 @@ window.APP_DATA = {
     "jimeng-ai": "icons/jimeng-ai.svg",
     "jmeter-apache-org": "icons/jmeter-apache-org.png",
     "jmeter": "icons/jmeter.png",
+    "jotform-com": "icons/jotform-com.png",
     "joyai-com": "icons/joyai-com.png",
     "joycode-jd-com": "icons/joycode-jd-com.png",
     "joypix-com": "icons/joypix-com.svg",
@@ -35588,6 +35903,7 @@ window.APP_DATA = {
     "lmstudio-ai": "icons/lmstudio-ai.png",
     "lobe-ai": "icons/lobe-ai.png",
     "lobsterai-youdao-com": "icons/lobsterai-youdao-com.png",
+    "lockedinai-com": "icons/lockedinai-com.svg",
     "locofy-ai": "icons/locofy-ai.png",
     "locust-io": "icons/locust-io.png",
     "locust": "icons/locust.png",
@@ -35704,6 +36020,7 @@ window.APP_DATA = {
     "mxnet-apache-org": "icons/mxnet-apache-org.png",
     "myaifast-com": "icons/myaifast-com.png",
     "mypitaya-com": "icons/mypitaya-com.png",
+    "mysummaries-app": "icons/mysummaries-app.png",
     "n-cn": "icons/n-cn.ico",
     "n8n-io": "icons/n8n-io.png",
     "nadoupro-iqiyi-com": "icons/nadoupro-iqiyi-com.png",
@@ -35809,6 +36126,7 @@ window.APP_DATA = {
     "pixmax-cn": "icons/pixmax-cn.png",
     "pixso-cn": "icons/pixso-cn.png",
     "pixtv-cgref-cn": "icons/pixtv-cgref-cn.png",
+    "pixverse-ai": "icons/pixverse-ai.png",
     "plandex-ai": "icons/plandex-ai.png",
     "plask-ai": "icons/plask-ai.png",
     "plasmo-ai": "icons/plasmo-ai.png",
@@ -35926,6 +36244,7 @@ window.APP_DATA = {
     "rytr-me": "icons/rytr-me.png",
     "safurai-com": "icons/safurai-com.png",
     "salesforce-com": "icons/salesforce-com.png",
+    "saner-ai": "icons/saner-ai.png",
     "sayloai-com": "icons/sayloai-com.png",
     "scale-com": "icons/scale-com.png",
     "sci-draw-com": "icons/sci-draw-com.png",
@@ -35938,6 +36257,7 @@ window.APP_DATA = {
     "seede-ai": "icons/seede-ai.png",
     "seelesai-go-link": "icons/seelesai-go-link.png",
     "seko-cgref-cn": "icons/seko-cgref-cn.png",
+    "selecttranslate-com": "icons/selecttranslate-com.png",
     "selenium-dev": "icons/selenium-dev.png",
     "selenium-ide-ai": "icons/selenium-ide-ai.png",
     "selenium": "icons/selenium.png",
@@ -36152,6 +36472,7 @@ window.APP_DATA = {
     "wavespeed-ai": "icons/wavespeed-ai.png",
     "wawawriter-cgref-cn": "icons/wawawriter-cgref-cn.png",
     "wawaxiezuo-com": "icons/wawaxiezuo-com.svg",
+    "wayground-com": "icons/wayground-com.png",
     "waytometa-cn": "icons/waytometa-cn.png",
     "weave-32zi-com": "icons/weave-32zi-com.png",
     "wegic-ai": "icons/wegic-ai.png",

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-labelledby="title desc">
+  <title id="title">LockedIn AI logo</title>
+  <desc id="desc">A minimal lock mark with a lightning spark, representing real-time AI interview assistance.</desc>
+  <rect width="256" height="256" rx="56" fill="#111827"/>
+  <path d="M92 112V92a36 36 0 0 1 72 0v20" fill="none" stroke="#60A5FA" stroke-width="18" stroke-linecap="round"/>
+  <rect x="72" y="112" width="112" height="88" rx="18" fill="#2563EB"/>
+  <circle cx="128" cy="150" r="12" fill="#E0F2FE"/>
+  <path d="M125 158l-6 24 16-14h-10l8-18" fill="#E0F2FE"/>
+</svg>
