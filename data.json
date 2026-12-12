@@ -37820,5 +37820,195 @@
   "techCategories": [
     "开发工具",
     "数据文档"
+  ],
+  "alternatives": [
+    {
+      "target": {
+        "id": "1",
+        "name": "ChatGPT",
+        "category": "AI聊天助手"
+      },
+      "category": "AI聊天助手",
+      "substitutes": [
+        {
+          "id": "8",
+          "name": "DeepSeek",
+          "category": "AI聊天助手"
+        },
+        {
+          "id": "41",
+          "name": "Ollama",
+          "category": "AI开发平台"
+        },
+        {
+          "id": "42",
+          "name": "LM Studio",
+          "category": "AI开发平台"
+        }
+      ],
+      "reason": "想要开源或本地部署的对话助手：DeepSeek 开源可自部署，Ollama / LM Studio 可在本地跑模型。"
+    },
+    {
+      "target": {
+        "id": "2",
+        "name": "Claude",
+        "category": "AI聊天助手"
+      },
+      "category": "AI聊天助手",
+      "substitutes": [
+        {
+          "id": "8",
+          "name": "DeepSeek",
+          "category": "AI聊天助手"
+        },
+        {
+          "id": "44",
+          "name": "LangChain",
+          "category": "AI智能体"
+        },
+        {
+          "id": "25",
+          "name": "CodeLlama",
+          "category": "AI编程"
+        }
+      ],
+      "reason": "需要开源替代：DeepSeek 开源，LangChain 便于自建知识问答，CodeLlama 适合代码场景。"
+    },
+    {
+      "target": {
+        "id": "9",
+        "name": "Midjourney",
+        "category": "AI图像"
+      },
+      "category": "AI图像",
+      "substitutes": [
+        {
+          "id": "10",
+          "name": "Stable Diffusion",
+          "category": "AI图像"
+        },
+        {
+          "id": "220",
+          "name": "FLUX",
+          "category": "AI图像"
+        }
+      ],
+      "reason": "需要开源出图：Stable Diffusion 免费开源、生态成熟，FLUX 提供高质量开源生成。"
+    },
+    {
+      "target": {
+        "id": "24",
+        "name": "GitHub Copilot",
+        "category": "AI编程"
+      },
+      "category": "AI编程",
+      "substitutes": [
+        {
+          "id": "25",
+          "name": "CodeLlama",
+          "category": "AI编程"
+        },
+        {
+          "id": "211",
+          "name": "Cline",
+          "category": "AI编程"
+        },
+        {
+          "id": "70",
+          "name": "MonkeyCode",
+          "category": "AI编程"
+        }
+      ],
+      "reason": "开源代码助手：CodeLlama 可本地跑，Cline / MonkeyCode 提供免费开源的代码补全与代理。"
+    },
+    {
+      "target": {
+        "id": "26",
+        "name": "Cursor",
+        "category": "AI编程"
+      },
+      "category": "AI编程",
+      "substitutes": [
+        {
+          "id": "211",
+          "name": "Cline",
+          "category": "AI编程"
+        },
+        {
+          "id": "25",
+          "name": "CodeLlama",
+          "category": "AI编程"
+        },
+        {
+          "id": "70",
+          "name": "MonkeyCode",
+          "category": "AI编程"
+        }
+      ],
+      "reason": "开源/免费的 AI 编程替代：Cline、MonkeyCode、CodeLlama 均可本地或免费使用。"
+    },
+    {
+      "target": {
+        "id": "16",
+        "name": "Runway",
+        "category": "AI视频"
+      },
+      "category": "AI视频",
+      "substitutes": [
+        {
+          "id": "138",
+          "name": "献丑AI",
+          "category": "AI视频"
+        },
+        {
+          "id": "143",
+          "name": "雾象",
+          "category": "AI视频"
+        }
+      ],
+      "reason": "开源视频生成：献丑AI、雾象均为免费开源视频工具。"
+    },
+    {
+      "target": {
+        "id": "17",
+        "name": "Synthesia",
+        "category": "AI视频"
+      },
+      "category": "AI视频",
+      "substitutes": [
+        {
+          "id": "143",
+          "name": "雾象",
+          "category": "AI视频"
+        },
+        {
+          "id": "138",
+          "name": "献丑AI",
+          "category": "AI视频"
+        }
+      ],
+      "reason": "数字人/视频的开源替代：雾象、献丑AI 免费开源，可本地生成。"
+    },
+    {
+      "target": {
+        "id": "30",
+        "name": "ElevenLabs",
+        "category": "AI音频"
+      },
+      "category": "AI音频",
+      "substitutes": [
+        {
+          "id": "29",
+          "name": "Whisper",
+          "category": "AI办公"
+        },
+        {
+          "id": "43",
+          "name": "vLLM",
+          "category": "AI开发平台"
+        }
+      ],
+      "reason": "语音相关开源替代：Whisper 免费开源做语音转写，vLLM 开源可自托管推理。"
+    }
   ]
 }

@@ -473,3 +473,17 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - CI 新增 `build_static_icons.py --check` 门禁；`test_new_features.py` 新增品牌 SVG 指纹一致性测试。
 
 **取舍**：品牌 SVG 多出 3 个指纹副本（各 ~2KB，忽略不计），换来改名后线上不再被陈旧 CDN 内容拖住；汉堡校验多一层边界判断，但保住了收起态跟随 radio group left 变化的能力（220→80→0）。
+
+## 48. 平替雷达：显式整理「商业工具 ↔ 开源替代」关系（#200）
+
+**问题**：导航站有 1481 条结构化条目和横向对比，但用户真实的高频问题之一是「这个付费工具有没有开源 / 免费替代」。这个问题在库里搜不到——`compare.openSource` 只说明每个工具自己是否开源，没有任何字段表达「A 可以替 B」。让用户在 1270 条 AI 工具里自己挨个翻对比列，等于没做。
+
+**方案**：
+- `data.json` 新增 `alternatives` 关系表：每条把 `target`（商业工具，引用真实条目 id）映射到若干 `substitutes`（开源 / 免费替代，同样引用真实条目 id）与一句 `reason`。作为「方案中心」栏目的第 4 个视图，双端同源渲染（Python `render_alternatives_tab` / JS `renderAlternativesPanel`）。
+- 过滤逻辑放 `core/pure.py` 纯函数（`normalized_alternatives` / `filter_alternatives` / `alternative_categories` / `reverse_alternatives`），沿用第 20 条「跨端一致性」做法——app.py 直接 re-export，静态端在 app.js 写同构实现，用测试锁住两端口径。关键词同时匹配商业工具名与替代品名，所以搜替代品能反查它可替谁。
+- `scripts/validate_data.py` 新增契约：target 与每个 substitute 的 id 必须真实存在、target 不重复、reason 非空；静态构建 `build_payload` 透传 `alternatives`，并要求 `data.js` 与之一致。写错 id 变死链的情况在 CI 就被拦下。
+
+**取舍**：
+- 采用 curated 关系表而非「按 openSource/price 字段自动算相似」——后者会产出大量「看着像其实不能替」的噪音，导航站的价值在于可信。代价是关系表要人工维护，但它只有个位数条目，且校验脚本兜底。
+- 卡片只陈述可核对的客观差异（开源 / 免费 / 可自部署），不写「效果等同」这类无法验证的能力断言——延续第 3 条 compare「仅供参考」的克制，避免把 curated 判断伪装成权威事实。
+- 静态端分类 chip 用独立的 `.alt-cats` 而非 `.category-row`：后者在 ≥992px 被 `display:none`（桌面端走侧栏分类），直接复用会让桌面用户看不到平替分类过滤。E2E 无障碍树测试抓到了这个「DOM 有但不可见」的陷阱。

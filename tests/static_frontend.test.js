@@ -1033,3 +1033,80 @@ test('#196: 快捷入口名实相符，Prompt / OpenClaw 收在 AI资源库', ()
   assert.ok(clawBtn.textContent.includes('(23)'), 'OpenClaw 计数等于 23 条');
   dom.window.close();
 });
+
+// #200 平替雷达：方案中心第 4 个视图
+function openAlternativesView() {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  assert.ok(tab, '方案中心 tab should exist');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const view = document.querySelector('[data-workbench-view="平替雷达"]');
+  assert.ok(view, '平替雷达 view button should exist');
+  view.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  return dom;
+}
+
+test('#200: 平替雷达视图渲染卡片、分类与收藏按钮', () => {
+  const dom = openAlternativesView();
+  const { document } = dom.window;
+  assert.ok(document.querySelector('[data-alt-keyword]'), 'keyword input should render');
+  assert.ok(document.querySelector('.alt-card'), 'at least one alternative card should render');
+  assert.ok(document.querySelector('[data-alt-category]'), 'category chips should render');
+  assert.ok(document.querySelector('[data-add-alt]'), 'favorite button should render');
+  const altChip = document.querySelector('.alt-chip');
+  assert.ok(altChip && altChip.textContent.trim(), 'substitute chips should have names');
+  dom.window.close();
+});
+
+test('#200: 平替雷达目标与替代品都是可跳转链接', () => {
+  const dom = openAlternativesView();
+  const { document } = dom.window;
+  const target = document.querySelector('.alt-target');
+  assert.ok(target, 'target should render');
+  assert.strictEqual(target.tagName, 'A', 'target with a known URL should be a link');
+  assert.strictEqual(target.getAttribute('target'), '_blank', 'external link opens new tab');
+  const chips = [...document.querySelectorAll('.alt-chip')];
+  assert.ok(chips.length > 0);
+  assert.ok(chips.every((c) => !c.getAttribute('href') || /^https?:/.test(c.getAttribute('href'))),
+    'substitute links must be safe http(s)');
+  dom.window.close();
+});
+
+test('#200: 平替雷达关键词过滤命中目标或替代品', async () => {
+  const dom = openAlternativesView();
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-alt-keyword]');
+  input.value = 'ChatGPT';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  const cards = [...document.querySelectorAll('.alt-card')];
+  assert.strictEqual(cards.length, 1, 'only the ChatGPT group should remain');
+  assert.ok(cards[0].textContent.includes('ChatGPT'));
+  dom.window.close();
+});
+
+test('#200: 平替雷达关键词可命中替代品名（DeepSeek）', async () => {
+  const dom = openAlternativesView();
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-alt-keyword]');
+  input.value = 'DeepSeek';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  const cards = [...document.querySelectorAll('.alt-card')];
+  assert.ok(cards.length >= 1, 'substitute keyword should match its group');
+  assert.ok(cards.some((c) => c.textContent.includes('ChatGPT')));
+  dom.window.close();
+});
+
+test('#200: 平替雷达场景分类过滤', () => {
+  const dom = openAlternativesView();
+  const { document, window } = dom.window;
+  const chip = [...document.querySelectorAll('[data-alt-category]')].find((b) => b.getAttribute('data-alt-category') === 'AI图像');
+  assert.ok(chip, 'AI图像 category chip should exist');
+  chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const cards = [...document.querySelectorAll('.alt-card')];
+  assert.strictEqual(cards.length, 1, 'only the AI图像 group should remain');
+  assert.ok(cards[0].textContent.includes('Midjourney'));
+  dom.window.close();
+});

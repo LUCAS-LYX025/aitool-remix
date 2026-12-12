@@ -31,6 +31,7 @@ CATEGORY_MAP = {
 }
 COMPARE_FIELDS = ("price", "openSource", "api", "chinese", "scenarios")
 RECIPE_REQUIRED = ("id", "scene", "category", "roles", "pain", "tools", "steps", "prompt", "checklist", "tags")
+ALT_REQUIRED = ("target", "substitutes", "reason")
 
 
 def _parse_event_time(raw: str) -> datetime | None:
@@ -176,6 +177,44 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
             if unknown_tools:
                 errors.append(f"{where}: tools not found in data: {unknown_tools}")
 
+    # #200: 平替雷达契约——target 与每个 substitute 都必须引用真实条目，
+    # 关系不重复，reason 非空。防止 curated 数据写错 id 变成死链/空卡片。
+    known_ids = {str(x.get("id")) for key in ITEM_KEYS for x in data.get(key, [])}
+    alternatives = data.get("alternatives", [])
+    if not isinstance(alternatives, list) or not alternatives:
+        errors.append("alternatives: missing or empty")
+    else:
+        seen_alt_targets: set[str] = set()
+        for i, alt in enumerate(alternatives):
+            where = f"alternatives[{i}]"
+            missing = [f for f in ALT_REQUIRED if f not in alt]
+            if missing:
+                errors.append(f"{where}: missing {missing}")
+                continue
+            target = alt.get("target")
+            if not isinstance(target, dict) or not str(target.get("name") or "").strip():
+                errors.append(f"{where}: target must have a name")
+                continue
+            tid = str(target.get("id") or "")
+            if not tid or tid not in known_ids:
+                errors.append(f"{where}: target id {tid!r} not found in items")
+            if tid in seen_alt_targets:
+                errors.append(f"{where}: duplicate target id {tid!r}")
+            seen_alt_targets.add(tid)
+            subs = alt.get("substitutes")
+            if not isinstance(subs, list) or not subs:
+                errors.append(f"{where}: substitutes must be a non-empty list")
+                continue
+            for s in subs:
+                if not isinstance(s, dict) or not str(s.get("name") or "").strip():
+                    errors.append(f"{where}: substitute must have a name")
+                    continue
+                sid = str(s.get("id") or "")
+                if not sid or sid not in known_ids:
+                    errors.append(f"{where}: substitute id {sid!r} not found in items")
+            if not str(alt.get("reason") or "").strip():
+                errors.append(f"{where}: reason must be non-empty")
+
     for i, ev in enumerate(data.get("aiUpcomingEvents", [])):
         raw = str(ev.get("target_at") or "")
         dt = _parse_event_time(raw)
@@ -198,6 +237,10 @@ def validate(data: dict, static: dict | None = None, now: datetime | None = None
         dst_recipes = [str(x.get("id")) for x in static.get("recipes", [])]
         if src_recipes != dst_recipes:
             errors.append(f"data.js out of sync for recipes: {len(src_recipes)} vs {len(dst_recipes)} ids")
+        src_alts = [str((x.get("target") or {}).get("id")) for x in data.get("alternatives", [])]
+        dst_alts = [str((x.get("target") or {}).get("id")) for x in static.get("alternatives", [])]
+        if src_alts != dst_alts:
+            errors.append(f"data.js out of sync for alternatives: {len(src_alts)} vs {len(dst_alts)} groups")
 
     return errors
 
