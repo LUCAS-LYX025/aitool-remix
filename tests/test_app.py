@@ -684,6 +684,10 @@ def test_comparison_markdown_renders_gfm_table(app_module):
     # 管道符转义、换行折叠成空格
     assert "否\\|待定" in md
     assert "问答 写作" in md
+    # 反斜杠先转义，避免 CodeQL incomplete-escaping 告警
+    assert "C:\\\\path" in app_module.comparison_markdown(
+        ["X"], [["路径", "C:\\path"]]
+    )
     assert "数据来源" in md and "仅供参考" in md
     assert md.endswith("\n")
 

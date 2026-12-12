@@ -1603,7 +1603,7 @@
   // 导出对比表：与 core/pure.py 的 comparison_markdown 同构，双端口径一致。
   function mdCell(value) {
     return String(value == null ? '' : value).trim()
-      .replace(/\|/g, '\\|').replace(/\r\n|\r|\n/g, ' ') || '待补充';
+      .replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r\n|\r|\n/g, ' ') || '待补充';
   }
 
   function comparisonMarkdown(headers, rows, title, note) {

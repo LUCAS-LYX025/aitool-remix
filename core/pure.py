@@ -452,7 +452,10 @@ def reverse_alternatives(groups: list[dict], tool_name: str) -> list[dict]:
 def _md_cell(value) -> str:
     """Escape a cell value for a GFM table cell."""
     text = str(value if value is not None else "").strip()
-    text = text.replace("|", "\\|").replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
+    # Escape backslashes first, otherwise escaping pipes would itself be
+    # ambiguous for values that already contain a backslash.
+    text = text.replace("\\", "\\\\").replace("|", "\\|")
+    text = text.replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
     return text or "待补充"
 
 
