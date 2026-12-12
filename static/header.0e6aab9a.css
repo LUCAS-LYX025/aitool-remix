@@ -2251,6 +2251,11 @@
         [data-testid="stSidebar"] [data-testid="stWidgetLabel"] {
             display: none !important;
         }
+        /* 上面的全局隐藏是为了侧栏紧凑；但高级设置折叠区里的四个滑块必须
+           看到中文标签才知道每个数字控制什么，否则只剩裸数字看不懂。恢复显示。 */
+        [data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stWidgetLabel"] {
+            display: block !important;
+        }
 
         @media (prefers-color-scheme: dark) {
             [data-testid="stSidebar"]::before {
@@ -2746,11 +2751,14 @@
             border-color: #343a41 !important;
         }
         html[data-theme="dark"] [data-testid="stExpander"] details {
-            background: rgba(255, 255, 255, 0.03) !important;
+            background: #1f2226 !important;
         }
         html[data-theme="dark"] [data-testid="stExpander"] summary,
         html[data-theme="dark"] [data-testid="stExpander"] p {
             color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stExpander"] summary > div {
+            background: transparent !important;
         }
         html[data-theme="dark"] [data-testid="stDataFrame"], 
         html[data-theme="dark"] [data-testid="stTable"] {
@@ -2836,6 +2844,97 @@
         html[data-theme="dark"] .ann-title { color: #8fc7e8 !important; }
         html[data-theme="dark"] .ann-line { color: #c3ccd4 !important; }
         html[data-theme="dark"] .ann-label { color: #7ab8e0 !important; }
+        /* 关于我们页深色补全：ann-shell 这套结构此前只有上面旧版 ann-card 的
+           文字色覆盖，白底渐变卡片 / 白色条目 / 浅蓝徽标 / 浅蓝页脚全部露白，
+           浅字压浅底既不协调也难读。统一按上面的深色体系接管背景与边框。 */
+        html[data-theme="dark"] .ann-shell {
+            background: linear-gradient(155deg, #22262b 0%, #1b1e22 55%, #20242a 100%) !important;
+            border-color: #343a41 !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="dark"] .ann-kicker {
+            background: #26292e !important; border-color: #3a4048 !important; color: #8fc7e8 !important;
+        }
+        html[data-theme="dark"] .ann-intro { color: #c3ccd4 !important; }
+        html[data-theme="dark"] .ann-list li {
+            background: #1c2024 !important; border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .ann-no {
+            background: #2d3160 !important; border-color: #5961f9 !important; color: #a9b0ff !important;
+        }
+        html[data-theme="dark"] .ann-footer {
+            background: #1c2024 !important; border-color: #343a41 !important; color: #9aa3ad !important;
+        }
+        /* 侧栏「内容导航」(关于我们) /「视图」(方案中心) 两组 radio 走 Streamlit
+           默认白底，深色下需接管未选中/选中/hover 的背景与边框；「栏目」组有自己
+           的样式，不受影响。 */
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"],
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"] {
+            background: #26292e !important;
+            border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"][data-selected="true"],
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"][data-selected="true"] {
+            background: #2d3160 !important;
+        }
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]:hover,
+        html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"]:hover {
+            background: #2b3038 !important;
+        }
+        /* 方案中心深色素养：搜索框 / Prompt 代码块 / 下载按钮 / 折叠面板全是
+           Streamlit 原生组件，浅色底 + 深字在深色下白板一片、文字看不清。 */
+        html[data-theme="dark"] [data-testid="stTextInputRootElement"] {
+            background: #26292e !important;
+            border-color: #3a4048 !important;
+        }
+        html[data-theme="dark"] [data-testid="stTextInput"] input::placeholder {
+            color: #79818b !important;
+        }
+        /* 下拉框/多选框的占位文字（如「选择要对比的来源（最多 3 个）」）默认
+           深棕 rgba(47,45,43,.7)，深色下拉底上几乎看不到，统一转浅灰。 */
+        html[data-theme="dark"] [data-testid="stSelectbox"] input::placeholder,
+        html[data-theme="dark"] [data-testid="stMultiSelect"] input::placeholder,
+        html[data-theme="dark"] [data-testid="stSelectbox"] [role="combobox"] [data-baseweb="input"] input::placeholder {
+            color: #9aa1ab !important;
+            opacity: 1 !important;
+        }
+        /* 我的工作台：st.info 空状态提示的内层 .stAlertContainer 仍是浅蓝底深蓝字，
+           外层 stAlert 覆盖不到它；上传区 section 是 Streamlit 原生米白底。 */
+        html[data-theme="dark"] [data-testid="stAlert"] .stAlertContainer {
+            background: #26292e !important;
+            color: #a9b0ba !important;
+            border-color: #3a4048 !important;
+        }
+        html[data-theme="dark"] [data-testid="stAlert"] .stAlertContainer * {
+            color: #a9b0ba !important;
+        }
+        html[data-theme="dark"] [data-testid="stFileUploader"] section {
+            background: #26292e !important;
+            border-color: #3a4048 !important;
+            color: #c9ced4 !important;
+        }
+        /* 上传区内「200MB per file · JSON」默认是深棕 rgba(47,45,43,.7)，深色底看不到 */
+        html[data-theme="dark"] [data-testid="stFileUploaderDropzoneInstructions"],
+        html[data-theme="dark"] [data-testid="stFileUploaderDropzoneInstructions"] * {
+            color: #9aa1ab !important;
+        }
+        html[data-theme="dark"] [data-testid="stCode"] pre {
+            background: #1b1e22 !important;
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stBaseButton-secondary"] {
+            background: #26292e !important;
+            border-color: #3a4048 !important;
+            color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] [data-testid="stBaseButton-secondary"]:hover {
+            background: #2d3160 !important;
+            border-color: #5961f9 !important;
+            color: #d7dbff !important;
+        }
+        html[data-theme="dark"] [data-testid="stExpander"] details [data-testid="stCode"] pre {
+            background: #1b1e22 !important;
+        }
         html[data-theme="dark"] .side-subtree .side-sub { color: #8b929a !important; }
         html[data-theme="dark"] .side-subtree .side-sub:hover { background: #26292e !important; color: #e6e8ea !important; }
         html[data-theme="dark"] .side-subtree .side-sub.active { color: #a9b0ff !important; background: #2d3160 !important; }
@@ -2882,6 +2981,12 @@
         html[data-theme="dark"] .skillhot-desc,
         html[data-theme="dark"] .skillhot-row { color: #a9b0ba !important; }
         html[data-theme="dark"] .skillhot-row a { color: #8fa8ff !important; }
+        /* 命令里的 <code>（git clone xxx）带 emotion 自带的 color-scheme:light，
+           深色下会退回浏览器默认白底深字，在深色卡片上很突兀。强制深底浅字。 */
+        html[data-theme="dark"] .skillhot-row code {
+            background: #26292e !important; color: #b9c0ff !important;
+            border: 1px solid #343a41 !important; color-scheme: dark !important;
+        }
         html[data-theme="dark"] .skillhot-star {
             background: #3a2d1c !important; border-color: #6b4f28 !important; color: #f0c48a !important;
         }
@@ -2921,6 +3026,95 @@
         }
         html[data-theme="dark"] .agent-topic-tag {
             background: #262b3a !important; border-color: #37406a !important; color: #b4c0e0 !important;
+        }
+        /* 前线快报主内容：daily-hero 横幅 / 倒计时卡 / hot-card 热点资讯卡
+           此前只有浅色定义，深色下整片白底 + 深字，不协调且难读。统一接管。 */
+        html[data-theme="dark"] .daily-hero {
+            background: #1b1e22 !important; border-color: #343a41 !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="dark"] .daily-hero-title { color: #e6e8ea !important; }
+        html[data-theme="dark"] .daily-hero-meta,
+        html[data-theme="dark"] .daily-hero-stats { color: #9aa1ab !important; }
+        html[data-theme="dark"] .daily-hero-cat {
+            background: #2d3160 !important; color: #c3c8ff !important;
+        }
+        /* NEWS 方块原本白底紫字，深色下像一块白板浮在横幅上；改成磨砂玻璃质感，
+           与横幅白字标题呼应，不再突兀。横幅本身是彩色渐变，两种模式共用，故只覆盖深色。 */
+        html[data-theme="dark"] .daily-banner-paper {
+            background: rgba(255, 255, 255, 0.18) !important;
+            border: 1px solid rgba(255, 255, 255, 0.42) !important;
+            color: #ffffff !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="dark"] .daily-intro { color: #a9b0ba !important; }
+        html[data-theme="dark"] .daily-digest {
+            background: #1b1e22 !important;
+            background-image: linear-gradient(90deg, #23263f, #2a2033) !important;
+            border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .countdown-grid { background: #1b1e22 !important; }
+        html[data-theme="dark"] .countdown-card {
+            background: #22262b !important; border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .countdown-card.soon {
+            background: linear-gradient(160deg, #2a2323, #2b2020) !important;
+            border-color: #5a3838 !important;
+        }
+        html[data-theme="dark"] .countdown-tag {
+            background: #26292e !important; color: #9fb4c9 !important;
+        }
+        html[data-theme="dark"] .countdown-left {
+            background: #3a2e20 !important; color: #e0b98a !important;
+        }
+        html[data-theme="dark"] .countdown-title { color: #e6e8ea !important; }
+        html[data-theme="dark"] .countdown-link:hover .countdown-title { color: #b9c6ff !important; }
+        html[data-theme="dark"] .countdown-meta,
+        html[data-theme="dark"] .countdown-foot { color: #8b929a !important; }
+        html[data-theme="dark"] .countdown-bar { background: #2c3037 !important; }
+        html[data-theme="dark"] .hot-card {
+            background: #22262b !important; border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .hot-card:hover {
+            border-color: #5961f9 !important; box-shadow: 0 8px 16px rgba(0, 0, 0, 0.4) !important;
+        }
+        html[data-theme="dark"] .hot-tier {
+            background: #26292e !important; color: #9fb4c9 !important;
+        }
+        html[data-theme="dark"] .hot-score {
+            background: #3a2e20 !important; color: #e0b98a !important;
+        }
+        html[data-theme="dark"] .news-time,
+        html[data-theme="dark"] .news-summary,
+        html[data-theme="dark"] .news-source-line { color: #8b929a !important; }
+        html[data-theme="dark"] .news-link { color: #b9c6ff !important; }
+        html[data-theme="dark"] .news-link:hover { color: #d7dbff !important; }
+        html[data-theme="dark"] .hot-tag {
+            background: #26292e !important; color: #9aa1ab !important;
+        }
+        html[data-theme="dark"] .hot-tag.just {
+            background: #3a2530 !important; color: #f3a9c9 !important;
+        }
+        /* 实时头条跑马灯：浅粉底 + 深红字在深色下像一条刺眼白条，转深红主题。 */
+        html[data-theme="dark"] .breaking-wrap {
+            background: linear-gradient(90deg, #2a2020, #26292e) !important;
+            border-color: #5a3838 !important;
+        }
+        html[data-theme="dark"] .breaking-label {
+            background: linear-gradient(90deg, #3a2424, #312020) !important;
+            color: #f3a9a9 !important;
+            border-right-color: #5a3838 !important;
+        }
+        html[data-theme="dark"] .breaking-item { color: #e7c9c9 !important; }
+        html[data-theme="dark"] .breaking-item:hover { color: #ff9b9b !important; }
+        /* 快报卡片外层容器与高级设置的滑块（Streamlit 原生白底） */
+        html[data-theme="dark"] .countdown-wrap { background: transparent !important; }
+        html[data-theme="dark"] .hot-grid { background: transparent !important; }
+        html[data-theme="dark"] [data-testid="stSlider"] input[type="range"] {
+            background: transparent !important;
+        }
+        html[data-theme="dark"] [data-testid="stSlider"] input[type="range"]::-webkit-slider-thumb {
+            background: #9aa2ff !important;
         }
         /* Streamlit 原生 multiselect / selectbox（来源、区域、时间范围、对比项）。
            1.32+ 用 react-aria-ComboBox，外壳是它下面首个 div，旧 data-baseweb 选择器不再命中。 */

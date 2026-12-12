@@ -18,7 +18,7 @@
 
 *动图演示：栏目切换 → 关键词搜索 → 分类筛选（静态版；横向对比与快报为 Streamlit 全功能版专属，见 [演示文档](docs/SCREENSHOTS.md)）*
 
-收录 AI资源库（含 Prompt / MCP / OpenClaw / Skill 分类）· 软件测试工具 · 学习网站 · 前线快报
+收录 AI资源库（含 Prompt / MCP / OpenClaw / Skill 分类）· 技术资源库（含软件测试工具、学习网站）· 前线快报
 
 </div>
 
@@ -239,9 +239,9 @@ flowchart LR
 
 各栏目的静态截图见下表；栏目切换、搜索、筛选、对比的完整操作流程见顶部 [动图演示](#aitool-remix)。
 
-| AI资源库 | 软件测试工具 |
+| AI资源库 | 技术资源库 |
 | --- | --- |
-| ![AI资源库](docs/screenshots/01_ai_tools.jpg) | ![软件测试工具](docs/screenshots/06_test_tools.jpg) |
+| ![AI资源库](docs/screenshots/01_ai_tools.jpg) | ![技术资源库](docs/screenshots/06_test_tools.jpg) |
 
 | AI资源库 · Prompt 分类 | AI资源库 · OpenClaw 分类 |
 | --- | --- |
@@ -251,9 +251,9 @@ flowchart LR
 | --- | --- |
 | ![Skill](docs/screenshots/03_skills.jpg) | ![MCP](docs/screenshots/04_mcp.jpg) |
 
-| 软件测试（含学习资源） | 关于我们 |
+| 技术资源库（含学习资源，Streamlit） | 关于我们 |
 | --- | --- |
-| ![软件测试（Streamlit）](docs/screenshots/07_learning_sites.jpg) | ![关于我们](docs/screenshots/08_announcement.jpg) |
+| ![技术资源库（Streamlit）](docs/screenshots/07_learning_sites.jpg) | ![关于我们](docs/screenshots/08_announcement.jpg) |
 
 </details>
 
@@ -263,7 +263,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（7793 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（7987 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 5 个 tab（含前线快报；方案中心内含三视图） | 4 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |

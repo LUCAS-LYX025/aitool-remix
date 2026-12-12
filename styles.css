@@ -3173,6 +3173,14 @@ html[data-theme="dark"] .card {
   background: var(--color-surface-raised);
 }
 
+/* 关于我们页的页脚用 --color-neutral-100（浅色暖米底），深色令牌未覆盖该
+   变量会露白；其余 ann-* 元素已走语义令牌自动跟随，这里单独接管页脚。 */
+html[data-theme="dark"] .ann-footer {
+  background: var(--color-surface-raised);
+  border-color: var(--color-border-strong);
+  color: var(--color-text-muted);
+}
+
 html[data-theme="dark"] .hero::before {
   background: rgba(44, 46, 47, .8);
 }

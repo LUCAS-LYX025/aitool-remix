@@ -269,7 +269,7 @@ def test_cloud_payload_stays_small():
     # #198: 品牌 logo 必须带内容指纹，否则 CDN 缓存旧字（线上曾长期显示「AI工具集」）。
     logo_href = app._embedded_asset("logo-remix.svg")
     assert logo_href.startswith("/app/static/logo-remix.") and logo_href.endswith(".svg"), logo_href
-    assert len(header_css) < 108_000, len(header_css)  # #198 快讯图文卡片 +1.4KB； #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB；#201 深色补全（L2头/Skill热点/快讯/原生筛选/快讯标题）+5.5KB
+    assert len(header_css) < 117_000, len(header_css)  # #198 快讯图文卡片 +1.4KB； #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB；#201 深色补全（L2头/Skill热点/快讯/原生筛选/快讯标题）+5.5KB；关于我们页/内容导航/方案中心原生组件/前线快报卡片与跑马灯深色 +4.2KB；NEWS方块/高级设置滑块标签深色 +0.8KB
 
     static_icons = ROOT / "static" / "icons"
     assert len(list(static_icons.glob("*.webp"))) > 500, "raster thumbnails missing"
