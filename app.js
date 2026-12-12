@@ -1600,21 +1600,62 @@
     return !text || ['待补充', '未知', 'N/A', '-'].indexOf(text) !== -1;
   }
 
-  function compareTableHtml(ctx) {
+  // 导出对比表：与 core/pure.py 的 comparison_markdown 同构，双端口径一致。
+  function mdCell(value) {
+    return String(value == null ? '' : value).trim()
+      .replace(/\\/g, '\\\\').replace(/\|/g, '\\|').replace(/\r\n|\r|\n/g, ' ') || '待补充';
+  }
+
+  function comparisonMarkdown(headers, rows, title, note) {
+    const cols = (headers || []).map((h, i) => String(h == null ? '' : h).trim() || ('项' + (i + 1)));
+    const lines = ['# ' + (title || '工具横向对比'), ''];
+    if (note) lines.push(note, '');
+    if (!cols.length || !rows || !rows.length) {
+      lines.push('（暂无对比数据）');
+      return lines.join('\n') + '\n';
+    }
+    lines.push('| 对比维度 | ' + cols.map(mdCell).join(' | ') + ' |');
+    lines.push('| --- | ' + cols.map(() => '---').join(' | ') + ' |');
+    rows.forEach((row) => {
+      if (!Array.isArray(row)) return;
+      const dim = mdCell(row[0] == null ? '' : row[0]);
+      const cells = cols.map((_, i) => mdCell(i + 1 < row.length ? row[i + 1] : ''));
+      lines.push('| ' + dim + ' | ' + cells.join(' | ') + ' |');
+    });
+    lines.push('', '---',
+      '数据来源：aitool-remix（https://github.com/LUCAS-LYX025/aitool-remix）。',
+      '对比字段由人工整理、仅供参考，实际能力请以各产品官网为准。');
+    return lines.join('\n') + '\n';
+  }
+
+  function snapshotDateText(checkedAt) {
+    const head = String(checkedAt || '').trim().split('T')[0].split(' ')[0];
+    const parts = head.split('-');
+    return parts.length === 3 && parts.every((p) => /^\d+$/.test(p)) ? head : '';
+  }
+
+  // 对比数据单一来源：渲染与导出共用同一套 metric 过滤口径，避免漂移。
+  function compareDataRows(ctx) {
     const chosen = ctx.chosen.map((label) => ctx.options.find((o) => o.label === label)).filter(Boolean);
-    if (chosen.length < 2) return `<p class="compare-hint">再选 1 个${escapeHtml(ctx.pool.subject)}即可查看横向对比。</p>`;
     const strict = ctx.pool.kind === 'learning' ? ['免费程度', '中文支持'] : ['价格', '开源', 'API', '中文支持'];
-    const rows = (COMPARE_METRICS[ctx.pool.kind] || COMPARE_METRICS.tool)
-      .map((metric) => {
-        const values = chosen.map((c) => compareValue(c.item, metric));
-        if (strict.indexOf(metric) !== -1 && values.every(compareUnknown)) return '';
-        return `<tr><th>${escapeHtml(metric)}</th>${values.map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`;
-      })
-      .filter(Boolean)
+    const rows = [];
+    (COMPARE_METRICS[ctx.pool.kind] || COMPARE_METRICS.tool).forEach((metric) => {
+      const values = chosen.map((c) => compareValue(c.item, metric));
+      if (strict.indexOf(metric) !== -1 && values.every(compareUnknown)) return;
+      rows.push([metric].concat(values));
+    });
+    return { chosen: chosen, rows: rows };
+  }
+
+  function compareTableHtml(ctx) {
+    const { chosen, rows } = compareDataRows(ctx);
+    if (chosen.length < 2) return `<p class="compare-hint">再选 1 个${escapeHtml(ctx.pool.subject)}即可查看横向对比。</p>`;
+    const body = rows
+      .map((row) => `<tr><th>${escapeHtml(row[0])}</th>${row.slice(1).map((v) => `<td>${escapeHtml(v)}</td>`).join('')}</tr>`)
       .join('');
     return `<div class="compare-table-wrap"><table class="compare-table">
       <thead><tr><th>对比维度</th>${chosen.map((c) => `<th>${escapeHtml(c.label.split(' · ')[0])}</th>`).join('')}</tr></thead>
-      <tbody>${rows}</tbody></table></div>`;
+      <tbody>${body}</tbody></table></div>`;
   }
 
   function renderComparePanel() {
@@ -1630,7 +1671,7 @@
         const on = ctx.chosen.indexOf(o.label) !== -1;
         return `<button type="button" class="compare-chip${on ? ' active' : ''}" data-compare-option="${i}" aria-pressed="${on}" title="${escapeHtml(o.label)}">${escapeHtml(o.label.split(' · ')[0])}</button>`;
       }).join('')}</div>
-      <div class="compare-actions"><span data-compare-count>已选 ${ctx.chosen.length}/3</span><button type="button" class="panel-btn subtle" data-compare-clear>清空选择</button></div>
+      <div class="compare-actions"><span data-compare-count>已选 ${ctx.chosen.length}/3</span><button type="button" class="panel-btn subtle" data-compare-clear>清空选择</button>${ctx.chosen.length >= 2 ? '<button type="button" class="panel-btn subtle" data-compare-export>导出对比表</button>' : ''}</div>
       <div data-compare-result>${compareTableHtml(ctx)}</div>
     </section>`;
   }
@@ -1799,7 +1840,7 @@
         <p>${escapeHtml((data.siteMeta && data.siteMeta.subtitle) || '')}</p>
         ${renderSearchGroups()}
         ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
-        <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
+        <p class="hero-total">共收录 ${siteTotal()} 个资源 · ${(() => { const d = snapshotDateText(linkStatus.checkedAt); return d ? '每周自动巡检链接 · 最近核验 ' + d : '每周自动巡检链接'; })()}</p>
       </header>`
           : isAnnouncement ? '' : renderPageHead(state.activeTab, payload)
       }
@@ -2106,6 +2147,16 @@
     if (compareClear) {
       state.compareSelection[state.compareKind] = [];
       refreshCompare();
+      return;
+    }
+    const compareExport = event.target.closest('[data-compare-export]');
+    if (compareExport) {
+      const ctx = compareContext();
+      const { chosen, rows } = compareDataRows(ctx);
+      const headers = chosen.map((c) => c.label.split(' · ')[0]);
+      const note = `对比对象：${headers.join('、')}。共 ${chosen.length} 个${ctx.pool.subject}。`;
+      const md = comparisonMarkdown(headers, rows, `${ctx.pool.subject}横向对比`, note);
+      downloadText('aitool-remix-comparison.md', md, 'text/markdown;charset=utf-8');
       return;
     }
 

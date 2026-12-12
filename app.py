@@ -21,6 +21,7 @@ from streamlit.components.v1 import html as st_component_html
 from core.pure import (
     _alternative_blob,
     _compare_scenarios,
+    _md_cell,
     _countdown_text,
     _emotion_tag,
     _event_blob,
@@ -41,6 +42,7 @@ from core.pure import (
     _truncate,
     _verdict,
     alternative_categories,
+    comparison_markdown,
     contains_term,
     filter_alternatives,
     get_domain,
@@ -49,6 +51,7 @@ from core.pure import (
     normalized_alternatives,
     reverse_alternatives,
     section_payload,
+    snapshot_date_text,
     text_blob,
 )
 
@@ -735,6 +738,24 @@ def _render_compare_panel(tab: str, filtered_items: list[dict], kind: str = "too
         st.caption(f"当前对比：{len(chosen)} 个{subject}")
         if hidden_metrics:
             st.caption(f"已隐藏缺少有效数据的维度：{', '.join(hidden_metrics)}")
+
+        # 导出对比表：把上面的表格原样转成 Markdown，方便发给同事或留档。
+        export_headers = [label.split(" · ")[0] for label, _ in chosen]
+        export_rows = [
+            [r.get("对比维度", "")] + [r.get(label, "待补充") for label, _ in chosen]
+            for r in rows
+        ]
+        export_note = (
+            f"对比对象：{'、'.join(export_headers)}。共 {len(chosen)} 个{subject}。"
+            + (f"已隐藏缺少有效数据的维度：{'、'.join(hidden_metrics)}。" if hidden_metrics else "")
+        )
+        st.download_button(
+            f"导出{subject}对比表（Markdown）",
+            data=comparison_markdown(export_headers, export_rows, title=f"{subject}横向对比", note=export_note),
+            file_name="aitool-remix-comparison.md",
+            mime="text/markdown",
+            key=f"compare_export_{tab}_{kind}",
+        )
 
 
 
@@ -4883,10 +4904,13 @@ def _hero_after_search(data: dict) -> str:
         + "</div>"
         for gi, group in enumerate(_search_groups(data))
     )
+    # 用真实的链接快照日期展示数据新鲜度，不编造条目更新时间。
+    _checked = snapshot_date_text(load_link_status().get("checkedAt", ""))
+    link_note = f"每周自动巡检链接 · 最近核验 {_checked}" if _checked else "每周自动巡检链接"
     return (
         f'<div class="search-engines" role="group" aria-label="搜索目标">{engine_blocks}</div>'
         f'<div class="feature-strip" role="group" aria-label="快捷入口">{tile_html}</div>'
-        f'<p class="hero-total">共收录 {_site_total(data)} 个资源 · 每周自动巡检链接</p>'
+        f'<p class="hero-total">共收录 {_site_total(data)} 个资源 · {link_note}</p>'
         # #177: 原来这里还有两条渐变横幅（「每日 AI 快报」「951 个资源」），
         # 和上面这行合计重复三次同一件事，首屏噪音太大，已并入 hero-total。
         # issue #141: 热门工具现在由 render_tools 里的板块呈现；这里只留滚动

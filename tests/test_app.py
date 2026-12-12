@@ -664,3 +664,52 @@ def test_alternatives_view_renders_without_exception(offline_app, app_module, da
     assert not at.exception, [str(e.value) for e in at.exception]
     # 渲染函数本身无异常（可视化断言交给静态端 jsdom / E2E）
     app_module.render_alternatives_tab(data)
+
+
+# --------------------------------------------------------------------------- #
+# #201 对比表导出 + 核验时间可见化
+# --------------------------------------------------------------------------- #
+def test_comparison_markdown_renders_gfm_table(app_module):
+    md = app_module.comparison_markdown(
+        ["ChatGPT", "Claude"],
+        [["价格", "免费+付费", "免费+付费"], ["开源", "否|待定", "否"], ["适用场景", "问答\n写作", "编码"]],
+        title="工具横向对比",
+        note="对比对象：ChatGPT、Claude。",
+    )
+    lines = md.splitlines()
+    assert lines[0] == "# 工具横向对比"
+    assert "对比对象：ChatGPT、Claude。" in lines
+    assert "| 对比维度 | ChatGPT | Claude |" in lines
+    assert "| --- | --- | --- |" in lines
+    # 管道符转义、换行折叠成空格
+    assert "否\\|待定" in md
+    assert "问答 写作" in md
+    # 反斜杠先转义，避免 CodeQL incomplete-escaping 告警
+    assert "C:\\\\path" in app_module.comparison_markdown(
+        ["X"], [["路径", "C:\\path"]]
+    )
+    assert "数据来源" in md and "仅供参考" in md
+    assert md.endswith("\n")
+
+
+def test_comparison_markdown_handles_empty(app_module):
+    md = app_module.comparison_markdown([], [], title="空对比")
+    assert "（暂无对比数据）" in md
+    assert "# 空对比" in md
+
+
+def test_snapshot_date_text(app_module):
+    assert app_module.snapshot_date_text("2026-12-08T08:47:46Z") == "2026-12-08"
+    assert app_module.snapshot_date_text("2026-12-08 08:47:46") == "2026-12-08"
+    assert app_module.snapshot_date_text("not-a-date") == ""
+    assert app_module.snapshot_date_text("") == ""
+
+
+def test_hero_shows_real_snapshot_date(app_module, offline_app, data):
+    # link-status.json 有真实 checkedAt，hero 应展示「链接核验于 YYYY-MM-DD」。
+    checked = app_module.load_link_status().get("checkedAt", "")
+    expected = app_module.snapshot_date_text(checked)
+    assert expected, "fixture link-status.json should carry a valid checkedAt"
+    hero = app_module._hero_after_search(data)
+    assert f"最近核验 {expected}" in hero
+    assert "每周自动巡检链接" in hero
