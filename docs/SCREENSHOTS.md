@@ -3,7 +3,7 @@
 本页用**真实运行截图 + 动图**展示 aitool-remix 的核心功能，并说明每个功能**做什么、怎么用、看什么**。
 
 > 所有素材均在本地实际启动的实例上用 Playwright 逐帧采集，不是设计稿。
-> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**；深链接演示与「软件测试（含学习资源）」截图来自 **Streamlit 版**（v1.2.0 起静态版该栏目只显示姊妹项目介绍卡，完整的学习资源列表在 Streamlit 端）。
+> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**；深链接演示与「技术资源库（含学习资源）」截图来自 **Streamlit 版**（静态版该栏目只显示姊妹项目介绍卡，完整的学习资源列表在 Streamlit 端）。
 > 动图为 GIF，无需插件，直接在浏览器或 Markdown 预览中播放。
 > 图片集中存放在 [`docs/screenshots/`](screenshots/)，README 中也引用了其中的关键几张。
 > 数据变更后用 `python3 scripts/record_screenshots.py` 一键重录（详见文末「演示说明」）。
@@ -24,12 +24,12 @@
 
 ## 一、浏览、搜索与筛选
 
-**做什么**：把 953 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
+**做什么**：把 1470 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
 
 **怎么用**：
 
-1. 打开应用后默认进入「AI资源库」栏目，顶部显示当前栏目的结果总数（如「结果 1388/1388」）。
-2. 点顶部栏目 tab 切换到 软件测试 / 方案中心 / 关于我们（Prompt、MCP、OpenClaw、Skill 已并入 AI资源库，作为侧栏分类，不再单独占一个 tab）。
+1. 打开应用后默认进入「AI资源库」栏目，顶部显示当前栏目的结果总数（如「结果 1390/1390」）。
+2. 点顶部栏目 tab 切换到 技术资源库 / 方案中心 / 关于我们，还可切到「🚀 前线快报」看资讯聚合（Prompt、MCP、OpenClaw、Skill 已并入 AI资源库，作为侧栏分类，不再单独占一个 tab）。
 3. 在栏目内的分类 pills（如 AI图像、AI视频、AI写作）里点一个，只看这一类。
 4. 在「搜索」框输入关键词并回车，结果数实时变化；支持 `aliases` 别名，搜「通义千问」也能命中。
 5. 想多条件复用时，用深链接把当前状态存进 URL（见第五节）。
@@ -39,11 +39,11 @@
 ![栏目切换、搜索、分类筛选与横向对比演示](screenshots/demo-main.gif)
 
 <details>
-<summary>静态截图：AI资源库 / 软件测试工具</summary>
+<summary>静态截图：AI资源库 / 技术资源库</summary>
 
-| AI资源库（1388 条） | 软件测试工具（45 条） |
+| AI资源库（1390 条） | 技术资源库（80 条） |
 | --- | --- |
-| ![AI资源库](screenshots/01_ai_tools.jpg) | ![软件测试工具](screenshots/06_test_tools.jpg) |
+| ![AI资源库](screenshots/01_ai_tools.jpg) | ![技术资源库](screenshots/06_test_tools.jpg) |
 
 </details>
 
@@ -152,7 +152,9 @@
 
 **前线快报**
 
-12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照。页面默认每 30 分钟在 `st.fragment` 局部刷新，不打断你的筛选状态。
+12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照。页面默认每 30 分钟在 `st.fragment` 局部刷新，不打断你的筛选状态。该栏目为 Streamlit 独有，无静态截图，启动 Streamlit 版后切到「🚀 前线快报」即可查看。
+
+**关于我们**
 
 ![关于我们栏目（四段式介绍与章节导航）](screenshots/08_announcement.jpg)
 
@@ -162,7 +164,7 @@
 
 ![AI资源库 · Skill 分类](screenshots/03_skills.jpg)
 
-**AI资源库 · Prompt / MCP / OpenClaw 分类，软件测试（含学习资源）**
+**AI资源库 · Prompt / MCP / OpenClaw 分类，技术资源库（含学习资源）**
 
 四个资料型栏目沿用同一套搜索、分类筛选、收藏交互，条目构成见 [README 收录了什么](../README.md#收录了什么)。
 
@@ -170,9 +172,9 @@
 | --- | --- |
 | ![Prompt](screenshots/02_prompts.jpg) | ![MCP](screenshots/04_mcp.jpg) |
 
-| AI资源库 · OpenClaw 分类 | 软件测试（含学习资源） |
+| AI资源库 · OpenClaw 分类 | 技术资源库（含学习资源，Streamlit） |
 | --- | --- |
-| ![OpenClaw](screenshots/05_openclaw.jpg) | ![软件测试（Streamlit）](screenshots/07_learning_sites.jpg) |
+| ![OpenClaw](screenshots/05_openclaw.jpg) | ![技术资源库（Streamlit）](screenshots/07_learning_sites.jpg) |
 
 ---
 
@@ -182,7 +184,7 @@
 | --- | --- |
 | 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报 / 热点仅 Streamlit 版有 |
 | 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（三视图 1200×714，方案中心侧栏在 ≥992px 常驻） |
-| 数据来源 | 仓库内 `data.json`，953 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
+| 数据来源 | 仓库内 `data.json`，1470 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
 | 素材位置 | `docs/screenshots/*.jpg`（截图）、`docs/screenshots/*.gif`（动图） |
 | 动图清单 | `demo-main.gif`、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
 | 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`）；`--check` 校验素材时效 + DOM 契约（栏目列表与条目总数，见 `docs/screenshots/.manifest.json`），UI 改版后必须重录 |

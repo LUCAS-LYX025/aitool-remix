@@ -1454,3 +1454,70 @@ def test_zero_intrusion_float_and_scope_links():
     assert "html[data-theme=\"dark\"]" in styles
     assert ".float-actions" in styles
     assert "aitool-theme" in index
+
+
+def test_announcement_page_and_nav_are_dark_mode_ready():
+    """关于我们页此前整套用硬编码浅色（白底渐变卡片/白色条目/浅蓝徽标/暖米
+    页脚），深色下浅字压浅底既不协调也难读；侧栏「内容导航」radio 走 Streamlit
+    默认白底同样露白。本测试锁定双端都已按深色体系接管这些背景与边框。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+
+    # Streamlit：ann-shell 这套结构的深色覆盖必须齐全，不能只有旧版 ann-card。
+    for sel in (
+        'html[data-theme="dark"] .ann-shell',
+        'html[data-theme="dark"] .ann-kicker',
+        'html[data-theme="dark"] .ann-intro',
+        'html[data-theme="dark"] .ann-list li',
+        'html[data-theme="dark"] .ann-no',
+        'html[data-theme="dark"] .ann-footer',
+    ):
+        assert sel in app_py, f"Streamlit 深色缺少 {sel} 覆盖"
+    # 侧栏「内容导航」radio 的未选中/选中/hover 背景都要接管，且用 !important
+    # 压过 Streamlit 原生白底。
+    assert '[aria-label="内容导航"] [data-testid="stRadioOption"]' in app_py
+    assert '[aria-label="内容导航"] [data-testid="stRadioOption"][data-selected="true"]' in app_py
+
+    # 方案中心侧栏「视图」radio、搜索框、Prompt 代码块、下载按钮、折叠面板
+    # 都是 Streamlit 原生组件，深色下白底+深字会白板一片、文字看不清。
+    assert '[aria-label="视图"] [data-testid="stRadioOption"]' in app_py
+    for sel in (
+        'html[data-theme="dark"] [data-testid="stTextInputRootElement"]',
+        'html[data-theme="dark"] [data-testid="stTextInput"] input::placeholder',
+        'html[data-theme="dark"] [data-testid="stCode"] pre',
+        'html[data-theme="dark"] [data-testid="stBaseButton-secondary"]',
+    ):
+        assert sel in app_py, f"Streamlit 深色缺少 {sel} 覆盖"
+
+    # 前线快报主内容：daily-hero / countdown / hot-card / 实时头条跑马灯此前
+    # 只有浅色定义，深色下整片白底 + 深字。锁定这些组件都有深色覆盖。
+    for sel in (
+        'html[data-theme="dark"] .daily-hero',
+        'html[data-theme="dark"] .daily-banner-paper',
+        'html[data-theme="dark"] .countdown-card',
+        'html[data-theme="dark"] .hot-card',
+        'html[data-theme="dark"] .breaking-wrap',
+        'html[data-theme="dark"] .breaking-label',
+        'html[data-theme="dark"] .breaking-item',
+        'html[data-theme="dark"] [data-testid="stSlider"] input[type="range"]',
+        'html[data-theme="dark"] [data-testid="stSelectbox"] input::placeholder',
+        'html[data-theme="dark"] [data-testid="stMultiSelect"] input::placeholder',
+        'html[data-theme="dark"] [data-testid="stAlert"] .stAlertContainer',
+        'html[data-theme="dark"] [data-testid="stFileUploader"] section',
+        'html[data-theme="dark"] [data-testid="stFileUploaderDropzoneInstructions"]',
+    ):
+        assert sel in app_py, f"Streamlit 快报深色缺少 {sel} 覆盖"
+
+    # 高级设置折叠区里的四个滑块必须有中文标签：全局 stWidgetLabel 隐藏规则
+    # 之后要有针对 expander 的恢复例外，否则只剩裸数字看不懂。
+    assert '[data-testid="stSidebar"] [data-testid="stExpander"] [data-testid="stWidgetLabel"]' in app_py
+    assert 'html[data-theme="dark"] [data-testid="stExpander"] details' in app_py
+
+    # Skill 热点卡里「命令：git clone xxx」的 <code> 带 emotion color-scheme:light，
+    # 深色下会退回白底深字；必须有深底浅字覆盖，且显式 color-scheme:dark。
+    assert 'html[data-theme="dark"] .skillhot-row code' in app_py
+    assert 'color-scheme: dark !important' in app_py
+
+    # 静态端：ann-footer 用 --color-neutral-100（浅米色），深色令牌不覆盖会露白，
+    # 必须有专门覆盖；其余 ann-* 元素走语义令牌自动跟随。
+    assert 'html[data-theme="dark"] .ann-footer' in styles
