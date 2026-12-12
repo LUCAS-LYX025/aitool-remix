@@ -636,6 +636,31 @@ def test_giky_api_entry_is_honest():
     assert 3 <= len(giky["tags"]) <= 6
 
 
+def test_issue_187_beiluo_api_entry_is_honest():
+    """#187: 北洛API — vendor-submitted model API gateway, site verified live."""
+    data = validate_data.load_data()
+    entry = next((x for x in data["aiTools"] if x["name"] == "北洛API"), None)
+    assert entry is not None, "北洛API entry (#187) missing"
+    assert entry["url"] == "https://beiluoxi.xyz/"
+    assert entry["category"] == "AI开发平台"
+    assert entry["compare"]["api"] == "是", "it IS an API gateway"
+    assert entry["compare"]["price"] == "付费", "usage-based paid, not freemium"
+    assert "北洛" in entry.get("aliases", []) and "beiluoxi" in entry.get("aliases", [])
+    assert 3 <= len(entry["tags"]) <= 6
+
+
+def test_issue_190_framesprite_entry_is_honest():
+    """#190: 帧灵 FrameSprite — vendor-submitted sprite/animation generator, both sites verified."""
+    data = validate_data.load_data()
+    entry = next((x for x in data["aiTools"] if x["name"] == "帧灵 FrameSprite"), None)
+    assert entry is not None, "帧灵 FrameSprite entry (#190) missing"
+    assert entry["url"] == "https://cn.framesprite.com/"
+    assert entry["category"] == "AI图像", "sprite generation belongs to AI图像"
+    assert entry["compare"]["price"] == "免费+付费", "freemium: trial + subscription"
+    assert "FrameSprite" in entry.get("aliases", [])
+    assert 3 <= len(entry["tags"]) <= 6
+
+
 def test_ai_scenario_recipes_exist():
     """#99: recipe library must cover AI-tool use cases, not only testing."""
     data = validate_data.load_data()
