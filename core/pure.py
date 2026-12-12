@@ -442,3 +442,59 @@ def reverse_alternatives(groups: list[dict], tool_name: str) -> list[dict]:
     if not name:
         return []
     return [g for g in groups if any(s["name"].lower() == name for s in g["substitutes"])]
+
+
+# --- 导出：对比表 Markdown（双端同构）------------------------------------
+# 用户勾选横向对比后经常要「发给同事 / 留档」，但对比表只能看不能带走。
+# 这个函数把渲染用的表格数据转成可复制的 Markdown，纯字符串处理，
+# Streamlit 端用 st.download_button、静态端用 downloadText 复用同一口径。
+
+def _md_cell(value) -> str:
+    """Escape a cell value for a GFM table cell."""
+    text = str(value if value is not None else "").strip()
+    text = text.replace("|", "\\|").replace("\r\n", " ").replace("\n", " ").replace("\r", " ")
+    return text or "待补充"
+
+
+def comparison_markdown(headers: list, rows: list, title: str = "工具横向对比", note: str = "") -> str:
+    """Build a GFM Markdown table from comparison data.
+
+    headers: column titles after the first (dimension) column, e.g. tool names.
+    rows: list of rows, each row is [dimension_name, value_for_header_0, ...].
+    """
+    headers = [str(h or "").strip() or f"项{i + 1}" for i, h in enumerate(headers or [])]
+    lines = [f"# {title}", ""]
+    if note:
+        lines.extend([note, ""])
+    if not headers or not rows:
+        lines.append("（暂无对比数据）")
+        return "\n".join(lines) + "\n"
+    head = "| 对比维度 | " + " | ".join(_md_cell(h) for h in headers) + " |"
+    sep = "| --- | " + " | ".join("---" for _ in headers) + " |"
+    lines.extend([head, sep])
+    for row in rows:
+        if not isinstance(row, (list, tuple)):
+            continue
+        dim = _md_cell(row[0] if row else "")
+        cells = [_md_cell(row[i + 1] if i + 1 < len(row) else "") for i in range(len(headers))]
+        lines.append("| " + dim + " | " + " | ".join(cells) + " |")
+    lines.extend([
+        "",
+        "---",
+        "数据来源：aitool-remix（https://github.com/LUCAS-LYX025/aitool-remix）。",
+        "对比字段由人工整理、仅供参考，实际能力请以各产品官网为准。",
+    ])
+    return "\n".join(lines) + "\n"
+
+
+def snapshot_date_text(checked_at: str) -> str:
+    """Turn an ISO timestamp into a display date (YYYY-MM-DD); '' if invalid."""
+    text = str(checked_at or "").strip()
+    if not text:
+        return ""
+    # ISO 8601: 2026-12-08T08:47:46Z -> 2026-12-08
+    head = text.split("T", 1)[0].split(" ", 1)[0]
+    parts = head.split("-")
+    if len(parts) == 3 and all(p.isdigit() for p in parts):
+        return f"{parts[0]}-{parts[1]}-{parts[2]}"
+    return ""

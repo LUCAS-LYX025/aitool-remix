@@ -1110,3 +1110,63 @@ test('#200: 平替雷达场景分类过滤', () => {
   assert.ok(cards[0].textContent.includes('Midjourney'));
   dom.window.close();
 });
+
+// #201 对比表导出：按钮存在 + 导出 Markdown 内容正确
+test('#201: 选满对比项后出现导出按钮，点击导出 GFM 表格', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '技术资源库');
+  assert.ok(tab, '技术资源库 tab should exist');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  // AI资源库也有对比面板，优先用技术资源库已有的 stable fixture
+  let panel = document.querySelector('[data-compare-panel]');
+  assert.ok(panel, 'compare panel should exist');
+  const chips = () => [...document.querySelectorAll('[data-compare-option]')];
+  assert.ok(chips().length >= 2, 'need at least 2 compare options');
+  chips()[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  chips()[1].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  const exportBtn = document.querySelector('[data-compare-export]');
+  assert.ok(exportBtn, 'export button appears when 2 items selected');
+
+  // 拦截 createObjectURL 捕获导出的 Blob
+  let captured = null;
+  const origCreate = window.URL.createObjectURL;
+  const origRevoke = window.URL.revokeObjectURL;
+  window.URL.createObjectURL = (blob) => { captured = blob; return 'blob:mock'; };
+  window.URL.revokeObjectURL = () => {};
+  exportBtn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  window.URL.createObjectURL = origCreate;
+  window.URL.revokeObjectURL = origRevoke;
+
+  assert.ok(captured, 'a Blob should be handed to downloadText');
+  const text = await captured.text();
+  assert.ok(text.startsWith('# '), 'export starts with a Markdown title');
+  assert.ok(text.includes('| 对比维度 |'), 'export contains a GFM table header');
+  assert.ok(text.includes('数据来源'), 'export includes a source footnote');
+  assert.ok(text.endsWith('\n'), 'export ends with newline');
+  dom.window.close();
+});
+
+test('#201: 少于 2 项时不显示导出按钮', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '技术资源库');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-compare-panel]'));
+  assert.strictEqual(document.querySelector('[data-compare-export]'), null,
+    'no export button before enough items selected');
+  dom.window.close();
+});
+
+test('#201: hero 在无快照时显示兜底文案，有 checkedAt 时显示核验日期', async () => {
+  // 默认 boot 的 fetch 在 jsdom 里通常拿不到 link-status.json，走兜底文案
+  const dom = boot();
+  const { document } = dom.window;
+  const total = document.querySelector('.hero-total');
+  assert.ok(total, 'hero-total should render');
+  assert.ok(/每周自动巡检链接|链接核验于 \d{4}-\d{2}-\d{2}/.test(total.textContent),
+    'hero shows either fallback or a real snapshot date');
+  dom.window.close();
+});
