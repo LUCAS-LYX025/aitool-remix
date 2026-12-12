@@ -613,3 +613,54 @@ def test_news_category_covers_six_tabs(app_module):
     assert cls({"title": "开源 agent 框架上线 GitHub", "summary": ""}) == "开源工具"
     assert cls({"title": "某公司完成 3 亿融资，估值翻倍", "summary": ""}) == "行业动态"
     assert cls({"title": "无关键词的一条快讯", "summary": ""}) == "行业动态"
+
+
+# --------------------------------------------------------------------------- #
+# #200 平替雷达
+# --------------------------------------------------------------------------- #
+def test_alternatives_normalized_and_filtered(app_module, data):
+    groups = app_module.normalized_alternatives(data)
+    assert len(groups) >= 8
+    assert all(g["target"]["name"] and g["substitutes"] and g["reason"] for g in groups)
+    names = [g["target"]["name"] for g in groups]
+    assert "ChatGPT" in names and "Midjourney" in names
+    # 关键词命中 target
+    assert any(g["target"]["name"] == "ChatGPT" for g in app_module.filter_alternatives(groups, "ChatGPT"))
+    # 关键词命中 substitute（DeepSeek 是 ChatGPT 的平替）
+    assert any(g["target"]["name"] == "ChatGPT" for g in app_module.filter_alternatives(groups, "DeepSeek"))
+    # 分类过滤：Midjourney 归在 AI图像
+    cats = app_module.alternative_categories(groups)
+    assert "AI图像" in cats
+    assert any(g["target"]["name"] == "Midjourney" for g in app_module.filter_alternatives(groups, "", "AI图像"))
+    assert app_module.filter_alternatives(groups, "", "不存在的分类") == []
+
+
+def test_alternatives_reverse_lookup(app_module, data):
+    groups = app_module.normalized_alternatives(data)
+    back = app_module.reverse_alternatives(groups, "DeepSeek")
+    targets = {g["target"]["name"] for g in back}
+    assert "ChatGPT" in targets and "Claude" in targets
+    assert app_module.reverse_alternatives(groups, "") == []
+
+
+def test_alternatives_all_ids_reference_real_items(app_module, data):
+    item_keys = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
+    known = {t["id"] for key in item_keys for t in data.get(key, [])}
+    for g in app_module.normalized_alternatives(data):
+        assert g["target"]["id"] in known
+        for s in g["substitutes"]:
+            assert s["id"] in known
+
+
+def test_alternatives_is_a_workbench_view(app_module):
+    assert "平替雷达" in app_module.WORKBENCH_VIEWS
+    assert app_module.ALTERNATIVES_TAB == "平替雷达"
+
+
+def test_alternatives_view_renders_without_exception(offline_app, app_module, data):
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "方案中心"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    # 渲染函数本身无异常（可视化断言交给静态端 jsdom / E2E）
+    app_module.render_alternatives_tab(data)

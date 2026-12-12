@@ -152,6 +152,9 @@
     // 只显示一种；选中项按 kind 记住，切回时还在，最多 3 个。
     compareKind: 'tool',
     compareSelection: { tool: [], learning: [] },
+    // #200: 平替雷达的搜索词与场景分类
+    altKeyword: '',
+    altCategory: '全部',
     workbenchView: '场景配方',
     activeAnnouncement:
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
@@ -447,6 +450,7 @@
 
   const WORKBENCH_VIEWS = [
     { key: '场景配方', icon: 'pen' },
+    { key: '平替雷达', icon: 'network' },
     { key: '选型决策器', icon: 'bolt' },
     { key: '我的工作台', icon: 'folder' }
   ];
@@ -998,7 +1002,7 @@
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
     技术资源库: ['测试工具 + 学习资源 + 开发资源', '接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。'],
-    方案中心: ['方案中心', '场景配方 · 选型决策器 · 我的工作台：把工具组合成可复用方案，按权重选型，收进自己的工作台。'],
+    方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 我的工作台：把工具组合成方案，为商业工具找开源平替，按权重选型，收进工作台。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
 
@@ -1089,6 +1093,78 @@
         return `<li>${title}${badge} — ${escapeHtml(found.item.description || '')}</li>`;
       })
       .join('');
+  }
+
+  // #200 平替雷达：与 core/pure.py 同构。curated 平替关系只陈述可核对的
+  // 开源/免费/可自部署差异，不编造能力事实。逻辑放纯函数，便于双端一致性测试。
+  function normalizedAlternatives() {
+    return (data.alternatives || []).filter((a) => a && a.target && a.target.name
+      && Array.isArray(a.substitutes) && a.substitutes.length);
+  }
+
+  function altBlob(g) {
+    const parts = [g.target.name, g.target.category, g.category, g.reason];
+    (g.substitutes || []).forEach((s) => { parts.push(s.name, s.category); });
+    return parts.join(' ').toLowerCase();
+  }
+
+  function filterAlternatives(groups, keyword, category) {
+    const kw = String(keyword || '').trim().toLowerCase();
+    const cat = String(category || '').trim();
+    return groups.filter((g) => {
+      if (cat && cat !== '全部' && g.category !== cat && g.target.category !== cat) return false;
+      if (kw && altBlob(g).indexOf(kw) === -1) return false;
+      return true;
+    });
+  }
+
+  function alternativeCategories(groups) {
+    const seen = [];
+    groups.forEach((g) => { if (g.category && seen.indexOf(g.category) === -1) seen.push(g.category); });
+    return seen;
+  }
+
+  function renderAlternativesPanel() {
+    const groups = normalizedAlternatives();
+    const cats = ['全部'].concat(alternativeCategories(groups));
+    const filtered = filterAlternatives(groups, state.altKeyword, state.altCategory);
+    const itemsById = {};
+    Object.keys(data).forEach((key) => {
+      if (Array.isArray(data[key])) data[key].forEach((it) => { if (it && it.id) itemsById[it.id] = it; });
+    });
+    const linkFor = (obj) => {
+      const found = itemsById[obj.id];
+      const safe = found && sanitizeHttpUrl(found.url);
+      return safe
+        ? `<a class="alt-chip" href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(obj.name)}</a>`
+        : `<span class="alt-chip">${escapeHtml(obj.name)}</span>`;
+    };
+    const cards = filtered.map((g) => {
+      const t = g.target;
+      const found = itemsById[t.id];
+      const safe = found && sanitizeHttpUrl(found.url);
+      const targetHtml = safe
+        ? `<a class="alt-target" href="${escapeHtml(safe)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.name)}</a>`
+        : `<span class="alt-target">${escapeHtml(t.name)}</span>`;
+      const chips = g.substitutes.map(linkFor).join('');
+      return `<article class="alt-card">
+        <div class="alt-head">${targetHtml}<span class="alt-arrow">→ 开源 / 免费替代</span></div>
+        <div class="alt-subs">${chips}</div>
+        <p class="alt-reason">${escapeHtml(g.reason || '')}</p>
+        <button class="panel-btn subtle" type="button" data-add-alt="${escapeHtml(t.id)}">收藏这组平替</button>
+      </article>`;
+    }).join('');
+    const catChips = cats.map((c) => `<button class="spot-chip${state.altCategory === c ? ' active' : ''}" type="button" data-alt-category="${escapeHtml(c)}" aria-pressed="${state.altCategory === c}">${escapeHtml(c)}</button>`).join('');
+    return `<section class="panel-section" aria-label="平替雷达">
+      <h2>平替雷达 · 开源 / 免费替代</h2>
+      <p class="panel-lead">给商业工具找开源或免费的同类替代。仅陈述可核对的开源 / 免费 / 可自部署差异，具体能力请自行核对。</p>
+      <div class="decision-controls">
+        <input data-alt-keyword value="${escapeHtml(state.altKeyword)}" placeholder="搜工具名 / 场景，例如 ChatGPT、图像、编程" />
+      </div>
+      <div class="alt-cats" role="group" aria-label="场景分类">${catChips}</div>
+      <div class="meta-row"><span>匹配 ${filtered.length} / ${groups.length} 组平替关系</span></div>
+      <div class="alt-wrap">${cards || '<div class="alt-empty">没有匹配的平替关系。换个关键词，或点「全部」看所有。</div>'}</div>
+    </section>`;
   }
 
   function renderRecipesPanel() {
@@ -1677,13 +1753,17 @@
     }
     const special =
       state.activeTab === '方案中心'
-        ? (state.workbenchView === '选型决策器'
+        ? (state.workbenchView === '平替雷达'
+          ? renderAlternativesPanel()
+          : state.workbenchView === '选型决策器'
           ? renderDecisionPanel()
           : state.workbenchView === '我的工作台'
           ? renderWorkspacePanel()
           : renderRecipesPanel())
         : state.activeTab === '场景配方'
         ? renderRecipesPanel()
+        : state.activeTab === '平替雷达'
+        ? renderAlternativesPanel()
         : state.activeTab === '选型决策器'
         ? renderDecisionPanel()
         : state.activeTab === '我的工作台'
@@ -2034,6 +2114,40 @@
       state.workbenchView = wbView.getAttribute('data-workbench-view') || '场景配方';
       closeFilterDrawer();
       renderWithFocusRestore();
+      return;
+    }
+
+    // #200 平替雷达：场景分类 chip
+    const altCat = event.target.closest('[data-alt-category]');
+    if (altCat) {
+      state.altCategory = altCat.getAttribute('data-alt-category') || '全部';
+      renderWithFocusRestore();
+      return;
+    }
+
+    // #200 平替雷达：收藏这组平替，复用工作台收藏机制（按 key 幂等）。
+    const addAlt = event.target.closest('[data-add-alt]');
+    if (addAlt) {
+      const tid = addAlt.getAttribute('data-add-alt') || '';
+      const group = normalizedAlternatives().find((g) => g.target.id === tid);
+      if (group) {
+        const key = '平替:平替雷达:' + group.target.name;
+        if (state.workspace.favorites.some((f) => f.key === key)) {
+          window.alert('这组平替已在工作台中。');
+        } else {
+          const found = Object.keys(data).reduce((acc, k) => {
+            if (!acc && Array.isArray(data[k])) acc = data[k].find((it) => it && it.id === tid);
+            return acc;
+          }, null);
+          state.workspace.favorites.push({
+            key, kind: '平替', section: '平替雷达', name: group.target.name,
+            url: found && sanitizeHttpUrl(found.url) ? found.url : '',
+            tags: group.substitutes.map((s) => s.name)
+          });
+          saveWorkspace();
+          render();
+        }
+      }
       return;
     }
 
@@ -2441,16 +2555,19 @@
     if (!input.matches || input.isComposing) return;
     if (input.matches('[data-recipe-search]')) state.recipeSearch = input.value || '';
     else if (input.matches('[data-workspace-search]')) state.workspaceSearch = input.value || '';
+    else if (input.matches('[data-alt-keyword]')) state.altKeyword = input.value || '';
     else return;
     window.clearTimeout(panelSearchTimer);
     panelSearchTimer = window.setTimeout(() => {
       panelSearchTimer = null;
       const active = document.activeElement;
-      const wasTyping = active && active.matches && (active.matches('[data-recipe-search]') || active.matches('[data-workspace-search]'));
+      const wasTyping = active && active.matches && (active.matches('[data-recipe-search]') || active.matches('[data-workspace-search]') || active.matches('[data-alt-keyword]'));
       const caret = wasTyping && typeof active.selectionStart === 'number' ? active.selectionStart : 0;
       render();
       if (wasTyping) {
-        const next = app.querySelector(state.activeTab === '场景配方' ? '[data-recipe-search]' : '[data-workspace-search]');
+        const next = app.querySelector(state.activeTab === '场景配方' ? '[data-recipe-search]'
+          : state.activeTab === '方案中心' && state.workbenchView === '平替雷达' ? '[data-alt-keyword]'
+          : '[data-workspace-search]');
         if (next) {
           next.focus();
           next.setSelectionRange(caret, caret);

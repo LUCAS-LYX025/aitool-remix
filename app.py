@@ -19,6 +19,7 @@ from streamlit.components.v1 import html as st_component_html
 # Architecture #A-1: pure helpers live in core/pure.py. Re-exported here to
 # keep app.py's public surface and all existing callers unchanged.
 from core.pure import (
+    _alternative_blob,
     _compare_scenarios,
     _countdown_text,
     _emotion_tag,
@@ -39,10 +40,14 @@ from core.pure import (
     _tier_rank,
     _truncate,
     _verdict,
+    alternative_categories,
     contains_term,
+    filter_alternatives,
     get_domain,
     get_hostname,
     hot_rotation_batch,
+    normalized_alternatives,
+    reverse_alternatives,
     section_payload,
     text_blob,
 )
@@ -81,9 +86,10 @@ LEGACY_CATEGORY_ALIASES = {"Prompt": "AI提示指令"}
 RECIPE_TAB = "场景配方"
 DECISION_TAB = "选型决策器"
 WORKSPACE_TAB = "我的工作台"
-# #149: 三个功能栏合并成「方案中心」一栏，内部用侧栏在 配方 / 选型 / 工作台 之间切换。
+ALTERNATIVES_TAB = "平替雷达"
+# #149: 四个功能视图合并成「方案中心」一栏，内部用侧栏在 配方 / 平替 / 选型 / 工作台 之间切换。
 WORKBENCH_TAB = "方案中心"
-WORKBENCH_VIEWS = ("场景配方", "选型决策器", "我的工作台")
+WORKBENCH_VIEWS = ("场景配方", ALTERNATIVES_TAB, "选型决策器", "我的工作台")
 LINK_STATUS_PATH = BASE_DIR / "link-status.json"
 AI_NEWS_FEEDS = [
     {
@@ -5697,7 +5703,7 @@ def render_ui_bridge() -> None:
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
     "技术资源库": ("测试工具 + 学习资源 + 开发资源", "接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。"),
-    "方案中心": ("方案中心", "场景配方 · 选型决策器 · 我的工作台：把工具组合成可复用方案，按权重选型，收进自己的工作台。"),
+    "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 我的工作台：把工具组合成方案，为商业工具找开源平替，按权重选型，收进工作台。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
 }
@@ -7509,6 +7515,81 @@ def supports_private_deploy(item: dict) -> bool:
     return any(x in blob for x in ("私有部署", "本地部署", "自托管", "self-host", "self host", "docker", "离线"))
 
 
+# #200 平替雷达：按商业工具查开源/免费替代，逻辑复用 core.pure。
+# 展示只陈述可核对的客观差异（是否开源/免费/可自部署），不编造能力事实。
+_ALT_CARD_CSS = """
+<style>
+.alt-wrap { display:flex; flex-direction:column; gap:14px; margin:6px 0 4px; }
+.alt-card { border:1px solid rgba(127,127,127,.28); border-radius:12px; padding:14px 16px;
+  background:rgba(127,127,127,.05); }
+.alt-head { display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.alt-target { font-size:1.06rem; font-weight:700; }
+.alt-arrow { color:#e0673b; font-weight:700; }
+.alt-subs { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.alt-chip { display:inline-flex; align-items:center; gap:6px; padding:5px 11px; border-radius:999px;
+  background:rgba(76,175,80,.14); border:1px solid rgba(76,175,80,.4); font-size:.9rem;
+  text-decoration:none; }
+.alt-chip:hover { background:rgba(76,175,80,.26); }
+.alt-reason { font-size:.86rem; opacity:.82; line-height:1.6; margin:4px 0 0; }
+.alt-empty { padding:28px; text-align:center; opacity:.7; }
+</style>
+"""
+
+
+def render_alternatives_tab(data: dict) -> None:
+    st.markdown("#### 平替雷达 · 开源 / 免费替代")
+    st.caption("给商业工具找开源或免费的同类替代。仅陈述可核对的开源 / 免费 / 可自部署差异，具体能力请自行核对。")
+    groups = normalized_alternatives(data)
+    if not groups:
+        st.info("暂无平替数据。")
+        return
+    cats = ["全部"] + alternative_categories(groups)
+    col1, col2 = st.columns([2, 1])
+    with col1:
+        kw = st.text_input("搜工具名 / 场景", key="alt_keyword", placeholder="例如：ChatGPT、图像、编程")
+    with col2:
+        cat = st.selectbox("场景分类", cats, key="alt_category")
+    filtered = filter_alternatives(groups, kw, cat)
+    st.caption(f"匹配 {len(filtered)} / {len(groups)} 组平替关系")
+    if not filtered:
+        st.info("没有匹配的平替关系。换个关键词，或点「全部」看所有。")
+        return
+    st.markdown(_ALT_CARD_CSS, unsafe_allow_html=True)
+    by_id = {
+        t["id"]: t
+        for key in ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
+        for t in data.get(key, [])
+    }
+    for g in filtered:
+        target = g["target"]
+        target_url = str((by_id.get(target["id"]) or {}).get("url") or "")
+        target_label = (
+            f"[{escape(target['name'])}]({_safe_href(target_url)})" if target_url else escape(target["name"])
+        )
+        chips = "".join(
+            f'<a class="alt-chip" href="{_safe_href(str((by_id.get(s["id"]) or {}).get("url") or "#"))}" '
+            f'target="_blank" rel="noopener">{escape(s["name"])}</a>'
+            for s in g["substitutes"]
+        )
+        reason = escape(g["reason"])
+        st.markdown(
+            f'<div class="alt-card"><div class="alt-head">'
+            f'<span class="alt-target">{target_label}</span>'
+            f'<span class="alt-arrow">→ 开源 / 免费替代</span></div>'
+            f'<div class="alt-subs">{chips}</div>'
+            f'<p class="alt-reason">{reason}</p></div>',
+            unsafe_allow_html=True,
+        )
+        # 可加入工作台：复用工作台收藏机制，来源标注「平替雷达」。
+        favorite_label = f"收藏这组平替（{target['name']}）"
+        if st.button(favorite_label, key=f"alt_add_{target['id']}"):
+            added = _workspace_add(
+                _workspace_ref(
+                    "平替", "平替雷达", str(target["name"]), target_url,
+                    tags=[str(s["name"]) for s in g["substitutes"]],
+                )
+            )
+            st.success("已加入「我的工作台」。" if added else "这组平替已在工作台中。")
 
 
 def render_recipe_tab(data: dict) -> None:
@@ -7969,10 +8050,14 @@ def main() -> None:
         render_page_cover(WORKBENCH_TAB)
         if view == RECIPE_TAB:
             render_recipe_tab(data)
+        elif view == ALTERNATIVES_TAB:
+            render_alternatives_tab(data)
         elif view == DECISION_TAB:
             render_decision_tab(data)
         else:
             render_workspace_tab(data)
+    elif active_tab == ALTERNATIVES_TAB:
+        render_alternatives_tab(data)
     elif active_tab == RECIPE_TAB:
         render_recipe_tab(data)
     elif active_tab == DECISION_TAB:

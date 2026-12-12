@@ -20,7 +20,7 @@ test.describe('v1.2.0 新特性', () => {
     await expect(screen.getByText('测试工具 + 学习资源', { exact: false })).toBeVisible();
   });
 
-  test('方案中心三视图可互相切换', async ({ app, screen }) => {
+  test('方案中心四个视图可互相切换', async ({ app, screen }) => {
     await app.open();
     await screen.getByRole('tab', '方案中心').tap();
 
@@ -29,6 +29,9 @@ test.describe('v1.2.0 新特性', () => {
 
     await screen.getByRole('button', '我的工作台').tap();
     await expect(screen.getByRole('heading', '我的工作台')).toBeVisible();
+
+    await screen.getByRole('button', '平替雷达', { exact: false }).tap();
+    await expect(screen.getByRole('heading', '平替雷达', { exact: false })).toBeVisible();
 
     await screen.getByRole('button', '场景配方', { exact: false }).tap();
     await expect(screen.getByRole('heading', '场景配方库')).toBeVisible();

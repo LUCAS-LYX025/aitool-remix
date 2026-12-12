@@ -366,3 +366,79 @@ def _verdict(score: int) -> str:
         return "备选"
     return "不推荐"
 
+
+
+# --- 平替雷达（alternatives radar）------------------------------------
+# curated 平替关系：每条 target 指向若干开源/免费 substitutes。
+# 纯函数供 Streamlit 与静态端共用同一套过滤口径；静态端在 app.js 里
+# 有同构实现，测试用共享断言锁住两端一致性。
+
+def normalized_alternatives(data: dict) -> list[dict]:
+    """Return well-formed alternative groups, tolerating missing/legacy data."""
+    groups = []
+    for alt in data.get("alternatives", []) or []:
+        if not isinstance(alt, dict):
+            continue
+        target = alt.get("target")
+        subs = alt.get("substitutes")
+        if not isinstance(target, dict) or not str(target.get("name") or "").strip():
+            continue
+        if not isinstance(subs, list) or not subs:
+            continue
+        clean_subs = [
+            {"id": str(s.get("id") or ""), "name": str(s.get("name") or ""),
+             "category": str(s.get("category") or "")}
+            for s in subs if isinstance(s, dict) and str(s.get("name") or "").strip()
+        ]
+        if not clean_subs:
+            continue
+        groups.append({
+            "target": {
+                "id": str(target.get("id") or ""),
+                "name": str(target.get("name") or ""),
+                "category": str(target.get("category") or ""),
+            },
+            "category": str(alt.get("category") or ""),
+            "substitutes": clean_subs,
+            "reason": str(alt.get("reason") or ""),
+        })
+    return groups
+
+
+def _alternative_blob(group: dict) -> str:
+    parts = [group["target"]["name"], group["target"]["category"], group["category"], group["reason"]]
+    parts.extend(s["name"] for s in group["substitutes"])
+    parts.extend(s["category"] for s in group["substitutes"])
+    return " ".join(parts).lower()
+
+
+def filter_alternatives(groups: list[dict], keyword: str = "", category: str = "") -> list[dict]:
+    """Filter groups by keyword (matches target OR substitute) and category."""
+    kw = str(keyword or "").strip().lower()
+    cat = str(category or "").strip()
+    out = []
+    for g in groups:
+        if cat and cat != "全部" and g["category"] != cat and g["target"]["category"] != cat:
+            continue
+        if kw and kw not in _alternative_blob(g) and not any(contains_term(s["name"], kw) for s in g["substitutes"]):
+            continue
+        out.append(g)
+    return out
+
+
+def alternative_categories(groups: list[dict]) -> list[str]:
+    """Stable category list in first-seen order for the filter chips."""
+    seen: list[str] = []
+    for g in groups:
+        cat = g["category"]
+        if cat and cat not in seen:
+            seen.append(cat)
+    return seen
+
+
+def reverse_alternatives(groups: list[dict], tool_name: str) -> list[dict]:
+    """Given a tool name, return groups where it is a recommended substitute."""
+    name = str(tool_name or "").strip().lower()
+    if not name:
+        return []
+    return [g for g in groups if any(s["name"].lower() == name for s in g["substitutes"])]

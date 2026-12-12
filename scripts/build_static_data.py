@@ -105,6 +105,8 @@ def build_payload() -> dict:
     # 保持 data.json / data.js / ?ann= 深链三处共用同一标识。
     payload["announcement"] = data.get("announcement", {})
     payload["recipes"] = data.get("recipes", [])
+    # #200: 平替雷达（商业工具 → 开源/免费替代）与 Streamlit 端同源。
+    payload["alternatives"] = data.get("alternatives", [])
     # #128: the toolkit tab is static content, so the static build renders the
     # same copy as the Streamlit app instead of dropping the tab entirely.
     payload["toolset"] = data.get("toolset", {})

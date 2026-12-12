@@ -2641,6 +2641,28 @@ html[data-theme="dark"] .skillhot-card { background: #1f2833; border-color: #334
 .spot-chip:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; }
 @media (min-width: 992px) { .spot-chip { min-height: 40px; } }
 
+/* #200 平替雷达：场景分类 chip 独立于 category-row，桌面端也要可见。 */
+.alt-cats {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px;
+}
+.alt-wrap { display: flex; flex-direction: column; gap: 14px; margin: 6px 0 4px; }
+.alt-card {
+  border: 1px solid var(--color-border); border-radius: 12px; padding: 14px 16px;
+  background: var(--color-surface);
+}
+.alt-head { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.alt-target { font-size: 1.06rem; font-weight: 700; color: var(--color-text); }
+.alt-arrow { color: #e0673b; font-weight: 700; }
+.alt-subs { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0; }
+.alt-chip {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  background: rgba(76, 175, 80, .14); border: 1px solid rgba(76, 175, 80, .4);
+  font-size: .9rem; color: var(--color-text); text-decoration: none;
+}
+a.alt-chip:hover { background: rgba(76, 175, 80, .26); }
+.alt-reason { font-size: .86rem; opacity: .82; line-height: 1.6; margin: 4px 0 0; }
+.alt-empty { padding: 28px; text-align: center; opacity: .7; }
+
 .page-head {
   padding: 18px 4px 10px;
 }
