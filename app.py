@@ -4398,6 +4398,107 @@ _HEADER_CSS = r"""
 
         html[data-theme="dark"] .side-caret.open { border-top-color: #a9b0ff !important; }
 
+        /* #201 深色补全：L2 聚焦头 / 封面卡 / Skill 热点 / 每日快讯 / Streamlit 原生筛选。
+           这些组件此前只在浅色定义（部分 var(--color-*) 令牌在 Streamlit 端无定义，
+           回退到 #fff），深色下露白。统一在此覆盖，配色沿用上面的深色体系。 */
+        html[data-theme="dark"] .spotlight,
+        html[data-theme="dark"] .page-cover {
+            background: linear-gradient(100deg, #232746 0%, #1b1e22 46%, #2e2030 100%) !important;
+            border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .spotlight-title,
+        html[data-theme="dark"] .cover-title { color: #e6e8ea !important; }
+        html[data-theme="dark"] .spotlight-desc,
+        html[data-theme="dark"] .cover-desc { color: #9aa1ab !important; }
+        html[data-theme="dark"] .spot-chip {
+            background: #26292e !important; border-color: #3a4048 !important; color: #c9ced4 !important;
+        }
+        html[data-theme="dark"] .spot-chip:hover { color: #e6e8ea !important; border-color: #5961f9 !important; }
+        html[data-theme="dark"] .spot-chip.active,
+        html[data-theme="dark"] .spot-chip.active:hover {
+            background: #4c53c9 !important; color: #fff !important; border-color: transparent !important;
+        }
+        html[data-theme="dark"] .cover-badge {
+            background: rgba(38, 41, 46, .9) !important; border-color: #3a4048 !important; color: #b9c0c8 !important;
+        }
+        html[data-theme="dark"] .toolset-btn-secondary {
+            background: rgba(139, 145, 255, .12) !important; border-color: #5961f9 !important; color: #b9c6ff !important;
+        }
+        /* Skill 热点卡 */
+        html[data-theme="dark"] .skillhot-shell {
+            border-color: #343a41 !important;
+            background: linear-gradient(155deg, #1b1e22, #20252b) !important;
+            box-shadow: none !important;
+        }
+        html[data-theme="dark"] .skillhot-card {
+            background: #22262b !important; border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .skillhot-name { color: #e6e8ea !important; }
+        html[data-theme="dark"] .skillhot-desc,
+        html[data-theme="dark"] .skillhot-row { color: #a9b0ba !important; }
+        html[data-theme="dark"] .skillhot-row a { color: #8fa8ff !important; }
+        html[data-theme="dark"] .skillhot-star {
+            background: #3a2d1c !important; border-color: #6b4f28 !important; color: #f0c48a !important;
+        }
+        html[data-theme="dark"] .skillhot-tag {
+            background: #262b3a !important; border-color: #37406a !important; color: #b4c0e0 !important;
+        }
+        html[data-theme="dark"] .skillhot-archived {
+            background: #33373d !important; border-color: #454b53 !important; color: #aeb4ba !important;
+        }
+        html[data-theme="dark"] .skillhot-status { color: #8b929a !important; }
+        /* 每日快讯：大壳 / 头 / 日期 / 条目 / 摘要 / 来源 */
+        html[data-theme="dark"] .news-shell,
+        html[data-theme="dark"] .daily-digest {
+            background: #1b1e22 !important; border-color: #343a41 !important; box-shadow: none !important;
+        }
+        html[data-theme="dark"] .news-head,
+        html[data-theme="dark"] .daily-digest-head {
+            background: linear-gradient(90deg, #262a44, #2e2030) !important; border-bottom-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .news-title-main,
+        html[data-theme="dark"] .daily-digest-head { color: #c3c8ff !important; }
+        html[data-theme="dark"] .daily-digest-head span { color: #8b929a !important; }
+        html[data-theme="dark"] .news-meta,
+        html[data-theme="dark"] .news-summary,
+        html[data-theme="dark"] .news-source-line { color: #a9b0ba !important; }
+        html[data-theme="dark"] .digest-day-label { color: #a9b0ff !important; }
+        html[data-theme="dark"] .digest-day-mark { background: #8b91ff !important; }
+        html[data-theme="dark"] .digest-title a,
+        html[data-theme="dark"] .news-link { color: #e6e8ea !important; }
+        html[data-theme="dark"] .digest-title a:hover,
+        html[data-theme="dark"] .news-link:hover { color: #8f98ff !important; }
+        html[data-theme="dark"] .digest-item { border-bottom-color: #343a41 !important; }
+        html[data-theme="dark"] .digest-item:hover { background: #22262b !important; }
+        html[data-theme="dark"] .daily-intro { color: #a9b0ba !important; }
+        html[data-theme="dark"] .agent-hot-card {
+            background: linear-gradient(165deg, #1b1e22, #202a33) !important; border-color: #343a41 !important;
+        }
+        html[data-theme="dark"] .agent-topic-tag {
+            background: #262b3a !important; border-color: #37406a !important; color: #b4c0e0 !important;
+        }
+        /* Streamlit 原生 multiselect / selectbox（来源、区域、时间范围、对比项）。
+           1.32+ 用 react-aria-ComboBox，外壳是它下面首个 div，旧 data-baseweb 选择器不再命中。 */
+        html[data-theme="dark"] [data-testid="stMultiSelect"] .react-aria-ComboBox > div:first-child,
+        html[data-theme="dark"] [data-testid="stSelectbox"] .react-aria-ComboBox > div:first-child,
+        html[data-theme="dark"] [data-testid="stMultiSelect"] [data-baseweb="select"],
+        html[data-theme="dark"] [data-testid="stSelectbox"] [data-baseweb="select"] {
+            background: #26292e !important; border-color: #3a4048 !important;
+        }
+        html[data-theme="dark"] [data-testid="stMultiSelect"] [data-baseweb="tag"],
+        html[data-theme="dark"] [data-testid="stMultiSelect"] [data-baseweb="tag"] span,
+        html[data-theme="dark"] [data-testid="stMultiSelect"] [data-testid="stMultiSelectTagsContainer"] span {
+            background: #2d3160 !important; color: #c3c8ff !important;
+        }
+        html[data-theme="dark"] [data-testid="stMultiSelect"] svg { fill: #c3c8ff !important; }
+        html[data-theme="dark"] [data-testid="stMultiSelect"] input,
+        html[data-theme="dark"] [data-testid="stSelectbox"] input { color: #e6e8ea !important; }
+        html[data-theme="dark"] [data-baseweb="menu"],
+        html[data-theme="dark"] [data-testid="stMultiSelect"] [role="listbox"] {
+            background: #26292e !important; border-color: #3a4048 !important; color: #e6e8ea !important;
+        }
+        html[data-theme="dark"] [role="option"]:hover { background: #2d3160 !important; }
+
         </style>
 """
 
@@ -4896,34 +4997,49 @@ _UI_BRIDGE_JS = """
     btn.hidden = y < 360;
   }
 
+  // #201: 悬浮按钮挂在 parent document 的 <html> 上，桥接脚本却跑在
+  // components.html 的 iframe 里。栏目切换触发 rerun 时 iframe 重建，旧的
+  // addEventListener 回调属于已销毁的 realm → 按钮还在、点击却毫无反应。
+  // 因此 handler 统一走「先 remove 旧引用、再绑当前 realm 新函数」的幂等重绑，
+  // 每次 bridge 重跑都会刷新；函数引用存在 parent win 上跨 iframe 保留。
+  function onFloatTopClick() {
+    var main = doc.querySelector('.stMain');
+    if (main && main.scrollTo) main.scrollTo({ top: 0, behavior: 'smooth' });
+    else win.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function onFloatThemeClick() {
+    var next = floatThemeNow() === 'dark' ? 'light' : 'dark';
+    try { win.localStorage.setItem(FLOAT_THEME_KEY, next); } catch (e) {}
+    applyFloatTheme(next);
+  }
+  function rebindFloatHandler(sel, fnKey, fn) {
+    var el = doc.querySelector(sel);
+    if (!el) return;
+    try { if (win[fnKey]) el.removeEventListener('click', win[fnKey]); } catch (e) {}
+    el.addEventListener('click', fn);
+    win[fnKey] = fn;
+  }
   function ensureFloatActions() {
-    if (doc.querySelector('[data-aitool-float]')) {
-      updateFloatThemeButton();
-      updateFloatTop();
-      return;
+    var wrap = doc.querySelector('[data-aitool-float]');
+    if (!wrap) {
+      if (!doc.documentElement) return;
+      // 挂在 <html> 直属层（React 根树之外）：只改自己创建的节点，
+      // 不碰 React 管的任何子树，removeChild 冲突从结构上不可能发生。
+      wrap = doc.createElement('div');
+      wrap.className = 'aitool-float-actions';
+      wrap.setAttribute('data-aitool-float', '');
+      wrap.innerHTML =
+        '<button class="aitool-float-btn" type="button" data-aitool-top aria-label="回到顶部" title="回到顶部" hidden>' + FLOAT_UP_SVG + '</button>' +
+        '<button class="aitool-float-btn" type="button" data-aitool-theme aria-label="切换到深色模式" title="切换深浅色">' + FLOAT_MOON_SVG + '</button>';
+      doc.documentElement.appendChild(wrap);
     }
-    if (!doc.documentElement) return;
-    // 挂在 <html> 直属层（React 根树之外）：只改自己创建的节点，
-    // 不碰 React 管的任何子树，removeChild 冲突从结构上不可能发生。
-    var wrap = doc.createElement('div');
-    wrap.className = 'aitool-float-actions';
-    wrap.setAttribute('data-aitool-float', '');
-    wrap.innerHTML =
-      '<button class="aitool-float-btn" type="button" data-aitool-top aria-label="回到顶部" title="回到顶部" hidden>' + FLOAT_UP_SVG + '</button>' +
-      '<button class="aitool-float-btn" type="button" data-aitool-theme aria-label="切换到深色模式" title="切换深浅色">' + FLOAT_MOON_SVG + '</button>';
-    doc.documentElement.appendChild(wrap);
-
-    wrap.querySelector('[data-aitool-top]').addEventListener('click', function () {
-      var main = doc.querySelector('.stMain');
-      if (main && main.scrollTo) main.scrollTo({ top: 0, behavior: 'smooth' });
-      else win.scrollTo({ top: 0, behavior: 'smooth' });
-    });
-    wrap.querySelector('[data-aitool-theme]').addEventListener('click', function () {
-      var next = floatThemeNow() === 'dark' ? 'light' : 'dark';
-      try { win.localStorage.setItem(FLOAT_THEME_KEY, next); } catch (e) {}
-      applyFloatTheme(next);
-    });
+    rebindFloatHandler('[data-aitool-top]', '__floatTopHandler', onFloatTopClick);
+    rebindFloatHandler('[data-aitool-theme]', '__floatThemeHandler', onFloatThemeClick);
+    if (win.__floatScrollHandler) {
+      try { doc.removeEventListener('scroll', win.__floatScrollHandler, true); } catch (e) {}
+    }
     doc.addEventListener('scroll', updateFloatTop, { capture: true, passive: true });
+    win.__floatScrollHandler = updateFloatTop;
     updateFloatThemeButton();
     updateFloatTop();
   }
