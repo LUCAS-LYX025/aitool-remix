@@ -718,35 +718,42 @@ def decision_replay_table(records: list[dict]) -> str:
 # compare.price / compare.openSource 是人工整理且「仅供参考」的字段；这里只
 # 把它们原样映射成可展示的只读徽标，不做任何能力推断，也不编造免费额度。
 
+# 价格字段的口语写法归一成短标签：
+# - 「免费+付费」是 Freemium，独立成「免费增值」（单独配色，不误导成全免费）；
+# - 「免费/开源」把开源语义让给 openSource 徽标，避免出现「免费/开源」+「开源」双重表达。
+_PRICE_LABELS = {"免费+付费": "免费增值", "免费/开源": "免费"}
+_PRICE_UNKNOWN = ("未知", "未核实", "不适用")
+
+
 def price_license_badges(item: dict) -> list[dict]:
     """Return read-only price/license badges from compare fields.
 
-    Each badge: {'text': str, 'tone': 'free'|'paid'|'open'|'closed'|'na'}.
-    Unknown/missing values produce a single '待核实' badge, never a guess.
+    Each badge: {'text': str, 'tone': 'free'|'mix'|'paid'|'open'|'closed'|'na'}.
+    Unknown/missing values produce **no badge at all**: 未收录不是一条信息，
+    不该在每张卡上占一个灰标签。绝不推断或编造免费额度。
     """
     compare = (item or {}).get("compare", {}) or {}
     if not isinstance(compare, dict):
         compare = {}
     badges: list[dict] = []
     price = str(compare.get("price") or "").strip()
-    if price and not any(x in price for x in ("未知", "未核实", "不适用")):
-        if "免费" in price and "付费" in price:
+    if price and not any(x in price for x in _PRICE_UNKNOWN):
+        label = _PRICE_LABELS.get(price, price)
+        if label == "免费增值":
+            tone = "mix"
+        elif "免费" in label:
             tone = "free"
-        elif "免费" in price:
-            tone = "free"
-        elif "付费" in price or "订阅" in price:
+        elif "付费" in label or "订阅" in label:
             tone = "paid"
         else:
             tone = "na"
-        badges.append({"text": price, "tone": tone})
+        badges.append({"text": label, "tone": tone})
     opensource = str(compare.get("openSource") or "").strip()
-    if opensource and not any(x in opensource for x in ("未知", "未核实", "不适用")):
+    if opensource and not any(x in opensource for x in _PRICE_UNKNOWN):
         if opensource == "是":
             badges.append({"text": "开源", "tone": "open"})
         elif opensource == "部分":
             badges.append({"text": "部分开源", "tone": "open"})
         elif opensource == "否":
             badges.append({"text": "闭源", "tone": "closed"})
-    if not badges:
-        badges.append({"text": "价格/许可待核实", "tone": "na"})
     return badges

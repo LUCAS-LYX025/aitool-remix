@@ -1369,8 +1369,8 @@ test('#205: 空结果时给出引导式提示', async () => {
   dom.window.close();
 });
 
-// #206 价格/许可徽标
-test('#206: 工具卡片渲染价格/许可只读徽标', () => {
+// #206 价格/许可徽标（归一化的短标签，未收录不占位）
+test('#206: 工具卡片只渲染简洁有标志的价格/许可徽标', () => {
   const dom = boot();
   const { document, window } = dom.window;
   // 技术资源库走标准 renderCard 网格（首页首屏是 curated 板块，结构不同）
@@ -1378,8 +1378,16 @@ test('#206: 工具卡片渲染价格/许可只读徽标', () => {
   tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const badges = [...document.querySelectorAll('.card-badges .pl-badge, .mini-badges .pl-badge')];
   assert.ok(badges.length > 0, 'price/license badges render on cards');
-  assert.ok(badges.some((b) => /免费|付费/.test(b.textContent)), 'a price badge is shown');
+  const allowed = new Set(['免费', '免费增值', '付费', '按量付费', '开源', '部分开源', '闭源']);
+  assert.ok(badges.every((b) => allowed.has(b.textContent)), 'only short canonical labels');
+  assert.ok(!badges.some((b) => /价格未收录|免费\+付费|免费\/开源|价格\/许可待核实/.test(b.textContent)),
+    'no verbose or duplicate labels');
+  assert.ok(document.querySelectorAll('.card-badges:empty, .mini-badges:empty').length === 0,
+    'no empty badge container left behind');
   assert.ok(badges.every((b) => b.getAttribute('title') && b.getAttribute('title').includes('仅供参考')),
     'badges are marked as reference-only');
+  assert.ok(badges.every((b) => b.getAttribute('title').includes('请以官网为准')),
+    'badges point users to the official site');
+  assert.ok(!document.querySelector('.mini-update'), 'no redundant per-card update link');
   dom.window.close();
 });

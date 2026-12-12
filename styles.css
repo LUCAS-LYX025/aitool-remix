@@ -2490,10 +2490,12 @@ html[data-theme="dark"] .skillhot-card { background: #1f2833; border-color: #334
 .mini-card {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 9px;
   padding: 11px 10px;
   min-width: 0;
+  /* 徽标脱离文档流后统一高度，带/不带标签的卡片尺寸一致 */
+  min-height: 78px;
   background: #ffffff;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -2539,6 +2541,7 @@ html[data-theme="dark"] .skillhot-card { background: #1f2833; border-color: #334
   width: 26px;
   height: 26px;
   flex: 0 0 26px;
+  margin-top: 3px;
   border-radius: 7px;
   object-fit: contain;
   background: #ffffff;
@@ -2730,19 +2733,36 @@ a.alt-chip:hover { background: rgba(76, 175, 80, .26); }
 
 /* #206 价格/许可只读徽标（compare 现成字段，仅供参考） */
 .card-badges { display: flex; flex-wrap: wrap; gap: 4px; margin: 6px 0; }
+/* 迷你卡里徽标固定在底部，不撑高卡片（与 app.py 同值） */
+.mini-badges {
+  position: absolute; left: 45px; bottom: 5px;
+  display: flex; flex-wrap: nowrap; gap: 4px; margin: 0;
+  max-width: calc(100% - 52px); overflow: hidden;
+}
 .pl-badge {
-  display: inline-block; padding: 1px 7px; border-radius: 8px;
-  font-size: .72rem; font-weight: 600; line-height: 1.5; border: 1px solid transparent;
+  display: inline-block; padding: 0 6px; border-radius: 6px;
+  font-size: .68rem; font-weight: 600; line-height: 1.45; border: 1px solid transparent;
 }
 .pl-free { background: #e8f6ec; color: #1e7a3c; border-color: #bfe3ca; }
+.pl-mix { background: #eef0ff; color: #4c53c9; border-color: #c9ceff; }
 .pl-paid { background: #fff2e3; color: #a35b00; border-color: #f4d6a8; }
 .pl-open { background: #e9f4ff; color: #175f96; border-color: #bcdcf5; }
 .pl-closed { background: #f2f3f5; color: #6b7280; border-color: #dfe2e6; }
 .pl-na { background: #f5f5f5; color: #8a8f98; border-color: #e5e6e8; }
-html[data-theme="dark"] .pl-free { background: #1c3a28; color: #7fd39c; border-color: #2f5a40; }
-html[data-theme="dark"] .pl-paid { background: #3a2c18; color: #e8b56a; border-color: #5a4628; }
-html[data-theme="dark"] .pl-open { background: #1c3448; color: #8fc4ea; border-color: #2d5470; }
-html[data-theme="dark"] .pl-closed, html[data-theme="dark"] .pl-na { background: #2a2d31; color: #a8adb5; border-color: #3a3e44; }
+/* 深色：低饱和描边而非浅色实底；兜底标签最弱，避免满屏灰块（与 app.py 同值）。
+   选择器带徽标父级，避免被更宽泛的深色文字规则盖掉。 */
+html[data-theme="dark"] .mini-badges .pl-free,
+html[data-theme="dark"] .card-badges .pl-free { background: rgba(76, 175, 80, .14); color: #7fd39c; border-color: rgba(127, 211, 156, .30); }
+html[data-theme="dark"] .mini-badges .pl-mix,
+html[data-theme="dark"] .card-badges .pl-mix { background: rgba(124, 131, 255, .14); color: #a9b0ff; border-color: rgba(143, 152, 255, .30); }
+html[data-theme="dark"] .mini-badges .pl-paid,
+html[data-theme="dark"] .card-badges .pl-paid { background: rgba(232, 181, 106, .12); color: #e8b56a; border-color: rgba(232, 181, 106, .26); }
+html[data-theme="dark"] .mini-badges .pl-open,
+html[data-theme="dark"] .card-badges .pl-open { background: rgba(143, 196, 234, .12); color: #8fc4ea; border-color: rgba(143, 196, 234, .26); }
+html[data-theme="dark"] .mini-badges .pl-closed,
+html[data-theme="dark"] .card-badges .pl-closed,
+html[data-theme="dark"] .mini-badges .pl-na,
+html[data-theme="dark"] .card-badges .pl-na { background: rgba(255, 255, 255, .05); color: #9aa1ab; border-color: rgba(255, 255, 255, .10); }
 
 .page-head {
   padding: 18px 4px 10px;

@@ -1521,3 +1521,38 @@ def test_announcement_page_and_nav_are_dark_mode_ready():
     # 静态端：ann-footer 用 --color-neutral-100（浅米色），深色令牌不覆盖会露白，
     # 必须有专门覆盖；其余 ann-* 元素走语义令牌自动跟随。
     assert 'html[data-theme="dark"] .ann-footer' in styles
+
+    # #206 徽标：深色下浅色实底会变成一排白胶囊。选择器必须带 .mini-badges /
+    # .card-badges 父级，否则被 [stMarkdownContainer] span 的 !important 灰字盖掉。
+    for sel in (
+        'html[data-theme="dark"] .mini-badges .pl-free',
+        'html[data-theme="dark"] .card-badges .pl-free',
+        'html[data-theme="dark"] .mini-badges .pl-mix',
+        'html[data-theme="dark"] .card-badges .pl-mix',
+        'html[data-theme="dark"] .mini-badges .pl-na',
+        'html[data-theme="dark"] .card-badges .pl-na',
+    ):
+        assert sel in app_py, f"Streamlit 深色徽标缺少 {sel} 覆盖"
+        assert sel in styles, f"静态端深色徽标缺少 {sel} 覆盖"
+    assert 'rgba(255,255,255,.05)' in app_py, "兜底标签须为弱半透明底，不能是浅灰实底"
+
+    # 徽标文案双端同构：归一化的短标签 + 未收录不产徽标。
+    pure = (ROOT / 'core' / 'pure.py').read_text(encoding='utf-8')
+    js = (ROOT / 'app.js').read_text(encoding='utf-8')
+    for text in ('免费增值', '免费/开源', '免费+付费'):
+        assert text in pure and text in js, f"双端缺少价格归一化映射 {text}"
+    assert '价格未收录' not in pure and '价格未收录' not in js, "未收录不应再生成兜底标签"
+    assert '价格未收录' not in app_py, "Streamlit 端不应再渲染兜底标签"
+
+
+def test_mini_badges_do_not_break_card_grid():
+    """#206 布局：徽标脱离文档流固定在卡片底部，带/不带标签的卡片必须等高、
+    名称与描述位置一致；否则紧凑网格里少数带标签卡片会撑高整行显得不合群。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    styles = (ROOT / "styles.css").read_text(encoding="utf-8")
+    for css in (app_py, styles):
+        assert "min-height: 78px" in css, "迷你卡统一高度，网格行高不被徽标撑开"
+        assert "align-items: flex-start" in css, "内容顶端对齐，底部专门留给徽标"
+    assert ".mini-badges{position:absolute;left:45px;bottom:5px" in app_py
+    assert "position: absolute; left: 45px; bottom: 5px" in styles
+    assert ".card-badges,.mini-badges{" not in app_py, "大卡片与迷你卡的徽标布局已分开"

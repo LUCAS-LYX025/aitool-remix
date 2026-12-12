@@ -844,16 +844,57 @@ def test_decision_replay_table_tolerates_dirty_data(app_module):
 def test_price_license_badges_from_compare(app_module, data):
     byname = {t["name"]: t for t in data["aiTools"]}
     chatgpt = app_module.price_license_badges(byname["ChatGPT"])
-    assert any(b["text"] == "免费+付费" and b["tone"] == "free" for b in chatgpt)
+    assert any(b["text"] == "免费增值" and b["tone"] == "mix" for b in chatgpt)
     assert any(b["text"] == "闭源" and b["tone"] == "closed" for b in chatgpt)
     ds = app_module.price_license_badges(byname["DeepSeek"])
     assert any(b["text"] == "开源" and b["tone"] == "open" for b in ds)
 
 
-def test_price_license_badges_fallback_and_tolerance(app_module):
-    assert app_module.price_license_badges({"name": "x"}) == [
-        {"text": "价格/许可待核实", "tone": "na"}
+def test_price_license_badges_no_fallback_and_tolerance(app_module):
+    """未收录不是一条信息：缺字段 / 脏字段一律不产徽标。"""
+    assert app_module.price_license_badges({"name": "x"}) == []
+    assert app_module.price_license_badges({"compare": "bad"}) == []
+    assert app_module.price_license_badges(
+        {"compare": {"price": "未知", "openSource": "未核实"}}
+    ) == []
+
+
+def test_price_license_badges_normalized_labels(app_module):
+    """「免费+付费」换词、「免费/开源」不再与开源徽标重复。"""
+    assert app_module.price_license_badges({"compare": {"price": "免费+付费"}}) == [
+        {"text": "免费增值", "tone": "mix"}
     ]
-    assert app_module.price_license_badges({"compare": "bad"})[0]["tone"] == "na"
-    unknown = app_module.price_license_badges({"compare": {"price": "未知", "openSource": "未核实"}})
-    assert unknown[0]["text"] == "价格/许可待核实"
+    assert app_module.price_license_badges(
+        {"compare": {"price": "免费/开源", "openSource": "是"}}
+    ) == [
+        {"text": "免费", "tone": "free"},
+        {"text": "开源", "tone": "open"},
+    ]
+    assert app_module.price_license_badges({"compare": {"price": "按量付费"}}) == [
+        {"text": "按量付费", "tone": "paid"}
+    ]
+
+
+def test_card_badges_are_short_and_no_update_link(app_module):
+    """#206 无信息不显示标签，卡片不再挂「查更新」入口。"""
+    plain = {"name": "无定价工具", "url": "https://example.com", "description": "d", "tags": []}
+    mini = app_module._mini_card_html(plain, {}, {}, {})
+    card = app_module._tool_card_html(plain, {}, {}, {})
+    for html in (mini, card):
+        assert "查更新" not in html
+        assert "mini-update" not in html
+        assert "价格/许可待核实" not in html
+        assert "价格未收录" not in html
+        assert "mini-badges" not in html and "card-badges" not in html
+
+    rich = {
+        "name": "混合定价工具", "url": "https://example.com", "description": "d", "tags": [],
+        "compare": {"price": "免费+付费", "openSource": "是"},
+    }
+    for html in (
+        app_module._mini_card_html(rich, {}, {}, {}),
+        app_module._tool_card_html(rich, {}, {}, {}),
+    ):
+        assert "免费增值" in html and "开源" in html
+        assert "免费+付费" not in html and "免费/开源" not in html
+        assert "仅供参考" in html and "请以官网为准" in html
