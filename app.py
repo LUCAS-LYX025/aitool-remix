@@ -1984,9 +1984,12 @@ _HEADER_CSS = r"""
         }
 
         /* #206 价格/许可徽标（仅供参考） */
-        .card-badges,.mini-badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
-        .pl-badge{display:inline-block;padding:1px 7px;border-radius:8px;font-size:.72rem;font-weight:600;border:1px solid transparent}
+        .card-badges{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+        /* 迷你卡里徽标脱离文档流固定底部：带/不带标签的卡片等高、文字位置一致 */
+        .mini-badges{position:absolute;left:45px;bottom:5px;display:flex;gap:4px;margin:0;max-width:calc(100% - 52px);overflow:hidden;flex-wrap:nowrap}
+        .pl-badge{display:inline-block;padding:0 6px;border-radius:6px;font-size:.68rem;line-height:1.45;font-weight:600;border:1px solid transparent}
         .pl-free{background:#e8f6ec;color:#1e7a3c;border-color:#bfe3ca}
+        .pl-mix{background:#eef0ff;color:#4c53c9;border-color:#c9ceff}
         .pl-paid{background:#fff2e3;color:#a35b00;border-color:#f4d6a8}
         .pl-open{background:#e9f4ff;color:#175f96;border-color:#bcdcf5}
         .pl-closed,.pl-na{background:#f2f3f5;color:#6b7280;border-color:#dfe2e6}
@@ -4027,8 +4030,8 @@ _HEADER_CSS = r"""
             border-radius: 10px; overflow: hidden;
         }
         .mini-card {
-            position: relative; display: flex; align-items: center; gap: 9px;
-            padding: 11px 10px; min-width: 0; text-decoration: none; background: #fff;
+            position: relative; display: flex; align-items: flex-start; gap: 9px;
+            padding: 11px 10px; min-width: 0; min-height: 78px; text-decoration: none; background: #fff;
             border-right: 1px solid var(--line, #e9ecef); border-bottom: 1px solid var(--line, #e9ecef);
             transition: background .15s ease;
         }
@@ -4049,7 +4052,7 @@ _HEADER_CSS = r"""
             transition: opacity .15s ease;
         }
         .mini-card:hover .mini-fix, .mini-fix:focus-visible { opacity: 1; color: var(--color-primary, #5961f9); }
-        .mini-icon { width: 26px; height: 26px; flex: 0 0 26px; border-radius: 7px; object-fit: contain; background: #fff; }
+        .mini-icon { width: 26px; height: 26px; flex: 0 0 26px; margin-top: 3px; border-radius: 7px; object-fit: contain; background: #fff; }
         .mini-initial {
             position: absolute; left: 10px; top: 11px; width: 26px; height: 26px; border-radius: 7px;
             display: none; place-items: center; background: #eef0f4; color: #495057;
@@ -4399,6 +4402,23 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .section-more { color: #a9b0c0 !important; }
         html[data-theme="dark"] .mini-card:hover { background: #2b3038 !important; }
         html[data-theme="dark"] .mini-fix { background: #33373d !important; color: #c9ced4 !important; }
+        /* #206 深色标签：浅色实底会变成一排白胶囊，改成低饱和描边/半透明填充；
+           未收录的条目不显示徽标，这里只剩真正有信息的短标签。 */
+        html[data-theme="dark"] .pl-badge { box-shadow: none !important; }
+        /* 带上徽标父级提高权重：深色主题里 [stMarkdownContainer] span 的 !important
+           灰字 (0,2,2) 会盖掉 html[data-theme="dark"] .pl-free (0,2,1)。 */
+        html[data-theme="dark"] .mini-badges .pl-free,
+        html[data-theme="dark"] .card-badges .pl-free { background: rgba(76,175,80,.14) !important; color: #7fd39c !important; border-color: rgba(127,211,156,.30) !important; }
+        html[data-theme="dark"] .mini-badges .pl-mix,
+        html[data-theme="dark"] .card-badges .pl-mix { background: rgba(124,131,255,.14) !important; color: #a9b0ff !important; border-color: rgba(143,152,255,.30) !important; }
+        html[data-theme="dark"] .mini-badges .pl-paid,
+        html[data-theme="dark"] .card-badges .pl-paid { background: rgba(232,181,106,.12) !important; color: #e8b56a !important; border-color: rgba(232,181,106,.26) !important; }
+        html[data-theme="dark"] .mini-badges .pl-open,
+        html[data-theme="dark"] .card-badges .pl-open { background: rgba(143,196,234,.12) !important; color: #8fc4ea !important; border-color: rgba(143,196,234,.26) !important; }
+        html[data-theme="dark"] .mini-badges .pl-closed,
+        html[data-theme="dark"] .card-badges .pl-closed,
+        html[data-theme="dark"] .mini-badges .pl-na,
+        html[data-theme="dark"] .card-badges .pl-na { background: rgba(255,255,255,.05) !important; color: #9aa1ab !important; border-color: rgba(255,255,255,.10) !important; }
         html[data-theme="dark"] .hero-badge { background: #26292e !important; border-color: rgba(255,255,255,.14) !important; color: #8b929a !important; }
         html[data-theme="dark"] .hero-shell .subtitle { color: #8b929a !important; }
         html[data-theme="dark"] .hero-scope { color: #aeb4ba !important; }
@@ -6315,11 +6335,18 @@ def _mini_card_html(
     icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
     item_initial = escape((item.get("name", "？")[:1] or "？"))
     item_desc = escape(item.get("description", "暂无描述"))
-    # #206: 价格/许可徽标——只映射 compare 里现成的字段，不推断能力。
+    # #206: 价格/许可徽标——只映射 compare 里现成的字段，不推断能力；
+    # 未收录时不渲染容器，卡片上不留空标签行。
     _badges = price_license_badges(item)
-    _badge_html = "".join(
-        f"<span class='pl-badge pl-{escape(b['tone'])}' title='价格/许可由人工整理，仅供参考'>{escape(b['text'])}</span>"
-        for b in _badges
+    _badge_html = (
+        "<span class='mini-badges'>"
+        + "".join(
+            f"<span class='pl-badge pl-{escape(b['tone'])}' title='价格 / 开源信息由人工整理，仅供参考，请以官网为准'>{escape(b['text'])}</span>"
+            for b in _badges
+        )
+        + "</span>"
+        if _badges
+        else ""
     )
     warn = "<i class='mini-warn' title='链接异常'></i>" if _link_is_bad(item.get("url", ""), link_failed) else ""
     feedback_params = urlencode(
@@ -6343,16 +6370,13 @@ def _mini_card_html(
         f"<span class='mini-initial'>{item_initial}</span>"
         f"<span class='mini-text'><span class='mini-name'>{item_name}</span>"
         f"<span class='mini-desc'>{item_desc}</span>"
-        f"<span class='mini-badges'>{_badge_html}</span></span>"
+        f"{_badge_html}</span>"
         f"{warn}"
         # 整卡片可点：覆盖式链接（<a> 不能嵌套，只好用绝对定位的兄弟节点）
         f"<a class='mini-hit' href='{item_url}' target='_blank' rel='noopener noreferrer' "
         f"aria-label='打开 {item_name}' title='{item_name} · {escape(item.get('description', ''))[:60]}'></a>"
         f"<a class='mini-fix' href='https://github.com/LUCAS-LYX025/aitool-remix/issues/new?{feedback_params}' "
         "target='_blank' rel='noopener noreferrer' title='链接失效、描述失实、分类错误都可以反馈'>纠错</a>"
-        # #206: 版本雷达诚实版——本站不收录版本日志，直接去官网看更新。
-        + (f"<a class='mini-update' href='{item_url}' target='_blank' rel='noopener noreferrer' "
-           "title='本站不收录工具版本日志；去官网查看最新更新'>查更新</a>" if item_url != "#" else "")
         + "</div>"
     )
 
@@ -6457,10 +6481,17 @@ def _tool_card_html(item: dict, link_failed: dict, local_icons: dict, name_overr
     icon_fallback_2 = escape(favicon_fallback_2(item.get("url", "")), quote=True)
     item_initial = escape((item.get("name", "？")[:1] or "？"))
     item_desc = escape(item.get("description", "暂无描述")).replace("\n", "<br/>")
-    # #206: 价格/许可只读徽标（compare 现成字段，仅供参考）。
-    badge_html = "".join(
-        f"<span class='pl-badge pl-{escape(b['tone'])}' title='价格/许可由人工整理，仅供参考'>{escape(b['text'])}</span>"
-        for b in price_license_badges(item)
+    # #206: 价格/许可只读徽标（compare 现成字段，仅供参考）；空则不渲染容器。
+    _badges = price_license_badges(item)
+    badge_html = (
+        "<div class='card-badges'>"
+        + "".join(
+            f"<span class='pl-badge pl-{escape(b['tone'])}' title='价格 / 开源信息由人工整理，仅供参考，请以官网为准'>{escape(b['text'])}</span>"
+            for b in _badges
+        )
+        + "</div>"
+        if _badges
+        else ""
     )
     tags = "".join(f"<span class='tag'>{escape(str(t))}</span>" for t in item.get("tags", [])[:4])
     category_html = (
@@ -6494,7 +6525,7 @@ def _tool_card_html(item: dict, link_failed: dict, local_icons: dict, name_overr
         "</article>"
         "</a>"
         "<div class='card-extra'>"
-        f"<div class='card-badges'>{badge_html}</div>"
+        f"{badge_html}"
         f"<div class='tags-wrap'>{tags}</div>"
         "<div class='card-foot'>"
         f"{category_html}"

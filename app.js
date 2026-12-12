@@ -691,14 +691,19 @@
   }
 
   // #206: 与 core/pure.py 同构——价格/许可只读徽标（不推断能力）。
+  // 「免费+付费」→「免费增值」（Freemium，独立配色）；「免费/开源」→「免费」，
+  // 开源语义交给 openSource 徽标，避免「免费/开源」+「开源」重复表达。
+  const PRICE_LABELS = { '免费+付费': '免费增值', '免费/开源': '免费' };
   function priceLicenseBadges(item) {
     const compare = (item && item.compare) || {};
     const badges = [];
     const price = String(compare.price || '').trim();
     if (price && !/未知|未核实|不适用/.test(price)) {
-      const tone = price.indexOf('免费') !== -1 ? 'free'
-        : (/付费|订阅/.test(price) ? 'paid' : 'na');
-      badges.push({ text: price, tone });
+      const label = PRICE_LABELS[price] || price;
+      const tone = label === '免费增值' ? 'mix'
+        : label.indexOf('免费') !== -1 ? 'free'
+        : (/付费|订阅/.test(label) ? 'paid' : 'na');
+      badges.push({ text: label, tone });
     }
     const os = String(compare.openSource || '').trim();
     if (os && !/未知|未核实|不适用/.test(os)) {
@@ -706,8 +711,14 @@
       else if (os === '部分') badges.push({ text: '部分开源', tone: 'open' });
       else if (os === '否') badges.push({ text: '闭源', tone: 'closed' });
     }
-    if (!badges.length) badges.push({ text: '价格/许可待核实', tone: 'na' });
+    // 未收录不是信息：无徽标时不渲染空容器（尤其别留一排灰标签）。
     return badges;
+  }
+
+  function renderBadges(item, tag, cls) {
+    const badges = priceLicenseBadges(item);
+    if (!badges.length) return '';
+    return `<${tag} class="${cls}">${badges.map((b) => `<span class="pl-badge pl-${b.tone}" title="价格 / 开源信息由人工整理，仅供参考，请以官网为准">${escapeHtml(b.text)}</span>`).join('')}</${tag}>`;
   }
 
   function renderCard(item, index, animate) {
@@ -745,7 +756,7 @@
         </div>
         <p class="card-desc">${desc}</p>
         <div class="card-extra">
-        <div class="card-badges">${priceLicenseBadges(item).map((b) => `<span class="pl-badge pl-${b.tone}" title="价格/许可由人工整理，仅供参考">${escapeHtml(b.text)}</span>`).join('')}</div>
+        ${renderBadges(item, 'div', 'card-badges')}
         ${
           tags.length
             ? `<div class="tag-row">${tags.map((tagText) => `<span class="tag">${escapeHtml(tagText)}</span>`).join('')}</div>`
@@ -820,7 +831,7 @@
       <img class="mini-icon" src="${escapeHtml(primary)}" data-fallback1="${escapeHtml(icons.fallback)}" alt="" loading="lazy"
         onerror="if(this.dataset.step){this.style.visibility='hidden';}else{this.dataset.step='1';this.src=this.dataset.fallback1;}" />
       <span class="mini-text"><span class="mini-name">${name}</span><span class="mini-desc">${desc}</span>
-        <span class="mini-badges">${priceLicenseBadges(item).map((b) => `<span class="pl-badge pl-${b.tone}" title="价格/许可由人工整理，仅供参考">${escapeHtml(b.text)}</span>`).join('')}</span></span>
+        ${renderBadges(item, 'span', 'mini-badges')}</span>
       ${isBadLink(rawUrl) ? '<i class="mini-warn" title="链接异常"></i>' : ''}
       ${hit}
       <button class="mini-fix" type="button" data-card-fix="${escapeHtml(item.name || '')}" title="链接失效、描述失实、分类错误都可以反馈">纠错</button>
