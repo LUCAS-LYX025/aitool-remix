@@ -898,3 +898,34 @@ def test_card_badges_are_short_and_no_update_link(app_module):
         assert "免费增值" in html and "开源" in html
         assert "免费+付费" not in html and "免费/开源" not in html
         assert "仅供参考" in html and "请以官网为准" in html
+
+
+# --------------------------------------------------------------------------- #
+# 方案B（静态优先 / P2）：双入口单一真相源 + 快报专页
+# --------------------------------------------------------------------------- #
+def test_site_meta_has_both_entry_urls(app_module, data):
+    """静态门面与快报专页地址必须在 data.json 单一真相源里，且为 https。"""
+    meta = data["siteMeta"]
+    assert meta.get("staticSiteUrl", "").startswith("https://")
+    assert meta.get("newsPageUrl", "").startswith("https://")
+    assert "standalone=1" in meta["newsPageUrl"], "快报入口必须打开 standalone 专页"
+    assert "%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5" in meta["newsPageUrl"], "快报入口带 ?tab=快报 深链"
+
+
+def test_static_site_url_reads_meta_with_fallback(app_module, data):
+    assert app_module._static_site_url(data) == data["siteMeta"]["staticSiteUrl"]
+    assert app_module._static_site_url({}).startswith("https://")
+    # 非法 scheme 不采纳，回退兜底
+    bad = {"siteMeta": {"staticSiteUrl": "javascript:alert(1)"}}
+    assert app_module._static_site_url(bad).startswith("https://")
+
+
+def test_news_standalone_radio_narrows_to_news(offline_app):
+    """?standalone=1 时栏目 radio 只剩快报一个，且渲染快报正文无异常。"""
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "🚀 前线快报"
+    at.query_params["standalone"] = "1"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    assert len(at.radio) == 1, "standalone 模式栏目 radio 收窄为单选"
+    assert at.radio[0].value == "🚀 前线快报"
