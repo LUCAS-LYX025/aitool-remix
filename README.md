@@ -266,7 +266,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（8284 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（8299 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 5 个 tab（含前线快报；方案中心内含三视图） | 4 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
@@ -432,6 +432,8 @@ flowchart LR
 5. 全失败则显示文字占位块
 
 静态版会把本地图标和映射一起打包进 `data.js`，不依赖 Google 的 favicon 服务；所以即使收录了一个冷门站点、本地也没有备图标，页面不会出现破图。
+
+Streamlit Cloud 有时不服务 `/app/static/`，此时图标 / CSS / 字体统一降级到 jsDelivr 镜像。该镜像固定到版本 tag（`app.py` 的 `CDN_VERSION`，如 `v1.9.3`）而非移动的 `@main` 分支：tag 在 jsDelivr 上是 1 年不可变缓存，分支只有 12 小时，固定后每次发布不再触发全量图片回源（实测延迟从 0.7–2.7s 降到边缘命中）。**发版约定**：新增 / 删除 `static/` 文件后，必须先打出包含该 `static/` 树的新 tag，再把 `CDN_VERSION` 更新到该 tag；`scripts/check_cdn_version.py` 在每次 PR/CI 校验 tag 的 `static/` 树与当前代码一致，不一致直接失败，防止新图标在 CDN 上 404。
 
 ## 与同类方式的区别
 

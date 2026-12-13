@@ -73,7 +73,17 @@ STATIC_BASE = "/app/static/"
 # (config not reloaded / static dir not shipped). Mirror the same files on
 # jsDelivr so a failed static URL can degrade to a cached CDN copy at runtime,
 # with zero extra bytes in each rerun's HTML.
-CDN_BASE = "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/"
+#
+# #207: Pin the CDN mirror to an immutable git tag instead of the moving
+# ``@main`` branch. jsDelivr caches branches with s-maxage=43200 (12h) but
+# tags with ``max-age=31536000, immutable`` (1 year), so every image/CSS/font
+# served from the CDN stops re-validating and re-fetching after deploys.
+# IMPORTANT: CDN_VERSION must point to a tag whose ``static/`` tree matches
+# this checkout, otherwise newly added icons would 404 on the CDN. The
+# ``check_cdn_version.py`` build gate enforces this on every PR/CI run.
+CDN_VERSION = "v1.9.3"
+CDN_REPO = "LUCAS-LYX025/aitool-remix"
+CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "技术资源库"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
@@ -4988,7 +4998,8 @@ _UI_BRIDGE_JS = """
   var SUBTREE_KEY = 'aitool-sidebar-subtrees';
   // #164: 静态资源降级——Cloud 偶尔不服务 /app/static/，用 jsDelivr 镜像兜底。
   var STATIC_PREFIX = '/app/static/';
-  var CDN_PREFIX = 'https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/';
+  // #207: CDN 前缀由 Python 端从 CDN_BASE 注入（单一真相源，与卡片图标同源）。
+  var CDN_PREFIX = '__CDN_PREFIX__';
   var STATIC_FALLBACK_KEY = 'aitool-static-fallback';
   // #157: data.json 的 categorySubs 在 render_ui_bridge 里注入，双端同源。
   var SUBS = __CATEGORY_SUBS__;
@@ -5755,7 +5766,11 @@ def render_ui_bridge() -> None:
     """
     subs = (load_data().get("categorySubs") or {})
     payload = json.dumps(subs, ensure_ascii=False).replace("</", "<\\/")
-    st_component_html(_UI_BRIDGE_JS.replace("__CATEGORY_SUBS__", payload), height=0, scrolling=False)
+    # #207: 注入固定版本 CDN 前缀（与 to_cdn_url 共用 CDN_BASE 单一真相源）。
+    bridge = _UI_BRIDGE_JS.replace("__CATEGORY_SUBS__", payload).replace(
+        "__CDN_PREFIX__", CDN_BASE
+    )
+    st_component_html(bridge, height=0, scrolling=False)
 
 
 # #152: 大 hero（logo + 副标题 + 分类快捷入口 + 站内搜索 + 引擎 + 四色入口 + promo）

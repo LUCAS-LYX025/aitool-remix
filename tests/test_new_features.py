@@ -229,9 +229,9 @@ def test_static_assets_have_cdn_fallback():
     """#164: when Cloud fails to serve /app/static/, icons/CSS degrade to the
     jsDelivr mirror of the same repo instead of disappearing entirely."""
     app = _load_app()
-    # URL mapping: static -> CDN, others untouched.
+    # URL mapping: static -> CDN, others untouched. #207: pinned to a tag, not @main.
     assert app.to_cdn_url("/app/static/icons/foo.webp") == (
-        "https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@main/static/icons/foo.webp"
+        f"https://cdn.jsdelivr.net/gh/LUCAS-LYX025/aitool-remix@{app.CDN_VERSION}/static/icons/foo.webp"
     )
     assert app.to_cdn_url("https://example.com/favicon.ico") == ""
     assert app.to_cdn_url("") == ""
@@ -239,9 +239,12 @@ def test_static_assets_have_cdn_fallback():
     # Bridge script must contain the probe + document-wide rewrite.
     bridge = app._UI_BRIDGE_JS
     assert "ensureStaticFallback" in bridge
-    # Split the host literal so CodeQL does not misread this test assertion as
-    # an insecure URL substring check (py/incomplete-url-substring-sanitization).
-    assert ("cdn" + ".jsdelivr.net") in bridge
+    # #207: the CDN prefix is injected from CDN_BASE at render time (single
+    # source of truth), so the raw script carries a placeholder, not a host.
+    assert "__CDN_PREFIX__" in bridge
+    from urllib.parse import urlparse
+
+    assert urlparse(app.CDN_BASE).netloc == ("cdn" + ".jsdelivr.net")
     assert "STATIC_FALLBACK_KEY" in bridge
     assert "ensureStaticFallback();" in bridge, "must run on every DOM mutation"
 
@@ -459,3 +462,47 @@ def test_merged_groups_are_one_category_inside_ai_tools(group, cats_key):
     assert group not in data["tabs"], f"{group} 不再是顶栏栏目"
     assert group not in data["tabSources"], f"tabSources 里不该再有 {group} 栏目"
     assert merged, f"{group} 条目仍然要保留"
+
+
+# --------------------------------------------------------------------------- #
+# #207: pinned CDN version (immutable tag) must back the static-file fallback
+# --------------------------------------------------------------------------- #
+def test_cdn_base_is_pinned_to_immutable_tag():
+    """CDN 镜像必须锁定到版本 tag，不能用移动的 @main（边缘缓存仅 12h）。"""
+    app = _load_app()
+    assert app.CDN_VERSION and app.CDN_VERSION != "main"
+    assert app.CDN_VERSION.startswith("v")
+    # Assert host via structured URL parsing, not substring matching on a URL
+    # (CodeQL py/incomplete-url-substring-sanitization flags the latter).
+    from urllib.parse import urlparse
+
+    parsed = urlparse(app.CDN_BASE)
+    assert parsed.netloc == ("cdn" + ".jsdelivr.net")
+    assert parsed.path == f"/gh/LUCAS-LYX025/aitool-remix@{app.CDN_VERSION}/static/"
+    assert "@main" not in app.CDN_BASE
+
+
+def test_to_cdn_url_uses_pinned_version():
+    """卡片图标的 CDN 回退 URL 必须带固定版本。"""
+    app = _load_app()
+    url = app.to_cdn_url("/app/static/icons/qa_toolkit_logo.webp")
+    assert url.startswith("https://cdn.jsdelivr.net/gh/")
+    assert f"@{app.CDN_VERSION}/static/icons/qa_toolkit_logo.webp" in url
+    assert app.to_cdn_url("https://example.com/x.png") == ""
+
+
+def test_bridge_script_has_no_hardcoded_main_and_injects_prefix():
+    """桥接脚本用占位符，render 时从 CDN_BASE 注入，无 @main 残留。"""
+    app = _load_app()
+    assert "__CDN_PREFIX__" in app._UI_BRIDGE_JS
+    assert "@main/static/" not in app._UI_BRIDGE_JS
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert "@main/static/" not in src, "app.py 不应残留 @main 硬编码"
+
+
+def test_check_cdn_version_gate_passes():
+    """构建门禁：tag 存在、static/ 树与 HEAD 一致、无 @main 残留。"""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import check_cdn_version
+
+    assert check_cdn_version.main() == 0
