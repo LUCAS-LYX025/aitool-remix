@@ -572,3 +572,21 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 选 WebP 无损而非量化 PNG：体积更小（18 KB vs 21 KB）且浏览器原生支持 SVG `<image>` 里的 `data:image/webp`；量化 PNG 虽可见区 RGB 零差，但会改变调色板颜色值本身。
 - 不改文件名、引用、`name_overrides.json`、三层 fallback 链——只换内嵌数据格式，图片显示链路零改动。端到端验证：静态站 SpeedAI 卡片图标 `naturalWidth=2315` 正常渲染、无 4xx、全页破损图标 0。
 - 加两条守卫测试：`test_svgs_do_not_embed_png_base64`（禁止任何 SVG 再塞 PNG base64）、`test_speedai_icon_stays_compact`（体积 <40 KB 且含 webp data URI），把这类反模式挡在 CI 之外。
+
+## 55. 方案 B：静态优先门面 + 快报专页（P2 / 性能根治）
+
+**问题**：性能测试（报告 `aitool-remix-perf-2026-12-13.md`）定位云端 Streamlit「卡」的根因在平台层——FCP ~11s、TTFB 570ms、首屏 3.3MB/153 脚本，且 `/app/static/` 不被服务导致全部图片/CSS/字体走 jsDelivr 回退。P0-1（CDN 版本化）与 P1（异常 SVG 瘦身）已消除回源与单图 149KB，但平台层的 FCP 无法靠代码根治。迁移静态托管能根治，但会失去实时快报。
+
+**方案（选路径 B：静态为主 + 快报专页）**：
+- **静态站作主门面**：AI资源库 / 技术资源库 / 方案中心（用户 99% 访问、本就不需要服务端）用纯静态站承载，部署到 GitHub Pages（`.github/workflows/deploy-pages.yml`，`build` stage 只拷 `index.html` + JS/CSS/data + `assets/ fonts/ icons/ static/`）。实测静态版 FCP 220ms、TTFB 0.7ms、图片本地直取零破损。
+- **Streamlit 保留为快报专页**：只服务实时快报 / Skill 热点。新增 `?standalone=1`（`is_standalone_news()`）：栏目 radio 收窄为快报单选并用 CSS 隐藏，顶部注入「← 返回资源主站」栏；`_hydrate_state_from_query` 仍先把 `?tab=快报` 写进 state，radio 绑定同一 key，避免状态冲突。
+- **深链互跳**：静态站首页「前线快报」快捷入口从「错误 fallback 到 tabs[0]（AI资源库）」改为外链到 `siteMeta.newsPageUrl`（`?tab=快报&standalone=1`，带「实时」角标、新标签打开）；静态站新增 `?tab=` 深链解析（深链到快报自动跳专页），与 Streamlit 对称。专页顶部有返回主站入口。
+- **单一真相源**：两个线上地址写进 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），Python `_static_site_url()` 与 JS `siteMeta.newsPageUrl` 都从这里读，改域名只改一处；`_static_site_url` 校验 https scheme 并带兜底。
+
+**取舍**：
+- 不动图片链路：静态站图标/字体是相对路径（`icons/xxx`、`fonts/xxx`），Pages 子路径部署天然安全；standalone 只加一个返回栏，不改任何图片/CSS 产物（`_HEADER_CSS` 未改，故 `header.2d1e4e1f.css` 与 CDN tag v1.9.4 的 static/ tree 保持一致，CDN 门禁仍绿）。
+- 不用 commit SHA 或环境变量存 URL：写进 data.json 与现有「数据驱动」架构一致，且能被构建门禁与测试锁定。
+- 保留 Streamlit 而非删除：双端同源（`core/pure.py` + `app.js` 同构、测试锁口径）仍需 Python 端作为载体；快报专页让 Streamlit 有不可替代的实时职责。
+- 代价：快报/热点从「内嵌在门面」变成「跨站跳转」，用户点快报会离开静态站；用新标签打开 + 返回栏把割裂感降到最低。真正需要实时的只有快报，其余功能全在静态门面。
+
+**验证**：jsdom 70/70（+3：快报入口外链、?tab= 深链、默认落地）、pytest（+3：siteMeta 双 URL、_static_site_url 兜底、standalone radio 收窄）、构建门禁 6/6、CDN 门禁绿（static tree 未变）、E2E 图片零破损。

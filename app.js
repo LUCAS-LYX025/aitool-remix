@@ -175,6 +175,30 @@
     state['category_' + tab] = state['category_' + tab] || '全部';
   });
 
+  // 方案B（静态优先）：静态站现在是门面，因此也要支持 ?tab= 深链（与 Streamlit 对称）。
+  // 静态产物不含「前线快报」（服务端抓取），若深链到快报则跳转到 Streamlit 专页。
+  function applyUrlDeepLink() {
+    try {
+      const params = new URLSearchParams(window.location.search);
+      const tab = (params.get('tab') || '').trim();
+      if (!tab) return;
+      const tabs = data.tabs || [];
+      if (tab.indexOf('快报') !== -1) {
+        const newsUrl = (data.siteMeta && data.siteMeta.newsPageUrl) || '';
+        if (newsUrl && window.location.assign) {
+          window.location.assign(newsUrl);
+        }
+        return;
+      }
+      if (tabs.indexOf(tab) !== -1) {
+        state.activeTab = tab;
+        if (!CATEGORY_TABS.includes(tab)) state['category_' + tab] = state['category_' + tab] || '全部';
+      }
+    } catch (error) {
+      /* malformed / unavailable location — keep the default tab */
+    }
+  }
+
   function loadWorkspace() {
     try {
       const raw = window.localStorage.getItem(WORKSPACE_KEY);
@@ -547,22 +571,28 @@
   // 圆角色块 + 大字号排版，不用它的广告位。
   function renderFeatureStrip() {
     const tabs = data.tabs || [];
-    // 四个快捷入口与栏目名一一对应，名实相符，不再用旧称「每日快讯 / 提示词库」。
+    // 方案B（静态优先）：前线快报需要服务端实时抓取，静态端没有数据源。
+    // 该入口外链到 Streamlit 快报专页（?standalone=1），不再错误地 fallback 到 tabs[0]。
+    // URL 来自 data.json.siteMeta.newsPageUrl（单一真相源，改域名只改一处）。
+    const newsUrl = (data.siteMeta && data.siteMeta.newsPageUrl) || '';
     const picks = [
-      { tab: tabs.find((t) => t.includes('快报')) || tabs[0], text: '前线快报', tone: 'blue', mark: '✦' },
+      { href: newsUrl, text: '前线快报', tone: 'blue', mark: '✦', live: true },
       { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
       { tab: tabs.find((t) => t === '技术资源库') || tabs[1], text: '技术资源库', tone: 'pink', mark: '✎' },
       { tab: tabs.find((t) => t === '方案中心') || tabs[0], text: '场景配方', tone: 'cyan', mark: '▤' },
-    ].filter((p) => p.tab);
+    ].filter((p) => p.tab || p.href);
     return `
       <div class="feature-strip" role="group" aria-label="快捷入口">
         ${picks
-          .map(
-            (p) =>
-              `<button type="button" class="feature-tile ${p.tone}" data-feature-tab="${escapeHtml(p.tab)}"` +
-              `${p.category ? ` data-feature-category="${escapeHtml(p.category)}"` : ''}>` +
-              `<span class="feature-mark" aria-hidden="true">${p.mark}</span><span>${p.text}</span></button>`
-          )
+          .map((p) => {
+            const inner = `<span class="feature-mark" aria-hidden="true">${p.mark}</span><span>${p.text}</span>` +
+              (p.live ? '<span class="feature-live" title="实时快报由 Streamlit 专页提供">实时</span>' : '');
+            return p.href
+              ? `<a class="feature-tile ${p.tone}" href="${escapeHtml(p.href)}"` +
+                ` target="_blank" rel="noopener noreferrer">${inner}</a>`
+              : `<button type="button" class="feature-tile ${p.tone}" data-feature-tab="${escapeHtml(p.tab)}"` +
+                `${p.category ? ` data-feature-category="${escapeHtml(p.category)}"` : ''}>${inner}</button>`;
+          })
           .join('')}
       </div>
     `;
@@ -3172,5 +3202,6 @@
 
   ensureFloatingActions();
   applySidebarState();
+  applyUrlDeepLink();
   render();
 })();

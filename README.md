@@ -4,6 +4,8 @@
 
 > **本机两条路：[Streamlit 全功能版](#streamlit-版全功能) · [纯静态版](#纯静态版无需装依赖) · 数据结构见 [data.json](data.json)**
 
+> **线上双入口（静态优先 / 方案 B）**：[资源主站（静态门面）](https://lucas-lyx025.github.io/aitool-remix/) 承担 AI资源库 / 技术资源库 / 方案中心等全部浏览功能，首屏约 220ms；[前线快报专页](https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1) 保留需要服务端实时抓取的快报与热点。主站首页「前线快报」入口点击后跳转到专页，专页顶部有「返回资源主站」。两个地址都在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`）单一真相源里。静态站用 GitHub Pages 部署（见 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) 与 [docs/DEPLOY.md](docs/DEPLOY.md)）。
+
 <div align="center">
 
 # aitool-remix
@@ -152,7 +154,7 @@ python3 -m http.server 8080
 # 打开 http://localhost:8080/index.html
 ```
 
-因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版的能力清单：**浏览、筛选、搜索、场景配方、选型决策器、我的工作台**都可用（与 Streamlit 版同源同逻辑）；只有依赖 Python 运行期的**工具对比、前线快报**不在静态版；**Skill 热点**在静态版以 `data.json` 快照静态展示（不定时拉取）。
+因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版的能力清单：**浏览、筛选、搜索、场景配方、选型决策器、我的工作台**都可用（与 Streamlit 版同源同逻辑）；只有依赖 Python 运行期的**工具对比**不在静态版；**前线快报**在静态版以首页快捷入口外链到 Streamlit 快报专页（方案 B）；**Skill 热点**在静态版以 `data.json` 快照静态展示（不定时拉取）。静态版支持 `?tab=` 深链，落到指定栏目（深链到快报时自动跳专页）。
 
 </details>
 
@@ -266,16 +268,17 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（8299 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（8350 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 5 个 tab（含前线快报；方案中心内含三视图） | 4 个 tab（少「前线快报」，它依赖实时新闻抓取；三视图收进「方案中心」侧栏） |
-| 前线快报 | ✅ 12 源聚合 + 倒计时 | ❌ |
+| 栏目 | 5 个 tab（含前线快报；方案中心内含三视图） | 4 个 tab（少「前线快报」，其入口外链到快报专页；三视图收进「方案中心」侧栏） |
+| 前线快报 | ✅ 12 源聚合 + 倒计时（专页模式 `?standalone=1`） | 外链到快报专页（首页快捷入口，带「实时」角标） |
 | 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
 | Skill 热点 | ✅ 定时拉 GitHub Star | ✅ 内置快照静态展示（无定时拉取） |
 | 分类筛选 / 搜索 | ✅ | ✅ |
 | 场景配方 / 选型决策器 / 我的工作台 | ✅ | ✅（同款交互，收藏存 localStorage） |
 | 卡片纠错入口 | ✅ | ✅（预填 Issue 模板） |
-| 部署 | Streamlit Cloud | 任意静态托管 |
+| `?tab=` 深链 | ✅ | ✅（方案 B 起支持；深链到快报自动跳专页） |
+| 部署 | Streamlit Cloud（快报专页） | GitHub Pages（主门面）/ 任意静态托管 |
 
 ## 功能细节
 

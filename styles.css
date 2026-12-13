@@ -2021,7 +2021,20 @@ html[data-theme="dark"] .hero::after {
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
+  text-decoration: none;
   transition: background 0.15s ease, color 0.15s ease;
+}
+
+/* 方案B：前线快报入口是外链（<a>），用「实时」角标提示它跳到快报专页。 */
+.feature-live {
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  padding: 2px 5px;
+  border-radius: 999px;
+  background: rgba(47, 95, 208, 0.14);
+  color: #2f5fd0;
+  letter-spacing: 0.02em;
 }
 
 .feature-tile.blue { background: #e6efff; color: #22407e; }

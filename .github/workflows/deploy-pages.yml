@@ -1,0 +1,56 @@
+name: Deploy static site to GitHub Pages
+
+# 方案B（静态优先 / P2）：静态站是主门面（AI资源库 / 技术资源库 / 方案中心），
+# Streamlit 只保留实时快报专页。每次 main 更新后把纯静态版发布到 GitHub Pages。
+# 静态资源全部用相对路径（icons/xxx、fonts/xxx），子路径部署不会破图。
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# 同一分支的多次部署并发时只保留最新一次，避免 Pages 竞态。
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Stage static bundle
+        run: |
+          mkdir -p _site
+          # 门面入口与前端
+          cp index.html app.js styles.css sw.js data.js data.js.gz data.js.br _site/
+          # 静态资源目录（图标 / 字体 / 侧栏图标 CSS / 品牌 SVG / 封面等）
+          cp -r assets fonts icons static _site/
+          # 部署说明/缓存策略文件（Pages 不读 _headers，保留供迁移其它托管参考）
+          cp _headers _site/ 2>/dev/null || true
+          echo "--- staged size ---"
+          du -sh _site
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

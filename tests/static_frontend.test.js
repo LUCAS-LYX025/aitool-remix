@@ -14,9 +14,9 @@ const DATA_JS = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
 const APP_JS = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const CSS = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
-function boot() {
+function boot(url) {
   const dom = new JSDOM('<!doctype html><html><body><main id="app"></main></body></html>', {
-    url: 'http://localhost:8080/index.html',
+    url: url || 'http://localhost:8080/index.html',
     runScripts: 'outside-only',
     pretendToBeVisual: true,
   });
@@ -1389,5 +1389,41 @@ test('#206: 工具卡片只渲染简洁有标志的价格/许可徽标', () => {
   assert.ok(badges.every((b) => b.getAttribute('title').includes('请以官网为准')),
     'badges point users to the official site');
   assert.ok(!document.querySelector('.mini-update'), 'no redundant per-card update link');
+  dom.window.close();
+});
+
+// ---------------- 方案B：静态优先 / P2 ----------------
+test('#P2 前线快报快捷入口是外链，指向 Streamlit 快报专页', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const newsUrl = (window.APP_DATA.siteMeta && window.APP_DATA.siteMeta.newsPageUrl) || '';
+  assert.ok(newsUrl, 'siteMeta.newsPageUrl must be present (single source of truth)');
+  const tile = [...document.querySelectorAll('.feature-tile')]
+    .find((el) => el.textContent.includes('前线快报'));
+  assert.ok(tile, '前线快报 tile should render');
+  assert.strictEqual(tile.tagName, 'A', 'news tile must be an external <a> link');
+  assert.ok(tile.getAttribute('href').includes('standalone=1'), 'news link opens standalone page');
+  assert.strictEqual(tile.getAttribute('target'), '_blank', 'news link opens in a new tab');
+  assert.ok(tile.querySelector('.feature-live'), '「实时」角标应提示这是实时快报');
+  // 其它三个入口仍是站内按钮
+  const buttons = [...document.querySelectorAll('.feature-tile')]
+    .filter((el) => el.tagName === 'BUTTON');
+  assert.strictEqual(buttons.length, 3, 'the other three tiles stay in-page buttons');
+  dom.window.close();
+});
+
+test('#P2 静态站 ?tab= 深链落到指定栏目', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=%E6%8A%80%E6%9C%AF%E8%B5%84%E6%BA%90%E5%BA%93');
+  const { document } = dom.window;
+  const active = document.querySelector('[data-tab].active');
+  assert.ok(active, 'an active tab should exist');
+  assert.strictEqual(active.getAttribute('data-tab'), '技术资源库', 'deep link should activate 技术资源库');
+  dom.window.close();
+});
+
+test('#P2 静态站默认仍落在 AI资源库（无深链）', () => {
+  const dom = boot();
+  const active = dom.window.document.querySelector('[data-tab].active');
+  assert.strictEqual(active.getAttribute('data-tab'), 'AI资源库', 'default tab stays AI资源库');
   dom.window.close();
 });

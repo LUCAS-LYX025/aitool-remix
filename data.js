@@ -1,7 +1,9 @@
 window.APP_DATA = {
   "siteMeta": {
     "title": "AI资源库 · Lucas 的网站与工具导航",
-    "subtitle": "收录前线 AI 快报，以及 AI 资源与测试、开发类技术资源。"
+    "subtitle": "收录前线 AI 快报，以及 AI 资源与测试、开发类技术资源。",
+    "staticSiteUrl": "https://lucas-lyx025.github.io/aitool-remix/",
+    "newsPageUrl": "https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1"
   },
   "tabs": [
     "AI资源库",

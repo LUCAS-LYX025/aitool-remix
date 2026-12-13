@@ -486,6 +486,29 @@ def _get_query_params() -> dict[str, str]:
     return {}
 
 
+def is_standalone_news() -> bool:
+    """方案B：快报专页模式（?standalone=1）。
+
+    静态站作主门面后，Streamlit 只保留实时快报/热点。带此参数时：
+    栏目栏收窄为单选、隐藏其它栏目、显示「返回静态主站」入口。
+    """
+    try:
+        return _get_query_params().get("standalone", "").strip() == "1"
+    except Exception:
+        return False
+
+
+def _static_site_url(data: dict) -> str:
+    """静态主站地址（单一真相源 data.json.siteMeta.staticSiteUrl，带兜底）。"""
+    try:
+        url = str((data.get("siteMeta") or {}).get("staticSiteUrl", "") or "").strip()
+        if url.startswith(("https://", "http://")):
+            return url
+    except Exception:
+        pass
+    return "https://lucas-lyx025.github.io/aitool-remix/"
+
+
 def _hydrate_state_from_query(data: dict) -> None:
     params = _get_query_params()
     if not params:
@@ -8226,10 +8249,38 @@ def main() -> None:
         st.error("数据缺失：tabs")
         return
 
+    # 方案B（静态优先 / P2）：快报专页模式。静态门面把「前线快报」外链到这里
+    # （?tab=快报&standalone=1）。此时 Streamlit 只服务实时快报/热点：栏目栏
+    # 收窄为单选并隐藏，顶部给出「返回静态主站」。仍绑定同一个 radio key，
+    # 避免与 _hydrate_state_from_query 的深链写入冲突。
+    standalone = is_standalone_news() and AI_NEWS_TAB in tabs
+    if standalone:
+        st.session_state["active_tab"] = AI_NEWS_TAB
+        st.markdown(
+            '<style>'
+            'div[data-testid="stRadio"]{display:none!important}'
+            '.news-standalone-bar{display:flex;align-items:center;justify-content:space-between;'
+            'gap:12px;max-width:1000px;margin:2px auto 14px;padding:8px 14px;'
+            'border:1px solid #dce4f0;border-radius:10px;background:#f7faff}'
+            '.news-back-link{font-size:14px;font-weight:600;color:#22407e;text-decoration:none}'
+            '.news-back-link:hover{text-decoration:underline}'
+            '.news-standalone-tag{font-size:11px;font-weight:700;color:#2f5fd0;'
+            'background:rgba(47,95,208,.12);padding:3px 9px;border-radius:999px}'
+            '</style>'
+            '<div class="news-standalone-bar">'
+            '<a href="' + _static_site_url(data) + '" class="news-back-link">'
+            '← 返回资源主站</a>'
+            '<span class="news-standalone-tag">实时快报</span></div>',
+            unsafe_allow_html=True,
+        )
+        radio_tabs = [AI_NEWS_TAB]
+    else:
+        radio_tabs = tabs
+
     # Bind the radio to the same key that the URL hydration writes, otherwise a
     # ?tab= deep link is silently overwritten by the first radio option.
     active_tab = st.radio(
-        "栏目", tabs, key="active_tab", horizontal=True, label_visibility="collapsed"
+        "栏目", radio_tabs, key="active_tab", horizontal=True, label_visibility="collapsed"
     )
 
     # #177: 地址栏的 ?tab= 之前只在首次加载读一次，之后切栏目就停在旧值——

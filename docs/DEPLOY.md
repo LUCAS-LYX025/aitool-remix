@@ -43,3 +43,16 @@
 ## 图标内存（#114）
 
 Streamlit 版图标改为**浏览器可缓存的静态 URL**（#114 起按需加载，#164 后由 base64 改为 `/app/static/` 静态路径 + jsDelivr CDN 兜底）：内存里只保留 `stem → 路径` 的轻量索引，渲染时按命中的 stem 取静态 URL，浏览器缓存后跨 rerun 零重传。早期方案把全部图标以 base64 常驻内存、每次 rerun 膨胀数 MB；改为静态 URL 后 HTML 载荷与内存都显著下降。
+
+## GitHub Pages（方案 B / 静态优先门面）
+
+线上采用「静态优先」双入口：静态站是主门面（AI资源库 / 技术资源库 / 方案中心），Streamlit 只保留实时快报专页。静态站由 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) 在每次 `main` 更新后自动发布到 GitHub Pages：
+
+- `build` job 只暂存门面所需文件：`index.html` + `app.js`/`styles.css`/`data.js`(+`.gz`/`.br`)/`sw.js`，以及 `assets/`、`fonts/`、`icons/`、`static/`。
+- `deploy` job 用官方 `actions/deploy-pages@v4` 发布到 `github-pages` 环境。
+
+**首次启用（需仓库管理员操作一次）**：仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。之后每次推送 `main` 自动部署，无需手动。
+
+所有静态资源均为相对路径（`icons/xxx`、`fonts/xxx`、`./assets/...`），Pages 的子路径（`https://<user>.github.io/<repo>/`）部署不会破图。线上地址写在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），前端与 Streamlit 都从这里读——换域名只改这一处并重生成 `data.js`。
+
+前端页面的 `?tab=` 深链在静态端也可用；深链到「前线快报」会跳转到 Streamlit 专页（`?tab=快报&standalone=1`）。
