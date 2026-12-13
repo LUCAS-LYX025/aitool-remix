@@ -867,6 +867,33 @@ def test_every_card_has_a_bundled_icon():
     assert set(missing) <= ICON_GAPS, f"cards without a bundled icon: {sorted(set(missing) - ICON_GAPS)}"
 
 
+def test_svgs_do_not_embed_png_base64():
+    """#208: SVG icons must be real vector / webp-embedded, not a PNG in a SVG
+    shell. A single 149 KB fake-SVG (speedai-com) cost more than all other icons
+    combined; embedding PNG base64 in SVG is the anti-pattern to guard against.
+    """
+    import re
+
+    offenders = []
+    for path in (ROOT / "icons").glob("*.svg"):
+        text = path.read_text(encoding="utf-8", errors="replace")
+        if re.search(r'data:img/png;base64', text, re.I):
+            offenders.append(path.name)
+    assert not offenders, f"SVG icons embedding PNG base64: {offenders}"
+
+
+def test_speedai_icon_stays_compact():
+    """#208: the SpeedAI logo is a 17-color, mostly-transparent mark. Keep it
+    webp-embedded (<40 KB) so the CDN/first paint does not ship 150 KB for it.
+    """
+    path = ROOT / "icons" / "speedai-com.svg"
+    assert path.stat().st_size < 40_000, (
+        f"speedai-com.svg regrew to {path.stat().st_size} bytes (expect webp-embedded)"
+    )
+    text = path.read_text(encoding="utf-8")
+    assert "data:image/webp;base64" in text
+
+
 def test_bundled_icons_are_not_letter_placeholder_tiles():
     """icon.horse answers 200 with a grey letter tile when it cannot resolve a
     domain; shipping those looks worse than the app's own placeholder."""
