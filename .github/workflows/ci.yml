@@ -17,6 +17,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-tags: true  # #207: check_cdn_version.py needs tags to verify the pinned CDN version
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -39,6 +41,9 @@ jobs:
 
       - name: Check static icons and fingerprinted brand SVGs are in sync
         run: python3 scripts/build_static_icons.py --check
+
+      - name: Check CDN version is pinned to a matching immutable tag
+        run: python3 scripts/check_cdn_version.py
 
       - name: Check font subset covers all app characters
         run: |

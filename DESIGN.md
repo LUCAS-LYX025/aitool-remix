@@ -544,3 +544,17 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 徽标只做「字段可视化」，不升级为决策依据（延续 compare「仅供参考」克制），避免人工维护的旧价格误导用户。
 - 静态端卡片是整块 `<a>`（键盘可达、无弹窗拦截），徽标用 `<span>` 兄弟节点嵌入，不引入嵌套链接；卡片本身已是官网链接，不再叠加额外版本入口，减少每张卡的重复操作项。
 - 筛选态 banner 在静态端走独立宿主 `[data-filter-status]`，因为搜索输入走的是局部 `refreshResults` 而非整页 render——两处同步更新，避免「筛了但标签不出现」。
+
+## 53. CDN 镜像固定到不可变版本 tag（#207 / 性能 P0-1）
+
+**问题**：云端 Streamlit Cloud 不服务 `/app/static/`，所有图标 / CSS / 字体靠 jsDelivr 镜像兜底。镜像地址此前写死 `@main` 分支——jsDelivr 对分支只缓存 12 小时（`s-maxage=43200`），每次发布后边缘缓存失效、回源 GitHub，实测图片/CSS 单资源延迟 0.7–2.7s，是云端「卡」的可优化主因之一。
+
+**方案**：
+- 引入单一真相源 `CDN_VERSION`（如 `v1.9.3`）+ `CDN_REPO`，`CDN_BASE` 由其构造；桥接脚本的 `CDN_PREFIX` 从占位符 `__CDN_PREFIX__` 在 `render_ui_bridge()` 注入，消除 Python / JS 两处硬编码。固定 tag 在 jsDelivr 上是 `max-age=31536000, immutable`（1 年不可变），发布后不再回源。
+- 新增构建门禁 `scripts/check_cdn_version.py`：校验 `CDN_VERSION` 是不可变 tag、该 tag 的 `static/` 树与当前 HEAD 完全一致（tree hash 比对）、且无 `@main/static/` 残留；CI 的 checkout 加 `fetch-tags: true` 保证浅克隆也能取到 tag。
+- 测试锁定 `to_cdn_url` / 桥接脚本注入 / 门禁通过，且断言写成版本无关（引用 `app.CDN_VERSION`），发版只改一个常量。
+
+**取舍**：
+- 固定版本的代价是「发版必须同步更新 tag」——新增 / 删除 `static/` 文件后必须先打出含该树的新 tag 再改 `CDN_VERSION`。用门禁把它变成硬性 CI 检查而非口头约定：tag 的 `static/` 树与代码不一致就直接失败，宁可挡住合并也不让新图标在 CDN 上 404 退化成文字占位。
+- 不用 commit SHA 而用语义化 tag：可读性更好、与现有发布流程（已有 v1.9.x tag）一致；jsDelivr 对 tag 和 SHA 都给 immutable 缓存，性能等价。
+- 不动图片 fallback 三层链（`data-cdn` → `fallback1` → `fallback2` → 文字首字母）与静态探测逻辑——实测双端图片零破损，改它风险大于收益。本次只换 URL 前缀，不改变任何图片文件与降级顺序。
