@@ -49,12 +49,19 @@ def main() -> int:
         print(f"FAIL: CDN_VERSION must be a fixed immutable tag like v1.9.3, got {version!r}")
         return 1
 
-    # 1. tag must exist locally
+    # 1. tag must exist locally. CI shallow clones (pull_request events) may
+    #    not carry tags even with fetch-tags, so fetch just this tag from origin.
     tag_check = _git("rev-parse", "-q", "--verify", f"refs/tags/{version}")
     if tag_check.returncode != 0:
-        print(f"FAIL: CDN_VERSION tag {version!r} does not exist in this repo.")
-        print("      Create/push the tag before pinning, or fetch tags: git fetch --tags")
-        return 1
+        fetched = _git("fetch", "--no-tags", "origin", f"refs/tags/{version}:refs/tags/{version}")
+        if fetched.returncode != 0:
+            print(f"FAIL: CDN_VERSION tag {version!r} does not exist locally and could not be fetched.")
+            print("      Create/push the tag before pinning.")
+            return 1
+        tag_check = _git("rev-parse", "-q", "--verify", f"refs/tags/{version}")
+        if tag_check.returncode != 0:
+            print(f"FAIL: CDN_VERSION tag {version!r} missing after fetch.")
+            return 1
 
     # 2. tag's static/ tree must match HEAD's static/ tree (tree hash compare)
     tag_tree = _git("rev-parse", f"{version}^{{tree}}:static")

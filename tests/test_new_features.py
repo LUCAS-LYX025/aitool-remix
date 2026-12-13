@@ -242,9 +242,9 @@ def test_static_assets_have_cdn_fallback():
     # #207: the CDN prefix is injected from CDN_BASE at render time (single
     # source of truth), so the raw script carries a placeholder, not a host.
     assert "__CDN_PREFIX__" in bridge
-    # Split the host literal so CodeQL does not misread this test assertion as
-    # an insecure URL substring check (py/incomplete-url-substring-sanitization).
-    assert ("cdn" + ".jsdelivr.net") in app.CDN_BASE
+    from urllib.parse import urlparse
+
+    assert urlparse(app.CDN_BASE).netloc == ("cdn" + ".jsdelivr.net")
     assert "STATIC_FALLBACK_KEY" in bridge
     assert "ensureStaticFallback();" in bridge, "must run on every DOM mutation"
 
@@ -472,8 +472,13 @@ def test_cdn_base_is_pinned_to_immutable_tag():
     app = _load_app()
     assert app.CDN_VERSION and app.CDN_VERSION != "main"
     assert app.CDN_VERSION.startswith("v")
-    assert "cdn.jsdelivr.net" in app.CDN_BASE
-    assert f"@{app.CDN_VERSION}/static/" in app.CDN_BASE
+    # Assert host via structured URL parsing, not substring matching on a URL
+    # (CodeQL py/incomplete-url-substring-sanitization flags the latter).
+    from urllib.parse import urlparse
+
+    parsed = urlparse(app.CDN_BASE)
+    assert parsed.netloc == ("cdn" + ".jsdelivr.net")
+    assert parsed.path == f"/gh/LUCAS-LYX025/aitool-remix@{app.CDN_VERSION}/static/"
     assert "@main" not in app.CDN_BASE
 
 
