@@ -28581,6 +28581,35 @@ window.APP_DATA = {
         "My Summaries",
         "mysummaries.app"
       ]
+    },
+    {
+      "id": "1354",
+      "name": "水果 AI 中转站",
+      "url": "https://www.cscxigua.com",
+      "description": "兼容 OpenAI 的多模型中转网关，一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等文本模型并另有生图接口，可把 Codex、Claude Code 等客户端接入；注册赠 ¥1 体验额度，模型单价公开可查",
+      "category": "AI开发平台",
+      "tags": [
+        "API网关",
+        "模型接入",
+        "API中转",
+        "新收录"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "模型调用",
+          "API中转",
+          "客户端接入"
+        ]
+      },
+      "aliases": [
+        "水果",
+        "水果API",
+        "cscxigua"
+      ]
     }
   ],
   "aiResources": [
@@ -35589,7 +35618,8 @@ window.APP_DATA = {
     "51Testing测试网": "icons/51testing.png",
     "TestLink": "icons/testlink.png",
     "Appium": "icons/appium.png",
-    "Orkas": "icons/orkas-ai.png"
+    "Orkas": "icons/orkas-ai.png",
+    "水果 AI 中转站": "icons/cscxigua-com.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -35886,6 +35916,7 @@ window.APP_DATA = {
     "creatifyone-com": "icons/creatifyone-com.png",
     "creator-nightcafe-studio": "icons/creator-nightcafe-studio.png",
     "cronai-ai": "icons/cronai-ai.svg",
+    "cscxigua-com": "icons/cscxigua-com.png",
     "csdn-net": "icons/csdn-net.ico",
     "cubox-pro": "icons/cubox-pro.png",
     "cuddler-ai": "icons/cuddler-ai.png",
