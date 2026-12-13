@@ -550,7 +550,7 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **问题**：云端 Streamlit Cloud 不服务 `/app/static/`，所有图标 / CSS / 字体靠 jsDelivr 镜像兜底。镜像地址此前写死 `@main` 分支——jsDelivr 对分支只缓存 12 小时（`s-maxage=43200`），每次发布后边缘缓存失效、回源 GitHub，实测图片/CSS 单资源延迟 0.7–2.7s，是云端「卡」的可优化主因之一。
 
 **方案**：
-- 引入单一真相源 `CDN_VERSION`（如 `v1.9.3`）+ `CDN_REPO`，`CDN_BASE` 由其构造；桥接脚本的 `CDN_PREFIX` 从占位符 `__CDN_PREFIX__` 在 `render_ui_bridge()` 注入，消除 Python / JS 两处硬编码。固定 tag 在 jsDelivr 上是 `max-age=31536000, immutable`（1 年不可变），发布后不再回源。
+- 引入单一真相源 `CDN_VERSION`（如 `v1.9.4`）+ `CDN_REPO`，`CDN_BASE` 由其构造；桥接脚本的 `CDN_PREFIX` 从占位符 `__CDN_PREFIX__` 在 `render_ui_bridge()` 注入，消除 Python / JS 两处硬编码。固定 tag 在 jsDelivr 上是 `max-age=31536000, immutable`（1 年不可变），发布后不再回源。
 - 新增构建门禁 `scripts/check_cdn_version.py`：校验 `CDN_VERSION` 是不可变 tag、该 tag 的 `static/` 树与当前 HEAD 完全一致（tree hash 比对）、且无 `@main/static/` 残留；CI 的 checkout 加 `fetch-tags: true` 保证浅克隆也能取到 tag。
 - 测试锁定 `to_cdn_url` / 桥接脚本注入 / 门禁通过，且断言写成版本无关（引用 `app.CDN_VERSION`），发版只改一个常量。
 
@@ -558,3 +558,17 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - 固定版本的代价是「发版必须同步更新 tag」——新增 / 删除 `static/` 文件后必须先打出含该树的新 tag 再改 `CDN_VERSION`。用门禁把它变成硬性 CI 检查而非口头约定：tag 的 `static/` 树与代码不一致就直接失败，宁可挡住合并也不让新图标在 CDN 上 404 退化成文字占位。
 - 不用 commit SHA 而用语义化 tag：可读性更好、与现有发布流程（已有 v1.9.x tag）一致；jsDelivr 对 tag 和 SHA 都给 immutable 缓存，性能等价。
 - 不动图片 fallback 三层链（`data-cdn` → `fallback1` → `fallback2` → 文字首字母）与静态探测逻辑——实测双端图片零破损，改它风险大于收益。本次只换 URL 前缀，不改变任何图片文件与降级顺序。
+
+## 54. 图标瘦身：SVG 内嵌位图转无损 WebP（#208 / 性能 P1）
+
+**问题**：`speedai-com.svg` 单文件 149 KB，比其余全部图标加起来还大。结构上是「SVG 壳 + 内嵌 1487×1941 PNG base64」——源文件给的所谓 SVG 其实是位图套壳，而 `build_static_icons.py` 对 SVG 是直接复制（不像光栅图会转 WebP 缩略图），于是这 149 KB 原样进了 static/ 和 CDN，每次都要全量传输。
+
+**方案**：
+- 提取内嵌 PNG（仅 17 色、51.75% 透明的双色 logo），无损转 WebP（18 KB，可见像素逐通道零差异），以 `data:image/webp;base64` 重新内嵌；SVG 壳的 viewBox / `<image>` 尺寸属性完全不动。
+- 源文件 `icons/speedai-com.svg` 与产物 `static/icons/speedai-com.svg` 同步替换，两者内容一致。
+- 结果：152,856 → 24,404 字节（16%），浏览器渲染截图逐像素比对仅 440/360000 像素差 1 个色阶（边缘抗锯齿舍入，肉眼不可见），白底合成零差异。
+
+**取舍**：
+- 选 WebP 无损而非量化 PNG：体积更小（18 KB vs 21 KB）且浏览器原生支持 SVG `<image>` 里的 `data:image/webp`；量化 PNG 虽可见区 RGB 零差，但会改变调色板颜色值本身。
+- 不改文件名、引用、`name_overrides.json`、三层 fallback 链——只换内嵌数据格式，图片显示链路零改动。端到端验证：静态站 SpeedAI 卡片图标 `naturalWidth=2315` 正常渲染、无 4xx、全页破损图标 0。
+- 加两条守卫测试：`test_svgs_do_not_embed_png_base64`（禁止任何 SVG 再塞 PNG base64）、`test_speedai_icon_stays_compact`（体积 <40 KB 且含 webp data URI），把这类反模式挡在 CI 之外。
