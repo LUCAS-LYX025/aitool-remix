@@ -550,7 +550,7 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **问题**：云端 Streamlit Cloud 不服务 `/app/static/`，所有图标 / CSS / 字体靠 jsDelivr 镜像兜底。镜像地址此前写死 `@main` 分支——jsDelivr 对分支只缓存 12 小时（`s-maxage=43200`），每次发布后边缘缓存失效、回源 GitHub，实测图片/CSS 单资源延迟 0.7–2.7s，是云端「卡」的可优化主因之一。
 
 **方案**：
-- 引入单一真相源 `CDN_VERSION`（如 `v1.9.3`）+ `CDN_REPO`，`CDN_BASE` 由其构造；桥接脚本的 `CDN_PREFIX` 从占位符 `__CDN_PREFIX__` 在 `render_ui_bridge()` 注入，消除 Python / JS 两处硬编码。固定 tag 在 jsDelivr 上是 `max-age=31536000, immutable`（1 年不可变），发布后不再回源。
+- 引入单一真相源 `CDN_VERSION`（如 `v1.9.4`）+ `CDN_REPO`，`CDN_BASE` 由其构造；桥接脚本的 `CDN_PREFIX` 从占位符 `__CDN_PREFIX__` 在 `render_ui_bridge()` 注入，消除 Python / JS 两处硬编码。固定 tag 在 jsDelivr 上是 `max-age=31536000, immutable`（1 年不可变），发布后不再回源。
 - 新增构建门禁 `scripts/check_cdn_version.py`：校验 `CDN_VERSION` 是不可变 tag、该 tag 的 `static/` 树与当前 HEAD 完全一致（tree hash 比对）、且无 `@main/static/` 残留；CI 的 checkout 加 `fetch-tags: true` 保证浅克隆也能取到 tag。
 - 测试锁定 `to_cdn_url` / 桥接脚本注入 / 门禁通过，且断言写成版本无关（引用 `app.CDN_VERSION`），发版只改一个常量。
 
