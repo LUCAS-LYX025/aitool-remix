@@ -32387,6 +32387,239 @@
           "UI自动化"
         ]
       }
+    },
+    {
+      "id": "tt46",
+      "name": "JUnit",
+      "url": "https://junit.org",
+      "description": "Java 生态最主流的单元测试框架，配合断言与参数化测试，是 JVM 项目自动化测试的基础",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "单元测试",
+        "Java",
+        "框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "单元测试",
+          "断言验证",
+          "参数化测试"
+        ]
+      }
+    },
+    {
+      "id": "tt47",
+      "name": "Jest",
+      "url": "https://jestjs.io",
+      "description": "JavaScript 测试框架，零配置支持断言、Mock 与快照测试，React 项目中使用广泛",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "单元测试",
+        "JavaScript",
+        "快照"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "JS测试",
+          "Mock",
+          "快照测试"
+        ]
+      }
+    },
+    {
+      "id": "tt48",
+      "name": "Vitest",
+      "url": "https://vitest.dev",
+      "description": "Vite 原生的测试框架，复用 Vite 的转换管线，速度快且与 Vite 项目共享配置",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "单元测试",
+        "Vite",
+        "前端测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "前端测试",
+          "快速执行",
+          "配置复用"
+        ]
+      }
+    },
+    {
+      "id": "tt49",
+      "name": "Mockito",
+      "url": "https://site.mockito.org",
+      "description": "Java 的 Mock 框架，用模拟对象隔离外部依赖，让单元测试只关注被测逻辑",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "Mock",
+        "Java",
+        "单元测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "依赖隔离",
+          "模拟对象",
+          "单元测试"
+        ]
+      }
+    },
+    {
+      "id": "tt50",
+      "name": "WireMock",
+      "url": "https://wiremock.org",
+      "description": "独立的 API Mock 服务器，可模拟 HTTP 响应、延迟与故障，用于解耦依赖服务的接口测试",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "Mock服务",
+        "接口测试",
+        "HTTP"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口Mock",
+          "故障模拟",
+          "依赖解耦"
+        ]
+      }
+    },
+    {
+      "id": "tt51",
+      "name": "Hoppscotch",
+      "url": "https://hoppscotch.io",
+      "description": "开源的 API 开发协作工具，可替代 Postman 做请求调试、集合管理与团队协作，提供 Web 版和桌面版",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口调试",
+        "开源",
+        "Postman替代"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口调试",
+          "集合管理",
+          "团队协作"
+        ]
+      },
+      "aliases": [
+        "Postman 替代"
+      ]
+    },
+    {
+      "id": "tt52",
+      "name": "Puppeteer",
+      "url": "https://pptr.dev",
+      "description": "Google 出品的 Chrome 无头浏览器控制库，用于网页截图、PDF 生成与 UI 自动化回归",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "浏览器自动化",
+        "UI测试",
+        "Node.js"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "网页截图",
+          "UI回归",
+          "自动化操作"
+        ]
+      }
+    },
+    {
+      "id": "tt53",
+      "name": "Artillery",
+      "url": "https://artillery.io",
+      "description": "开源的负载测试工具，用 YAML 编写测试脚本，支持 HTTP 与 WebSocket，适合压测和性能回归",
+      "category": "性能测试工具",
+      "tags": [
+        "压测",
+        "性能",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "负载测试",
+          "性能回归",
+          "压力测试"
+        ]
+      }
+    },
+    {
+      "id": "tt54",
+      "name": "axe DevTools",
+      "url": "https://www.deque.com/axe/devtools/",
+      "description": "Deque 出品的无障碍测试工具，自动扫描页面的 WCAG 合规问题，帮团队发现残障用户的使用障碍",
+      "category": "安全测试工具",
+      "tags": [
+        "无障碍",
+        "WCAG",
+        "自动化扫描"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "无障碍测试",
+          "合规检查",
+          "可访问性"
+        ]
+      }
+    },
+    {
+      "id": "tt55",
+      "name": "YouTrack",
+      "url": "https://www.jetbrains.com/youtrack/",
+      "description": "JetBrains 的问题跟踪与项目管理工具，支持看板、敏捷冲刺与自定义工作流，适合研发团队管理缺陷",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "缺陷管理",
+        "看板",
+        "JetBrains"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "缺陷跟踪",
+          "敏捷管理",
+          "工作流"
+        ]
+      }
     }
   ],
   "testCategories": [
@@ -32927,6 +33160,133 @@
         ]
       },
       "category": "课程平台"
+    },
+    {
+      "id": "tr22",
+      "name": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org",
+      "description": "免费的编程学习平台，用闯关式项目练手，覆盖前端、后端与数据科学并颁发认证",
+      "category": "课程平台",
+      "tags": [
+        "免费课程",
+        "编程入门",
+        "项目实战"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "编程入门",
+          "项目练习",
+          "技能认证"
+        ]
+      }
+    },
+    {
+      "id": "tr23",
+      "name": "LeetCode",
+      "url": "https://leetcode.cn",
+      "description": "算法与面试刷题平台，按难度和题型练习，是国内程序员准备技术面试的常用工具",
+      "category": "课程平台",
+      "tags": [
+        "算法",
+        "面试",
+        "刷题"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "算法练习",
+          "面试准备",
+          "题库训练"
+        ]
+      },
+      "aliases": [
+        "力扣"
+      ]
+    },
+    {
+      "id": "tr24",
+      "name": "Roadmap.sh",
+      "url": "https://roadmap.sh",
+      "description": "开发者学习路线图社区，把前端/后端/DevOps 等岗位需要掌握的技能画成可勾选的路线",
+      "category": "课程平台",
+      "tags": [
+        "学习路线",
+        "职业规划",
+        "开源社区"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "技能路线",
+          "学习规划",
+          "岗位地图"
+        ]
+      },
+      "aliases": [
+        "developer roadmap"
+      ]
+    },
+    {
+      "id": "tr25",
+      "name": "廖雪峰的官方网站",
+      "url": "https://www.liaoxuefeng.com",
+      "description": "中文编程教程站，Git、Python、JavaScript 等入门教程通俗易懂，适合零基础快速上手",
+      "category": "课程平台",
+      "tags": [
+        "中文教程",
+        "编程入门",
+        "免费"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "Python入门",
+          "Git教程",
+          "JavaScript教程"
+        ]
+      },
+      "aliases": [
+        "廖雪峰"
+      ]
+    },
+    {
+      "id": "tr26",
+      "name": "阮一峰的网络日志",
+      "url": "https://www.ruanyifeng.com/blog/",
+      "description": "技术随笔与科技周刊，长期更新开发者工具、开源项目与行业观察，中文技术圈影响力高",
+      "category": "资讯知识库",
+      "tags": [
+        "技术博客",
+        "周刊",
+        "行业观察"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "技术阅读",
+          "开源动态",
+          "工具介绍"
+        ]
+      },
+      "aliases": [
+        "阮一峰博客"
+      ]
     }
   ],
   "openClaw": [
@@ -37844,6 +38204,410 @@
         ]
       },
       "subcategory": "数据文档"
+    },
+    {
+      "id": "1355",
+      "name": "Docker",
+      "url": "https://www.docker.com",
+      "description": "容器化平台，把应用和依赖打包成可移植镜像，解决「在我机器上能跑」的环境差异问题，是本地开发与 CI 部署的基础设施",
+      "category": "开发工具",
+      "tags": [
+        "容器",
+        "DevOps",
+        "部署"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "容器化",
+          "环境隔离",
+          "持续部署"
+        ]
+      },
+      "aliases": [
+        "容器"
+      ]
+    },
+    {
+      "id": "1356",
+      "name": "Git",
+      "url": "https://git-scm.com",
+      "description": "分布式版本控制系统，记录每次代码变更、支持分支协作与回滚，是团队开发的基础工具",
+      "category": "开发工具",
+      "tags": [
+        "版本控制",
+        "协作",
+        "基础工具"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "代码版本管理",
+          "分支协作",
+          "变更回滚"
+        ]
+      },
+      "aliases": [
+        "版本控制"
+      ]
+    },
+    {
+      "id": "1357",
+      "name": "Node.js",
+      "url": "https://nodejs.org",
+      "description": "基于 Chrome V8 的 JavaScript 运行时，让 JS 跑在服务端，常用于构建 API 服务与前端工具链",
+      "category": "开发工具",
+      "tags": [
+        "JavaScript",
+        "运行时",
+        "后端"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "服务端开发",
+          "工具链",
+          "API 服务"
+        ]
+      },
+      "aliases": [
+        "Node"
+      ]
+    },
+    {
+      "id": "1358",
+      "name": "TypeScript",
+      "url": "https://www.typescriptlang.org",
+      "description": "JavaScript 的静态类型超集，在编码阶段就捕获类型错误，大型项目里能显著减少低级 bug",
+      "category": "开发工具",
+      "tags": [
+        "类型系统",
+        "JavaScript",
+        "语言"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "类型检查",
+          "大型项目",
+          "代码维护"
+        ]
+      },
+      "aliases": [
+        "TS"
+      ]
+    },
+    {
+      "id": "1359",
+      "name": "pnpm",
+      "url": "https://pnpm.io",
+      "description": "高性能 JavaScript 包管理器，用硬链接复用依赖、节省磁盘空间，monorepo 场景比 npm/yarn 更快",
+      "category": "开发工具",
+      "tags": [
+        "包管理",
+        "依赖",
+        "monorepo"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "依赖安装",
+          "多包仓库",
+          "磁盘节省"
+        ]
+      }
+    },
+    {
+      "id": "1360",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "description": "全球 CDN 与边缘计算平台，提供加速、DDoS 防护、DNS 与静态站点托管（Pages），站点上线常用的一层基础设施",
+      "category": "开发工具",
+      "tags": [
+        "CDN",
+        "边缘计算",
+        "托管"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "网站加速",
+          "安全防护",
+          "静态托管"
+        ]
+      },
+      "aliases": [
+        "CF"
+      ]
+    },
+    {
+      "id": "1361",
+      "name": "Netlify",
+      "url": "https://www.netlify.com",
+      "description": "面向前端团队的静态站点托管平台，Git 推送即自动构建部署，自带预览环境、表单和边缘函数",
+      "category": "开发工具",
+      "tags": [
+        "静态托管",
+        "CI/CD",
+        "前端部署"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "自动部署",
+          "预览环境",
+          "静态站点"
+        ]
+      }
+    },
+    {
+      "id": "1362",
+      "name": "Supabase",
+      "url": "https://supabase.com",
+      "description": "开源 Firebase 替代，基于 PostgreSQL 提供数据库、认证、存储与实时订阅，可直接当完整后端用",
+      "category": "开发工具",
+      "tags": [
+        "后端",
+        "数据库",
+        "BaaS"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "快速后端",
+          "用户认证",
+          "实时数据"
+        ]
+      },
+      "aliases": [
+        "开源 Firebase"
+      ]
+    },
+    {
+      "id": "1363",
+      "name": "PostgreSQL",
+      "url": "https://www.postgresql.org",
+      "description": "成熟的开源关系型数据库，支持事务、JSON 与丰富扩展，是通用业务系统的首选数据库之一",
+      "category": "开发工具",
+      "tags": [
+        "数据库",
+        "SQL",
+        "关系型"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "数据存储",
+          "复杂查询",
+          "事务处理"
+        ]
+      },
+      "aliases": [
+        "Postgres"
+      ]
+    },
+    {
+      "id": "1364",
+      "name": "Redis",
+      "url": "https://redis.io",
+      "description": "内存数据结构存储，常用作缓存、会话存储与消息队列，高并发系统里的加速层",
+      "category": "开发工具",
+      "tags": [
+        "缓存",
+        "内存数据库",
+        "消息队列"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "缓存加速",
+          "会话存储",
+          "排行榜"
+        ]
+      }
+    },
+    {
+      "id": "1365",
+      "name": "GitHub Actions",
+      "url": "https://github.com/features/actions",
+      "description": "GitHub 内置的 CI/CD 自动化，用 YAML 定义构建、测试与发布流程，和代码仓库天然集成",
+      "category": "开发工具",
+      "tags": [
+        "CI/CD",
+        "自动化",
+        "GitHub"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "持续集成",
+          "自动测试",
+          "自动发布"
+        ]
+      },
+      "aliases": [
+        "Actions"
+      ]
+    },
+    {
+      "id": "1366",
+      "name": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "description": "Mozilla 维护的 Web 技术权威文档，覆盖 HTML/CSS/JavaScript 与浏览器 API，查标准用法和兼容性时的首选",
+      "category": "数据文档",
+      "tags": [
+        "Web文档",
+        "前端",
+        "权威参考"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "标准查询",
+          "API参考",
+          "前端学习"
+        ]
+      },
+      "aliases": [
+        "MDN"
+      ]
+    },
+    {
+      "id": "1367",
+      "name": "React 文档",
+      "url": "https://react.dev",
+      "description": "React 官方教程与 API 参考，从组件、Hooks 到并发渲染，是学 React 的权威入口",
+      "category": "数据文档",
+      "tags": [
+        "React",
+        "前端",
+        "官方文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "组件开发",
+          "Hooks",
+          "状态管理"
+        ]
+      },
+      "aliases": [
+        "ReactJS"
+      ]
+    },
+    {
+      "id": "1368",
+      "name": "Vue 文档",
+      "url": "https://vuejs.org",
+      "description": "Vue 官方指南与 API 文档，覆盖响应式、组件与路由，中文文档质量高、上手门槛低",
+      "category": "数据文档",
+      "tags": [
+        "Vue",
+        "前端",
+        "官方文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "响应式",
+          "组件开发",
+          "路由管理"
+        ]
+      },
+      "aliases": [
+        "VueJS"
+      ]
+    },
+    {
+      "id": "1369",
+      "name": "Can I use",
+      "url": "https://caniuse.com",
+      "description": "查询 CSS/JS/HTML 特性在各浏览器版本的支持情况，做兼容性决策时必查",
+      "category": "数据文档",
+      "tags": [
+        "浏览器兼容",
+        "前端",
+        "查询工具"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "兼容性查询",
+          "特性支持",
+          "浏览器版本"
+        ]
+      }
+    },
+    {
+      "id": "1370",
+      "name": "OpenAPI 规范",
+      "url": "https://spec.openapis.org",
+      "description": "描述 HTTP API 的开放标准（原 Swagger）,用一份 YAML/JSON 定义接口，可生成文档、Mock 和客户端代码",
+      "category": "数据文档",
+      "tags": [
+        "API规范",
+        "接口文档",
+        "标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "接口定义",
+          "文档生成",
+          "代码生成"
+        ]
+      },
+      "aliases": [
+        "Swagger 规范"
+      ]
     }
   ],
   "techCategories": [

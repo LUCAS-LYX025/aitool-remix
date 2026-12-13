@@ -32268,6 +32268,410 @@ window.APP_DATA = {
         ]
       },
       "subcategory": "数据文档"
+    },
+    {
+      "id": "1355",
+      "name": "Docker",
+      "url": "https://www.docker.com",
+      "description": "容器化平台，把应用和依赖打包成可移植镜像，解决「在我机器上能跑」的环境差异问题，是本地开发与 CI 部署的基础设施",
+      "category": "开发工具",
+      "tags": [
+        "容器",
+        "DevOps",
+        "部署"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "容器化",
+          "环境隔离",
+          "持续部署"
+        ]
+      },
+      "aliases": [
+        "容器"
+      ]
+    },
+    {
+      "id": "1356",
+      "name": "Git",
+      "url": "https://git-scm.com",
+      "description": "分布式版本控制系统，记录每次代码变更、支持分支协作与回滚，是团队开发的基础工具",
+      "category": "开发工具",
+      "tags": [
+        "版本控制",
+        "协作",
+        "基础工具"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "代码版本管理",
+          "分支协作",
+          "变更回滚"
+        ]
+      },
+      "aliases": [
+        "版本控制"
+      ]
+    },
+    {
+      "id": "1357",
+      "name": "Node.js",
+      "url": "https://nodejs.org",
+      "description": "基于 Chrome V8 的 JavaScript 运行时，让 JS 跑在服务端，常用于构建 API 服务与前端工具链",
+      "category": "开发工具",
+      "tags": [
+        "JavaScript",
+        "运行时",
+        "后端"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "服务端开发",
+          "工具链",
+          "API 服务"
+        ]
+      },
+      "aliases": [
+        "Node"
+      ]
+    },
+    {
+      "id": "1358",
+      "name": "TypeScript",
+      "url": "https://www.typescriptlang.org",
+      "description": "JavaScript 的静态类型超集，在编码阶段就捕获类型错误，大型项目里能显著减少低级 bug",
+      "category": "开发工具",
+      "tags": [
+        "类型系统",
+        "JavaScript",
+        "语言"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "类型检查",
+          "大型项目",
+          "代码维护"
+        ]
+      },
+      "aliases": [
+        "TS"
+      ]
+    },
+    {
+      "id": "1359",
+      "name": "pnpm",
+      "url": "https://pnpm.io",
+      "description": "高性能 JavaScript 包管理器，用硬链接复用依赖、节省磁盘空间，monorepo 场景比 npm/yarn 更快",
+      "category": "开发工具",
+      "tags": [
+        "包管理",
+        "依赖",
+        "monorepo"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "依赖安装",
+          "多包仓库",
+          "磁盘节省"
+        ]
+      }
+    },
+    {
+      "id": "1360",
+      "name": "Cloudflare",
+      "url": "https://www.cloudflare.com",
+      "description": "全球 CDN 与边缘计算平台，提供加速、DDoS 防护、DNS 与静态站点托管（Pages），站点上线常用的一层基础设施",
+      "category": "开发工具",
+      "tags": [
+        "CDN",
+        "边缘计算",
+        "托管"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "网站加速",
+          "安全防护",
+          "静态托管"
+        ]
+      },
+      "aliases": [
+        "CF"
+      ]
+    },
+    {
+      "id": "1361",
+      "name": "Netlify",
+      "url": "https://www.netlify.com",
+      "description": "面向前端团队的静态站点托管平台，Git 推送即自动构建部署，自带预览环境、表单和边缘函数",
+      "category": "开发工具",
+      "tags": [
+        "静态托管",
+        "CI/CD",
+        "前端部署"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "自动部署",
+          "预览环境",
+          "静态站点"
+        ]
+      }
+    },
+    {
+      "id": "1362",
+      "name": "Supabase",
+      "url": "https://supabase.com",
+      "description": "开源 Firebase 替代，基于 PostgreSQL 提供数据库、认证、存储与实时订阅，可直接当完整后端用",
+      "category": "开发工具",
+      "tags": [
+        "后端",
+        "数据库",
+        "BaaS"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "快速后端",
+          "用户认证",
+          "实时数据"
+        ]
+      },
+      "aliases": [
+        "开源 Firebase"
+      ]
+    },
+    {
+      "id": "1363",
+      "name": "PostgreSQL",
+      "url": "https://www.postgresql.org",
+      "description": "成熟的开源关系型数据库，支持事务、JSON 与丰富扩展，是通用业务系统的首选数据库之一",
+      "category": "开发工具",
+      "tags": [
+        "数据库",
+        "SQL",
+        "关系型"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "数据存储",
+          "复杂查询",
+          "事务处理"
+        ]
+      },
+      "aliases": [
+        "Postgres"
+      ]
+    },
+    {
+      "id": "1364",
+      "name": "Redis",
+      "url": "https://redis.io",
+      "description": "内存数据结构存储，常用作缓存、会话存储与消息队列，高并发系统里的加速层",
+      "category": "开发工具",
+      "tags": [
+        "缓存",
+        "内存数据库",
+        "消息队列"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "缓存加速",
+          "会话存储",
+          "排行榜"
+        ]
+      }
+    },
+    {
+      "id": "1365",
+      "name": "GitHub Actions",
+      "url": "https://github.com/features/actions",
+      "description": "GitHub 内置的 CI/CD 自动化，用 YAML 定义构建、测试与发布流程，和代码仓库天然集成",
+      "category": "开发工具",
+      "tags": [
+        "CI/CD",
+        "自动化",
+        "GitHub"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "持续集成",
+          "自动测试",
+          "自动发布"
+        ]
+      },
+      "aliases": [
+        "Actions"
+      ]
+    },
+    {
+      "id": "1366",
+      "name": "MDN Web Docs",
+      "url": "https://developer.mozilla.org",
+      "description": "Mozilla 维护的 Web 技术权威文档，覆盖 HTML/CSS/JavaScript 与浏览器 API，查标准用法和兼容性时的首选",
+      "category": "数据文档",
+      "tags": [
+        "Web文档",
+        "前端",
+        "权威参考"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "标准查询",
+          "API参考",
+          "前端学习"
+        ]
+      },
+      "aliases": [
+        "MDN"
+      ]
+    },
+    {
+      "id": "1367",
+      "name": "React 文档",
+      "url": "https://react.dev",
+      "description": "React 官方教程与 API 参考，从组件、Hooks 到并发渲染，是学 React 的权威入口",
+      "category": "数据文档",
+      "tags": [
+        "React",
+        "前端",
+        "官方文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "组件开发",
+          "Hooks",
+          "状态管理"
+        ]
+      },
+      "aliases": [
+        "ReactJS"
+      ]
+    },
+    {
+      "id": "1368",
+      "name": "Vue 文档",
+      "url": "https://vuejs.org",
+      "description": "Vue 官方指南与 API 文档，覆盖响应式、组件与路由，中文文档质量高、上手门槛低",
+      "category": "数据文档",
+      "tags": [
+        "Vue",
+        "前端",
+        "官方文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "响应式",
+          "组件开发",
+          "路由管理"
+        ]
+      },
+      "aliases": [
+        "VueJS"
+      ]
+    },
+    {
+      "id": "1369",
+      "name": "Can I use",
+      "url": "https://caniuse.com",
+      "description": "查询 CSS/JS/HTML 特性在各浏览器版本的支持情况，做兼容性决策时必查",
+      "category": "数据文档",
+      "tags": [
+        "浏览器兼容",
+        "前端",
+        "查询工具"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "兼容性查询",
+          "特性支持",
+          "浏览器版本"
+        ]
+      }
+    },
+    {
+      "id": "1370",
+      "name": "OpenAPI 规范",
+      "url": "https://spec.openapis.org",
+      "description": "描述 HTTP API 的开放标准（原 Swagger）,用一份 YAML/JSON 定义接口，可生成文档、Mock 和客户端代码",
+      "category": "数据文档",
+      "tags": [
+        "API规范",
+        "接口文档",
+        "标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "接口定义",
+          "文档生成",
+          "代码生成"
+        ]
+      },
+      "aliases": [
+        "Swagger 规范"
+      ]
     }
   ],
   "testTools": [
@@ -33369,6 +33773,239 @@ window.APP_DATA = {
           "UI自动化"
         ]
       }
+    },
+    {
+      "id": "tt46",
+      "name": "JUnit",
+      "url": "https://junit.org",
+      "description": "Java 生态最主流的单元测试框架，配合断言与参数化测试，是 JVM 项目自动化测试的基础",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "单元测试",
+        "Java",
+        "框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "单元测试",
+          "断言验证",
+          "参数化测试"
+        ]
+      }
+    },
+    {
+      "id": "tt47",
+      "name": "Jest",
+      "url": "https://jestjs.io",
+      "description": "JavaScript 测试框架，零配置支持断言、Mock 与快照测试，React 项目中使用广泛",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "单元测试",
+        "JavaScript",
+        "快照"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "JS测试",
+          "Mock",
+          "快照测试"
+        ]
+      }
+    },
+    {
+      "id": "tt48",
+      "name": "Vitest",
+      "url": "https://vitest.dev",
+      "description": "Vite 原生的测试框架，复用 Vite 的转换管线，速度快且与 Vite 项目共享配置",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "单元测试",
+        "Vite",
+        "前端测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "前端测试",
+          "快速执行",
+          "配置复用"
+        ]
+      }
+    },
+    {
+      "id": "tt49",
+      "name": "Mockito",
+      "url": "https://site.mockito.org",
+      "description": "Java 的 Mock 框架，用模拟对象隔离外部依赖，让单元测试只关注被测逻辑",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "Mock",
+        "Java",
+        "单元测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "依赖隔离",
+          "模拟对象",
+          "单元测试"
+        ]
+      }
+    },
+    {
+      "id": "tt50",
+      "name": "WireMock",
+      "url": "https://wiremock.org",
+      "description": "独立的 API Mock 服务器，可模拟 HTTP 响应、延迟与故障，用于解耦依赖服务的接口测试",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "Mock服务",
+        "接口测试",
+        "HTTP"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口Mock",
+          "故障模拟",
+          "依赖解耦"
+        ]
+      }
+    },
+    {
+      "id": "tt51",
+      "name": "Hoppscotch",
+      "url": "https://hoppscotch.io",
+      "description": "开源的 API 开发协作工具，可替代 Postman 做请求调试、集合管理与团队协作，提供 Web 版和桌面版",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "接口调试",
+        "开源",
+        "Postman替代"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口调试",
+          "集合管理",
+          "团队协作"
+        ]
+      },
+      "aliases": [
+        "Postman 替代"
+      ]
+    },
+    {
+      "id": "tt52",
+      "name": "Puppeteer",
+      "url": "https://pptr.dev",
+      "description": "Google 出品的 Chrome 无头浏览器控制库，用于网页截图、PDF 生成与 UI 自动化回归",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "浏览器自动化",
+        "UI测试",
+        "Node.js"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "网页截图",
+          "UI回归",
+          "自动化操作"
+        ]
+      }
+    },
+    {
+      "id": "tt53",
+      "name": "Artillery",
+      "url": "https://artillery.io",
+      "description": "开源的负载测试工具，用 YAML 编写测试脚本，支持 HTTP 与 WebSocket，适合压测和性能回归",
+      "category": "性能测试工具",
+      "tags": [
+        "压测",
+        "性能",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "负载测试",
+          "性能回归",
+          "压力测试"
+        ]
+      }
+    },
+    {
+      "id": "tt54",
+      "name": "axe DevTools",
+      "url": "https://www.deque.com/axe/devtools/",
+      "description": "Deque 出品的无障碍测试工具，自动扫描页面的 WCAG 合规问题，帮团队发现残障用户的使用障碍",
+      "category": "安全测试工具",
+      "tags": [
+        "无障碍",
+        "WCAG",
+        "自动化扫描"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "无障碍测试",
+          "合规检查",
+          "可访问性"
+        ]
+      }
+    },
+    {
+      "id": "tt55",
+      "name": "YouTrack",
+      "url": "https://www.jetbrains.com/youtrack/",
+      "description": "JetBrains 的问题跟踪与项目管理工具，支持看板、敏捷冲刺与自定义工作流，适合研发团队管理缺陷",
+      "category": "缺陷/用例管理工具",
+      "tags": [
+        "缺陷管理",
+        "看板",
+        "JetBrains"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "缺陷跟踪",
+          "敏捷管理",
+          "工作流"
+        ]
+      }
     }
   ],
   "learningSites": [
@@ -33901,6 +34538,133 @@ window.APP_DATA = {
         ]
       },
       "category": "课程平台"
+    },
+    {
+      "id": "tr22",
+      "name": "freeCodeCamp",
+      "url": "https://www.freecodecamp.org",
+      "description": "免费的编程学习平台，用闯关式项目练手，覆盖前端、后端与数据科学并颁发认证",
+      "category": "课程平台",
+      "tags": [
+        "免费课程",
+        "编程入门",
+        "项目实战"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "编程入门",
+          "项目练习",
+          "技能认证"
+        ]
+      }
+    },
+    {
+      "id": "tr23",
+      "name": "LeetCode",
+      "url": "https://leetcode.cn",
+      "description": "算法与面试刷题平台，按难度和题型练习，是国内程序员准备技术面试的常用工具",
+      "category": "课程平台",
+      "tags": [
+        "算法",
+        "面试",
+        "刷题"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "算法练习",
+          "面试准备",
+          "题库训练"
+        ]
+      },
+      "aliases": [
+        "力扣"
+      ]
+    },
+    {
+      "id": "tr24",
+      "name": "Roadmap.sh",
+      "url": "https://roadmap.sh",
+      "description": "开发者学习路线图社区，把前端/后端/DevOps 等岗位需要掌握的技能画成可勾选的路线",
+      "category": "课程平台",
+      "tags": [
+        "学习路线",
+        "职业规划",
+        "开源社区"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "技能路线",
+          "学习规划",
+          "岗位地图"
+        ]
+      },
+      "aliases": [
+        "developer roadmap"
+      ]
+    },
+    {
+      "id": "tr25",
+      "name": "廖雪峰的官方网站",
+      "url": "https://www.liaoxuefeng.com",
+      "description": "中文编程教程站，Git、Python、JavaScript 等入门教程通俗易懂，适合零基础快速上手",
+      "category": "课程平台",
+      "tags": [
+        "中文教程",
+        "编程入门",
+        "免费"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "Python入门",
+          "Git教程",
+          "JavaScript教程"
+        ]
+      },
+      "aliases": [
+        "廖雪峰"
+      ]
+    },
+    {
+      "id": "tr26",
+      "name": "阮一峰的网络日志",
+      "url": "https://www.ruanyifeng.com/blog/",
+      "description": "技术随笔与科技周刊，长期更新开发者工具、开源项目与行业观察，中文技术圈影响力高",
+      "category": "资讯知识库",
+      "tags": [
+        "技术博客",
+        "周刊",
+        "行业观察"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "技术阅读",
+          "开源动态",
+          "工具介绍"
+        ]
+      },
+      "aliases": [
+        "阮一峰博客"
+      ]
     }
   ],
   "aiCategories": [
@@ -35619,7 +36383,38 @@ window.APP_DATA = {
     "TestLink": "icons/testlink.png",
     "Appium": "icons/appium.png",
     "Orkas": "icons/orkas-ai.png",
-    "水果 AI 中转站": "icons/cscxigua-com.png"
+    "水果 AI 中转站": "icons/cscxigua-com.png",
+    "Docker": "icons/docker-com.svg",
+    "Git": "icons/git-scm-com.ico",
+    "Node.js": "icons/nodejs-org.png",
+    "TypeScript": "icons/typescriptlang-org.png",
+    "pnpm": "icons/pnpm-io.png",
+    "Cloudflare": "icons/cloudflare-com.png",
+    "Netlify": "icons/netlify-com.ico",
+    "Supabase": "icons/supabase-com.ico",
+    "PostgreSQL": "icons/postgresql-org.ico",
+    "Redis": "icons/redis-io.ico",
+    "GitHub Actions": "icons/github-com.png",
+    "MDN Web Docs": "icons/developer-mozilla-org.png",
+    "React 文档": "icons/react-dev.ico",
+    "Vue 文档": "icons/vuejs-org.svg",
+    "Can I use": "icons/caniuse-com.png",
+    "OpenAPI 规范": "icons/spec-openapis-org.png",
+    "JUnit": "icons/junit-org.png",
+    "Jest": "icons/jestjs-io.ico",
+    "Vitest": "icons/vitest-dev.ico",
+    "Mockito": "icons/site-mockito-org.ico",
+    "WireMock": "icons/wiremock-org.svg",
+    "Hoppscotch": "icons/hoppscotch-io.ico",
+    "Puppeteer": "icons/pptr-dev.ico",
+    "Artillery": "icons/artillery-io.png",
+    "axe DevTools": "icons/deque-com.svg",
+    "YouTrack": "icons/jetbrains-com.png",
+    "freeCodeCamp": "icons/freecodecamp-org.png",
+    "LeetCode": "icons/leetcode-cn.ico",
+    "Roadmap.sh": "icons/roadmap-sh.png",
+    "廖雪峰的官方网站": "icons/liaoxuefeng-com.svg",
+    "阮一峰的网络日志": "icons/ruanyifeng-com.ico"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -35747,6 +36542,7 @@ window.APP_DATA = {
     "artbreeder-com": "icons/artbreeder-com.png",
     "arthub-ai": "icons/arthub-ai.png",
     "artificialanalysis-ai": "icons/artificialanalysis-ai.png",
+    "artillery-io": "icons/artillery-io.png",
     "ashbyhq-com": "icons/ashbyhq-com.png",
     "askcodi-com": "icons/askcodi-com.ico",
     "astria-ai": "icons/astria-ai.ico",
@@ -35812,6 +36608,7 @@ window.APP_DATA = {
     "cailiaoxing-com": "icons/cailiaoxing-com.png",
     "calicat-cn": "icons/calicat-cn.png",
     "candy-ai": "icons/candy-ai.png",
+    "caniuse-com": "icons/caniuse-com.png",
     "canva-cn": "icons/canva-cn.png",
     "canva-com": "icons/canva-com.png",
     "capcut-cn": "icons/capcut-cn.png",
@@ -35869,6 +36666,7 @@ window.APP_DATA = {
     "cloud-infini-ai-com": "icons/cloud-infini-ai-com.png",
     "cloud-siliconflow-cn": "icons/cloud-siliconflow-cn.png",
     "cloud-tencent-com": "icons/cloud-tencent-com.png",
+    "cloudflare-com": "icons/cloudflare-com.png",
     "cn-bing-com": "icons/cn-bing-com.png",
     "cn-framesprite-com": "icons/cn-framesprite-com.png",
     "coda-io": "icons/coda-io.png",
@@ -35947,6 +36745,7 @@ window.APP_DATA = {
     "deepmotion-com": "icons/deepmotion-com.png",
     "deepseek-com": "icons/deepseek-com.png",
     "deepswapper-com": "icons/deepswapper-com.png",
+    "deque-com": "icons/deque-com.svg",
     "descript-com": "icons/descript-com.ico",
     "design-gemcoder-com": "icons/design-gemcoder-com.png",
     "design-meitu-com": "icons/design-meitu-com.png",
@@ -35957,6 +36756,7 @@ window.APP_DATA = {
     "devchat-ai": "icons/devchat-ai.png",
     "developer-aliyun-com": "icons/developer-aliyun-com.ico",
     "developer-android-com": "icons/developer-android-com.png",
+    "developer-mozilla-org": "icons/developer-mozilla-org.png",
     "devin-ai": "icons/devin-ai.png",
     "devv-ai": "icons/devv-ai.png",
     "diffblue-com": "icons/diffblue-com.png",
@@ -35968,6 +36768,7 @@ window.APP_DATA = {
     "dis-chatdesks-cn": "icons/dis-chatdesks-cn.png",
     "dis-csqixiang-cn": "icons/dis-csqixiang-cn.png",
     "dmxapi-cn": "icons/dmxapi-cn.png",
+    "docker-com": "icons/docker-com.svg",
     "docs-anthropic-com": "icons/docs-anthropic-com.png",
     "docs-openclaw-ai": "icons/docs-openclaw-ai.svg",
     "docs-qq-com": "icons/docs-qq-com.png",
@@ -36046,6 +36847,7 @@ window.APP_DATA = {
     "framebreaker-co": "icons/framebreaker-co.png",
     "framer-com": "icons/framer-com.png",
     "frase-io": "icons/frase-io.png",
+    "freecodecamp-org": "icons/freecodecamp-org.png",
     "freepik-com": "icons/freepik-com.png",
     "fronty-com": "icons/fronty-com.png",
     "functorz-com": "icons/functorz-com.png",
@@ -36070,6 +36872,7 @@ window.APP_DATA = {
     "getmunch-com": "icons/getmunch-com.png",
     "giiso-com": "icons/giiso-com.png",
     "gikyapi-com": "icons/gikyapi-com.png",
+    "git-scm-com": "icons/git-scm-com.ico",
     "gitfluence-com": "icons/gitfluence-com.ico",
     "github-com": "icons/github-com.png",
     "gitmind-cn": "icons/gitmind-cn.ico",
@@ -36114,6 +36917,7 @@ window.APP_DATA = {
     "hocoos-com": "icons/hocoos-com.png",
     "holopix-cn": "icons/holopix-cn.png",
     "holtchas-github-io": "icons/holtchas-github-io.svg",
+    "hoppscotch-io": "icons/hoppscotch-io.ico",
     "hoppycopy-co": "icons/hoppycopy-co.png",
     "hotpot-ai": "icons/hotpot-ai.png",
     "hp-package-ai-jp": "icons/hp-package-ai-jp.png",
@@ -36178,6 +36982,7 @@ window.APP_DATA = {
     "jasper-ai": "icons/jasper-ai.png",
     "jax-readthedocs-io": "icons/jax-readthedocs-io.png",
     "jenni-ai": "icons/jenni-ai.png",
+    "jestjs-io": "icons/jestjs-io.ico",
     "jetbrains-com": "icons/jetbrains-com.png",
     "jiandan-link": "icons/jiandan-link.png",
     "jiangziai-com": "icons/jiangziai-com.ico",
@@ -36193,6 +36998,7 @@ window.APP_DATA = {
     "jucloud-cgref-cn": "icons/jucloud-cgref-cn.png",
     "juejin-cn": "icons/juejin-cn.png",
     "juhuo-cn": "icons/juhuo-cn.png",
+    "junit-org": "icons/junit-org.png",
     "jvs-wuying-aliyun-com": "icons/jvs-wuying-aliyun-com.ico",
     "jyshare-com": "icons/jyshare-com.png",
     "k6-io": "icons/k6-io.png",
@@ -36245,12 +37051,14 @@ window.APP_DATA = {
     "larksuite-com": "icons/larksuite-com.ico",
     "learningprompt-wiki": "icons/learningprompt-wiki.ico",
     "learnprompting-org": "icons/learnprompting-org.png",
+    "leetcode-cn": "icons/leetcode-cn.ico",
     "leewow-com": "icons/leewow-com.png",
     "leonardo-ai": "icons/leonardo-ai.png",
     "letsenhance-io": "icons/letsenhance-io.png",
     "letsmagic-cgref-cn": "icons/letsmagic-cgref-cn.png",
     "lexica-art": "icons/lexica-art.ico",
     "lgppt-cn": "icons/lgppt-cn.png",
+    "liaoxuefeng-com": "icons/liaoxuefeng-com.svg",
     "liblib-ai": "icons/liblib-ai.png",
     "liblib-art": "icons/liblib-art.png",
     "libtv-cgref-cn": "icons/libtv-cgref-cn.png",
@@ -36399,6 +37207,7 @@ window.APP_DATA = {
     "narraland-com": "icons/narraland-com.png",
     "nashnova-com": "icons/nashnova-com.png",
     "nessus": "icons/nessus.png",
+    "netlify-com": "icons/netlify-com.ico",
     "newface-ai": "icons/newface-ai.png",
     "news-10jqka-com-cn": "icons/news-10jqka-com-cn.png",
     "nextcut-ai": "icons/nextcut-ai.png",
@@ -36408,6 +37217,7 @@ window.APP_DATA = {
     "nltk-org": "icons/nltk-org.png",
     "nmap-org": "icons/nmap-org.png",
     "nocode-meituan-com": "icons/nocode-meituan-com.png",
+    "nodejs-org": "icons/nodejs-org.png",
     "noedgeai-com": "icons/noedgeai-com.png",
     "nolibox-com": "icons/nolibox-com.png",
     "notebooklm-google-com": "icons/notebooklm-google-com.svg",
@@ -36508,6 +37318,7 @@ window.APP_DATA = {
     "playwright-dev": "icons/playwright-dev.png",
     "playwright": "icons/playwright.ico",
     "pm-ai-cn": "icons/pm-ai-cn.ico",
+    "pnpm-io": "icons/pnpm-io.png",
     "podcast-adobe-com": "icons/podcast-adobe-com.png",
     "poe-com": "icons/poe-com.ico",
     "poised-com": "icons/poised-com.png",
@@ -36519,6 +37330,7 @@ window.APP_DATA = {
     "ponzu-gg": "icons/ponzu-gg.svg",
     "popvid-ai": "icons/popvid-ai.png",
     "portswigger-net": "icons/portswigger-net.png",
+    "postgresql-org": "icons/postgresql-org.ico",
     "postman-com": "icons/postman-com.png",
     "postman": "icons/postman.ico",
     "powerbi-microsoft-com": "icons/powerbi-microsoft-com.svg",
@@ -36527,6 +37339,7 @@ window.APP_DATA = {
     "ppt-ai": "icons/ppt-ai.ico",
     "ppt-isheji-com": "icons/ppt-isheji-com.ico",
     "ppt-quark-cn": "icons/ppt-quark-cn.png",
+    "pptr-dev": "icons/pptr-dev.ico",
     "presentations-ai": "icons/presentations-ai.png",
     "preview-io": "icons/preview-io.png",
     "prezi-com": "icons/prezi-com.ico",
@@ -36573,6 +37386,7 @@ window.APP_DATA = {
     "qzoffice-com": "icons/qzoffice-com.png",
     "rapidminer-com": "icons/rapidminer-com.png",
     "raycast-com": "icons/raycast-com.png",
+    "react-dev": "icons/react-dev.ico",
     "read-youdao-com": "icons/read-youdao-com.png",
     "readpo-com": "icons/readpo-com.png",
     "readwise-io": "icons/readwise-io.png",
@@ -36580,6 +37394,7 @@ window.APP_DATA = {
     "reccloud-com": "icons/reccloud-com.png",
     "recraft-ai": "icons/recraft-ai.png",
     "reddit-com": "icons/reddit-com.png",
+    "redis-io": "icons/redis-io.ico",
     "redmine-org": "icons/redmine-org.png",
     "reelfork-com": "icons/reelfork-com.png",
     "reelsagent-com": "icons/reelsagent-com.png",
@@ -36604,10 +37419,12 @@ window.APP_DATA = {
     "ribbet-ai": "icons/ribbet-ai.png",
     "ribbi-ai": "icons/ribbi-ai.png",
     "riffusion-com": "icons/riffusion-com.png",
+    "roadmap-sh": "icons/roadmap-sh.png",
     "robotframework-org": "icons/robotframework-org.ico",
     "rokoko-com": "icons/rokoko-com.png",
     "rossum-ai": "icons/rossum-ai.png",
     "rows-com": "icons/rows-com.png",
+    "ruanyifeng-com": "icons/ruanyifeng-com.ico",
     "rubriq-com": "icons/rubriq-com.ico",
     "runninghub-com": "icons/runninghub-com.svg",
     "runwayml-com": "icons/runwayml-com.png",
@@ -36647,6 +37464,7 @@ window.APP_DATA = {
     "siemens-com": "icons/siemens-com.ico",
     "similarweb-com": "icons/similarweb-com.png",
     "singclaw-ai": "icons/singclaw-ai.png",
+    "site-mockito-org": "icons/site-mockito-org.ico",
     "situsi-ai": "icons/situsi-ai.svg",
     "sketch2code-azurewebsites-net": "icons/sketch2code-azurewebsites-net.png",
     "skillhub-club": "icons/skillhub-club.ico",
@@ -36674,6 +37492,7 @@ window.APP_DATA = {
     "soundraw-io": "icons/soundraw-io.png",
     "soundview-com": "icons/soundview-com.png",
     "sourcegraph-com": "icons/sourcegraph-com.png",
+    "spec-openapis-org": "icons/spec-openapis-org.png",
     "speechify-com": "icons/speechify-com.png",
     "speedai-com": "icons/speedai-com.svg",
     "spell-tools": "icons/spell-tools.png",
@@ -36693,6 +37512,7 @@ window.APP_DATA = {
     "studio-wanaka-app": "icons/studio-wanaka-app.png",
     "sudowrite-com": "icons/sudowrite-com.png",
     "suno-com": "icons/suno-com.png",
+    "supabase-com": "icons/supabase-com.ico",
     "super-ai": "icons/super-ai.png",
     "supernormal-com": "icons/supernormal-com.png",
     "supertone-ai": "icons/supertone-ai.png",
@@ -36782,6 +37602,7 @@ window.APP_DATA = {
     "type-ai": "icons/type-ai.png",
     "typeface-ai": "icons/typeface-ai.png",
     "typemovie-art": "icons/typemovie-art.ico",
+    "typescriptlang-org": "icons/typescriptlang-org.png",
     "uberduck-ai": "icons/uberduck-ai.png",
     "ucloud-cn": "icons/ucloud-cn.png",
     "udio-com": "icons/udio-com.png",
@@ -36815,6 +37636,7 @@ window.APP_DATA = {
     "visualstudio-microsoft-com": "icons/visualstudio-microsoft-com.png",
     "vite-dev": "icons/vite-dev.svg",
     "vitejs-dev": "icons/vitejs-dev.svg",
+    "vitest-dev": "icons/vitest-dev.ico",
     "vivago-ai": "icons/vivago-ai.ico",
     "vivix-ai": "icons/vivix-ai.png",
     "vizard-ai": "icons/vizard-ai.png",
@@ -36831,6 +37653,7 @@ window.APP_DATA = {
     "voxdeck-ai": "icons/voxdeck-ai.png",
     "vozo-ai": "icons/vozo-ai.ico",
     "vrew-voyagerx-com": "icons/vrew-voyagerx-com.ico",
+    "vuejs-org": "icons/vuejs-org.svg",
     "waclaw-ihuiwa-com": "icons/waclaw-ihuiwa-com.png",
     "wanderboat-ai": "icons/wanderboat-ai.png",
     "wannengxiaoin-com": "icons/wannengxiaoin-com.svg",
@@ -36863,6 +37686,7 @@ window.APP_DATA = {
     "whimsical-com": "icons/whimsical-com.png",
     "winclaw-winicssec-com": "icons/winclaw-winicssec-com.png",
     "windsurf-com": "icons/windsurf-com.png",
+    "wiremock-org": "icons/wiremock-org.svg",
     "withpoly-com": "icons/withpoly-com.ico",
     "wondercraft-ai": "icons/wondercraft-ai.ico",
     "wordai-com": "icons/wordai-com.png",
