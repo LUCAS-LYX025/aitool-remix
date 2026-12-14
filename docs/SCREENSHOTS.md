@@ -152,7 +152,7 @@
 
 **前线快报**
 
-12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照。页面默认每 30 分钟在 `st.fragment` 局部刷新，不打断你的筛选状态。该栏目为 Streamlit 独有，无静态截图，启动 Streamlit 版后切到「🚀 前线快报」即可查看。
+12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照。线上采用「静态门面 + 快报专页」：静态站首页的「前线快报」入口跳到 Streamlit 专页（`?standalone=1`），每 30 分钟在 `st.fragment` 局部刷新，不打断筛选状态；`news_seed.json` 由 CI 每天生成，只作冷启动种子。启动 Streamlit 版后切到「🚀 前线快报」即可查看。
 
 **关于我们**
 
@@ -175,6 +175,18 @@
 | AI资源库 · OpenClaw 分类 | 技术资源库（含学习资源，Streamlit） |
 | --- | --- |
 | ![OpenClaw](screenshots/05_openclaw.jpg) | ![技术资源库（Streamlit）](screenshots/07_learning_sites.jpg) |
+
+**方案中心的其余三个视图**
+
+第三～六节分别演示了场景配方、选型决策器和工作台；平替雷达、每日发现、学习路径此前没有配图，补齐如下。三者都在「方案中心」tab 的左侧栏切换，入口和收藏机制与配方 / 决策器一致。
+
+| 平替雷达 | 每日发现 |
+| --- | --- |
+| ![平替雷达：商业工具与开源替代并列](screenshots/09_alternatives.jpg) | ![每日发现：按日期确定性挑选的工具](screenshots/10_discover.jpg) |
+
+| 学习路径 |
+| --- |
+| ![学习路径：按角色串起的有序路线](screenshots/11_learning_paths.jpg) |
 
 ---
 

@@ -1517,7 +1517,12 @@ def _seed_news_snapshot_from_static() -> None:
     """
     if NEWS_SNAPSHOT_PATH.exists():
         return
-    seed = STATIC_DIR / "news_snapshot_seed.json"
+    # #209: the committed seed lives outside static/ so daily refreshes don't
+    # change the CDN-pinned static tree (check_cdn_version.py compares it with
+    # the immutable tag). Keep the old path as a one-release fallback.
+    seed = BASE_DIR / "news_seed.json"
+    if not seed.is_file():
+        seed = STATIC_DIR / "news_snapshot_seed.json"
     if not seed.is_file():
         return
     try:

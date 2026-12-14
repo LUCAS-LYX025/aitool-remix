@@ -2,8 +2,9 @@
 """Re-record README / SCREENSHOTS.md demo assets from the live static app.
 
 This script drives the real static app with Playwright so the images always
-reflect the shipped data and the current UI (v1.2.0: role=tab navigation with
-the three workbench views folded into the "方案中心" tab).
+reflect the shipped data and the current UI (role=tab navigation; the recipe /
+alternatives / decision / discovery / paths / workspace views are folded into
+the "方案中心" tab).
 
 Usage:
     python3 scripts/record_screenshots.py            # regenerate all assets
@@ -31,10 +32,9 @@ SHOTS = ROOT / "docs" / "screenshots"
 import socket as _socket
 _s = _socket.socket(); _s.bind(("127.0.0.1", 0)); PORT = _s.getsockname()[1]; _s.close()
 
-# (target selector, output file) for the 8 static screenshots.
-# v1.2.0: tabs are role=tab, "软件测试工具"/"软件测试学习网站" merged into the
-# single "软件测试" tab (learning sites are an `extra` source of that tab).
-# The learning-sites shot scrolls to that section within the tab.
+# (target selector, output file) for the static screenshots.
+# Tabs are role=tab; Prompt / Skill / MCP / OpenClaw are no longer standalone
+# tabs — DRILLDOWN below clicks the AI资源库 sidebar category first.
 SCREENSHOTS = [
     ("AI资源库", "01_ai_tools.jpg"),
     ("Prompt", "02_prompts.jpg"),
@@ -43,6 +43,13 @@ SCREENSHOTS = [
     ("OpenClaw", "05_openclaw.jpg"),
     ("技术资源库", "06_test_tools.jpg"),
     ("关于我们", "08_announcement.jpg"),
+]
+# 方案中心的六个视图此前只有配方 / 选型 / 工作台有动图，#200/#203 新增的
+# 平替雷达 / 每日发现 / 学习路径没有配图，这里补三张静态截图。
+WORKBENCH_SHOTS = [
+    ("平替雷达", "09_alternatives.jpg"),
+    ("每日发现", "10_discover.jpg"),
+    ("学习路径", "11_learning_paths.jpg"),
 ]
 LEARNING_SITES_SHOT = "07_learning_sites.jpg"
 
@@ -140,8 +147,28 @@ def record_screenshots(pw):
         if drill:
             page.locator(f'aside [data-category="{drill[1]}"]').click()
         page.wait_for_timeout(900)  # icons + fonts settle
+        if not drill:
+            # 侧栏子项点击会就地滚动到目标板块（#167）；切到普通栏目后要回到
+            # 顶部，否则吸顶导航会压在页面头上（旧版 06_test_tools.jpg 就是这样）。
+            page.evaluate("window.scrollTo(0, 0)")
+            page.wait_for_timeout(200)
         shot(page, SHOTS / name)
         print(f"  screenshot {name}  ({tab})")
+    browser.close()
+
+
+def record_workbench_screenshots(pw):
+    """Capture the 方案中心 views that had no visual in SCREENSHOTS.md."""
+    browser, page = open_page(pw, {"width": 1440, "height": 960})
+    page.locator('[data-tab="方案中心"]').click()
+    page.wait_for_timeout(700)
+    for view, name in WORKBENCH_SHOTS:
+        page.locator(f'[data-workbench-view="{view}"]').click()
+        page.wait_for_timeout(900)
+        page.evaluate("window.scrollTo(0, 0)")
+        page.wait_for_timeout(200)
+        shot(page, SHOTS / name)
+        print(f"  screenshot {name}  (方案中心 · {view})")
     browser.close()
 
 
@@ -175,11 +202,15 @@ def record_demo_main(pw):
     browser, page = open_page(pw, {"width": 1200, "height": 714})
     frames = []
     frame(page, frames, pause=400)
-    # quick tiles now map 1:1 to tabs; Prompt/Skill live in AI资源库's sidebar.
+    # 先演示真正的栏目切换，再回门面。快报由 Streamlit 专页提供，静态端不切它。
+    page.locator('[data-tab="技术资源库"]').click(); frame(page, frames)
+    page.locator('[data-tab="方案中心"]').click(); frame(page, frames)
     page.locator('[data-tab="AI资源库"]').click(); frame(page, frames)
+    # Prompt/Skill live in AI资源库's sidebar.
     page.locator('aside [data-category="AI提示指令"]').click(); frame(page, frames)
     page.locator('aside [data-category="Skill"]').click(); frame(page, frames)
-    page.locator('[data-tab="AI资源库"]').click(); frame(page, frames)
+    # 搜索前先回到「全部」，否则残留分类会把结果筛成 0，和图注「搜索命中」矛盾。
+    page.locator('aside [data-category="全部"]').click(); page.wait_for_timeout(400)
     type_slow(page, '[data-search-input]', 'ChatGPT'); frame(page, frames)
     page.locator('[data-search-input]').fill(''); page.wait_for_timeout(400)
     # Wide viewport: the category chips live in the persistent sidebar; the
@@ -299,7 +330,8 @@ def check_assets() -> int:
     import json
     data_mtime = (ROOT / "data.json").stat().st_mtime
     problems = []
-    for name in [n for _, n in SCREENSHOTS] + [LEARNING_SITES_SHOT] + GIFS:
+    for name in ([n for _, n in SCREENSHOTS] + [n for _, n in WORKBENCH_SHOTS]
+                 + [LEARNING_SITES_SHOT] + GIFS):
         p = SHOTS / name
         if not p.is_file():
             problems.append(f"missing: {name}")
@@ -337,7 +369,7 @@ def check_assets() -> int:
             print("  -", p, file=sys.stderr)
         print("Regenerate: python3 scripts/record_screenshots.py", file=sys.stderr)
         return 1
-    print(f"OK: {len(SCREENSHOTS) + 1} screenshots + {len(GIFS)} gifs are current (contract verified).")
+    print(f"OK: {len(SCREENSHOTS) + len(WORKBENCH_SHOTS) + 1} screenshots + {len(GIFS)} gifs are current (contract verified).")
     return 0
 
 
@@ -355,7 +387,7 @@ def write_manifest():
                      ("aiTools", "aiResources", "techResources", "testTools", "learningSites")),
         # 录制时的 UI 版本锚点（信息字段，不参与 --check 的 DOM 契约比对）。
         # UI 大改重录时同步更新这里，方便追溯素材对应哪版界面。
-        "ui_version": "v1.9.1",
+        "ui_version": "v1.9.4",
     }
     (SHOTS / ".manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
@@ -384,6 +416,8 @@ def main() -> int:
             if not args.gifs_only:
                 print("Recording screenshots (static app)...")
                 record_screenshots(pw)
+                print("Recording 方案中心 view screenshots (static app)...")
+                record_workbench_screenshots(pw)
                 print("Recording learning-sites screenshot (Streamlit app)...")
                 record_learning_sites(pw, st_port)
             print("Recording gifs (static app)...")

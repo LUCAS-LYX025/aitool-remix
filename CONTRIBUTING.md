@@ -43,6 +43,9 @@ python3 scripts/build_static_data.py --check  # data.js 是否与 data.json 同�
 python3 scripts/validate_data.py              # 数据契约 + 倒计时时效
 python3 scripts/check_links.py                # 外链存活巡检
 python3 scripts/check_links.py --snapshot     # 巡检并更新前端用的 link-status.json
+python3 scripts/check_links.py --track-content # 顺带记录官网标题/描述变化（供人工复核）
+python3 scripts/discover_tools.py --dry-run    # 拉一批新工具候选（不写 data.json）
+python3 scripts/fetch_news.py                  # 重新生成快报快照
 python3 -m pytest tests/ -q                   # 数据契约 + Streamlit 应用测试
 cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+）
 ```
@@ -78,6 +81,10 @@ cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+�
 - `aiTools` 的 `category` 目前是 12 个 ai-bot.cn 场景分类：`AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测`。一个工具跨多个领域时，优先归到更具体的分类；非 AI 的开发工具 / 数据文档进「技术资源库」的 `techResources`
 
 批量收录时先去重：按「规范化名称（小写、去空格与标点）+ 别名」和「归一化 URL（去 utm 等跟踪参数、去 www）」双重比对现有条目，命中任一即视为已收录，避免同一产品重复上架。失效域名（产品更名 / 被收购）要换成当前官网，并在 `description` 里注明。
+
+仓库每周一会自动跑 `discover_tools.py` 生成候选清单并开 Issue（`docs/candidates/` 下也有归档），`check_links.py --track-content` 会把官网标题/描述变化写进 `content-status.json`。这些都只是**待复核线索**，不会改 `data.json`——按上面的流程人工确认后再收录。
+
+线上采用「静态门面 + 快报专页」：静态站承担浏览功能，前线快报由 Streamlit 专页实时抓取。`fetch_news.py` 每天生成 `news_seed.json` 作为专页冷启动种子，在线时仍按 30 分钟节奏刷新，不需要手工维护。
 ### 加图标
 
 1. 图标丢进 `icons/`，文件名建议用域名 slug，如 `openai-com.png`
