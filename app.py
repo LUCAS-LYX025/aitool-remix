@@ -2455,9 +2455,22 @@ _HEADER_CSS = r"""
         .pager-total b { color: #334155; font-weight: 800; }
         .pager-gap { display: inline-block; padding: 0 2px; color: #94a3b8; }
         .pager-jump-label { font-size: 0.82rem; color: #64748b; white-space: nowrap; }
-        /* 整行垂直居中 + 收紧列间隙，所有控件落在一条水平线上 */
-        .stHorizontalBlock:has(.pager-total) { align-items: center !important; gap: 3px !important; }
-        .stHorizontalBlock:has(.pager-total) > div { min-width: 0 !important; }
+        /* #218: st.columns 默认按权重把列铺满整行，控件之间会拉出巨大空白。
+           改为按内容宽度聚拢 + 整体居中，才是经典分页器的紧凑比例。 */
+        .stHorizontalBlock:has(.pager-total) {
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+        }
+        .stHorizontalBlock:has(.pager-total) > [data-testid="stColumn"] {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+        }
+        /* number_input 外层带 max-width，列按内容收缩时会被压到 24px、输入框反而溢出 */
+        .stHorizontalBlock:has(.pager-total) > [data-testid="stColumn"]:has([data-testid="stNumberInput"]) {
+            min-width: 48px !important;
+        }
         /* 跳页输入框：去掉步进按钮与内边距，压到约 44px，避免独占半行 */
         .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] {
             max-width: 46px !important;

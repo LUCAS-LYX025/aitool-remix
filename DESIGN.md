@@ -656,3 +656,11 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 - **品牌名用 DOM 覆盖而非多套 SVG**：为每个栏目生成深浅两套 SVG 会改动 static tree、放大 CDN 差异；DOM 覆盖零静态改动，切 tab 由同一个 MutationObserver 自动同步。
 
 **验证**：pytest 198 passed（CDN 门禁除外——本轮改了 CSS，static tree 与 v1.9.4 tag 不一致，需发版打新 tag 后自然通过）；浏览器逐 tab 核对侧栏名称（前线快报/AI资源库/技术资源库/方案中心/关于我们），快报页汉堡 `display:none`、导航 `left:0`，分页单行紧凑。
+
+## 60. 分页器按内容聚拢居中（#218）
+
+**问题**：#216 把分页压成单行后，`st.columns` 仍按权重把 11 个列**铺满整行**（约 1245px），`共 33 条` 在最左、页码方块各占 96px、`确定` 贴最右，控件之间是大片空白，视觉上又宽又散。
+
+**方案**：给含 `.pager-total` 的那一行加 `justify-content:center` 与 `gap:8px`，并把 `[data-testid="stColumn"]` 从 `flex: 1 1 calc(<权重>% - 16px)` 改成 `flex:0 0 auto; width:auto`，让列按内容宽度收缩——控件组聚成约 430–540px 的一条，居中于板块底部。另给含 `[data-testid="stNumberInput"]` 的列 `min-width:48px`：该列按内容收缩时会被外层 `max-width` 压到 24px，反而让 44px 的输入框溢出，是个必须单独兜住的细节。
+
+**验证**：浏览器实测三处分页行 `justify=center`、`gap=8px`、控件组宽度 434/541/542px，输入框为正常小方框；pytest 197 passed、jsdom 70/70、五个 `--check` 校验全绿。
