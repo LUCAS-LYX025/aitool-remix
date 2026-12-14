@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import base64
 import json
+import os
 import re
 import xml.etree.ElementTree as ET
 from concurrent.futures import ThreadPoolExecutor, as_completed
@@ -46,14 +47,20 @@ from core.pure import (
     contains_term,
     daily_picks,
     decision_replay_table,
+    dedupe_news_items,
     filter_alternatives,
     get_domain,
     get_hostname,
     filter_recipes,
     hot_rotation_batch,
+    normalize_news_url,
     normalized_alternatives,
     normalized_learning_paths,
+    news_category,
+    news_page_window,
+    news_quota_select,
     price_license_badges,
+    qa_news_hub_items,
     recipe_progress,
     recipe_roles,
     reverse_alternatives,
@@ -197,6 +204,17 @@ NEWS_SNAPSHOT_PATH = BASE_DIR / ".cache" / "ai_news_snapshot.json"
 NEWS_AUTO_REFRESH_MINUTES = 30
 NEWS_AUTO_REFRESH_INTERVAL_SECONDS = NEWS_AUTO_REFRESH_MINUTES * 60
 NEWS_AUTO_REFRESH_INTERVAL_MS = NEWS_AUTO_REFRESH_INTERVAL_SECONDS * 1000
+# #212: 快报数量固定为推荐档，移除侧栏设置区；订阅源数据作为 RSS 之外的补充。
+NEWS_PER_FEED = 8
+NEWS_HOT_COUNT = 12
+NEWS_AGENT_FOCUS_COUNT = 10
+NEWS_DIGEST_PAGE_SIZE = 20
+NEWS_HOT_PAGE_SIZE = 12
+NEWS_AGENT_PAGE_SIZE = 9
+QA_NEWS_HUB_SEED_PATH = BASE_DIR / "qa_news_hub_seed.json"
+QA_NEWS_HUB_API_ENV = "QA_NEWS_HUB_API_URL"
+QA_NEWS_HUB_MAX_ITEMS = 3000
+QA_NEWS_HUB_TIMEOUT = 6.0
 SKILL_HOTSPOT_FETCH_TIMEOUT = 4.2
 SKILL_HOTSPOT_MAX_WORKERS = 6
 SKILL_HOTSPOT_REFRESH_MINUTES = 60
@@ -1375,25 +1393,13 @@ def _news_thumb_html(image: str, cls: str = "news-thumb") -> str:
     return f"<span class='{cls}'><img src='{src}' alt='' loading='lazy' referrerpolicy='no-referrer'></span>"
 
 
-# 每日快讯的栏目分类：按标题+摘要关键词分流，够用即可，不做模型裁决。
-NEWS_CATEGORIES = ["全部", "大模型", "产品功能", "行业动态", "研究论文", "开源工具"]
-_NEWS_CAT_RULES = (
-    ("大模型", ("大模型", "模型发布", "gpt", "claude", "gemini", "llama", "qwen", "deepseek", "kimi",
-                "参数", "上下文", "多模态", "推理模型", "foundation model", "llm")),
-    ("研究论文", ("论文", "研究", "arxiv", "benchmark", "实验", "abstract", "数据集", "paper", "study")),
-    ("开源工具", ("开源", "github", "框架", "sdk", "代码库", "工具链", "open source", "cli")),
-    ("产品功能", ("上线", "功能", "更新", "新版", "推出", "支持", "集成", "升级", "插件")),
-    ("行业动态", ("融资", "收购", "合作", "财报", "市场", "投资", "估值", "裁员", "政策", "营收", "股价")),
-)
+# 每日快讯的栏目分类：规则在 core.pure 里，导出脚本与 App 共用同一份。
+from core.pure import NEWS_CATEGORIES  # noqa: E402 — re-export for existing callers
 
 
 def _news_category(ev: dict) -> str:
     """给一条快讯打栏目分类；匹配不上归「行业动态」，保证 5 个分类都有人。"""
-    blob = f"{ev.get('title', '')} {ev.get('summary', '')}".lower()
-    for name, keywords in _NEWS_CAT_RULES:
-        if any(k in blob for k in keywords):
-            return name
-    return "行业动态"
+    return news_category(ev)
 
 
 def _parse_feed_items(feed: dict, max_items: int, timeout: float = NEWS_FETCH_TIMEOUT) -> list[dict]:
@@ -1620,10 +1626,90 @@ def _bump_news_nonce_if_new_window(window_seconds: int = NEWS_AUTO_REFRESH_INTER
 
 
 @st.cache_data(show_spinner=False, ttl=900)
+def _read_qa_news_hub_seed() -> list[dict]:
+    """Read the committed compact export of qa-news-hub subscription articles."""
+    try:
+        raw = json.loads(QA_NEWS_HUB_SEED_PATH.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return []
+    articles = raw.get("articles") if isinstance(raw, dict) else raw
+    return [x for x in articles if isinstance(x, dict)] if isinstance(articles, list) else []
+
+
+def _fetch_qa_news_hub_articles() -> list[dict]:
+    """Prefer a live qa-news-hub API when configured, otherwise use the seed.
+
+    Streamlit Cloud has no access to the developer's localhost, so the seed is
+    the reliable default. Setting QA_NEWS_HUB_API_URL enables fresh pulls.
+    """
+    seed = _read_qa_news_hub_seed()
+    base = os.environ.get(QA_NEWS_HUB_API_ENV, "").strip().rstrip("/")
+    if not base:
+        return seed
+    collected: list[dict] = []
+    try:
+        page = 1
+        while len(collected) < QA_NEWS_HUB_MAX_ITEMS and page <= 10:
+            url = f"{base}/articles?" + urlencode({"page": page, "page_size": 50, "sort": "latest"})
+            payload = json.loads(_fetch_text(url, timeout=QA_NEWS_HUB_TIMEOUT))
+            entity = payload.get("entity") if isinstance(payload, dict) else None
+            items = entity.get("items") if isinstance(entity, dict) else None
+            if not isinstance(items, list) or not items:
+                break
+            collected.extend(
+                x for x in items
+                if isinstance(x, dict) and str(x.get("via_subscription") or "").strip()
+            )
+            if len(items) < 50:
+                break
+            page += 1
+    except Exception:
+        return seed
+    return collected[:QA_NEWS_HUB_MAX_ITEMS] if collected else seed
+
+
+def load_qa_news_hub_items() -> list[dict]:
+    """qa-news-hub subscription articles in the same shape as RSS raw items."""
+    return qa_news_hub_items(
+        _fetch_qa_news_hub_articles(),
+        limit=QA_NEWS_HUB_MAX_ITEMS,
+    )
+
+
+def _merge_subscription_events(events: list[dict], hub_items: list[dict]) -> list[dict]:
+    """Add subscription-only events to a snapshot without duplicating stories."""
+    if not hub_items:
+        return events
+    seen_urls = {normalize_news_url(str(ev.get("link") or "")) for ev in events}
+    seen_titles = {_normalize_title(str(ev.get("title") or "")) for ev in events}
+    fresh: list[dict] = []
+    for item in hub_items:
+        url_key = normalize_news_url(str(item.get("link") or ""))
+        title_key = _normalize_title(str(item.get("title") or ""))
+        if (url_key and url_key in seen_urls) or (title_key and title_key in seen_titles):
+            continue
+        if url_key:
+            seen_urls.add(url_key)
+        if title_key:
+            seen_titles.add(title_key)
+        fresh.append(item)
+    if not fresh:
+        return events
+    combined = list(events) + _build_news_events(fresh)
+    for idx, ev in enumerate(combined, start=1):
+        if str(ev.get("id", "")) != f"ev_{idx}":
+            clone = dict(ev)
+            clone["id"] = f"ev_{idx}"
+            combined[idx - 1] = clone
+    return combined
+
+
+@st.cache_data(show_spinner=False, ttl=900)
 def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int = 0) -> tuple[list[dict], list[str]]:
     _ = nonce  # cache-buster by refresh button
     all_items: list[dict] = []
     errors: list[str] = []
+    hub_items = load_qa_news_hub_items()
 
     # Fast path: reuse fresh local snapshot when user did not force refresh.
     if nonce == 0:
@@ -1633,17 +1719,20 @@ def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int
             max_per_feed=max_per_feed,
         )
         if snapshot_events:
-            return snapshot_events, []
+            return _merge_subscription_events(snapshot_events, hub_items), []
         stale_snapshot_events = _read_news_snapshot(
             include_community=include_community,
             max_age_seconds=NEWS_STALE_SNAPSHOT_MAX_AGE_SECONDS,
         )
         if stale_snapshot_events:
-            return stale_snapshot_events, [STALE_NEWS_SNAPSHOT_MARK]
+            return (
+                _merge_subscription_events(stale_snapshot_events, hub_items),
+                [STALE_NEWS_SNAPSHOT_MARK],
+            )
 
     feeds = _active_news_feeds(include_community=include_community)
     if not feeds:
-        return [], []
+        return _build_news_events(hub_items), []
 
     max_workers = min(NEWS_FETCH_MAX_WORKERS, max(1, len(feeds)))
     with ThreadPoolExecutor(max_workers=max_workers) as executor:
@@ -1655,7 +1744,14 @@ def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int
                 all_items.extend(future.result())
             except Exception as exc:
                 errors.append(f"{name} 抓取失败：{exc}")
-    events = _build_news_events(all_items)
+    merged_items = dedupe_news_items(
+        sorted(
+            all_items + hub_items,
+            key=lambda x: float(x.get("timestamp", 0) or 0),
+            reverse=True,
+        )
+    )
+    events = _build_news_events(merged_items)
     if events:
         _write_news_snapshot(include_community=include_community, events=events, max_per_feed=max_per_feed)
         return events, errors
@@ -1666,7 +1762,7 @@ def fetch_ai_news(max_per_feed: int, include_community: bool = False, nonce: int
         max_age_seconds=NEWS_STALE_SNAPSHOT_MAX_AGE_SECONDS,
     )
     if fallback_events:
-        return fallback_events, errors
+        return _merge_subscription_events(fallback_events, hub_items), errors
     return events, errors
 
 
@@ -2354,6 +2450,33 @@ _HEADER_CSS = r"""
             padding: 2px 8px;
         }
 
+        /* #213 news pager: compact square page numbers like a classic pager. */
+        .pager-total { font-size: 0.86rem; color: #64748b; white-space: nowrap; padding-top: 6px; }
+        .pager-total b { color: #334155; font-weight: 800; }
+        .pager-gap { display: inline-block; padding: 6px 2px; color: #94a3b8; }
+        .pager-jump-label { font-size: 0.82rem; color: #64748b; white-space: nowrap; }
+        /* 截图里的方形页码：当前页实底蓝，其余浅灰方块；只作用于含 .pager-total 的那一行 */
+        .stHorizontalBlock:has(.pager-total) button[kind] {
+            min-width: 32px !important;
+            height: 30px !important;
+            padding: 0 8px !important;
+            border-radius: 3px !important;
+            border: 1px solid #e2e8f0 !important;
+            background: #f4f5f7 !important;
+            color: #475569 !important;
+            font-size: 0.86rem !important;
+            font-weight: 600 !important;
+        }
+        .stHorizontalBlock:has(.pager-total) button[kind="primary"] {
+            background: #4b52e0 !important;
+            border-color: #4b52e0 !important;
+            color: #fff !important;
+        }
+        .stHorizontalBlock:has(.pager-total) button[kind]:disabled {
+            background: #fafafa !important;
+            color: #cbd5e1 !important;
+        }
+
         .news-shell {
             border: 1px solid #d8e4ef;
             border-radius: 16px;
@@ -2754,6 +2877,29 @@ _HEADER_CSS = r"""
         }
 
         /* ===== 参考 ai-bot.cn 每日快讯：hero + 按日期时间轴 ===== */
+        /* #214: 刷新按钮从侧栏移到关键词筛选行右侧，做成实底主按钮 */
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
+            min-width: 104px !important;
+            height: 42px !important;
+            margin-top: 18px !important;
+            padding: 0 14px !important;
+            border: 1px solid #c7dbf5 !important;
+            border-radius: 10px !important;
+            background: #e9f1fc !important;
+            color: #2563eb !important;
+            font-size: 0.9rem !important;
+            font-weight: 700 !important;
+            white-space: nowrap !important;
+        }
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind]:hover {
+            background: #dbe9fa !important;
+            border-color: #a9c5ec !important;
+        }
+        html[data-theme="dark"] .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #93c5fd !important;
+        }
         .daily-hero {
             margin: 4px 0 16px;
             padding: 18px 20px 20px;
@@ -7019,18 +7165,73 @@ def _daily_hero_html(total: int, source_count: int) -> str:
     )
 
 
+def _render_news_pager(
+    total: int, page_size: int, *, state_key: str, key_prefix: str
+) -> int:
+    """Screenshot-style pager: 共N条 ‹ 1 2 3 … 末页 › 跳至 [X] 页 [确定].
+
+    All three news boards (hot / Claude-Codex / daily digest) share this pager
+    so the interaction is identical. Clicking any control triggers a normal
+    fragment rerun; the chosen page is kept in ``state_key`` so it survives
+    the 30-minute auto-refresh.
+    """
+    total_pages = max(1, (max(0, int(total)) + max(1, int(page_size)) - 1) // max(1, int(page_size)))
+    current = int(st.session_state.get(state_key, 1) or 1)
+    current = min(max(1, current), total_pages)
+    window = news_page_window(current, total_pages)
+    jump_key = f"{key_prefix}_jump"
+    if jump_key not in st.session_state:
+        st.session_state[jump_key] = current
+    elif int(st.session_state.get(jump_key, 1) or 1) > total_pages:
+        st.session_state[jump_key] = total_pages
+
+    cols = st.columns([1.05, 0.5] + [0.42] * len(window) + [0.5, 1.95])
+    cols[0].markdown(
+        f"<div class='pager-total'>共 <b>{int(total)}</b> 条</div>", unsafe_allow_html=True
+    )
+    prev_clicked = cols[1].button(
+        "‹", key=f"{key_prefix}_prev", disabled=current <= 1, help="上一页"
+    )
+    number_clicked: dict[int, bool] = {}
+    for idx, token in enumerate(window, start=2):
+        if token == "…":
+            cols[idx].markdown("<span class='pager-gap'>…</span>", unsafe_allow_html=True)
+        else:
+            number_clicked[int(token)] = cols[idx].button(
+                str(token),
+                key=f"{key_prefix}_p{token}",
+                type="primary" if int(token) == current else "secondary",
+            )
+    next_clicked = cols[-2].button(
+        "›", key=f"{key_prefix}_next", disabled=current >= total_pages, help="下一页"
+    )
+    jump_cols = st.columns([0.5, 1.0, 0.3, 0.85])
+    jump_cols[0].markdown("<span class='pager-jump-label'>跳至</span>", unsafe_allow_html=True)
+    target = jump_cols[1].number_input(
+        "页码", min_value=1, max_value=total_pages,
+        label_visibility="collapsed", key=jump_key,
+    )
+    jump_cols[2].markdown("<span class='pager-jump-label'>页</span>", unsafe_allow_html=True)
+    go_clicked = jump_cols[3].button("确定", key=f"{key_prefix}_go")
+
+    chosen = current
+    if prev_clicked:
+        chosen = max(1, current - 1)
+    if next_clicked:
+        chosen = min(total_pages, current + 1)
+    for page, clicked in number_clicked.items():
+        if clicked:
+            chosen = page
+    if go_clicked:
+        chosen = min(max(1, int(target)), total_pages)
+    st.session_state[state_key] = chosen
+    return chosen
+
+
 @_fragment_run_every(NEWS_AUTO_REFRESH_INTERVAL_SECONDS)
-def _render_news_body(
-    data: dict | None,
-    *,
-    max_per_feed: int,
-    quick_mode: bool,
-    max_total: int,
-    hot_count: int,
-    agent_focus_count: int,
-) -> None:
+def _render_news_body(data: dict | None) -> None:
     """Render the news tab content. Runs inside a 30-min server-side fragment:
-    the timed pull no longer reloads the page, so filters/settings survive."""
+    the timed pull no longer reloads the page, so filters survive."""
     _bump_news_nonce_if_new_window()
 
     nonce = int(st.session_state.get("news_nonce", 0))
@@ -7038,15 +7239,26 @@ def _render_news_body(
     refresh_nonce = nonce if nonce > nonce_applied else 0
     query_nonce = nonce if nonce > 0 else 0
 
-    keyword = st.text_input("关键词筛选", key="news_keyword", placeholder="例如：OpenAI / Agent / 模型 / 论文")
-    include_community = not bool(quick_mode)
+    # #214: 侧栏「快报设置」整块移除，刷新按钮移到主内容区顶部（关键词筛选右侧）。
+    # 按钮仍在主图里，点击只重跑本 fragment，30 分钟自动刷新与筛选状态都不受影响。
+    keyword_col, refresh_col = st.columns([5, 1], vertical_alignment="bottom")
+    keyword = keyword_col.text_input(
+        "关键词筛选", key="news_keyword", placeholder="例如：OpenAI / Agent / 模型 / 论文"
+    )
+    if refresh_col.button("立即刷新快报", key="news_refresh", use_container_width=True):
+        st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
+    include_community = True
     active_feeds = _active_news_feeds(include_community=include_community)
     if refresh_nonce:
         with st.spinner("正在刷新前线快报..."):
-            events, errors = fetch_ai_news(max_per_feed=max_per_feed, include_community=include_community, nonce=query_nonce)
+            events, errors = fetch_ai_news(
+                max_per_feed=NEWS_PER_FEED, include_community=include_community, nonce=query_nonce
+            )
         st.session_state["news_nonce_applied"] = nonce
     else:
-        events, errors = fetch_ai_news(max_per_feed=max_per_feed, include_community=include_community, nonce=query_nonce)
+        events, errors = fetch_ai_news(
+            max_per_feed=NEWS_PER_FEED, include_community=include_community, nonce=query_nonce
+        )
     used_stale_snapshot = STALE_NEWS_SNAPSHOT_MARK in errors
     errors = [x for x in errors if x != STALE_NEWS_SNAPSHOT_MARK]
 
@@ -7089,26 +7301,23 @@ def _render_news_body(
         now_ts=now_ts,
     )
 
-    filtered = _attach_verified_images(filtered)
-
+    # #213: 图片验活推迟到各板块分页之后，只验当前页的十几条，不再一次
+    # 探测近千张图（_image_alive 有 24h 缓存，但首次冷启动仍会拖慢首屏）。
     if not filtered:
         st.warning("当前没有可展示的快报，请放宽筛选条件或点击“刷新快报”。")
         st.caption("提示：来源/区域筛选留空表示不筛选；选择具体「时间范围」时会排除发布时间无法解析的条目。")
         return
 
     filtered = sorted(filtered, key=lambda x: (float(x.get("heat_score", 0)), float(x.get("timestamp", 0))), reverse=True)
-    timeline_events = sorted(filtered, key=lambda x: float(x.get("timestamp", 0)), reverse=True)[:max_total]
-    # 热榜同样受「页面最多展示事件」约束（issue #13）：先按时效截断，再按热度取前 N。
-    hot_events = sorted(
+    # #213: 三个板块都保留全量事件，分页承担展示；不再用 12/10 条硬截断。
+    timeline_events = sorted(filtered, key=lambda x: float(x.get("timestamp", 0)), reverse=True)
+    hot_all = sorted(
         timeline_events,
         key=lambda x: (float(x.get("heat_score", 0)), float(x.get("timestamp", 0))),
         reverse=True,
-    )[: min(hot_count, len(timeline_events))]
-    hot_ids = {str(x.get("id", "")) for x in hot_events}
-    tail_events = [x for x in timeline_events if str(x.get("id", "")) not in hot_ids]
-    if len(tail_events) < 8:
-        tail_events = timeline_events
-    agent_events = _collect_claude_codex_feature_events(filtered, limit=agent_focus_count)
+    )
+    agent_all = _collect_claude_codex_feature_events(filtered, limit=len(filtered))
+    tail_events = timeline_events
 
     breaking_events = [x for x in timeline_events if bool(x.get("is_breaking")) and now_ts - float(x.get("timestamp", 0)) <= 2 * 3600]
     if not breaking_events:
@@ -7117,9 +7326,8 @@ def _render_news_body(
     breaking_events = breaking_events[:8]
 
     source_count = len({src for ev in filtered for src in ev.get("sources", [])})
-    mode_text = "极速模式" if quick_mode else "全量模式"
     st.caption(
-        f"{mode_text} · 覆盖来源：{source_count} / {len(active_feeds)} · 聚合事件：{len(filtered)} · Claude/Codex 专栏：{len(agent_events)}"
+        f"全量模式 · 覆盖来源：{source_count} / {len(active_feeds)} · 聚合事件：{len(filtered)} · Claude/Codex 专栏：{len(agent_all)}"
     )
     if used_stale_snapshot:
         st.caption("已快速加载本地快照，可点击“刷新快报”立即抓取最新资讯。")
@@ -7221,8 +7429,13 @@ def _render_news_body(
             f"</a>"
         )
 
-    if agent_events:
-        agent_rows = "".join(_agent_card(ev) for ev in agent_events)
+    agent_page = _render_news_pager(
+        len(agent_all), NEWS_AGENT_PAGE_SIZE,
+        state_key="news_agent_page", key_prefix="news_agent",
+    ) if agent_all else 1
+    agent_page_events = agent_all[(agent_page - 1) * NEWS_AGENT_PAGE_SIZE: agent_page * NEWS_AGENT_PAGE_SIZE]
+    if agent_page_events:
+        agent_rows = "".join(_agent_card(ev) for ev in agent_page_events)
     else:
         agent_rows = (
             "<article class='hot-card agent-hot-card'>"
@@ -7278,7 +7491,16 @@ def _render_news_body(
             f"</a>"
         )
 
-    hot_rows = "".join(_hot_card(idx, ev) for idx, ev in enumerate(hot_events, start=1))
+    hot_page = _render_news_pager(
+        len(hot_all), NEWS_HOT_PAGE_SIZE,
+        state_key="news_hot_page", key_prefix="news_hot",
+    ) if hot_all else 1
+    hot_page_events = hot_all[(hot_page - 1) * NEWS_HOT_PAGE_SIZE: hot_page * NEWS_HOT_PAGE_SIZE]
+    hot_page_events = _attach_verified_images(hot_page_events)
+    hot_rows = "".join(
+        _hot_card((hot_page - 1) * NEWS_HOT_PAGE_SIZE + idx, ev)
+        for idx, ev in enumerate(hot_page_events, start=1)
+    )
     st.markdown(
         (
             "<section class='news-shell'>"
@@ -7335,9 +7557,20 @@ def _render_news_body(
         label_visibility="collapsed",
     )
     active_cat = picked_cat or "全部"
+    if st.session_state.get("news_digest_cat_applied", "全部") != active_cat:
+        st.session_state["news_digest_page"] = 1
+        st.session_state["news_digest_cat_applied"] = active_cat
     if active_cat != "全部":
         tail_events = [ev for ev in tail_events if _news_category(ev) == active_cat]
-    day_groups = _group_news_by_day(tail_events)
+
+    # #213: 截图样式分页；日期分组只做当前页，图片也只验当前页。
+    page = _render_news_pager(
+        len(tail_events), NEWS_DIGEST_PAGE_SIZE,
+        state_key="news_digest_page", key_prefix="news_digest",
+    )
+    start = (page - 1) * NEWS_DIGEST_PAGE_SIZE
+    page_events = _attach_verified_images(tail_events[start : start + NEWS_DIGEST_PAGE_SIZE])
+    day_groups = _group_news_by_day(page_events)
     digest_html = []
     for day_label, day_events in day_groups:
         entries = "".join(_digest_entry(ev) for ev in day_events)
@@ -7353,83 +7586,10 @@ def _render_news_body(
     )
 
 
-# #196: 侧栏设置从「五个裸滑块」重排为「常用区 + 高级折叠」。信息量预设
-# 一键设定下面四个数值滑块的规模，滑块 key 保持不变（深链/测试兼容）。
-_NEWS_DENSITY_PRESETS = {
-    "标准（推荐）": {"news_per_feed": 8, "news_max_total": 70, "news_hot_count": 12, "news_agent_focus_count": 10},
-    "精简（加载更快）": {"news_per_feed": 4, "news_max_total": 20, "news_hot_count": 6, "news_agent_focus_count": 4},
-    "丰富（看得更全）": {"news_per_feed": 15, "news_max_total": 120, "news_hot_count": 20, "news_agent_focus_count": 18},
-}
-
-
-def _apply_news_density() -> None:
-    """预设变更时，把该档的数值写进高级滑块。
-
-    在滑块实例化之前调用（见 render_ai_news_tab），用「已应用档位」记录
-    避免每轮 rerun 都覆盖用户手动微调过的高级滑块。不用 on_change 回调：
-    AppTest 的 set_value 不触发回调，检测式同步两种环境都能覆盖。
-    """
-    density = st.session_state.get("news_density", "")
-    if st.session_state.get("news_density_applied") == density:
-        return
-    preset = _NEWS_DENSITY_PRESETS.get(density)
-    if preset:
-        for key, value in preset.items():
-            st.session_state[key] = value
-        st.session_state["news_density_applied"] = density
-
-
+# #214: 侧栏「快报设置」整块移除；刷新按钮已移到主内容区顶部（关键词筛选右侧）。
+# 数量固定为推荐档，事件多时由三个板块各自分页承载。
 def render_ai_news_tab(data: dict | None = None) -> None:
-    # Sidebar settings live OUTSIDE the auto-refresh fragment: the timed pull
-    # re-renders only _render_news_body, so keyword/sources/regions/sliders
-    # keep their state instead of being wiped by a full-page reload (#10).
-    # #196: 常用区只放「刷新 / 信息量 / 极速模式」三个看得懂的操作，
-    # 四个数量滑块收进「高级设置」折叠区，各自配 help 解释控制什么。
-    with st.sidebar:
-        st.markdown("### 快报设置")
-        st.caption("调整下面的选项，快报会按你的选择重新聚合。")
-        if st.button("立即刷新快报", key="news_refresh", use_container_width=True, type="primary"):
-            st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
-        st.selectbox(
-            "信息量",
-            list(_NEWS_DENSITY_PRESETS),
-            key="news_density",
-            help="一键决定看多少条：精简=加载更快，丰富=覆盖更全。想精确控制请展开下方高级设置。",
-        )
-        # 预设变化后、滑块实例化前同步数值（见 _apply_news_density 注释）。
-        _apply_news_density()
-        quick_mode = st.toggle(
-            "极速模式（推荐）",
-            value=True,
-            key="news_quick_mode",
-            help="开启：只看官方和媒体来源，加载更快。关闭：额外抓取社交平台的讨论，更全但更慢。",
-        )
-        with st.expander("高级设置（数量微调）", expanded=False):
-            st.caption("一般不用改。拖动滑块可覆盖上方「信息量」预设。")
-            max_per_feed = st.slider(
-                "每个来源抓取条数", min_value=4, max_value=30, value=8, key="news_per_feed",
-                help="每个新闻源最多抓几条。数字越大越全，但加载越慢。",
-            )
-            max_total = st.slider(
-                "页面最多展示事件", min_value=20, max_value=140, value=70, key="news_max_total",
-                help="整个快报页最多显示多少条新闻。",
-            )
-            hot_count = st.slider(
-                "热榜展示条数", min_value=6, max_value=25, value=12, key="news_hot_count",
-                help="顶部「热度榜」里显示几条。",
-            )
-            agent_focus_count = st.slider(
-                "Claude/Codex 专区条数", min_value=4, max_value=24, value=10, key="news_agent_focus_count",
-                help="专门讲 Claude / Codex 的板块显示几条。",
-            )
-    _render_news_body(
-        data,
-        max_per_feed=max_per_feed,
-        quick_mode=quick_mode,
-        max_total=max_total,
-        hot_count=hot_count,
-        agent_focus_count=agent_focus_count,
-    )
+    _render_news_body(data)
 
 
 def render_test_toolset_tab() -> None:

@@ -63,6 +63,6 @@ Streamlit 版图标改为**浏览器可缓存的静态 URL**（#114 起按需加
 
 - `content-discovery.yml`：每周一跑 `discover_tools.py`，候选归档到 `docs/candidates/` 并开 Issue。GitHub 源用 Actions 自带的 `GITHUB_TOKEN` 提额。
 - `link-check.yml`：每周一在外链巡检之外加 `--track-content`，把官网标题/描述变化写进 `content-status.json`。
-- `news-refresh.yml`：每天跑 `fetch_news.py`，更新 `news_seed.json`，供 Streamlit 快报专页冷启动；在线专页仍实时抓取。
+- `news-refresh.yml`：每天先跑 `fetch_qa_news_hub.py --limit 400`（配置 `QA_NEWS_HUB_API_URL` 时）把新订阅文章按归一 URL 累加进 `qa_news_hub_seed.json`（不覆盖旧条目），再跑 `fetch_news.py` 合并 12 路 RSS 生成 `news_seed.json`，供 Streamlit 快报专页冷启动；在线专页仍实时抓取。首次初始化用 `fetch_qa_news_hub.py --per-column 180 --limit 3000` 让五个栏目各有约 180 条。
 
 这些文件都是普通文本，随 `main` 一起发布；静态门的缓存表无需为它们单独调整。人工确认候选后，仍按 `CONTRIBUTING.md` 的收录流程修改 `data.json` 并走 PR。

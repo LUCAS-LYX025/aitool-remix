@@ -45,7 +45,8 @@ python3 scripts/check_links.py                # 外链存活巡检
 python3 scripts/check_links.py --snapshot     # 巡检并更新前端用的 link-status.json
 python3 scripts/check_links.py --track-content # 顺带记录官网标题/描述变化（供人工复核）
 python3 scripts/discover_tools.py --dry-run    # 拉一批新工具候选（不写 data.json）
-python3 scripts/fetch_news.py                  # 重新生成快报快照
+python3 scripts/fetch_qa_news_hub.py           # 从 qa-news-hub 同步订阅源文章种子
+python3 scripts/fetch_news.py                  # 重新生成快报快照（含订阅源）
 python3 -m pytest tests/ -q                   # 数据契约 + Streamlit 应用测试
 cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+）
 ```
@@ -84,7 +85,7 @@ cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+�
 
 仓库每周一会自动跑 `discover_tools.py` 生成候选清单并开 Issue（`docs/candidates/` 下也有归档），`check_links.py --track-content` 会把官网标题/描述变化写进 `content-status.json`。这些都只是**待复核线索**，不会改 `data.json`——按上面的流程人工确认后再收录。
 
-线上采用「静态门面 + 快报专页」：静态站承担浏览功能，前线快报由 Streamlit 专页实时抓取。`fetch_news.py` 每天生成 `news_seed.json` 作为专页冷启动种子，在线时仍按 30 分钟节奏刷新，不需要手工维护。
+线上采用「静态门面 + 快报专页」：静态站承担浏览功能，前线快报由 Streamlit 专页实时抓取。`fetch_qa_news_hub.py` 把 qa-news-hub 的订阅源文章导出为 `qa_news_hub_seed.json`，`fetch_news.py` 再与 12 路 RSS 合并生成 `news_seed.json` 作为专页冷启动种子；在线时仍按 30 分钟节奏刷新，不需要手工维护。每源固定 8 条；热榜（12 条/页）、Claude/Codex 专栏（9 条/页）、每日快讯（20 条/页）三块各自分页；快报页无侧栏，「立即刷新快报」按钮在页面顶部关键词筛选右侧。首次初始化订阅源种子用 `python3 scripts/fetch_qa_news_hub.py --per-column 180 --limit 3000`（五栏目各 180 条），日常增量用 `python3 scripts/fetch_qa_news_hub.py --limit 400`（按归一 URL 累加、不覆盖）。
 ### 加图标
 
 1. 图标丢进 `icons/`，文件名建议用域名 slug，如 `openai-com.png`

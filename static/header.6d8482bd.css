@@ -725,6 +725,33 @@
             padding: 2px 8px;
         }
 
+        /* #213 news pager: compact square page numbers like a classic pager. */
+        .pager-total { font-size: 0.86rem; color: #64748b; white-space: nowrap; padding-top: 6px; }
+        .pager-total b { color: #334155; font-weight: 800; }
+        .pager-gap { display: inline-block; padding: 6px 2px; color: #94a3b8; }
+        .pager-jump-label { font-size: 0.82rem; color: #64748b; white-space: nowrap; }
+        /* 截图里的方形页码：当前页实底蓝，其余浅灰方块；只作用于含 .pager-total 的那一行 */
+        .stHorizontalBlock:has(.pager-total) button[kind] {
+            min-width: 32px !important;
+            height: 30px !important;
+            padding: 0 8px !important;
+            border-radius: 3px !important;
+            border: 1px solid #e2e8f0 !important;
+            background: #f4f5f7 !important;
+            color: #475569 !important;
+            font-size: 0.86rem !important;
+            font-weight: 600 !important;
+        }
+        .stHorizontalBlock:has(.pager-total) button[kind="primary"] {
+            background: #4b52e0 !important;
+            border-color: #4b52e0 !important;
+            color: #fff !important;
+        }
+        .stHorizontalBlock:has(.pager-total) button[kind]:disabled {
+            background: #fafafa !important;
+            color: #cbd5e1 !important;
+        }
+
         .news-shell {
             border: 1px solid #d8e4ef;
             border-radius: 16px;
@@ -1125,6 +1152,29 @@
         }
 
         /* ===== 参考 ai-bot.cn 每日快讯：hero + 按日期时间轴 ===== */
+        /* #214: 刷新按钮从侧栏移到关键词筛选行右侧，做成实底主按钮 */
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
+            min-width: 104px !important;
+            height: 42px !important;
+            margin-top: 18px !important;
+            padding: 0 14px !important;
+            border: 1px solid #c7dbf5 !important;
+            border-radius: 10px !important;
+            background: #e9f1fc !important;
+            color: #2563eb !important;
+            font-size: 0.9rem !important;
+            font-weight: 700 !important;
+            white-space: nowrap !important;
+        }
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind]:hover {
+            background: #dbe9fa !important;
+            border-color: #a9c5ec !important;
+        }
+        html[data-theme="dark"] .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #93c5fd !important;
+        }
         .daily-hero {
             margin: 4px 0 16px;
             padding: 18px 20px 20px;

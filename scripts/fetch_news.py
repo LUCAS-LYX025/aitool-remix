@@ -2,8 +2,9 @@
 """Fetch AI news once in CI and seed the Streamlit news page.
 
 方案 B 下静态站是门面、快报由 Streamlit 专页提供。此脚本复用 app.py 自己的
-feed 定义与解析/聚类函数，每天生成根目录的 `news_seed.json`，让 Cloud 冷启动
-首屏不必等十几路 RSS；放在 static/ 之外是为了不破坏 CDN 版本门禁锁定的静态树。
+feed 定义与解析/聚类函数，并把 qa-news-hub 订阅源导出的 `qa_news_hub_seed.json`
+合并进同一批事件，每天生成根目录的 `news_seed.json`，让 Cloud 冷启动首屏
+不必等十几路 RSS；放在 static/ 之外是为了不破坏 CDN 版本门禁锁定的静态树。
 在线时仍按原有 30 分钟节奏实时刷新。
 
 Usage:
@@ -37,6 +38,13 @@ def collect(max_per_feed: int, include_community: bool, timeout: float) -> tuple
                 items.extend(future.result())
             except Exception as exc:  # noqa: BLE001
                 errors.append(f"{name}: {type(exc).__name__}")
+    try:
+        items.extend(app.load_qa_news_hub_items())
+    except Exception as exc:  # noqa: BLE001 - hub seed is optional enrichment
+        errors.append(f"qa-news-hub: {type(exc).__name__}")
+    items = app.dedupe_news_items(
+        sorted(items, key=lambda x: float(x.get("timestamp", 0) or 0), reverse=True)
+    )
     return app._build_news_events(items), errors
 
 

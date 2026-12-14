@@ -268,7 +268,7 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | `app.py`（8355 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（8515 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 5 个 tab（含前线快报；方案中心内含六视图） | 4 个 tab（少「前线快报」，其入口外链到快报专页；六视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时（专页模式 `?standalone=1`） | 外链到快报专页（首页快捷入口，带「实时」角标） |
@@ -286,12 +286,15 @@ flowchart LR
 
 ### 前线快报
 
-12 个源按 tier 分层加权，S 级（OpenAI News、DeepMind、arXiv cs.AI、Hugging Face）权重最高，A 级次之，社区源（Reddit 两个板块）兜底：
+12 个源按 tier 分层加权，S 级（OpenAI News、DeepMind、arXiv cs.AI、Hugging Face）权重最高，A 级次之，社区源（Reddit 两个板块）兜底；另叠加 [qa-news-hub](https://github.com/LUCAS-LYX025/qa-news-hub) 订阅源采集的文章（归一 URL + 标题双重去重后并入同一批事件，来源显示原始站点名）：
 
 - 抓取超时 4.2 秒、12 个线程并发，避免某个源挂掉拖垮整页
-- 结果落盘到 `.cache/ai_news_snapshot.json`，快照 TTL 15 分钟；快照会记录生成时的「每源条数」，拖动侧边栏滑杆立即按新设置重新抓取，不会再被旧快照挡住
+- 订阅源文章由 `qa_news_hub_seed.json` 提供；设置 `QA_NEWS_HUB_API_URL` 后会优先实时拉取，拉不到自动回退种子
+- 结果落盘到 `.cache/ai_news_snapshot.json`，快照 TTL 15 分钟；每源条数固定 8 条，无侧栏设置，「立即刷新快报」按钮在页面顶部关键词筛选右侧
 - 源全挂时回退到陈旧快照，最长容忍 7 天；拉取失败的来源逐条列在「抓取提示」折叠面板里
 - 页面默认每 30 分钟自动刷新一轮：刷新跑在 `st.fragment` 局部渲染里，关键词、来源/区域筛选、时间范围等设置不会被清掉
+- 信息量预设、极速模式开关和四个数量滑块已移除；**AI 热度趋势榜（12 条/页）、Claude/Codex 专栏（9 条/页）、每日快讯（20 条/页）三块各自分页**，样式为「共 N 条 ‹ 1 2 3 … 末页 › 跳至 [X] 页 [确定]」，页码状态在 30 分钟自动刷新后保留
+- 订阅源种子按栏目均衡初始化（每栏目 180 条）；后续每日刷新按归一 URL 累加新文章、不覆盖旧条目。封面图只验活当前页，避免近千条事件拖慢首屏
 - 来源/区域筛选留空表示不筛选；自动刷新抓到的新来源会自动加入选中集，不会被静默过滤
 - 选择具体「时间范围」时会排除发布时间无法解析的条目（「全部」下仍然展示）
 - `aiUpcomingEvents` 里未过期的事件渲染成倒计时卡片；过期条目会被 `scripts/validate_data.py` 拦下
@@ -674,13 +677,16 @@ python3 scripts/fetch_icons.py                # 为缺图标的条目抓取本�
 | --- | --- | --- | --- |
 | 新工具发现 | 每周一 | `scripts/discover_tools.py` | GitHub / Hugging Face / Product Hunt 拉候选 → 按名称+别名、归一化 URL 双重去重 → 验活 → `docs/candidates/YYYY-MM-DD.md` + Issue |
 | 外链与内容巡检 | 每周一 | `scripts/check_links.py --track-content` | 死链写 `link-status.json`；官网标题/描述变化写 `content-status.json`，供人工复核是否要更新文案 |
-| 快报种子 | 每天 | `scripts/fetch_news.py` | 12 源 RSS → `news_seed.json`，作为 Streamlit 快报专页的冷启动种子；在线仍每 30 分钟实时刷新 |
+| 快报种子 | 每天 | `scripts/fetch_news.py` | 12 源 RSS + qa-news-hub 订阅源文章 → `news_seed.json`，作为 Streamlit 快报专页的冷启动种子；在线仍每 30 分钟实时刷新 |
+| 订阅源导出 | 每天（需配置 API 地址） | `scripts/fetch_qa_news_hub.py` | 从 qa-news-hub 取最新订阅采集文章，按归一 URL 累加进精简的 `qa_news_hub_seed.json`（不覆盖旧条目），供快报种子与冷启动叠加 |
 
 手动也能跑：
 
 ```bash
 python3 scripts/discover_tools.py --source github --source producthunt --dry-run
 python3 scripts/check_links.py --workers 16 --snapshot --track-content
+python3 scripts/fetch_qa_news_hub.py --limit 400                       # 每日增量：累加新文章
+python3 scripts/fetch_qa_news_hub.py --per-column 180 --limit 3000     # 一次性初始化：每栏目 180 条
 python3 scripts/fetch_news.py --max-per-feed 8
 ```
 

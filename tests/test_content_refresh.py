@@ -10,6 +10,10 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import check_links  # noqa: E402
 import fetch_news  # noqa: E402
+import fetch_qa_news_hub  # noqa: E402
+
+sys.path.insert(0, str(ROOT))
+from core.pure import news_category, news_quota_select  # noqa: E402
 
 
 def test_sections_cover_live_catalogue_and_legacy_mirrors():
@@ -48,6 +52,40 @@ def test_news_seed_carries_fetch_settings_for_cache_invalidation():
     assert snapshot["quick"]["meta"] == {"max_per_feed": 12}
     assert snapshot["full"]["events"] == []
     assert snapshot["quick"]["updated_ts"] > 0
+
+
+def test_hub_seed_bootstrap_balances_columns():
+    """Bootstrap picks up to N per news column instead of one column winning."""
+    articles = [
+        {"title": "GPT 大模型 发布", "summary": ""},
+        {"title": "开源 框架 上线", "summary": ""},
+        {"title": "融资 并购 新闻", "summary": ""},
+    ] * 4
+    picked = news_quota_select(articles, 2, news_category)
+    counts: dict[str, int] = {}
+    for item in picked:
+        col = news_category(item)
+        counts[col] = counts.get(col, 0) + 1
+    assert counts and max(counts.values()) <= 2
+    assert len(counts) >= 2
+
+
+def test_hub_seed_accumulates_without_duplicates():
+    """Daily top-up keeps old articles and skips normalized-URL duplicates."""
+    existing = [
+        {"title": "Old A", "source_url": "https://example.com/a?utm_source=x"},
+        {"title": "Old B", "source_url": "https://example.com/b"},
+    ]
+    fresh = [
+        {"title": "New C", "source_url": "https://www.example.com/c"},
+        {"title": "Dup A", "source_url": "https://example.com/a?utm_medium=feed"},
+    ]
+    merged = fetch_qa_news_hub.merge_articles(existing, fresh)
+    assert len(merged) == 3
+    assert merged[0]["title"] == "New C"  # fresh wins on duplicate URLs
+    # Duplicate arrives with a fresh title/cover, so the fresh record wins;
+    # only the truly old, unseen article is kept from the previous seed.
+    assert {a["title"] for a in merged} == {"Dup A", "Old B", "New C"}
 
 
 def test_workflows_commit_only_review_artifacts():
