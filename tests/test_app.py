@@ -19,6 +19,7 @@ import pytest
 ROOT = Path(__file__).resolve().parent.parent
 
 pytest.importorskip("streamlit")
+import streamlit as st  # noqa: E402
 from streamlit.testing.v1 import AppTest  # noqa: E402
 
 
@@ -414,32 +415,155 @@ def test_news_tab_renders_filters_and_auto_refresh_fragment(offline_app):
     assert {"来源筛选", "区域筛选"} <= labels
     src = next(m for m in at.multiselect if m.label == "来源筛选")
     assert len(src.value) >= 1, "sources discovered on first render must be selected"
-    # Sidebar settings render outside the auto-refresh fragment and must exist.
-    sliders = {s.label for s in at.slider}
-    assert {"每个来源抓取条数", "页面最多展示事件", "热榜展示条数"} <= sliders
+    # #214: 刷新按钮移到主内容区关键词筛选右侧，侧栏整块移除。
+    assert any(b.label == "立即刷新快报" for b in at.button), "刷新按钮要在主内容区"
 
 
-def test_news_sidebar_density_preset_updates_sliders(offline_app):
-    """#196: 信息量预设是一级操作，切换后批量写入高级滑块的值。"""
+def test_news_sidebar_removed_and_refresh_in_main(offline_app):
+    """#214: 侧栏「快报设置」整块移除，刷新按钮移到主内容区且点击可触发刷新。"""
     at = _app(offline_app / "app.py")
     at.query_params["tab"] = "🚀 前线快报"
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
-    density = next((s for s in at.selectbox if s.label == "信息量"), None)
-    assert density is not None, "常用区要有「信息量」预设"
-    assert "标准（推荐）" in density.options, "预设要有标准档"
-    # 切到「精简」应把四个滑块改到精简档
-    density.set_value("精简（加载更快）")
+    # 侧栏不再有任何控件（快报 tab 无侧栏；其他 tab 的侧栏控件不会渲染）。
+    assert not at.sidebar.button, "侧栏不应再有刷新按钮"
+    assert not at.sidebar.markdown, "侧栏不应再有「快报设置」标题"
+    assert not at.slider, "数量滑块不应再出现"
+    assert not any(s.label == "信息量" for s in at.selectbox), "信息量预设已移除"
+    assert not any(t.label == "极速模式（推荐）" for t in at.toggle), "极速模式开关已移除"
+    assert not any(e.label == "高级设置（数量微调）" for e in at.expander), "高级设置折叠区已移除"
+    # 刷新按钮在主内容区，点击后 nonce 自增并触发重新拉取。
+    refresh = next((b for b in at.button if b.label == "立即刷新快报"), None)
+    assert refresh is not None, "主内容区要有刷新按钮"
+    before = int(_ss(at, "news_nonce", 0))
+    refresh.click()
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
-    by_key = {s.key: s.value for s in at.slider}
-    assert by_key.get("news_per_feed") == 4
-    assert by_key.get("news_max_total") == 20
-    assert by_key.get("news_hot_count") == 6
-    assert by_key.get("news_agent_focus_count") == 4
-    # 刷新按钮与极速开关都在常用区
-    assert any(b.label == "立即刷新快报" for b in at.button), "刷新按钮要在侧栏"
-    assert any(t.label == "极速模式（推荐）" for t in at.toggle), "极速模式开关要在侧栏"
+    assert int(_ss(at, "news_nonce", 0)) == before + 1, "点击刷新应递增 nonce"
+
+
+def test_news_digest_pagination(offline_app):
+    """#212: many events are paged in the digest instead of being truncated."""
+    cache = offline_app / ".cache" / "ai_news_snapshot.json"
+    raw = json.loads(cache.read_text(encoding="utf-8"))
+    now = int(time.time())
+    events = [
+        {
+            "id": f"ev_{i}",
+            "title": f"offline subscription story {i}",
+            "link": f"https://example.com/story/{i}",
+            "published_ts": now - i * 60,
+            "timestamp": now - i * 60,
+            "tier": "A",
+            "source": "offline",
+            "sources": ["offline"],
+            "source_line": "offline",
+            "regions": ["CN"],
+            "summary": f"offline summary {i}",
+            "heat_score": 100 - i,
+        }
+        for i in range(1, 46)
+    ]
+    for bucket in ("quick", "full"):
+        raw[bucket]["updated_ts"] = now
+        raw[bucket]["events"] = events
+    cache.write_text(json.dumps(raw, ensure_ascii=False), encoding="utf-8")
+
+    # fetch_ai_news is @st.cache_data; drop earlier fixture snapshots from cache.
+    st.cache_data.clear()
+    at = _app(offline_app / "app.py")
+    at.query_params["tab"] = "🚀 前线快报"
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    assert _ss(at, "news_digest_page", 1) == 1
+    next_buttons = [b for b in at.button if b.label == "›"]
+    assert len(next_buttons) >= 2, "热榜与每日快讯都要有分页按钮"
+    # 渲染顺序：热榜 → Claude（本用例无匹配，不分页）→ 每日快讯，最后一个 › 属于每日快讯。
+    next_buttons[-1].click()
+    at.run()
+    assert not at.exception, [str(e.value) for e in at.exception]
+    assert _ss(at, "news_digest_page") == 2
+    # 三个板块都分页：热榜、Claude/Codex 专栏各有自己的页码状态。
+    assert _ss(at, "news_hot_page", 1) == 1
+    assert _ss(at, "news_agent_page", 1) == 1
+    st.cache_data.clear()
+
+
+def test_news_page_window_keeps_first_last_and_current(app_module):
+    """#213: pager shows first/last page plus a window around current."""
+    window = app_module.news_page_window
+    assert window(1, 3438) == [1, 2, 3, 4, 5, "…", 3438]
+    assert window(100, 3438) == [1, "…", 98, 99, 100, 101, 102, "…", 3438]
+    assert window(3438, 3438)[-1] == 3438
+    assert window(3, 4) == [1, 2, 3, 4]
+
+
+def test_normalize_news_url_and_dedupe(app_module):
+    """Cross-source duplicates are merged before clustering."""
+    normalize = app_module.normalize_news_url
+    assert normalize("https://www.Example.com/a/?utm_source=x&b=2") == "https://example.com/a?b=2"
+    assert normalize("http://example.com/a/") == "http://example.com/a"
+    items = [
+        {"title": "Same Story", "link": "https://example.com/a?utm_source=x"},
+        {"title": "Same Story", "link": "https://www.example.com/a"},
+        {"title": "Other", "link": "https://example.com/b"},
+    ]
+    assert len(app_module.dedupe_news_items(items)) == 2
+
+
+def test_qa_news_hub_items_maps_subscription_articles(app_module):
+    articles = [
+        {
+            "title": "订阅源文章",
+            "source_url": "https://juejin.cn/post/1?utm_source=x",
+            "source_name": "掘金",
+            "published_at": "2026-12-14T00:00:00.000Z",
+            "summary": "<p>摘要</p>",
+            "cover_image": "https://img.example.com/cover.jpg",
+            "via_subscription": "sub_1",
+        },
+        {"title": "无链接", "source_url": "", "via_subscription": "sub_1"},
+    ]
+    items = app_module.qa_news_hub_items(articles)
+    assert len(items) == 1
+    item = items[0]
+    assert item["source"] == "掘金"
+    assert item["source_type"] == "subscription"
+    assert item["link"] == "https://juejin.cn/post/1?utm_source=x"
+    assert item["summary"] == "摘要"
+    assert item["image"] == "https://img.example.com/cover.jpg"
+    assert item["timestamp"] > 0
+
+
+def test_merge_subscription_events_skips_existing_story(app_module):
+    now = datetime.now(timezone.utc).timestamp()
+    events = [{
+        "id": "ev_1",
+        "title": "Same Story",
+        "link": "https://example.com/a",
+        "sources": ["A"],
+        "timestamp": now,
+    }]
+    hub = app_module.qa_news_hub_items([{
+        "title": "Same Story",
+        "source_url": "https://www.example.com/a?utm_source=x",
+        "source_name": "B",
+        "published_at": datetime.fromtimestamp(now, tz=timezone.utc).isoformat(),
+        "summary": "dup",
+    }], limit=5)
+    assert app_module._merge_subscription_events(events, hub) == events
+
+    fresh = app_module.qa_news_hub_items([{
+        "title": "Fresh Story",
+        "source_url": "https://example.com/fresh",
+        "source_name": "B",
+        "published_at": datetime.fromtimestamp(now, tz=timezone.utc).isoformat(),
+        "summary": "new",
+    }], limit=5)
+    merged = app_module._merge_subscription_events(events, fresh)
+    assert len(merged) == 2
+    assert [str(e["id"]) for e in merged] == ["ev_1", "ev_2"]
+    assert merged[1]["title"] == "Fresh Story"
 
 
 def test_news_tab_deep_link_keyword(offline_app):

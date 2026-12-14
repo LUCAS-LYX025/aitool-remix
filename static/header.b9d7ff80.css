@@ -725,6 +725,59 @@
             padding: 2px 8px;
         }
 
+        /* #216 news pager: 单行经典分页（共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定） */
+        .pager-total { font-size: 0.86rem; color: #64748b; white-space: nowrap; }
+        .pager-total b { color: #334155; font-weight: 800; }
+        .pager-gap { display: inline-block; padding: 0 2px; color: #94a3b8; }
+        .pager-jump-label { font-size: 0.82rem; color: #64748b; white-space: nowrap; }
+        /* #218: st.columns 默认按权重把列铺满整行，控件之间会拉出巨大空白。
+           改为按内容宽度聚拢 + 整体居中，才是经典分页器的紧凑比例。 */
+        .stHorizontalBlock:has(.pager-total) {
+            align-items: center !important;
+            justify-content: center !important;
+            gap: 8px !important;
+        }
+        .stHorizontalBlock:has(.pager-total) > [data-testid="stColumn"] {
+            flex: 0 0 auto !important;
+            width: auto !important;
+            min-width: 0 !important;
+        }
+        /* number_input 外层带 max-width，列按内容收缩时会被压到 24px、输入框反而溢出 */
+        .stHorizontalBlock:has(.pager-total) > [data-testid="stColumn"]:has([data-testid="stNumberInput"]) {
+            min-width: 48px !important;
+        }
+        /* 跳页输入框：去掉步进按钮与内边距，压到约 44px，避免独占半行 */
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] {
+            max-width: 46px !important;
+        }
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] input {
+            padding: 2px 4px !important;
+            text-align: center !important;
+            height: 30px !important;
+        }
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] button { display: none !important; }
+        /* 截图里的方形页码：当前页实底蓝，其余浅灰方块；只作用于含 .pager-total 的那一行 */
+        .stHorizontalBlock:has(.pager-total) button[kind] {
+            min-width: 28px !important;
+            height: 28px !important;
+            padding: 0 6px !important;
+            border-radius: 3px !important;
+            border: 1px solid #e2e8f0 !important;
+            background: #f4f5f7 !important;
+            color: #475569 !important;
+            font-size: 0.82rem !important;
+            font-weight: 600 !important;
+        }
+        .stHorizontalBlock:has(.pager-total) button[kind="primary"] {
+            background: #4b52e0 !important;
+            border-color: #4b52e0 !important;
+            color: #fff !important;
+        }
+        .stHorizontalBlock:has(.pager-total) button[kind]:disabled {
+            background: #fafafa !important;
+            color: #cbd5e1 !important;
+        }
+
         .news-shell {
             border: 1px solid #d8e4ef;
             border-radius: 16px;
@@ -1125,6 +1178,29 @@
         }
 
         /* ===== 参考 ai-bot.cn 每日快讯：hero + 按日期时间轴 ===== */
+        /* #214: 刷新按钮从侧栏移到关键词筛选行右侧，做成实底主按钮 */
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
+            min-width: 104px !important;
+            height: 42px !important;
+            margin-top: 18px !important;
+            padding: 0 14px !important;
+            border: 1px solid #c7dbf5 !important;
+            border-radius: 10px !important;
+            background: #e9f1fc !important;
+            color: #2563eb !important;
+            font-size: 0.9rem !important;
+            font-weight: 700 !important;
+            white-space: nowrap !important;
+        }
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind]:hover {
+            background: #dbe9fa !important;
+            border-color: #a9c5ec !important;
+        }
+        html[data-theme="dark"] .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
+            background: #1e293b !important;
+            border-color: #334155 !important;
+            color: #93c5fd !important;
+        }
         .daily-hero {
             margin: 4px 0 16px;
             padding: 18px 20px 20px;
@@ -2034,6 +2110,16 @@
         .sidebar-toggle-bars::before { top: -6px; }
         .sidebar-toggle-bars::after { top: 6px; }
 
+        /* #215: 快报页没有侧栏——隐藏汉堡、导航贴左，消除红框里的空抽屉入口与留白。 */
+        html.news-tab .sidebar-toggle { display: none !important; }
+        html.news-tab [data-testid="stRadioGroup"][aria-label="栏目"] {
+            left: 0 !important;
+            padding-left: 20px !important;
+        }
+        html.news-tab [data-testid="stAppViewContainer"] .block-container {
+            padding-left: 20px !important;
+        }
+
         [data-results-anchor] { scroll-margin-top: 84px; }
 
         [data-testid="stRadioGroup"][aria-label="栏目"] > div {
@@ -2179,6 +2265,26 @@
             height: 74px;
             background: #ffffff url('sidebar-logo.a2b6a4fa.svg') 16px center / 156px auto no-repeat;
             border-bottom: 1px solid #e4e7ea;
+        }
+        /* #217: 品牌名跟随当前栏目——盖住 SVG 里写死的「AI资源库」文字，
+           左侧花瓣图标保留；文字由桥接脚本按选中栏目写入。 */
+        [data-testid="stSidebar"] .side-brand-overlay {
+            position: absolute;
+            top: 0;
+            left: 60px;
+            right: 0;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px 0 0;
+            background: #ffffff;
+            color: #1f2a44;
+            font-size: 1.28rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 2;
         }
 
         [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
@@ -2715,6 +2821,10 @@
             background-color: #1b1e22;
             background-image: url('sidebar-logo-dark.809a9f87.svg');
             border-bottom-color: #2c3037;
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"] .side-brand-overlay {
+            background: #1b1e22;
+            color: #e6e8ea;
         }
         html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {
             background: rgba(15, 17, 20, 0.86);

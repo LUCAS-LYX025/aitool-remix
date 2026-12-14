@@ -10,7 +10,7 @@ import re
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from html import escape, unescape
-from urllib.parse import urlparse
+from urllib.parse import parse_qsl, urlencode, urlparse, urlunparse
 
 HOT_BATCH_SIZE = 12
 HOT_ROTATE_SECONDS = 3600
@@ -212,6 +212,179 @@ def _truncate(text: str, limit: int = 120) -> str:
     if len(t) <= limit:
         return t
     return t[: max(0, limit - 1)].rstrip() + "…"
+
+
+_NEWS_TRACKING_PARAMS = {
+    "utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content",
+    "fbclid", "gclid", "gbraid", "wbraid", "spm", "from", "ref", "share_token",
+}
+
+
+def normalize_news_url(url: str) -> str:
+    """Normalize an article URL for cross-source dedupe.
+
+    Drops tracking params, ``www.`` and trailing slashes so the same article
+    coming from RSS and from qa-news-hub subscriptions is counted once.
+    """
+    raw = (url or "").strip()
+    if not raw:
+        return ""
+    try:
+        parts = urlparse(raw)
+    except ValueError:
+        return raw.lower()
+    if parts.scheme not in {"http", "https"} or not parts.netloc:
+        return raw.lower()
+    host = parts.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    path = (parts.path or "").rstrip("/") or "/"
+    query = [
+        (k, v)
+        for k, v in parse_qsl(parts.query, keep_blank_values=True)
+        if k.lower() not in _NEWS_TRACKING_PARAMS
+    ]
+    query.sort()
+    return urlunparse((parts.scheme, host, path, "", urlencode(query), ""))
+
+
+def qa_news_hub_items(
+    articles: list[dict],
+    *,
+    limit: int = 60,
+    source_weight: int = 480,
+    region: str = "CN",
+) -> list[dict]:
+    """Convert qa-news-hub subscription articles into news raw items.
+
+    qa-news-hub stores full article bodies (its data.json is ~180 MB), so only
+    the fields needed by the digest are copied here: title, link, summary,
+    cover, source and timestamps. Pure function: no network, no Streamlit.
+    """
+    out: list[dict] = []
+    seen: set[str] = set()
+    for article in articles or []:
+        if not isinstance(article, dict):
+            continue
+        title = _strip_html(str(article.get("title") or "")).strip()
+        link = str(article.get("source_url") or "").strip()
+        if not title or not link:
+            continue
+        key = normalize_news_url(link)
+        if not key or key in seen:
+            continue
+        seen.add(key)
+        raw_time = str(article.get("published_at") or article.get("created_at") or "")
+        dt = _parse_news_time(raw_time)
+        source = str(article.get("source_name") or "QA资讯库").strip()
+        out.append(
+            {
+                "title": title,
+                "link": link,
+                "image": str(article.get("cover_image") or "").strip(),
+                "source": source,
+                "tier": "A",
+                "source_weight": int(source_weight),
+                "region": region.upper(),
+                "published_at": _format_news_time(dt),
+                "summary": _truncate(_strip_html(str(article.get("summary") or "")), 300),
+                "timestamp": dt.timestamp() if dt else 0.0,
+                "source_type": "subscription",
+            }
+        )
+        if len(out) >= max(1, int(limit)):
+            break
+    return out
+
+
+NEWS_CATEGORIES = ["全部", "大模型", "产品功能", "行业动态", "研究论文", "开源工具"]
+_NEWS_CAT_RULES = (
+    ("大模型", ("大模型", "模型发布", "gpt", "claude", "gemini", "llama", "qwen", "deepseek", "kimi",
+                "参数", "上下文", "多模态", "推理模型", "foundation model", "llm")),
+    ("研究论文", ("论文", "研究", "arxiv", "benchmark", "实验", "abstract", "数据集", "paper", "study")),
+    ("开源工具", ("开源", "github", "框架", "sdk", "代码库", "工具链", "open source", "cli")),
+    ("产品功能", ("上线", "功能", "更新", "新版", "推出", "支持", "集成", "升级", "插件")),
+    ("行业动态", ("融资", "收购", "合作", "财报", "市场", "投资", "估值", "裁员", "政策", "营收", "股价")),
+)
+
+
+def news_category(ev: dict) -> str:
+    """Classify one news event into a digest column; defaults to 行业动态."""
+    blob = f"{ev.get('title', '')} {ev.get('summary', '')}".lower()
+    for name, keywords in _NEWS_CAT_RULES:
+        if any(k in blob for k in keywords):
+            return name
+    return "行业动态"
+
+
+def news_page_window(current: int, total_pages: int, edge: int = 2) -> list[int | str]:
+    """Page numbers around ``current`` with a single ellipsis for long ranges.
+
+    Always keeps the first and last page reachable, e.g. for page 1 of 3438:
+    ``[1, 2, 3, 4, 5, '…', 3438]``. Pure and deterministic so both the UI and
+    unit tests agree on the pager shape.
+    """
+    total = max(1, int(total_pages))
+    cur = min(max(1, int(current)), total)
+    if total <= 7:
+        return list(range(1, total + 1))
+    pages = {1, total, cur}
+    pages.update(range(max(1, cur - edge), min(total, cur + edge) + 1))
+    if cur <= edge + 1:
+        pages.update(range(1, edge + 4))
+    if cur >= total - edge:
+        pages.update(range(max(1, total - edge - 2), total + 1))
+    ordered = sorted(pages)
+    out: list[int | str] = []
+    prev = 0
+    for page in ordered:
+        if prev and page - prev > 1:
+            out.append("…")
+        out.append(page)
+        prev = page
+    return out
+
+
+def news_quota_select(articles: list[dict], per_column: int, classify) -> list[dict]:
+    """Seed-time balanced pick: at most ``per_column`` items per news column.
+
+    Round-robin over the input (already newest-first) so every column gets
+    fresh items instead of one column eating the whole quota. Deterministic
+    and side-effect free, so the CI export and unit tests agree.
+    """
+    limit = max(0, int(per_column))
+    buckets: dict[str, list[dict]] = {}
+    for article in articles or []:
+        if not isinstance(article, dict):
+            continue
+        col = str(classify(article))
+        buckets.setdefault(col, []).append(article)
+    picked: list[dict] = []
+    for col in sorted(buckets):
+        picked.extend(buckets[col][:limit])
+    return picked
+
+
+def dedupe_news_items(items: list[dict]) -> list[dict]:
+    """Drop cross-source duplicates by normalized URL, then by compact title."""
+    out: list[dict] = []
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    for item in items or []:
+        if not isinstance(item, dict):
+            continue
+        url_key = normalize_news_url(str(item.get("link") or ""))
+        title_key = re.sub(r"[^\w\u4e00-\u9fff]+", "", str(item.get("title") or "").lower())
+        if url_key and url_key in seen_urls:
+            continue
+        if title_key and title_key in seen_titles:
+            continue
+        if url_key:
+            seen_urls.add(url_key)
+        if title_key:
+            seen_titles.add(title_key)
+        out.append(item)
+    return out
 
 def _parse_countdown_time(raw: str) -> datetime | None:
     text = (raw or "").strip()

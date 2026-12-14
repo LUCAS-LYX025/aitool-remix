@@ -1,0 +1,43 @@
+name: Content discovery
+
+# Weekly candidate discovery. Never writes to data.json — it only produces a
+# review report and opens an Issue. A human decides what gets merged.
+on:
+  schedule:
+    - cron: '23 3 * * 1'   # Monday 03:23 UTC, right after link health check
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Discover new tool candidates
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 scripts/discover_tools.py \
+            --source github --source huggingface --source producthunt \
+            --limit 20 --create-issue
+
+      - name: Commit candidate reports
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/candidates/
+          if git diff --cached --quiet; then
+            echo "no new candidate files"
+            exit 0
+          fi
+          git commit -m "chore: weekly tool candidate discovery"
+          git push
