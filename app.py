@@ -2450,21 +2450,34 @@ _HEADER_CSS = r"""
             padding: 2px 8px;
         }
 
-        /* #213 news pager: compact square page numbers like a classic pager. */
-        .pager-total { font-size: 0.86rem; color: #64748b; white-space: nowrap; padding-top: 6px; }
+        /* #216 news pager: 单行经典分页（共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定） */
+        .pager-total { font-size: 0.86rem; color: #64748b; white-space: nowrap; }
         .pager-total b { color: #334155; font-weight: 800; }
-        .pager-gap { display: inline-block; padding: 6px 2px; color: #94a3b8; }
+        .pager-gap { display: inline-block; padding: 0 2px; color: #94a3b8; }
         .pager-jump-label { font-size: 0.82rem; color: #64748b; white-space: nowrap; }
+        /* 整行垂直居中 + 收紧列间隙，所有控件落在一条水平线上 */
+        .stHorizontalBlock:has(.pager-total) { align-items: center !important; gap: 3px !important; }
+        .stHorizontalBlock:has(.pager-total) > div { min-width: 0 !important; }
+        /* 跳页输入框：去掉步进按钮与内边距，压到约 44px，避免独占半行 */
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] {
+            max-width: 46px !important;
+        }
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] input {
+            padding: 2px 4px !important;
+            text-align: center !important;
+            height: 30px !important;
+        }
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] button { display: none !important; }
         /* 截图里的方形页码：当前页实底蓝，其余浅灰方块；只作用于含 .pager-total 的那一行 */
         .stHorizontalBlock:has(.pager-total) button[kind] {
-            min-width: 32px !important;
-            height: 30px !important;
-            padding: 0 8px !important;
+            min-width: 28px !important;
+            height: 28px !important;
+            padding: 0 6px !important;
             border-radius: 3px !important;
             border: 1px solid #e2e8f0 !important;
             background: #f4f5f7 !important;
             color: #475569 !important;
-            font-size: 0.86rem !important;
+            font-size: 0.82rem !important;
             font-weight: 600 !important;
         }
         .stHorizontalBlock:has(.pager-total) button[kind="primary"] {
@@ -3809,6 +3822,16 @@ _HEADER_CSS = r"""
         .sidebar-toggle-bars::before { top: -6px; }
         .sidebar-toggle-bars::after { top: 6px; }
 
+        /* #215: 快报页没有侧栏——隐藏汉堡、导航贴左，消除红框里的空抽屉入口与留白。 */
+        html.news-tab .sidebar-toggle { display: none !important; }
+        html.news-tab [data-testid="stRadioGroup"][aria-label="栏目"] {
+            left: 0 !important;
+            padding-left: 20px !important;
+        }
+        html.news-tab [data-testid="stAppViewContainer"] .block-container {
+            padding-left: 20px !important;
+        }
+
         [data-results-anchor] { scroll-margin-top: 84px; }
 
         [data-testid="stRadioGroup"][aria-label="栏目"] > div {
@@ -3954,6 +3977,26 @@ _HEADER_CSS = r"""
             height: 74px;
             background: #ffffff url('__SIDE_LOGO__') 16px center / 156px auto no-repeat;
             border-bottom: 1px solid #e4e7ea;
+        }
+        /* #217: 品牌名跟随当前栏目——盖住 SVG 里写死的「AI资源库」文字，
+           左侧花瓣图标保留；文字由桥接脚本按选中栏目写入。 */
+        [data-testid="stSidebar"] .side-brand-overlay {
+            position: absolute;
+            top: 0;
+            left: 60px;
+            right: 0;
+            height: 74px;
+            display: flex;
+            align-items: center;
+            padding: 0 12px 0 0;
+            background: #ffffff;
+            color: #1f2a44;
+            font-size: 1.28rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            white-space: nowrap;
+            pointer-events: none;
+            z-index: 2;
         }
 
         [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
@@ -4490,6 +4533,10 @@ _HEADER_CSS = r"""
             background-color: #1b1e22;
             background-image: url('__SIDE_LOGO_DARK__');
             border-bottom-color: #2c3037;
+        }
+        html[data-theme="dark"] [data-testid="stSidebar"] .side-brand-overlay {
+            background: #1b1e22;
+            color: #e6e8ea;
         }
         html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {
             background: rgba(15, 17, 20, 0.86);
@@ -5556,9 +5603,36 @@ _UI_BRIDGE_JS = """
     btn.style.top = Math.round(r.top + (r.height - 56) / 2) + 'px';
   }
 
+  // #215: 快报页没有侧栏，顶栏左侧的汉堡（展开空抽屉）和 220px 留白都要去掉。
+  // #217: 侧栏顶部品牌名跟随当前栏目；logo SVG 里写死了「AI资源库」，用一个
+  // 同色遮罩盖住右侧文字、改写为当前栏目标题，左侧花瓣图标保留。
+  // 选中的栏目 label 带 data-selected="true"，据此同步，挂在 ensureToggle 里
+  // ——它每次 rerun 由 MutationObserver 调用，切 tab 自动更新。
+  function selectedTabLabel() {
+    var bar = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
+    var sel = bar && bar.querySelector('[data-testid="stRadioOption"][data-selected="true"]');
+    return sel ? (sel.textContent || '').trim() : '';
+  }
+
+  function syncSidebarBrand() {
+    var label = selectedTabLabel();
+    if (!label) return;
+    doc.documentElement.classList.toggle('news-tab', label.indexOf('前线快报') >= 0);
+    var sb = doc.querySelector('[data-testid="stSidebar"]');
+    if (!sb) return; // 快报页无侧栏
+    var overlay = sb.querySelector('.side-brand-overlay');
+    if (!overlay) {
+      overlay = doc.createElement('div');
+      overlay.className = 'side-brand-overlay';
+      sb.insertBefore(overlay, sb.firstChild);
+    }
+    if (overlay.textContent !== label) overlay.textContent = label;
+  }
+
   function ensureToggle() {
     var bar = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
     if (!bar || !bar.isConnected) return;
+    syncSidebarBrand();
     // #183: 只有确认汉堡真的挂上了，才允许 CSS 把原生「« 收起」那块 header 去掉，
     // 否则保留原入口，别把人锁死在展开状态。
     doc.documentElement.classList.add('has-sidebar-toggle');
@@ -7165,15 +7239,29 @@ def _daily_hero_html(total: int, source_count: int) -> str:
     )
 
 
+def _news_page_state(total: int, page_size: int, state_key: str) -> tuple[int, int]:
+    """Read the current page from session state (no widgets, no side effects).
+
+    #215: the pager control is rendered *below* each board's list, but the list
+    itself must be sliced with the current page before that control exists.
+    Splitting state-read from render lets us slice first and draw the pager
+    afterwards. Page state still survives the 30-minute fragment auto-refresh.
+    """
+    total_pages = max(1, (max(0, int(total)) + max(1, int(page_size)) - 1) // max(1, int(page_size)))
+    current = int(st.session_state.get(state_key, 1) or 1)
+    current = min(max(1, current), total_pages)
+    st.session_state[state_key] = current
+    return current, total_pages
+
+
 def _render_news_pager(
     total: int, page_size: int, *, state_key: str, key_prefix: str
-) -> int:
+) -> None:
     """Screenshot-style pager: 共N条 ‹ 1 2 3 … 末页 › 跳至 [X] 页 [确定].
 
-    All three news boards (hot / Claude-Codex / daily digest) share this pager
-    so the interaction is identical. Clicking any control triggers a normal
-    fragment rerun; the chosen page is kept in ``state_key`` so it survives
-    the 30-minute auto-refresh.
+    #215: rendered below the board list. Every control uses ``on_click`` to
+    write ``state_key`` *before* the next fragment run, so clicking page N
+    slices the list with N in the same interaction (no double-click).
     """
     total_pages = max(1, (max(0, int(total)) + max(1, int(page_size)) - 1) // max(1, int(page_size)))
     current = int(st.session_state.get(state_key, 1) or 1)
@@ -7185,47 +7273,51 @@ def _render_news_pager(
     elif int(st.session_state.get(jump_key, 1) or 1) > total_pages:
         st.session_state[jump_key] = total_pages
 
-    cols = st.columns([1.05, 0.5] + [0.42] * len(window) + [0.5, 1.95])
+    def _set_page(value: int) -> None:
+        st.session_state[state_key] = min(max(1, int(value)), total_pages)
+
+    def _step(delta: int) -> None:
+        base = int(st.session_state.get(state_key, current) or current)
+        st.session_state[state_key] = min(max(1, base + delta), total_pages)
+
+    def _go() -> None:
+        # number_input 的值要先于回调写入完成；用 key 直接读，避免闭包拿到旧值。
+        st.session_state[state_key] = min(max(1, int(st.session_state.get(jump_key, 1) or 1)), total_pages)
+
+    # #216: 全部控件压到一行（参考经典分页：共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定）。
+    # 跳页输入框用很窄的列宽 + CSS 去掉步进/内边距，避免它独占半行。
+    cols = st.columns(
+        [1.05, 0.34]
+        + [0.36] * len(window)
+        + [0.34, 0.42, 0.30, 0.12, 0.55]
+    )
     cols[0].markdown(
         f"<div class='pager-total'>共 <b>{int(total)}</b> 条</div>", unsafe_allow_html=True
     )
-    prev_clicked = cols[1].button(
-        "‹", key=f"{key_prefix}_prev", disabled=current <= 1, help="上一页"
+    cols[1].button(
+        "‹", key=f"{key_prefix}_prev", disabled=current <= 1, help="上一页", on_click=_step, args=(-1,)
     )
-    number_clicked: dict[int, bool] = {}
     for idx, token in enumerate(window, start=2):
         if token == "…":
             cols[idx].markdown("<span class='pager-gap'>…</span>", unsafe_allow_html=True)
         else:
-            number_clicked[int(token)] = cols[idx].button(
+            cols[idx].button(
                 str(token),
                 key=f"{key_prefix}_p{token}",
                 type="primary" if int(token) == current else "secondary",
+                on_click=_set_page, args=(int(token),),
             )
-    next_clicked = cols[-2].button(
-        "›", key=f"{key_prefix}_next", disabled=current >= total_pages, help="下一页"
+    next_idx = 2 + len(window)
+    cols[next_idx].button(
+        "›", key=f"{key_prefix}_next", disabled=current >= total_pages, help="下一页", on_click=_step, args=(1,)
     )
-    jump_cols = st.columns([0.5, 1.0, 0.3, 0.85])
-    jump_cols[0].markdown("<span class='pager-jump-label'>跳至</span>", unsafe_allow_html=True)
-    target = jump_cols[1].number_input(
+    cols[next_idx + 1].markdown("<span class='pager-jump-label'>跳至</span>", unsafe_allow_html=True)
+    cols[next_idx + 2].number_input(
         "页码", min_value=1, max_value=total_pages,
         label_visibility="collapsed", key=jump_key,
     )
-    jump_cols[2].markdown("<span class='pager-jump-label'>页</span>", unsafe_allow_html=True)
-    go_clicked = jump_cols[3].button("确定", key=f"{key_prefix}_go")
-
-    chosen = current
-    if prev_clicked:
-        chosen = max(1, current - 1)
-    if next_clicked:
-        chosen = min(total_pages, current + 1)
-    for page, clicked in number_clicked.items():
-        if clicked:
-            chosen = page
-    if go_clicked:
-        chosen = min(max(1, int(target)), total_pages)
-    st.session_state[state_key] = chosen
-    return chosen
+    cols[next_idx + 3].markdown("<span class='pager-jump-label'>页</span>", unsafe_allow_html=True)
+    cols[next_idx + 4].button("确定", key=f"{key_prefix}_go", on_click=_go)
 
 
 @_fragment_run_every(NEWS_AUTO_REFRESH_INTERVAL_SECONDS)
@@ -7429,10 +7521,9 @@ def _render_news_body(data: dict | None) -> None:
             f"</a>"
         )
 
-    agent_page = _render_news_pager(
-        len(agent_all), NEWS_AGENT_PAGE_SIZE,
-        state_key="news_agent_page", key_prefix="news_agent",
-    ) if agent_all else 1
+    agent_page, agent_total_pages = _news_page_state(
+        len(agent_all), NEWS_AGENT_PAGE_SIZE, "news_agent_page"
+    )
     agent_page_events = agent_all[(agent_page - 1) * NEWS_AGENT_PAGE_SIZE: agent_page * NEWS_AGENT_PAGE_SIZE]
     if agent_page_events:
         agent_rows = "".join(_agent_card(ev) for ev in agent_page_events)
@@ -7455,6 +7546,12 @@ def _render_news_body(data: dict | None) -> None:
         ),
         unsafe_allow_html=True,
     )
+    # #215: 分页控件放在列表下方（符合阅读习惯：看完内容再翻页）。
+    if agent_total_pages > 1:
+        _render_news_pager(
+            len(agent_all), NEWS_AGENT_PAGE_SIZE,
+            state_key="news_agent_page", key_prefix="news_agent",
+        )
 
     def _hot_card(idx: int, ev: dict) -> str:
         rank_cls = f" rank-{idx}" if idx <= 3 else ""
@@ -7491,10 +7588,9 @@ def _render_news_body(data: dict | None) -> None:
             f"</a>"
         )
 
-    hot_page = _render_news_pager(
-        len(hot_all), NEWS_HOT_PAGE_SIZE,
-        state_key="news_hot_page", key_prefix="news_hot",
-    ) if hot_all else 1
+    hot_page, hot_total_pages = _news_page_state(
+        len(hot_all), NEWS_HOT_PAGE_SIZE, "news_hot_page"
+    )
     hot_page_events = hot_all[(hot_page - 1) * NEWS_HOT_PAGE_SIZE: hot_page * NEWS_HOT_PAGE_SIZE]
     hot_page_events = _attach_verified_images(hot_page_events)
     hot_rows = "".join(
@@ -7513,6 +7609,12 @@ def _render_news_body(data: dict | None) -> None:
         ),
         unsafe_allow_html=True,
     )
+    # #215: 分页控件放在列表下方。
+    if hot_total_pages > 1:
+        _render_news_pager(
+            len(hot_all), NEWS_HOT_PAGE_SIZE,
+            state_key="news_hot_page", key_prefix="news_hot",
+        )
 
     def _digest_entry(ev: dict) -> str:
         """参考 ai-bot.cn：18px 标题 + 摘要 + 来源，左侧时间轴圆点。"""
@@ -7563,10 +7665,9 @@ def _render_news_body(data: dict | None) -> None:
     if active_cat != "全部":
         tail_events = [ev for ev in tail_events if _news_category(ev) == active_cat]
 
-    # #213: 截图样式分页；日期分组只做当前页，图片也只验当前页。
-    page = _render_news_pager(
-        len(tail_events), NEWS_DIGEST_PAGE_SIZE,
-        state_key="news_digest_page", key_prefix="news_digest",
+    # #215: 渲染前先读页码切片；分页控件移到列表下方（日期分组/图片只做当前页）。
+    page, total_pages = _news_page_state(
+        len(tail_events), NEWS_DIGEST_PAGE_SIZE, "news_digest_page"
     )
     start = (page - 1) * NEWS_DIGEST_PAGE_SIZE
     page_events = _attach_verified_images(tail_events[start : start + NEWS_DIGEST_PAGE_SIZE])
@@ -7584,6 +7685,12 @@ def _render_news_body(data: dict | None) -> None:
         "<section class='daily-digest'>" + "".join(digest_html) + "</section>",
         unsafe_allow_html=True,
     )
+    # #215: 分页控件放在每日快讯列表底部。
+    if total_pages > 1:
+        _render_news_pager(
+            len(tail_events), NEWS_DIGEST_PAGE_SIZE,
+            state_key="news_digest_page", key_prefix="news_digest",
+        )
 
 
 # #214: 侧栏「快报设置」整块移除；刷新按钮已移到主内容区顶部（关键词筛选右侧）。
