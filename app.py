@@ -1801,6 +1801,64 @@ def ensure_state(data: dict) -> None:
 # so the render function stays readable (architecture issue #116).
 _HEADER_CSS = r"""
         <style>
+        /* #290: 设计系统 token 单一真相源——与静态站 styles.css 同源。
+           快报等组件统一用 var(--token) 取值；深色由 data-theme 变量覆盖驱动，
+           逐条 !important 覆盖仅保留语义例外。fallback 保留以兼容外置 CSS 未更新时。 */
+        :root {
+            --color-bg: #f9f9f9;
+            --color-surface: #ffffff;
+            --color-surface-raised: #ffffff;
+            --color-text: #282a2d;
+            --color-text-muted: #646c75;
+            --color-text-faint: #8a9199;
+            --color-border: rgba(0, 0, 0, 0.125);
+            --color-primary: #5961f9;
+            --color-primary-strong: #4b52e0;
+            --color-primary-soft: #eef0ff;
+            --color-primary-soft-text: #4b52e0;
+            --color-accent: #ee9ae5;
+            --color-accent-soft: #fdf0fb;
+            --color-error: #b42318;
+            --color-focus: #5961f9;
+            --text-xs: 0.75rem;
+            --text-sm: 0.875rem;
+            --text-base: 1rem;
+            --text-lg: 1.25rem;
+            --text-xl: 1.5rem;
+            --text-2xl: 2rem;
+            --text-3xl: 2.5rem;
+            --news-radius-card: 12px;
+            --news-radius-shell: 16px;
+            --news-shadow-card: 0 0 20px -5px rgba(21, 48, 79, 0.18);
+        }
+        html[data-theme="dark"], :root[data-theme="dark"] {
+            --color-bg: #2c2e2f;
+            --color-surface: #2c2e2f;
+            --color-surface-raised: #343739;
+            --color-text: #e9eaec;
+            --color-text-muted: #aeb4ba;
+            --color-text-faint: #8b9096;
+            --color-border: rgba(255, 255, 255, 0.12);
+            --color-primary: #9aa2ff;
+            --color-primary-strong: #b6bbff;
+            --color-primary-soft: rgba(154, 162, 255, 0.16);
+            --color-primary-soft-text: #c3c8ff;
+            --color-accent: #f0aee7;
+            --color-accent-soft: rgba(240, 174, 231, 0.14);
+            --color-error: #f2887c;
+            --color-focus: #9aa2ff;
+        }
+        /* #290 无障碍：键盘焦点环全局可见（仅键盘触发，不干扰鼠标点击） */
+        :where(a, button, input, select, textarea, [role="button"], [tabindex]):focus-visible {
+            outline: 2px solid var(--color-focus, #5961f9) !important;
+            outline-offset: 2px !important;
+        }
+        /* #290 无障碍：系统开启「减少动态效果」时停掉跑马灯与卡片位移动效 */
+        @media (prefers-reduced-motion: reduce) {
+            .breaking-track { animation: none !important; }
+            .breaking-ticker { overflow-x: auto; scrollbar-width: thin; }
+            .hot-card, .countdown-card, .agent-hot-card { transition: none !important; transform: none !important; }
+        }
         /* #111: no external webfont @import — it is render-blocking and timed
            out at ~30s on CN networks. System fonts render with zero network
            cost, matching the static build's font stack. */
@@ -2450,7 +2508,7 @@ _HEADER_CSS = r"""
             padding: 2px 8px;
         }
 
-        /* #216 news pager: 单行经典分页（共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定） */
+        /* #290 news pager: 单行经典分页（共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定） */
         .pager-total { font-size: 0.86rem; color: #64748b; white-space: nowrap; }
         .pager-total b { color: #334155; font-weight: 800; }
         .pager-gap { display: inline-block; padding: 0 2px; color: #94a3b8; }
@@ -2504,9 +2562,9 @@ _HEADER_CSS = r"""
         }
 
         .news-shell {
-            border: 1px solid #d8e4ef;
-            border-radius: 16px;
-            background: #ffffff;
+            border: 1px solid var(--color-border, #d8e4ef);
+            border-radius: var(--news-radius-shell, 16px);
+            background: var(--color-surface, #ffffff);
             box-shadow: 0 10px 22px rgba(21, 48, 79, 0.08);
             overflow: hidden;
         }
@@ -2522,14 +2580,14 @@ _HEADER_CSS = r"""
         }
 
         .news-title-main {
-            font-size: 1.02rem;
-            font-weight: 800;
-            color: #1b2e42;
+            font-size: var(--text-lg, 1.02rem);
+            font-weight: 700;
+            color: var(--color-text, #1b2e42);
         }
 
         .news-meta {
-            font-size: 0.8rem;
-            color: #597086;
+            font-size: var(--text-sm, 0.8rem);
+            color: var(--color-text-muted, #597086);
         }
 
         .agent-hot-card {
@@ -2623,10 +2681,11 @@ _HEADER_CSS = r"""
             margin-right: 6px;
             padding: 1px 6px;
             border-radius: 999px;
-            background: #ff4c4c;
+            /* #290 对比度：#ff4c4c→#d92d20，白字 3.29:1→4.83:1 达 AA */
+            background: var(--color-error, #d92d20);
             color: #fff;
-            font-size: 0.66rem;
-            font-weight: 800;
+            font-size: var(--text-xs, 0.75rem);
+            font-weight: 700;
             letter-spacing: 0.03em;
         }
 
@@ -2637,17 +2696,19 @@ _HEADER_CSS = r"""
 
         .hot-grid {
             display: grid;
+            /* #290 移动优先：默认单列，空间足够时自动扩展为多列，免断点媒体查询 */
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
             gap: 10px;
             padding: 12px;
-            background: #f7fbff;
+            background: var(--color-bg, #f7fbff);
         }
 
         .hot-card {
             display: grid;
             gap: 8px;
-            border: 1px solid #deebf7;
-            border-radius: 12px;
-            background: #ffffff;
+            border: 1px solid var(--color-border, #deebf7);
+            border-radius: var(--news-radius-card, 12px);
+            background: var(--color-surface, #ffffff);
             padding: 10px 11px;
             transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
         }
@@ -2903,28 +2964,41 @@ _HEADER_CSS = r"""
         }
 
         /* ===== 参考 ai-bot.cn 每日快讯：hero + 按日期时间轴 ===== */
-        /* #214: 刷新按钮从侧栏移到关键词筛选行右侧，做成实底主按钮 */
+        /* #214: 刷新按钮从侧栏移到关键词筛选行右侧，做成实底主按钮
+           #290: 配色收敛到站点主色紫蓝（原 #2563eb 蓝色），窄屏纵向重排 */
+        .stHorizontalBlock:has(input[placeholder*="OpenAI"]) {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 6px !important;
+        }
+        @media (min-width: 576px) {
+            .stHorizontalBlock:has(input[placeholder*="OpenAI"]) {
+                flex-direction: row !important;
+                align-items: flex-end !important;
+            }
+        }
         .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
             min-width: 104px !important;
-            height: 42px !important;
-            margin-top: 18px !important;
+            min-height: 44px !important;
+            height: 44px !important;
+            margin-top: 0 !important;
             padding: 0 14px !important;
-            border: 1px solid #c7dbf5 !important;
+            border: 1px solid var(--color-primary, #5961f9) !important;
             border-radius: 10px !important;
-            background: #e9f1fc !important;
-            color: #2563eb !important;
-            font-size: 0.9rem !important;
-            font-weight: 700 !important;
+            background: var(--color-primary, #5961f9) !important;
+            color: #fff !important;
+            font-size: var(--text-sm, 0.9rem) !important;
+            font-weight: 600 !important;
             white-space: nowrap !important;
         }
         .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind]:hover {
-            background: #dbe9fa !important;
-            border-color: #a9c5ec !important;
+            background: var(--color-primary-strong, #4b52e0) !important;
+            border-color: var(--color-primary-strong, #4b52e0) !important;
         }
         html[data-theme="dark"] .stHorizontalBlock:has(input[placeholder*="OpenAI"]) button[kind] {
-            background: #1e293b !important;
-            border-color: #334155 !important;
-            color: #93c5fd !important;
+            background: var(--color-primary, #9aa2ff) !important;
+            border-color: var(--color-primary, #9aa2ff) !important;
+            color: #1c1e1f !important;
         }
         .daily-hero {
             margin: 4px 0 16px;
@@ -2936,9 +3010,9 @@ _HEADER_CSS = r"""
         }
         .daily-hero-head { margin-bottom: 14px; }
         .daily-hero-title {
-            font-size: 1.55rem;
+            font-size: var(--text-xl, 1.55rem);
             font-weight: 700;
-            color: #282a2d;
+            color: var(--color-text, #282a2d);
             line-height: 1.25;
         }
         .daily-hero-meta {
@@ -2947,8 +3021,8 @@ _HEADER_CSS = r"""
             align-items: center;
             gap: 7px;
             margin-top: 8px;
-            font-size: 0.8rem;
-            color: #646c75;
+            font-size: var(--text-sm, 0.8rem);
+            color: var(--color-text-muted, #646c75);
         }
         .daily-hero-cat {
             display: inline-block;
@@ -2959,7 +3033,7 @@ _HEADER_CSS = r"""
             font-weight: 600;
         }
         .daily-hero-dot { color: #aeb4ba; }
-        .daily-hero-stats { margin-left: auto; color: #8a9199; }
+        .daily-hero-stats { margin-left: auto; color: var(--color-text-muted, #646c75); }
         .daily-banner {
             position: relative;
             display: flex;
@@ -2999,20 +3073,20 @@ _HEADER_CSS = r"""
             box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
         }
         .daily-banner-copy { position: relative; z-index: 1; display: grid; gap: 6px; }
-        .daily-banner-copy b { font-size: 1.7rem; font-weight: 800; letter-spacing: 1px; }
-        .daily-banner-copy small { font-size: 0.82rem; opacity: 0.94; }
+        .daily-banner-copy b { font-size: var(--text-3xl, 1.7rem); font-weight: 700; letter-spacing: 1px; }
+        .daily-banner-copy small { font-size: var(--text-sm, 0.82rem); opacity: 0.94; }
         .daily-intro {
             margin: 14px 0 0;
-            font-size: 0.9rem;
+            font-size: var(--text-base, 0.9rem);
             line-height: 1.7;
-            color: #4b5563;
+            color: var(--color-text-muted, #4b5563);
         }
 
         .daily-digest {
             margin-top: 14px;
-            border: 1px solid #dbe7f2;
-            border-radius: 14px;
-            background: #ffffff;
+            border: 1px solid var(--color-border, #dbe7f2);
+            border-radius: var(--news-radius-shell, 14px);
+            background: var(--color-surface, #ffffff);
             overflow: hidden;
         }
         .daily-digest-head {
@@ -3080,8 +3154,8 @@ _HEADER_CSS = r"""
         }
         html[data-theme="dark"] .digest-cat { background: #2d3160 !important; color: #a9b0ff !important; }
         .digest-cat {
-            padding: 2px 9px; border-radius: 999px; background: #eef0ff;
-            color: #5961f9 !important; font-size: .72rem; font-weight: 600; white-space: nowrap;
+            padding: 2px 9px; border-radius: 999px; background: var(--color-primary-soft, #eef0ff);
+            color: var(--color-primary-strong, #5961f9) !important; font-size: var(--text-xs, .72rem); font-weight: 600; white-space: nowrap;
         }
         /* 有封面图才渲染，加载失败/尺寸异常由脚本隐藏，不留破图 */
         .news-thumb {
@@ -3089,31 +3163,33 @@ _HEADER_CSS = r"""
             overflow: hidden; background: #eef2f7;
         }
         .news-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-        .digest-thumb { flex: 0 0 240px; width: 240px; height: 150px; }
+        /* #290 移动优先：基线 96×64，按可用宽度渐进放大，避免 320px 正文被挤 */
+        .digest-thumb { flex: 0 0 96px; width: 96px; height: 64px; }
         .hot-card .news-thumb { width: 62px; height: 62px; border-radius: 9px; }
         .hot-body { display: flex; gap: 10px; align-items: flex-start; }
         .hot-main { flex: 1 1 auto; min-width: 0; display: grid; gap: 6px; }
-        @media (max-width: 720px) {
-            .digest-item { padding: 14px 12px; gap: 12px; }
-            .digest-thumb { flex: 0 0 120px; width: 120px; height: 84px; }
-        }
+        @media (min-width: 576px) { .digest-thumb { flex-basis: 120px; width: 120px; height: 84px; } }
+        @media (min-width: 768px) { .digest-thumb { flex-basis: 160px; width: 160px; height: 100px; } }
+        @media (min-width: 992px) { .digest-thumb { flex-basis: 200px; width: 200px; height: 125px; } }
+        .digest-item { padding: 14px 12px; gap: 12px; }
+        @media (min-width: 576px) { .digest-item { padding: 16px 18px; gap: 16px; } }
 
         .digest-title {
             margin: 0 !important;
-            font-size: 1.05rem !important;
+            font-size: var(--text-lg, 1.05rem) !important;
             font-weight: 600 !important;
             line-height: 1.5 !important;
         }
         .digest-title a {
-            color: #282a2d !important;
+            color: var(--color-text, #282a2d) !important;
             text-decoration: none !important;
         }
-        .digest-title a:hover { color: #5961f9 !important; }
+        .digest-title a:hover { color: var(--color-primary, #5961f9) !important; }
         .digest-summary {
             margin: 0 !important;
-            font-size: 0.84rem !important;
+            font-size: var(--text-sm, 0.84rem) !important;
             line-height: 1.62;
-            color: #5b636d !important;
+            color: var(--color-text-muted, #5b636d) !important;
             /* 卡片行内摘要两行足够，超出省略，保证每行高度一致 */
             display: -webkit-box;
             -webkit-box-orient: vertical;
@@ -3121,16 +3197,25 @@ _HEADER_CSS = r"""
             line-clamp: 2;
             overflow: hidden;
         }
-        .digest-source { font-size: 0.75rem !important; color: #8a9199 !important; }
-        .digest-time { margin-left: 6px; color: #aeb4ba; }
-        @media (max-width: 640px) {
-            .daily-hero { padding: 14px; }
-            .daily-hero-title { font-size: 1.3rem; }
-            .daily-hero-stats { margin-left: 0; flex-basis: 100%; }
-            .daily-banner { gap: 12px; padding: 14px 16px; min-height: 88px; }
-            .daily-banner-paper { width: 60px; height: 54px; font-size: 0.85rem; }
-            .daily-banner-copy b { font-size: 1.3rem; }
-            .digest-day { padding: 4px 12px 8px; }
+        .digest-source { font-size: var(--text-xs, 0.75rem) !important; color: var(--color-text-muted, #646c75) !important; }
+        .digest-time { margin-left: 6px; color: var(--color-text-muted, #646c75); }
+        /* #290 移动优先：daily-hero 基线为窄屏，按 min-width 渐进增强。
+           #290 P2 首屏压缩：banner 高度 108→88（窄屏），标题用 text-xl 而非 text-2xl。 */
+        .daily-hero { padding: 14px; margin: 4px 0 14px; }
+        .daily-hero-title { font-size: var(--text-xl, 1.3rem); }
+        .daily-hero-stats { margin-left: 0; flex-basis: 100%; }
+        .daily-banner { gap: 12px; padding: 14px 16px; min-height: 88px; }
+        .daily-banner-paper { width: 60px; height: 54px; font-size: var(--text-sm, 0.85rem); }
+        .daily-banner-copy b { font-size: var(--text-2xl, 1.3rem); }
+        .digest-day { padding: 4px 12px 8px; }
+        @media (min-width: 576px) {
+            .daily-hero { padding: 18px 20px 20px; }
+            .daily-hero-title { font-size: var(--text-2xl, 1.55rem); }
+            .daily-hero-stats { margin-left: auto; flex-basis: auto; }
+            .daily-banner { gap: 18px; padding: 18px 24px; min-height: 100px; }
+            .daily-banner-paper { width: 78px; height: 68px; font-size: var(--text-base, 1.05rem); }
+            .daily-banner-copy b { font-size: var(--text-3xl, 1.7rem); }
+            .digest-day { padding: 4px 20px 8px; }
         }
 
         .timeline-wrap {
@@ -7364,7 +7449,7 @@ def _render_news_pager(
         # number_input 的值要先于回调写入完成；用 key 直接读，避免闭包拿到旧值。
         st.session_state[state_key] = min(max(1, int(st.session_state.get(jump_key, 1) or 1)), total_pages)
 
-    # #216: 全部控件压到一行（参考经典分页：共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定）。
+    # #290: 全部控件压到一行（参考经典分页：共N条 ‹ 1 2 3 … 末 › 跳至 [X] 页 确定）。
     # 跳页输入框用很窄的列宽 + CSS 去掉步进/内边距，避免它独占半行。
     cols = st.columns(
         [1.05, 0.34]
