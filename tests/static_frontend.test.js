@@ -798,8 +798,8 @@ test('#140: hero 的资源总数等于真实条数（#177 起 promo 横幅已并
   dom.window.close();
 });
 
-test('#160: 剩下的次级栏目统一 L2 聚焦头，方案中心不重复、关于我们保持文章头', () => {
-  const l2 = ['技术资源库', '方案中心'];
+test('#160/#211: 次级栏目统一 L2 聚焦头，方案中心不重复、关于我们也有头', () => {
+  const l2 = ['技术资源库', '方案中心', '关于我们'];
   for (const tab of l2) {
     const dom = boot();
     const { document } = dom.window;
@@ -808,13 +808,33 @@ test('#160: 剩下的次级栏目统一 L2 聚焦头，方案中心不重复、�
     assert.strictEqual(document.querySelectorAll('.spotlight').length, 1, `${tab} 只有一个 L2 聚焦头`);
     assert.strictEqual(document.querySelectorAll('.page-cover, .page-head').length, 0, `${tab} 不再用旧页头`);
     assert.ok(document.querySelector('.spotlight .spotlight-title').textContent.length > 0, `${tab} 有标题`);
+    assert.strictEqual(document.querySelector('.spotlight').getAttribute('data-spotlight'), tab, `${tab} 头带正确标识`);
     dom.window.close();
   }
-  const about = boot();
-  const aboutBtn = [...about.window.document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '关于我们');
-  aboutBtn.click();
-  assert.strictEqual(about.window.document.querySelectorAll('.spotlight').length, 0, '关于我们保持 L3 文章头');
-  about.window.close();
+});
+
+test('#211: 方案中心聚焦头随视图切换，平替雷达/每日发现/学习路径各有专属标题', () => {
+  const views = {
+    平替雷达: /平替雷达/,
+    每日发现: /每日发现/,
+    学习路径: /学习路径/,
+  };
+  for (const [view, re] of Object.entries(views)) {
+    const dom = boot();
+    const { document } = dom.window;
+    [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '方案中心').click();
+    const btn = [...document.querySelectorAll('[data-workbench-view]')].find((b) => b.getAttribute('data-workbench-view') === view);
+    btn.click();
+    const head = document.querySelector('.spotlight');
+    assert.match(head.querySelector('.spotlight-title').textContent, re, `${view} 头标题匹配`);
+    assert.strictEqual(head.getAttribute('data-view'), view, `${view} 头带 data-view`);
+    // 视图胶囊是展示态 span（非 button），避免与侧栏同名按钮造成角色歧义
+    const chips = head.querySelectorAll('[data-spotlight-view]');
+    assert.strictEqual(chips.length, 6, '方案视图胶囊 6 个');
+    assert.strictEqual([...chips].filter((c) => c.classList.contains('active')).length, 1, '恰好一个视图高亮');
+    assert.ok([...chips].every((c) => c.tagName === 'SPAN'), '胶囊不是 button，不与侧栏按钮争 role');
+    dom.window.close();
+  }
 });
 
 test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {

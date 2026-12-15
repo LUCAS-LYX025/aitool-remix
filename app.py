@@ -5237,6 +5237,48 @@ _UI_BRIDGE_JS = """
   var STATIC_FALLBACK_KEY = 'aitool-static-fallback';
   // #157: data.json 的 categorySubs 在 render_ui_bridge 里注入，双端同源。
   var SUBS = __CATEGORY_SUBS__;
+  // #211: 「视图」(方案中心) /「内容导航」(关于我们) 两组 radio 的图标，由 Python 端注入。
+  var NAV_ICONS = __NAV_ICONS__;
+
+  // #211: 给方案中心视图 / 关于我们内容导航两组侧栏 radio 注入线性图标，
+  // 与静态端 workbenchButtons / 内容导航的 side-icon 视觉语言一致。
+  function ensureNavIcons() {
+    // #211: 样式随桥接脚本注入，避免改动 _HEADER_CSS 触发 CDN tag 发版顺序约束。
+    if (!doc.getElementById('nav-radio-icon-style')) {
+      var st = doc.createElement('style');
+      st.id = 'nav-radio-icon-style';
+      st.textContent =
+        '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"],' +
+        '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]' +
+        '{display:flex!important;align-items:center!important;gap:10px!important;}' +
+        '.nav-radio-icon{width:17px!important;height:17px!important;flex:0 0 17px!important;' +
+        'display:inline-block!important;background:currentColor!important;' +
+        '-webkit-mask:var(--side-icon,none) center/contain no-repeat!important;' +
+        'mask:var(--side-icon,none) center/contain no-repeat!important;opacity:.75;}' +
+        '[data-testid="stRadioOption"][data-selected="true"] .nav-radio-icon{opacity:1!important;}';
+      doc.head.appendChild(st);
+    }
+    var groups = doc.querySelectorAll('[data-testid="stSidebar"] [data-testid="stRadioGroup"]');
+    for (var g = 0; g < groups.length; g++) {
+      var grp = groups[g];
+      var label = grp.getAttribute('aria-label') || '';
+      if (label !== '视图' && label !== '内容导航') continue;
+      var opts = grp.querySelectorAll('[data-testid=stRadioOption]');
+      for (var i = 0; i < opts.length; i++) {
+        var opt = opts[i];
+        if (opt.querySelector('.nav-radio-icon')) continue;
+        var p = opt.querySelector('p');
+        var text = ((p ? p.textContent : opt.textContent) || '').trim();
+        var slug = NAV_ICONS[text];
+        if (!slug) continue;
+        var ico = doc.createElement('span');
+        ico.className = 'side-icon nav-radio-icon';
+        ico.setAttribute('data-icon', slug);
+        ico.setAttribute('aria-hidden', 'true');
+        opt.insertBefore(ico, opt.firstChild);
+      }
+    }
+  }
 
   function loadSubtree() {
     try { return JSON.parse(win.localStorage.getItem(SUBTREE_KEY) || '{}') || {}; } catch (e) { return {}; }
@@ -5985,6 +6027,7 @@ _UI_BRIDGE_JS = """
     ensureToggle();
     ensureSearchSubmit();
     ensureSidebarTrees();
+    ensureNavIcons();
     applySearchState();
     syncNativeSidebar();
     ensureStaticFallback();
@@ -6027,9 +6070,17 @@ def render_ui_bridge() -> None:
     """
     subs = (load_data().get("categorySubs") or {})
     payload = json.dumps(subs, ensure_ascii=False).replace("</", "<\\/")
+    # #211: 侧栏视图 / 内容导航 radio 的图标映射，与静态端同源。
+    nav_icons = {}
+    for _meta in WORKBENCH_META.values():
+        nav_icons[_meta[1]] = _meta[0]
+    nav_icons.update(ANN_ICONS)
+    nav_payload = json.dumps(nav_icons, ensure_ascii=False).replace("</", "<\\/")
     # #207: 注入固定版本 CDN 前缀（与 to_cdn_url 共用 CDN_BASE 单一真相源）。
-    bridge = _UI_BRIDGE_JS.replace("__CATEGORY_SUBS__", payload).replace(
-        "__CDN_PREFIX__", CDN_BASE
+    bridge = (
+        _UI_BRIDGE_JS.replace("__CATEGORY_SUBS__", payload)
+        .replace("__NAV_ICONS__", nav_payload)
+        .replace("__CDN_PREFIX__", CDN_BASE)
     )
     st_component_html(bridge, height=0, scrolling=False)
 
@@ -6045,6 +6096,18 @@ TAB_INTRO = {
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
 }
 
+# #211 UI 统一：方案中心六个视图各有图标/标题/描述，与静态端 WORKBENCH_META 同源。
+WORKBENCH_META = {
+    "场景配方": ("pen", "场景配方", "按角色挑一套可照做的工具组合，逐条勾选验收清单，进度自动保存。"),
+    "平替雷达": ("network", "平替雷达", "给商业工具找开源 / 免费替代，仅陈述可核对的授权与自部署差异。"),
+    "选型决策器": ("bolt", "选型决策器", "按硬约束与权重给候选工具打分排序，可命名方案并回放对比。"),
+    "每日发现": ("sparkle", "每日发现", "按日期从全站条目里稳定挑选，刷新不变，可分享给同事。"),
+    "学习路径": ("book", "学习路径", "把学习网站、工具与场景配方串成可跟做的路线，照着走就能从入门到落地。"),
+    "我的工作台": ("folder", "我的工作台", "汇总你的收藏与标签，把常用的工具、配方与决策集中在一处。"),
+}
+# #211: 关于我们内容导航图标，与静态端 ANN_ICONS 同源。
+ANN_ICONS = {"关于本站": "sparkle", "探索本站": "globe", "收录与反馈": "pen", "联系我们": "phone"}
+
 
 def render_spotlight(
     tab: str,
@@ -6052,12 +6115,16 @@ def render_spotlight(
     cats: int | None = None,
     category_list: list[str] | None = None,
     selected: str = "全部",
+    view: str | None = None,
 ) -> None:
     """#160 L2 聚焦头：与静态版同源。复用首页 hero 的光斑/图标/徽章/胶囊，
     六个次级栏目统一走这一层；搜索组与 promo 仍是 AI资源库 首页专属。
-    快捷分类沿用 ?tab=&category= 深链，点击后由 _apply_deep_link 落到 session_state。"""
+    快捷分类沿用 ?tab=&category= 深链，点击后由 _apply_deep_link 落到 session_state。
+    #211: view 传入方案中心当前视图时，头随视图切换（图标/标题/描述），与静态端一致。"""
     title, desc = TAB_INTRO.get(tab, (tab, ""))
     icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
+    if view and view in WORKBENCH_META:
+        icon, title, desc = WORKBENCH_META[view]
     badges = []
     if items:
         badges.append(f"{items} 个资源")
@@ -6076,7 +6143,7 @@ def render_spotlight(
             )
         quick = f"<div class='spotlight-chips' role='group' aria-label='快捷分类'>{''.join(chips)}</div>"
     st.markdown(
-        f"<header class='spotlight' data-spotlight='{escape(tab)}'>"
+        f"<header class='spotlight' data-spotlight='{escape(tab)}' data-view='{escape(view or '')}'>"
         f"<div class='spotlight-row'>"
         f"<span class='side-icon spotlight-icon' data-icon='{escape(icon)}' aria-hidden='true'></span>"
         f"<div class='spotlight-copy'>"
@@ -6094,9 +6161,9 @@ def render_page_head(tab: str, count: int | None = None) -> None:
 COVER_TABS = {"技术资源库", "方案中心"}
 
 
-def render_page_cover(tab: str, count: int | None = None, cats: int | None = None) -> None:
-    """兼容旧签名；#160 起封面卡并入统一 L2 聚焦头。"""
-    render_spotlight(tab, items=count, cats=cats)
+def render_page_cover(tab: str, count: int | None = None, cats: int | None = None, view: str | None = None) -> None:
+    """兼容旧签名；#160 起封面卡并入统一 L2 聚焦头。#211 起支持方案中心视图。"""
+    render_spotlight(tab, items=count, cats=cats, view=view)
 
 
 def render_header(meta: dict, data: dict) -> None:
@@ -8591,6 +8658,8 @@ def main() -> None:
     # JS timer scope sync / full-page reload is needed anymore.
 
     if active_tab == "关于我们":
+        # #211: 与静态端一致，关于我们也走统一的 L2 聚焦头。
+        render_spotlight("关于我们")
         render_announcement(data)
     elif active_tab == AI_NEWS_TAB:
         render_ai_news_tab(data)
@@ -8606,7 +8675,7 @@ def main() -> None:
     elif active_tab == WORKBENCH_TAB:
         # #149: 三个视图放在侧栏切换，主区一次只渲染一个，页面不再拉得很长
         view = st.sidebar.radio("视图", WORKBENCH_VIEWS, key="workbench_view", horizontal=False)
-        render_page_cover(WORKBENCH_TAB)
+        render_page_cover(WORKBENCH_TAB, view=view)
         if view == RECIPE_TAB:
             render_recipe_tab(data)
         elif view == ALTERNATIVES_TAB:

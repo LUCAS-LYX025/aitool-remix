@@ -2623,7 +2623,26 @@ html[data-theme="dark"] .skillhot-card { background: #1f2833; border-color: #334
   border-radius: 14px;
   background: linear-gradient(100deg, var(--color-primary-soft) 0%, var(--color-surface) 46%, var(--color-accent-soft) 100%);
   border: 1px solid var(--color-border);
+  overflow: hidden;
 }
+/* #211: 与首页 hero::after 同源的柔光光斑，让次级栏目聚焦头与首屏共享视觉语言。 */
+.spotlight::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: -60px;
+  width: min(520px, 90%);
+  height: 180px;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 42%, rgba(124, 131, 255, 0.13), rgba(124, 131, 255, 0) 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+html[data-theme="dark"] .spotlight::after {
+  background: radial-gradient(50% 50% at 50% 42%, rgba(124, 131, 255, 0.2), rgba(124, 131, 255, 0) 72%);
+}
+.spotlight-row,
+.spotlight-chips { position: relative; z-index: 1; }
 .spotlight-row { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .spotlight-copy { min-width: 0; }
 .spotlight-icon {

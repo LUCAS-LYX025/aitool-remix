@@ -508,11 +508,15 @@
   ];
 
   function workbenchButtons() {
-    return WORKBENCH_VIEWS.map((v) => `
-      <button class="side-item ${state.workbenchView === v.key ? 'active' : ''}" data-workbench-view="${escapeHtml(v.key)}">
-        <span class="side-icon" data-icon="${escapeHtml(v.icon)}" aria-hidden="true"></span>
+    return WORKBENCH_VIEWS.map((v) => {
+      const on = state.workbenchView === v.key;
+      const meta = WORKBENCH_META[v.key] || {};
+      return `
+      <button class="side-item ${on ? 'active' : ''}" data-workbench-view="${escapeHtml(v.key)}" aria-pressed="${on}">
+        <span class="side-icon" data-icon="${escapeHtml(meta[0] || v.icon)}" aria-hidden="true"></span>
         <span class="side-label">${escapeHtml(v.key)}</span>
-      </button>`).join('');
+      </button>`;
+    }).join('');
   }
 
   // #157: 侧栏分类树。参考 ai-bot.cn——每个分类项左边是图标，右边一个可点的
@@ -618,6 +622,8 @@
   }
 
   // 栏目已改名「关于我们」，内部键 announcement / data-ann 沿用不改。
+  // #211: 内容导航与方案中心视图侧栏对齐——线性图标 + aria-pressed 激活态。
+  const ANN_ICONS = { aboutSite: 'sparkle', explore: 'globe', submit: 'pen', contact: 'phone' };
   function renderAnnouncementSidebar() {
     const sections = (data.announcement && data.announcement.sections) || [];
     return `
@@ -626,11 +632,14 @@
         <div class="side-list">
           ${sections
             .map(
-              (section) => `
-              <button class="side-item ${state.activeAnnouncement === section.id ? 'active' : ''}" data-ann="${escapeHtml(section.id)}">
-                ${escapeHtml(section.label)}
-              </button>
-            `
+              (section) => {
+                const on = state.activeAnnouncement === section.id;
+                return `
+              <button class="side-item ${on ? 'active' : ''}" data-ann="${escapeHtml(section.id)}" aria-pressed="${on}">
+                <span class="side-icon" data-icon="${escapeHtml(ANN_ICONS[section.id] || 'sparkle')}" aria-hidden="true"></span>
+                <span class="side-label">${escapeHtml(section.label)}</span>
+              </button>`;
+              }
             )
             .join('')}
         </div>
@@ -1108,6 +1117,18 @@
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
 
+  // #211 UI 统一：方案中心六个视图各有自己的图标/标题/描述，focus 头随当前
+  // 视图切换，避免点进「平替雷达 / 每日发现 / 学习路径」后顶部仍写着笼统的
+  // 「方案中心」。图标 slug 与 SIDE_ICONS / WORKBENCH_VIEWS 同源。
+  const WORKBENCH_META = {
+    场景配方: ['pen', '场景配方', '按角色挑一套可照做的工具组合，逐条勾选验收清单，进度自动保存。'],
+    平替雷达: ['network', '平替雷达', '给商业工具找开源 / 免费替代，仅陈述可核对的授权与自部署差异。'],
+    选型决策器: ['bolt', '选型决策器', '按硬约束与权重给候选工具打分排序，可命名方案并回放对比。'],
+    每日发现: ['sparkle', '每日发现', '按日期从全站条目里稳定挑选，刷新不变，可分享给同事。'],
+    学习路径: ['book', '学习路径', '把学习网站、工具与场景配方串成可跟做的路线，照着走就能从入门到落地。'],
+    我的工作台: ['folder', '我的工作台', '汇总你的收藏与标签，把常用的工具、配方与决策集中在一处。']
+  };
+
   // #160 L2 聚焦头：以 AI资源库 hero 为唯一基准，抽出一个「轻量版」——
   // 复用光斑渐变、品牌图标、标题、描述、统计徽章与分类胶囊，但不放搜索组 /
   // 四色入口 / promo（那是首页专属）。六个次级栏目统一走这一层，消除
@@ -1118,19 +1139,38 @@
     const categories = payload.categories || [];
     const count = items.length;
     const cats = categories.length;
+    let icon = SIDE_ICONS[tab] || 'sparkle';
+    let title = info[0];
+    let desc = info[1];
     const badges = [];
     if (count) badges.push(`${count} 个资源`);
     if (cats) badges.push(`${cats} 个分类`);
     // 高频分类做快捷 chips，点击复用 data-category 的事件路径切换分类。
-    const quick = categories.slice(0, 6)
+    let quick = categories.slice(0, 6)
       .map((c) => `<button class="spot-chip${selectedCategory(tab) === c ? ' active' : ''}" type="button" data-category="${escapeHtml(c)}" aria-pressed="${selectedCategory(tab) === c}">${escapeHtml(c)}</button>`)
       .join('');
-    return `<header class="spotlight" data-spotlight="${escapeHtml(tab)}">
+    // #211: 方案中心随当前视图换头；六个视图的快捷入口改为可点的「视图胶囊」，
+    // 用 data-spotlight-view 走同一条切换路径，和侧栏视图按钮选中态联动。
+    if (tab === '方案中心') {
+      const meta = WORKBENCH_META[state.workbenchView] || WORKBENCH_META['场景配方'];
+      icon = meta[0];
+      title = meta[1];
+      desc = meta[2];
+      badges.length = 0;
+      // #211: 胶囊只做视觉状态展示（当前视图高亮），不可点——点击切换仍由侧栏
+      // 视图按钮承担，避免与侧栏同名 button 造成 E2E getByRole 歧义。
+      const views = WORKBENCH_VIEWS.map((v) => {
+        const on = state.workbenchView === v.key;
+        return `<span class="spot-chip${on ? ' active' : ''}" data-spotlight-view="${escapeHtml(v.key)}" aria-hidden="true">${escapeHtml(v.key)}</span>`;
+      }).join('');
+      quick = `<div class="spotlight-chips" role="group" aria-label="方案视图">${views}</div>`;
+    }
+    return `<header class="spotlight" data-spotlight="${escapeHtml(tab)}" data-view="${escapeHtml(tab === '方案中心' ? state.workbenchView : '')}">
       <div class="spotlight-row">
-        <span class="side-icon spotlight-icon" data-icon="${escapeHtml(SIDE_ICONS[tab] || 'sparkle')}" aria-hidden="true"></span>
+        <span class="side-icon spotlight-icon" data-icon="${escapeHtml(icon)}" aria-hidden="true"></span>
         <div class="spotlight-copy">
-          <div class="spotlight-title">${escapeHtml(info[0])}</div>
-          <p class="spotlight-desc">${escapeHtml(info[1])}</p>
+          <div class="spotlight-title">${escapeHtml(title)}</div>
+          <p class="spotlight-desc">${escapeHtml(desc)}</p>
         </div>
         ${badges.length ? `<span class="cover-badge">${escapeHtml(badges.join(' · '))}</span>` : ''}
       </div>
@@ -2191,7 +2231,7 @@
         ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
         <p class="hero-total">共收录 ${siteTotal()} 个资源 · ${(() => { const d = snapshotDateText(linkStatus.checkedAt); return d ? '每周自动巡检链接 · 最近核验 ' + d : '每周自动巡检链接'; })()}</p>
       </header>`
-          : isAnnouncement ? '' : renderPageHead(state.activeTab, payload)
+          : renderPageHead(state.activeTab, payload)
       }
       <section class="${shellClass}" id="main-panel" role="tabpanel" aria-label="${escapeHtml(state.activeTab)}">
         ${
