@@ -1012,7 +1012,7 @@ test('#181: MCP 收在 AI资源库，点分类就地筛选', () => {
     (b) => b.getAttribute('data-category') === 'MCP'
   );
   assert.ok(btn, 'AI资源库 侧栏要有 MCP 分类');
-  assert.ok(btn.textContent.includes('(24)'), 'MCP 计数等于 24 条');
+  assert.ok(btn.textContent.includes('(25)'), 'MCP 计数等于 25 条');
 
   btn.click();
   const active = document.querySelector('[data-side-list] [data-category="MCP"]').closest('.side-item');
