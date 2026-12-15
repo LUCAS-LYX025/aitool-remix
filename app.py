@@ -5418,6 +5418,97 @@ _UI_BRIDGE_JS = """
     }
   }
 
+  // #216 UI 精修：把 Streamlit 部署版的侧栏导航 / 分页 / 发现·路径卡片
+  // 对齐静态站视觉。样式随桥接脚本注入（与 #211 同理），不改 _HEADER_CSS，
+  // 避免触发外置 header CSS 的内容指纹变化与 CDN tag 发版顺序约束。
+  function ensureUIRefine() {
+    if (doc.getElementById('aitool-ui-refine-style')) return;
+    var st = doc.createElement('style');
+    st.id = 'aitool-ui-refine-style';
+    st.textContent =
+      /* A. 侧栏「视图」/「内容导航」radio → 无圈导航项（对齐静态站 .side-item） */
+      '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"],' +
+      '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]' +
+      '{position:relative!important;display:flex!important;align-items:center!important;' +
+      'gap:10px!important;padding:10px 12px!important;min-height:44px!important;' +
+      'border-radius:10px!important;border:1px solid transparent!important;' +
+      'box-sizing:border-box!important;background:transparent!important;}' +
+      /* 隐藏 radio 原生圆圈：label > div > div:first-child 即 ex50key4 圆点壳 */
+      '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"] > div > div:first-child,' +
+      '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"] > div > div:first-child' +
+      '{display:none!important;}' +
+      '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"]:hover,' +
+      '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]:hover' +
+      '{background:var(--color-surface-raised,#f6f7f9)!important;}' +
+      '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"][data-selected="true"],' +
+      '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"][data-selected="true"]' +
+      '{background:var(--color-accent-soft,#fdf0fb)!important;' +
+      'border-color:var(--color-accent,#ee9ae5)!important;}' +
+      '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"][data-selected="true"]::after,' +
+      '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"][data-selected="true"]::after' +
+      '{content:"\\203A";position:absolute;right:12px;top:50%;transform:translateY(-50%);' +
+      'font-size:1.15rem;line-height:1;color:var(--color-accent-soft-text,#4b52e0);}' +
+      /* B. 暗黑模式分页：页码/输入框改深色底浅字，与深色背景协调 */
+      'html[data-theme="dark"] .stHorizontalBlock:has(.pager-total) button[kind]' +
+      '{background:#2b3038!important;border-color:#3a4048!important;color:#c3ccd4!important;}' +
+      'html[data-theme="dark"] .stHorizontalBlock:has(.pager-total) button[kind="primary"]' +
+      '{background:#5961f9!important;border-color:#5961f9!important;color:#fff!important;}' +
+      'html[data-theme="dark"] .stHorizontalBlock:has(.pager-total) button[kind]:disabled' +
+      '{background:#23262a!important;color:#5c636b!important;border-color:#2e333a!important;}' +
+      'html[data-theme="dark"] .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] input' +
+      '{background:#2b3038!important;color:#e6e8ea!important;border-color:#3a4048!important;}' +
+      'html[data-theme="dark"] .pager-total,' +
+      'html[data-theme="dark"] .pager-total b,' +
+      'html[data-theme="dark"] .pager-jump-label{color:#aeb4ba!important;}' +
+      'html[data-theme="dark"] .pager-gap{color:#7b838c!important;}' +
+      /* C. 每日发现 / 学习路径卡片（对齐静态站 panel-card）。
+         Streamlit 1.67 的 st.container(border=True) 边框壳是紧包 markdown 的
+         那个 stVerticalBlock（class e399r293 / padding 15px / 1px 边框）。 */
+      '[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .rc-head),' +
+      '[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .rc-steps)' +
+      '{padding:18px!important;border-radius:14px!important;' +
+      'background:var(--color-surface-raised,#fff)!important;' +
+      'border:1px solid var(--color-border,#d8e4ef)!important;' +
+      'box-shadow:0 0 20px -5px rgba(21,48,79,.18)!important;}' +
+      '[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .rc-discover)' +
+      '{border-left:3px solid #f0a202!important;}' +
+      '[data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .rc-steps)' +
+      '{border-left:3px solid #4caf50!important;}' +
+      '.rc-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;}' +
+      '.rc-title{font-size:1.1rem;font-weight:700;line-height:1.35;}' +
+      '.rc-badges{display:flex;gap:5px;flex-wrap:wrap;}' +
+      '.rc-badge{padding:2px 8px;border-radius:999px;font-size:.72rem;line-height:1.5;' +
+      'background:var(--color-accent-soft,#fdf0fb);color:var(--color-accent-soft-text,#4b52e0);white-space:nowrap;}' +
+      '.rc-desc{color:var(--color-text-muted,#646c75);line-height:1.6;margin:8px 0 12px;font-size:.9rem;}' +
+      '.rc-steps{list-style:none; padding:0; margin:4px 0 12px; counter-reset:rc;}' +
+      '.rc-steps li{position:relative;padding:8px 0 8px 30px;border-bottom:1px dashed var(--color-border,#d8e4ef);}' +
+      '.rc-steps li:last-child{border-bottom:none;}' +
+      '.rc-steps li::before{counter-increment:rc;content:counter(rc);position:absolute;left:0;top:8px;' +
+      'width:22px;height:22px;border-radius:50%;background:rgba(76,175,80,.18);' +
+      'color:var(--color-text,#282a2d);font-size:.8rem;font-weight:700;' +
+      'display:flex;align-items:center;justify-content:center;}' +
+      '.rc-step-kind{display:inline-block;padding:1px 7px;border-radius:6px;font-size:.74rem;' +
+      'background:rgba(76,175,80,.14);opacity:.85;margin-right:4px;}' +
+      '.rc-step-label{font-size:.82rem;opacity:.78;margin-top:2px;line-height:1.5;}' +
+      '.mini-warn{font-size:.78rem;color:#e0673b;}' +
+      /* 深色下导航项与卡片的边框/底色再校准 */
+      'html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"],' +
+      'html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]' +
+      '{background:transparent!important;}' +
+      'html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"][data-selected="true"],' +
+      'html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"][data-selected="true"]' +
+      '{background:rgba(154,162,255,.16)!important;border-color:#5961f9!important;}' +
+      'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .rc-head),' +
+      'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(> [data-testid="stElementContainer"] .rc-steps)' +
+      '{background:#22262b!important;border-color:#343a41!important;box-shadow:none!important;}' +
+      'html[data-theme="dark"] .rc-title,' +
+      'html[data-theme="dark"] .rc-steps li{color:#e6e8ea!important;}' +
+      'html[data-theme="dark"] .rc-steps li{border-bottom-color:#343a41!important;}' +
+      'html[data-theme="dark"] .rc-desc,' +
+      'html[data-theme="dark"] .rc-step-label{color:#aeb4ba!important;}';
+    doc.head.appendChild(st);
+  }
+
   function loadSubtree() {
     try { return JSON.parse(win.localStorage.getItem(SUBTREE_KEY) || '{}') || {}; } catch (e) { return {}; }
   }
@@ -6166,6 +6257,7 @@ _UI_BRIDGE_JS = """
     ensureSearchSubmit();
     ensureSidebarTrees();
     ensureNavIcons();
+    ensureUIRefine();
     applySearchState();
     syncNativeSidebar();
     ensureStaticFallback();
@@ -8238,22 +8330,30 @@ def render_discover_tab(data: dict) -> None:
     if not picks:
         st.info("暂无可发现的条目。")
         return
-    for item in picks:
+    # #216: 对齐静态站 discover-card——三列网格 + 黄左边框 + 标题/标签徽章/描述。
+    cols = st.columns(3)
+    for idx, item in enumerate(picks):
         name = str(item.get("name", ""))
         url = _safe_href(str(item.get("url", "")))
         desc = str(item.get("description", "") or "")
-        with st.container(border=True):
-            st.markdown(f"### [{escape(name)}]({url})")
-            if desc:
-                st.caption(escape(_truncate(desc, 120)))
-            tags = item.get("tags", []) or []
-            if tags:
-                st.caption("标签：" + " / ".join(escape(str(t)) for t in tags[:6]))
-            if st.button(f"收藏 {name}", key=f"discover_fav_{item.get('id', name)}"):
-                added = _workspace_add(
-                    _workspace_ref("每日发现", "每日发现", name, url, tags=[str(t) for t in tags[:6]])
+        tags = [str(t) for t in (item.get("tags", []) or [])[:6]]
+        badge_html = "".join(f"<span class='rc-badge'>{escape(t)}</span>" for t in tags)
+        with cols[idx % 3]:
+            with st.container(border=True):
+                st.markdown(
+                    f"<div class='rc-discover'><div class='rc-head'>"
+                    f"<div class='rc-title'>{escape(name)}</div>"
+                    f"<div class='rc-badges'>{badge_html}</div></div>"
+                    f"<div class='rc-desc'>{escape(_truncate(desc, 120))}</div></div>",
+                    unsafe_allow_html=True,
                 )
-                st.success("已加入「我的工作台」。" if added else "已在工作台中。")
+                if url:
+                    st.link_button("打开工具 ↗", url)
+                if st.button("收藏", key=f"discover_fav_{item.get('id', name)}"):
+                    added = _workspace_add(
+                        _workspace_ref("每日发现", "每日发现", name, url, tags=tags)
+                    )
+                    st.success("已加入「我的工作台」。" if added else "已在工作台中。")
 
     # 换一批：换日期种子，仍确定性。
     if st.button("看看昨天的发现", key="discover_prev_day"):
@@ -8272,24 +8372,41 @@ def render_paths_tab(data: dict) -> None:
         st.info("暂无学习路径。")
         return
     failed = load_link_status().get("failed", {})
-    for path in paths:
-        with st.expander(f"{escape(path['title'])} · {' / '.join(path['roles'])}", expanded=False):
-            if path["summary"]:
-                st.caption(escape(path["summary"]))
-            for i, step in enumerate(path["steps"], 1):
-                name = step["name"] or step["label"]
-                if step["url"]:
-                    url = _safe_href(step["url"])
-                    badge = " ⚠️ 链接异常" if _link_is_bad(step["url"], failed) else ""
-                    line = f"{i}. **{step['kind']}** [{escape(name)}]({url}){badge} — {escape(step['label'])}"
-                else:
-                    line = f"{i}. **{step['kind']}** {escape(name)} — {escape(step['label'])}"
-                st.markdown(line)
-            if st.button(f"收藏此路径：{path['title']}", key=f"path_fav_{path['id']}"):
-                added = _workspace_add(
-                    _workspace_ref("学习路径", "学习路径", path["title"], tags=path["roles"])
+    # #216: 对齐静态站 path-card——卡片网格 + 绿左边框 + 编号步骤列表。
+    cols = st.columns(2)
+    for idx, path in enumerate(paths):
+        roles = " / ".join(escape(str(r)) for r in path["roles"])
+        step_rows = []
+        for step in path["steps"]:
+            name = step["name"] or step["label"]
+            if step["url"]:
+                url = _safe_href(step["url"])
+                bad = _link_is_bad(step["url"], failed)
+                node = f"<a href='{url}' target='_blank' rel='noopener noreferrer'>{escape(name)}</a>"
+                if bad:
+                    node += " <span class='mini-warn'>⚠️ 链接异常</span>"
+            else:
+                node = escape(name)
+            step_rows.append(
+                f"<li><span class='rc-step-kind'>{escape(str(step['kind']))}</span> {node}"
+                f"<div class='rc-step-label'>{escape(step['label'])}</div></li>"
+            )
+        steps_html = "".join(step_rows)
+        summary = escape(path["summary"]) if path["summary"] else ""
+        with cols[idx % 2]:
+            with st.container(border=True):
+                st.markdown(
+                    f"<div class='rc-head'><div class='rc-title'>{escape(path['title'])}</div>"
+                    f"<div class='rc-badges'><span class='rc-badge'>{roles}</span></div></div>"
+                    f"<div class='rc-desc'>{summary}</div>"
+                    f"<ol class='rc-steps'>{steps_html}</ol>",
+                    unsafe_allow_html=True,
                 )
-                st.success("已加入「我的工作台」。" if added else "已在工作台中。")
+                if st.button("收藏此路径", key=f"path_fav_{path['id']}"):
+                    added = _workspace_add(
+                        _workspace_ref("学习路径", "学习路径", path["title"], tags=path["roles"])
+                    )
+                    st.success("已加入「我的工作台」。" if added else "已在工作台中。")
 
 
 def render_recipe_tab(data: dict) -> None:
