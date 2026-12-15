@@ -175,7 +175,7 @@ python3 scripts/build_static_data.py --check  # 只检查是否已同步（CI �
 <details>
 <summary><b>Streamlit 版的首屏样式为什么要生成一次？</b></summary>
 
-`app.py` 的 ~123KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。外置文件是**自包含**的——侧栏图标 CSS 也已内联进去，不依赖二级 `@import`（Cloud 代理下二级 @import 不生效会让图标变灰块）。改完 `app.py` 里的 `_HEADER_CSS` 或侧栏图标后要重新生成一次：
+`app.py` 的 ~163KB 内联 CSS 没有每次 rerun 都整块重发，而是外置成带内容指纹的 `static/header.<hash>.css`，页面只注入一行 `@import`，浏览器缓存后跨 rerun 零重传。外置文件是**自包含**的——侧栏图标 CSS 也已内联进去，不依赖二级 `@import`（Cloud 代理下二级 @import 不生效会让图标变灰块）。改完 `app.py` 里的 `_HEADER_CSS` 或侧栏图标后要重新生成一次：
 
 ```bash
 python3 scripts/build_header_css.py          # 重新生成 static/header.<hash>.css
@@ -628,7 +628,8 @@ flowchart TB
 | 数据契约校验 | `python3 scripts/validate_data.py` |
 | 外链巡检 | `python3 scripts/check_links.py` |
 | 抓本地图标 | `python3 scripts/fetch_icons.py` |
-| 跑测试 | `pytest tests/ -q` 与 `cd tests && npm test` |
+| 跑构建门禁 | 6 项 `scripts/*.py --check`（validate / build_static_data / build_header_css / build_static_icons / check_cdn_version / build_font_subset，详见 [CONTRIBUTING.md](CONTRIBUTING.md)） |
+| 跑测试 | `pytest tests/ -q`、`cd tests && npm test`、`cd e2e && npx e2e run` |
 
 </details>
 
@@ -736,18 +737,25 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 1374 个本地图标
-│   ├── name_overrides.json     # 名称 → 图标文件名映射（175 条）
+├── icons/                      # 1374 个本地图标（png/svg/ico），另有 webp 品牌徽标
+│   ├── name_overrides.json     # 名称 → 图标文件名映射（207 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
-│   └── pure.py                 # 从 app.py 抽出的 26 个零副作用函数（文本/时间/评分）
+│   └── pure.py                 # 从 app.py 抽出的 47 个零副作用函数（文本/时间/评分等）
 ├── scripts/
 │   ├── build_static_data.py    # data.json → data.js（含图标映射）
 │   ├── build_font_subset.py    # 从 data.json 文本子集化 woff2 字体（--check 校验）
+│   ├── build_header_css.py     # 外置 Streamlit 首屏 CSS 为 static/header.<hash>.css
+│   ├── build_static_icons.py   # 同步图标到 static/ + 品牌 SVG 指纹校验
+│   ├── check_cdn_version.py    # CDN tag 与 static/ 树一致性门禁
+│   ├── validate_data.py        # 数据契约 + 倒计时时效校验
 │   ├── fetch_icons.py          # 为缺图标的条目抓取本地图标（icon.horse）
 │   ├── check_links.py          # 外链存活并发巡检（--snapshot 写前端快照）
-│   ├── record_screenshots.py   # Playwright 重录演示截图/动图（--check 校验时效）
-│   └── validate_data.py        # 数据契约 + 倒计时时效校验
+│   ├── discover_tools.py       # 从多源拉取新工具候选（--dry-run 不写 data.json）
+│   ├── fetch_news.py           # 合并订阅源 + RSS 生成快报种子 news_seed.json
+│   ├── fetch_qa_news_hub.py    # 从 qa-news-hub 同步订阅源文章种子
+│   ├── generate_sidebar_icons.py # 侧栏线性图标 CSS 生成
+│   └── record_screenshots.py   # Playwright 重录演示截图/动图（--check 校验时效）
 ├── tests/
 │   ├── test_data.py            # 数据契约 / 同步性（无需 Streamlit）
 │   ├── test_app.py             # 纯函数 + AppTest 深链接 / 各栏目冒烟
@@ -755,8 +763,12 @@ aitool-remix/
 │   ├── static_frontend.test.js # 静态版 DOM 行为（jsdom）
 ├── .github/
 │   ├── workflows/
+│   │   ├── ci.yml              # PR/push 门禁：数据契约 + 6 项构建校验 + pytest + jsdom + E2E
+│   │   ├── deploy-pages.yml    # main 更新后把静态门面发布到 GitHub Pages（方案 B）
 │   │   ├── keep-awake.yml      # 每 4 小时唤醒 Streamlit 应用，health 判活+失败告警
 │   │   ├── codeql.yml          # Python + JS/TS 代码扫描
+│   │   ├── content-discovery.yml # 定时拉取新工具候选
+│   │   ├── news-refresh.yml    # 定时刷新前线快报种子
 │   │   ├── docker-publish.yml  # Release 触发构建并推送 GHCR 镜像
 │   │   ├── link-check.yml      # 每周外链巡检并更新 link-status.json
 │   └── scripts/
@@ -778,24 +790,37 @@ aitool-remix/
 
 ## 部署
 
-**Streamlit Community Cloud**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建。
+线上采用**方案 B（静态优先）双入口**，两个地址写在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），前端与 Streamlit 都从这里读，换域名只改这一处。
 
-**纯静态版**：把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 一起上传到 GitHub Pages / Vercel / 对象存储即可，不需要任何服务端。缓存头、文本压缩与离线缓存的部署约定见 [docs/DEPLOY.md](docs/DEPLOY.md)（仓库已内置 `_headers` / `vercel.json` / `nginx.conf.example` / `sw.js`）。`data.js.gz`（gzip 163KB）与 `data.js.br`（brotli 124KB）由构建脚本自动生成，供托管直接服务。
+**静态门面（GitHub Pages，主入口）**：[deploy-pages 工作流](.github/workflows/deploy-pages.yml) 在每次推 `main` 后自动把静态站发布到 `https://lucas-lyx025.github.io/aitool-remix/`。首次启用需仓库管理员到 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**，之后全自动。图标/字体均为相对路径，子路径部署不破图。也可把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 等内容上传到 Vercel / 对象存储等任意静态托管（仓库已内置 `_headers` / `vercel.json` / `nginx.conf.example` / `sw.js`）。缓存头、文本压缩与离线缓存约定见 [docs/DEPLOY.md](docs/DEPLOY.md)。`data.js.gz`（gzip 约 170KB）与 `data.js.br`（brotli 约 130KB）由构建脚本自动生成，供托管直接服务。
+
+**快报专页（Streamlit Community Cloud）**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。带 `?tab=前线快报&standalone=1` 时进入专页模式（隐藏其它栏目、显示返回主站入口）。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建。
 
 **防休眠**：Community Cloud 会在应用约 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 4 小时用真实浏览器（Playwright + Chromium）访问一次线上应用。判定状态用 `/~/+/_stcore/health` 端点：醒着返回 `200 + ok`，休眠返回 `400`（主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断）。落在休眠门时脚本会点掉「Yes, get this app back up!」按钮，并轮询 health 直到重新返回 ok（冷启动实测 2~5 分钟）——只有真正唤醒才算成功，否则 CI 标红报警，不会静默假成功。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
 
 ## 测试
 
 ```bash
+# 6 项构建门禁（CI 的 quality-gate 全跑）
+python3 scripts/validate_data.py
+python3 scripts/build_static_data.py --check
+python3 scripts/build_header_css.py --check
+python3 scripts/build_static_icons.py --check
+python3 scripts/check_cdn_version.py
+python3 scripts/build_font_subset.py --check
+
 # 数据契约 + Streamlit 应用（纯逻辑 / AppTest）
 pip install -r requirements-dev.txt
 python3 -m pytest tests/ -q
 
 # 静态版 DOM 行为（需要 Node 22+）
 cd tests && npm install && npm test
+
+# 浏览器 E2E 回归（Chromium，含静态站图片零破损校验）
+cd e2e && npm ci && npx e2e doctor && npx e2e run
 ```
 
-测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Skill 热点与新闻均用 st.fragment 局部刷新，不触发整页 reload。
+测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Skill 热点与新闻均用 st.fragment 局部刷新，不触发整页 reload。方案 B 相关：快报入口外链、静态站 `?tab=` 深链、Streamlit standalone 专页模式均有专项测试。
 
 ## 安全
 
