@@ -334,6 +334,12 @@
     const source = (data.tabSources || {})[tab] || {};
     let items = (source.items && data[source.items]) || [];
     let categories = (source.categories && data[source.categories]) || [];
+    // #222: 主 items 也可整体下沉到一个大分类（技术资源库 testTools -> 测试工具），
+    // 原 category 变 subcategory，供 categorySubs 的 match_sub 精确匹配。无此字段的栏目不变。
+    const primaryGroup = source.as_category ? String(source.as_category) : '';
+    if (primaryGroup && Array.isArray(items)) {
+      items = items.map((it) => Object.assign({}, it, { subcategory: it.category || '', category: primaryGroup }));
+    }
     // #148: 一个栏目可以吃多份数据源（「技术资源库」= 测试工具 + 学习网站）
     if (Array.isArray(source.extra)) {
       items = items.slice();
@@ -439,6 +445,38 @@
     技术资源库: 'flask',
     方案中心: 'layers',
     AI资源库: 'sparkle',
+    // #222: 技术资源库五大分类（大分类 -> 子分类两级导航）
+    测试工具: 'flask',
+    开发资源: 'code',
+    架构设计: 'layers',
+    运维部署: 'server',
+    学习资源: 'book',
+// 224 技术资源库新增分类图标
+    '嵌入式与硬件': 'cube',
+    '安全与网络安全': 'shield',
+    '数据与AI工程': 'network',
+    '移动端与网络通信': 'globe',
+    '单片机与开发板': 'cube',
+    'EDA与电路设计': 'layers',
+    'RTOS实时系统': 'gear',
+    '硬件调试与工具链': 'terminal',
+    '物联网平台': 'network',
+    '渗透测试': 'shield',
+    '密码学': 'badge',
+    '漏洞情报': 'bug',
+    '安全加固': 'gear',
+    '合规标准': 'file',
+    '数据管道与编排': 'network',
+    '数据仓库与湖仓': 'server',
+    'BI与可视化': 'monitor',
+    'MLOps': 'gear',
+    'LLM应用开发': 'sparkle',
+    'Android开发': 'phone',
+    'iOS开发': 'phone',
+    '跨平台开发': 'layers',
+    '网络协议与标准': 'globe',
+    '抓包与诊断': 'plug',
+    'CDN与内容分发': 'globe',
     AI聊天助手: 'chat',
     AI智能体: 'brain',
     AI设计: 'palette',
@@ -521,7 +559,7 @@
 
   // #157: 侧栏分类树。参考 ai-bot.cn——每个分类项左边是图标，右边一个可点的
   // 「小指向」caret（收起是 ›、展开是 ⌄）。点它就地展开/收起，子项缩进挂在
-  // 父项正下方；首项「常用XX工具」代表该分类全量，选中态和右侧板块胶囊联动。
+  // 父项正下方；首项「常用XX」代表该分类全量，选中态和右侧板块胶囊联动。
   function subtreeOpen(cat) {
     return !!(state.subtreeOpen && state.subtreeOpen[cat]);
   }
@@ -557,7 +595,7 @@
         const subActive = (state.subFilters || {})[category] || '';
         const first = `<button type="button" class="side-item side-sub${subActive ? '' : ' active'}"` +
           ` data-sub-cat="${escapeHtml(category)}" data-sub-label="">` +
-          `<span class="side-sub-label">常用${escapeHtml(category)}工具</span></button>`;
+          `<span class="side-sub-label">常用${escapeHtml(category)}</span></button>`;
         const children = subs
           .map(
             (sub) =>
@@ -1112,7 +1150,7 @@
     Skill: ['Skill 索引', '可搜索的完整 Skill 列表；上方热点是高星自动榜单。'],
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
-    技术资源库: ['测试工具 + 学习资源 + 开发资源', '接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。'],
+    技术资源库: ['技术资源库', '覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。'],
     方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
@@ -1893,9 +1931,12 @@
     if (state.activeTab !== '技术资源库') return [{ kind: 'tool', subject: '资源', items: filtered }];
     const toolCats = data.testCategories || [];
     const siteCats = data.learningSitesCategories || [];
+    // #222: 大分类改造后 category 是「测试工具/学习资源...」，原子分类下沉到
+    // subcategory，对比池按 subcategory 判断归属。
+    const atomOf = (it) => it.subcategory || it.category || '';
     return [
-      { kind: 'tool', subject: COMPARE_SUBJECTS.tool, items: filtered.filter((it) => toolCats.indexOf(it.category) !== -1) },
-      { kind: 'learning', subject: COMPARE_SUBJECTS.learning, items: filtered.filter((it) => siteCats.indexOf(it.category) !== -1) }
+      { kind: 'tool', subject: COMPARE_SUBJECTS.tool, items: filtered.filter((it) => toolCats.indexOf(atomOf(it)) !== -1) },
+      { kind: 'learning', subject: COMPARE_SUBJECTS.learning, items: filtered.filter((it) => siteCats.indexOf(atomOf(it)) !== -1) }
     ].filter((p) => p.items.length);
   }
 
@@ -2229,7 +2270,7 @@
         <p>${escapeHtml((data.siteMeta && data.siteMeta.subtitle) || '')}</p>
         ${renderSearchGroups()}
         ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
-        <p class="hero-total">共收录 ${siteTotal()} 个资源 · ${(() => { const d = snapshotDateText(linkStatus.checkedAt); return d ? '每周自动巡检链接 · 最近核验 ' + d : '每周自动巡检链接'; })()}</p>
+        <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
       </header>`
           : renderPageHead(state.activeTab, payload)
       }
@@ -2495,7 +2536,9 @@
       closeFilterDrawer();
       if (state.activeTab === '方案中心' || state.activeTab === '场景配方') render();
       else refreshResults();
-      scrollToResults();
+      // #232: 聚焦头的快捷分类胶囊只做标签筛选，不滚动定位；
+      // 侧栏分类 / 内容区分类胶囊仍保留 scrollToResults 定位结果区。
+      if (!categoryBtn.classList.contains('spot-chip')) scrollToResults();
       return;
     }
 
@@ -2510,7 +2553,8 @@
       else state.subFilters[cat] = label;
       closeFilterDrawer();
       if (!refreshSection(cat)) renderWithFocusRestore();
-      // #167: 侧栏子项在视口外时把对应板块滚进来；就地筛选不变。
+      // #226: 用户改回要求「侧栏点击要自动定位」——筛选后平滑滚到对应板块顶部。
+      // 复用现成的 scrollToCategory（板块已有 scroll-margin-top 留白）。
       scrollToCategory(cat);
       return;
     }

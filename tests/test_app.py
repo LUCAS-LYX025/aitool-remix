@@ -310,7 +310,7 @@ def test_deep_link_restores_tab_keyword_and_category(offline_app):
     assert not at.exception, [str(e.value) for e in at.exception]
     assert at.radio[0].value == "技术资源库", "?tab= must select the section"
     assert _ss(at, "search") == "selenium", "?q= must survive the radio update"
-    assert _ss(at, "category_by_tab", {}).get("技术资源库") == "性能测试工具"
+    assert _ss(at, "category_by_tab", {}).get("技术资源库") == "测试工具", "旧原子分类深链应解析到大分类"
 
 
 def test_deep_link_opens_about_us_section(offline_app, data):
@@ -682,7 +682,7 @@ def test_software_testing_all_groups_every_left_side_category(offline_app):
     at.run()
     assert not at.exception, [str(e.value) for e in at.exception]
     sections = [m for m in at.markdown if "data-section='cat:" in str(m.value)]
-    assert len(sections) == 12, "6 类测试工具 + 4 类学习资源 + 开发工具/数据文档都要分组展示"
+    assert len(sections) == 9, "九大分类各渲染一个板块"
     assert _ss(at, "category_by_tab", {}).get("技术资源库") == "全部"
 
 
@@ -762,7 +762,8 @@ def test_alternatives_reverse_lookup(app_module, data):
 
 
 def test_alternatives_all_ids_reference_real_items(app_module, data):
-    item_keys = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
+    item_keys = ["aiTools", "aiResources", "techResources", "testTools", "learningSites",
+                 "devResources", "archResources", "opsResources"]
     known = {t["id"] for key in item_keys for t in data.get(key, [])}
     for g in app_module.normalized_alternatives(data):
         assert g["target"]["id"] in known
@@ -823,13 +824,12 @@ def test_snapshot_date_text(app_module):
     assert app_module.snapshot_date_text("") == ""
 
 
-def test_hero_shows_real_snapshot_date(app_module, offline_app, data):
-    # link-status.json 有真实 checkedAt，hero 应展示「链接核验于 YYYY-MM-DD」。
+def test_hero_omits_snapshot_date(app_module, offline_app, data):
+    # #230: fixtured checkedAt 存在，但 hero 不再展示「最近核验 YYYY-MM-DD」。
     checked = app_module.load_link_status().get("checkedAt", "")
-    expected = app_module.snapshot_date_text(checked)
-    assert expected, "fixture link-status.json should carry a valid checkedAt"
+    assert app_module.snapshot_date_text(checked), "fixture link-status.json should carry a valid checkedAt"
     hero = app_module._hero_after_search(data)
-    assert f"最近核验 {expected}" in hero
+    assert "最近核验" not in hero
     assert "每周自动巡检链接" in hero
 
 
@@ -896,7 +896,8 @@ def test_daily_picks_is_deterministic_and_unique(app_module, data):
 def test_learning_paths_reference_real_items(app_module, data):
     paths = app_module.normalized_learning_paths(data)
     assert len(paths) >= 3
-    item_keys = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
+    item_keys = ["aiTools", "aiResources", "techResources", "testTools", "learningSites",
+                 "devResources", "archResources", "opsResources"]
     known_ids = {str(t["id"]) for key in item_keys for t in data.get(key, [])}
     recipe_ids = {str(r["id"]) for r in data.get("recipes", [])}
     for path in paths:

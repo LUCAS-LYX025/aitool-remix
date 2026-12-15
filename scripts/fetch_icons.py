@@ -27,7 +27,9 @@ ROOT = Path(__file__).resolve().parent.parent
 ICON_DIR = ROOT / "icons"
 DATA = ROOT / "data.json"
 
-SECTIONS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
+SECTIONS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites",
+            "devResources", "archResources", "opsResources",
+            "embeddedResources", "securityResources", "dataAiResources", "mobileNetworkResources"]
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 Chrome/126"}
 
 

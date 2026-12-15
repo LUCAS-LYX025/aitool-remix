@@ -272,7 +272,7 @@ def test_cloud_payload_stays_small():
     # #198: 品牌 logo 必须带内容指纹，否则 CDN 缓存旧字（线上曾长期显示「AI工具集」）。
     logo_href = app._embedded_asset("logo-remix.svg")
     assert logo_href.startswith("/app/static/logo-remix.") and logo_href.endswith(".svg"), logo_href
-    assert len(header_css) < 133_000, len(header_css)  # #220/221 刷新按钮移位+侧栏图标间距 +0.5KB；#290 设计系统 token 块 + 快报移动优先/首屏压缩 CSS +5KB；#218 分页按内容聚拢居中 +0.5KB；#216/217 分页单行+侧栏品牌名 +1.5KB；#215 分页下移+快报去汉堡 +0.6KB；#214 刷新按钮移到主内容区 +0.5KB；#213 分页器实底高亮方块样式 +0.9KB；深色徽标描边化 +0.9KB；#198 快讯图文卡片 +1.4KB； #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB；#201 深色补全（L2头/Skill热点/快讯/原生筛选/快讯标题）+5.5KB；关于我们页/内容导航/方案中心原生组件/前线快报卡片与跑马灯深色 +4.2KB；NEWS方块/高级设置滑块标签深色 +0.8KB
+    assert len(header_css) < 135_000, len(header_css)  # #225 hot-title深色+收起态logo +0.4KB；#224 刷新按钮嵌入横幅 +0.8KB；#220/221 刷新按钮移位+侧栏图标间距 +0.5KB；#290 设计系统 token 块 + 快报移动优先/首屏压缩 CSS +5KB；#218 分页按内容聚拢居中 +0.5KB；#216/217 分页单行+侧栏品牌名 +1.5KB；#215 分页下移+快报去汉堡 +0.6KB；#214 刷新按钮移到主内容区 +0.5KB；#213 分页器实底高亮方块样式 +0.9KB；深色徽标描边化 +0.9KB；#198 快讯图文卡片 +1.4KB； #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB；#201 深色补全（L2头/Skill热点/快讯/原生筛选/快讯标题）+5.5KB；关于我们页/内容导航/方案中心原生组件/前线快报卡片与跑马灯深色 +4.2KB；NEWS方块/高级设置滑块标签深色 +0.8KB
 
     static_icons = ROOT / "static" / "icons"
     assert len(list(static_icons.glob("*.webp"))) > 500, "raster thumbnails missing"
@@ -464,6 +464,127 @@ def test_merged_groups_are_one_category_inside_ai_tools(group, cats_key):
     assert merged, f"{group} 条目仍然要保留"
 
 
+def test_tech_library_two_level_groups():
+    """#222/#224: 技术资源库 = 九大分类（大分类 -> 子分类），与 AI资源库同构。
+    侧栏展开树由 categorySubs 的 match_sub 驱动，就地筛选不依赖滚动定位。"""
+    app = _load_app()
+    data = validate_data.load_data()
+
+    groups = data["techGroups"]
+    assert groups == ["测试工具", "开发资源", "架构设计", "运维部署", "学习资源",
+                      "嵌入式与硬件", "安全与网络安全", "数据与AI工程", "移动端与网络通信"]
+
+    items, categories = app.section_payload(data, "技术资源库")
+    assert categories == groups, "侧栏只显示九大分类，原子分类下沉为子目录"
+    # 每份数据源都用 as_category 下沉，所有条目的 category 都必须是大分类
+    assert {it.get("category") for it in items} <= set(groups)
+    # 新增的架构/运维/开发资料确实并入
+    src = data["tabSources"]["技术资源库"]
+    assert src["as_category"] == "测试工具"
+    assert {e["items"] for e in src["extra"]} >= {"archResources", "opsResources", "devResources"}
+    assert any(it.get("name") == "Kubernetes" for it in items), "运维资料并入"
+    assert any(it.get("name") == "C4 model" for it in items), "架构资料并入"
+    # #224: 新增四大类资源确实并入，且各自落到正确的大分类
+    assert {e["items"] for e in src["extra"]} >= {
+        "embeddedResources", "securityResources", "dataAiResources", "mobileNetworkResources"
+    }
+    by_name = {it.get("name"): it.get("category") for it in items}
+    assert by_name.get("STM32Cube") == "嵌入式与硬件"
+    assert by_name.get("Metasploit Framework") == "安全与网络安全"
+    assert by_name.get("Apache Kafka") == "数据与AI工程"
+    assert by_name.get("Flutter") == "移动端与网络通信"
+
+    # 每个大分类都有 match_sub 子树，且子树 label 与 match_sub 一一对应
+    subs_cfg = data["categorySubs"]
+    for group in groups:
+        subs = subs_cfg.get(group) or []
+        assert subs and all(s.get("match_sub") == s.get("label") for s in subs), \
+            f"{group} 子目录需 match_sub 精确匹配"
+
+    # 子筛选命中：测试工具下的「性能测试工具」只筛出原子分类匹配的条目
+    tool_items = [it for it in items if it.get("category") == "测试工具"]
+    perf_rule = next(s for s in subs_cfg["测试工具"] if s["label"] == "性能测试工具")
+    hit = app._sub_items(tool_items, perf_rule)
+    assert hit and all(it.get("subcategory") == "性能测试工具" for it in hit)
+    assert len(hit) < len(tool_items)
+
+    # #226: 用户改回要求「侧栏点击自动定位」——两端在就地筛选后都要滚到对应板块。
+    bridge = app._UI_BRIDGE_JS
+    assert "sec2.scrollIntoView" in bridge, "Streamlit 侧栏子项点击应定位到板块"
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    assert "scrollToCategory(cat);" in app_js, "静态端侧栏子项点击应定位到板块"
+
+    # 大分类名自带「工具/资源/设计」时，全量子项不能再拼一次「工具」。
+    assert "'常用' + cat + '工具'" not in bridge
+    assert "'常用' + cat;" in bridge
+    assert "常用${escapeHtml(category)}工具" not in app_js
+    assert "常用${escapeHtml(category)}</span>" in app_js
+
+
+def test_nav_radio_and_discover_buttons_have_no_placeholder_or_dark_breakage():
+    """#223: 视图/内容导航不能有方块+线性图标双份，深色发现卡按钮不能是白底深字。"""
+    app = _load_app()
+    bridge = app._UI_BRIDGE_JS
+
+    # 基础 CSS 给所有 radio 的 ::before 上了纯色底；这两组没有 --side-icon，
+    # 不显式隐藏就会渲染成方块，和 bridge 注入的 .nav-radio-icon 叠在一起。
+    for label in ("视图", "内容导航"):
+        needle = (
+            '[data-testid="stRadioGroup"][aria-label="' + label + '"] '
+            '[data-testid="stRadioOption"]::before'
+        )
+        assert needle in bridge, f"{label} 的 radio ::before 未隐藏，会出现纯色方块"
+
+    # 发现/路径卡片的原生 st.link_button / st.button 必须覆盖成静态站 panel-btn 样式。
+    assert '[data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stLinkButton"] a' in bridge
+    assert 'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stLinkButton"] a' in bridge
+    assert '[data-testid="stVerticalBlock"]:has(.rc-steps) [data-testid="stButton"] button' in bridge
+
+
+def test_dark_news_title_and_collapsed_logo_are_readable():
+    """#225: 深色下 hot-title 不能是写死的深蓝黑；收起态暗色 logo 必须和亮色一样只用花瓣 mark。"""
+    app = _load_app()
+    css = app._HEADER_CSS
+
+    # 问题1：hot-title 暗色覆盖必须存在，且是浅色。
+    assert 'html[data-theme="dark"] .hot-title' in css, "深色下 hot-title 未覆盖，深字看不清"
+    # 覆盖值取紧跟其后的 color 声明。
+    seg = css.split('html[data-theme="dark"] .hot-title', 1)[1].split('}', 1)[0]
+    assert "color: #e6e8ea" in seg, "深色 hot-title 必须是浅色"
+
+    # 问题2：暗色 + 收起态必须有一条更高特异性的规则，用纯花瓣 mark（不含文字的完整 logo）。
+    collapsed_dark = 'html[data-theme="dark"].sidebar-collapsed [data-testid="stSidebar"]::before'
+    assert collapsed_dark in css, "缺少暗色收起态的 logo 规则"
+    seg2 = css.split(collapsed_dark, 1)[1].split('}', 1)[0]
+    assert "__SIDE_MARK__" in seg2 or "sidebar-mark" in seg2, "暗色收起态必须用纯花瓣 mark"
+    assert "sidebar-logo-dark" not in seg2, "暗色收起态不能显示带文字的完整 logo"
+
+
+def test_news_refresh_is_embedded_in_daily_banner():
+    """#224: 刷新按钮嵌进紫色横幅右下角，原生 st.button 仅视觉隐藏仍可转发点击。"""
+    app = _load_app()
+    hero = app._daily_hero_html(923, 14)
+
+    # 嵌入按钮必须落在 daily-banner 内，且带供桥接识别的 data 属性。
+    banner = hero.split("<div class='daily-banner'")[1].split("</div>", 1)[0]
+    assert "data-daily-refresh" in banner
+    assert "daily-refresh-spin" in banner and "立即刷新快报" in banner
+    # 横幅含交互按钮，不再是纯 img 语义。
+    assert "class='daily-banner' role='group'" in hero
+
+    css = app._HEADER_CSS
+    assert ".daily-refresh {" in css
+    assert "backdrop-filter: blur(8px)" in css
+    assert '@keyframes daily-refresh-spin' in css
+    # 原生按钮保留（nonce+1 回调），只用 clip 视觉隐藏。
+    assert ".st-key-news_refresh {" in css and "clip: rect(0 0 0 0)" in css
+
+    bridge = app._UI_BRIDGE_JS
+    assert "target.closest('[data-daily-refresh]')" in bridge
+    assert "doc.querySelector('.st-key-news_refresh button')" in bridge
+    assert "nativeRefresh.click()" in bridge
+
+
 # --------------------------------------------------------------------------- #
 # #207: pinned CDN version (immutable tag) must back the static-file fallback
 # --------------------------------------------------------------------------- #
@@ -498,6 +619,32 @@ def test_bridge_script_has_no_hardcoded_main_and_injects_prefix():
     assert "@main/static/" not in app._UI_BRIDGE_JS
     src = (ROOT / "app.py").read_text(encoding="utf-8")
     assert "@main/static/" not in src, "app.py 不应残留 @main 硬编码"
+
+
+def test_spotlight_chips_filter_only_and_short_title():
+    """#230/#231/#232: 短标题、无核验日期、顶部胶囊只筛选不定位。"""
+    app = _load_app()
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+
+    # 标题：技术资源库用.rb短名，不再铺九大分类长串。
+    assert app.TAB_INTRO["技术资源库"][0] == "技术资源库"
+    assert "测试 · 开发 · 架构" not in src
+    assert "测试 · 开发 · 架构" not in app_js
+    assert app_js.count("技术资源库: ['技术资源库'") == 1
+
+    # 核验日期：hero 固定文案，双端都不再拼「最近核验」。
+    # _hero_after_search 依赖 streamlit 上下文，行为由 test_app.py 覆盖，这里做源码守卫。
+    assert "最近核验" not in src
+    assert "最近核验" not in app_js
+    assert "每周自动巡检链接" in src and "每周自动巡检链接" in app_js
+
+    # 顶部胶囊只筛选、不定位：静态端 spot-chip 点击跳过 scrollToResults；
+    # Streamlit 端胶囊是 ?tab=&category= 深链（不带 subcat），不会触发板块定位。
+    assert "if (!categoryBtn.classList.contains('spot-chip')) scrollToResults();" in app_js
+    bridge = app._UI_BRIDGE_JS
+    assert "params.get('subcat')" in bridge, "板块定位仍由 subcat 深链驱动"
+    assert "sec2.scrollIntoView" in bridge, "侧栏子项定位保持不变"
 
 
 def test_check_cdn_version_gate_passes():
