@@ -2525,20 +2525,45 @@ _HEADER_CSS = r"""
             width: auto !important;
             min-width: 0 !important;
         }
-        /* number_input 外层带 max-width，列按内容收缩时会被压到 24px、输入框反而溢出 */
+        /* #291: 跳页输入框与页码按钮同高、同基线，消除右端整组下沉。
+           Streamlit 的 number_input 即使 label_visibility=collapsed，label 仍占位
+           （把控件往下推），外层高度也大于普通按钮——这里显式压平。 */
         .stHorizontalBlock:has(.pager-total) > [data-testid="stColumn"]:has([data-testid="stNumberInput"]) {
-            min-width: 48px !important;
+            min-width: 42px !important;
         }
-        /* 跳页输入框：去掉步进按钮与内边距，压到约 44px，避免独占半行 */
         .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] {
-            max-width: 46px !important;
+            max-width: 42px !important;
+            height: 28px !important;
+            min-height: 28px !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: center !important;
+            margin: 0 !important;
+        }
+        /* 隐藏 label 占位（collapsed 只隐藏可见性，仍撑高度，导致下沉） */
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] label { display: none !important; }
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] > div { height: 28px !important; }
+        /* React-Aria 内部容器有 40px 最小高度，会把 input 往下推 6px——压平 */
+        .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInputContainer"] {
+            height: 28px !important;
+            min-height: 28px !important;
+            align-items: center !important;
         }
         .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] input {
-            padding: 2px 4px !important;
+            padding: 0 4px !important;
             text-align: center !important;
-            height: 30px !important;
+            height: 28px !important;
+            min-height: 28px !important;
+            border-radius: 3px !important;
+            font-size: 0.82rem !important;
         }
         .stHorizontalBlock:has(.pager-total) [data-testid="stNumberInput"] button { display: none !important; }
+        /* markdown 文字（共N条 / 跳至 / 页）压到按钮行高并垂直居中 */
+        .stHorizontalBlock:has(.pager-total) [data-testid="stColumn"] > div {
+            display: flex !important;
+            align-items: center !important;
+            height: 28px !important;
+        }
         /* 截图里的方形页码：当前页实底蓝，其余浅灰方块；只作用于含 .pager-total 的那一行 */
         .stHorizontalBlock:has(.pager-total) button[kind] {
             min-width: 28px !important;
@@ -2889,11 +2914,13 @@ _HEADER_CSS = r"""
             background: linear-gradient(160deg, #fffefe, #fff7f7);
         }
 
+        /* #291: 顶部徽章行固定高度、不换行，避免 tag 折行把卡片撑高导致高度不一 */
         .countdown-top {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
+            min-height: 22px;
         }
 
         .countdown-tag {
@@ -2906,6 +2933,8 @@ _HEADER_CSS = r"""
             border: 1px solid #d3e3f3;
             background: #eef7ff;
             color: #53718e;
+            white-space: nowrap;
+            flex: 0 0 auto;
         }
 
         .countdown-left {
@@ -2919,13 +2948,22 @@ _HEADER_CSS = r"""
             background: #fff3e8;
             color: #8b4e1c;
             white-space: nowrap;
+            flex: 0 0 auto;
+            white-space: nowrap;
         }
 
+        /* #291: 发布会标题限 2 行，多个事件卡片高度一致。 */
         .countdown-title {
             font-size: 0.94rem;
             font-weight: 700;
             color: #1d3349;
             line-height: 1.38;
+            min-height: calc(0.94rem * 1.38 * 2);
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
         }
 
         .countdown-link {
@@ -3174,11 +3212,18 @@ _HEADER_CSS = r"""
         .digest-item { padding: 14px 12px; gap: 12px; }
         @media (min-width: 576px) { .digest-item { padding: 16px 18px; gap: 16px; } }
 
+        /* #291: 快讯标题限 2 行 + 固定两行高度，卡片底部来源行对齐。 */
         .digest-title {
             margin: 0 !important;
             font-size: var(--text-lg, 1.05rem) !important;
             font-weight: 600 !important;
             line-height: 1.5 !important;
+            min-height: calc(1.05rem * 1.5 * 2);
+            display: -webkit-box !important;
+            -webkit-box-orient: vertical !important;
+            -webkit-line-clamp: 2 !important;
+            line-clamp: 2 !important;
+            overflow: hidden;
         }
         .digest-title a {
             color: var(--color-text, #282a2d) !important;
@@ -3256,11 +3301,19 @@ _HEADER_CSS = r"""
             background: #fbfdff;
         }
 
+        /* #291: 标题统一最多 2 行 + 固定两行高度，消除长短标题导致的
+           卡片高低不齐、底部来源/热度行错位。超出 2 行省略号收尾。 */
         .hot-title {
             font-size: 0.95rem;
             font-weight: 700;
             color: #1e3247;
             line-height: 1.4;
+            min-height: calc(0.95rem * 1.4 * 2);
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            line-clamp: 2;
+            overflow: hidden;
         }
 
         .hot-meta-line {
