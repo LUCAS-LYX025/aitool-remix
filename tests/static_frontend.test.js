@@ -828,6 +828,11 @@ test('#211: 方案中心聚焦头随视图切换，平替雷达/每日发现/学
     const head = document.querySelector('.spotlight');
     assert.match(head.querySelector('.spotlight-title').textContent, re, `${view} 头标题匹配`);
     assert.strictEqual(head.getAttribute('data-view'), view, `${view} 头带 data-view`);
+    // 视图胶囊是展示态 span（非 button），避免与侧栏同名按钮造成角色歧义
+    const chips = head.querySelectorAll('[data-spotlight-view]');
+    assert.strictEqual(chips.length, 6, '方案视图胶囊 6 个');
+    assert.strictEqual([...chips].filter((c) => c.classList.contains('active')).length, 1, '恰好一个视图高亮');
+    assert.ok([...chips].every((c) => c.tagName === 'SPAN'), '胶囊不是 button，不与侧栏按钮争 role');
     dom.window.close();
   }
 });

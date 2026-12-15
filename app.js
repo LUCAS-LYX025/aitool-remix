@@ -1157,9 +1157,11 @@
       title = meta[1];
       desc = meta[2];
       badges.length = 0;
+      // #211: 胶囊只做视觉状态展示（当前视图高亮），不可点——点击切换仍由侧栏
+      // 视图按钮承担，避免与侧栏同名 button 造成 E2E getByRole 歧义。
       const views = WORKBENCH_VIEWS.map((v) => {
         const on = state.workbenchView === v.key;
-        return `<button class="spot-chip${on ? ' active' : ''}" type="button" data-spotlight-view="${escapeHtml(v.key)}" aria-pressed="${on}">${escapeHtml(v.key)}</button>`;
+        return `<span class="spot-chip${on ? ' active' : ''}" data-spotlight-view="${escapeHtml(v.key)}" aria-hidden="true">${escapeHtml(v.key)}</span>`;
       }).join('');
       quick = `<div class="spotlight-chips" role="group" aria-label="方案视图">${views}</div>`;
     }
@@ -2552,13 +2554,9 @@
       return;
     }
 
-    // #211: 侧栏视图按钮 (data-workbench-view) 与聚焦头视图胶囊 (data-spotlight-view)
-    // 共用同一切换路径；两者用不同属性，避免录制脚本 / E2E 选择器命中多个元素。
-    const wbView = event.target.closest('[data-workbench-view], [data-spotlight-view]');
+    const wbView = event.target.closest('[data-workbench-view]');
     if (wbView) {
-      state.workbenchView = wbView.getAttribute('data-workbench-view')
-        || wbView.getAttribute('data-spotlight-view')
-        || '场景配方';
+      state.workbenchView = wbView.getAttribute('data-workbench-view') || '场景配方';
       closeFilterDrawer();
       renderWithFocusRestore();
       return;
