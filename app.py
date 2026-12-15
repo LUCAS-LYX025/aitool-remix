@@ -210,7 +210,7 @@ NEWS_HOT_COUNT = 12
 NEWS_AGENT_FOCUS_COUNT = 10
 NEWS_DIGEST_PAGE_SIZE = 20
 NEWS_HOT_PAGE_SIZE = 12
-NEWS_AGENT_PAGE_SIZE = 9
+NEWS_AGENT_PAGE_SIZE = 12
 QA_NEWS_HUB_SEED_PATH = BASE_DIR / "qa_news_hub_seed.json"
 QA_NEWS_HUB_API_ENV = "QA_NEWS_HUB_API_URL"
 QA_NEWS_HUB_MAX_ITEMS = 3000
@@ -2585,6 +2585,16 @@ _HEADER_CSS = r"""
             background: #fafafa !important;
             color: #cbd5e1 !important;
         }
+        /* #220: 筛选标签行——刷新按钮退到标签右端的小号次操作，搜索框独占整行 */
+        .news-filter-head {
+            font-size: 0.86rem; font-weight: 600; color: #475569; padding-top: 4px;
+        }
+        .stHorizontalBlock:has(.news-filter-head) button[kind] {
+            min-height: 30px !important;
+            padding: 3px 10px !important;
+            font-size: 0.78rem !important;
+            border-radius: 6px !important;
+        }
 
         .news-shell {
             border: 1px solid var(--color-border, #d8e4ef);
@@ -4134,12 +4144,14 @@ _HEADER_CSS = r"""
         [data-testid="stSidebar"] .side-brand-overlay {
             position: absolute;
             top: 0;
+            /* #221: 必须留在 60px 才能完整盖住 SVG 里写死的「AI资源库」（文字从约 65px 起）。
+               图标与文字的间距改用 padding-left 拉开，而不是把遮罩右移露出旧字。 */
             left: 60px;
             right: 0;
             height: 74px;
             display: flex;
             align-items: center;
-            padding: 0 12px 0 0;
+            padding: 0 12px 0 16px;
             background: #ffffff;
             color: #1f2a44;
             font-size: 1.28rem;
@@ -4150,7 +4162,7 @@ _HEADER_CSS = r"""
             z-index: 2;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
+        [data-testid="stSidebar"] [role="radiogroup"] {
             flex-direction: column !important;
             align-items: stretch !important;
             gap: 0 !important;
@@ -4158,8 +4170,8 @@ _HEADER_CSS = r"""
             overflow: visible !important;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"],
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] {
+        [data-testid="stSidebar"] [role="radiogroup"] [role="radio"],
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] {
             position: relative;
             display: flex !important;
             flex: 0 0 auto !important;
@@ -4180,11 +4192,11 @@ _HEADER_CSS = r"""
 
         /* Streamlit renders an empty built-in radio dot; replace it with our
            own masked line icon (artwork injected from assets/sidebar-icons.css). */
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] > div > div:first-child {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] > div > div:first-child {
             display: none !important;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::before {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"]::before {
             content: '';
             display: block;
             width: 20px;
@@ -4195,25 +4207,25 @@ _HEADER_CSS = r"""
             mask: var(--side-icon, none) center / contain no-repeat;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"],
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"] {
+        [data-testid="stSidebar"] [role="radiogroup"] [role="radio"][data-selected="true"],
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"] {
             background: #e8eaee !important;
             color: #515c6b !important;
             font-weight: 600 !important;
         }
 
         /* #180: 深色下选中行不能还是浅灰底（对比跳、发白），换深靛底浅字。 */
-        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"],
-        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"] {
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] [role="radio"][data-selected="true"],
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"] {
             background: #2d3160 !important;
             color: #d7dbff !important;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::before {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"]::before {
             background: #5961f9;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::after {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"]::after {
             content: '›';
             position: absolute;
             right: 12px;
@@ -4224,7 +4236,7 @@ _HEADER_CSS = r"""
             font-weight: 400;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] p {
+        [data-testid="stSidebar"] [role="radiogroup"] p {
             color: inherit !important;
         }
 
@@ -4254,15 +4266,20 @@ _HEADER_CSS = r"""
         html.sidebar-collapsed [data-testid="stSidebar"]::before {
             background: #ffffff url('__SIDE_MARK__') center center / 44px auto no-repeat;
         }
+        /* #221: 收起成 80px rail 后品牌区只放花瓣图标，文字必须隐藏——
+           否则绝对定位的文字会从 78px 溢出到顶栏，压在「前线快报」等 tab 上。 */
+        html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay {
+            display: none !important;
+        }
         /* #146 收起态对齐：容器左右内边距清零 + 条目 auto 居中，
            否则 56px 的条目会从 x=32 开始，超出 80px 的 rail 显得歪。
            选中项自带的 › 箭头也要藏掉，它会挤压图标导致偏心。 */
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] {
             padding-left: 0 !important;
             padding-right: 0 !important;
             align-items: center !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] {
             width: 44px !important;
             min-height: 44px !important;
             margin: 6px auto !important;
@@ -4270,13 +4287,13 @@ _HEADER_CSS = r"""
             justify-content: center !important;
             gap: 0 !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::after {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"]::after {
             display: none !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] p {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] p {
             display: none !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::before {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"]::before {
             width: 26px;
             height: 26px;
             flex: 0 0 26px;
@@ -4340,10 +4357,14 @@ _HEADER_CSS = r"""
                 width: 264px !important;
                 min-width: 264px !important;
             }
+            /* 抽屉有 264px 宽，品牌文字要回来（覆盖上面的 rail 隐藏规则） */
+            html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay {
+                display: flex !important;
+            }
             html.sidebar-collapsed [data-testid="stRadioGroup"][aria-label="栏目"] {
                 left: 0 !important;
             }
-            html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] p {
+            html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] p {
                 display: block !important;
             }
         }
@@ -4587,8 +4608,8 @@ _HEADER_CSS = r"""
 
         /* #157 侧栏分类树：分类项左图标（已有 ::before mask）+ 右侧 caret，
            展开的子项在圆角容器里缩进。Streamlit 的分类项是 stRadioOption。 */
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] { position: relative !important; }
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"].has-subs { padding-right: 34px !important; }
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] { position: relative !important; }
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"].has-subs { padding-right: 34px !important; }
         [data-testid="stSidebar"] [data-selected="true"]::after { display: none !important; }
         .side-caret {
             position: absolute;
@@ -4689,6 +4710,7 @@ _HEADER_CSS = r"""
             background: #1b1e22;
             color: #e6e8ea;
         }
+        html[data-theme="dark"] .news-filter-head { color: #cbd5e1; }
         html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {
             background: rgba(15, 17, 20, 0.86);
             border-bottom-color: rgba(255, 255, 255, 0.07);
@@ -5656,7 +5678,7 @@ _UI_BRIDGE_JS = """
   // 每个主分类项：左图标（Streamlit 自带 ::before）+ 右侧可点 caret；
   // 点开在父项正下方铺一棵缩进子树，展开态写 localStorage，rerun 后恢复。
   function ensureSidebarTrees() {
-    var group = doc.querySelector('[data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"]');
+    var group = doc.querySelector('[data-testid="stSidebar"] [role="radiogroup"]');
     if (!group) return;
     var opened = loadSubtree();
     var opts = group.querySelectorAll('[data-testid=stRadioOption]');
@@ -7641,14 +7663,19 @@ def _render_news_body(data: dict | None) -> None:
     refresh_nonce = nonce if nonce > nonce_applied else 0
     query_nonce = nonce if nonce > 0 else 0
 
-    # #214: 侧栏「快报设置」整块移除，刷新按钮移到主内容区顶部（关键词筛选右侧）。
+    # #220: 刷新按钮从搜索框右侧挪到筛选标签行——搜索框独占整行，按钮退成
+    # 标签行右端的小号次操作，不再是一块贴在输入框旁边的大蓝按钮。
     # 按钮仍在主图里，点击只重跑本 fragment，30 分钟自动刷新与筛选状态都不受影响。
-    keyword_col, refresh_col = st.columns([5, 1], vertical_alignment="bottom")
-    keyword = keyword_col.text_input(
-        "关键词筛选", key="news_keyword", placeholder="例如：OpenAI / Agent / 模型 / 论文"
+    filter_head_col, refresh_col = st.columns([6, 1], vertical_alignment="center")
+    filter_head_col.markdown(
+        "<div class='news-filter-head'>关键词筛选</div>", unsafe_allow_html=True
     )
-    if refresh_col.button("立即刷新快报", key="news_refresh", use_container_width=True):
+    if refresh_col.button("立即刷新快报", key="news_refresh"):
         st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
+    keyword = st.text_input(
+        "关键词筛选", key="news_keyword", label_visibility="collapsed",
+        placeholder="例如：OpenAI / Agent / 模型 / 论文",
+    )
     include_community = True
     active_feeds = _active_news_feeds(include_community=include_community)
     if refresh_nonce:

@@ -742,6 +742,20 @@
       "tag": "S级·NLP",
       "url": "https://2027.aclweb.org/",
       "window_hours": 144
+    },
+    {
+      "title": "KDD 2027 知识发现与数据挖掘大会（官方）",
+      "target_at": "2027-08-01T09:00:00-07:00",
+      "tag": "S级·数据挖掘",
+      "url": "https://kdd.org/",
+      "window_hours": 120
+    },
+    {
+      "title": "Interspeech 2027 国际语音通信大会（官方）",
+      "target_at": "2027-08-29T09:00:00-03:00",
+      "tag": "S级·语音",
+      "url": "https://www.isca.science/",
+      "window_hours": 120
     }
   ],
   "aiTools": [
