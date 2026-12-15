@@ -14,10 +14,16 @@ test.describe('v1.2.0 新特性', () => {
     await expect(screen.getByRole('heading', 'AI资源库 · Lucas 的网站与工具导航')).toBeVisible();
   });
 
-  test('技术资源库栏目可展开子分类', async ({ app, screen }) => {
+  test('技术资源库栏目可展开九大分类与子分类', async ({ app, screen }) => {
     await app.open();
     await screen.getByRole('tab', '技术资源库').tap();
-    await expect(screen.getByText('测试工具 + 学习资源', { exact: false })).toBeVisible();
+    // 九大分类两级结构：侧栏列出全部大分类（含计数），不再只是「测试工具 + 学习资源」两块。
+    await expect(screen.getByRole('button', '嵌入式与硬件', { exact: false }).first()).toBeVisible();
+    await expect(screen.getByRole('button', '安全与网络安全', { exact: false }).first()).toBeVisible();
+    // 点父项右侧 caret 就地展开子树，首项「常用XX」代表该分类全量。
+    await screen.getByRole('button', '展开测试工具的子分类').tap();
+    await expect(screen.getByText('常用测试工具', { exact: false }).first()).toBeVisible();
+    await expect(screen.getByText('性能测试工具', { exact: false }).first()).toBeVisible();
   });
 
   test('方案中心多个视图可互相切换', async ({ app, screen }) => {
