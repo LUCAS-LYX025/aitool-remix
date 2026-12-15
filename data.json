@@ -693,6 +693,55 @@
       "tag": "S级·国际顶会",
       "url": "https://neurips.cc/",
       "window_hours": 1800
+    },
+    {
+      "title": "NVIDIA GTC 2027 圣何塞（官方）",
+      "target_at": "2027-03-15T09:00:00-07:00",
+      "tag": "S级·AI 大会",
+      "url": "https://www.nvidia.com/gtc/",
+      "window_hours": 96
+    },
+    {
+      "title": "AAAI-27 人工智能大会（官方）",
+      "target_at": "2027-02-16T09:00:00-05:00",
+      "tag": "S级·国际顶会",
+      "url": "https://aaai.org/conference/aaai/aaai-27/",
+      "window_hours": 192
+    },
+    {
+      "title": "ICLR 2027 学习表征大会（官方）",
+      "target_at": "2027-04-26T09:00:00-07:00",
+      "tag": "S级·深度学习",
+      "url": "https://iclr.cc/",
+      "window_hours": 120
+    },
+    {
+      "title": "CVPR 2027 计算机视觉大会（官方）",
+      "target_at": "2027-06-20T09:00:00-07:00",
+      "tag": "S级·计算机视觉",
+      "url": "https://cvpr.thecvf.com/Conferences/2027",
+      "window_hours": 144
+    },
+    {
+      "title": "ICML 2027 机器学习大会（官方）",
+      "target_at": "2027-07-31T09:00:00-03:00",
+      "tag": "S级·机器学习",
+      "url": "https://icml.cc/",
+      "window_hours": 168
+    },
+    {
+      "title": "IJCAI-27 人工智能联合大会（官方）",
+      "target_at": "2027-08-07T09:00:00+09:00",
+      "tag": "S级·综合 AI",
+      "url": "https://www.ijcai.org/",
+      "window_hours": 168
+    },
+    {
+      "title": "ACL 2027 计算语言学大会（官方）",
+      "target_at": "2027-08-17T09:00:00+09:00",
+      "tag": "S级·NLP",
+      "url": "https://2027.aclweb.org/",
+      "window_hours": 144
     }
   ],
   "aiTools": [
