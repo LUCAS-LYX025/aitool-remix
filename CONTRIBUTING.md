@@ -28,6 +28,8 @@ streamlit run app.py               # 全功能版，http://localhost:8501
 python3 -m http.server 8080        # 打开 http://localhost:8080/index.html
 ```
 
+线上采用**方案 B（静态优先）**：静态站是主门面（GitHub Pages 自动部署，见 `.github/workflows/deploy-pages.yml`），Streamlit 只保留实时快报专页（`?tab=前线快报&standalone=1`）。两个入口地址在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`）。改静态版时记住它是门面，务必守住图片显示与 `?tab=` 深链。
+
 ## 提交改动
 
 1. Fork 仓库，从最新的 `main` 建一个短生命周期的分支。
@@ -39,17 +41,29 @@ python3 -m http.server 8080        # 打开 http://localhost:8080/index.html
 ### 检查命令
 
 ```bash
-python3 scripts/build_static_data.py --check  # data.js 是否与 data.json 同步
+# 6 项构建门禁（与 CI quality-gate 一致，PR 必过）
 python3 scripts/validate_data.py              # 数据契约 + 倒计时时效
+python3 scripts/build_static_data.py --check  # data.js 是否与 data.json 同步
+python3 scripts/build_header_css.py --check   # 外置 CSS 是否同步
+python3 scripts/build_static_icons.py --check # 图标 / 品牌 SVG 是否同步
+python3 scripts/check_cdn_version.py          # CDN tag 与 static/ 树是否一致（见下）
+python3 scripts/build_font_subset.py --check  # 字体子集是否覆盖全部字符
+
+# 外链巡检与内容发现（非门禁）
 python3 scripts/check_links.py                # 外链存活巡检
 python3 scripts/check_links.py --snapshot     # 巡检并更新前端用的 link-status.json
 python3 scripts/check_links.py --track-content # 顺带记录官网标题/描述变化（供人工复核）
 python3 scripts/discover_tools.py --dry-run    # 拉一批新工具候选（不写 data.json）
 python3 scripts/fetch_qa_news_hub.py           # 从 qa-news-hub 同步订阅源文章种子
 python3 scripts/fetch_news.py                  # 重新生成快报快照（含订阅源）
+
+# 测试
 python3 -m pytest tests/ -q                   # 数据契约 + Streamlit 应用测试
 cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+）
+cd e2e && npm ci && npx e2e run               # 浏览器 E2E 回归（Node 22+ / Chromium）
 ```
+
+> **发版顺序提醒**：静态资源（图标/CSS/字体）进入 `static/` 后，`check_cdn_version.py` 会校验 `CDN_VERSION`（`app.py`）指向的 git tag 的 `static/` 树与当前代码一致。若改了 `static/`，必须先合并改动 → 打出含新树的新 tag → 再用一个 PR 把 `app.py` 的 `CDN_VERSION` 升到该 tag，否则门禁会拦截。详见 [DESIGN.md](DESIGN.md) 第 53 条。
 
 ## 数据维护
 
@@ -102,8 +116,9 @@ cd tests && npm install && npm test           # 静态版 DOM 行为（Node 22+�
 | 想做什么 | 看这里 |
 | --- | --- |
 | 加 / 改工具条目 | `data.json` 对应栏目数组 |
-| 改静态版渲染 | `app.js` + `styles.css`，数据来自 `data.js` |
-| 改 Streamlit 版 | `app.py`，新闻 / 热点 / 对比逻辑都在这里 |
+| 改静态版渲染 | `app.js` + `styles.css`，数据来自 `data.js`（线上主门面） |
+| 改 Streamlit 版 | `app.py`，新闻 / 热点 / 对比逻辑都在这里（线上快报专页，`standalone` 模式见 `is_standalone_news()`） |
+| 改线上入口地址 | `data.json` 的 `siteMeta.staticSiteUrl` / `newsPageUrl`，改后重生成 `data.js` |
 | 改数据契约校验 | `scripts/validate_data.py` |
 | 改静态数据生成 | `scripts/build_static_data.py` |
 | 加新字 / 改文案 | 改完跑 `python3 scripts/build_font_subset.py` 重建字体子集 |
