@@ -631,8 +631,8 @@ def test_category_selector_falls_back_without_pills(app_module, monkeypatch):
 
 
 def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
-    """#160: 剩下的次级栏目统一 L2 聚焦头，首页 hero 与关于我们文章头不受影响。"""
-    for tab in ("技术资源库", "方案中心"):
+    """#160/#211: 所有次级栏目（含关于我们）统一 L2 聚焦头，首页 hero 不受影响。"""
+    for tab in ("技术资源库", "方案中心", "关于我们"):
         at = _app(offline_app / "app.py")
         at.query_params["tab"] = tab
         at.run()
@@ -640,13 +640,7 @@ def test_l2_spotlight_head_unified_across_secondary_tabs(offline_app):
         heads = [m for m in at.markdown if "<header class='spotlight'" in str(m.value)]
         assert len(heads) == 1, (tab, len(heads))
         assert "spotlight-title" in str(heads[0].value)
-
-    at = _app(offline_app / "app.py")
-    at.query_params["tab"] = "关于我们"
-    at.run()
-    assert not any("<header class='spotlight'" in str(m.value) for m in at.markdown), (
-        "关于我们保持 L3 文章头"
-    )
+        assert f"data-spotlight='{tab}'" in str(heads[0].value)
 
 
 @pytest.mark.parametrize("gone", ["MCP", "Prompt", "OpenClaw", "Skill"])
