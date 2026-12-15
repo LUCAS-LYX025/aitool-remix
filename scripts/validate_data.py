@@ -21,13 +21,22 @@ DATA_JS = ROOT / "data.js"
 # 5 unique data sources. prompts / skills / mcps / openClaw are folded into
 # aiResources (each entry carries a `category` of MCP / Prompt / OpenClaw / Skill),
 # so counting them again would double the site total.
-ITEM_KEYS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
+ITEM_KEYS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites",
+             "devResources", "archResources", "opsResources",
+             "embeddedResources", "securityResources", "dataAiResources", "mobileNetworkResources"]
 CATEGORY_MAP = {
     "aiTools": "aiCategories",
     "aiResources": "resourceCategories",
     "techResources": "techCategories",
     "testTools": "testCategories",
     "learningSites": "learningSitesCategories",
+    "devResources": "devCategories",
+    "archResources": "archCategories",
+    "opsResources": "opsCategories",
+    "embeddedResources": "embCategories",
+    "securityResources": "secCategories",
+    "dataAiResources": "daiCategories",
+    "mobileNetworkResources": "mnCategories",
 }
 COMPARE_FIELDS = ("price", "openSource", "api", "chinese", "scenarios")
 RECIPE_REQUIRED = ("id", "scene", "category", "roles", "pain", "tools", "steps", "prompt", "checklist", "tags")

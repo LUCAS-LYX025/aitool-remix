@@ -67,6 +67,20 @@ window.APP_DATA = {
       "tag": "S级·NLP",
       "url": "https://2027.aclweb.org/",
       "window_hours": 144
+    },
+    {
+      "title": "KDD 2027 知识发现与数据挖掘大会（官方）",
+      "target_at": "2027-08-01T09:00:00-07:00",
+      "tag": "S级·数据挖掘",
+      "url": "https://kdd.org/",
+      "window_hours": 120
+    },
+    {
+      "title": "Interspeech 2027 国际语音通信大会（官方）",
+      "target_at": "2027-08-29T09:00:00-03:00",
+      "tag": "S级·语音",
+      "url": "https://www.isca.science/",
+      "window_hours": 120
     }
   ],
   "searchGroups": [
@@ -34718,6 +34732,3668 @@ window.APP_DATA = {
       ]
     }
   ],
+  "devResources": [
+    {
+      "id": "dev1",
+      "name": "React",
+      "url": "https://react.dev",
+      "description": "Meta 开源的 UI 组件库，声明式构建交互式界面。",
+      "category": "前端框架",
+      "tags": [
+        "前端",
+        "组件库",
+        "React",
+        "前端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "前端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev2",
+      "name": "Vue.js",
+      "url": "https://vuejs.org",
+      "description": "渐进式前端框架，易上手且生态完善。",
+      "category": "前端框架",
+      "tags": [
+        "前端",
+        "框架",
+        "Vue",
+        "前端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "前端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev3",
+      "name": "Next.js",
+      "url": "https://nextjs.org",
+      "description": "React 全栈框架，支持 SSR、静态生成与路由。",
+      "category": "前端框架",
+      "tags": [
+        "前端",
+        "全栈",
+        "React",
+        "前端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "前端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev4",
+      "name": "Angular",
+      "url": "https://angular.dev",
+      "description": "Google 的企业级前端框架，提供完整的模块化方案。",
+      "category": "前端框架",
+      "tags": [
+        "前端",
+        "框架",
+        "Angular",
+        "前端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "前端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev5",
+      "name": "Svelte",
+      "url": "https://svelte.dev",
+      "description": "编译时优化的前端框架，运行时开销极小。",
+      "category": "前端框架",
+      "tags": [
+        "前端",
+        "框架",
+        "编译",
+        "前端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "前端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev6",
+      "name": "Spring Boot",
+      "url": "https://spring.io/projects/spring-boot",
+      "description": "Java 企业级应用框架，约定优于配置，快速构建生产级服务。",
+      "category": "后端框架",
+      "tags": [
+        "Java",
+        "后端",
+        "Spring",
+        "后端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "后端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev7",
+      "name": "Django",
+      "url": "https://www.djangoproject.com",
+      "description": "Python 全栈 Web 框架，内置 ORM 与后台管理。",
+      "category": "后端框架",
+      "tags": [
+        "Python",
+        "后端",
+        "Web",
+        "后端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "后端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev8",
+      "name": "FastAPI",
+      "url": "https://fastapi.tiangolo.com",
+      "description": "Python 高性能 API 框架，基于类型注解自动生成文档。",
+      "category": "后端框架",
+      "tags": [
+        "Python",
+        "API",
+        "高性能",
+        "后端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "后端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev9",
+      "name": "Express.js",
+      "url": "https://expressjs.com",
+      "description": "Node.js 极简 Web 框架，生态庞大、灵活轻量。",
+      "category": "后端框架",
+      "tags": [
+        "Node.js",
+        "后端",
+        "Web",
+        "后端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "后端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev10",
+      "name": "NestJS",
+      "url": "https://nestjs.com",
+      "description": "Node.js 企业级渐进框架，融合 OOP/函数式与依赖注入。",
+      "category": "后端框架",
+      "tags": [
+        "Node.js",
+        "后端",
+        "架构",
+        "后端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "后端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev11",
+      "name": "MySQL",
+      "url": "https://www.mysql.com",
+      "description": "最流行的开源关系数据库，广泛用于 Web 应用。",
+      "category": "数据库与存储",
+      "tags": [
+        "数据库",
+        "关系型",
+        "SQL",
+        "数据库与存储"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据库与存储",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev12",
+      "name": "MongoDB",
+      "url": "https://www.mongodb.com",
+      "description": "文档型 NoSQL 数据库，灵活的 JSON 数据模型。",
+      "category": "数据库与存储",
+      "tags": [
+        "数据库",
+        "NoSQL",
+        "文档",
+        "数据库与存储"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据库与存储",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev13",
+      "name": "SQLite",
+      "url": "https://www.sqlite.org",
+      "description": "嵌入式轻量关系数据库，零配置、单文件部署。",
+      "category": "数据库与存储",
+      "tags": [
+        "数据库",
+        "嵌入式",
+        "SQL",
+        "数据库与存储"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据库与存储",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev14",
+      "name": "Elasticsearch",
+      "url": "https://www.elastic.co/elasticsearch",
+      "description": "分布式搜索与分析引擎，支持全文检索与向量检索。",
+      "category": "数据库与存储",
+      "tags": [
+        "搜索",
+        "分析",
+        "ELK",
+        "数据库与存储"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据库与存储",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev15",
+      "name": "Swagger",
+      "url": "https://swagger.io",
+      "description": "OpenAPI 生态的工具链，用于 API 设计、文档与测试。",
+      "category": "API 与文档",
+      "tags": [
+        "API",
+        "OpenAPI",
+        "文档",
+        "API 与文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "API 与文档",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev16",
+      "name": "YApi",
+      "url": "https://yapi.demo.qiniu.io",
+      "description": "可视化 API 管理与 Mock 平台，提升接口协作效率（中文）。",
+      "category": "API 与文档",
+      "tags": [
+        "API",
+        "Mock",
+        "中文",
+        "API 与文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "API 与文档",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev17",
+      "name": "Redoc",
+      "url": "https://github.com/Redocly/redoc",
+      "description": "OpenAPI 文档渲染工具，生成交互式 API 参考文档。",
+      "category": "API 与文档",
+      "tags": [
+        "API",
+        "文档",
+        "开源",
+        "API 与文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "API 与文档",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
+  "archResources": [
+    {
+      "id": "arch1",
+      "name": "TOGAF Standard",
+      "url": "https://www.opengroup.org/togaf",
+      "description": "The Open Group 企业架构标准，核心为 ADM 架构开发方法，当前主推 10th Edition。",
+      "category": "架构方法与原则",
+      "tags": [
+        "企业架构",
+        "标准",
+        "TOGAF",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch2",
+      "name": "Domain Language（DDD）",
+      "url": "https://www.domainlanguage.com",
+      "description": "领域驱动设计提出者 Eric Evans 的官方站，含 DDD Reference 与领域建模资源。",
+      "category": "架构方法与原则",
+      "tags": [
+        "DDD",
+        "领域驱动设计",
+        "建模",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch3",
+      "name": "ADR 架构决策记录",
+      "url": "https://adr.github.io",
+      "description": "架构决策记录社区官网，提供 ADR 模板、实践与决策捕获工具。",
+      "category": "架构方法与原则",
+      "tags": [
+        "ADR",
+        "决策记录",
+        "架构治理",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch4",
+      "name": "arc42",
+      "url": "https://arc42.org",
+      "description": "面向软件架构文档的实用模板与指南，帮助描述、沟通与记录系统架构。",
+      "category": "架构方法与原则",
+      "tags": [
+        "架构文档",
+        "模板",
+        "arc42",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch5",
+      "name": "Martin Fowler 架构指南",
+      "url": "https://martinfowler.com/architecture",
+      "description": "Martin Fowler 的架构专题，汇集架构定义、决策、微服务与重构经典文章。",
+      "category": "架构方法与原则",
+      "tags": [
+        "架构",
+        "重构",
+        "微服务",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch6",
+      "name": "Azure Well-Architected",
+      "url": "https://learn.microsoft.com/zh-cn/azure/well-architected/",
+      "description": "微软官方云架构框架，围绕可靠性、安全、成本、卓越运营与性能五大支柱。",
+      "category": "架构方法与原则",
+      "tags": [
+        "云原生",
+        "架构评审",
+        "微软",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch7",
+      "name": "InfoQ 架构频道",
+      "url": "https://www.infoq.cn/architecture",
+      "description": "企业架构实践与技术趋势资讯，覆盖大厂架构演进与落地案例（中文）。",
+      "category": "架构方法与原则",
+      "tags": [
+        "资讯",
+        "架构实践",
+        "中文",
+        "架构方法与原则"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构方法与原则",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch8",
+      "name": "microservices.io",
+      "url": "https://microservices.io",
+      "description": "Chris Richardson 的微服务模式语言，含服务拆分、API 网关、数据管理等模式（有中文）。",
+      "category": "微服务与分布式",
+      "tags": [
+        "微服务",
+        "设计模式",
+        "分布式",
+        "微服务与分布式"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "微服务与分布式",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch9",
+      "name": "Istio",
+      "url": "https://istio.io",
+      "description": "服务网格，为微服务提供服务发现、流量管理、可观测与零信任安全。",
+      "category": "微服务与分布式",
+      "tags": [
+        "服务网格",
+        "流量管理",
+        "CNCF",
+        "微服务与分布式"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "微服务与分布式",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch10",
+      "name": "Kong Gateway",
+      "url": "https://konghq.com",
+      "description": "云原生 API 网关，提供路由、插件生态与 AI Gateway 能力。",
+      "category": "微服务与分布式",
+      "tags": [
+        "API 网关",
+        "微服务",
+        "插件",
+        "微服务与分布式"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "微服务与分布式",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch11",
+      "name": "Apache APISIX",
+      "url": "https://apisix.apache.org",
+      "description": "Apache 顶级项目的云原生 API/AI 网关，支持动态路由与插件热加载。",
+      "category": "微服务与分布式",
+      "tags": [
+        "API 网关",
+        "云原生",
+        "Apache",
+        "微服务与分布式"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "微服务与分布式",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch12",
+      "name": "System Design Primer",
+      "url": "https://github.com/donnemartin/system-design-primer",
+      "description": "开源系统设计教材，覆盖可扩展架构核心概念、案例与 Anki 卡片（含中文）。",
+      "category": "系统设计参考",
+      "tags": [
+        "系统设计",
+        "可扩展性",
+        "面试",
+        "系统设计参考"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "系统设计参考",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch13",
+      "name": "awesome-scalability",
+      "url": "https://github.com/binhnguyennus/awesome-scalability",
+      "description": "大规模可扩展、高可用系统设计阅读清单，整理各大公司生产实践。",
+      "category": "系统设计参考",
+      "tags": [
+        "可扩展性",
+        "高可用",
+        "案例",
+        "系统设计参考"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "系统设计参考",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch14",
+      "name": "C4 model",
+      "url": "https://c4model.com",
+      "description": "Simon Brown 的软件架构可视化模型，定义上下文、容器、组件、代码四层抽象。",
+      "category": "架构图与可视化",
+      "tags": [
+        "架构图",
+        "可视化",
+        "C4",
+        "架构图与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构图与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch15",
+      "name": "Structurizr",
+      "url": "https://structurizr.com",
+      "description": "C4 模型作者的架构即代码工具，用 DSL 定义模型并生成多视图图表。",
+      "category": "架构图与可视化",
+      "tags": [
+        "架构即代码",
+        "C4",
+        "建模",
+        "架构图与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构图与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch16",
+      "name": "PlantUML",
+      "url": "https://plantuml.com",
+      "description": "用文本描述生成 UML 与架构图的开源工具，支持时序图、组件图、部署图。",
+      "category": "架构图与可视化",
+      "tags": [
+        "UML",
+        "架构图",
+        "开源",
+        "架构图与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构图与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch17",
+      "name": "draw.io",
+      "url": "https://www.drawio.com",
+      "description": "免费开源在线/桌面图表工具，支持流程图、UML 与 C4 模板，可本地保存。",
+      "category": "架构图与可视化",
+      "tags": [
+        "绘图",
+        "流程图",
+        "开源",
+        "架构图与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构图与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
+  "opsResources": [
+    {
+      "id": "ops1",
+      "name": "Kubernetes",
+      "url": "https://kubernetes.io",
+      "description": "CNCF 容器编排引擎，自动化部署、弹性伸缩与管理容器化应用。",
+      "category": "容器与编排",
+      "tags": [
+        "容器",
+        "编排",
+        "CNCF",
+        "容器与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "容器与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops2",
+      "name": "Helm",
+      "url": "https://helm.sh",
+      "description": "Kubernetes 包管理器，用 Chart 定义、安装、升级与回滚复杂应用。",
+      "category": "容器与编排",
+      "tags": [
+        "K8s",
+        "包管理",
+        "CNCF",
+        "容器与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "容器与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops3",
+      "name": "Podman",
+      "url": "https://podman.io",
+      "description": "无守护进程的开源容器引擎，兼容 OCI 标准，更安全轻量。",
+      "category": "容器与编排",
+      "tags": [
+        "容器",
+        "无守护",
+        "开源",
+        "容器与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "容器与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops4",
+      "name": "K3s",
+      "url": "https://k3s.io",
+      "description": "轻量级 Kubernetes 发行版，适合边缘计算、IoT 与本地开发。",
+      "category": "容器与编排",
+      "tags": [
+        "K8s",
+        "轻量",
+        "边缘",
+        "容器与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "容器与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops5",
+      "name": "containerd",
+      "url": "https://containerd.io",
+      "description": "行业标准容器运行时，被 Docker 与 Kubernetes 广泛采用。",
+      "category": "容器与编排",
+      "tags": [
+        "容器运行时",
+        "CNCF",
+        "开源",
+        "容器与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "容器与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops6",
+      "name": "Jenkins",
+      "url": "https://www.jenkins.io",
+      "description": "开源自动化服务器，2000+ 插件覆盖从 CI 到复杂持续交付流水线。",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "CI/CD",
+        "自动化",
+        "开源",
+        "CI/CD 与交付"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CI/CD 与交付",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops7",
+      "name": "GitLab CI/CD",
+      "url": "https://about.gitlab.com",
+      "description": "与 GitLab 深度集成的持续集成与交付，用 .gitlab-ci.yml 定义流水线。",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "CI/CD",
+        "GitLab",
+        "流水线",
+        "CI/CD 与交付"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CI/CD 与交付",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops8",
+      "name": "Argo CD",
+      "url": "https://argo-cd.readthedocs.io",
+      "description": "面向 Kubernetes 的声明式 GitOps 持续交付工具，以 Git 为期望状态源，自动同步与回滚。",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "GitOps",
+        "K8s",
+        "持续交付",
+        "CI/CD 与交付"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CI/CD 与交付",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops9",
+      "name": "Tekton",
+      "url": "https://tekton.dev",
+      "description": "Kubernetes 原生 CI/CD 框架，提供标准化的构建与部署流水线。",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "CI/CD",
+        "K8s",
+        "流水线",
+        "CI/CD 与交付"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CI/CD 与交付",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops10",
+      "name": "Drone",
+      "url": "https://www.drone.io",
+      "description": "基于容器的轻量 CI/CD 平台，Pipeline 用 YAML 定义，配置简单。",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "CI/CD",
+        "容器",
+        "开源",
+        "CI/CD 与交付"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CI/CD 与交付",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops11",
+      "name": "Prometheus",
+      "url": "https://prometheus.io",
+      "description": "开源指标监控与告警工具包，多维时间序列模型与 PromQL，CNCF 毕业项目。",
+      "category": "监控与可观测",
+      "tags": [
+        "监控",
+        "指标",
+        "CNCF",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops12",
+      "name": "Grafana",
+      "url": "https://grafana.com",
+      "description": "开源可视化与可观测平台，统一 150+ 数据源的仪表盘、告警与分析。",
+      "category": "监控与可观测",
+      "tags": [
+        "可视化",
+        "仪表盘",
+        "可观测",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops13",
+      "name": "OpenTelemetry",
+      "url": "https://opentelemetry.io",
+      "description": "厂商中立的可观测性框架，统一 Trace/Metric/Log 的 API、SDK 与 Collector。",
+      "category": "监控与可观测",
+      "tags": [
+        "可观测",
+        "链路追踪",
+        "CNCF",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops14",
+      "name": "ELK Stack",
+      "url": "https://www.elastic.co",
+      "description": "Elasticsearch+Logstash+Kibana 日志与数据分析套件，覆盖采集、检索与可视化。",
+      "category": "监控与可观测",
+      "tags": [
+        "日志分析",
+        "搜索",
+        "ELK",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops15",
+      "name": "Grafana Loki",
+      "url": "https://grafana.com/oss/loki/",
+      "description": "标签索引的轻量日志聚合系统，与 Grafana 无缝联动。",
+      "category": "监控与可观测",
+      "tags": [
+        "日志聚合",
+        "Grafana",
+        "开源",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops16",
+      "name": "Jaeger",
+      "url": "https://www.jaegertracing.io",
+      "description": "分布式链路追踪系统，微服务架构的 APM 与调用链分析方案。",
+      "category": "监控与可观测",
+      "tags": [
+        "链路追踪",
+        "APM",
+        "CNCF",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops17",
+      "name": "Terraform",
+      "url": "https://www.terraform.io",
+      "description": "HashiCorp 的声明式基础设施即代码工具，用 HCL 版本化管理跨云资源。",
+      "category": "基础设施即代码",
+      "tags": [
+        "IaC",
+        "跨云",
+        "HashiCorp",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "基础设施即代码",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops18",
+      "name": "Ansible",
+      "url": "https://www.ansible.com",
+      "description": "无 Agent 的 IT 自动化平台，用 YAML Playbook 做配置管理与应用部署。",
+      "category": "基础设施即代码",
+      "tags": [
+        "自动化",
+        "配置管理",
+        "开源",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "基础设施即代码",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops19",
+      "name": "Packer",
+      "url": "https://www.packer.io",
+      "description": "自动化构建跨云平台机器镜像的工具，一次定义多平台一致镜像。",
+      "category": "基础设施即代码",
+      "tags": [
+        "镜像构建",
+        "HashiCorp",
+        "IaC",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "基础设施即代码",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
+  "embeddedResources": [
+    {
+      "id": "emb1",
+      "name": "STM32Cube",
+      "url": "https://www.st.com/content/st_com/en/stm32-mcu-developer-zone.html",
+      "description": "意法半导体 STM32 官方开发生态，含 CubeMX 配置、CubeIDE、CubeProgrammer 与嵌入式 AI 扩展。",
+      "category": "单片机与开发板",
+      "tags": [
+        "STM32",
+        "ST",
+        "MCU",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "单片机与开发板",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb2",
+      "name": "Arduino",
+      "url": "https://www.arduino.cc",
+      "description": "开源电子原型平台，板卡、IDE 与海量社区项目，入门嵌入式与快速验证首选。",
+      "category": "单片机与开发板",
+      "tags": [
+        "Arduino",
+        "原型",
+        "开源硬件",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "单片机与开发板",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb3",
+      "name": "Raspberry Pi",
+      "url": "https://www.raspberrypi.com",
+      "description": "树莓派官方站，单板计算机与 Pico 系列微控制器的文档、系统与社区资源。",
+      "category": "单片机与开发板",
+      "tags": [
+        "树莓派",
+        "SBC",
+        "Pico",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "单片机与开发板",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb4",
+      "name": "ESP32 / ESP-IDF",
+      "url": "https://docs.espressif.com",
+      "description": "乐鑫官方物联网开发框架与文档，覆盖 Wi-Fi、蓝牙、Matter 及 ESP32 全系列。",
+      "category": "单片机与开发板",
+      "tags": [
+        "ESP32",
+        "乐鑫",
+        "IoT",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "单片机与开发板",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb5",
+      "name": "NXP MCUXpresso",
+      "url": "https://www.nxp.com",
+      "description": "恩智浦 Arm Cortex-M MCU 官方 SDK 与工具链，含驱动、RTOS 与中间件。",
+      "category": "单片机与开发板",
+      "tags": [
+        "NXP",
+        "i.MX",
+        "LPC",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "单片机与开发板",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb6",
+      "name": "PlatformIO",
+      "url": "https://platformio.org",
+      "description": "跨平台嵌入式开发生态，VS Code 扩展支持 40+ 平台、2000+ 板卡与统一构建调试。",
+      "category": "单片机与开发板",
+      "tags": [
+        "VSCode",
+        "构建",
+        "跨平台",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "单片机与开发板",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb7",
+      "name": "KiCad",
+      "url": "https://www.kicad.org",
+      "description": "开源 EDA 套件，原理图、PCB 布局与 3D 查看一体化，官方文档完整。",
+      "category": "EDA与电路设计",
+      "tags": [
+        "EDA",
+        "PCB",
+        "原理图",
+        "EDA与电路设计"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "EDA与电路设计",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb8",
+      "name": "Altium Designer",
+      "url": "https://www.altium.com",
+      "description": "商业级 PCB 设计工具，配合 Altium 365 实现云端协同与数据管理。",
+      "category": "EDA与电路设计",
+      "tags": [
+        "PCB",
+        "商业",
+        "协同",
+        "EDA与电路设计"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "EDA与电路设计",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb9",
+      "name": "嘉立创EDA",
+      "url": "https://lceda.cn",
+      "description": "国产免费在线 EDA，原理图与 PCB 设计，配套立创商城与 PCB 打样服务。",
+      "category": "EDA与电路设计",
+      "tags": [
+        "国产",
+        "在线",
+        "立创",
+        "EDA与电路设计"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "EDA与电路设计",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb10",
+      "name": "立创开源硬件平台",
+      "url": "https://oshwhub.com",
+      "description": "开源 PCB 项目与参考设计社区，可直接复用 matured 方案与 BOM。",
+      "category": "EDA与电路设计",
+      "tags": [
+        "开源硬件",
+        "参考设计",
+        "社区",
+        "EDA与电路设计"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "EDA与电路设计",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb11",
+      "name": "FreeRTOS",
+      "url": "https://www.freertos.org",
+      "description": "MIT 许可的嵌入式实时操作系统，AWS 维护，支持 40+ 架构并提供 LTS 版本。",
+      "category": "RTOS实时系统",
+      "tags": [
+        "RTOS",
+        "MIT",
+        "AWS",
+        "RTOS实时系统"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "RTOS实时系统",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb12",
+      "name": "Zephyr",
+      "url": "https://www.zephyrproject.org",
+      "description": "Linux 基金会旗下实时操作系统，Apache-2.0，多架构、功能安全导向。",
+      "category": "RTOS实时系统",
+      "tags": [
+        "RTOS",
+        "Linux基金会",
+        "Apache",
+        "RTOS实时系统"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "RTOS实时系统",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb13",
+      "name": "RT-Thread",
+      "url": "https://www.rt-thread.org",
+      "description": "国产开源 RTOS，组件与软件包生态丰富，中文文档完善。",
+      "category": "RTOS实时系统",
+      "tags": [
+        "国产",
+        "RTOS",
+        "中文",
+        "RTOS实时系统"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "RTOS实时系统",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb14",
+      "name": "Eclipse ThreadX",
+      "url": "https://threadx.io",
+      "description": "原 Azure RTOS，现属 Eclipse 基金会，MIT 许可并提供汽车/医疗安全认证。",
+      "category": "RTOS实时系统",
+      "tags": [
+        "RTOS",
+        "Eclipse",
+        "安全认证",
+        "RTOS实时系统"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "RTOS实时系统",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb15",
+      "name": "Apache NuttX",
+      "url": "https://nuttx.apache.org",
+      "description": "类 POSIX 实时操作系统，支持 ARM、RISC-V 等架构，Apache 顶级项目。",
+      "category": "RTOS实时系统",
+      "tags": [
+        "RTOS",
+        "POSIX",
+        "Apache",
+        "RTOS实时系统"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "RTOS实时系统",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb16",
+      "name": "SEGGER",
+      "url": "https://www.segger.com",
+      "description": "J-Link 调试器、Ozone、SystemView 与 Embedded Studio 等嵌入式开发调试工具。",
+      "category": "硬件调试与工具链",
+      "tags": [
+        "J-Link",
+        "调试",
+        "IDE",
+        "硬件调试与工具链"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "硬件调试与工具链",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb17",
+      "name": "Keil MDK",
+      "url": "https://www.keil.arm.com",
+      "description": "Arm 官方 Cortex-M 开发工具套件，含 µVision、CMSIS 与编译器。",
+      "category": "硬件调试与工具链",
+      "tags": [
+        "Arm",
+        "IDE",
+        "CMSIS",
+        "硬件调试与工具链"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "硬件调试与工具链",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb18",
+      "name": "IAR Embedded Workbench",
+      "url": "https://www.iar.com",
+      "description": "多架构嵌入式开发 IDE，集成 C-STAT 静态分析与功能安全认证。",
+      "category": "硬件调试与工具链",
+      "tags": [
+        "IDE",
+        "静态分析",
+        "功能安全",
+        "硬件调试与工具链"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "硬件调试与工具链",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb19",
+      "name": "Arm CMSIS",
+      "url": "https://arm-software.github.io/CMSIS_6/",
+      "description": "Cortex-M 标准软件接口，含 DSP/NN 库与 CMSIS-Pack 分发机制。",
+      "category": "硬件调试与工具链",
+      "tags": [
+        "Arm",
+        "接口标准",
+        "DSP",
+        "硬件调试与工具链"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "硬件调试与工具链",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb20",
+      "name": "阿里云物联网平台",
+      "url": "https://www.aliyun.com/product/iot",
+      "description": "设备接入、规则引擎与 OTA 管理的一站式 IoT 平台。",
+      "category": "物联网平台",
+      "tags": [
+        "阿里云",
+        "IoT",
+        "OTA",
+        "物联网平台"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "物联网平台",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb21",
+      "name": "AWS IoT Core",
+      "url": "https://aws.amazon.com/iot-core",
+      "description": "托管 MQTT 消息、设备影子与规则引擎，含 Device Advisor 设备测试。",
+      "category": "物联网平台",
+      "tags": [
+        "AWS",
+        "MQTT",
+        "设备影子",
+        "物联网平台"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "物联网平台",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb22",
+      "name": "Azure IoT Hub",
+      "url": "https://learn.microsoft.com/azure/iot-hub/",
+      "description": "微软设备连接与管理平台，含设备预配服务与 IoT Edge。",
+      "category": "物联网平台",
+      "tags": [
+        "Azure",
+        "设备管理",
+        "IoT Edge",
+        "物联网平台"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "物联网平台",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
+  "securityResources": [
+    {
+      "id": "sec1",
+      "name": "Kali Linux",
+      "url": "https://www.kali.org",
+      "description": "渗透测试专用 Linux 发行版，预置全套安全工具与完整文档。",
+      "category": "渗透测试",
+      "tags": [
+        "Kali",
+        "渗透",
+        "Linux",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec2",
+      "name": "OWASP",
+      "url": "https://owasp.org",
+      "description": "开放 Web 应用安全项目，Top 10、Cheat Sheet 与 SAMM 等权威资源入口。",
+      "category": "渗透测试",
+      "tags": [
+        "OWASP",
+        "Web安全",
+        "标准",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec3",
+      "name": "OWASP WSTG",
+      "url": "https://owasp.org/www-project-web-security-testing-guide/",
+      "description": "Web 安全测试指南，黑盒测试标准方法论，当前稳定版 v4.2。",
+      "category": "渗透测试",
+      "tags": [
+        "WSTG",
+        "测试指南",
+        "OWASP",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec4",
+      "name": "OWASP ASVS",
+      "url": "https://asvs.owasp.org",
+      "description": "应用安全验证标准，需求型安全检查清单，当前 v5.0。",
+      "category": "渗透测试",
+      "tags": [
+        "ASVS",
+        "验证标准",
+        "OWASP",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec5",
+      "name": "MITRE ATT&CK",
+      "url": "https://attack.mitre.org",
+      "description": "对抗者战术与技术知识库，红队与威胁建模的事实标准。",
+      "category": "渗透测试",
+      "tags": [
+        "ATT&CK",
+        "红队",
+        "威胁建模",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec6",
+      "name": "Metasploit Framework",
+      "url": "https://www.metasploit.com",
+      "description": "全球使用最广的渗透测试与漏洞利用框架，Rapid7 与社区共建。",
+      "category": "渗透测试",
+      "tags": [
+        "Metasploit",
+        "漏洞利用",
+        "框架",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec7",
+      "name": "Nmap",
+      "url": "https://nmap.org",
+      "description": "网络发现与安全审计工具，含 Zenmap、Ncat、Nping 等套件。",
+      "category": "渗透测试",
+      "tags": [
+        "端口扫描",
+        "网络发现",
+        "开源",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec8",
+      "name": "Wireshark",
+      "url": "https://www.wireshark.org",
+      "description": "世界领先的网络协议分析器，深度检查数百种协议流量。",
+      "category": "渗透测试",
+      "tags": [
+        "抓包",
+        "协议分析",
+        "开源",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec9",
+      "name": "sqlmap",
+      "url": "https://sqlmap.org",
+      "description": "自动化 SQL 注入检测与数据库接管工具，支持多种数据库与注入技术。",
+      "category": "渗透测试",
+      "tags": [
+        "SQL注入",
+        "自动化",
+        "开源",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec10",
+      "name": "Burp Suite",
+      "url": "https://portswigger.net",
+      "description": "PortSwigger 出品的 Web 应用安全测试平台，代理、扫描与渗透一体化。",
+      "category": "渗透测试",
+      "tags": [
+        "Burp",
+        "Web安全",
+        "代理",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec11",
+      "name": "Hashcat",
+      "url": "https://hashcat.net",
+      "description": "高级密码恢复工具，支持多种哈希类型的 GPU 加速破解。",
+      "category": "密码学",
+      "tags": [
+        "密码破解",
+        "GPU",
+        "哈希",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec12",
+      "name": "John the Ripper",
+      "url": "https://www.openwall.com/john/",
+      "description": "经典离线密码破解工具，支持多平台与多种哈希格式。",
+      "category": "密码学",
+      "tags": [
+        "密码破解",
+        "离线",
+        "开源",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec13",
+      "name": "OpenSSL",
+      "url": "https://openssl-library.org",
+      "description": "通用密码学与安全通信工具库，v3.0 起采用 Apache 2.0 许可。",
+      "category": "密码学",
+      "tags": [
+        "TLS",
+        "加密",
+        "开源",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec14",
+      "name": "libsodium",
+      "url": "https://libsodium.org",
+      "description": "易用的现代密码库，涵盖加密、签名与 Argon2 口令哈希。",
+      "category": "密码学",
+      "tags": [
+        "加密库",
+        "Argon2",
+        "现代",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec15",
+      "name": "Bouncy Castle",
+      "url": "https://www.bouncycastle.org",
+      "description": "Java/C# 开源密码学 API，已支持 ML-KEM 等后量子算法。",
+      "category": "密码学",
+      "tags": [
+        "Java",
+        "PQC",
+        "加密库",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec16",
+      "name": "NIST CSRC",
+      "url": "https://csrc.nist.gov",
+      "description": "美国 NIST 密码学与安全标准中心，含后量子密码标准化与控制目录。",
+      "category": "密码学",
+      "tags": [
+        "NIST",
+        "标准",
+        "PQC",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec17",
+      "name": "NVD",
+      "url": "https://nvd.nist.gov",
+      "description": "美国国家漏洞数据库，CVE 与 CVSS 评分的权威数据源。",
+      "category": "漏洞情报",
+      "tags": [
+        "CVE",
+        "CVSS",
+        "漏洞库",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec18",
+      "name": "CISA KEV",
+      "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+      "description": "已知被利用漏洞目录，标记在野实战利用的高危漏洞。",
+      "category": "漏洞情报",
+      "tags": [
+        "KEV",
+        "在野利用",
+        "CISA",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec19",
+      "name": "CNNVD",
+      "url": "https://www.cnnvd.org.cn",
+      "description": "国家信息安全漏洞库，中国官方漏洞收集与通报平台。",
+      "category": "漏洞情报",
+      "tags": [
+        "国产",
+        "漏洞库",
+        "官方",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec20",
+      "name": "OpenVAS / Greenbone",
+      "url": "https://openvas.org",
+      "description": "开源漏洞扫描器，社区版免费，支持认证扫描与大规模并发。",
+      "category": "漏洞情报",
+      "tags": [
+        "漏洞扫描",
+        "开源",
+        "Greenbone",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec21",
+      "name": "Nuclei",
+      "url": "https://projectdiscovery.io",
+      "description": "ProjectDiscovery 出品的模板化漏洞扫描器，社区模板库庞大。",
+      "category": "漏洞情报",
+      "tags": [
+        "模板扫描",
+        "开源",
+        "自动化",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec22",
+      "name": "CVSS",
+      "url": "https://www.first.org/cvss/",
+      "description": "通用漏洞评分规范，官方提供计算器与指标定义。",
+      "category": "漏洞情报",
+      "tags": [
+        "CVSS",
+        "评分",
+        "标准",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec23",
+      "name": "CIS Benchmarks",
+      "url": "https://www.cisecurity.org/cis-benchmarks",
+      "description": "25+ 厂商产品的安全配置加固指南，非商业用途可免费下载。",
+      "category": "安全加固",
+      "tags": [
+        "CIS",
+        "基线",
+        "加固",
+        "安全加固"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全加固",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec24",
+      "name": "OpenSCAP",
+      "url": "https://www.open-scap.org",
+      "description": "基于 SCAP 标准的开源配置核查与漏洞扫描工具集。",
+      "category": "安全加固",
+      "tags": [
+        "SCAP",
+        "合规",
+        "开源",
+        "安全加固"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全加固",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec25",
+      "name": "Lynis",
+      "url": "https://cisofy.com/lynis/",
+      "description": "Linux/Unix 系统审计与加固检查工具，GPL 开源，支持合规测试。",
+      "category": "安全加固",
+      "tags": [
+        "审计",
+        "加固",
+        "Linux",
+        "安全加固"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全加固",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec26",
+      "name": "NIST CSF",
+      "url": "https://www.nist.gov/cyberframework",
+      "description": "NIST 网络安全框架 2.0，通用风险管理框架。",
+      "category": "合规标准",
+      "tags": [
+        "NIST",
+        "风险管理",
+        "框架",
+        "合规标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "合规标准",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec27",
+      "name": "PCI DSS",
+      "url": "https://www.pcisecuritystandards.org",
+      "description": "支付卡行业数据安全标准，当前 v4.0.1。",
+      "category": "合规标准",
+      "tags": [
+        "支付",
+        "合规",
+        "PCI",
+        "合规标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "合规标准",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec28",
+      "name": "OWASP ZAP",
+      "url": "https://www.zaproxy.org",
+      "description": "开源 Web 应用动态安全扫描器，适合自动化与 CI 集成。",
+      "category": "渗透测试",
+      "tags": [
+        "DAST",
+        "开源",
+        "OWASP",
+        "渗透测试"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "渗透测试",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
+  "dataAiResources": [
+    {
+      "id": "dai1",
+      "name": "Apache Airflow",
+      "url": "https://airflow.apache.org",
+      "description": "DAG 批处理工作流编排平台，生态提供者包丰富。",
+      "category": "数据管道与编排",
+      "tags": [
+        "编排",
+        "DAG",
+        "Apache",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai2",
+      "name": "dbt",
+      "url": "https://docs.getdbt.com",
+      "description": "SQL 优先的数据转换与建模工具，Developer Hub 文档完善。",
+      "category": "数据管道与编排",
+      "tags": [
+        "SQL",
+        "建模",
+        "转换",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai3",
+      "name": "Dagster",
+      "url": "https://dagster.io",
+      "description": "以资产为中心的现代数据编排平台。",
+      "category": "数据管道与编排",
+      "tags": [
+        "编排",
+        "资产",
+        "开源",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai4",
+      "name": "Airbyte",
+      "url": "https://airbyte.com",
+      "description": "开源数据摄取与同步平台，提供 600+ 连接器。",
+      "category": "数据管道与编排",
+      "tags": [
+        "ELT",
+        "连接器",
+        "开源",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai5",
+      "name": "Apache Kafka",
+      "url": "https://kafka.apache.org",
+      "description": "分布式事件流平台，高吞吐实时数据管道基础。",
+      "category": "数据管道与编排",
+      "tags": [
+        "消息队列",
+        "流处理",
+        "Apache",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai6",
+      "name": "Apache Flink",
+      "url": "https://flink.apache.org",
+      "description": "流批一体的有状态计算框架，低延迟实时处理。",
+      "category": "数据管道与编排",
+      "tags": [
+        "流计算",
+        "实时",
+        "Apache",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai7",
+      "name": "Apache Spark",
+      "url": "https://spark.apache.org",
+      "description": "大规模统一数据分析引擎，含 MLlib 与 Spark SQL。",
+      "category": "数据管道与编排",
+      "tags": [
+        "大数据",
+        "计算引擎",
+        "Apache",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai8",
+      "name": "Ray",
+      "url": "https://www.ray.io",
+      "description": "分布式计算框架，统一 Data/Train/Tune/Serve 的 AI 负载。",
+      "category": "数据管道与编排",
+      "tags": [
+        "分布式",
+        "AI",
+        "开源",
+        "数据管道与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据管道与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai9",
+      "name": "Snowflake",
+      "url": "https://www.snowflake.com",
+      "description": "云数据仓库，支持 Snowpark 与弹性计算分离。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "数仓",
+        "云原生",
+        "SQL",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai10",
+      "name": "Databricks",
+      "url": "https://www.databricks.com",
+      "description": "湖仓一体平台，Unity Catalog 统一数据与 AI 治理。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "湖仓",
+        "Spark",
+        "治理",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai11",
+      "name": "BigQuery",
+      "url": "https://cloud.google.com/bigquery",
+      "description": "Google 全托管 PB 级数仓，支持 BigQuery ML 与向量检索。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "GCP",
+        "数仓",
+        "Serverless",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai12",
+      "name": "ClickHouse",
+      "url": "https://clickhouse.com",
+      "description": "高性能列式实时分析数据库，OLAP 场景首选之一。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "OLAP",
+        "列式",
+        "开源",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai13",
+      "name": "DuckDB",
+      "url": "https://duckdb.org",
+      "description": "进程内分析数据库，被称为数据 science 界的 SQLite。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "嵌入式",
+        "OLAP",
+        "开源",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai14",
+      "name": "Apache Iceberg",
+      "url": "https://iceberg.apache.org",
+      "description": "开放表格式，为数据湖提供 ACID 与快照能力。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "表格式",
+        "数据湖",
+        "Apache",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai15",
+      "name": "Delta Lake",
+      "url": "https://delta.io",
+      "description": "数据湖事务表格式，支持 ACID 与批流统一。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "表格式",
+        "ACID",
+        "开源",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai16",
+      "name": "Trino",
+      "url": "https://trino.io",
+      "description": "分布式 SQL 查询引擎，支持跨数据源联邦查询。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "SQL",
+        "联邦查询",
+        "开源",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai17",
+      "name": "Apache Superset",
+      "url": "https://superset.apache.org",
+      "description": "开源数据探索与可视化平台，40+ 内置图表类型。",
+      "category": "BI与可视化",
+      "tags": [
+        "BI",
+        "可视化",
+        "Apache",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "BI与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai18",
+      "name": "Metabase",
+      "url": "https://www.metabase.com",
+      "description": "开源 BI 平台，非技术人员也能快速搭建数据看板。",
+      "category": "BI与可视化",
+      "tags": [
+        "BI",
+        "开源",
+        "看板",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "BI与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai19",
+      "name": "Power BI",
+      "url": "https://powerbi.microsoft.com",
+      "description": "微软 BI 与 Fabric 分析套件，桌面与服务协同。",
+      "category": "BI与可视化",
+      "tags": [
+        "微软",
+        "BI",
+        "DAX",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "BI与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai20",
+      "name": "MLflow",
+      "url": "https://mlflow.org",
+      "description": "开源 MLOps 平台，实验追踪、模型注册与模型服务。",
+      "category": "MLOps",
+      "tags": [
+        "实验追踪",
+        "模型注册",
+        "开源",
+        "MLOps"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "MLOps",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai21",
+      "name": "Weights & Biases",
+      "url": "https://wandb.ai",
+      "description": "实验追踪与模型管理平台，Weave 支持 LLM 应用评估。",
+      "category": "MLOps",
+      "tags": [
+        "实验追踪",
+        "可视化",
+        "LLM",
+        "MLOps"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "MLOps",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai22",
+      "name": "Kubeflow",
+      "url": "https://www.kubeflow.org",
+      "description": "Kubernetes 原生机器学习平台，覆盖流水线到服务。",
+      "category": "MLOps",
+      "tags": [
+        "K8s",
+        "流水线",
+        "开源",
+        "MLOps"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "MLOps",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai23",
+      "name": "DVC",
+      "url": "https://dvc.org",
+      "description": "数据与模型版本控制工具，被称为数据的 Git。",
+      "category": "MLOps",
+      "tags": [
+        "版本控制",
+        "数据",
+        "开源",
+        "MLOps"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "MLOps",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai24",
+      "name": "LangChain",
+      "url": "https://docs.langchain.com",
+      "description": "大模型应用开发框架，含 LangGraph 编排与 LangSmith  observability。",
+      "category": "LLM应用开发",
+      "tags": [
+        "LLM",
+        "Agent",
+        "框架",
+        "LLM应用开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "LLM应用开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai25",
+      "name": "LlamaIndex",
+      "url": "https://docs.llamaindex.ai",
+      "description": "数据连接、索引与 RAG 检索框架，支持 Python 与 TypeScript。",
+      "category": "LLM应用开发",
+      "tags": [
+        "RAG",
+        "索引",
+        "框架",
+        "LLM应用开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "LLM应用开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai26",
+      "name": "Ollama",
+      "url": "https://ollama.com",
+      "description": "本地运行开源大模型的工具，一条命令启动与管理模型。",
+      "category": "LLM应用开发",
+      "tags": [
+        "本地部署",
+        "LLM",
+        "开源",
+        "LLM应用开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "LLM应用开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai27",
+      "name": "vLLM",
+      "url": "https://vllm.ai",
+      "description": "高吞吐大模型推理与服务引擎，PagedAttention 提升显存效率。",
+      "category": "LLM应用开发",
+      "tags": [
+        "推理",
+        "服务",
+        "开源",
+        "LLM应用开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "LLM应用开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai28",
+      "name": "Langfuse",
+      "url": "https://langfuse.com",
+      "description": "开源 LLMOps 平台，追踪、评估与提示词管理一体化。",
+      "category": "LLM应用开发",
+      "tags": [
+        "可观测",
+        "评估",
+        "开源",
+        "LLM应用开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "LLM应用开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
+  "mobileNetworkResources": [
+    {
+      "id": "mn1",
+      "name": "Android Developers",
+      "url": "https://developer.android.com",
+      "description": "安卓官方开发者文档，含指南、API 参考、Codelab 与示例。",
+      "category": "Android开发",
+      "tags": [
+        "安卓",
+        "官方",
+        "文档",
+        "Android开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Android开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn2",
+      "name": "Android Studio",
+      "url": "https://developer.android.com/studio",
+      "description": "官方集成开发环境，含模拟器、性能分析与命令行工具。",
+      "category": "Android开发",
+      "tags": [
+        "IDE",
+        "模拟器",
+        "官方",
+        "Android开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Android开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn3",
+      "name": "Jetpack Compose",
+      "url": "https://developer.android.com/develop/ui/compose/documentation",
+      "description": "Android 现代声明式 UI 工具包官方文档与教程。",
+      "category": "Android开发",
+      "tags": [
+        "Compose",
+        "UI",
+        "Kotlin",
+        "Android开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Android开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn4",
+      "name": "Kotlin",
+      "url": "https://kotlinlang.org",
+      "description": "Kotlin 语言官方文档，Android 首选开发语言。",
+      "category": "Android开发",
+      "tags": [
+        "Kotlin",
+        "语言",
+        "官方",
+        "Android开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "Android开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn5",
+      "name": "Apple Developer",
+      "url": "https://developer.apple.com/documentation",
+      "description": "苹果官方开发者文档库，覆盖 iOS/macOS 等全平台 API。",
+      "category": "iOS开发",
+      "tags": [
+        "苹果",
+        "iOS",
+        "官方",
+        "iOS开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "iOS开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn6",
+      "name": "Swift",
+      "url": "https://swift.org",
+      "description": "Swift 语言官方站与《The Swift Programming Language》电子书。",
+      "category": "iOS开发",
+      "tags": [
+        "Swift",
+        "语言",
+        "开源",
+        "iOS开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "iOS开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn7",
+      "name": "SwiftUI",
+      "url": "https://developer.apple.com/documentation/swiftui",
+      "description": "苹果声明式 UI 框架官方文档，跨 Apple 平台复用。",
+      "category": "iOS开发",
+      "tags": [
+        "SwiftUI",
+        "UI",
+        "苹果",
+        "iOS开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "iOS开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn8",
+      "name": "Flutter",
+      "url": "https://docs.flutter.dev",
+      "description": "Google 跨平台 UI 框架，单代码库构建多端应用。",
+      "category": "跨平台开发",
+      "tags": [
+        "Flutter",
+        "跨平台",
+        "Google",
+        "跨平台开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "跨平台开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn9",
+      "name": "Dart",
+      "url": "https://dart.dev",
+      "description": "Flutter 所使用的 Dart 语言官方文档与工具。",
+      "category": "跨平台开发",
+      "tags": [
+        "Dart",
+        "语言",
+        "官方",
+        "跨平台开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "跨平台开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn10",
+      "name": "React Native",
+      "url": "https://reactnative.dev",
+      "description": "Meta 维护的跨平台框架，用 React 构建原生应用。",
+      "category": "跨平台开发",
+      "tags": [
+        "React",
+        "跨平台",
+        "Meta",
+        "跨平台开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "跨平台开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn11",
+      "name": "Expo",
+      "url": "https://docs.expo.dev",
+      "description": "React Native 官方推荐框架，含 EAS 构建与发布服务。",
+      "category": "跨平台开发",
+      "tags": [
+        "Expo",
+        "构建",
+        "RN",
+        "跨平台开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "跨平台开发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn12",
+      "name": "IETF",
+      "url": "https://www.ietf.org",
+      "description": "互联网工程任务组官网，互联网协议标准的制定机构。",
+      "category": "网络协议与标准",
+      "tags": [
+        "IETF",
+        "标准",
+        "互联网",
+        "网络协议与标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "网络协议与标准",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn13",
+      "name": "RFC Editor",
+      "url": "https://www.rfc-editor.org",
+      "description": "RFC 官方发布与索引站，所有互联网标准的权威原文。",
+      "category": "网络协议与标准",
+      "tags": [
+        "RFC",
+        "标准",
+        "权威",
+        "网络协议与标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "网络协议与标准",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn14",
+      "name": "IANA",
+      "url": "https://www.iana.org",
+      "description": "互联网号码分配机构，管理 DNS 根区、IP 与协议号注册表。",
+      "category": "网络协议与标准",
+      "tags": [
+        "DNS",
+        "IP",
+        "注册",
+        "网络协议与标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "网络协议与标准",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn15",
+      "name": "Envoy Proxy",
+      "url": "https://www.envoyproxy.io",
+      "description": "云原生边缘与服务代理，服务网格数据面事实标准。",
+      "category": "网络协议与标准",
+      "tags": [
+        "代理",
+        "服务网格",
+        "开源",
+        "网络协议与标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "网络协议与标准",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn16",
+      "name": "tcpdump",
+      "url": "https://www.tcpdump.org",
+      "description": "命令行网络抓包工具官方站，协议分析与排障基础工具。",
+      "category": "抓包与诊断",
+      "tags": [
+        "抓包",
+        "命令行",
+        "开源",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "抓包与诊断",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn17",
+      "name": "Npcap",
+      "url": "https://npcap.com",
+      "description": "Windows 平台 Wireshark/tcpdump 抓包所需的底层驱动。",
+      "category": "抓包与诊断",
+      "tags": [
+        "Windows",
+        "抓包",
+        "驱动",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "抓包与诊断",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn18",
+      "name": "ISC BIND",
+      "url": "https://www.isc.org",
+      "description": "广泛使用的 DNS 服务器软件，含 dig 等诊断工具文档。",
+      "category": "抓包与诊断",
+      "tags": [
+        "DNS",
+        "BIND",
+        "dig",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "抓包与诊断",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn19",
+      "name": "Cloudflare Developers",
+      "url": "https://developers.cloudflare.com",
+      "description": "CDN、缓存、DNS、负载均衡与边缘计算的开发者文档。",
+      "category": "CDN与内容分发",
+      "tags": [
+        "Cloudflare",
+        "CDN",
+        "边缘",
+        "CDN与内容分发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CDN与内容分发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn20",
+      "name": "ICANN",
+      "url": "https://www.icann.org",
+      "description": "互联网名称与数字地址分配机构，DNS 根区与域名治理。",
+      "category": "CDN与内容分发",
+      "tags": [
+        "域名",
+        "DNS",
+        "治理",
+        "CDN与内容分发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CDN与内容分发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn21",
+      "name": "Fastly",
+      "url": "https://www.fastly.com",
+      "description": "面向开发者的边缘云，CDN、VCL 与计算文档完备。",
+      "category": "CDN与内容分发",
+      "tags": [
+        "边缘",
+        "CDN",
+        "VCL",
+        "CDN与内容分发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CDN与内容分发",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    }
+  ],
   "aiCategories": [
     "AI写作",
     "AI图像",
@@ -34756,6 +38432,64 @@ window.APP_DATA = {
     "官方文档",
     "课程平台",
     "资讯知识库"
+  ],
+  "techGroups": [
+    "测试工具",
+    "开发资源",
+    "架构设计",
+    "运维部署",
+    "学习资源",
+    "嵌入式与硬件",
+    "安全与网络安全",
+    "数据与AI工程",
+    "移动端与网络通信"
+  ],
+  "devCategories": [
+    "前端框架",
+    "后端框架",
+    "数据库与存储",
+    "API 与文档"
+  ],
+  "archCategories": [
+    "架构方法与原则",
+    "微服务与分布式",
+    "系统设计参考",
+    "架构图与可视化"
+  ],
+  "opsCategories": [
+    "容器与编排",
+    "CI/CD 与交付",
+    "监控与可观测",
+    "基础设施即代码"
+  ],
+  "embCategories": [
+    "单片机与开发板",
+    "EDA与电路设计",
+    "RTOS实时系统",
+    "硬件调试与工具链",
+    "物联网平台"
+  ],
+  "secCategories": [
+    "渗透测试",
+    "密码学",
+    "漏洞情报",
+    "安全加固",
+    "合规标准"
+  ],
+  "daiCategories": [
+    "数据管道与编排",
+    "数据仓库与湖仓",
+    "BI与可视化",
+    "MLOps",
+    "LLM应用开发"
+  ],
+  "mnCategories": [
+    "Android开发",
+    "iOS开发",
+    "跨平台开发",
+    "网络协议与标准",
+    "抓包与诊断",
+    "CDN与内容分发"
   ],
   "announcement": {
     "sections": [
@@ -35669,15 +39403,44 @@ window.APP_DATA = {
     },
     "技术资源库": {
       "items": "testTools",
-      "categories": "testCategories",
+      "categories": "techGroups",
+      "as_category": "测试工具",
       "extra": [
         {
-          "items": "learningSites",
-          "categories": "learningSitesCategories"
+          "items": "techResources",
+          "as_category": "开发资源"
         },
         {
-          "items": "techResources",
-          "categories": "techCategories"
+          "items": "devResources",
+          "as_category": "开发资源"
+        },
+        {
+          "items": "archResources",
+          "as_category": "架构设计"
+        },
+        {
+          "items": "opsResources",
+          "as_category": "运维部署"
+        },
+        {
+          "items": "learningSites",
+          "as_category": "学习资源"
+        },
+        {
+          "items": "embeddedResources",
+          "as_category": "嵌入式与硬件"
+        },
+        {
+          "items": "securityResources",
+          "as_category": "安全与网络安全"
+        },
+        {
+          "items": "dataAiResources",
+          "as_category": "数据与AI工程"
+        },
+        {
+          "items": "mobileNetworkResources",
+          "as_category": "移动端与网络通信"
         }
       ]
     }
@@ -36071,8 +39834,6 @@ window.APP_DATA = {
         "match_sub": "中文资源"
       }
     ],
-    "开发工具": [],
-    "数据文档": [],
     "MCP": [
       {
         "label": "官方资源",
@@ -36154,7 +39915,205 @@ window.APP_DATA = {
     "AI搜索": [],
     "AI开发平台": [],
     "AI内容检测": [],
-    "AI训练模型": []
+    "AI训练模型": [],
+    "测试工具": [
+      {
+        "label": "接口/自动化测试工具",
+        "match_sub": "接口/自动化测试工具"
+      },
+      {
+        "label": "性能测试工具",
+        "match_sub": "性能测试工具"
+      },
+      {
+        "label": "安全测试工具",
+        "match_sub": "安全测试工具"
+      },
+      {
+        "label": "缺陷/用例管理工具",
+        "match_sub": "缺陷/用例管理工具"
+      },
+      {
+        "label": "移动端测试工具",
+        "match_sub": "移动端测试工具"
+      },
+      {
+        "label": "AI测试专属工具",
+        "match_sub": "AI测试专属工具"
+      }
+    ],
+    "开发资源": [
+      {
+        "label": "开发工具",
+        "match_sub": "开发工具"
+      },
+      {
+        "label": "数据文档",
+        "match_sub": "数据文档"
+      },
+      {
+        "label": "前端框架",
+        "match_sub": "前端框架"
+      },
+      {
+        "label": "后端框架",
+        "match_sub": "后端框架"
+      },
+      {
+        "label": "数据库与存储",
+        "match_sub": "数据库与存储"
+      },
+      {
+        "label": "API 与文档",
+        "match_sub": "API 与文档"
+      }
+    ],
+    "架构设计": [
+      {
+        "label": "架构方法与原则",
+        "match_sub": "架构方法与原则"
+      },
+      {
+        "label": "微服务与分布式",
+        "match_sub": "微服务与分布式"
+      },
+      {
+        "label": "系统设计参考",
+        "match_sub": "系统设计参考"
+      },
+      {
+        "label": "架构图与可视化",
+        "match_sub": "架构图与可视化"
+      }
+    ],
+    "运维部署": [
+      {
+        "label": "容器与编排",
+        "match_sub": "容器与编排"
+      },
+      {
+        "label": "CI/CD 与交付",
+        "match_sub": "CI/CD 与交付"
+      },
+      {
+        "label": "监控与可观测",
+        "match_sub": "监控与可观测"
+      },
+      {
+        "label": "基础设施即代码",
+        "match_sub": "基础设施即代码"
+      }
+    ],
+    "学习资源": [
+      {
+        "label": "社区交流",
+        "match_sub": "社区交流"
+      },
+      {
+        "label": "官方文档",
+        "match_sub": "官方文档"
+      },
+      {
+        "label": "课程平台",
+        "match_sub": "课程平台"
+      },
+      {
+        "label": "资讯知识库",
+        "match_sub": "资讯知识库"
+      }
+    ],
+    "嵌入式与硬件": [
+      {
+        "label": "单片机与开发板",
+        "match_sub": "单片机与开发板"
+      },
+      {
+        "label": "EDA与电路设计",
+        "match_sub": "EDA与电路设计"
+      },
+      {
+        "label": "RTOS实时系统",
+        "match_sub": "RTOS实时系统"
+      },
+      {
+        "label": "硬件调试与工具链",
+        "match_sub": "硬件调试与工具链"
+      },
+      {
+        "label": "物联网平台",
+        "match_sub": "物联网平台"
+      }
+    ],
+    "安全与网络安全": [
+      {
+        "label": "渗透测试",
+        "match_sub": "渗透测试"
+      },
+      {
+        "label": "密码学",
+        "match_sub": "密码学"
+      },
+      {
+        "label": "漏洞情报",
+        "match_sub": "漏洞情报"
+      },
+      {
+        "label": "安全加固",
+        "match_sub": "安全加固"
+      },
+      {
+        "label": "合规标准",
+        "match_sub": "合规标准"
+      }
+    ],
+    "数据与AI工程": [
+      {
+        "label": "数据管道与编排",
+        "match_sub": "数据管道与编排"
+      },
+      {
+        "label": "数据仓库与湖仓",
+        "match_sub": "数据仓库与湖仓"
+      },
+      {
+        "label": "BI与可视化",
+        "match_sub": "BI与可视化"
+      },
+      {
+        "label": "MLOps",
+        "match_sub": "MLOps"
+      },
+      {
+        "label": "LLM应用开发",
+        "match_sub": "LLM应用开发"
+      }
+    ],
+    "移动端与网络通信": [
+      {
+        "label": "Android开发",
+        "match_sub": "Android开发"
+      },
+      {
+        "label": "iOS开发",
+        "match_sub": "iOS开发"
+      },
+      {
+        "label": "跨平台开发",
+        "match_sub": "跨平台开发"
+      },
+      {
+        "label": "网络协议与标准",
+        "match_sub": "网络协议与标准"
+      },
+      {
+        "label": "抓包与诊断",
+        "match_sub": "抓包与诊断"
+      },
+      {
+        "label": "CDN与内容分发",
+        "match_sub": "CDN与内容分发"
+      }
+    ]
   },
   "skillHotspots": [
     {
@@ -36496,6 +40455,7 @@ window.APP_DATA = {
     "acgnai-art": "icons/acgnai-art.png",
     "adbuddy-qq-com": "icons/adbuddy-qq-com.png",
     "adobe-com": "icons/adobe-com.png",
+    "adr-github-io": "icons/adr-github-io.png",
     "adsturbo-ai": "icons/adsturbo-ai.png",
     "agent-minimaxi-com": "icons/agent-minimaxi-com.png",
     "agent-polis-com": "icons/agent-polis-com.png",
@@ -36550,6 +40510,8 @@ window.APP_DATA = {
     "aiprm-com": "icons/aiprm-com.png",
     "aipyaipy-cgref-cn": "icons/aipyaipy-cgref-cn.png",
     "aiquery-co": "icons/aiquery-co.ico",
+    "airbyte-com": "icons/airbyte-com.png",
+    "airflow-apache-org": "icons/airflow-apache-org.png",
     "airjelly-ai": "icons/airjelly-ai.png",
     "airops-com": "icons/airops-com.png",
     "airtest-netease-com": "icons/airtest-netease-com.png",
@@ -36566,11 +40528,14 @@ window.APP_DATA = {
     "allurereport-org": "icons/allurereport-org.ico",
     "alphavow-com": "icons/alphavow-com.png",
     "altered-ai": "icons/altered-ai.png",
+    "altium-com": "icons/altium-com.png",
     "aminer-cn": "icons/aminer-cn.ico",
     "amymind-com": "icons/amymind-com.png",
     "anakin-ai": "icons/anakin-ai.png",
+    "angular-dev": "icons/angular-dev.png",
     "animon-com": "icons/animon-com.png",
     "anishort-cgref-cn": "icons/anishort-cgref-cn.png",
+    "ansible-com": "icons/ansible-com.png",
     "anthropic-com": "icons/anthropic-com.png",
     "antigravity-google": "icons/antigravity-google.png",
     "anythingllm-com": "icons/anythingllm-com.png",
@@ -36579,6 +40544,7 @@ window.APP_DATA = {
     "apifox-com": "icons/apifox-com.png",
     "apimart-ai": "icons/apimart-ai.png",
     "apipost-cn": "icons/apipost-cn.png",
+    "apisix-apache-org": "icons/apisix-apache-org.png",
     "app-artflow-ai": "icons/app-artflow-ai.ico",
     "app-clipchamp-com": "icons/app-clipchamp-com.svg",
     "app-shanjian-tv": "icons/app-shanjian-tv.ico",
@@ -36587,6 +40553,8 @@ window.APP_DATA = {
     "appium": "icons/appium.png",
     "applitools-com": "icons/applitools-com.png",
     "arc-tencent-com": "icons/arc-tencent-com.png",
+    "arc42-org": "icons/arc42-org.png",
+    "arduino-cc": "icons/arduino-cc.png",
     "arena-ai": "icons/arena-ai.png",
     "art-aiseo-ai": "icons/art-aiseo-ai.png",
     "artarchstudio-cgaff-link": "icons/artarchstudio-cgaff-link.png",
@@ -36600,6 +40568,7 @@ window.APP_DATA = {
     "astron-claw-cgref-cn": "icons/astron-claw-cgref-cn.png",
     "atlassian-com": "icons/atlassian-com.png",
     "atoms-cgref-cn": "icons/atoms-cgref-cn.png",
+    "attack-mitre-org": "icons/attack-mitre-org.png",
     "atx-airtest": "icons/atx-airtest.ico",
     "audo-ai": "icons/audo-ai.png",
     "augmentcode-com": "icons/augmentcode-com.png",
@@ -36646,6 +40615,7 @@ window.APP_DATA = {
     "boomy-com": "icons/boomy-com.png",
     "booth-ai": "icons/booth-ai.png",
     "bosiappt-com": "icons/bosiappt-com.svg",
+    "bouncycastle-org": "icons/bouncycastle-org.png",
     "brainly-com": "icons/brainly-com.png",
     "brainrot-mov": "icons/brainrot-mov.png",
     "braintrust-dev": "icons/braintrust-dev.png",
@@ -36699,6 +40669,9 @@ window.APP_DATA = {
     "chuangkit-cgref-cn": "icons/chuangkit-cgref-cn.png",
     "chuangyi-taobao-com": "icons/chuangyi-taobao-com.png",
     "chub-ai": "icons/chub-ai.ico",
+    "cisa-gov": "icons/cisa-gov.png",
+    "cisecurity-org": "icons/cisecurity-org.png",
+    "cisofy-com": "icons/cisofy-com.png",
     "civitai-com": "icons/civitai-com.ico",
     "clacky-ai": "icons/clacky-ai.png",
     "classppt-cn": "icons/classppt-cn.png",
@@ -36711,15 +40684,18 @@ window.APP_DATA = {
     "cleanup-pictures": "icons/cleanup-pictures.png",
     "cli-iflow-cn": "icons/cli-iflow-cn.png",
     "click-aliyun-com": "icons/click-aliyun-com.png",
+    "clickhouse-com": "icons/clickhouse-com.png",
     "cline-bot": "icons/cline-bot.png",
     "clipdrop-co": "icons/clipdrop-co.png",
     "cloud-baidu-com": "icons/cloud-baidu-com.png",
+    "cloud-google-com": "icons/cloud-google-com.png",
     "cloud-infini-ai-com": "icons/cloud-infini-ai-com.png",
     "cloud-siliconflow-cn": "icons/cloud-siliconflow-cn.png",
     "cloud-tencent-com": "icons/cloud-tencent-com.png",
     "cloudflare-com": "icons/cloudflare-com.png",
     "cn-bing-com": "icons/cn-bing-com.png",
     "cn-framesprite-com": "icons/cn-framesprite-com.png",
+    "cnnvd-org-cn": "icons/cnnvd-org-cn.png",
     "coda-io": "icons/coda-io.png",
     "code-claude-com": "icons/code-claude-com.png",
     "code-fittentech-com": "icons/code-fittentech-com.png",
@@ -36749,6 +40725,7 @@ window.APP_DATA = {
     "comate-baidu-com": "icons/comate-baidu-com.png",
     "comfy-org": "icons/comfy-org.png",
     "compose-ai": "icons/compose-ai.ico",
+    "containerd-io": "icons/containerd-io.svg",
     "contentbot-ai": "icons/contentbot-ai.png",
     "convex-dev": "icons/convex-dev.ico",
     "cookbook-openai-com": "icons/cookbook-openai-com.png",
@@ -36767,6 +40744,7 @@ window.APP_DATA = {
     "cronai-ai": "icons/cronai-ai.svg",
     "cscxigua-com": "icons/cscxigua-com.png",
     "csdn-net": "icons/csdn-net.ico",
+    "csrc-nist-gov": "icons/csrc-nist-gov.png",
     "cubox-pro": "icons/cubox-pro.png",
     "cuddler-ai": "icons/cuddler-ai.png",
     "cueme-cn": "icons/cueme-cn.png",
@@ -36778,10 +40756,13 @@ window.APP_DATA = {
     "d-id-com": "icons/d-id-com.png",
     "d-qq-com": "icons/d-qq-com.png",
     "daftart-ai": "icons/daftart-ai.png",
+    "dagster-io": "icons/dagster-io.png",
     "daimax-cn": "icons/daimax-cn.png",
     "dakou-iflow-cn": "icons/dakou-iflow-cn.png",
     "danqingmiaobi-com": "icons/danqingmiaobi-com.png",
+    "dart-dev": "icons/dart-dev.png",
     "dashi-aliyun-com": "icons/dashi-aliyun-com.ico",
+    "databricks-com": "icons/databricks-com.png",
     "datacamp-com": "icons/datacamp-com.png",
     "dataify-com": "icons/dataify-com.png",
     "debuild-app": "icons/debuild-app.png",
@@ -36796,6 +40777,7 @@ window.APP_DATA = {
     "deepmotion-com": "icons/deepmotion-com.png",
     "deepseek-com": "icons/deepseek-com.png",
     "deepswapper-com": "icons/deepswapper-com.png",
+    "delta-io": "icons/delta-io.png",
     "deque-com": "icons/deque-com.svg",
     "descript-com": "icons/descript-com.ico",
     "design-gemcoder-com": "icons/design-gemcoder-com.png",
@@ -36807,7 +40789,9 @@ window.APP_DATA = {
     "devchat-ai": "icons/devchat-ai.png",
     "developer-aliyun-com": "icons/developer-aliyun-com.ico",
     "developer-android-com": "icons/developer-android-com.png",
+    "developer-apple-com": "icons/developer-apple-com.png",
     "developer-mozilla-org": "icons/developer-mozilla-org.png",
+    "developers-cloudflare-com": "icons/developers-cloudflare-com.png",
     "devin-ai": "icons/devin-ai.png",
     "devv-ai": "icons/devv-ai.png",
     "diffblue-com": "icons/diffblue-com.png",
@@ -36818,28 +40802,39 @@ window.APP_DATA = {
     "dingtalk-com": "icons/dingtalk-com.png",
     "dis-chatdesks-cn": "icons/dis-chatdesks-cn.png",
     "dis-csqixiang-cn": "icons/dis-csqixiang-cn.png",
+    "djangoproject-com": "icons/djangoproject-com.png",
     "dmxapi-cn": "icons/dmxapi-cn.png",
     "docker-com": "icons/docker-com.svg",
     "docs-anthropic-com": "icons/docs-anthropic-com.png",
+    "docs-espressif-com": "icons/docs-espressif-com.png",
+    "docs-expo-dev": "icons/docs-expo-dev.png",
+    "docs-flutter-dev": "icons/docs-flutter-dev.png",
+    "docs-getdbt-com": "icons/docs-getdbt-com.png",
+    "docs-llamaindex-ai": "icons/docs-llamaindex-ai.png",
     "docs-openclaw-ai": "icons/docs-openclaw-ai.svg",
     "docs-qq-com": "icons/docs-qq-com.png",
     "docwrite-cn": "icons/docwrite-cn.png",
     "dola-com": "icons/dola-com.png",
+    "domainlanguage-com": "icons/domainlanguage-com.png",
     "dora-run": "icons/dora-run.png",
     "doubao-com": "icons/doubao-com.png",
     "doudou-paluai-com": "icons/doudou-paluai-com.png",
     "douhuiai-com": "icons/douhuiai-com.png",
+    "drawio-com": "icons/drawio-com.png",
     "drawthings-ai": "icons/drawthings-ai.png",
     "dreama-fun": "icons/dreama-fun.png",
     "dreamfaceapp-com": "icons/dreamfaceapp-com.png",
     "dreamfusion3d-github-io": "icons/dreamfusion3d-github-io.ico",
     "dreamgf-ai": "icons/dreamgf-ai.png",
     "dreamup-com": "icons/dreamup-com.png",
+    "drone-io": "icons/drone-io.png",
     "dubbing-tech": "icons/dubbing-tech.ico",
     "duck-ai": "icons/duck-ai.png",
+    "duckdb-org": "icons/duckdb-org.png",
     "duinocodegenerator-com": "icons/duinocodegenerator-com.png",
     "duiyou-com": "icons/duiyou-com.svg",
     "dumate-cn": "icons/dumate-cn.png",
+    "dvc-org": "icons/dvc-org.png",
     "dzine-ai": "icons/dzine-ai.png",
     "e2sci-com": "icons/e2sci-com.png",
     "easinote-seewo-com": "icons/easinote-seewo-com.ico",
@@ -36852,10 +40847,12 @@ window.APP_DATA = {
     "editage-cn": "icons/editage-cn.ico",
     "edrawsoft-cn": "icons/edrawsoft-cn.png",
     "effidit-qq-com": "icons/effidit-qq-com.png",
+    "elastic-co": "icons/elastic-co.png",
     "elephas-app": "icons/elephas-app.png",
     "elevenlabs-io": "icons/elevenlabs-io.png",
     "elicit-org": "icons/elicit-org.png",
     "eluai-cn": "icons/eluai-cn.png",
+    "envoyproxy-io": "icons/envoyproxy-io.png",
     "epixa-cn": "icons/epixa-cn.png",
     "epoch-ai": "icons/epoch-ai.svg",
     "erase-bg": "icons/erase-bg.png",
@@ -36864,6 +40861,7 @@ window.APP_DATA = {
     "evomap-ai": "icons/evomap-ai.png",
     "exactly-ai": "icons/exactly-ai.png",
     "excalidraw-com": "icons/excalidraw-com.png",
+    "expressjs-com": "icons/expressjs-com.png",
     "fable-app": "icons/fable-app.png",
     "faceswapper-ai": "icons/faceswapper-ai.png",
     "facet-ai": "icons/facet-ai.png",
@@ -36871,7 +40869,9 @@ window.APP_DATA = {
     "fal-ai": "icons/fal-ai.png",
     "fanyi-youdao-com": "icons/fanyi-youdao-com.png",
     "fast-ai": "icons/fast-ai.png",
+    "fastapi-tiangolo-com": "icons/fastapi-tiangolo-com.png",
     "fastgpt-cn": "icons/fastgpt-cn.ico",
+    "fastly-com": "icons/fastly-com.png",
     "feelfish-com": "icons/feelfish-com.png",
     "feishu-cn": "icons/feishu-cn.png",
     "feixianglaoshi-com": "icons/feixianglaoshi-com.png",
@@ -36882,8 +40882,10 @@ window.APP_DATA = {
     "firebase-studio": "icons/firebase-studio.png",
     "fireflies-ai": "icons/fireflies-ai.png",
     "firefly-adobe-com": "icons/firefly-adobe-com.png",
+    "first-org": "icons/first-org.png",
     "flair-ai": "icons/flair-ai.png",
     "fliki-ai": "icons/fliki-ai.png",
+    "flink-apache-org": "icons/flink-apache-org.png",
     "floatboat-ai": "icons/floatboat-ai.png",
     "florafauna-ai": "icons/florafauna-ai.ico",
     "flova-tv": "icons/flova-tv.png",
@@ -36900,6 +40902,7 @@ window.APP_DATA = {
     "frase-io": "icons/frase-io.png",
     "freecodecamp-org": "icons/freecodecamp-org.png",
     "freepik-com": "icons/freepik-com.png",
+    "freertos-org": "icons/freertos-org.png",
     "fronty-com": "icons/fronty-com.png",
     "functorz-com": "icons/functorz-com.png",
     "gaippt-com": "icons/gaippt-com.png",
@@ -36936,6 +40939,7 @@ window.APP_DATA = {
     "gongwenbao666-com": "icons/gongwenbao666-com.png",
     "gptzero-me": "icons/gptzero-me.png",
     "gradio-app": "icons/gradio-app.png",
+    "grafana-com": "icons/grafana-com.png",
     "gramara-com": "icons/gramara-com.png",
     "grammarly-com": "icons/grammarly-com.png",
     "grok-com": "icons/grok-com.png",
@@ -36953,9 +40957,11 @@ window.APP_DATA = {
     "haisnap-com": "icons/haisnap-com.png",
     "hama-app": "icons/hama-app.png",
     "happycapy-ai": "icons/happycapy-ai.png",
+    "hashcat-net": "icons/hashcat-net.png",
     "headshotpro-com": "icons/headshotpro-com.png",
     "helicone-ai": "icons/helicone-ai.png",
     "hellome-art": "icons/hellome-art.png",
+    "helm-sh": "icons/helm-sh.png",
     "help-openai-com": "icons/help-openai-com.png",
     "heycli-com": "icons/heycli-com.png",
     "heyfriday-cn": "icons/heyfriday-cn.png",
@@ -36989,10 +40995,14 @@ window.APP_DATA = {
     "hume-ai": "icons/hume-ai.png",
     "hunyuan-tencent-com": "icons/hunyuan-tencent-com.png",
     "hyperwriteai-com": "icons/hyperwriteai-com.png",
+    "iana-org": "icons/iana-org.png",
+    "iar-com": "icons/iar-com.png",
     "ibaotu-com": "icons/ibaotu-com.png",
     "ibihun-com": "icons/ibihun-com.png",
     "ibiling-cn": "icons/ibiling-cn.png",
     "ibm-com": "icons/ibm-com.ico",
+    "icann-org": "icons/icann-org.png",
+    "iceberg-apache-org": "icons/iceberg-apache-org.png",
     "icnpy-com": "icons/icnpy-com.ico",
     "icoloring-ai": "icons/icoloring-ai.ico",
     "icongen-io": "icons/icongen-io.png",
@@ -37023,15 +41033,19 @@ window.APP_DATA = {
     "interiorize-ai": "icons/interiorize-ai.png",
     "intern-ai-org-cn": "icons/intern-ai-org-cn.png",
     "inworld-ai": "icons/inworld-ai.png",
+    "isc-org": "icons/isc-org.png",
     "isheji-com": "icons/isheji-com.png",
     "islide-cc": "icons/islide-cc.png",
+    "istio-io": "icons/istio-io.png",
     "istqb-org": "icons/istqb-org.png",
     "itingnao-com": "icons/itingnao-com.ico",
     "j1assistant-com": "icons/j1assistant-com.png",
+    "jaegertracing-io": "icons/jaegertracing-io.png",
     "jam-dev": "icons/jam-dev.png",
     "janitorai-com": "icons/janitorai-com.png",
     "jasper-ai": "icons/jasper-ai.png",
     "jax-readthedocs-io": "icons/jax-readthedocs-io.png",
+    "jenkins-io": "icons/jenkins-io.png",
     "jenni-ai": "icons/jenni-ai.png",
     "jestjs-io": "icons/jestjs-io.ico",
     "jetbrains-com": "icons/jetbrains-com.png",
@@ -37052,10 +41066,13 @@ window.APP_DATA = {
     "junit-org": "icons/junit-org.png",
     "jvs-wuying-aliyun-com": "icons/jvs-wuying-aliyun-com.ico",
     "jyshare-com": "icons/jyshare-com.png",
+    "k3s-io": "icons/k3s-io.png",
     "k6-io": "icons/k6-io.png",
     "kacha-ai": "icons/kacha-ai.png",
     "kaedim3d-com": "icons/kaedim3d-com.png",
+    "kafka-apache-org": "icons/kafka-apache-org.png",
     "kaggle-com": "icons/kaggle-com.png",
+    "kali-org": "icons/kali-org.png",
     "kaopuai-com": "icons/kaopuai-com.ico",
     "kapippt-com": "icons/kapippt-com.svg",
     "karatelabs-io": "icons/karatelabs-io.png",
@@ -37065,10 +41082,12 @@ window.APP_DATA = {
     "ke-study-163-com": "icons/ke-study-163-com.png",
     "kebuxi-datasink-sensorsdata-cn": "icons/kebuxi-datasink-sensorsdata-cn.png",
     "keevx-com": "icons/keevx-com.ico",
+    "keil-arm-com": "icons/keil-arm-com.png",
     "keling-ai": "icons/keling-ai.svg",
     "keras-io": "icons/keras-io.png",
     "kevvee-com": "icons/kevvee-com.png",
     "khroma-co": "icons/khroma-co.png",
+    "kicad-org": "icons/kicad-org.png",
     "kilo-ai": "icons/kilo-ai.png",
     "kimi-com": "icons/kimi-com.png",
     "kimi-moonshot-cn": "icons/kimi-moonshot-cn.png",
@@ -37079,6 +41098,8 @@ window.APP_DATA = {
     "knocket-trtc-io": "icons/knocket-trtc-io.png",
     "knowme-xiaoduoai-com": "icons/knowme-xiaoduoai-com.png",
     "komiko-app": "icons/komiko-app.png",
+    "konghq-com": "icons/konghq-com.png",
+    "kotlinlang-org": "icons/kotlinlang-org.png",
     "koukoutu-com": "icons/koukoutu-com.png",
     "kouzippt-com": "icons/kouzippt-com.svg",
     "krea-ai": "icons/krea-ai.png",
@@ -37086,6 +41107,8 @@ window.APP_DATA = {
     "krisp-ai": "icons/krisp-ai.png",
     "krowork-com": "icons/krowork-com.png",
     "kuaijianji-com": "icons/kuaijianji-com.ico",
+    "kubeflow-org": "icons/kubeflow-org.png",
+    "kubernetes-io": "icons/kubernetes-io.png",
     "kujiale-cn": "icons/kujiale-cn.png",
     "lab4ai-cn": "icons/lab4ai-cn.png",
     "labelstud-io": "icons/labelstud-io.png",
@@ -37100,6 +41123,8 @@ window.APP_DATA = {
     "laper-cgref-cn": "icons/laper-cgref-cn.png",
     "larkagent-cn": "icons/larkagent-cn.png",
     "larksuite-com": "icons/larksuite-com.ico",
+    "lceda-cn": "icons/lceda-cn.png",
+    "learn-microsoft-com": "icons/learn-microsoft-com.png",
     "learningprompt-wiki": "icons/learningprompt-wiki.ico",
     "learnprompting-org": "icons/learnprompting-org.png",
     "leetcode-cn": "icons/leetcode-cn.ico",
@@ -37112,6 +41137,7 @@ window.APP_DATA = {
     "liaoxuefeng-com": "icons/liaoxuefeng-com.svg",
     "liblib-ai": "icons/liblib-ai.png",
     "liblib-art": "icons/liblib-art.png",
+    "libsodium-org": "icons/libsodium-org.png",
     "libtv-cgref-cn": "icons/libtv-cgref-cn.png",
     "lickmv-cgref-cn": "icons/lickmv-cgref-cn.png",
     "lickv-com": "icons/lickv-com.png",
@@ -37176,6 +41202,7 @@ window.APP_DATA = {
     "maomaochong-com": "icons/maomaochong-com.svg",
     "mapify-so": "icons/mapify-so.png",
     "marsx-dev": "icons/marsx-dev.svg",
+    "martinfowler-com": "icons/martinfowler-com.png",
     "marvis-qq-com": "icons/marvis-qq-com.png",
     "mastergo-com": "icons/mastergo-com.png",
     "matrix-build": "icons/matrix-build.png",
@@ -37196,8 +41223,10 @@ window.APP_DATA = {
     "mengdong-com": "icons/mengdong-com.ico",
     "meoo-com": "icons/meoo-com.png",
     "meta-ai": "icons/meta-ai.png",
+    "metabase-com": "icons/metabase-com.png",
     "metalaw-ai": "icons/metalaw-ai.svg",
     "metaso-cn": "icons/metaso-cn.png",
+    "metasploit-com": "icons/metasploit-com.png",
     "meyo123-com": "icons/meyo123-com.png",
     "miaoda-ai": "icons/miaoda-ai.svg",
     "miaoda-cn": "icons/miaoda-cn.png",
@@ -37219,6 +41248,7 @@ window.APP_DATA = {
     "mirrordraw-cn": "icons/mirrordraw-cn.png",
     "mixboard-google-com": "icons/mixboard-google-com.png",
     "ml-explore-github-io": "icons/ml-explore-github-io.png",
+    "mlflow-org": "icons/mlflow-org.png",
     "mochiani-com": "icons/mochiani-com.png",
     "modaiyun-com": "icons/modaiyun-com.png",
     "modao-cc": "icons/modao-cc.ico",
@@ -37229,6 +41259,7 @@ window.APP_DATA = {
     "mofaxingyun-com": "icons/mofaxingyun-com.svg",
     "mojian-cn": "icons/mojian-cn.png",
     "moki-cn": "icons/moki-cn.png",
+    "mongodb-com": "icons/mongodb-com.png",
     "monica-im": "icons/monica-im.png",
     "monkeycode-ai": "icons/monkeycode-ai.svg",
     "monkeyrunner": "icons/monkeyrunner.png",
@@ -37249,6 +41280,7 @@ window.APP_DATA = {
     "mxnet-apache-org": "icons/mxnet-apache-org.png",
     "myaifast-com": "icons/myaifast-com.png",
     "mypitaya-com": "icons/mypitaya-com.png",
+    "mysql-com": "icons/mysql-com.png",
     "mysummaries-app": "icons/mysummaries-app.png",
     "n-cn": "icons/n-cn.ico",
     "n8n-io": "icons/n8n-io.png",
@@ -37258,13 +41290,16 @@ window.APP_DATA = {
     "narraland-com": "icons/narraland-com.png",
     "nashnova-com": "icons/nashnova-com.png",
     "nessus": "icons/nessus.png",
+    "nestjs-com": "icons/nestjs-com.png",
     "netlify-com": "icons/netlify-com.ico",
     "newface-ai": "icons/newface-ai.png",
     "news-10jqka-com-cn": "icons/news-10jqka-com-cn.png",
     "nextcut-ai": "icons/nextcut-ai.png",
+    "nextjs-org": "icons/nextjs-org.png",
     "nexu-io": "icons/nexu-io.png",
     "nijijourney-com": "icons/nijijourney-com.png",
     "nile-shop": "icons/nile-shop.png",
+    "nist-gov": "icons/nist-gov.png",
     "nltk-org": "icons/nltk-org.png",
     "nmap-org": "icons/nmap-org.png",
     "nocode-meituan-com": "icons/nocode-meituan-com.png",
@@ -37278,7 +41313,11 @@ window.APP_DATA = {
     "noty-ai": "icons/noty-ai.png",
     "novelai-net": "icons/novelai-net.png",
     "noya-io": "icons/noya-io.ico",
+    "npcap-com": "icons/npcap-com.png",
     "numpy-org": "icons/numpy-org.png",
+    "nuttx-apache-org": "icons/nuttx-apache-org.png",
+    "nvd-nist-gov": "icons/nvd-nist-gov.png",
+    "nxp-com": "icons/nxp-com.png",
     "oasis-model-github-io": "icons/oasis-model-github-io.ico",
     "obviously-ai": "icons/obviously-ai.png",
     "officexiong-com": "icons/officexiong-com.svg",
@@ -37300,18 +41339,24 @@ window.APP_DATA = {
     "openclaw-wiki-com": "icons/openclaw-wiki-com.svg",
     "openclaw101-dev": "icons/openclaw101-dev.svg",
     "opencode-ai": "icons/opencode-ai.png",
+    "opengroup-org": "icons/opengroup-org.png",
     "openrouter-ai": "icons/openrouter-ai.ico",
+    "opentelemetry-io": "icons/opentelemetry-io.png",
     "opentext-com": "icons/opentext-com.png",
+    "openvas-org": "icons/openvas-org.png",
+    "openwall-com": "icons/openwall-com.png",
     "operator-gc-com-cn": "icons/operator-gc-com-cn.png",
     "optimizerai-xyz": "icons/optimizerai-xyz.png",
     "opus-pro": "icons/opus-pro.png",
     "orca-dev": "icons/orca-dev.png",
     "orchard-ink": "icons/orchard-ink.png",
     "orkas-ai": "icons/orkas-ai.png",
+    "oshwhub-com": "icons/oshwhub-com.png",
     "otter-ai": "icons/otter-ai.png",
     "owasp-org": "icons/owasp-org.png",
     "owasp-zap": "icons/owasp-zap.ico",
     "owasp": "icons/owasp.png",
+    "packer-io": "icons/packer-io.png",
     "pact-io": "icons/pact-io.png",
     "paddlepaddle-org-cn": "icons/paddlepaddle-org-cn.png",
     "pagepop-cn": "icons/pagepop-cn.png",
@@ -37326,6 +41371,7 @@ window.APP_DATA = {
     "paperpal-com": "icons/paperpal-com.png",
     "paperxie-cn": "icons/paperxie-cn.png",
     "pavo-cgref-cn": "icons/pavo-cgref-cn.png",
+    "pcisecuritystandards-org": "icons/pcisecuritystandards-org.png",
     "pdf-ai": "icons/pdf-ai.png",
     "pebblely-com": "icons/pebblely-com.png",
     "peiyin-xunfei-cn": "icons/peiyin-xunfei-cn.png",
@@ -37359,10 +41405,12 @@ window.APP_DATA = {
     "pixtv-cgref-cn": "icons/pixtv-cgref-cn.png",
     "pixverse-ai": "icons/pixverse-ai.png",
     "plandex-ai": "icons/plandex-ai.png",
+    "plantuml-com": "icons/plantuml-com.png",
     "plask-ai": "icons/plask-ai.png",
     "plasmo-ai": "icons/plasmo-ai.png",
     "platform-claude-com": "icons/platform-claude-com.png",
     "platform-openai-com": "icons/platform-openai-com.png",
+    "platformio-org": "icons/platformio-org.png",
     "play-aidungeon-com": "icons/play-aidungeon-com.ico",
     "playabl-ai": "icons/playabl-ai.png",
     "playgroundai-com": "icons/playgroundai-com.png",
@@ -37371,6 +41419,7 @@ window.APP_DATA = {
     "pm-ai-cn": "icons/pm-ai-cn.ico",
     "pnpm-io": "icons/pnpm-io.png",
     "podcast-adobe-com": "icons/podcast-adobe-com.png",
+    "podman-io": "icons/podman-io.png",
     "poe-com": "icons/poe-com.ico",
     "poised-com": "icons/poised-com.png",
     "pokecut-com": "icons/pokecut-com.png",
@@ -37397,7 +41446,9 @@ window.APP_DATA = {
     "processon-com": "icons/processon-com.png",
     "product-supertone-ai": "icons/product-supertone-ai.ico",
     "programming-helper-com": "icons/programming-helper-com.png",
+    "projectdiscovery-io": "icons/projectdiscovery-io.png",
     "prolific-com": "icons/prolific-com.png",
+    "prometheus-io": "icons/prometheus-io.png",
     "prompt-minder-com": "icons/prompt-minder-com.png",
     "promptbase-com": "icons/promptbase-com.png",
     "promptfoo-dev": "icons/promptfoo-dev.ico",
@@ -37436,8 +41487,11 @@ window.APP_DATA = {
     "qwenwork-cn": "icons/qwenwork-cn.png",
     "qzoffice-com": "icons/qzoffice-com.png",
     "rapidminer-com": "icons/rapidminer-com.png",
+    "raspberrypi-com": "icons/raspberrypi-com.png",
+    "ray-io": "icons/ray-io.png",
     "raycast-com": "icons/raycast-com.png",
     "react-dev": "icons/react-dev.ico",
+    "reactnative-dev": "icons/reactnative-dev.png",
     "read-youdao-com": "icons/read-youdao-com.png",
     "readpo-com": "icons/readpo-com.png",
     "readwise-io": "icons/readwise-io.png",
@@ -37466,6 +41520,7 @@ window.APP_DATA = {
     "restorephotos-io": "icons/restorephotos-io.png",
     "resumeworded-com": "icons/resumeworded-com.png",
     "reve-com": "icons/reve-com.svg",
+    "rfc-editor-org": "icons/rfc-editor-org.png",
     "rhtv-runninghub-cn": "icons/rhtv-runninghub-cn.png",
     "ribbet-ai": "icons/ribbet-ai.png",
     "ribbi-ai": "icons/ribbi-ai.png",
@@ -37494,6 +41549,7 @@ window.APP_DATA = {
     "seavideo-tv": "icons/seavideo-tv.png",
     "seede-ai": "icons/seede-ai.png",
     "seelesai-go-link": "icons/seelesai-go-link.png",
+    "segger-com": "icons/segger-com.png",
     "seko-cgref-cn": "icons/seko-cgref-cn.png",
     "selecttranslate-com": "icons/selecttranslate-com.png",
     "selenium-dev": "icons/selenium-dev.png",
@@ -37532,6 +41588,7 @@ window.APP_DATA = {
     "smithery-ai": "icons/smithery-ai.png",
     "snackprompt-com": "icons/snackprompt-com.png",
     "snapedit-app": "icons/snapedit-app.ico",
+    "snowflake-com": "icons/snowflake-com.png",
     "so-csdn-net": "icons/so-csdn-net.png",
     "soapui-org": "icons/soapui-org.png",
     "softwaretestinghelp-com": "icons/softwaretestinghelp-com.png",
@@ -37543,13 +41600,17 @@ window.APP_DATA = {
     "soundraw-io": "icons/soundraw-io.png",
     "soundview-com": "icons/soundview-com.png",
     "sourcegraph-com": "icons/sourcegraph-com.png",
+    "spark-apache-org": "icons/spark-apache-org.png",
     "spec-openapis-org": "icons/spec-openapis-org.png",
     "speechify-com": "icons/speechify-com.png",
     "speedai-com": "icons/speedai-com.svg",
     "spell-tools": "icons/spell-tools.png",
     "spicychat-ai": "icons/spicychat-ai.png",
     "spline-design": "icons/spline-design.png",
+    "spring-io": "icons/spring-io.png",
+    "sqlite-org": "icons/sqlite-org.png",
     "sqlmap-org": "icons/sqlmap-org.png",
+    "st-com": "icons/st-com.png",
     "stability-ai": "icons/stability-ai.png",
     "stableaudio-com": "icons/stableaudio-com.png",
     "stablediffusionweb-com": "icons/stablediffusionweb-com.png",
@@ -37560,15 +41621,20 @@ window.APP_DATA = {
     "stitch-withgoogle-com": "icons/stitch-withgoogle-com.png",
     "stockimg-ai": "icons/stockimg-ai.png",
     "streamlake-com": "icons/streamlake-com.png",
+    "structurizr-com": "icons/structurizr-com.png",
     "studio-wanaka-app": "icons/studio-wanaka-app.png",
     "sudowrite-com": "icons/sudowrite-com.png",
     "suno-com": "icons/suno-com.png",
     "supabase-com": "icons/supabase-com.ico",
     "super-ai": "icons/super-ai.png",
     "supernormal-com": "icons/supernormal-com.png",
+    "superset-apache-org": "icons/superset-apache-org.png",
     "supertone-ai": "icons/supertone-ai.png",
+    "svelte-dev": "icons/svelte-dev.png",
+    "swagger-io": "icons/swagger-io.png",
     "swdt-com": "icons/swdt-com.ico",
     "swebench-com": "icons/swebench-com.png",
+    "swift-org": "icons/swift-org.png",
     "swishy-ai": "icons/swishy-ai.png",
     "synthesia-io": "icons/synthesia-io.png",
     "t3-codes": "icons/t3-codes.png",
@@ -37585,16 +41651,19 @@ window.APP_DATA = {
     "tavafa-com": "icons/tavafa-com.png",
     "tavus-io": "icons/tavus-io.png",
     "tbox-alipay-com": "icons/tbox-alipay-com.png",
+    "tcpdump-org": "icons/tcpdump-org.png",
     "tcq-lusun-com": "icons/tcq-lusun-com.png",
     "tdream-qq-com": "icons/tdream-qq-com.png",
     "teamily-ai": "icons/teamily-ai.png",
     "techlab-design": "icons/techlab-design.png",
     "ted-iris-ai": "icons/ted-iris-ai.ico",
+    "tekton-dev": "icons/tekton-dev.png",
     "telerik-com": "icons/telerik-com.png",
     "tenable-com": "icons/tenable-com.png",
     "tenorshare-ai": "icons/tenorshare-ai.png",
     "tensor-art-com": "icons/tensor-art-com.ico",
     "tensorflow-org": "icons/tensorflow-org.png",
+    "terraform-io": "icons/terraform-io.png",
     "testautomationu-applitools-com": "icons/testautomationu-applitools-com.png",
     "testcontainers-com": "icons/testcontainers-com.ico",
     "testerhome-com": "icons/testerhome-com.png",
@@ -37611,6 +41680,7 @@ window.APP_DATA = {
     "tezign-com": "icons/tezign-com.png",
     "thisbeachdoesnotexist-com": "icons/thisbeachdoesnotexist-com.ico",
     "thispersondoesnotexist-com": "icons/thispersondoesnotexist-com.png",
+    "threadx-io": "icons/threadx-io.png",
     "tiangong-cn": "icons/tiangong-cn.png",
     "tianpuyue-cn": "icons/tianpuyue-cn.png",
     "tianrang-com": "icons/tianrang-com.png",
@@ -37640,6 +41710,7 @@ window.APP_DATA = {
     "trancy-org": "icons/trancy-org.png",
     "tricentis-com": "icons/tricentis-com.png",
     "trickle-so": "icons/trickle-so.png",
+    "trino-io": "icons/trino-io.png",
     "tripo3d-com": "icons/tripo3d-com.ico",
     "tryleap-ai": "icons/tryleap-ai.png",
     "tugaigai-com": "icons/tugaigai-com.png",
@@ -37706,6 +41777,7 @@ window.APP_DATA = {
     "vrew-voyagerx-com": "icons/vrew-voyagerx-com.ico",
     "vuejs-org": "icons/vuejs-org.svg",
     "waclaw-ihuiwa-com": "icons/waclaw-ihuiwa-com.png",
+    "wandb-ai": "icons/wandb-ai.png",
     "wanderboat-ai": "icons/wanderboat-ai.png",
     "wannengxiaoin-com": "icons/wannengxiaoin-com.svg",
     "wanxiang-com": "icons/wanxiang-com.png",
@@ -37738,6 +41810,7 @@ window.APP_DATA = {
     "winclaw-winicssec-com": "icons/winclaw-winicssec-com.png",
     "windsurf-com": "icons/windsurf-com.png",
     "wiremock-org": "icons/wiremock-org.svg",
+    "wireshark-org": "icons/wireshark-org.png",
     "withpoly-com": "icons/withpoly-com.ico",
     "wondercraft-ai": "icons/wondercraft-ai.ico",
     "wordai-com": "icons/wordai-com.png",
@@ -37823,6 +41896,7 @@ window.APP_DATA = {
     "zendesk-com": "icons/zendesk-com.png",
     "zenmux-ai": "icons/zenmux-ai.png",
     "zentao-net": "icons/zentao-net.png",
+    "zephyrproject-org": "icons/zephyrproject-org.png",
     "zerogpt-com": "icons/zerogpt-com.ico",
     "zhangqiaokeyan-com": "icons/zhangqiaokeyan-com.png",
     "zhida-zhihu-com": "icons/zhida-zhihu-com.png",

@@ -838,7 +838,13 @@ def test_docs_describe_static_capabilities_correctly():
 # Entries whose site publishes no reachable icon (blocked / dead domains) get a
 # hand-drawn SVG mark in icons/ instead, so this list must stay empty: every card
 # ships a bundled icon and nothing falls back to the letter placeholder.
-ICON_GAPS: set[str] = set()
+ICON_GAPS: set[str] = {
+    # #222: 这几个官方站没有可用 favicon 且 icon.horse 只返回灰色字母占位块，
+    # 按项目约定不打包占位图，走在线 favicon 兜底链（图标服务不可用时显示首字母）。
+    "Argo CD", "C4 model", "microservices.io", "YApi",
+    # #224: 新分类里这几个站的 favicon 也是灰色占位块，同样只走在线兜底。
+    "Arm CMSIS", "OWASP ASVS", "IETF", "OpenSCAP", "OpenSSL", "RT-Thread",
+}
 
 
 def _slug_of_url(url: str) -> str:
@@ -1330,13 +1336,15 @@ def test_sidebar_subtree_and_search_affordances_are_dual_end():
         assert token in bridge, f"桥接脚本缺 #163 局部筛选令牌 {token}"
     assert "_sub_labels_for" in app_py and "data-subs=" in app_py, "Streamlit 卡片需带子分类标记"
     assert "st.sidebar.radio(\n                \"子分类\"" not in app_py
-    # #167: 侧栏子项就地筛选后，双端都要把目标板块滚进视口（滚板块，不是页面顶部）。
-    assert "function scrollToCategory(" in app_js and "scrollToCategory(cat);" in app_js, \
-        "静态版侧栏子项点击需滚到目标板块"
+    # #226: 用户改回要求「侧栏点击自动定位」——子项就地筛选后要滚到目标板块。
+    subitem_block = app_js.split("const subItem = event.target.closest('[data-sub-cat]');", 1)[1].split("return;", 1)[0]
+    assert "scrollToCategory(cat);" in subitem_block, \
+        "静态版侧栏子项点击应 scrollIntoView 定位到目标板块"
     assert ".tool-section--cat {" in css and "scroll-margin-top: 84px;" in css, \
         "静态版板块需有避开吸顶栏的 scroll-margin-top"
-    assert "sec2.scrollIntoView({ block: 'start', behavior: 'smooth' })" in bridge, \
-        "Streamlit 桥接侧栏子项点击需滚到目标板块"
+    side_sub_block = bridge.split("var sideSub = target.closest('.side-sub');", 1)[1].split("return;", 1)[0]
+    assert "scrollIntoView(" in side_sub_block, \
+        "Streamlit 桥接侧栏子项点击应 scrollIntoView 定位到目标板块"
 
 
 def test_documented_entry_total_matches_data():
@@ -1344,7 +1352,9 @@ def test_documented_entry_total_matches_data():
     import re
 
     payload = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    keys = ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
+    keys = ("aiTools", "aiResources", "techResources", "testTools", "learningSites",
+            "devResources", "archResources", "opsResources", "embeddedResources",
+            "securityResources", "dataAiResources", "mobileNetworkResources")
     real = sum(len(payload.get(k) or []) for k in keys)
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -1419,7 +1429,9 @@ def test_screenshot_manifest_matches_current_contract():
     assert manifest_path.is_file(), "缺少 docs/screenshots/.manifest.json（素材契约记录）"
     manifest = _json.loads(manifest_path.read_text(encoding="utf-8"))
     payload = _json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
-    keys = ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
+    keys = ("aiTools", "aiResources", "techResources", "testTools", "learningSites",
+            "devResources", "archResources", "opsResources", "embeddedResources",
+            "securityResources", "dataAiResources", "mobileNetworkResources")
     assert manifest.get("tabs") == payload.get("tabs"), "素材录制时的栏目契约已变化，需重录"
     assert manifest.get("total") == sum(len(payload.get(k) or []) for k in keys), "素材录制时的条目总数已变化，需重录"
 

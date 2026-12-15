@@ -38,8 +38,12 @@ STATIC_TABS = [
     "关于我们",
 ]
 
-ITEM_KEYS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites"]
-CATEGORY_KEYS = ["aiCategories", "resourceCategories", "techCategories", "testCategories", "learningSitesCategories"]
+ITEM_KEYS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites",
+             "devResources", "archResources", "opsResources",
+             "embeddedResources", "securityResources", "dataAiResources", "mobileNetworkResources"]
+CATEGORY_KEYS = ["aiCategories", "resourceCategories", "techCategories", "testCategories",
+                 "learningSitesCategories", "techGroups", "devCategories", "archCategories", "opsCategories",
+                 "embCategories", "secCategories", "daiCategories", "mnCategories"]
 ICON_SUFFIXES = {".png", ".ico", ".svg", ".jpg", ".jpeg", ".gif", ".webp"}
 
 

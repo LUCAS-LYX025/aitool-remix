@@ -837,13 +837,19 @@ test('#211: 方案中心聚焦头随视图切换，平替雷达/每日发现/学
   }
 });
 
-test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
+test('#160/#232: 聚焦头快捷分类胶囊只筛选、不滚动定位', async () => {
   const dom = boot();
   const { document, window } = dom.window;
   const qaBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '技术资源库');
   qaBtn.click();
   const chips = document.querySelectorAll('.spotlight-chips .spot-chip');
   assert.ok(chips.length > 0, '软件测试聚焦头有快捷分类');
+
+  // #232: 顶部胶囊点击不得触发 scrollToResults；侧栏/内容区分类仍保留定位。
+  const scrollTargets = [];
+  window.Element.prototype.scrollIntoView = function () {
+    scrollTargets.push(this.getAttribute && this.getAttribute('data-results-anchor') !== null ? 'results' : this.getAttribute('data-section'));
+  };
   const before = document.querySelector('[data-meta]').textContent;
   chips[0].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const active = [...document.querySelectorAll('.spotlight-chips .spot-chip')].filter((c) => c.classList.contains('active'));
@@ -851,6 +857,7 @@ test('#160: 聚焦头快捷分类胶囊可切换栏目分类', async () => {
   assert.strictEqual(active[0].getAttribute('aria-pressed'), 'true', '选中态带 aria-pressed');
   const after = document.querySelector('[data-meta]').textContent;
   assert.notStrictEqual(before, after, '快捷分类改变结果计数');
+  assert.deepStrictEqual(scrollTargets, [], '顶部胶囊只筛选，不定位到结果区');
   dom.window.close();
 });
 
@@ -901,7 +908,7 @@ test('#166: 板块顺序跟随左侧目录 categories，而非数量倒序', () 
   dom.window.close();
 });
 
-test('#163/#167: 侧栏子项点击就地筛选当前板块，并滚到该板块（非页面顶部）', () => {
+test('#163/#226: 侧栏子项点击就地筛选当前板块并自动定位', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const homeBtn = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI资源库');
@@ -917,13 +924,16 @@ test('#163/#167: 侧栏子项点击就地筛选当前板块，并滚到该板块
   const sub = document.querySelector('[data-sub-cat][data-sub-label]:not(.active)');
   assert.ok(sub, '存在可点的侧栏子项');
   const cat = sub.getAttribute('data-sub-cat');
+  const allSub = document.querySelector(`[data-sub-cat="${cat}"][data-sub-label=""] .side-sub-label`);
+  assert.ok(allSub, '存在该分类的全量子项');
+  assert.strictEqual(allSub.textContent, `常用${cat}`, '全量子项不得重复拼「工具」');
   sub.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 
   assert.strictEqual(document.querySelector('.hero').getAttribute('data-probe'), 'HERO', 'hero 未被重建');
   const t = [...document.querySelectorAll('.tool-section--cat')].find((s) => s.getAttribute('data-section') === 'cat:' + cat);
   assert.ok(t, '目标板块仍存在');
-  // #167: 恰好滚到目标板块本身（data-section=cat:<cat>），不是结果区/页面顶部。
-  assert.deepStrictEqual(scrollTargets, ['cat:' + cat], '只滚到目标板块，且滚动一次');
+  // #226: 用户改回要求「侧栏点击自动定位」——筛选后必须滚到对应板块。
+  assert.deepStrictEqual(scrollTargets, ['cat:' + cat], '侧栏子项点击应定位到目标板块');
   dom.window.close();
 });
 
@@ -950,7 +960,7 @@ test('#168: 软件测试「全部」按左侧目录全量分组，顺序一一�
   const side = [...document.querySelectorAll('[data-side-list] [data-category]')]
     .map((b) => b.getAttribute('data-category'))
     .filter((c) => c !== '全部');
-  assert.strictEqual(sections.length, 12, '6 类测试工具 + 4 类学习资源 + 开发工具/数据文档都要出现');
+  assert.strictEqual(sections.length, 9, '#222/#224: 九大分类各渲染一个板块');
   assert.deepStrictEqual(sections, side, '右侧板块顺序必须与左侧目录一致');
   assert.ok(document.querySelector('.toolset-intro'), '介绍卡要保留');
   dom.window.close();
@@ -1180,14 +1190,13 @@ test('#201: 少于 2 项时不显示导出按钮', () => {
   dom.window.close();
 });
 
-test('#201: hero 在无快照时显示兜底文案，有 checkedAt 时显示核验日期', async () => {
-  // 默认 boot 的 fetch 在 jsdom 里通常拿不到 link-status.json，走兜底文案
+test('#230: hero 固定显示巡检文案，不展示最近核验日期', async () => {
   const dom = boot();
   const { document } = dom.window;
   const total = document.querySelector('.hero-total');
   assert.ok(total, 'hero-total should render');
-  assert.ok(/每周自动巡检链接|链接核验于 \d{4}-\d{2}-\d{2}/.test(total.textContent),
-    'hero shows either fallback or a real snapshot date');
+  assert.match(total.textContent, /每周自动巡检链接/);
+  assert.doesNotMatch(total.textContent, /最近核验|链接核验于/);
   dom.window.close();
 });
 

@@ -88,7 +88,7 @@ STATIC_BASE = "/app/static/"
 # IMPORTANT: CDN_VERSION must point to a tag whose ``static/`` tree matches
 # this checkout, otherwise newly added icons would 404 on the CDN. The
 # ``check_cdn_version.py`` build gate enforces this on every PR/CI run.
-CDN_VERSION = "v1.9.7"
+CDN_VERSION = "v1.9.8"
 CDN_REPO = "LUCAS-LYX025/aitool-remix"
 CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
@@ -210,7 +210,7 @@ NEWS_HOT_COUNT = 12
 NEWS_AGENT_FOCUS_COUNT = 10
 NEWS_DIGEST_PAGE_SIZE = 20
 NEWS_HOT_PAGE_SIZE = 12
-NEWS_AGENT_PAGE_SIZE = 9
+NEWS_AGENT_PAGE_SIZE = 12
 QA_NEWS_HUB_SEED_PATH = BASE_DIR / "qa_news_hub_seed.json"
 QA_NEWS_HUB_API_ENV = "QA_NEWS_HUB_API_URL"
 QA_NEWS_HUB_MAX_ITEMS = 3000
@@ -558,6 +558,16 @@ def _hydrate_state_from_query(data: dict) -> None:
     if category and active_tab:
         _, categories = section_payload(data, active_tab)
         valid_categories = {"全部", *[str(x) for x in categories]}
+        # #222: 兼容大分类改造前的旧深链——原子分类（如「性能测试工具」）现在
+        # 下沉成了 subcategory，把它解析回所属大分类（如「测试工具」），老链接不失效。
+        if category not in valid_categories:
+            for group, rules in (data.get("categorySubs") or {}).items():
+                if group not in valid_categories:
+                    continue
+                labels = {str(r.get("match_sub") or r.get("label") or "") for r in rules or []}
+                if category in labels:
+                    category = group
+                    break
         if category in valid_categories:
             st.session_state.setdefault("category_by_tab", {})
             st.session_state["category_by_tab"][active_tab] = category
@@ -2585,6 +2595,16 @@ _HEADER_CSS = r"""
             background: #fafafa !important;
             color: #cbd5e1 !important;
         }
+        /* #220: 筛选标签行——刷新按钮退到标签右端的小号次操作，搜索框独占整行 */
+        .news-filter-head {
+            font-size: 0.86rem; font-weight: 600; color: #475569; padding-top: 4px;
+        }
+        .stHorizontalBlock:has(.news-filter-head) button[kind] {
+            min-height: 30px !important;
+            padding: 3px 10px !important;
+            font-size: 0.78rem !important;
+            border-radius: 6px !important;
+        }
 
         .news-shell {
             border: 1px solid var(--color-border, #d8e4ef);
@@ -3113,6 +3133,51 @@ _HEADER_CSS = r"""
         .daily-banner-copy { position: relative; z-index: 1; display: grid; gap: 6px; }
         .daily-banner-copy b { font-size: var(--text-3xl, 1.7rem); font-weight: 700; letter-spacing: 1px; }
         .daily-banner-copy small { font-size: var(--text-sm, 0.82rem); opacity: 0.94; }
+        /* #224: 刷新按钮嵌入横幅右下角——半透明玻璃胶囊，和渐变底同层 */
+        .daily-refresh {
+            position: absolute;
+            z-index: 2;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 16px;
+            border: 1px solid rgba(255, 255, 255, 0.55);
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.16);
+            -webkit-backdrop-filter: blur(8px);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            font-size: var(--text-sm, 0.82rem);
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            cursor: pointer;
+            transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        }
+        .daily-refresh:hover {
+            background: rgba(255, 255, 255, 0.28);
+            border-color: rgba(255, 255, 255, 0.85);
+        }
+        .daily-refresh:active { transform: translateY(-50%) scale(0.97); }
+        .daily-refresh-spin { font-size: 1.05rem; line-height: 1; }
+        .daily-refresh[data-busy="1"] .daily-refresh-spin {
+            animation: daily-refresh-spin 0.8s linear infinite;
+        }
+        @keyframes daily-refresh-spin { to { transform: rotate(360deg); } }
+        /* 原生 st.button 保留（nonce+1 的 fragment 刷新靠它），仅视觉隐藏 */
+        .st-key-news_refresh {
+            position: absolute !important;
+            width: 1px !important;
+            height: 1px !important;
+            padding: 0 !important;
+            margin: -1px !important;
+            overflow: hidden !important;
+            clip: rect(0 0 0 0) !important;
+            white-space: nowrap !important;
+            border: 0 !important;
+        }
         .daily-intro {
             margin: 14px 0 0;
             font-size: var(--text-base, 0.9rem);
@@ -3261,6 +3326,11 @@ _HEADER_CSS = r"""
             .daily-banner-paper { width: 78px; height: 68px; font-size: var(--text-base, 1.05rem); }
             .daily-banner-copy b { font-size: var(--text-3xl, 1.7rem); }
             .digest-day { padding: 4px 20px 8px; }
+        }
+        /* #224: 窄屏给嵌入刷新按钮让位——缩小胶囊，文案留出右侧安全区 */
+        @media (max-width: 575px) {
+            .daily-refresh { right: 12px; padding: 7px 11px; font-size: 0.74rem; gap: 5px; }
+            .daily-banner-copy { padding-right: 104px; }
         }
 
         .timeline-wrap {
@@ -4134,12 +4204,14 @@ _HEADER_CSS = r"""
         [data-testid="stSidebar"] .side-brand-overlay {
             position: absolute;
             top: 0;
+            /* #221: 必须留在 60px 才能完整盖住 SVG 里写死的「AI资源库」（文字从约 65px 起）。
+               图标与文字的间距改用 padding-left 拉开，而不是把遮罩右移露出旧字。 */
             left: 60px;
             right: 0;
             height: 74px;
             display: flex;
             align-items: center;
-            padding: 0 12px 0 0;
+            padding: 0 12px 0 16px;
             background: #ffffff;
             color: #1f2a44;
             font-size: 1.28rem;
@@ -4150,7 +4222,7 @@ _HEADER_CSS = r"""
             z-index: 2;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
+        [data-testid="stSidebar"] [role="radiogroup"] {
             flex-direction: column !important;
             align-items: stretch !important;
             gap: 0 !important;
@@ -4158,8 +4230,8 @@ _HEADER_CSS = r"""
             overflow: visible !important;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"],
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] {
+        [data-testid="stSidebar"] [role="radiogroup"] [role="radio"],
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] {
             position: relative;
             display: flex !important;
             flex: 0 0 auto !important;
@@ -4180,11 +4252,11 @@ _HEADER_CSS = r"""
 
         /* Streamlit renders an empty built-in radio dot; replace it with our
            own masked line icon (artwork injected from assets/sidebar-icons.css). */
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] > div > div:first-child {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] > div > div:first-child {
             display: none !important;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::before {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"]::before {
             content: '';
             display: block;
             width: 20px;
@@ -4195,25 +4267,25 @@ _HEADER_CSS = r"""
             mask: var(--side-icon, none) center / contain no-repeat;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"],
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"] {
+        [data-testid="stSidebar"] [role="radiogroup"] [role="radio"][data-selected="true"],
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"] {
             background: #e8eaee !important;
             color: #515c6b !important;
             font-weight: 600 !important;
         }
 
         /* #180: 深色下选中行不能还是浅灰底（对比跳、发白），换深靛底浅字。 */
-        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [role="radio"][data-selected="true"],
-        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"] {
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] [role="radio"][data-selected="true"],
+        html[data-theme="dark"] [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"] {
             background: #2d3160 !important;
             color: #d7dbff !important;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::before {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"]::before {
             background: #5961f9;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"][data-selected="true"]::after {
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"][data-selected="true"]::after {
             content: '›';
             position: absolute;
             right: 12px;
@@ -4224,7 +4296,7 @@ _HEADER_CSS = r"""
             font-weight: 400;
         }
 
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] p {
+        [data-testid="stSidebar"] [role="radiogroup"] p {
             color: inherit !important;
         }
 
@@ -4254,15 +4326,20 @@ _HEADER_CSS = r"""
         html.sidebar-collapsed [data-testid="stSidebar"]::before {
             background: #ffffff url('__SIDE_MARK__') center center / 44px auto no-repeat;
         }
+        /* #221: 收起成 80px rail 后品牌区只放花瓣图标，文字必须隐藏——
+           否则绝对定位的文字会从 78px 溢出到顶栏，压在「前线快报」等 tab 上。 */
+        html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay {
+            display: none !important;
+        }
         /* #146 收起态对齐：容器左右内边距清零 + 条目 auto 居中，
            否则 56px 的条目会从 x=32 开始，超出 80px 的 rail 显得歪。
            选中项自带的 › 箭头也要藏掉，它会挤压图标导致偏心。 */
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] {
             padding-left: 0 !important;
             padding-right: 0 !important;
             align-items: center !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] {
             width: 44px !important;
             min-height: 44px !important;
             margin: 6px auto !important;
@@ -4270,13 +4347,13 @@ _HEADER_CSS = r"""
             justify-content: center !important;
             gap: 0 !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::after {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"]::after {
             display: none !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] p {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] p {
             display: none !important;
         }
-        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"]::before {
+        html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"]::before {
             width: 26px;
             height: 26px;
             flex: 0 0 26px;
@@ -4340,10 +4417,14 @@ _HEADER_CSS = r"""
                 width: 264px !important;
                 min-width: 264px !important;
             }
+            /* 抽屉有 264px 宽，品牌文字要回来（覆盖上面的 rail 隐藏规则） */
+            html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay {
+                display: flex !important;
+            }
             html.sidebar-collapsed [data-testid="stRadioGroup"][aria-label="栏目"] {
                 left: 0 !important;
             }
-            html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] p {
+            html.sidebar-collapsed [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] p {
                 display: block !important;
             }
         }
@@ -4587,8 +4668,8 @@ _HEADER_CSS = r"""
 
         /* #157 侧栏分类树：分类项左图标（已有 ::before mask）+ 右侧 caret，
            展开的子项在圆角容器里缩进。Streamlit 的分类项是 stRadioOption。 */
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"] { position: relative !important; }
-        [data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"] [data-testid="stRadioOption"].has-subs { padding-right: 34px !important; }
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"] { position: relative !important; }
+        [data-testid="stSidebar"] [role="radiogroup"] [data-testid="stRadioOption"].has-subs { padding-right: 34px !important; }
         [data-testid="stSidebar"] [data-selected="true"]::after { display: none !important; }
         .side-caret {
             position: absolute;
@@ -4685,10 +4766,18 @@ _HEADER_CSS = r"""
             background-image: url('__SIDE_LOGO_DARK__');
             border-bottom-color: #2c3037;
         }
+        /* #225: 上面这条暗色规则特异性高于亮色的「收起态用纯花瓣 mark」规则，
+           导致暗色收起后仍显示带「AI资源库」文字的完整 logo，和亮色收起态不一致。
+           这里补一条更高特异性的暗色收起态规则：同样只用花瓣 mark，仅背景换深色。 */
+        html[data-theme="dark"].sidebar-collapsed [data-testid="stSidebar"]::before {
+            background: #1b1e22 url('__SIDE_MARK__') center center / 44px auto no-repeat;
+            border-bottom-color: #2c3037;
+        }
         html[data-theme="dark"] [data-testid="stSidebar"] .side-brand-overlay {
             background: #1b1e22;
             color: #e6e8ea;
         }
+        html[data-theme="dark"] .news-filter-head { color: #cbd5e1; }
         html[data-theme="dark"] [data-testid="stRadioGroup"][aria-label="栏目"] {
             background: rgba(15, 17, 20, 0.86);
             border-bottom-color: rgba(255, 255, 255, 0.07);
@@ -5028,6 +5117,10 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .agent-topic-tag {
             background: #262b3a !important; border-color: #37406a !important; color: #b4c0e0 !important;
         }
+        /* #225: hot-title 原本写死 #1e3247（深蓝黑），深色卡片上几乎全黑看不清。
+           与 daily-hero-title 统一成浅色，保证明暗两套都可读。 */
+        html[data-theme="dark"] .hot-title { color: #e6e8ea !important; }
+        html[data-theme="dark"] .hot-card-link:hover .hot-title { color: #a9b4ff !important; }
         /* 前线快报主内容：daily-hero 横幅 / 倒计时卡 / hot-card 热点资讯卡
            此前只有浅色定义，深色下整片白底 + 深字，不协调且难读。统一接管。 */
         html[data-theme="dark"] .daily-hero {
@@ -5272,7 +5365,9 @@ def _site_total(data: dict) -> int:
     """
     return sum(
         len(data.get(key) or [])
-        for key in ("aiTools", "aiResources", "techResources", "testTools", "learningSites")
+        for key in ("aiTools", "aiResources", "techResources", "testTools", "learningSites",
+                    "devResources", "archResources", "opsResources", "embeddedResources",
+                    "securityResources", "dataAiResources", "mobileNetworkResources")
     )
 
 
@@ -5323,9 +5418,8 @@ def _hero_after_search(data: dict) -> str:
         + "</div>"
         for gi, group in enumerate(_search_groups(data))
     )
-    # 用真实的链接快照日期展示数据新鲜度，不编造条目更新时间。
-    _checked = snapshot_date_text(load_link_status().get("checkedAt", ""))
-    link_note = f"每周自动巡检链接 · 最近核验 {_checked}" if _checked else "每周自动巡检链接"
+    # #230: 去掉 hero 的核验日期——日期随巡检变化，放在首屏反而像过期标记。
+    link_note = "每周自动巡检链接"
     return (
         f'<div class="search-engines" role="group" aria-label="搜索目标">{engine_blocks}</div>'
         f'<div class="feature-strip" role="group" aria-label="快捷入口">{tile_html}</div>'
@@ -5389,6 +5483,11 @@ _UI_BRIDGE_JS = """
         '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"],' +
         '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]' +
         '{display:flex!important;align-items:center!important;gap:10px!important;}' +
+        /* #223: 这两组没有 categorySubs 生成的 --side-icon，基础 ::before 会退化成纯色方块；
+           已由下方 .nav-radio-icon 提供线性图标，必须把伪元素藏掉，避免“方块+图标”双份。 */
+        '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"]::before,' +
+        '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]::before' +
+        '{display:none!important;}' +
         '.nav-radio-icon{width:17px!important;height:17px!important;flex:0 0 17px!important;' +
         'display:inline-block!important;background:currentColor!important;' +
         '-webkit-mask:var(--side-icon,none) center/contain no-repeat!important;' +
@@ -5505,7 +5604,24 @@ _UI_BRIDGE_JS = """
       'html[data-theme="dark"] .rc-steps li{color:#e6e8ea!important;}' +
       'html[data-theme="dark"] .rc-steps li{border-bottom-color:#343a41!important;}' +
       'html[data-theme="dark"] .rc-desc,' +
-      'html[data-theme="dark"] .rc-step-label{color:#aeb4ba!important;}';
+      'html[data-theme="dark"] .rc-step-label{color:#aeb4ba!important;}' +
+      /* #223: Streamlit 原生 st.link_button / st.button 默认是白底深字，深色卡片里像破图；
+         对齐静态站 .panel-btn（主操作实心、收藏次级浅底），两端视觉一致。 */
+      '[data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stLinkButton"] a,' +
+      '[data-testid="stVerticalBlock"]:has(.rc-steps) [data-testid="stLinkButton"] a' +
+      '{background:var(--color-primary,#5961f9)!important;border-color:transparent!important;' +
+      'color:#fff!important;box-shadow:none!important;}' +
+      '[data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stButton"] button,' +
+      '[data-testid="stVerticalBlock"]:has(.rc-steps) [data-testid="stButton"] button' +
+      '{background:var(--color-primary-soft,#eef0ff)!important;border-color:transparent!important;' +
+      'color:var(--color-primary-soft-text,#4b52e0)!important;box-shadow:none!important;}' +
+      'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stLinkButton"] a,' +
+      'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-steps) [data-testid="stLinkButton"] a' +
+      '{background:#5961f9!important;border-color:#5961f9!important;color:#fff!important;}' +
+      'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stButton"] button,' +
+      'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-steps) [data-testid="stButton"] button' +
+      '{background:rgba(89,97,249,.16)!important;border-color:rgba(154,162,255,.35)!important;' +
+      'color:#c3c8ff!important;}';
     doc.head.appendChild(st);
   }
 
@@ -5656,7 +5772,7 @@ _UI_BRIDGE_JS = """
   // 每个主分类项：左图标（Streamlit 自带 ::before）+ 右侧可点 caret；
   // 点开在父项正下方铺一棵缩进子树，展开态写 localStorage，rerun 后恢复。
   function ensureSidebarTrees() {
-    var group = doc.querySelector('[data-testid="stSidebar"] [role="radiogroup"][aria-label$="子标签"]');
+    var group = doc.querySelector('[data-testid="stSidebar"] [role="radiogroup"]');
     if (!group) return;
     var opened = loadSubtree();
     var opts = group.querySelectorAll('[data-testid=stRadioOption]');
@@ -5685,7 +5801,7 @@ _UI_BRIDGE_JS = """
       tree.hidden = !open;
       var first = doc.createElement('a');
       first.className = 'side-sub active';
-      first.textContent = '常用' + cat + '工具';
+      first.textContent = '常用' + cat;
       first.href = subUrl(cat, '');
       tree.appendChild(first);
       subs.forEach(function (s) {
@@ -5950,6 +6066,25 @@ _UI_BRIDGE_JS = """
   doc.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.closest) return;
+    // #224: 横幅内嵌「立即刷新快报」——转发到原生 st.button（视觉隐藏但仍在
+    // DOM 里），由它的回调 nonce+1 触发 fragment 重新拉取。busy 期间忽略连点。
+    var dailyRefresh = target.closest('[data-daily-refresh]');
+    if (dailyRefresh) {
+      event.preventDefault();
+      event.stopPropagation();
+      if (dailyRefresh.getAttribute('data-busy') === '1') return;
+      var nativeRefresh = doc.querySelector('.st-key-news_refresh button');
+      if (nativeRefresh && !nativeRefresh.disabled) {
+        dailyRefresh.setAttribute('data-busy', '1');
+        nativeRefresh.click();
+        // fragment rerun 可能复用 DOM 节点而不重建，busy 不会自己消失；
+        // 定时兜底清除，避免按钮一直转圈 / 拒绝后续点击。
+        win.setTimeout(function () {
+          try { dailyRefresh.removeAttribute('data-busy'); } catch (e) {}
+        }, 6000);
+      }
+      return;
+    }
     // #185: 顶栏栏目点下去要等一次 rerun 才换色，中间那半秒毫无反馈，
     // 手感上就跟「按钮坏了」一样。这里在点击瞬间先给被点的项挂个
     // pending 类（只改 class、不碰 React 子树），rerun 完成后节点重建，
@@ -6006,10 +6141,10 @@ _UI_BRIDGE_JS = """
         if (label2.indexOf('常用') === 0) label2 = '';
         applySubFilter(sec2, label2);
         syncSubUrl(cat2, label2);
-        // #167: 侧栏子项在视口外时把对应板块滚进来（就地筛选不变、不整页
-        // rerun）。用元素自身 scrollIntoView——Streamlit 的滚动容器是
-        // .stMain，window.scrollTo 无效；LOCAL_SUB_NAV 已由 syncSubUrl 置位，
-        // 这里直接滚板块，不经过 applyTargetScroll，不会互相干扰。
+        // #226: 用户改回要求「侧栏点击要自动定位」——筛选后平滑滚到对应板块顶部。
+        // 板块已有 scroll-margin-top:84px 留出 header 高度，behavior:smooth 避免突兀。
+        // syncSubUrl 置位的 LOCAL_SUB_NAV 只会让通用 applyTargetScroll 跳过，
+        // 这里显式滚动，两者不冲突。
         try { sec2.scrollIntoView({ block: 'start', behavior: 'smooth' }); } catch (e) {}
       }
       return;
@@ -6320,7 +6455,7 @@ def render_ui_bridge() -> None:
 # 看一遍同样的巨型介绍。
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
-    "技术资源库": ("测试工具 + 学习资源 + 开发资源", "接口/性能/安全/用例管理工具，社区、课程与文档，以及开发工具与数据文档。"),
+    "技术资源库": ("技术资源库", "覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。"),
     "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
@@ -6835,6 +6970,37 @@ CATEGORY_ICON_SLUGS = {
     "技术资源库": "flask",
     "方案中心": "layers",
     "AI资源库": "sparkle",
+    # #222/#224: 技术资源库九大分类（大分类 -> 子分类两级导航）
+    "测试工具": "flask",
+    "开发资源": "code",
+    "架构设计": "layers",
+    "运维部署": "server",
+    "学习资源": "book",
+    "单片机与开发板": "cube",
+    "EDA与电路设计": "layers",
+    "RTOS实时系统": "gear",
+    "硬件调试与工具链": "terminal",
+    "物联网平台": "network",
+    "渗透测试": "shield",
+    "密码学": "badge",
+    "漏洞情报": "bug",
+    "安全加固": "gear",
+    "合规标准": "file",
+    "数据管道与编排": "network",
+    "数据仓库与湖仓": "server",
+    "BI与可视化": "monitor",
+    "MLOps": "gear",
+    "LLM应用开发": "sparkle",
+    "Android开发": "phone",
+    "iOS开发": "phone",
+    "跨平台开发": "layers",
+    "网络协议与标准": "globe",
+    "抓包与诊断": "plug",
+    "CDN与内容分发": "globe",
+    "嵌入式与硬件": "cube",
+    "安全与网络安全": "shield",
+    "数据与AI工程": "network",
+    "移动端与网络通信": "globe",
     "AI聊天助手": "chat",
     "AI智能体": "brain",
     "AI设计": "palette",
@@ -7256,13 +7422,12 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
                              category_list=[str(c) for c in categories], selected=_picked)
 
     if tab == "技术资源库":
-        # 40+ cards is a lot to scan; give a one-line selection shortcut per
-        # category so first-time visitors converge fast (#53).
-        st.markdown("#### 测试工具选型速查")
+        # #231: 九大分类后这里不再是「测试工具选型速查」，改成覆盖全部分类的中性速查提示。
+        st.markdown("#### 技术资源速查")
         st.caption(
-            "接口测试首选 Postman / Apifox / HttpRunner；性能压测首选 JMeter / k6 / Gatling；"
-            "安全测试首选 ZAP / Burp Suite / Nuclei；用例管理首选 禅道 / TestRail；"
-            "移动端首选 Appium / Maestro / uiautomator2；AI 测试首选 Testim / Qodo / Applitools。"
+            "测试工具 / 开发资源 / 架构设计 / 运维部署 / 学习资源 / 嵌入式与硬件 / "
+            "安全与网络安全 / 数据与 AI 工程 / 移动端与网络通信——"
+            "九大分类按子方向筛选，左侧目录或顶部胶囊可快速切换。"
         )
 
     default_category = st.session_state["category_by_tab"].get(tab, "全部")
@@ -7322,11 +7487,13 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         return
 
     # #151: 技术资源库 栏里既有工具也有学习资源，两者关注的维度不同，分开对比。
+    # #222: 大分类改造后 category 是「测试工具/学习资源...」，原子分类下沉到
+    # subcategory，对比池按 subcategory 判断归属。
     if tab == "技术资源库":
         _tool_cats = set(data.get("testCategories") or [])
         _site_cats = set(data.get("learningSitesCategories") or [])
-        tool_items = [it for it in filtered if str(it.get("category") or "") in _tool_cats]
-        site_items = [it for it in filtered if str(it.get("category") or "") in _site_cats]
+        tool_items = [it for it in filtered if str(it.get("subcategory") or it.get("category") or "") in _tool_cats]
+        site_items = [it for it in filtered if str(it.get("subcategory") or it.get("category") or "") in _site_cats]
         # #170: 两个面板改成一组选项切换，默认落在「测试工具对比」。
         _render_compare_hub(
             tab,
@@ -7540,9 +7707,16 @@ def _daily_hero_html(total: int, source_count: int) -> str:
         f"<span class='daily-hero-stats'>{source_count} 源 · {total} 条</span>"
         "</div>"
         "</div>"
-        "<div class='daily-banner' role='img' aria-label='每日AI快讯'>"
+        "<div class='daily-banner' role='group' aria-label='每日AI快讯'>"
         "<span class='daily-banner-paper' aria-hidden='true'>NEWS</span>"
         "<span class='daily-banner-copy'><b>每日AI快讯</b><small>AI行业资讯 · 热点 · 融资 · 产品动态</small></span>"
+        # 224: 刷新按钮嵌进横幅右下角——玻璃拟态胶囊，和横幅同层；点击由
+        # 桥接脚本转发到下方保留的原生 st.button（nonce+1 → fragment 刷新）。
+        "<button type='button' class='daily-refresh' data-daily-refresh "
+        "aria-label='立即刷新快报' title='重新抓取最新快报'>"
+        "<span class='daily-refresh-spin' aria-hidden='true'>⟳</span>"
+        "<span class='daily-refresh-label'>立即刷新快报</span>"
+        "</button>"
         "</div>"
         "<p class='daily-intro'>实时聚合 AI 行业的最新资讯、热点、融资与产品动态，按日期归档，助你一页看全人工智能领域的最新趋势与重大事件。</p>"
         "</section>"
@@ -7641,14 +7815,19 @@ def _render_news_body(data: dict | None) -> None:
     refresh_nonce = nonce if nonce > nonce_applied else 0
     query_nonce = nonce if nonce > 0 else 0
 
-    # #214: 侧栏「快报设置」整块移除，刷新按钮移到主内容区顶部（关键词筛选右侧）。
+    # #220: 刷新按钮从搜索框右侧挪到筛选标签行——搜索框独占整行，按钮退成
+    # 标签行右端的小号次操作，不再是一块贴在输入框旁边的大蓝按钮。
     # 按钮仍在主图里，点击只重跑本 fragment，30 分钟自动刷新与筛选状态都不受影响。
-    keyword_col, refresh_col = st.columns([5, 1], vertical_alignment="bottom")
-    keyword = keyword_col.text_input(
-        "关键词筛选", key="news_keyword", placeholder="例如：OpenAI / Agent / 模型 / 论文"
+    filter_head_col, refresh_col = st.columns([6, 1], vertical_alignment="center")
+    filter_head_col.markdown(
+        "<div class='news-filter-head'>关键词筛选</div>", unsafe_allow_html=True
     )
-    if refresh_col.button("立即刷新快报", key="news_refresh", use_container_width=True):
+    if refresh_col.button("立即刷新快报", key="news_refresh"):
         st.session_state["news_nonce"] = int(st.session_state.get("news_nonce", 0)) + 1
+    keyword = st.text_input(
+        "关键词筛选", key="news_keyword", label_visibility="collapsed",
+        placeholder="例如：OpenAI / Agent / 模型 / 论文",
+    )
     include_community = True
     active_feeds = _active_news_feeds(include_community=include_community)
     if refresh_nonce:
