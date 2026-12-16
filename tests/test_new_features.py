@@ -891,3 +891,28 @@ def test_static_news_payload_is_current_and_renderable():
 
     css = (root / "styles.css").read_text(encoding="utf-8")
     assert ".news-card" in css and ".news-hero" in css, "快报样式缺失"
+
+
+def test_static_bundle_includes_every_asset_dir():
+    """#241: 静态产物漏了 icons/ → 国内版整片卡片退化成字母占位块。
+
+    打包清单必须覆盖页面会用到的所有目录，且这些目录真实存在。
+    """
+    import importlib.util as _ilu
+
+    spec = _ilu.spec_from_file_location("build_static_bundle", ROOT / "scripts" / "build_static_bundle.py")
+    module = _ilu.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+
+    required = set(module.REQUIRED)
+    for name in ("index.html", "app.js", "styles.css", "data.js", "news.js"):
+        assert name in required, f"打包清单缺入口文件 {name}"
+    # icons/ 是这次事故的根因：资源站图标全在这里。
+    for name in ("assets", "fonts", "icons", "static/oss-covers"):
+        assert name in required, f"打包清单缺目录 {name}"
+        assert (ROOT / name).exists(), f"{name} 不存在，静态产物会缺图"
+
+    # data.js 里的本地图标路径都以 icons/ 开头，目录不能漏。
+    data_js = (ROOT / "data.js").read_text(encoding="utf-8")
+    assert '"icons/' in data_js, "本地图标路径应指向 icons/"
