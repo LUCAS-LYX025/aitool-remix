@@ -21,6 +21,7 @@ ROOT = Path(__file__).resolve().parent.parent
 # 入口与前端资源（顺序无关，缺一个页面就坏一块）。
 FILES = [
     "index.html",
+    "cloud.js",
     "app.js",
     "styles.css",
     "data.js",

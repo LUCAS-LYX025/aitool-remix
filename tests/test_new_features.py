@@ -939,3 +939,42 @@ def test_sidebar_is_mobile_first_drawer():
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
     for token in ("function isMobileLayout()", "function setFilterDrawer(", "drawer-open"):
         assert token in app_js, f"移动抽屉缺 {token}"
+
+
+def test_cloud_service_integration_contract():
+    """#243: 云服务接入——收藏同步 + WorkBuddy 账号登录。
+
+    静态站没有构建步骤，SDK 必须是 CDN 全局形式，且初始化只用 publicConfig 的值。
+    """
+    cloud = (ROOT / "cloud.js").read_text(encoding="utf-8")
+    # 只用 CDN @dev 的全局形式（npm 装不进无构建项目）
+    assert "@tencent-ai/workbuddy-cloud-sdk@dev/lib/index.global.js" in cloud
+    assert "WorkBuddyCloud.createWorkBuddyCloud" in cloud
+    # 三个必填初始化项都在，且来自 publicConfig
+    for key in ("endpoint", "publishableKey", "oauthRelayBaseUrl"):
+        assert key in cloud, f"cloud.js 缺 {key}"
+    # 登录：发起 + 回调（PKCE 必须同标签）
+    assert "signInWithOAuth" in cloud and "provider: 'workbuddy'" in cloud
+    assert "handleWorkBuddyCallback" in cloud
+    assert "location.assign" in cloud, "登录必须同标签跳转"
+    # 收藏表读写
+    assert "from(TABLE)" in cloud and "upsert" in cloud and "onConflict: 'owner_id,item_key'" in cloud
+    assert ".eq('item_key', key)" in cloud
+
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    for token in ("function workspaceCloudBar", "async function syncCloud", "function initCloud",
+                  "data-cloud-signin", "data-cloud-sync", "data-cloud-signout",
+                  "cloudDiffAndPush"):
+        assert token in app_js, f"app.js 缺 {token}"
+    # 增量同步必须走 saveWorkspace 钩子，避免遗漏收藏入口
+    assert app_js.index("cloudDiffAndPush();") > app_js.index("function saveWorkspace()")
+
+    index_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "./cloud.js" in index_html, "index.html 必须加载 cloud.js"
+    assert index_html.index("./cloud.js") < index_html.index("./app.js"), "cloud.js 要先于 app.js"
+
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert ".cloud-bar" in css and ".cloud-btn" in css, "云同步卡片样式缺失"
+
+    bundle = (ROOT / "scripts" / "build_static_bundle.py").read_text(encoding="utf-8")
+    assert '"cloud.js"' in bundle, "打包清单必须包含 cloud.js"
