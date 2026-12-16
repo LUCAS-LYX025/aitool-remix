@@ -188,8 +188,20 @@
     });
   }
 
+  // 云服务按 Origin 精确匹配发布域名：换域名（如 GitHub Pages 备份站）访问时云调用必被拒，
+  // 这里先自检，让 UI 直接说明原因，而不是让用户点出一个报错。
+  var originOk = (function () {
+    try {
+      return window.location.host === new URL(PUBLIC_CONFIG.endpoint).host;
+    } catch (e) {
+      return false;
+    }
+  })();
+
   window.WBCloud = {
-    available: true,
+    available: originOk,
+    origin: window.location.host,
+    expectedOrigin: new URL(PUBLIC_CONFIG.endpoint).host,
     publicConfig: PUBLIC_CONFIG,
     ready: ready,
     getSession: getSession,
