@@ -5273,6 +5273,15 @@ def _embedded_asset(name: str) -> str:
     return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
+def _brand_mark_uri() -> str:
+    """#226: 花瓣 mark 内联 data URI（桥接脚本用，AppTest 临时目录无 assets 时安全降级）。"""
+    path = Path(__file__).resolve().parent / "assets" / "sidebar-mark.svg"
+    try:
+        return "data:image/svg+xml;base64," + base64.b64encode(path.read_bytes()).decode("ascii")
+    except OSError:
+        return "data:,"
+
+
 def _css_asset(name: str) -> str:
     """#200: 主 CSS 里的图片引用，一律写成**相对文件名**。
 
@@ -5662,7 +5671,14 @@ _UI_BRIDGE_JS = """
       'html[data-theme="dark"] .oss-desc,html[data-theme="dark"] .oss-meta{color:#a7b0bb!important;}' +
       'html[data-theme="dark"] .oss-cover{background:#2b3138!important;}' +
       'html[data-theme="dark"] .oss-badge{background:rgba(154,162,255,.16)!important;color:#c3c8ff!important;}' +
-      'html[data-theme="dark"] .oss-btn{background:#2b3138!important;border-color:#3a424b!important;color:#eceef1!important;}';
+      'html[data-theme="dark"] .oss-btn{background:#2b3138!important;border-color:#3a424b!important;color:#eceef1!important;}' +
+      /* #226 侧栏顶部品牌图标：底图 sidebar-logo.svg 在 CDN 降级/图片未落地时会留白，
+         用内联花瓣 mark 作 ::before 兜底，展开态显示、收起态复用既有 sidebar::before，不重复。 */
+      '[data-testid="stSidebar"] .side-brand-overlay::before{' +
+      'content:"";position:absolute;left:-48px;top:50%;transform:translateY(-50%);' +
+      'width:40px;height:40px;background:url("__BRAND_MARK__") center/contain no-repeat;' +
+      'pointer-events:none;}' +
+      'html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay::before{display:none;}';
     doc.head.appendChild(st);
   }
 
@@ -6487,6 +6503,7 @@ def render_ui_bridge() -> None:
         _UI_BRIDGE_JS.replace("__CATEGORY_SUBS__", payload)
         .replace("__NAV_ICONS__", nav_payload)
         .replace("__CDN_PREFIX__", CDN_BASE)
+        .replace("__BRAND_MARK__", _brand_mark_uri())
     )
     st_component_html(bridge, height=0, scrolling=False)
 
@@ -6532,12 +6549,11 @@ def render_spotlight(
     icon = CATEGORY_ICON_SLUGS.get(tab, "sparkle")
     if view and view in WORKBENCH_META:
         icon, title, desc = WORKBENCH_META[view]
-    badges = []
-    if items:
-        badges.append(f"{items} 个资源")
-    if cats:
-        badges.append(f"{cats} 个分类")
-    badge_html = f"<span class='cover-badge'>{escape(' · '.join(badges))}</span>" if badges else ""
+    # 数量持续收录、非定值：焦点头不写死「N 个资源 / N 个分类」，改用定性标签。
+    badge_html = (
+        f"<span class='cover-badge'>{escape('持续收录 · 分类浏览')}</span>"
+        if (items or cats) else ""
+    )
     quick = ""
     if category_list:
         chips = []
@@ -7746,7 +7762,7 @@ def _daily_hero_html(total: int, source_count: int) -> str:
         "<span class='daily-hero-cat'>AI快讯</span>"
         f"<span class='daily-hero-dot'>·</span><span>{escape(updated)}更新</span>"
         "<span class='daily-hero-dot'>·</span><span>AI小集</span>"
-        f"<span class='daily-hero-stats'>{source_count} 源 · {total} 条</span>"
+        "<span class='daily-hero-stats'>多源聚合 · 每日更新</span>"
         "</div>"
         "</div>"
         "<div class='daily-banner' role='group' aria-label='每日AI快讯'>"
@@ -7950,7 +7966,7 @@ def _render_news_body(data: dict | None) -> None:
 
     source_count = len({src for ev in filtered for src in ev.get("sources", [])})
     st.caption(
-        f"全量模式 · 覆盖来源：{source_count} / {len(active_feeds)} · 聚合事件：{len(filtered)} · Claude/Codex 专栏：{len(agent_all)}"
+        "全量模式 · 多源聚合，持续更新；含 Claude/Codex 专栏，按日期归档。"
     )
     if used_stale_snapshot:
         st.caption("已快速加载本地快照，可点击“刷新快报”立即抓取最新资讯。")

@@ -1182,9 +1182,9 @@
     let icon = SIDE_ICONS[tab] || 'sparkle';
     let title = info[0];
     let desc = info[1];
+    // 数量持续收录、非定值：焦点头不写死「N 个资源 / N 个分类」，改用定性标签。
     const badges = [];
-    if (count) badges.push(`${count} 个资源`);
-    if (cats) badges.push(`${cats} 个分类`);
+    if (count || cats) badges.push('持续收录 · 分类浏览');
     // 高频分类做快捷 chips，点击复用 data-category 的事件路径切换分类。
     let quick = categories.slice(0, 6)
       .map((c) => `<button class="spot-chip${selectedCategory(tab) === c ? ' active' : ''}" type="button" data-category="${escapeHtml(c)}" aria-pressed="${selectedCategory(tab) === c}">${escapeHtml(c)}</button>`)
