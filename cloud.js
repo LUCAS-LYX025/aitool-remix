@@ -13,8 +13,10 @@
   'use strict';
 
   // 来自 workbuddy_cloud_service activate 的 publicConfig（可安全下发到前端）。
+  // 注意：endpoint 是该应用当前的发布域名；应用重新发布若换了域名，必须重新 activate
+  // 取一次 publicConfig 并同步这里的 endpoint，否则服务端按 Origin 精确匹配会拒绝请求。
   var PUBLIC_CONFIG = {
-    endpoint: 'https://ai-tool-hub-77778.app.workbuddy.host',
+    endpoint: 'https://aitool-remix-lucas8.app.workbuddy.host',
     oauthRelayBaseUrl: 'https://www.workbuddy.cn/v2/as/genie-baas/oauth',
     publishableKey: 'wbpk_zwJorNFbIyMQ4u1J0A0dxG_6VVfYooZcnhsdEy3VRzng6O7cSxhh126'
   };
