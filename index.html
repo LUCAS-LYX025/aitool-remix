@@ -29,7 +29,9 @@
     <!-- #112: defer keeps HTML parsing non-blocking; execution order is still
          document order, so APP_DATA exists before app.js runs. -->
     <script src="./data.js" defer></script>
-    <script src="./news.js" defer></script>
+    <!-- #240: 快报载荷近 1MB，不能进 defer 队列（会阻塞 app.js 执行 → 整站首屏变慢）；
+         改成 async，到齐后由 app.js 监听 news-ready 补渲染。 -->
+    <script src="./news.js" async onload="window.dispatchEvent(new Event('news-ready'))"></script>
     <script src="./app.js" defer></script>
     <!-- #115: offline-friendly caching. Only over http(s); skipped for file://. -->
     <script>

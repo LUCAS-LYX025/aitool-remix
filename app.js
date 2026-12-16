@@ -8,7 +8,13 @@
   // #240: 静态站自己渲染「前线快报」。载荷来自 news.js（scripts/build_static_news.py
   // 从 news_seed.json 裁出），不再外链 Streamlit 专页——那个域名国内被污染。
   const NEWS_TAB = (data.tabs || []).find((t) => String(t).indexOf('快报') !== -1) || '';
-  const NEWS = window.APP_NEWS || { events: [], sources: [], total: 0, updated_ts: 0 };
+  // #240: news.js 有近 1MB，国内慢网下同步加载会把整站首屏拖死，所以改成 async：
+  // 这里按需读取，载荷到齐后由 'news-ready' 事件触发重渲染。
+  const NEWS_EMPTY = { events: [], sources: [], total: 0, updated_ts: 0 };
+  function newsData() {
+    const payload = window.APP_NEWS;
+    return payload && Array.isArray(payload.events) ? payload : NEWS_EMPTY;
+  }
   const NEWS_PAGE = 30;
   // #169: 站点门面是 AI资源库。tab 列表里排第一的是实时快报（静态端没有服务端
   // 抓取），所以它不能当默认落地页；配置缺失时才退回列表首项。
@@ -198,7 +204,7 @@
       if (!tab) return;
       const tabs = data.tabs || [];
       if (tab.indexOf('快报') !== -1) {
-        if (NEWS_TAB && (NEWS.events || []).length) {
+        if (NEWS_TAB && newsData().events.length) {
           state.activeTab = NEWS_TAB;
           return;
         }
@@ -677,7 +683,7 @@
     // #240: 快报已在静态站落地成独立 tab，入口改成内部跳转；载荷缺失时仍外链放任。
     const newsUrl = (data.siteMeta && data.siteMeta.newsPageUrl) || '';
     const newsEntry =
-      NEWS_TAB && (NEWS.events || []).length
+      NEWS_TAB && newsData().events.length
         ? { tab: NEWS_TAB, text: '前线快报', tone: 'blue', mark: '✦', live: true }
         : { href: newsUrl, text: '前线快报', tone: 'blue', mark: '✦', live: true };
     // #226: 四个快捷入口名与顶栏 tab 一一对应，不再用「热门工具 / 场景配方」旧称。
@@ -1633,7 +1639,7 @@
   }
   // #240: 前线快报（静态端）。数据来自 news.js 的快照，来源筛选 + 关键词 + 分批展开。
   function newsEvents() {
-    return Array.isArray(NEWS.events) ? NEWS.events : [];
+    return newsData().events;
   }
 
   function newsMatches(item, needle) {
@@ -1659,7 +1665,7 @@
       const name = item.source_line || '其它';
       counts[name] = (counts[name] || 0) + 1;
     });
-    const rows = [['全部', newsEvents().length]].concat((NEWS.sources || []).map((s) => [s.name, s.count]));
+    const rows = [['全部', newsEvents().length]].concat(newsData().sources.map((s) => [s.name, s.count]));
     return rows
       .map(([name, count]) => {
         const on = (state.newsSource || '全部') === name;
@@ -1706,10 +1712,13 @@
   function renderNewsPanel() {
     const all = newsFiltered();
     const shown = all.slice(0, state.newsShown || NEWS_PAGE);
-    const updated = NEWS.updated_ts
-      ? new Date(Number(NEWS.updated_ts) * 1000).toLocaleString('zh-CN', { hour12: false })
+    const updated = newsData().updated_ts
+      ? new Date(Number(newsData().updated_ts) * 1000).toLocaleString('zh-CN', { hour12: false })
       : '';
-    const cards = shown.length
+    const loading = !newsEvents().length;
+    const cards = loading
+      ? '<div class="empty">快报快照加载中…（首次打开需要下载约 1MB 数据）</div>'
+      : shown.length
       ? shown.map((item, i) => newsCardHtml(item, i)).join('')
       : '<div class="empty">没有匹配的快报，换个关键词或来源试试。</div>';
     const more =
@@ -1720,11 +1729,11 @@
       <div class="news-hero">
         <div>
           <h2 class="news-hero-title">前线快报 <span class="news-live">快照</span></h2>
-          <p class="news-hero-sub">聚合 ${(NEWS.sources || []).length} 个来源的 AI / 测试 / 开发动态${updated ? ` · 更新于 ${escapeHtml(updated)}` : ''}</p>
+          <p class="news-hero-sub">聚合 ${newsData().sources.length} 个来源的 AI / 测试 / 开发动态${updated ? ` · 更新于 ${escapeHtml(updated)}` : ''}</p>
         </div>
         <div class="news-hero-stats">
           <span><b>${newsEvents().length}</b> 条</span>
-          <span><b>${(NEWS.sources || []).length}</b> 来源</span>
+          <span><b>${newsData().sources.length}</b> 来源</span>
         </div>
       </div>
       <div class="oss-searchbar news-searchbar">
@@ -2517,6 +2526,11 @@
     const keys = ['aiTools', 'aiResources', 'techResources', 'testTools', 'learningSites'];
     return keys.reduce((sum, key) => sum + ((data[key] || []).length || 0), 0);
   }
+
+  // #240: news.js 是 async 脚本，到齐后补一次渲染（停在快报页时才需要）。
+  window.addEventListener('news-ready', function () {
+    if (NEWS_TAB && state.activeTab === NEWS_TAB) render();
+  });
 
   function render() {
     // Switching tabs (or full re-render into a different tab) resets pagination
