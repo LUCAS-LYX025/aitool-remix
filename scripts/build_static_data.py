@@ -34,9 +34,13 @@ OVERRIDES = ICON_DIR / "name_overrides.json"
 STATIC_TABS = [
     "AI资源库",
     "技术资源库",
+    "开源项目探索",
     "方案中心",
     "关于我们",
 ]
+# #OSS: 开源项目探索是独立图文 tab，数据不并入 ITEM_KEYS（避免污染站点总计数），
+# 单独随静态载荷下发。
+OSS_KEYS = ["ossProjects", "ossCategories"]
 
 ITEM_KEYS = ["aiTools", "aiResources", "techResources", "testTools", "learningSites",
              "devResources", "archResources", "opsResources",
@@ -104,6 +108,8 @@ def build_payload() -> dict:
     for key in ITEM_KEYS:
         payload[key] = data.get(key, [])
     for key in CATEGORY_KEYS:
+        payload[key] = data.get(key, [])
+    for key in OSS_KEYS:
         payload[key] = data.get(key, [])
     # 键名沿用栏目改名前的 announcement（栏目「公告」→「关于我们」），
     # 保持 data.json / data.js / ?ann= 深链三处共用同一标识。

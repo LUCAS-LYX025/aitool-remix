@@ -3347,3 +3347,83 @@ html[data-theme="dark"] .hero::before {
     border-bottom-color: #3a3d3f;
   }
 }
+
+/* #OSS 开源项目探索：分类胶囊 + 图文卡片网格 */
+.oss-chips {
+  display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px;
+}
+.oss-chip {
+  border: 1px solid var(--color-border, #d8e4ef);
+  background: var(--color-surface-raised, #fff);
+  color: var(--color-text, #1a1d21);
+  border-radius: 999px; padding: 6px 14px; font-size: .82rem; font-weight: 600;
+  cursor: pointer; transition: background .15s, border-color .15s, color .15s;
+}
+.oss-chip:hover { border-color: #5961f9; }
+.oss-chip.active {
+  background: #5961f9; border-color: #5961f9; color: #fff;
+}
+.oss-grid {
+  display: grid; grid-template-columns: 1fr; gap: 18px;
+}
+@media (min-width: 600px) { .oss-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 992px) { .oss-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.oss-card {
+  background: var(--color-surface-raised, #fff);
+  border: 1px solid var(--color-border, #d8e4ef);
+  border-top: 3px solid var(--oss-accent, #5961f9);
+  border-radius: 13px; overflow: hidden; display: flex; flex-direction: column;
+  box-shadow: 0 2px 14px -6px rgba(21, 48, 79, .16);
+  transition: transform .16s, box-shadow .16s;
+}
+.oss-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px -8px rgba(21, 48, 79, .28); }
+.oss-cover { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-surface, #f4f6fb); }
+.oss-cover img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.oss-cover-fallback {
+  position: absolute; inset: 0; align-items: center; justify-content: center;
+  font-size: 2.6rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--oss-accent, #5961f9), #8894ff);
+}
+.oss-body { padding: 14px 15px 15px; display: flex; flex-direction: column; flex: 1; }
+.oss-cat {
+  font-size: .72rem; font-weight: 700; color: var(--oss-accent, #5961f9);
+  display: flex; align-items: center; gap: 6px; margin-bottom: 5px;
+}
+.oss-new { background: #ff5630; color: #fff; font-size: .6rem; padding: 1px 5px; border-radius: 4px; letter-spacing: .05em; }
+.oss-title {
+  font-size: 1.05rem; font-weight: 750; line-height: 1.35; margin: 0 0 6px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  overflow: hidden; min-height: 2.7em; color: var(--color-text, #1a1d21);
+}
+.oss-desc {
+  font-size: .82rem; line-height: 1.55; color: var(--color-text-muted, #5b6470); margin: 0 0 9px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 2.5em;
+}
+.oss-badges { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+.oss-badge {
+  font-size: .66rem; padding: 2px 7px; border-radius: 5px;
+  background: var(--color-primary-soft, #eef0ff); color: var(--color-primary-soft-text, #4b52e0); white-space: nowrap;
+}
+.oss-meta {
+  display: flex; flex-wrap: wrap; gap: 10px; font-size: .72rem;
+  color: var(--color-text-muted, #7a828d); margin-top: auto; padding-top: 6px;
+}
+.oss-stars { color: #e8590c; font-weight: 700; }
+.oss-links { display: flex; gap: 8px; margin-top: 11px; }
+.oss-btn {
+  flex: 1; text-align: center; text-decoration: none; font-size: .78rem; font-weight: 650;
+  padding: 7px 8px; border-radius: 7px; border: 1px solid var(--color-border, #d8e4ef);
+  color: var(--color-text, #1a1d21); background: var(--color-surface, #f4f6fb); transition: opacity .15s;
+}
+.oss-btn:hover { opacity: .82; }
+.oss-btn.primary { background: var(--oss-accent, #5961f9); border-color: var(--oss-accent, #5961f9); color: #fff; }
+html[data-theme="dark"] .oss-chip { background: #22262b; border-color: #343a41; color: #eceef1; }
+html[data-theme="dark"] .oss-chip.active { background: #5961f9; border-color: #5961f9; color: #fff; }
+html[data-theme="dark"] .oss-card { background: #22262b; border-color: #343a41; border-top-color: var(--oss-accent, #5961f9); box-shadow: 0 2px 14px -6px rgba(0, 0, 0, .5); }
+html[data-theme="dark"] .oss-title { color: #eceef1; }
+html[data-theme="dark"] .oss-desc,
+html[data-theme="dark"] .oss-meta { color: #a7b0bb; }
+html[data-theme="dark"] .oss-cover { background: #2b3138; }
+html[data-theme="dark"] .oss-badge { background: rgba(154, 162, 255, .16); color: #c3c8ff; }
+html[data-theme="dark"] .oss-btn { background: #2b3138; border-color: #3a424b; color: #eceef1; }
+html[data-theme="dark"] .oss-btn.primary { background: var(--oss-accent, #5961f9); border-color: var(--oss-accent, #5961f9); color: #fff; }
