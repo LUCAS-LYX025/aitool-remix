@@ -210,7 +210,10 @@
       if (!tab) return;
       const tabs = data.tabs || [];
       if (tab.indexOf('快报') !== -1) {
-        if (NEWS_TAB && newsData().events.length) {
+        // #244: news.js 是 async 加载的，启动时 APP_NEWS 可能还没到；
+        // 只要静态站有快报 tab 就落在这里（面板自带「加载中」），
+        // 不能再按「当前没有事件」跳去 Streamlit——那个域名国内打不开，等于白屏。
+        if (NEWS_TAB) {
           state.activeTab = NEWS_TAB;
           return;
         }
