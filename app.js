@@ -16,6 +16,8 @@
     return payload && Array.isArray(payload.events) ? payload : NEWS_EMPTY;
   }
   const NEWS_PAGE = 30;
+  // #246: 每日快讯分页与 Streamlit 端一致（NEWS_DIGEST_PAGE_SIZE = 20）
+  const NEWS_DIGEST_PAGE_SIZE = 20;
   // #169: 站点门面是 AI资源库。tab 列表里排第一的是实时快报（静态端没有服务端
   // 抓取），所以它不能当默认落地页；配置缺失时才退回列表首项。
   const DEFAULT_TAB = 'AI资源库';
@@ -190,9 +192,10 @@
     newsFeeds: null,
     newsRegions: null,
     newsWindow: '全部',
+    newsCat: '全部',
+    newsPage: 1,
     newsRefreshing: false,
     newsQuery: '',
-    newsShown: NEWS_PAGE,
     // #243: 云服务（WorkBuddy 账号登录 + 收藏云同步）
     cloud: { status: 'idle', session: null, syncing: false, error: '', syncedAt: 0, count: 0 }
   };
@@ -1719,7 +1722,12 @@
 
   // #244: 来源 / 区域筛选与线上快报页一致——多选，默认全选；null 表示「全部」。
   function newsFeeds() {
-    const list = newsData().feeds || [];
+    // 与 Streamlit 端一致：大小写敏感的字典序（大写在前，所以 CSDN 排在 anthropic 前）
+    const list = (newsData().feeds || []).slice().sort((a, b) => {
+      const x = String(a.name);
+      const y = String(b.name);
+      return x < y ? -1 : x > y ? 1 : 0;
+    });
     if (list.length) return list;
     // 老版 news.js 没有 feeds，退化成按 source_line 归一
     return newsData().sources.map((s) => ({ name: s.name, count: s.count }));
@@ -1757,7 +1765,9 @@
     const needle = String(state.newsQuery || '').trim().toLowerCase();
     const windowSeconds = newsTimeWindowSeconds();
     const nowSeconds = Date.now() / 1000;
+    const cat = state.newsCat || '全部';
     return newsEvents().filter((item) => {
+      if (cat !== '全部' && (item.category || '行业动态') !== cat) return false;
       if (feeds.length && !(item.sources || []).some((f) => feeds.indexOf(f) !== -1)) return false;
       if (regions.length && !(item.regions || []).some((r) => regions.indexOf(r) !== -1)) return false;
       if (windowSeconds) {
@@ -1788,10 +1798,11 @@
       .join('');
   }
 
+  // #246: 与 Streamlit 快报页同构——daily-hero / daily-banner + daily-digest 日期分组
   function newsHeroHtml(total, sourceCount, updated) {
     return `<section class="daily-hero">
         <div class="daily-hero-head">
-          <h2 class="daily-hero-title">每日AI快讯热闻</h2>
+          <div class="daily-hero-title">每日AI快讯热闻</div>
           <div class="daily-hero-meta">
             <span class="daily-hero-cat">AI快讯</span>
             <span class="daily-hero-dot">·</span><span>${escapeHtml(updated)}更新</span>
@@ -1802,43 +1813,86 @@
         <div class="daily-banner" role="group" aria-label="每日AI快讯">
           <span class="daily-banner-paper" aria-hidden="true">NEWS</span>
           <span class="daily-banner-copy"><b>每日AI快讯</b><small>AI行业资讯 · 热点 · 融资 · 产品动态</small></span>
-          <button type="button" class="daily-refresh" data-news-refresh aria-label="立即刷新快报" title="重新拉取最新快照">
-            <span class="daily-refresh-spin${state.newsRefreshing ? ' spinning' : ''}" aria-hidden="true">⟳</span>
-            <span class="daily-refresh-label">${state.newsRefreshing ? '刷新中…' : '立即刷新快报'}</span>
+          <button type="button" class="daily-refresh" data-news-refresh aria-label="立即刷新快报" title="重新拉取最新快照"${
+            state.newsRefreshing ? ' data-busy="1"' : ''
+          }>
+            <span class="daily-refresh-spin" aria-hidden="true">⟳</span>
+            <span class="daily-refresh-label">立即刷新快报</span>
           </button>
         </div>
         <p class="daily-intro">实时聚合 AI 行业的最新资讯、热点、融资与产品动态，按日期归档，助你一页看全人工智能领域的最新趋势与重大事件。</p>
-        <p class="daily-stats">共 <b>${total}</b> 条 · <b>${sourceCount}</b> 个来源</p>
       </section>`;
   }
 
-  function newsCardHtml(item, index) {
-    const heat = Number(item.heat_score) || 0;
-    const breaking = item.is_breaking ? '<span class="news-flag news-flag-hot">突发</span>' : '';
-    const emotion = item.emotion_tag ? `<span class="news-emotion">${escapeHtml(item.emotion_tag)}</span>` : '';
-    const when = escapeHtml(item.published_at || '');
-    const rel = escapeHtml(item.relative_time || '');
+  const NEWS_WEEKDAY_CN = ['周一', '周二', '周三', '周四', '周五', '周六', '周日'];
+
+  function newsDayLabel(item) {
+    const ts = Number(item.timestamp) || 0;
+    if (ts > 0) {
+      const dt = new Date(ts * 1000);
+      const idx = (dt.getDay() + 6) % 7;
+      return `${dt.getMonth() + 1}月${dt.getDate()}·${NEWS_WEEKDAY_CN[idx]}`;
+    }
+    const raw = String(item.published_at || '');
+    const hit = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (hit) {
+      const dt = new Date(Number(hit[1]), Number(hit[2]) - 1, Number(hit[3]));
+      const idx = (dt.getDay() + 6) % 7;
+      return `${Number(hit[2])}月${Number(hit[3])}·${NEWS_WEEKDAY_CN[idx]}`;
+    }
+    return '更早';
+  }
+
+  function newsGroupByDay(list) {
+    const buckets = new Map();
+    list.forEach((item) => {
+      const label = newsDayLabel(item);
+      if (!buckets.has(label)) buckets.set(label, []);
+      buckets.get(label).push(item);
+    });
+    return Array.from(buckets.entries());
+  }
+
+  // 线上 .digest-item：左图右文，标题 2 行、摘要 2 行，脚注是分类 / 来源 / 相对时间
+  function newsDigestEntry(item) {
     const url = sanitizeHttpUrl(item.link);
-    const title = escapeHtml(item.title || '');
-    const summary = escapeHtml(item.summary || '');
-    const source = escapeHtml(item.source_line || '未知来源');
-    return `
-      <article class="news-card" data-news-item="${index}">
-        <div class="news-card-head">
-          ${breaking}
-          <span class="news-source">${source}</span>
-          ${when ? `<span class="news-when">${when}</span>` : ''}
-          ${rel ? `<span class="news-rel">${rel}</span>` : ''}
-          <span class="news-heat" title="热度">${heat ? `${escapeHtml(item.hot_emoji || '🔥')} ${heat}` : ''}</span>
-          ${emotion}
-        </div>
-        <h3 class="news-title"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${title}</a></h3>
-        ${summary ? `<p class="news-summary">${summary}</p>` : ''}
-        <div class="news-card-foot">
-          <a class="news-open" href="${escapeHtml(url)}" target="_blank" rel="noopener">阅读原文 ↗</a>
-          <button type="button" class="news-fav" data-news-fav="${index}" aria-pressed="false" title="收藏到我的工作台">☆ 收藏</button>
+    const image = sanitizeHttpUrl(item.image || '');
+    const summary = String(item.summary || '').replace(/^核心看点：/, '').trim() || '点击标题查看完整内容。';
+    const rel = String(item.relative_time || '');
+    const thumb = image
+      ? `<span class="news-thumb digest-thumb"><img src="${escapeHtml(image)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.parentNode.style.display='none'" /></span>`
+      : '';
+    return `<article class="digest-item">
+        ${thumb}
+        <div class="digest-body">
+          <h3 class="digest-title"><a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(
+      item.title || '无标题'
+    )}</a></h3>
+          <p class="digest-summary">${escapeHtml(summary)}</p>
+          <div class="digest-foot">
+            <span class="digest-cat">${escapeHtml(item.category || '行业动态')}</span>
+            <span class="digest-source">来源：${escapeHtml(item.source_line || item.source || '未知来源')}</span>
+            ${rel ? `<span class="digest-time">${escapeHtml(rel)}</span>` : ''}
+          </div>
         </div>
       </article>`;
+  }
+
+  // 线上分页器：首页/末页常驻，中间展开当前页 ±2，其余用省略号
+  function newsPageWindow(current, total) {
+    const cur = Math.min(Math.max(1, current), total);
+    if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
+    const pages = new Set([1, total, cur]);
+    for (let i = Math.max(1, cur - 2); i <= Math.min(total, cur + 2); i++) pages.add(i);
+    if (cur <= 3) [1, 2, 3, 4, 5].forEach((n) => pages.add(n));
+    if (cur >= total - 2) [total - 4, total - 3, total - 2, total - 1, total].forEach((n) => pages.add(n));
+    const sorted = Array.from(pages).filter((n) => n >= 1 && n <= total).sort((a, b) => a - b);
+    const out = [];
+    sorted.forEach((n, i) => {
+      if (i && n - sorted[i - 1] > 1) out.push('…');
+      out.push(n);
+    });
+    return out;
   }
 
   function renderNewsPanel() {
@@ -1846,54 +1900,99 @@
     const regions = newsRegions();
     const pickedFeeds = newsPickSet('newsFeeds', feeds);
     const pickedRegions = newsPickSet('newsRegions', regions);
+    const categories = (newsData().categories || []).filter((c) => c.name === '全部' || c.count > 0);
     const all = newsFiltered();
-    const shown = all.slice(0, state.newsShown || NEWS_PAGE);
-    const updated = newsData().updated_ts
-      ? new Date(Number(newsData().updated_ts) * 1000).toLocaleString('zh-CN', {
-          month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false
-        })
-      : '—';
+    const pageSize = NEWS_DIGEST_PAGE_SIZE;
+    const totalPages = Math.max(1, Math.ceil(all.length / pageSize));
+    const page = Math.min(Math.max(1, state.newsPage || 1), totalPages);
+    const pageEvents = all.slice((page - 1) * pageSize, page * pageSize);
+    const groups = newsGroupByDay(pageEvents);
+    const updated = (() => {
+      if (!newsData().updated_ts) return '—';
+      const dt = new Date(Number(newsData().updated_ts) * 1000);
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${dt.getMonth() + 1}月${dt.getDate()}日 ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+    })();
     const loading = !newsEvents().length;
-    const cards = loading
-      ? '<div class="empty">快报快照加载中…（首次打开需要下载约 1MB 数据）</div>'
-      : shown.length
-      ? shown.map((item, i) => newsCardHtml(item, i)).join('')
-      : '<div class="empty">当前筛选下没有快报，放宽来源 / 区域或清空关键词试试。</div>';
-    const more =
-      all.length > shown.length
-        ? `<button type="button" class="news-more" data-news-more>展开更多（还有 ${all.length - shown.length} 条）</button>`
+
+    const digest = loading
+      ? '<section class="daily-digest"><div class="daily-digest-head">每日快讯 <span>按日期归档 · 实时更新</span></div><div class="digest-day"><p class="empty">快报快照加载中…（首次打开需要下载约 1MB 数据）</p></div></section>'
+      : `<section class="daily-digest"><div class="daily-digest-head">每日快讯 <span>按日期归档 · 实时更新</span></div>
+          ${
+            categories.length
+              ? `<div class="news-cat-pills" role="group" aria-label="快讯分类">${categories
+                  .map((c) => {
+                    const on = (state.newsCat || '全部') === c.name;
+                    return `<button type="button" class="news-cat-pill${on ? ' on' : ''}" data-news-cat="${escapeHtml(
+                      c.name
+                    )}" aria-checked="${on}" role="radio">${escapeHtml(c.name)}</button>`;
+                  })
+                  .join('')}</div>`
+              : ''
+          }
+          ${
+            groups.length
+              ? groups
+                  .map(
+                    ([label, events]) =>
+                      `<section class="digest-day"><h2 class="digest-day-label"><span class="digest-day-mark" aria-hidden="true"></span>${escapeHtml(
+                        label
+                      )}</h2><div class="digest-list">${events.map(newsDigestEntry).join('')}</div></section>`
+                  )
+                  .join('')
+              : '<div class="digest-day"><p class="empty">当前筛选下没有快报，放宽来源 / 区域或清空关键词试试。</p></div>'
+          }
+        </section>`;
+
+    const pager =
+      totalPages > 1
+        ? `<nav class="news-pager" aria-label="快报分页">
+            <button type="button" class="news-page-btn" data-news-page="${page - 1}"${page <= 1 ? ' disabled' : ''}>上一页</button>
+            ${newsPageWindow(page, totalPages)
+              .map((n) =>
+                n === '…'
+                  ? '<span class="news-page-gap">…</span>'
+                  : `<button type="button" class="news-page-btn${n === page ? ' on' : ''}" data-news-page="${n}">${n}</button>`
+              )
+              .join('')}
+            <button type="button" class="news-page-btn" data-news-page="${page + 1}"${
+            page >= totalPages ? ' disabled' : ''
+          }>下一页</button>
+            <span class="news-page-total">共 ${totalPages} 页 · ${all.length} 条</span>
+          </nav>`
         : '';
+
     return `<section class="main-panel"><div class="toolboard news-board">
       ${newsHeroHtml(newsEvents().length, feeds.length, updated)}
       <div class="news-filter-head">关键词筛选</div>
-      <div class="news-search-row">
-        <div class="oss-searchbar news-searchbar">
-          <span class="oss-search-icon" aria-hidden="true">⌕</span>
-          <input type="search" class="oss-search-input" data-news-search
-            placeholder="例如：OpenAI / Agent / 模型 / 论文" aria-label="关键词筛选"
-            value="${escapeHtml(state.newsQuery || '')}" />
-        </div>
-        <select class="news-window" data-news-window aria-label="时间范围">
-          ${['全部', '24小时', '3天', '7天', '30天']
-            .map((w) => `<option value="${w}"${(state.newsWindow || '全部') === w ? ' selected' : ''}>${w}</option>`)
-            .join('')}
-        </select>
+      <div class="oss-searchbar news-searchbar">
+        <span class="oss-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" class="oss-search-input" data-news-search
+          placeholder="例如：OpenAI / Agent / 模型 / 论文" aria-label="关键词筛选"
+          value="${escapeHtml(state.newsQuery || '')}" />
       </div>
       ${
         feeds.length
-          ? `<div class="news-filter-head">来源筛选 <span class="news-filter-hint">默认全选，点一下取消</span></div>
+          ? `<div class="news-filter-head mt">来源筛选</div>
              <div class="news-chips">${newsChips('feed', feeds, pickedFeeds)}</div>`
           : ''
       }
       ${
         regions.length
-          ? `<div class="news-filter-head">区域筛选 <span class="news-filter-hint">默认全选，点一下取消</span></div>
+          ? `<div class="news-filter-head mt">区域筛选</div>
              <div class="news-chips">${newsChips('region', regions, pickedRegions)}</div>`
           : ''
       }
-      <p class="oss-count" data-news-count aria-live="polite">找到 ${all.length} / ${newsEvents().length} 条快报</p>
-      <div class="news-list">${cards}</div>
-      ${more}
+      <div class="news-filter-head mt">时间范围</div>
+      <select class="news-window" data-news-window aria-label="时间范围">
+        ${['全部', '24小时', '3天', '7天', '30天']
+          .map((w) => `<option value="${w}"${(state.newsWindow || '全部') === w ? ' selected' : ''}>${w}</option>`)
+          .join('')}
+      </select>
+      <p class="news-tip">提示：来源/区域筛选留空表示不筛选；选择具体「时间范围」时会排除发布时间无法解析的条目。</p>
+      <p class="news-count-sr" data-news-count aria-live="polite">找到 ${all.length} / ${newsEvents().length} 条快报</p>
+      ${digest}
+      ${pager}
     </div></section>`;
   }
 
@@ -3210,7 +3309,7 @@
       const picked = newsPickSet('newsFeeds', newsFeeds());
       const next = picked.indexOf(name) === -1 ? picked.concat([name]) : picked.filter((n) => n !== name);
       state.newsFeeds = next.length && next.length < allNames.length ? next : next.length ? allNames : [];
-      state.newsShown = NEWS_PAGE;
+      state.newsPage = 1;
       render();
       return;
     }
@@ -3221,7 +3320,7 @@
       const picked = newsPickSet('newsRegions', newsRegions());
       const next = picked.indexOf(name) === -1 ? picked.concat([name]) : picked.filter((n) => n !== name);
       state.newsRegions = next.length && next.length < allNames.length ? next : next.length ? allNames : [];
-      state.newsShown = NEWS_PAGE;
+      state.newsPage = 1;
       render();
       return;
     }
@@ -3244,9 +3343,23 @@
       }
       return;
     }
-    if (event.target.closest('[data-news-more]')) {
-      state.newsShown = (state.newsShown || NEWS_PAGE) + NEWS_PAGE;
+    // #246: 分类胶囊（线上 st.pills 同款）与分页器
+    const newsCatBtn = event.target.closest('[data-news-cat]');
+    if (newsCatBtn) {
+      state.newsCat = newsCatBtn.getAttribute('data-news-cat') || '全部';
+      state.newsPage = 1;
       render();
+      return;
+    }
+    const newsPageBtn = event.target.closest('[data-news-page]');
+    if (newsPageBtn && !newsPageBtn.disabled) {
+      const target = Number(newsPageBtn.getAttribute('data-news-page'));
+      if (target >= 1) {
+        state.newsPage = target;
+        render();
+        const anchor = app.querySelector('.daily-digest');
+        if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
       return;
     }
 
@@ -3661,36 +3774,6 @@
     }
 
     // #OSS-STAR: 卡片星标——点一下收藏、再点取消（toggle），实心/空心就地切换。
-    // #240: 快报卡片收藏进「我的工作台」（kind 记「其他」，来源进 tags）。
-    const newsFav = event.target.closest('[data-news-fav]');
-    if (newsFav) {
-      const idx = Number(newsFav.getAttribute('data-news-fav'));
-      const item = newsFiltered().slice(0, state.newsShown || NEWS_PAGE)[idx];
-      if (!item) return;
-      const key = '快报:' + (item.id || item.link);
-      const at = state.workspace.favorites.findIndex((f) => f.key === key);
-      if (at >= 0) {
-        state.workspace.favorites.splice(at, 1);
-        newsFav.textContent = '☆ 收藏';
-        newsFav.setAttribute('aria-pressed', 'false');
-        showToast('已取消收藏', '☆');
-      } else {
-        state.workspace.favorites.push({
-          key: key,
-          kind: '其他',
-          section: NEWS_TAB,
-          name: item.title || item.link,
-          url: item.link || '',
-          tags: [item.source_line].filter(Boolean)
-        });
-        newsFav.textContent = '★ 已收藏';
-        newsFav.setAttribute('aria-pressed', 'true');
-        showToast('已收藏至「我的工作台」', '⭐');
-      }
-      saveWorkspace();
-      return;
-    }
-
     const starBtn = event.target.closest('[data-oss-fav]');
     if (starBtn) {
       const oid = starBtn.getAttribute('data-oss-fav') || '';
@@ -3872,7 +3955,7 @@
     const sel = event.target;
     if (sel.matches && sel.matches('[data-news-window]')) {
       state.newsWindow = sel.value || '全部';
-      state.newsShown = NEWS_PAGE;
+      state.newsPage = 1;
       render();
     }
   });
@@ -3902,7 +3985,7 @@
     else if (input.matches('[data-news-search]')) {
       // #240: 快报搜索同样输入即筛选，焦点与光标靠 restoreOssSearch 复原。
       state.newsQuery = input.value || '';
-      state.newsShown = NEWS_PAGE;
+      state.newsPage = 1;
       restoreOssSearch = true;
     }
     else if (input.matches('[data-oss-search]')) {
