@@ -16,6 +16,32 @@ const APP_JS = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
 const NEWS_JS = fs.readFileSync(path.join(ROOT, 'news.js'), 'utf8');
 const CSS = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
+// #242: 移动端布局（<992px）——侧栏是底部抽屉，开关行为与桌面 rail 不同。
+function bootMobile(url) {
+  const dom = new JSDOM('<!doctype html><html><body><main id="app"></main></body></html>', {
+    url: url || 'http://localhost:8080/index.html',
+    runScripts: 'outside-only',
+    pretendToBeVisual: true,
+  });
+  dom.window.open = () => null;
+  dom.window.matchMedia = (q) => ({
+    matches: /max-width:\s*991/.test(String(q)),
+    media: String(q),
+    onchange: null,
+    addListener() {},
+    removeListener() {},
+    addEventListener() {},
+    removeEventListener() {},
+    dispatchEvent() {
+      return false;
+    },
+  });
+  dom.window.eval(DATA_JS);
+  dom.window.eval(NEWS_JS);
+  dom.window.eval(APP_JS);
+  return dom;
+}
+
 function boot(url) {
   const dom = new JSDOM('<!doctype html><html><body><main id="app"></main></body></html>', {
     url: url || 'http://localhost:8080/index.html',
@@ -1672,4 +1698,54 @@ test('#240: 快报搜索与收藏进工作台', async () => {
   const count = document.querySelector('[data-news-count]');
   assert.ok(count && /找到 0 \//.test(count.textContent), '无匹配时应显示 0 条');
   dom.window.close();
+});
+
+test('#242: 移动端汉堡打开的是侧栏抽屉（不是桌面 rail 折叠）', () => {
+  const dom = bootMobile();
+  const { document, window } = dom.window;
+  const toggle = document.querySelector('[data-sidebar-toggle]');
+  assert.ok(toggle, '移动端应有汉堡按钮');
+  toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  const drawer = document.querySelector('[data-filter-drawer]');
+  const overlay = document.querySelector('[data-drawer-overlay]');
+  assert.ok(drawer.classList.contains('open'), '抽屉应被打开');
+  assert.strictEqual(overlay.hidden, false, '遮罩应显示');
+  assert.ok(document.body.classList.contains('drawer-open'), '打开时应锁背景滚动');
+  assert.strictEqual(toggle.getAttribute('aria-expanded'), 'true');
+
+  // 再点一次关闭
+  toggle.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(!drawer.classList.contains('open'), '再点汉堡应关闭抽屉');
+  assert.strictEqual(overlay.hidden, true);
+  dom.window.close();
+});
+
+test('#242: 移动端点遮罩关闭抽屉，桌面端仍是 80px rail', () => {
+  // 移动端：遮罩关闭
+  const mobile = bootMobile();
+  const md = mobile.window.document;
+  md.querySelector('[data-sidebar-toggle]').dispatchEvent(new mobile.window.MouseEvent('click', { bubbles: true }));
+  md.querySelector('[data-drawer-overlay]').dispatchEvent(new mobile.window.MouseEvent('click', { bubbles: true }));
+  assert.ok(!md.querySelector('[data-filter-drawer]').classList.contains('open'), '点遮罩应关闭抽屉');
+  mobile.window.close();
+
+  // 桌面端：不碰抽屉，走 rail 折叠
+  const desktop = boot();
+  const dd = desktop.window.document;
+  const toggle = dd.querySelector('[data-sidebar-toggle]');
+  toggle.dispatchEvent(new desktop.window.MouseEvent('click', { bubbles: true }));
+  assert.ok(desktop.window.document.documentElement.classList.contains('sidebar-collapsed') ||
+    desktop.window.document.body.classList.contains('sidebar-collapsed'), '桌面点汉堡应折叠成 rail');
+  desktop.window.close();
+});
+
+test('#242: 侧栏样式是移动优先抽屉 + 桌面复位', () => {
+  // 基线必须是抽屉（不能是 display:none，否则开关切 .open 毫无反应）
+  assert.match(CSS, /\.sidebar\s*\{[^}]*position:\s*fixed/);
+  assert.match(CSS, /\.sidebar\s*\{[^}]*transform:\s*translateY\(105%\)/);
+  assert.match(CSS, /\.sidebar\.open\s*\{[^}]*transform:\s*translateY\(0\)/);
+  assert.match(CSS, /body\.drawer-open\s*\{[^}]*overflow:\s*hidden/);
+  // 桌面复位块
+  assert.match(CSS, /@media \(min-width: 992px\)[\s\S]*?\.sidebar\.open\s*\{[^}]*transform:\s*none/);
 });

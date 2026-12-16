@@ -355,12 +355,50 @@ body {
 }
 
 /* Sidebar: bottom drawer on <992px, sticky column on >=992px (#85) */
+/* #242: 侧栏采用移动优先——基线就是底部抽屉，>=992px 再覆盖成常驻列。
+   之前基线是 display:none 且只有桌面样式，开关切了 .open 也没有任何响应，
+   移动端汉堡和「全部分类筛选」点了都像坏掉。 */
 .sidebar {
-  display: none;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  display: block;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  max-height: 78vh;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 14px 14px calc(14px + env(safe-area-inset-bottom, 0px));
+  border: 0;
+  border-radius: 16px 16px 0 0;
   background: var(--color-surface);
-  padding: 14px;
+  box-shadow: 0 -10px 34px rgba(16, 20, 32, .2);
+  transform: translateY(105%);
+  visibility: hidden;
+  transition: transform .24s ease, visibility .24s ease;
+}
+
+.sidebar.open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+/* 抽屉打开时锁住背景滚动，并在遮罩下方留出层级 */
+body.drawer-open {
+  overflow: hidden;
+}
+
+.drawer-overlay {
+  z-index: 55;
+  background: rgba(16, 20, 32, .42);
+}
+
+/* 汉堡常驻左上角：tab 栏可横向滚动，别让它跟着滑走 */
+.tab-bar > .sidebar-toggle {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--color-surface-glass);
 }
 
 .drawer-overlay {
@@ -3563,3 +3601,23 @@ html[data-theme="dark"] .news-card { background: #20242a; border-color: #313741;
 html[data-theme="dark"] .news-title a { color: #e6e8ea; }
 html[data-theme="dark"] .news-summary { color: #b6bcc6; }
 html[data-theme="dark"] .news-flag-hot { background: #3a1d17; color: #ff9c85; }
+
+
+/* #242: >=992px 把上面的抽屉基线复位成常驻侧栏（rail 折叠逻辑保持不变）。 */
+@media (min-width: 992px) {
+  .sidebar,
+  .sidebar.open {
+    transform: none;
+    visibility: visible;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  body.drawer-open {
+    overflow: auto;
+  }
+
+  .tab-bar > .sidebar-toggle {
+    position: static;
+  }
+}

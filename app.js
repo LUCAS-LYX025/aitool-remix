@@ -2704,11 +2704,31 @@
     sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
-  function closeFilterDrawer() {
+  // #242: 移动端（<992px）侧栏是底部抽屉，不是 80px rail。
+  function isMobileLayout() {
+    if (!window.matchMedia) return false;
+    return window.matchMedia('(max-width: 991.98px)').matches;
+  }
+
+  function setFilterDrawer(open) {
     const drawer = app.querySelector('[data-filter-drawer]');
+    // 快报页 / 公告页的面板结构不同，按 overlay 判断是否渲染了抽屉。
     const overlay = app.querySelector('[data-drawer-overlay]');
-    if (drawer) drawer.classList.remove('open');
-    if (overlay) overlay.hidden = true;
+    if (drawer) drawer.classList.toggle('open', !!open);
+    if (overlay) overlay.hidden = !open;
+    document.body.classList.toggle('drawer-open', !!open);
+    const toggle = app.querySelector('[data-sidebar-toggle]');
+    if (toggle && isMobileLayout()) {
+      toggle.setAttribute('aria-expanded', String(!!open));
+      toggle.setAttribute('aria-label', open ? '关闭分类侧栏' : '打开分类侧栏');
+      toggle.setAttribute('title', open ? '关闭分类侧栏' : '打开分类侧栏');
+      toggle.classList.toggle('is-open', !!open);
+    }
+    return !!open;
+  }
+
+  function closeFilterDrawer() {
+    setFilterDrawer(false);
   }
 
   function cancelScheduledSearchRender() {
@@ -2780,6 +2800,13 @@
 
     const sidebarToggle = event.target.closest('[data-sidebar-toggle]');
     if (sidebarToggle) {
+      // #242: 移动端同一个汉堡改成开/关抽屉——以前只切 80px rail 的 class，
+      // 而 <992px 的侧栏是 display:none，点了毫无反应。
+      if (isMobileLayout()) {
+        const drawer = app.querySelector('[data-filter-drawer]');
+        setFilterDrawer(!(drawer && drawer.classList.contains('open')));
+        return;
+      }
       state.sidebarCollapsed = !state.sidebarCollapsed;
       saveSidebarCollapsed(state.sidebarCollapsed);
       applySidebarState();
@@ -2834,9 +2861,7 @@
     const drawerToggle = event.target.closest('[data-filter-toggle]');
     if (drawerToggle) {
       const drawer = app.querySelector('[data-filter-drawer]');
-      const overlay = app.querySelector('[data-drawer-overlay]');
-      if (drawer) drawer.classList.toggle('open');
-      if (overlay) overlay.hidden = !(drawer && drawer.classList.contains('open'));
+      setFilterDrawer(!(drawer && drawer.classList.contains('open')));
       return;
     }
 
