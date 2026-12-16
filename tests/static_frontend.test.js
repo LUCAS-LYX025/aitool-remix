@@ -1655,23 +1655,49 @@ test('#237: 同仓库去重与第二篇解读角标', () => {
   dom.window.close();
 });
 
-test('#240: 前线快报在静态站自带渲染（快照数据 + 来源筛选 + 搜索 + 收藏）', () => {
+test('#244: 前线快报对齐线上——每日快讯 hero + 来源/区域胶囊筛选', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const tab = [...document.querySelectorAll('[data-tab]')].find((b) => String(b.textContent).indexOf('快报') !== -1);
   assert.ok(tab, '顶栏应有前线快报 tab');
   tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  // 线上同款头部：标题 + 蓝紫横幅 + 刷新按钮 + 简介
+  assert.ok(document.querySelector('.daily-hero'), '应有每日AI快讯 hero');
+  assert.match(document.querySelector('.daily-hero-title').textContent, /每日AI快讯热闻/);
+  assert.ok(document.querySelector('.daily-banner-paper'), '横幅应有 NEWS 纸张标记');
+  assert.ok(document.querySelector('[data-news-refresh]'), '横幅应内嵌「立即刷新快报」');
+
   assert.ok(document.querySelector('.news-card'), '快报应有卡片');
-  assert.strictEqual(document.querySelector('aside.sidebar .side-title').textContent.trim(), '快报来源');
-  assert.ok(document.querySelectorAll('[data-news-source]').length > 1, '侧栏应有来源筛选');
-  // 快照全量在 news.js 里，首屏只渲染一页并给「展开更多」
-  assert.ok(window.APP_NEWS && window.APP_NEWS.events.length > 100, 'news.js 载荷应存在');
-  assert.ok(document.querySelector('[data-news-more]'), '超过一页时应给展开更多');
-  // 来源筛选
-  const source = [...document.querySelectorAll('[data-news-source]')].find((b) => b.getAttribute('data-news-source') !== '全部');
-  const name = source.getAttribute('data-news-source');
-  source.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  assert.match(document.querySelector('[data-news-count]').textContent, new RegExp('来源：' + name));
+
+  // 来源 / 区域都是多选胶囊，默认全选
+  const feeds = [...document.querySelectorAll('[data-news-feed]')];
+  const regions = [...document.querySelectorAll('[data-news-region]')];
+  assert.ok(feeds.length > 3, '来源筛选应有多个胶囊');
+  assert.deepStrictEqual(regions.map((b) => b.getAttribute('data-news-region')).sort(), ['CN', 'INTL', 'OFFICIAL']);
+  assert.ok(feeds.every((b) => b.getAttribute('aria-pressed') === 'true'), '默认全选');
+
+  // 点掉一个来源 → 计数变小、该胶囊变未选
+  const before = Number((document.querySelector('[data-news-count]').textContent.match(/找到 (\d+)/) || [])[1]);
+  const target = feeds[0];
+  const name = target.getAttribute('data-news-feed');
+  target.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const after = Number((document.querySelector('[data-news-count]').textContent.match(/找到 (\d+)/) || [])[1]);
+  assert.ok(after < before, `取消来源 ${name} 后计数应下降`);
+  const again = [...document.querySelectorAll('[data-news-feed]')].find((b) => b.getAttribute('data-news-feed') === name);
+  assert.strictEqual(again.getAttribute('aria-pressed'), 'false', '该来源应变成未选');
+
+  // 快报页不再配左侧分类栏（筛选都在主区）
+  assert.strictEqual(document.querySelector('aside.sidebar'), null, '快报页不应再有侧栏');
+  dom.window.close();
+});
+
+test('#245: 侧栏品牌名跟随当前栏目', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=%E6%8A%80%E6%9C%AF%E8%B5%84%E6%BA%90%E5%BA%93');
+  const { document } = dom.window;
+  const brand = document.querySelector('aside.sidebar .side-brand-name');
+  assert.ok(brand, '侧栏应有品牌名');
+  assert.strictEqual(brand.textContent.trim(), '技术资源库', '品牌名应等于当前栏目');
   dom.window.close();
 });
 
