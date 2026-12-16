@@ -188,7 +188,9 @@
     // #240: 前线快报的来源筛选 / 关键词 / 已展开条数
     newsSource: '全部',
     newsQuery: '',
-    newsShown: NEWS_PAGE
+    newsShown: NEWS_PAGE,
+    // #243: 云服务（WorkBuddy 账号登录 + 收藏云同步）
+    cloud: { status: 'idle', session: null, syncing: false, error: '', syncedAt: 0, count: 0 }
   };
   CATEGORY_TABS.forEach((tab) => {
     state['category_' + tab] = state['category_' + tab] || '全部';
@@ -235,12 +237,46 @@
     }
   }
 
+  // #243: 收藏增删的云端增量。所有入口（星标 / 快报 / 工作台删除 / 导入）最终都会
+  // 落到 saveWorkspace，所以在这里对比一次快照即可，不用在 6 个调用点各插一遍。
+  let cloudFavSnapshot = null;
+  function cloudDiffAndPush() {
+    const current = new Map((state.workspace.favorites || []).map((f) => [f.key, f]));
+    if (!cloudFavSnapshot) {
+      cloudFavSnapshot = current;
+      return;
+    }
+    const added = [];
+    const removed = [];
+    current.forEach((ref, key) => {
+      if (!cloudFavSnapshot.has(key)) added.push(ref);
+    });
+    cloudFavSnapshot.forEach((ref, key) => {
+      if (!current.has(key)) removed.push(key);
+    });
+    cloudFavSnapshot = current;
+    if (!added.length && !removed.length) return;
+    if (state.cloud.applyingRemote) return; // 云端拉下来的不算本地新增
+    if (!(window.WBCloud && window.WBCloud.available) || !state.cloud.session) return;
+    added.forEach((ref) => {
+      window.WBCloud.push([ref], state.cloud.session).catch((err) => {
+        state.cloud.error = String((err && err.message) || '云端写入失败').slice(0, 120);
+      });
+    });
+    removed.forEach((key) => {
+      window.WBCloud.remove(key).catch((err) => {
+        state.cloud.error = String((err && err.message) || '云端删除失败').slice(0, 120);
+      });
+    });
+  }
+
   function saveWorkspace() {
     try {
       window.localStorage.setItem(WORKSPACE_KEY, JSON.stringify(state.workspace));
     } catch (error) {
       // Private browsing / storage disabled: keep the in-memory copy only.
     }
+    cloudDiffAndPush();
   }
 
   // #OSS-FAV: 收藏/取消收藏的即时反馈。同一个 toast 节点复用，连点只重启动画。
@@ -2417,6 +2453,117 @@
     return true;
   }
 
+  // #243: 云服务——WorkBuddy 账号登录 + 收藏跨设备同步。
+  // cloud.js 负责 SDK 初始化与接口调用，这里只管状态与 UI。
+  function cloudAvailable() {
+    return !!(window.WBCloud && window.WBCloud.available);
+  }
+
+  function cloudName() {
+    const session = state.cloud.session;
+    const name = session && session.user && session.user.name;
+    return name ? String(name) : 'WorkBuddy 账号';
+  }
+
+  function cloudError(err) {
+    const msg = (err && (err.message || err.msg)) || '云服务暂时不可用';
+    return String(msg).slice(0, 120);
+  }
+
+  // 把本地收藏与云端做一次并集：本地独有的推上去，云端独有的拉下来。
+  async function syncCloud(manual) {
+    if (!cloudAvailable() || !state.cloud.session) return;
+    if (state.cloud.syncing) return;
+    state.cloud.syncing = true;
+    state.cloud.error = '';
+    if (manual) render();
+    try {
+      state.cloud.applyingRemote = true;
+      const remote = await window.WBCloud.pull();
+      const remoteKeys = new Set(remote.map((r) => r.key));
+      const localKeys = new Set((state.workspace.favorites || []).map((f) => f.key));
+      const localOnly = (state.workspace.favorites || []).filter((f) => !remoteKeys.has(f.key));
+      remote.forEach((ref) => {
+        if (!localKeys.has(ref.key)) state.workspace.favorites.push(ref);
+      });
+      if (localOnly.length) await window.WBCloud.push(localOnly, state.cloud.session);
+      saveWorkspace();
+      state.cloud.applyingRemote = false;
+      state.cloud.count = Math.max(remote.length, state.workspace.favorites.length);
+      state.cloud.syncedAt = Date.now();
+      if (manual) showToast(`云同步完成：${state.cloud.count} 条收藏`, '☁️');
+    } catch (err) {
+      state.cloud.applyingRemote = false;
+      state.cloud.error = cloudError(err);
+      if (manual) showToast('云同步失败：' + state.cloud.error, '⚠️');
+    }
+    state.cloud.syncing = false;
+    render();
+  }
+
+  // 收藏增删后就地推一条/删一条，失败只提示，不影响本地收藏。
+  async function cloudTrackFavorite(ref, added) {
+    if (!cloudAvailable() || !state.cloud.session || !ref || !ref.key) return;
+    try {
+      if (added) await window.WBCloud.push([ref], state.cloud.session);
+      else await window.WBCloud.remove(ref.key);
+      state.cloud.syncedAt = Date.now();
+      state.cloud.error = '';
+    } catch (err) {
+      state.cloud.error = cloudError(err);
+      showToast('云端同步失败：' + state.cloud.error, '⚠️');
+    }
+  }
+
+  async function initCloud() {
+    if (!cloudAvailable()) {
+      state.cloud.status = 'unavailable';
+      return;
+    }
+    state.cloud.status = 'checking';
+    try {
+      // 回调优先：?code=... 必须在任何鉴权判断之前处理掉（code 一次性）。
+      const callback = await window.WBCloud.handleCallback();
+      const session = callback.session || (await window.WBCloud.getSession());
+      state.cloud.session = session || null;
+      state.cloud.status = session ? 'signed-in' : 'signed-out';
+      if (session) await syncCloud(false);
+      if (callback.handled && session) showToast('已登录，收藏已同步', '☁️');
+    } catch (err) {
+      state.cloud.status = 'signed-out';
+      state.cloud.error = cloudError(err);
+    }
+    if (state.activeTab === '我的工作台') render();
+  }
+
+  function workspaceCloudBar() {
+    if (!cloudAvailable()) return '';
+    const c = state.cloud;
+    const synced = c.syncedAt
+      ? new Date(c.syncedAt).toLocaleTimeString('zh-CN', { hour12: false })
+      : '';
+    let body = '';
+    if (c.status === 'checking' || c.status === 'idle') {
+      body = '<span class="cloud-state">正在检查登录状态…</span>';
+    } else if (c.session) {
+      body =
+        `<span class="cloud-state cloud-on">已登录：${escapeHtml(cloudName())}</span>` +
+        `<span class="cloud-meta">云端 ${c.count || 0} 条${synced ? ` · 上次同步 ${escapeHtml(synced)}` : ''}</span>` +
+        `<button type="button" class="cloud-btn" data-cloud-sync${c.syncing ? ' disabled' : ''}>${c.syncing ? '同步中…' : '立即同步'}</button>` +
+        `<button type="button" class="cloud-btn ghost" data-cloud-signout>退出登录</button>`;
+    } else {
+      body =
+        '<span class="cloud-state">收藏目前只存在本机浏览器</span>' +
+        '<button type="button" class="cloud-btn primary" data-cloud-signin>使用 WorkBuddy 登录</button>' +
+        '<span class="cloud-meta">登录后收藏自动同步，换设备也能看到</span>';
+    }
+    const error = c.error ? `<p class="cloud-error">${escapeHtml(c.error)}</p>` : '';
+    return `<div class="cloud-bar" data-cloud-bar>
+        <div class="cloud-title"><span class="cloud-icon" aria-hidden="true">☁️</span>云同步</div>
+        ${body}${error}
+      </div>`;
+  }
+
   function renderWorkspacePanel() {
     state.workspaceSearch = state.workspaceSearch || '';
     const key = state.workspaceSearch.trim().toLowerCase();
@@ -2494,6 +2641,7 @@
             <h2>我的工作台</h2>
             <p>收藏、打标签、导出清单——不登录、不上传，数据保存在本机浏览器。</p>
           </div>
+          ${workspaceCloudBar()}
           ${stats}
           <div class="decision-controls">
             <label>全站搜索并收藏
@@ -2885,6 +3033,42 @@
       sideToggle.setAttribute('aria-expanded', String(next));
       sideToggle.setAttribute('aria-label', `${next ? '收起' : '展开'}${cat}的子分类`);
       if (tree) tree.hidden = !next;
+      return;
+    }
+
+    // #243: 云同步按钮——登录 / 立即同步 / 退出。
+    const cloudSignin = event.target.closest('[data-cloud-signin]');
+    if (cloudSignin) {
+      cloudSignin.disabled = true;
+      cloudSignin.textContent = '正在前往授权…';
+      window.WBCloud.signIn().catch((err) => {
+        state.cloud.error = cloudError(err);
+        render();
+      });
+      return;
+    }
+    const cloudSync = event.target.closest('[data-cloud-sync]');
+    if (cloudSync) {
+      syncCloud(true);
+      return;
+    }
+    const cloudSignout = event.target.closest('[data-cloud-signout]');
+    if (cloudSignout) {
+      cloudSignout.disabled = true;
+      window.WBCloud.signOut()
+        .then(() => {
+          state.cloud.session = null;
+          state.cloud.status = 'signed-out';
+          state.cloud.count = 0;
+          state.cloud.syncedAt = 0;
+          cloudFavSnapshot = null;
+          showToast('已退出登录，收藏仍保留在本机', '👋');
+          render();
+        })
+        .catch((err) => {
+          state.cloud.error = cloudError(err);
+          render();
+        });
       return;
     }
 
@@ -3762,4 +3946,8 @@
   applySidebarState();
   applyUrlDeepLink();
   render();
+  // 收藏快照基线：之后的增删都通过 saveWorkspace 的差分同步到云端。
+  cloudFavSnapshot = new Map((state.workspace.favorites || []).map((f) => [f.key, f]));
+  // #243: 登录态与回调处理放到首屏渲染之后，不拖慢首屏。
+  initCloud();
 })();

@@ -31,8 +31,8 @@ jobs:
         run: |
           mkdir -p _site
           # 门面入口与前端
-          # #240: news.js 是快报载荷，静态站自己渲染，必须一起发布。
-          cp index.html app.js styles.css sw.js data.js news.js data.js.gz data.js.br _site/
+          # #240: news.js 是快报载荷，静态站自己渲染，必须一起发布；cloud.js 是云服务接入层。
+          cp index.html cloud.js app.js styles.css sw.js data.js news.js data.js.gz data.js.br _site/
           # 静态资源目录（图标 / 字体 / 侧栏图标 CSS / 品牌 SVG / 封面等）
           cp -r assets fonts icons static _site/
           # 部署说明/缓存策略文件（Pages 不读 _headers，保留供迁移其它托管参考）
