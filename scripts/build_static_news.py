@@ -28,6 +28,9 @@ KEEP = (
     "link",
     "source",
     "source_line",
+    # #244: 与线上快报页对齐——来源筛选按「抓取源」多选、区域筛选按 regions。
+    "sources",
+    "regions",
     "published_at",
     "relative_time",
     "timestamp",
@@ -82,24 +85,47 @@ def build_payload() -> dict:
             item["heat_score"] = int(float(raw.get("heat_score") or 0))
         except (TypeError, ValueError):
             item["heat_score"] = 0
+        # sources / regions 在快照里已是数组，清洗成去重非空字符串
+        for key in ("sources", "regions"):
+            vals = raw.get(key)
+            if isinstance(vals, str):
+                vals = [v.strip(" '\"[]") for v in vals.split(",")]
+            item[key] = [str(v).strip() for v in (vals or []) if str(v).strip()]
         events.append(item)
 
     events.sort(key=lambda it: it.get("timestamp") or 0, reverse=True)
 
     counts: dict[str, int] = {}
+    feed_counts: dict[str, int] = {}
+    region_counts: dict[str, int] = {}
     for item in events:
         name = str(item.get("source_line") or item.get("source") or "其它").strip() or "其它"
         item["source_line"] = name
         counts[name] = counts.get(name, 0) + 1
+        for feed in item.get("sources") or []:
+            feed_counts[feed] = feed_counts.get(feed, 0) + 1
+        for region in item.get("regions") or []:
+            region_counts[region] = region_counts.get(region, 0) + 1
+
     sources = [
         {"name": name, "count": count}
         for name, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    ]
+    feeds = [
+        {"name": name, "count": count}
+        for name, count in sorted(feed_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+    ]
+    regions = [
+        {"name": name, "count": count}
+        for name, count in sorted(region_counts.items(), key=lambda kv: (-kv[1], kv[0]))
     ]
 
     return {
         "updated_ts": quick.get("updated_ts"),
         "total": len(events),
         "sources": sources,
+        "feeds": feeds,
+        "regions": regions,
         "events": events,
     }
 

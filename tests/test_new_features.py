@@ -882,10 +882,13 @@ def test_static_news_payload_is_current_and_renderable():
         "const NEWS_TAB",
         "window.APP_NEWS",
         "function renderNewsPanel",
-        "function newsSidebarButtons",
-        "data-news-source",
+        "function newsHeroHtml",
+        "function newsChips",
+        "data-news-feed",
+        "data-news-region",
         "data-news-search",
         "data-news-more",
+        "data-news-refresh",
     ):
         assert token in app_js, f"静态快报缺少 {token}"
 
@@ -924,17 +927,26 @@ def test_sidebar_is_mobile_first_drawer():
     之前基线是 display:none，开关（汉堡 / 全部分类筛选）只切 .open 类，
     没有任何样式响应，移动端点了像坏掉一样。
     """
+    import re as _re
+
     css = (ROOT / "styles.css").read_text(encoding="utf-8")
-    base = css.split(".sidebar {", 1)[1].split("}", 1)[0]
+    # 取真正的基础规则（行首的 .sidebar {），别被 .sidebar-collapsed .sidebar { 抢先匹配
+    match = _re.search(r"^\.sidebar \{([^}]*)\}", css, _re.M)
+    assert match, "找不到 .sidebar 基础规则"
+    base = match.group(1)
     assert "position: fixed" in base, "侧栏基线应是固定定位的抽屉"
     assert "display: none" not in base, "基线不能是 display:none（否则开关无效）"
     assert "translateY(105%)" in base, "抽屉默认应藏在屏幕外"
     assert ".sidebar.open {" in css and "translateY(0)" in css, ".open 应把抽屉推上来"
     assert "body.drawer-open {" in css and "overflow: hidden" in css, "抽屉打开应锁背景滚动"
 
-    # 桌面复位（否则会盖住 220px 常驻侧栏）
-    desktop = css[css.rindex("@media (min-width: 992px)"):]
-    assert ".sidebar.open" in desktop and "transform: none" in desktop, "桌面必须复位抽屉样式"
+    # 桌面复位（否则会盖住 220px 常驻侧栏）——复位块可能不是文件里最后一个 992 查询
+    desktop_blocks = [
+        block for block in css.split("@media (min-width: 992px)")[1:]
+        if ".sidebar.open" in block
+    ]
+    assert desktop_blocks, "桌面必须复位抽屉样式"
+    assert any("transform: none" in block for block in desktop_blocks), "桌面复位应把 transform 清掉"
 
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
     for token in ("function isMobileLayout()", "function setFilterDrawer(", "drawer-open"):
