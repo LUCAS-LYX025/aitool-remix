@@ -828,3 +828,26 @@ def test_check_cdn_version_gate_passes():
     import check_cdn_version
 
     assert check_cdn_version.main() == 0
+
+
+def test_brand_mark_is_single_source_after_sidebar_toggle():
+    """#239: 侧栏品牌花瓣只能显示一份。
+
+    底图 sidebar-logo.svg 自带花瓣，内联 mark 兜底若同时画出就是「双花瓣」重影，
+    收起再展开重排后偏移更明显。样式必须默认不画 mark，仅在探测到底图不可加载时
+    用 html.brand-mark-only 顶上来。
+    """
+    app = _load_app()
+    bridge = app._UI_BRIDGE_JS
+
+    assert "html.brand-mark-only [data-testid=\"stSidebar\"] .side-brand-overlay::before{display:block;}" in bridge
+    # 兜底 mark 默认必须是隐藏的（否则和底图叠成双份）
+    assert "pointer-events:none;display:none;}" in bridge
+    assert "html.sidebar-collapsed [data-testid=\"stSidebar\"] .side-brand-overlay::before{display:none!important;}" in bridge
+
+    # 探测逻辑：底图能解码就清 class，失败才加 brand-mark-only
+    assert "function syncBrandMark()" in bridge
+    assert "classList.remove('brand-mark-only')" in bridge
+    assert "classList.add('brand-mark-only')" in bridge
+    # 每次同步品牌文案、以及收起/展开后都要重新判定
+    assert bridge.count("syncBrandMark();") >= 2
