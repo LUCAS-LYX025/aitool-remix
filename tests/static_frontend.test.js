@@ -1456,3 +1456,44 @@ test('#P2 静态站默认仍落在 AI资源库（无深链）', () => {
   assert.strictEqual(active.getAttribute('data-tab'), 'AI资源库', 'default tab stays AI资源库');
   dom.window.close();
 });
+
+test('#OSS: 开源项目探索搜索框过滤、计数与分类叠加', async () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-oss-search]');
+  assert.ok(input, 'OSS tab should render a search box');
+  const count = () => document.querySelector('[data-oss-count]').textContent;
+  assert.match(count(), /110 \/ 110/, 'baseline should show 110 projects');
+
+  input.value = 'qa-toolkit';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  assert.match(count(), /1 \/ 110/, 'URL keyword should match QA Toolkit');
+  assert.strictEqual(document.querySelectorAll('.oss-card').length, 1);
+  assert.ok(document.querySelector('[data-oss-search]'), 'search input survives re-render');
+
+  // 切到不匹配的分类后，搜索与分类叠加，结果为空。
+  const chip = [...document.querySelectorAll('[data-oss-cat]')]
+    .find((b) => b.getAttribute('data-oss-cat') === '硬件 / 创意 DIY');
+  chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  await sleep(50);
+  assert.match(count(), /0 \/ 110/, 'category + keyword should intersect');
+
+  dom.window.close();
+});
+
+test('#OSS: 双仓库条目渲染第二个 GitHub 入口', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-oss-search]');
+  input.value = 'OpenSpec';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  return sleep(250).then(() => {
+    const buttons = [...document.querySelectorAll('.oss-btn')];
+    assert.strictEqual(buttons.length, 3, 'GitHub + second GitHub + 中文解读');
+    assert.match(buttons[0].textContent, /GitHub ↗/);
+    assert.match(buttons[1].textContent, /GitHub ② ↗/);
+    assert.ok(buttons[1].getAttribute('href').includes('obra/superpowers'));
+    dom.window.close();
+  });
+});

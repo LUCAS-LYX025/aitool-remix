@@ -3348,7 +3348,24 @@ html[data-theme="dark"] .hero::before {
   }
 }
 
-/* #OSS 开源项目探索：分类胶囊 + 图文卡片网格 */
+/* #OSS 开源项目探索：搜索框 + 分类胶囊 + 图文卡片网格 */
+.oss-searchbar {
+  display: flex; align-items: center; gap: 8px;
+  border: 1px solid var(--color-border, #d8e4ef);
+  background: var(--color-surface-raised, #fff);
+  border-radius: 12px; padding: 4px 14px; margin: 2px 0 10px;
+  box-shadow: 0 2px 12px -6px rgba(21, 48, 79, .16);
+}
+.oss-search-icon { color: var(--color-primary, #5961f9); font-size: 1.35rem; line-height: 1; }
+.oss-search-input {
+  flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+  color: var(--color-text, #1a1d21); font-size: .92rem; padding: 9px 0;
+}
+.oss-search-input::placeholder { color: var(--color-text-muted, #97a0ab); }
+.oss-count { font-size: .78rem; color: var(--color-text-muted, #7a828d); margin: 0 0 14px; }
+html[data-theme="dark"] .oss-searchbar { background: #22262b; border-color: #343a41; }
+html[data-theme="dark"] .oss-search-input { color: #eceef1; }
+html[data-theme="dark"] .oss-count { color: #a7b0bb; }
 .oss-chips {
   display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 20px;
 }

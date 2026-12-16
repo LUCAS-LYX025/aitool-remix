@@ -169,7 +169,9 @@
       weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 } },
     // #204: 命名决策方案 + 对比回放选中项
     decisionPlanName: '',
-    decisionReplayPicks: []
+    decisionReplayPicks: [],
+    // #OSS-SEARCH: 开源项目探索的关键词，与分类胶囊叠加生效
+    ossQuery: ''
   };
   CATEGORY_TABS.forEach((tab) => {
     state['category_' + tab] = state['category_' + tab] || '全部';
@@ -1152,7 +1154,7 @@
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
     技术资源库: ['技术资源库', '覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。'],
-    开源项目探索: ['开源项目探索', '按分类浏览值得关注的 GitHub 开源项目，卡片展示封面、简介与创建时间，排序依据仓库创建时间而非文章发布时间；点击直达仓库或中文实战解读。'],
+    开源项目探索: ['开源项目探索', '发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。'],
     方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
@@ -1471,9 +1473,12 @@
       (!cover && starsTxt) ? `<span class="oss-stars">${escapeHtml(starsTxt)}</span>` : ''].filter(Boolean).join('');
     const badges = (item.tags || []).slice(0, 3).map((t) => `<span class="oss-badge">${escapeHtml(t)}</span>`).join('');
     const gh = item.githubUrl ? sanitizeHttpUrl(item.githubUrl) : '';
+    const gh2 = item.secondUrl ? sanitizeHttpUrl(item.secondUrl) : '';
     const csdn = item.csdnUrl ? sanitizeHttpUrl(item.csdnUrl) : '';
+    // 一个条目关联两个仓库时（如 OpenSpec + Superpowers）并列出第二个入口。
     const links = [
       gh ? `<a class="oss-btn primary" href="${escapeHtml(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '',
+      gh2 ? `<a class="oss-btn" href="${escapeHtml(gh2)}" target="_blank" rel="noopener noreferrer">GitHub ② ↗</a>` : '',
       csdn ? `<a class="oss-btn" href="${escapeHtml(csdn)}" target="_blank" rel="noopener noreferrer">中文解读 ↗</a>` : ''
     ].filter(Boolean).join('');
     return `<article class="${cardClass}" style="--oss-accent:${color}">${coverHtml}
@@ -1486,18 +1491,34 @@
         ${links ? `<div class="oss-links">${links}</div>` : ''}
       </div></article>`;
   }
+  function ossMatches(p, needle) {
+    if (!needle) return true;
+    const hay = [p.name, p.description, p.category, p.articleTitle, p.ghDesc,
+      p.url, p.githubUrl, p.secondUrl, p.csdnUrl, ...(p.tags || [])]
+      .map((v) => String(v || '')).join(' ').toLowerCase();
+    return hay.indexOf(needle) >= 0;
+  }
   function renderOssPanel() {
     const projects = data.ossProjects || [];
     const cats = data.ossCategories || [];
     const chosen = state.ossCat || '全部';
-    const shown = chosen === '全部' ? projects : projects.filter((p) => (p.category || '') === chosen);
+    const needle = String(state.ossQuery || '').trim().toLowerCase();
+    let shown = chosen === '全部' ? projects : projects.filter((p) => (p.category || '') === chosen);
+    shown = shown.filter((p) => ossMatches(p, needle));
     const chips = ['全部'].concat(cats).map((c) => {
       const on = c === chosen;
       return `<button type="button" class="oss-chip${on ? ' active' : ''}" data-oss-cat="${escapeHtml(c)}" aria-pressed="${on}">${escapeHtml(c)}</button>`;
     }).join('');
     const cards = shown.length ? shown.map((p) => renderOssCard(p, cats)).join('')
-      : '<div class="empty">该分类暂无条目。</div>';
+      : '<div class="empty">没有匹配的开源项目，换个关键词试试。</div>';
     return `<section class="main-panel"><div class="toolboard">
+      <div class="oss-searchbar">
+        <span class="oss-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" class="oss-search-input" data-oss-search
+          placeholder="搜索项目名称、简介、标签或分类…"
+          aria-label="搜索开源项目" value="${escapeHtml(state.ossQuery || '')}" />
+      </div>
+      <p class="oss-count" data-oss-count aria-live="polite">找到 ${shown.length} / ${projects.length} 个开源项目</p>
       <div class="oss-chips" role="group" aria-label="开源分类">${chips}</div>
       <div class="oss-grid">${cards}</div>
     </div></section>`;
@@ -3170,15 +3191,28 @@
     if (input.matches('[data-recipe-search]')) state.recipeSearch = input.value || '';
     else if (input.matches('[data-workspace-search]')) state.workspaceSearch = input.value || '';
     else if (input.matches('[data-alt-keyword]')) state.altKeyword = input.value || '';
+    else if (input.matches('[data-oss-search]')) {
+      // #OSS-SEARCH: 输入即筛选，保留焦点与光标，避免输入法组合被打断。
+      state.ossQuery = input.value || '';
+      restoreOssSearch = true;
+    }
     else return;
     window.clearTimeout(panelSearchTimer);
     panelSearchTimer = window.setTimeout(() => {
       panelSearchTimer = null;
       const active = document.activeElement;
-      const wasTyping = active && active.matches && (active.matches('[data-recipe-search]') || active.matches('[data-workspace-search]') || active.matches('[data-alt-keyword]'));
+      const wasTyping = active && active.matches && (active.matches('[data-recipe-search]') || active.matches('[data-workspace-search]') || active.matches('[data-alt-keyword]') || active.matches('[data-oss-search]'));
       const caret = wasTyping && typeof active.selectionStart === 'number' ? active.selectionStart : 0;
+      const ossFocus = restoreOssSearch;
+      restoreOssSearch = false;
       render();
-      if (wasTyping) {
+      if (ossFocus) {
+        const next = app.querySelector('[data-oss-search]');
+        if (next) {
+          next.focus();
+          try { next.setSelectionRange(caret, caret); } catch (e) { /* input[type=search] may reject */ }
+        }
+      } else if (wasTyping) {
         const next = app.querySelector(state.activeTab === '场景配方' ? '[data-recipe-search]'
           : state.activeTab === '方案中心' && state.workbenchView === '平替雷达' ? '[data-alt-keyword]'
           : '[data-workspace-search]');
@@ -3189,6 +3223,9 @@
       }
     }, 180);
   });
+
+  // #OSS-SEARCH: 开源搜索框重渲染后是否要把焦点还给它。
+  let restoreOssSearch = false;
 
   // #202 场景配方：验收清单勾选记录执行进度（写入 localStorage 后局部刷新）。
   app.addEventListener('change', (event) => {

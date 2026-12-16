@@ -647,6 +647,52 @@ def test_spotlight_chips_filter_only_and_short_title():
     assert "sec2.scrollIntoView" in bridge, "侧栏子项定位保持不变"
 
 
+def test_oss_search_and_link_cleanup():
+    """开源探索：搜索、双仓库链接、说明文案与去强调，双端同源。"""
+    import json
+    app = _load_app()
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    projects = {it["id"]: it for it in d["ossProjects"]}
+
+    # 非项目条目已删除，项目总数 113 -> 110。
+    assert len(d["ossProjects"]) == 110
+    for oid in ("o92", "o58", "o45"):
+        assert oid not in projects
+
+    # 5 个链接补齐，OpenSpec 带第二仓库入口。
+    expect = {
+        "o98": "https://github.com/LUCAS-LYX025/qa-toolkit",
+        "o97": "https://github.com/LUCAS-LYX025/aitool-remix",
+        "o46": "https://github.com/moltbot/moltbot",
+        "o44": "https://github.com/anthropics/financial-services",
+        "o22": "https://github.com/Fission-AI/OpenSpec",
+    }
+    for oid, url in expect.items():
+        assert projects[oid]["githubUrl"] == url
+        assert projects[oid]["url"] == url
+        assert projects[oid]["cover"].startswith("https://opengraph.githubassets.com/")
+    assert projects["o22"]["secondUrl"] == "https://github.com/obra/superpowers"
+
+    # 说明文案换成简短版，排序强调行去掉（双端）。
+    assert app.TAB_INTRO[app.OSS_TAB][1] == "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"
+    assert "排序依据 GitHub 仓库创建时间" not in src
+    assert "越新越靠前" not in src
+    assert "按分类浏览值得关注的 GitHub 开源项目" not in app_js
+
+    # 搜索：双端都有关键词过滤，URL 也纳入命中，且与分类叠加。
+    assert 'st.text_input(' in src and 'key="oss_search"' in src
+    assert "def _oss_match" in src
+    assert "data-oss-search" in app_js and "function ossMatches" in app_js
+    assert "state.ossQuery" in app_js
+    assert "找到 ${shown.length} / ${projects.length} 个开源项目" in app_js
+
+    # 第二仓库入口双端都渲染。
+    assert "secondUrl" in src and "GitHub ② ↗" in src
+    assert "item.secondUrl" in app_js and "GitHub ② ↗" in app_js
+
+
 def test_check_cdn_version_gate_passes():
     """构建门禁：tag 存在、static/ 树与 HEAD 一致、无 @main 残留。"""
     sys.path.insert(0, str(ROOT / "scripts"))

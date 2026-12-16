@@ -6518,7 +6518,7 @@ def render_ui_bridge() -> None:
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
     "技术资源库": ("技术资源库", "覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。"),
-    OSS_TAB: ("开源项目探索", "按分类浏览值得关注的 GitHub 开源项目，卡片展示封面、简介与创建时间，排序依据仓库创建时间而非文章发布时间；点击直达仓库或中文实战解读。"),
+    OSS_TAB: ("开源项目探索", "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"),
     "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
@@ -8708,12 +8708,19 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
     tags = [str(t) for t in (item.get("tags", []) or [])[:3]]
     badge_html = "".join(f"<span class='oss-badge'>{escape(t)}</span>" for t in tags)
     gh = str(item.get("githubUrl", "") or "")
+    gh2 = str(item.get("secondUrl", "") or "")
     csdn = str(item.get("csdnUrl", "") or "")
     links = []
     if gh:
         links.append(
             f"<a class='oss-btn primary' href='{_safe_href(gh)}' target='_blank' "
             f"rel='noopener noreferrer'>GitHub ↗</a>"
+        )
+    # 一个条目关联两个仓库时（如 OpenSpec + Superpowers）并列出第二个入口。
+    if gh2:
+        links.append(
+            f"<a class='oss-btn' href='{_safe_href(gh2)}' target='_blank' "
+            f"rel='noopener noreferrer'>GitHub ② ↗</a>"
         )
     if csdn:
         links.append(
@@ -8741,7 +8748,12 @@ def render_oss_explore_tab(data: dict) -> None:
         st.info("暂无开源项目条目。")
         return
     render_spotlight(OSS_TAB, len(projects), len(categories))
-    st.caption("排序依据 GitHub 仓库创建时间（越新越靠前），非 CSDN 文章发布时间；带 NEW 标记为近期新收录。")
+    # #OSS-SEARCH: 站内搜索 + 分类就地筛选叠加生效；搜索框放在醒目位置补上顶部留白。
+    query = st.text_input(
+        "搜索开源项目",
+        placeholder="搜索项目名称、简介、标签或分类…",
+        key="oss_search",
+    )
     # 分类就地筛选：全部 + 各分类
     options = ["全部"] + [str(c) for c in categories]
     try:
@@ -8750,6 +8762,20 @@ def render_oss_explore_tab(data: dict) -> None:
         picked = st.selectbox("开源分类", options, key="oss_category")
     picked = picked or "全部"
     shown = projects if picked == "全部" else [p for p in projects if str(p.get("category", "")) == picked]
+    needle = str(query or "").strip().lower()
+    if needle:
+        def _oss_match(p: dict) -> bool:
+            hay = " ".join(
+                [str(p.get("name", "")), str(p.get("description", "")),
+                 str(p.get("category", "")), str(p.get("articleTitle", "")),
+                 str(p.get("ghDesc", "")), str(p.get("url", "")),
+                 str(p.get("githubUrl", "")), str(p.get("secondUrl", "")),
+                 str(p.get("csdnUrl", ""))]
+                + [str(t) for t in (p.get("tags", []) or [])]
+            ).lower()
+            return needle in hay
+        shown = [p for p in shown if _oss_match(p)]
+    st.caption(f"找到 {len(shown)} / {len(projects)} 个开源项目")
     # 三列网格；数据已按 createdAt 降序（无 GitHub 置底）
     cols = st.columns(3)
     slots: list[list[str]] = [[], [], []]
