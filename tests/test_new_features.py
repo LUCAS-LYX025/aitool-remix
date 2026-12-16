@@ -528,12 +528,19 @@ def test_nav_radio_and_discover_buttons_have_no_placeholder_or_dark_breakage():
 
     # 基础 CSS 给所有 radio 的 ::before 上了纯色底；这两组没有 --side-icon，
     # 不显式隐藏就会渲染成方块，和 bridge 注入的 .nav-radio-icon 叠在一起。
-    for label in ("视图", "内容导航"):
+    for label in ("视图", "内容导航", "收藏类型"):
         needle = (
             '[data-testid="stRadioGroup"][aria-label="' + label + '"] '
             '[data-testid="stRadioOption"]::before'
         )
         assert needle in bridge, f"{label} 的 radio ::before 未隐藏，会出现纯色方块"
+
+    # #238: 按 aria-label 枚举太脆（工作台组改名「收藏类型」后漏了，方块+图标双份）。
+    # 通用规则：任何已注入线性图标的选项都藏掉伪元素方块。
+    assert (
+        '[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(.nav-radio-icon)::before'
+        in bridge
+    ), "缺少 :has(.nav-radio-icon) 通用规则，新增侧栏单选组会再次出现方块"
 
     # 发现/路径卡片的原生 st.link_button / st.button 必须覆盖成静态站 panel-btn 样式。
     assert '[data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stLinkButton"] a' in bridge
