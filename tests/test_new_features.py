@@ -884,10 +884,14 @@ def test_static_news_payload_is_current_and_renderable():
         "function renderNewsPanel",
         "function newsHeroHtml",
         "function newsChips",
+        "function newsDigestEntry",
+        "function newsGroupByDay",
+        "function newsPageWindow",
+        "data-news-cat",
+        "data-news-page",
         "data-news-feed",
         "data-news-region",
         "data-news-search",
-        "data-news-more",
         "data-news-refresh",
     ):
         assert token in app_js, f"静态快报缺少 {token}"
