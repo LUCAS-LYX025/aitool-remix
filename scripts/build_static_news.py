@@ -18,6 +18,11 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+# 分类规则与 Streamlit 端共用一份（core/pure.py），避免两端各写一套关键词。
+from core.pure import NEWS_CATEGORIES, news_category  # noqa: E402
 NEWS_SEED = ROOT / "news_seed.json"
 NEWS_JS = ROOT / "news.js"
 
@@ -71,6 +76,8 @@ def build_payload() -> dict:
         item["title"] = title
         item["link"] = link
         item["summary"] = _summary(raw.get("summary"))
+        # #246: 快讯分类（大模型 / 产品功能 / 行业动态 / 研究论文 / 开源工具）
+        item["category"] = news_category(raw)
         image = _image(raw.get("image"))
         if image:
             item["image"] = image
@@ -111,17 +118,27 @@ def build_payload() -> dict:
         {"name": name, "count": count}
         for name, count in sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
     ]
+    # 来源按字母序（与 Streamlit 端 multiselect 的选项顺序一致）
     feeds = [
         {"name": name, "count": count}
-        for name, count in sorted(feed_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+        for name, count in sorted(feed_counts.items())
     ]
     regions = [
         {"name": name, "count": count}
         for name, count in sorted(region_counts.items(), key=lambda kv: (-kv[1], kv[0]))
     ]
 
+    cat_counts: dict[str, int] = {}
+    for item in events:
+        cat_counts[item["category"]] = cat_counts.get(item["category"], 0) + 1
+
     return {
         "updated_ts": quick.get("updated_ts"),
+        "categories": [
+            {"name": c, "count": cat_counts.get(c, 0)}
+            for c in NEWS_CATEGORIES
+            if c == "全部" or cat_counts.get(c, 0)
+        ],
         "total": len(events),
         "sources": sources,
         "feeds": feeds,
