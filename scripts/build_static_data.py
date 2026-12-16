@@ -32,6 +32,9 @@ OVERRIDES = ICON_DIR / "name_overrides.json"
 # #195: 顶栏两个工具栏目合并——「AI资源库」= 场景化的 AI 工具 + 提示词/模型/MCP/Skill，
 # 「技术资源库」= 软件测试工具 + 学习网站 + 与 AI 无关的开发工具与数据文档。
 STATIC_TABS = [
+    # #240: 静态站自己渲染快报（news.js 由 scripts/build_static_news.py 生成），
+    # 不再外链到 Streamlit 专页——那个域名国内被污染，外链等于断了。
+    "🚀 前线快报",
     "AI资源库",
     "技术资源库",
     "开源项目探索",

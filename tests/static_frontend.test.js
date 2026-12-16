@@ -12,6 +12,8 @@ const { JSDOM } = require('jsdom');
 const ROOT = path.resolve(__dirname, '..');
 const DATA_JS = fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8');
 const APP_JS = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+// #240: 快报载荷（news.js）与 data.js 同属静态产物，测试要一并注入。
+const NEWS_JS = fs.readFileSync(path.join(ROOT, 'news.js'), 'utf8');
 const CSS = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
 function boot(url) {
@@ -22,6 +24,7 @@ function boot(url) {
   });
   dom.window.open = () => null;
   dom.window.eval(DATA_JS);
+  dom.window.eval(NEWS_JS);
   dom.window.eval(APP_JS);
   return dom;
 }
@@ -216,12 +219,14 @@ test('every data tab is either rendered or explicitly excluded', () => {
   // Guards #128's root cause: STATIC_TABS filtered data.tabs silently, so a new
   // tab could ship in Streamlit and never appear on the static site.
   const tabs = [...boot().window.APP_DATA.tabs];
-  const excluded = new Set(['🚀 前线快报']); // needs the news fetcher, server-side only
+  // #240: 快报改成静态站自己渲染（news.js 快照），静态载荷不再排除任何 tab。
+  const excluded = new Set();
   assert.deepStrictEqual(
     tabs.filter((t) => excluded.has(t)),
     [],
     'excluded tabs should not be in the static payload, they are filtered at build time'
   );
+  assert.ok(tabs.some((t) => t.indexOf('快报') !== -1), '静态载荷必须包含快报 tab');
   const dom = boot();
   const { document } = dom.window;
   const rendered = [...document.querySelectorAll('[data-tab]')].map((b) => b.textContent);
@@ -932,7 +937,8 @@ test('#169: 首屏默认落在 AI工具门面，tab 顺序保持快报在前', (
   const active = document.querySelector('[data-tab].active');
   assert.strictEqual(active.getAttribute('data-tab'), 'AI资源库');
   const tabs = [...document.querySelectorAll('[data-tab]')].map((b) => b.getAttribute('data-tab'));
-  assert.strictEqual(tabs[0], 'AI资源库', '静态端不带服务端快报，AI工具排第一');
+  assert.ok(tabs[0].indexOf('快报') !== -1, '顶栏仍把快报排第一（与 Streamlit 一致）');
+  assert.ok(tabs.includes('AI资源库'), 'AI资源库 仍在顶栏');
   assert.ok(document.querySelector('.hero'), 'AI工具 首屏必须有 hero / 搜索分组');
   dom.window.close();
 });
@@ -1426,22 +1432,21 @@ test('#206: 工具卡片只渲染简洁有标志的价格/许可徽标', () => {
 });
 
 // ---------------- 方案B：静态优先 / P2 ----------------
-test('#P2 前线快报快捷入口是外链，指向 Streamlit 快报专页', () => {
+test('#P2 前线快报快捷入口：#240 后改成站内跳转，不再外链 Streamlit', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const newsUrl = (window.APP_DATA.siteMeta && window.APP_DATA.siteMeta.newsPageUrl) || '';
-  assert.ok(newsUrl, 'siteMeta.newsPageUrl must be present (single source of truth)');
+  assert.ok(newsUrl, 'siteMeta.newsPageUrl 保留为载荷缺失时的兜底，单一真相源');
   const tile = [...document.querySelectorAll('.feature-tile')]
     .find((el) => el.textContent.includes('前线快报'));
   assert.ok(tile, '前线快报 tile should render');
-  assert.strictEqual(tile.tagName, 'A', 'news tile must be an external <a> link');
-  assert.ok(tile.getAttribute('href').includes('standalone=1'), 'news link opens standalone page');
-  assert.strictEqual(tile.getAttribute('target'), '_blank', 'news link opens in a new tab');
-  assert.ok(tile.querySelector('.feature-live'), '「实时」角标应提示这是实时快报');
-  // 其它三个入口仍是站内按钮
+  assert.strictEqual(tile.tagName, 'BUTTON', '快报已落地成静态 tab，入口改为站内按钮');
+  assert.ok(String(tile.getAttribute('data-feature-tab') || '').indexOf('快报') !== -1, '入口指向快报 tab');
+  assert.ok(tile.querySelector('.feature-live'), '「快照」角标提示这是快报数据');
+  // 四个入口现在都是站内按钮
   const buttons = [...document.querySelectorAll('.feature-tile')]
     .filter((el) => el.tagName === 'BUTTON');
-  assert.strictEqual(buttons.length, 3, 'the other three tiles stay in-page buttons');
+  assert.strictEqual(buttons.length, 4, 'all four tiles are in-page buttons');
   dom.window.close();
 });
 
@@ -1621,5 +1626,50 @@ test('#237: 同仓库去重与第二篇解读角标', () => {
   assert.strictEqual(d.ossProjects.length, 108);
   assert.ok(document.querySelector('a.oss-badge-link'), '第二篇解读应渲染成角标链接');
   assert.strictEqual(document.querySelectorAll('.oss-card').length, 108);
+  dom.window.close();
+});
+
+test('#240: 前线快报在静态站自带渲染（快照数据 + 来源筛选 + 搜索 + 收藏）', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => String(b.textContent).indexOf('快报') !== -1);
+  assert.ok(tab, '顶栏应有前线快报 tab');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('.news-card'), '快报应有卡片');
+  assert.strictEqual(document.querySelector('aside.sidebar .side-title').textContent.trim(), '快报来源');
+  assert.ok(document.querySelectorAll('[data-news-source]').length > 1, '侧栏应有来源筛选');
+  // 快照全量在 news.js 里，首屏只渲染一页并给「展开更多」
+  assert.ok(window.APP_NEWS && window.APP_NEWS.events.length > 100, 'news.js 载荷应存在');
+  assert.ok(document.querySelector('[data-news-more]'), '超过一页时应给展开更多');
+  // 来源筛选
+  const source = [...document.querySelectorAll('[data-news-source]')].find((b) => b.getAttribute('data-news-source') !== '全部');
+  const name = source.getAttribute('data-news-source');
+  source.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.match(document.querySelector('[data-news-count]').textContent, new RegExp('来源：' + name));
+  dom.window.close();
+});
+
+test('#240: 快报搜索与收藏进工作台', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => String(b.textContent).indexOf('快报') !== -1);
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const input = document.querySelector('[data-news-search]');
+  assert.ok(input, '快报应有搜索框');
+
+  // 收藏：点第一张卡的星标应给 toast 回执并写入工作台
+  const fav = document.querySelector('[data-news-fav]');
+  assert.ok(fav, '快报卡应有收藏按钮');
+  fav.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const toast = document.querySelector('.app-toast.visible');
+  assert.ok(toast && /已收藏至「我的工作台」/.test(toast.textContent), '收藏应有 toast 回执');
+  assert.strictEqual(window.localStorage.getItem('aitool-remix-workspace-v1') !== null, true, '收藏应落盘');
+
+  // 搜索：输入后等防抖重渲染，计数应随之变化
+  input.value = 'zzzz-not-exist';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 300));
+  const count = document.querySelector('[data-news-count]');
+  assert.ok(count && /找到 0 \//.test(count.textContent), '无匹配时应显示 0 条');
   dom.window.close();
 });

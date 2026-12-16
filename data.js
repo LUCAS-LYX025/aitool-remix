@@ -6,6 +6,7 @@ window.APP_DATA = {
     "newsPageUrl": "https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1"
   },
   "tabs": [
+    "🚀 前线快报",
     "AI资源库",
     "技术资源库",
     "开源项目探索",

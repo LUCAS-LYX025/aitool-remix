@@ -851,3 +851,43 @@ def test_brand_mark_is_single_source_after_sidebar_toggle():
     assert "classList.add('brand-mark-only')" in bridge
     # 每次同步品牌文案、以及收起/展开后都要重新判定
     assert bridge.count("syncBrandMark();") >= 2
+
+
+def test_static_news_payload_is_current_and_renderable():
+    """#240: 国内入口要带快报——news.js 必须是最新快照，且前端契约齐备。"""
+    import subprocess
+
+    root = ROOT
+    result = subprocess.run(
+        [sys.executable, str(root / "scripts" / "build_static_news.py"), "--check"],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, f"news.js 过期：{result.stderr.strip()}"
+
+    news_js = (root / "news.js").read_text(encoding="utf-8")
+    assert "window.APP_NEWS" in news_js
+    payload = json.loads(news_js[news_js.index("{") : news_js.rindex("}") + 1])
+    assert payload["events"], "快报载荷不能为空"
+    assert payload["sources"], "快报载荷应带来源统计"
+    first = payload["events"][0]
+    for key in ("title", "link", "source_line", "timestamp"):
+        assert first.get(key) not in (None, ""), f"快报条目缺 {key}"
+
+    index_html = (root / "index.html").read_text(encoding="utf-8")
+    assert "./news.js" in index_html, "index.html 必须加载 news.js"
+
+    app_js = (root / "app.js").read_text(encoding="utf-8")
+    for token in (
+        "const NEWS_TAB",
+        "window.APP_NEWS",
+        "function renderNewsPanel",
+        "function newsSidebarButtons",
+        "data-news-source",
+        "data-news-search",
+        "data-news-more",
+    ):
+        assert token in app_js, f"静态快报缺少 {token}"
+
+    css = (root / "styles.css").read_text(encoding="utf-8")
+    assert ".news-card" in css and ".news-hero" in css, "快报样式缺失"

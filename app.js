@@ -5,6 +5,11 @@
   if (!app) return;
 
   const CATEGORY_TABS = ['AI资源库', '技术资源库', '方案中心'];
+  // #240: 静态站自己渲染「前线快报」。载荷来自 news.js（scripts/build_static_news.py
+  // 从 news_seed.json 裁出），不再外链 Streamlit 专页——那个域名国内被污染。
+  const NEWS_TAB = (data.tabs || []).find((t) => String(t).indexOf('快报') !== -1) || '';
+  const NEWS = window.APP_NEWS || { events: [], sources: [], total: 0, updated_ts: 0 };
+  const NEWS_PAGE = 30;
   // #169: 站点门面是 AI资源库。tab 列表里排第一的是实时快报（静态端没有服务端
   // 抓取），所以它不能当默认落地页；配置缺失时才退回列表首项。
   const DEFAULT_TAB = 'AI资源库';
@@ -173,14 +178,19 @@
     decisionPlanName: '',
     decisionReplayPicks: [],
     // #OSS-SEARCH: 开源项目探索的关键词，与分类胶囊叠加生效
-    ossQuery: ''
+    ossQuery: '',
+    // #240: 前线快报的来源筛选 / 关键词 / 已展开条数
+    newsSource: '全部',
+    newsQuery: '',
+    newsShown: NEWS_PAGE
   };
   CATEGORY_TABS.forEach((tab) => {
     state['category_' + tab] = state['category_' + tab] || '全部';
   });
 
   // 方案B（静态优先）：静态站现在是门面，因此也要支持 ?tab= 深链（与 Streamlit 对称）。
-  // 静态产物不含「前线快报」（服务端抓取），若深链到快报则跳转到 Streamlit 专页。
+  // #240: 快报已是静态站自己的栏目，深链直接落在快报 tab；只有载荷缺失（news.js 没生成）
+  // 时才回退到 Streamlit 专页。
   function applyUrlDeepLink() {
     try {
       const params = new URLSearchParams(window.location.search);
@@ -188,6 +198,10 @@
       if (!tab) return;
       const tabs = data.tabs || [];
       if (tab.indexOf('快报') !== -1) {
+        if (NEWS_TAB && (NEWS.events || []).length) {
+          state.activeTab = NEWS_TAB;
+          return;
+        }
         const newsUrl = (data.siteMeta && data.siteMeta.newsPageUrl) || '';
         if (newsUrl && window.location.assign) {
           window.location.assign(newsUrl);
@@ -660,13 +674,15 @@
   // 圆角色块 + 大字号排版，不用它的广告位。
   function renderFeatureStrip() {
     const tabs = data.tabs || [];
-    // 方案B（静态优先）：前线快报需要服务端实时抓取，静态端没有数据源。
-    // 该入口外链到 Streamlit 快报专页（?standalone=1），不再错误地 fallback 到 tabs[0]。
-    // URL 来自 data.json.siteMeta.newsPageUrl（单一真相源，改域名只改一处）。
+    // #240: 快报已在静态站落地成独立 tab，入口改成内部跳转；载荷缺失时仍外链放任。
     const newsUrl = (data.siteMeta && data.siteMeta.newsPageUrl) || '';
+    const newsEntry =
+      NEWS_TAB && (NEWS.events || []).length
+        ? { tab: NEWS_TAB, text: '前线快报', tone: 'blue', mark: '✦', live: true }
+        : { href: newsUrl, text: '前线快报', tone: 'blue', mark: '✦', live: true };
     // #226: 四个快捷入口名与顶栏 tab 一一对应，不再用「热门工具 / 场景配方」旧称。
     const picks = [
-      { href: newsUrl, text: '前线快报', tone: 'blue', mark: '✦', live: true },
+      newsEntry,
       // #233: 第二格由 AI资源库 换成 方案中心（顶栏仍有 AI资源库，入口更突出工作台）。
       { tab: tabs.find((t) => t === '方案中心') || tabs[4] || tabs[1], text: '方案中心', tone: 'green', mark: '◈' },
       { tab: tabs.find((t) => t === '技术资源库') || tabs[1], text: '技术资源库', tone: 'pink', mark: '✎' },
@@ -723,6 +739,17 @@
           `<span class="side-icon" data-icon="${escapeHtml(WORKSPACE_KIND_ICONS[k] || 'folder')}" aria-hidden="true"></span>` +
           `<span class="side-label">${escapeHtml(k)}${n ? ` <span class="oss-side-count">${n}</span>` : ''}</span></button>`;
       }).join('');
+  }
+
+  // #240: 快报侧栏——按来源筛，不是分类树，所以单独一个容器。
+  function renderNewsSidebar() {
+    return `
+      <div class="drawer-overlay" data-drawer-overlay hidden></div>
+      <aside class="sidebar" data-filter-drawer role="dialog" aria-label="快报来源">
+        <p class="side-title">快报来源</p>
+        <div class="side-list" data-side-list>${newsSidebarButtons()}</div>
+      </aside>
+    `;
   }
 
   function renderCategorySidebar(payload, countMap) {
@@ -1604,6 +1631,116 @@
       .map((v) => String(v || '')).join(' ').toLowerCase();
     return hay.indexOf(needle) >= 0;
   }
+  // #240: 前线快报（静态端）。数据来自 news.js 的快照，来源筛选 + 关键词 + 分批展开。
+  function newsEvents() {
+    return Array.isArray(NEWS.events) ? NEWS.events : [];
+  }
+
+  function newsMatches(item, needle) {
+    if (!needle) return true;
+    const blob = [item.title, item.summary, item.source_line, item.emotion_tag]
+      .map((v) => String(v || ''))
+      .join(' ')
+      .toLowerCase();
+    return blob.indexOf(needle) !== -1;
+  }
+
+  function newsFiltered() {
+    const src = state.newsSource || '全部';
+    const needle = String(state.newsQuery || '').trim().toLowerCase();
+    return newsEvents().filter(
+      (item) => (src === '全部' || item.source_line === src) && newsMatches(item, needle)
+    );
+  }
+
+  function newsSidebarButtons() {
+    const counts = {};
+    newsEvents().forEach((item) => {
+      const name = item.source_line || '其它';
+      counts[name] = (counts[name] || 0) + 1;
+    });
+    const rows = [['全部', newsEvents().length]].concat((NEWS.sources || []).map((s) => [s.name, s.count]));
+    return rows
+      .map(([name, count]) => {
+        const on = (state.newsSource || '全部') === name;
+        const icon = name === '全部' ? 'all' : 'globe';
+        return (
+          `<button type="button" class="side-item${on ? ' active' : ''}"` +
+          ` data-news-source="${escapeHtml(name)}" aria-pressed="${on}" title="${escapeHtml(name)} (${count})">` +
+          `<span class="side-icon" data-icon="${icon}" aria-hidden="true"></span>` +
+          `<span class="side-label">${escapeHtml(name)}${count ? ` <span class="oss-side-count">${count}</span>` : ''}</span></button>`
+        );
+      })
+      .join('');
+  }
+
+  function newsCardHtml(item, index) {
+    const heat = Number(item.heat_score) || 0;
+    const breaking = item.is_breaking ? '<span class="news-flag news-flag-hot">突发</span>' : '';
+    const emotion = item.emotion_tag ? `<span class="news-emotion">${escapeHtml(item.emotion_tag)}</span>` : '';
+    const when = escapeHtml(item.published_at || '');
+    const rel = escapeHtml(item.relative_time || '');
+    const url = sanitizeHttpUrl(item.link);
+    const title = escapeHtml(item.title || '');
+    const summary = escapeHtml(item.summary || '');
+    const source = escapeHtml(item.source_line || '未知来源');
+    return `
+      <article class="news-card" data-news-item="${index}">
+        <div class="news-card-head">
+          ${breaking}
+          <span class="news-source">${source}</span>
+          ${when ? `<span class="news-when">${when}</span>` : ''}
+          ${rel ? `<span class="news-rel">${rel}</span>` : ''}
+          <span class="news-heat" title="热度">${heat ? `${escapeHtml(item.hot_emoji || '🔥')} ${heat}` : ''}</span>
+          ${emotion}
+        </div>
+        <h3 class="news-title"><a href="${escapeHtml(url)}" target="_blank" rel="noopener">${title}</a></h3>
+        ${summary ? `<p class="news-summary">${summary}</p>` : ''}
+        <div class="news-card-foot">
+          <a class="news-open" href="${escapeHtml(url)}" target="_blank" rel="noopener">阅读原文 ↗</a>
+          <button type="button" class="news-fav" data-news-fav="${index}" aria-pressed="false" title="收藏到我的工作台">☆ 收藏</button>
+        </div>
+      </article>`;
+  }
+
+  function renderNewsPanel() {
+    const all = newsFiltered();
+    const shown = all.slice(0, state.newsShown || NEWS_PAGE);
+    const updated = NEWS.updated_ts
+      ? new Date(Number(NEWS.updated_ts) * 1000).toLocaleString('zh-CN', { hour12: false })
+      : '';
+    const cards = shown.length
+      ? shown.map((item, i) => newsCardHtml(item, i)).join('')
+      : '<div class="empty">没有匹配的快报，换个关键词或来源试试。</div>';
+    const more =
+      all.length > shown.length
+        ? `<button type="button" class="news-more" data-news-more>展开更多（还有 ${all.length - shown.length} 条）</button>`
+        : '';
+    return `<section class="main-panel"><div class="toolboard">
+      <div class="news-hero">
+        <div>
+          <h2 class="news-hero-title">前线快报 <span class="news-live">快照</span></h2>
+          <p class="news-hero-sub">聚合 ${(NEWS.sources || []).length} 个来源的 AI / 测试 / 开发动态${updated ? ` · 更新于 ${escapeHtml(updated)}` : ''}</p>
+        </div>
+        <div class="news-hero-stats">
+          <span><b>${newsEvents().length}</b> 条</span>
+          <span><b>${(NEWS.sources || []).length}</b> 来源</span>
+        </div>
+      </div>
+      <div class="oss-searchbar news-searchbar">
+        <span class="oss-search-icon" aria-hidden="true">⌕</span>
+        <input type="search" class="oss-search-input" data-news-search
+          placeholder="搜索快报标题、摘要或来源…" aria-label="搜索快报"
+          value="${escapeHtml(state.newsQuery || '')}" />
+      </div>
+      <p class="oss-count" data-news-count aria-live="polite">找到 ${all.length} / ${newsEvents().length} 条快报${
+        state.newsSource && state.newsSource !== '全部' ? ` · 来源：${escapeHtml(state.newsSource)}` : ''
+      }</p>
+      <div class="news-list">${cards}</div>
+      ${more}
+    </div></section>`;
+  }
+
   function renderOssPanel() {
     const projects = data.ossProjects || [];
     const cats = data.ossCategories || [];
@@ -2390,8 +2527,11 @@
       state.expandedSections = {};
       renderedTab = state.activeTab;
     }
+    const isNewsTab = !!NEWS_TAB && state.activeTab === NEWS_TAB;
     const special =
-      state.activeTab === '开源项目探索'
+      isNewsTab
+        ? renderNewsPanel()
+        : state.activeTab === '开源项目探索'
         ? renderOssPanel()
         : state.activeTab === '方案中心'
         ? (state.workbenchView === '平替雷达'
@@ -2429,7 +2569,8 @@
     const isOssTab = state.activeTab === '开源项目探索';
     const isWorkspaceTab = state.activeTab === '我的工作台';
     const hasCategorySidebar =
-      !isAnnouncement && (isWorkbenchTab || isOssTab || isWorkspaceTab || (!special && payload.categories.length > 0));
+      !isAnnouncement &&
+      (isWorkbenchTab || isOssTab || isWorkspaceTab || isNewsTab || (!special && payload.categories.length > 0));
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
     const results = isAnnouncement ? null : resultsHtml(payload, true);
 
@@ -2449,12 +2590,16 @@
         ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
         <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
       </header>`
+          : isNewsTab
+          ? ''
           : renderPageHead(state.activeTab, payload)
       }
       <section class="${shellClass}" id="main-panel" role="tabpanel" aria-label="${escapeHtml(state.activeTab)}">
         ${
           isAnnouncement
             ? renderAnnouncementSidebar()
+            : isNewsTab
+            ? renderNewsSidebar()
             : hasCategorySidebar
             ? renderCategorySidebar(payload, countMap)
             : ''
@@ -2709,6 +2854,21 @@
     if (wsKindBtn) {
       state.workspaceKind = wsKindBtn.getAttribute('data-ws-kind') || '全部';
       closeFilterDrawer();
+      render();
+      return;
+    }
+
+    // #240: 快报来源筛选 / 展开更多——就地重渲染，保持侧栏选中态。
+    const newsSourceBtn = event.target.closest('[data-news-source]');
+    if (newsSourceBtn) {
+      state.newsSource = newsSourceBtn.getAttribute('data-news-source') || '全部';
+      state.newsShown = NEWS_PAGE;
+      closeFilterDrawer();
+      render();
+      return;
+    }
+    if (event.target.closest('[data-news-more]')) {
+      state.newsShown = (state.newsShown || NEWS_PAGE) + NEWS_PAGE;
       render();
       return;
     }
@@ -3124,6 +3284,36 @@
     }
 
     // #OSS-STAR: 卡片星标——点一下收藏、再点取消（toggle），实心/空心就地切换。
+    // #240: 快报卡片收藏进「我的工作台」（kind 记「其他」，来源进 tags）。
+    const newsFav = event.target.closest('[data-news-fav]');
+    if (newsFav) {
+      const idx = Number(newsFav.getAttribute('data-news-fav'));
+      const item = newsFiltered().slice(0, state.newsShown || NEWS_PAGE)[idx];
+      if (!item) return;
+      const key = '快报:' + (item.id || item.link);
+      const at = state.workspace.favorites.findIndex((f) => f.key === key);
+      if (at >= 0) {
+        state.workspace.favorites.splice(at, 1);
+        newsFav.textContent = '☆ 收藏';
+        newsFav.setAttribute('aria-pressed', 'false');
+        showToast('已取消收藏', '☆');
+      } else {
+        state.workspace.favorites.push({
+          key: key,
+          kind: '其他',
+          section: NEWS_TAB,
+          name: item.title || item.link,
+          url: item.link || '',
+          tags: [item.source_line].filter(Boolean)
+        });
+        newsFav.textContent = '★ 已收藏';
+        newsFav.setAttribute('aria-pressed', 'true');
+        showToast('已收藏至「我的工作台」', '⭐');
+      }
+      saveWorkspace();
+      return;
+    }
+
     const starBtn = event.target.closest('[data-oss-fav]');
     if (starBtn) {
       const oid = starBtn.getAttribute('data-oss-fav') || '';
@@ -3322,6 +3512,12 @@
     if (input.matches('[data-recipe-search]')) state.recipeSearch = input.value || '';
     else if (input.matches('[data-workspace-search]')) state.workspaceSearch = input.value || '';
     else if (input.matches('[data-alt-keyword]')) state.altKeyword = input.value || '';
+    else if (input.matches('[data-news-search]')) {
+      // #240: 快报搜索同样输入即筛选，焦点与光标靠 restoreOssSearch 复原。
+      state.newsQuery = input.value || '';
+      state.newsShown = NEWS_PAGE;
+      restoreOssSearch = true;
+    }
     else if (input.matches('[data-oss-search]')) {
       // #OSS-SEARCH: 输入即筛选，保留焦点与光标，避免输入法组合被打断。
       state.ossQuery = input.value || '';
@@ -3338,7 +3534,7 @@
       restoreOssSearch = false;
       render();
       if (ossFocus) {
-        const next = app.querySelector('[data-oss-search]');
+        const next = app.querySelector('[data-news-search]') || app.querySelector('[data-oss-search]');
         if (next) {
           next.focus();
           try { next.setSelectionRange(caret, caret); } catch (e) { /* input[type=search] may reject */ }

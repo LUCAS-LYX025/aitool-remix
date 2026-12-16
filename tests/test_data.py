@@ -979,7 +979,8 @@ def test_static_build_covers_every_tab():
     app and never appear on the static site. Only genuinely server-dependent
     tabs may be excluded."""
     data = validate_data.load_data()
-    server_only = {"🚀 前线快报"}  # 需要实时抓取新闻，静态端没有服务端
+    # #240: 快报已在静态端落地（news.js 快照 + 前端渲染），静态站不再排除任何 tab。
+    server_only: set[str] = set()
     missing = [
         tab
         for tab in data.get("tabs", [])
@@ -988,6 +989,9 @@ def test_static_build_covers_every_tab():
     assert not missing, f"tabs missing from the static build: {missing}"
     assert server_only.isdisjoint(build_static_data.STATIC_TABS), (
         "server-only tabs must not be listed in STATIC_TABS"
+    )
+    assert any("快报" in tab for tab in build_static_data.STATIC_TABS), (
+        "STATIC_TABS 必须包含快报，静态站要自己渲染它"
     )
 
 
