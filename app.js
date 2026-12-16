@@ -2537,7 +2537,18 @@
   }
 
   function workspaceCloudBar() {
-    if (!cloudAvailable()) return '';
+    if (!cloudAvailable()) {
+      // 换了域名访问（例如 GitHub Pages 备份站）时说明原因，别让按钮点了才报错。
+      if (window.WBCloud && window.WBCloud.expectedOrigin) {
+        return `<div class="cloud-bar" data-cloud-bar>
+            <div class="cloud-title"><span class="cloud-icon" aria-hidden="true">☁️</span>云同步</div>
+            <span class="cloud-state">收藏跨设备同步只在该应用的发布域名（${escapeHtml(
+              window.WBCloud.expectedOrigin
+            )}）可用，当前域名不匹配，收藏仍保存在本机。</span>
+          </div>`;
+      }
+      return '';
+    }
     const c = state.cloud;
     const synced = c.syncedAt
       ? new Date(c.syncedAt).toLocaleTimeString('zh-CN', { hour12: false })
