@@ -5651,6 +5651,10 @@ _UI_BRIDGE_JS = """
       '.oss-title{font-size:1.05rem!important;font-weight:750!important;line-height:1.35!important;margin:0 0 6px!important;' +
       'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;' +
       'color:var(--color-text,#1a1d21)!important;}' +
+      /* #231 有封面的卡片：封面已含项目名，正文省略标题后描述上移并略加大，保持视觉节奏 */
+      '.oss-card--covered .oss-cat{margin-bottom:8px!important;}' +
+      '.oss-card--covered .oss-desc{font-size:.9rem!important;font-weight:550!important;' +
+      'line-height:1.5!important;margin:2px 0 10px!important;min-height:2.7em;}' +
       '.oss-desc{font-size:.82rem!important;line-height:1.55!important;color:var(--color-text-muted,#5b6470)!important;' +
       'margin:0 0 9px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;}' +
       '.oss-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px!important;}' +
@@ -8662,7 +8666,12 @@ def _oss_cat_color(categories: list[str], cat: str) -> str:
 
 
 def _oss_card_html(item: dict, categories: list[str]) -> str:
-    """单张开源项目卡片：封面 + 标题 + 简介 + 徽章 + 元信息 + 双入口。"""
+    """单张开源项目卡片：封面 + 标题 + 简介 + 徽章 + 元信息 + 双入口。
+
+    #231 去重：GitHub social preview 封面自带仓库名/描述/Stars，
+    有封面时正文不再重复显示标题与 stars（仅保留创建时间、中文解读等增量信息），
+    封面 alt 设为项目名以兼顾屏幕阅读器；无封面（降级首字块）时保留标题与 stars。
+    """
     name = escape(str(item.get("name", "")))
     desc = escape(_truncate(str(item.get("description", "") or ""), 96))
     cat = str(item.get("category", ""))
@@ -8676,7 +8685,7 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
     if cover:
         cover_html = (
             f"<div class='oss-cover' style='--oss-accent:{color}'>"
-            f"<img src='{escape(cover)}' alt='' loading='lazy' "
+            f"<img src='{escape(cover)}' alt='{name}' loading='lazy' "
             f"onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex'\">"
             f"<div class='oss-cover-fallback' style='display:none'>{initial}</div>"
             f"</div>"
@@ -8686,11 +8695,14 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
             f"<div class='oss-cover' style='--oss-accent:{color}'>"
             f"<div class='oss-cover-fallback' style='display:flex'>{initial}</div></div>"
         )
+    # 有封面时标题与 stars 已在封面中出现，正文省略以免重复；无封面时保留以标识项目
+    title_html = "" if cover else f"<h3 class='oss-title'>{name}</h3>"
+    card_class = "oss-card oss-card--covered" if cover else "oss-card"
     is_new = "<span class='oss-new'>NEW</span>" if item.get("isNew") else ""
     meta_bits = []
     if created:
         meta_bits.append(f"<span class='oss-date'>创建于 {escape(created)}</span>")
-    if stars_txt:
+    if stars_txt and not cover:
         meta_bits.append(f"<span class='oss-stars'>{escape(stars_txt)}</span>")
     meta_html = f"<div class='oss-meta'>{''.join(meta_bits)}</div>" if meta_bits else ""
     tags = [str(t) for t in (item.get("tags", []) or [])[:3]]
@@ -8710,10 +8722,10 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
         )
     links_html = f"<div class='oss-links'>{''.join(links)}</div>" if links else ""
     return (
-        f"<article class='oss-card' style='--oss-accent:{color}'>{cover_html}"
+        f"<article class='{card_class}' style='--oss-accent:{color}'>{cover_html}"
         f"<div class='oss-body'>"
         f"<div class='oss-cat'>{escape(cat)}{is_new}</div>"
-        f"<h3 class='oss-title'>{name}</h3>"
+        f"{title_html}"
         f"<p class='oss-desc'>{desc}</p>"
         f"{f'<div class={chr(39)}oss-badges{chr(39)}>{badge_html}</div>' if badge_html else ''}"
         f"{meta_html}{links_html}</div></article>"

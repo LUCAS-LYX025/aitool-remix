@@ -1460,12 +1460,15 @@
     const starsTxt = stars >= 1000 ? `★ ${(stars / 1000).toFixed(1)}k` : (stars ? `★ ${stars}` : '');
     const cover = item.cover ? escapeHtml(item.cover) : '';
     const initial = escapeHtml(((item.name || '开').slice(0, 1) || '开').toUpperCase());
+    // #231 有封面时封面自带仓库名/描述/Stars：正文省略标题与 stars，alt 设为项目名兼顾无障碍
     const coverHtml = cover
-      ? `<div class="oss-cover" style="--oss-accent:${color}"><img src="${cover}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="oss-cover-fallback" style="display:none">${initial}</div></div>`
+      ? `<div class="oss-cover" style="--oss-accent:${color}"><img src="${cover}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="oss-cover-fallback" style="display:none">${initial}</div></div>`
       : `<div class="oss-cover" style="--oss-accent:${color}"><div class="oss-cover-fallback" style="display:flex">${initial}</div></div>`;
+    const titleHtml = cover ? '' : `<h3 class="oss-title">${name}</h3>`;
+    const cardClass = cover ? 'oss-card oss-card--covered' : 'oss-card';
     const isNew = item.isNew ? '<span class="oss-new">NEW</span>' : '';
     const meta = [created ? `<span class="oss-date">创建于 ${created}</span>` : '',
-      starsTxt ? `<span class="oss-stars">${escapeHtml(starsTxt)}</span>` : ''].filter(Boolean).join('');
+      (!cover && starsTxt) ? `<span class="oss-stars">${escapeHtml(starsTxt)}</span>` : ''].filter(Boolean).join('');
     const badges = (item.tags || []).slice(0, 3).map((t) => `<span class="oss-badge">${escapeHtml(t)}</span>`).join('');
     const gh = item.githubUrl ? sanitizeHttpUrl(item.githubUrl) : '';
     const csdn = item.csdnUrl ? sanitizeHttpUrl(item.csdnUrl) : '';
@@ -1473,10 +1476,10 @@
       gh ? `<a class="oss-btn primary" href="${escapeHtml(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '',
       csdn ? `<a class="oss-btn" href="${escapeHtml(csdn)}" target="_blank" rel="noopener noreferrer">中文解读 ↗</a>` : ''
     ].filter(Boolean).join('');
-    return `<article class="oss-card" style="--oss-accent:${color}">${coverHtml}
+    return `<article class="${cardClass}" style="--oss-accent:${color}">${coverHtml}
       <div class="oss-body">
         <div class="oss-cat">${escapeHtml(item.category || '')}${isNew}</div>
-        <h3 class="oss-title">${name}</h3>
+        ${titleHtml}
         <p class="oss-desc">${desc}</p>
         ${badges ? `<div class="oss-badges">${badges}</div>` : ''}
         ${meta ? `<div class="oss-meta">${meta}</div>` : ''}
