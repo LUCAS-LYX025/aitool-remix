@@ -1655,39 +1655,52 @@ test('#237: 同仓库去重与第二篇解读角标', () => {
   dom.window.close();
 });
 
-test('#244: 前线快报对齐线上——每日快讯 hero + 来源/区域胶囊筛选', () => {
+test('#246: 前线快报与线上同构——每日快讯 hero + digest 日期分组 + 分类 pills + 分页', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const tab = [...document.querySelectorAll('[data-tab]')].find((b) => String(b.textContent).indexOf('快报') !== -1);
   assert.ok(tab, '顶栏应有前线快报 tab');
   tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 
-  // 线上同款头部：标题 + 蓝紫横幅 + 刷新按钮 + 简介
-  assert.ok(document.querySelector('.daily-hero'), '应有每日AI快讯 hero');
+  // hero / banner / 刷新按钮（与 Streamlit 同 class 同名）
+  assert.ok(document.querySelector('.daily-hero .daily-hero-title'), '应有每日AI快讯 hero');
   assert.match(document.querySelector('.daily-hero-title').textContent, /每日AI快讯热闻/);
-  assert.ok(document.querySelector('.daily-banner-paper'), '横幅应有 NEWS 纸张标记');
-  assert.ok(document.querySelector('[data-news-refresh]'), '横幅应内嵌「立即刷新快报」');
+  assert.ok(document.querySelector('.daily-banner .daily-banner-paper'), '横幅应有 NEWS 纸张块');
+  assert.ok(document.querySelector('.daily-refresh[data-news-refresh]'), '横幅应内嵌「立即刷新快报」');
+  assert.ok(document.querySelector('.daily-intro'), '应有简介段落');
 
-  assert.ok(document.querySelector('.news-card'), '快报应有卡片');
-
-  // 来源 / 区域都是多选胶囊，默认全选
+  // 筛选区：关键词 + 时间范围 + 来源/区域胶囊 + 分类 pills
+  assert.ok(document.querySelector('[data-news-search]'), '应有应用关键词筛选');
+  assert.ok(document.querySelector('[data-news-window]'), '应有时间范围');
   const feeds = [...document.querySelectorAll('[data-news-feed]')];
-  const regions = [...document.querySelectorAll('[data-news-region]')];
-  assert.ok(feeds.length > 3, '来源筛选应有多个胶囊');
-  assert.deepStrictEqual(regions.map((b) => b.getAttribute('data-news-region')).sort(), ['CN', 'INTL', 'OFFICIAL']);
-  assert.ok(feeds.every((b) => b.getAttribute('aria-pressed') === 'true'), '默认全选');
+  assert.ok(feeds.length > 3 && feeds.every((b) => b.getAttribute('aria-pressed') === 'true'), '来源胶囊默认全选');
+  assert.deepStrictEqual(
+    [...document.querySelectorAll('[data-news-region]')].map((b) => b.getAttribute('data-news-region')).sort(),
+    ['CN', 'INTL', 'OFFICIAL']
+  );
+  const pills = [...document.querySelectorAll('[data-news-cat]')].map((b) => b.getAttribute('data-news-cat'));
+  assert.deepStrictEqual(pills, ['全部', '大模型', '产品功能', '行业动态', '研究论文', '开源工具']);
 
-  // 点掉一个来源 → 计数变小、该胶囊变未选
+  // digest 结构：容器头 + 日期分组 + 条目
+  assert.ok(document.querySelector('.daily-digest .daily-digest-head'), '应有「每日快讯」容器头');
+  assert.ok(document.querySelector('.digest-day-label .digest-day-mark'), '日期分组应带方块标记');
+  const item = document.querySelector('.digest-item');
+  assert.ok(item, '应有 digest 条目');
+  assert.ok(item.querySelector('.digest-title a'), '条目应有标题链接');
+  assert.ok(item.querySelector('.digest-cat'), '条目应有分类标签');
+  assert.ok(/来源：/.test(item.querySelector('.digest-source').textContent), '条目应有来源行');
+
+  // 分页器（每页 20）
+  assert.ok(document.querySelector('[data-news-page]'), '应有分页器');
+
+  // 分类筛选生效
   const before = Number((document.querySelector('[data-news-count]').textContent.match(/找到 (\d+)/) || [])[1]);
-  const target = feeds[0];
-  const name = target.getAttribute('data-news-feed');
-  target.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const paper = [...document.querySelectorAll('[data-news-cat]')].find((b) => b.getAttribute('data-news-cat') === '研究论文');
+  paper.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const after = Number((document.querySelector('[data-news-count]').textContent.match(/找到 (\d+)/) || [])[1]);
-  assert.ok(after < before, `取消来源 ${name} 后计数应下降`);
-  const again = [...document.querySelectorAll('[data-news-feed]')].find((b) => b.getAttribute('data-news-feed') === name);
-  assert.strictEqual(again.getAttribute('aria-pressed'), 'false', '该来源应变成未选');
+  assert.ok(after > 0 && after < before, '选「研究论文」后条数应下降');
 
-  // 快报页不再配左侧分类栏（筛选都在主区）
+  // 快报页不再配左侧分类栏
   assert.strictEqual(document.querySelector('aside.sidebar'), null, '快报页不应再有侧栏');
   dom.window.close();
 });
@@ -1701,23 +1714,13 @@ test('#245: 侧栏品牌名跟随当前栏目', () => {
   dom.window.close();
 });
 
-test('#240: 快报搜索与收藏进工作台', async () => {
+test('#246: 快报关键词筛选按输入生效', async () => {
   const dom = boot();
   const { document, window } = dom.window;
   const tab = [...document.querySelectorAll('[data-tab]')].find((b) => String(b.textContent).indexOf('快报') !== -1);
   tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const input = document.querySelector('[data-news-search]');
   assert.ok(input, '快报应有搜索框');
-
-  // 收藏：点第一张卡的星标应给 toast 回执并写入工作台
-  const fav = document.querySelector('[data-news-fav]');
-  assert.ok(fav, '快报卡应有收藏按钮');
-  fav.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  const toast = document.querySelector('.app-toast.visible');
-  assert.ok(toast && /已收藏至「我的工作台」/.test(toast.textContent), '收藏应有 toast 回执');
-  assert.strictEqual(window.localStorage.getItem('aitool-remix-workspace-v1') !== null, true, '收藏应落盘');
-
-  // 搜索：输入后等防抖重渲染，计数应随之变化
   input.value = 'zzzz-not-exist';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 300));
