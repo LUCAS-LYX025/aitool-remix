@@ -38,7 +38,7 @@ test.describe('选型决策器', () => {
     const firstName = await screen.getByRole('row').nth(1).getByRole('cell').first().textContent();
 
     await screen.getByRole('button', '把首选方案加入工作台').tap();
-    await screen.getByRole('button', '我的工作台').tap();
+    await screen.getByRole('tab', '我的工作台').tap();
 
     await expect(screen.getByText('已收藏 1 项', { exact: false })).toBeVisible();
     await expect(screen.getByRole('link', String(firstName)).first()).toBeVisible();

@@ -33,9 +33,11 @@ test.describe('v1.2.0 新特性', () => {
     await screen.getByRole('button', '选型决策器').tap();
     await expect(screen.getByRole('heading', '选型决策器')).toBeVisible();
 
-    await screen.getByRole('button', '我的工作台').tap();
+    // #237: 我的工作台已独立成 tab；验证后回到方案中心继续切其它视图。
+    await screen.getByRole('tab', '我的工作台').tap();
     await expect(screen.getByRole('heading', '我的工作台')).toBeVisible();
 
+    await screen.getByRole('tab', '方案中心').tap();
     await screen.getByRole('button', '平替雷达', { exact: false }).tap();
     await expect(screen.getByRole('heading', '平替雷达', { exact: false })).toBeVisible();
 

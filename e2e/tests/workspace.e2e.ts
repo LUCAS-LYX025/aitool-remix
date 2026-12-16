@@ -1,8 +1,8 @@
 import { test, expect } from 'e2e';
 
 async function openWorkbench(screen: any) {
-  await screen.getByRole('tab', '方案中心').tap();
-  await screen.getByRole('button', '我的工作台').tap();
+  // #237: 我的工作台已是顶栏独立 tab，不再藏在方案中心侧栏里。
+  await screen.getByRole('tab', '我的工作台').tap();
 }
 
 test.describe('我的工作台', () => {

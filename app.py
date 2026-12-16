@@ -5499,10 +5499,16 @@ _UI_BRIDGE_JS = """
         '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"],' +
         '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]' +
         '{display:flex!important;align-items:center!important;gap:10px!important;}' +
-        /* #223: 这两组没有 categorySubs 生成的 --side-icon，基础 ::before 会退化成纯色方块；
-           已由下方 .nav-radio-icon 提供线性图标，必须把伪元素藏掉，避免“方块+图标”双份。 */
+        /* #223: 这些组没有 categorySubs 生成的 --side-icon，基础 ::before 会退化成纯色方块；
+           已由下方 .nav-radio-icon 提供线性图标，必须把伪元素藏掉，避免“方块+图标”双份。
+           #238: 按 aria-label 枚举会漏（工作台改成「收藏类型」后一直双份），
+           改成 :has(.nav-radio-icon) 通用规则，任何注入了线性图标的组都自动藏掉方块。 */
+        '[data-testid="stSidebar"] [data-testid="stRadioOption"]:has(.nav-radio-icon)::before' +
+        '{display:none!important;}' +
+        /* 兼容不支持 :has() 的浏览器，保留按标签的显式兜底。 */
         '[data-testid="stRadioGroup"][aria-label="视图"] [data-testid="stRadioOption"]::before,' +
-        '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]::before' +
+        '[data-testid="stRadioGroup"][aria-label="内容导航"] [data-testid="stRadioOption"]::before,' +
+        '[data-testid="stRadioGroup"][aria-label="收藏类型"] [data-testid="stRadioOption"]::before' +
         '{display:none!important;}' +
         '.nav-radio-icon{width:17px!important;height:17px!important;flex:0 0 17px!important;' +
         'display:inline-block!important;background:currentColor!important;' +
