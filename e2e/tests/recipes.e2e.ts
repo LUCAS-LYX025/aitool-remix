@@ -22,13 +22,12 @@ test.describe('场景配方库', () => {
     await app.open();
     await openRecipes(screen);
     await screen.getByRole('button', '收藏配方本身').first().tap();
-    // 切到「我的工作台」视图（按钮名无箭头）
-    await screen.getByRole('button', '我的工作台').tap();
+    // #237: 切到顶栏独立的「我的工作台」tab
+    await screen.getByRole('tab', '我的工作台').tap();
 
     await expect(screen.getByText('已收藏 1 项', { exact: false })).toBeVisible();
     await browser.reload();
-    await screen.getByRole('tab', '方案中心').tap();
-    await screen.getByRole('button', '我的工作台').tap();
+    await screen.getByRole('tab', '我的工作台').tap();
     await expect(screen.getByText('已收藏 1 项', { exact: false })).toBeVisible();
   });
 });

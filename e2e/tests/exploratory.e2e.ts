@@ -35,20 +35,17 @@ test.describe('探索性：响应式与可访问性', () => {
 test.describe('探索性：持久化边界', () => {
   test('收藏后刷新再切视图仍保留', async ({ app, browser, screen }) => {
     await app.open();
-    await screen.getByRole('tab', '方案中心').tap();
-    await screen.getByRole('button', '我的工作台').tap();
+    await screen.getByRole('tab', '我的工作台').tap();
     await screen.getByPlaceholder('输入工具名或关键词').fill('DeepSeek');
     await screen.getByRole('button', '加入收藏').tap();
     await browser.reload();
-    await screen.getByRole('tab', '方案中心').tap();
-    await screen.getByRole('button', '我的工作台').tap();
+    await screen.getByRole('tab', '我的工作台').tap();
     await expect(screen.getByText('已收藏 1 项', { exact: false })).toBeVisible();
   });
 
   test('空收藏态显示计数 0', async ({ app, browser, screen }) => {
     await app.open();
-    await screen.getByRole('tab', '方案中心').tap();
-    await screen.getByRole('button', '我的工作台').tap();
+    await screen.getByRole('tab', '我的工作台').tap();
     await expect(screen.getByText('已收藏 0 项', { exact: false })).toBeVisible();
   });
 });
