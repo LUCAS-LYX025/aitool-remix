@@ -4,7 +4,7 @@
 
 > **本机两条路：[Streamlit 全功能版](#streamlit-版全功能) · [纯静态版](#纯静态版无需装依赖) · 数据结构见 [data.json](data.json)**
 
-> **线上双入口（静态优先 / 方案 B）**：[资源主站（静态门面）](https://lucas-lyx025.github.io/aitool-remix/) 承担 AI资源库 / 技术资源库 / 方案中心等全部浏览功能，首屏约 220ms；[前线快报专页](https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1) 保留需要服务端实时抓取的快报与热点。主站首页「前线快报」入口点击后跳转到专页，专页顶部有「返回资源主站」。两个地址都在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`）单一真相源里。静态站用 GitHub Pages 部署（见 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) 与 [docs/DEPLOY.md](docs/DEPLOY.md)）。
+> **线上双入口（静态优先 / 方案 B）**：[资源主站（静态门面）](https://lucas-lyx025.github.io/aitool-remix/) 承担 AI资源库 / 技术资源库 / 方案中心等全部浏览功能，首屏约 220ms；[前线快报专页](https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1) 保留需要服务端实时抓取的快报与热点。主站首页「前线快报」入口点击后跳转到专页，专页顶部有「返回资源主站」。两个地址都在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`）单一真相源里。静态产物由 `scripts/build_static_bundle.py` 统一打包（`index.html` + `app.js` + `styles.css` + `data.js` + `news.js` + `assets/` + `fonts/` + `icons/` + `static/oss-covers/`，约 26MB；漏一个目录就会整片缺图）。静态站用 GitHub Pages 部署（见 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) 与 [docs/DEPLOY.md](docs/DEPLOY.md)）。
 
 <div align="center">
 
