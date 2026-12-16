@@ -5752,12 +5752,16 @@ _UI_BRIDGE_JS = """
       'html[data-theme="dark"] .ws-stat{background:#22262b!important;border-color:#343a41!important;}' +
       'html[data-theme="dark"] .ws-stat-num{color:#eceef1!important;}' +
       /* #226 侧栏顶部品牌图标：底图 sidebar-logo.svg 在 CDN 降级/图片未落地时会留白，
-         用内联花瓣 mark 作 ::before 兜底，展开态显示、收起态复用既有 sidebar::before，不重复。 */
+         用内联花瓣 mark 作 ::before 兜底。 */
+      /* #239: 底图自带花瓣，兜底 mark 若同时显示就是「双花瓣」重影（收起再展开后更明显）。
+         默认不画 mark，由 JS 探测底图能否加载：能加载就只留底图，加载失败才加
+         html.brand-mark-only 让 mark 顶上——二选一，不会叠。 */
       '[data-testid="stSidebar"] .side-brand-overlay::before{' +
       'content:"";position:absolute;left:-48px;top:50%;transform:translateY(-50%);' +
       'width:40px;height:40px;background:url("__BRAND_MARK__") center/contain no-repeat;' +
-      'pointer-events:none;}' +
-      'html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay::before{display:none;}';
+      'pointer-events:none;display:none;}' +
+      'html.brand-mark-only [data-testid="stSidebar"] .side-brand-overlay::before{display:block;}' +
+      'html.sidebar-collapsed [data-testid="stSidebar"] .side-brand-overlay::before{display:none!important;}';
     doc.head.appendChild(st);
   }
 
@@ -6163,6 +6167,31 @@ _UI_BRIDGE_JS = """
       sb.insertBefore(overlay, sb.firstChild);
     }
     if (overlay.textContent !== label) overlay.textContent = label;
+    syncBrandMark();
+  }
+
+  // #239: 侧栏品牌花瓣只能有一份。底图 sidebar-logo.svg 自带花瓣，内联 mark 兜底
+  // 同时显示就是重影（收起再展开后尤其明显）。这里探测一次底图能否解码：
+  // 能 → 清掉 brand-mark-only；不能 → 打上 brand-mark-only 让 mark 顶上。
+  function syncBrandMark() {
+    var sb = doc.querySelector('[data-testid="stSidebar"]');
+    if (!sb) return;
+    var bg = win.getComputedStyle(sb, '::before').backgroundImage || '';
+    // 不用正则抓 url()，避免 Python 字符串里的转义告警；getComputedStyle 形如
+    // url("http://.../sidebar-logo.xxxx.svg")，切出引号里的地址即可。
+    var at = bg.indexOf('url(');
+    if (at < 0) return;
+    var url = bg.slice(at + 4).replace(/^["']/, '');
+    var close = url.lastIndexOf(')');
+    if (close > 0) url = url.slice(0, close);
+    url = url.replace(/["']$/, '');
+    if (!url) return;
+    if (doc.documentElement.getAttribute('data-brand-probe') === url) return;
+    doc.documentElement.setAttribute('data-brand-probe', url);
+    var probe = new win.Image();
+    probe.onload = function () { doc.documentElement.classList.remove('brand-mark-only'); };
+    probe.onerror = function () { doc.documentElement.classList.add('brand-mark-only'); };
+    probe.src = url;
   }
 
   function ensureToggle() {
@@ -6377,6 +6406,8 @@ _UI_BRIDGE_JS = """
         var b2 = doc.querySelector('[data-testid="stRadioGroup"][aria-label="栏目"]');
         var t2 = doc.querySelector('[data-sidebar-toggle]');
         if (b2 && t2) placeToggle(t2, b2);
+        // #239: 收起/展开会重排品牌区，重新对一次花瓣来源，避免底图 + mark 双份。
+        syncBrandMark();
       });
       return;
     }
