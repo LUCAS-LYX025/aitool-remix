@@ -28651,7 +28651,7 @@ window.APP_DATA = {
       "id": "1354",
       "name": "水果 AI 中转站",
       "url": "https://www.cscxigua.com",
-      "description": "兼容 OpenAI 的多模型中转网关，一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等文本模型并另有生图接口，可把 Codex、Claude Code 等客户端接入；注册赠 ¥1 体验额度，模型单价公开可查",
+      "description": "兼容 OpenAI 的多模型中转网关，一个 API Key 调用 Claude、GPT、Gemini、DeepSeek 等文本模型并另有生图接口，可把 Codex、Claude Code 等客户端接入；按量从预付余额扣费，模型单价公开可查",
       "category": "AI开发平台",
       "tags": [
         "API网关",
@@ -29699,6 +29699,32 @@ window.APP_DATA = {
       },
       "category": "MCP",
       "subcategory": "支付与卡"
+    },
+    {
+      "id": "m25",
+      "name": "Hookcut MCP",
+      "url": "https://github.com/CancelYourSaas/hookcut-mcp",
+      "description": "把长视频剪成带品牌风格和自动字幕的竖屏短视频，由 AI 挑选精彩片段；本地运行的 MIT 开源 MCP 服务器",
+      "tags": [
+        "MCP",
+        "视频剪辑",
+        "短视频",
+        "字幕",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "短视频制作",
+          "视频剪辑",
+          "字幕"
+        ]
+      },
+      "category": "MCP",
+      "subcategory": "社区"
     },
     {
       "id": "p1",
@@ -40424,7 +40450,8 @@ window.APP_DATA = {
     "LeetCode": "icons/leetcode-cn.ico",
     "Roadmap.sh": "icons/roadmap-sh.png",
     "廖雪峰的官方网站": "icons/liaoxuefeng-com.svg",
-    "阮一峰的网络日志": "icons/ruanyifeng-com.ico"
+    "阮一峰的网络日志": "icons/ruanyifeng-com.ico",
+    "Hookcut MCP": "icons/cancelyoursaas-com.svg"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -40628,6 +40655,7 @@ window.APP_DATA = {
     "caffe-berkeleyvision-org": "icons/caffe-berkeleyvision-org.png",
     "cailiaoxing-com": "icons/cailiaoxing-com.png",
     "calicat-cn": "icons/calicat-cn.png",
+    "cancelyoursaas-com": "icons/cancelyoursaas-com.svg",
     "candy-ai": "icons/candy-ai.png",
     "caniuse-com": "icons/caniuse-com.png",
     "canva-cn": "icons/canva-cn.png",
