@@ -71,6 +71,7 @@ CATEGORY_ICONS: dict[str, str] = {
     "MCP": "plug",
     "OpenClaw": "users",
     "技术资源库": "flask",
+    "开源项目探索": "code",
     "方案中心": "layers",
     "AI资源库": "sparkle",
     # #222: 技术资源库五大分类（大分类 -> 子分类两级导航）

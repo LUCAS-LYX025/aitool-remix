@@ -443,6 +443,7 @@
     MCP: 'plug',
     OpenClaw: 'users',
     技术资源库: 'flask',
+    开源项目探索: 'code',
     方案中心: 'layers',
     AI资源库: 'sparkle',
     // #222: 技术资源库五大分类（大分类 -> 子分类两级导航）
@@ -1151,6 +1152,7 @@
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
     技术资源库: ['技术资源库', '覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。'],
+    开源项目探索: ['开源项目探索', '按分类浏览值得关注的 GitHub 开源项目，卡片展示封面、简介与创建时间，排序依据仓库创建时间而非文章发布时间；点击直达仓库或中文实战解读。'],
     方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
@@ -1440,6 +1442,62 @@
       (data[key] || []).forEach((item) => { if (item && item.name) items.push(item); });
     });
     return items;
+  }
+
+  // #OSS 开源项目探索：CSDN 14 类 / 115 项目，图文卡片，按 GitHub 仓库创建时间倒序。
+  const OSS_CAT_COLORS = ['#f0a202', '#5961f9', '#12b886', '#e8590c', '#7048e8', '#0ca678', '#e64980',
+    '#1c7ed6', '#f76707', '#ae3ec9', '#495057', '#2b8a3e', '#c2255c', '#087f5b'];
+  function ossCatColor(cats, cat) {
+    const i = cats.indexOf(cat);
+    return OSS_CAT_COLORS[(i < 0 ? 0 : i) % OSS_CAT_COLORS.length];
+  }
+  function renderOssCard(item, cats) {
+    const color = ossCatColor(cats, item.category || '');
+    const name = escapeHtml(item.name || '');
+    const desc = escapeHtml(String(item.description || '').slice(0, 96));
+    const created = escapeHtml(item.createdAt || '');
+    const stars = Number(item.stars || 0);
+    const starsTxt = stars >= 1000 ? `★ ${(stars / 1000).toFixed(1)}k` : (stars ? `★ ${stars}` : '');
+    const cover = item.cover ? escapeHtml(item.cover) : '';
+    const initial = escapeHtml(((item.name || '开').slice(0, 1) || '开').toUpperCase());
+    const coverHtml = cover
+      ? `<div class="oss-cover" style="--oss-accent:${color}"><img src="${cover}" alt="" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="oss-cover-fallback" style="display:none">${initial}</div></div>`
+      : `<div class="oss-cover" style="--oss-accent:${color}"><div class="oss-cover-fallback" style="display:flex">${initial}</div></div>`;
+    const isNew = item.isNew ? '<span class="oss-new">NEW</span>' : '';
+    const meta = [created ? `<span class="oss-date">创建于 ${created}</span>` : '',
+      starsTxt ? `<span class="oss-stars">${escapeHtml(starsTxt)}</span>` : ''].filter(Boolean).join('');
+    const badges = (item.tags || []).slice(0, 3).map((t) => `<span class="oss-badge">${escapeHtml(t)}</span>`).join('');
+    const gh = item.githubUrl ? sanitizeHttpUrl(item.githubUrl) : '';
+    const csdn = item.csdnUrl ? sanitizeHttpUrl(item.csdnUrl) : '';
+    const links = [
+      gh ? `<a class="oss-btn primary" href="${escapeHtml(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '',
+      csdn ? `<a class="oss-btn" href="${escapeHtml(csdn)}" target="_blank" rel="noopener noreferrer">中文解读 ↗</a>` : ''
+    ].filter(Boolean).join('');
+    return `<article class="oss-card" style="--oss-accent:${color}">${coverHtml}
+      <div class="oss-body">
+        <div class="oss-cat">${escapeHtml(item.category || '')}${isNew}</div>
+        <h3 class="oss-title">${name}</h3>
+        <p class="oss-desc">${desc}</p>
+        ${badges ? `<div class="oss-badges">${badges}</div>` : ''}
+        ${meta ? `<div class="oss-meta">${meta}</div>` : ''}
+        ${links ? `<div class="oss-links">${links}</div>` : ''}
+      </div></article>`;
+  }
+  function renderOssPanel() {
+    const projects = data.ossProjects || [];
+    const cats = data.ossCategories || [];
+    const chosen = state.ossCat || '全部';
+    const shown = chosen === '全部' ? projects : projects.filter((p) => (p.category || '') === chosen);
+    const chips = ['全部'].concat(cats).map((c) => {
+      const on = c === chosen;
+      return `<button type="button" class="oss-chip${on ? ' active' : ''}" data-oss-cat="${escapeHtml(c)}" aria-pressed="${on}">${escapeHtml(c)}</button>`;
+    }).join('');
+    const cards = shown.length ? shown.map((p) => renderOssCard(p, cats)).join('')
+      : '<div class="empty">该分类暂无条目。</div>';
+    return `<section class="main-panel"><div class="toolboard">
+      <div class="oss-chips" role="group" aria-label="开源分类">${chips}</div>
+      <div class="oss-grid">${cards}</div>
+    </div></section>`;
   }
 
   function renderDiscoverPanel() {
@@ -2219,7 +2277,9 @@
       renderedTab = state.activeTab;
     }
     const special =
-      state.activeTab === '方案中心'
+      state.activeTab === '开源项目探索'
+        ? renderOssPanel()
+        : state.activeTab === '方案中心'
         ? (state.workbenchView === '平替雷达'
           ? renderAlternativesPanel()
           : state.workbenchView === '选型决策器'
@@ -2525,6 +2585,14 @@
       sideToggle.setAttribute('aria-expanded', String(next));
       sideToggle.setAttribute('aria-label', `${next ? '收起' : '展开'}${cat}的子分类`);
       if (tree) tree.hidden = !next;
+      return;
+    }
+
+    // #OSS: 开源项目探索分类胶囊——就地重渲染面板，不滚动、不走通用筛选。
+    const ossCatBtn = event.target.closest('[data-oss-cat]');
+    if (ossCatBtn) {
+      state.ossCat = ossCatBtn.getAttribute('data-oss-cat') || '全部';
+      render();
       return;
     }
 

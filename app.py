@@ -94,6 +94,9 @@ CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
 TEST_TOOLSET_TAB = "技术资源库"
 TEST_TOOLSET_URL = "https://lucas-testtool-online.streamlit.app/"
+# #OSS: 开源项目探索——独立于工具库的内容型 tab，按 CSDN 分类组织，
+# 图文卡片展示，按 GitHub 仓库创建时间排序（非 CSDN 发文时间）。
+OSS_TAB = "开源项目探索"
 AI_NEWS_TAB = "🚀 前线快报"
 # #169: 站点门面是 AI资源库，不是 tab 列表里排第一的实时快报；快报仍然保留，
 # 但首次进入（无 ?tab= 深链、无历史 session）必须落在 AI资源库。
@@ -5621,7 +5624,45 @@ _UI_BRIDGE_JS = """
       'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-discover) [data-testid="stButton"] button,' +
       'html[data-theme="dark"] [data-testid="stVerticalBlock"]:has(.rc-steps) [data-testid="stButton"] button' +
       '{background:rgba(89,97,249,.16)!important;border-color:rgba(154,162,255,.35)!important;' +
-      'color:#c3c8ff!important;}';
+      'color:#c3c8ff!important;}' +
+      /* #OSS 开源项目探索：图文卡片网格（封面16:9 + 标题2行 + 描述2行 + 元信息 + 双入口） */
+      '.oss-card{background:var(--color-surface-raised,#fff)!important;border:1px solid var(--color-border,#d8e4ef)!important;' +
+      'border-top:3px solid var(--oss-accent,#5961f9)!important;border-radius:13px!important;overflow:hidden;' +
+      'margin-bottom:18px!important;box-shadow:0 2px 14px -6px rgba(21,48,79,.16)!important;' +
+      'display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s;}' +
+      '.oss-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px -8px rgba(21,48,79,.28)!important;}' +
+      '.oss-cover{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--color-surface,#f4f6fb)!important;}' +
+      '.oss-cover img{width:100%;height:100%;object-fit:cover;display:block;}' +
+      '.oss-cover-fallback{position:absolute;inset:0;align-items:center;justify-content:center;' +
+      'font-size:2.6rem;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--oss-accent,#5961f9),#8894ff);}' +
+      '.oss-body{padding:14px 15px 15px!important;display:flex;flex-direction:column;flex:1;}' +
+      '.oss-cat{font-size:.72rem;font-weight:700;letter-spacing:.02em;color:var(--oss-accent,#5961f9);' +
+      'display:flex;align-items:center;gap:6px;margin-bottom:5px!important;}' +
+      '.oss-new{background:#ff5630;color:#fff;font-size:.6rem;padding:1px 5px;border-radius:4px;letter-spacing:.05em;}' +
+      '.oss-title{font-size:1.05rem!important;font-weight:750!important;line-height:1.35!important;margin:0 0 6px!important;' +
+      'display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.7em;' +
+      'color:var(--color-text,#1a1d21)!important;}' +
+      '.oss-desc{font-size:.82rem!important;line-height:1.55!important;color:var(--color-text-muted,#5b6470)!important;' +
+      'margin:0 0 9px!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em;}' +
+      '.oss-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px!important;}' +
+      '.oss-badge{font-size:.66rem;padding:2px 7px;border-radius:5px;background:var(--color-primary-soft,#eef0ff);' +
+      'color:var(--color-primary-soft-text,#4b52e0);white-space:nowrap;}' +
+      '.oss-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:var(--color-text-muted,#7a828d)!important;' +
+      'margin-top:auto!important;padding-top:6px!important;}' +
+      '.oss-stars{color:#e8590c!important;font-weight:700;}' +
+      '.oss-links{display:flex;gap:8px;margin-top:11px!important;}' +
+      '.oss-btn{flex:1;text-align:center;text-decoration:none!important;font-size:.78rem;font-weight:650;' +
+      'padding:7px 8px;border-radius:7px;border:1px solid var(--color-border,#d8e4ef);' +
+      'color:var(--color-text,#1a1d21)!important;background:var(--color-surface,#f4f6fb)!important;transition:opacity .15s;}' +
+      '.oss-btn:hover{opacity:.82;}' +
+      '.oss-btn.primary{background:var(--oss-accent,#5961f9)!important;border-color:var(--oss-accent,#5961f9)!important;color:#fff!important;}' +
+      'html[data-theme="dark"] .oss-card{background:#22262b!important;border-color:#343a41!important;' +
+      'border-top-color:var(--oss-accent,#5961f9)!important;box-shadow:0 2px 14px -6px rgba(0,0,0,.5)!important;}' +
+      'html[data-theme="dark"] .oss-title{color:#eceef1!important;}' +
+      'html[data-theme="dark"] .oss-desc,html[data-theme="dark"] .oss-meta{color:#a7b0bb!important;}' +
+      'html[data-theme="dark"] .oss-cover{background:#2b3138!important;}' +
+      'html[data-theme="dark"] .oss-badge{background:rgba(154,162,255,.16)!important;color:#c3c8ff!important;}' +
+      'html[data-theme="dark"] .oss-btn{background:#2b3138!important;border-color:#3a424b!important;color:#eceef1!important;}';
     doc.head.appendChild(st);
   }
 
@@ -6456,6 +6497,7 @@ def render_ui_bridge() -> None:
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
     "技术资源库": ("技术资源库", "覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。"),
+    OSS_TAB: ("开源项目探索", "按分类浏览值得关注的 GitHub 开源项目，卡片展示封面、简介与创建时间，排序依据仓库创建时间而非文章发布时间；点击直达仓库或中文实战解读。"),
     "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
@@ -8588,6 +8630,109 @@ def render_paths_tab(data: dict) -> None:
                     st.success("已加入「我的工作台」。" if added else "已在工作台中。")
 
 
+# #OSS: 开源项目探索——图文卡片，按 GitHub 仓库创建时间排序。
+_OSS_CAT_COLORS = [
+    "#f0a202", "#5961f9", "#12b886", "#e8590c", "#7048e8", "#0ca678", "#e64980",
+    "#1c7ed6", "#f76707", "#ae3ec9", "#495057", "#2b8a3e", "#c2255c", "#087f5b",
+]
+
+
+def _oss_cat_color(categories: list[str], cat: str) -> str:
+    try:
+        idx = categories.index(cat)
+    except ValueError:
+        idx = 0
+    return _OSS_CAT_COLORS[idx % len(_OSS_CAT_COLORS)]
+
+
+def _oss_card_html(item: dict, categories: list[str]) -> str:
+    """单张开源项目卡片：封面 + 标题 + 简介 + 徽章 + 元信息 + 双入口。"""
+    name = escape(str(item.get("name", "")))
+    desc = escape(_truncate(str(item.get("description", "") or ""), 96))
+    cat = str(item.get("category", ""))
+    color = _oss_cat_color(categories, cat)
+    created = str(item.get("createdAt", "") or "")
+    stars = int(item.get("stars", 0) or 0)
+    stars_txt = f"★ {stars / 1000:.1f}k" if stars >= 1000 else (f"★ {stars}" if stars else "")
+    cover = str(item.get("cover", "") or "")
+    initial = escape((str(item.get("name", ""))[:1] or "开").upper())
+    # 封面：有 GitHub social preview 用之，onerror 降级到分类色块 + 首字
+    if cover:
+        cover_html = (
+            f"<div class='oss-cover' style='--oss-accent:{color}'>"
+            f"<img src='{escape(cover)}' alt='' loading='lazy' "
+            f"onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex'\">"
+            f"<div class='oss-cover-fallback' style='display:none'>{initial}</div>"
+            f"</div>"
+        )
+    else:
+        cover_html = (
+            f"<div class='oss-cover' style='--oss-accent:{color}'>"
+            f"<div class='oss-cover-fallback' style='display:flex'>{initial}</div></div>"
+        )
+    is_new = "<span class='oss-new'>NEW</span>" if item.get("isNew") else ""
+    meta_bits = []
+    if created:
+        meta_bits.append(f"<span class='oss-date'>创建于 {escape(created)}</span>")
+    if stars_txt:
+        meta_bits.append(f"<span class='oss-stars'>{escape(stars_txt)}</span>")
+    meta_html = f"<div class='oss-meta'>{''.join(meta_bits)}</div>" if meta_bits else ""
+    tags = [str(t) for t in (item.get("tags", []) or [])[:3]]
+    badge_html = "".join(f"<span class='oss-badge'>{escape(t)}</span>" for t in tags)
+    gh = str(item.get("githubUrl", "") or "")
+    csdn = str(item.get("csdnUrl", "") or "")
+    links = []
+    if gh:
+        links.append(
+            f"<a class='oss-btn primary' href='{_safe_href(gh)}' target='_blank' "
+            f"rel='noopener noreferrer'>GitHub ↗</a>"
+        )
+    if csdn:
+        links.append(
+            f"<a class='oss-btn' href='{_safe_href(csdn)}' target='_blank' "
+            f"rel='noopener noreferrer'>中文解读 ↗</a>"
+        )
+    links_html = f"<div class='oss-links'>{''.join(links)}</div>" if links else ""
+    return (
+        f"<article class='oss-card' style='--oss-accent:{color}'>{cover_html}"
+        f"<div class='oss-body'>"
+        f"<div class='oss-cat'>{escape(cat)}{is_new}</div>"
+        f"<h3 class='oss-title'>{name}</h3>"
+        f"<p class='oss-desc'>{desc}</p>"
+        f"{f'<div class={chr(39)}oss-badges{chr(39)}>{badge_html}</div>' if badge_html else ''}"
+        f"{meta_html}{links_html}</div></article>"
+    )
+
+
+def render_oss_explore_tab(data: dict) -> None:
+    """#OSS: 开源项目探索——CSDN 14 类、115 项目，图文卡片，按仓库创建时间倒序。"""
+    projects = data.get("ossProjects", []) or []
+    categories = data.get("ossCategories", []) or []
+    if not projects:
+        render_spotlight(OSS_TAB)
+        st.info("暂无开源项目条目。")
+        return
+    render_spotlight(OSS_TAB, len(projects), len(categories))
+    st.caption("排序依据 GitHub 仓库创建时间（越新越靠前），非 CSDN 文章发布时间；带 NEW 标记为近期新收录。")
+    # 分类就地筛选：全部 + 各分类
+    options = ["全部"] + [str(c) for c in categories]
+    try:
+        picked = st.pills("开源分类", options, key="oss_category", default="全部")
+    except Exception:
+        picked = st.selectbox("开源分类", options, key="oss_category")
+    picked = picked or "全部"
+    shown = projects if picked == "全部" else [p for p in projects if str(p.get("category", "")) == picked]
+    # 三列网格；数据已按 createdAt 降序（无 GitHub 置底）
+    cols = st.columns(3)
+    slots: list[list[str]] = [[], [], []]
+    for idx, item in enumerate(shown):
+        slots[idx % 3].append(_oss_card_html(item, categories))
+    for col, html_list in zip(cols, slots):
+        with col:
+            for html in html_list:
+                st.markdown(html, unsafe_allow_html=True)
+
+
 def render_recipe_tab(data: dict) -> None:
     recipes = data.get("recipes", []) or []
     failed = load_link_status().get("failed", {})
@@ -9106,6 +9251,9 @@ def main() -> None:
                          category_list=[str(c) for c in _cats], selected=_picked)
         render_test_toolset_tab()
         render_tools(data, active_tab, head=False)
+    elif active_tab == OSS_TAB:
+        # #OSS: 开源项目探索——独立图文卡片 tab，按 GitHub 创建时间排序。
+        render_oss_explore_tab(data)
     elif active_tab == WORKBENCH_TAB:
         # #149: 三个视图放在侧栏切换，主区一次只渲染一个，页面不再拉得很长
         view = st.sidebar.radio("视图", WORKBENCH_VIEWS, key="workbench_view", horizontal=False)
