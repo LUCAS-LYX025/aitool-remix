@@ -3380,6 +3380,23 @@ html[data-theme="dark"] .oss-count { color: #a7b0bb; }
 .oss-chip.active {
   background: #5961f9; border-color: #5961f9; color: #fff;
 }
+/* #OSS-STAR: 按钮行内的收藏星标——与 GitHub/中文解读并排，空心☆ / 实心★（高亮分类色）。
+   按钮行 .oss-links 是 flex，oss-btn 用 flex:1 平分，星标固定宽度不挤压。 */
+.oss-star {
+  flex: 0 0 40px; min-width: 40px; display: flex; align-items: center; justify-content: center;
+  border: 1px solid var(--color-border, #d8e4ef); border-radius: 7px;
+  background: var(--color-surface, #f4f6fb);
+  color: #8a94a2; font-size: 1.15rem; line-height: 1; cursor: pointer; font-family: inherit;
+  transition: transform .15s, color .15s, background .15s;
+}
+.oss-star:hover { transform: scale(1.06); color: #f0a202; border-color: #f0a202; }
+.oss-star.faved { color: var(--oss-accent, #f0a202); background: var(--color-surface, #f4f6fb); }
+html[data-theme="dark"] .oss-star { background: #2b3138; border-color: #3a424b; color: #9aa4b0; }
+html[data-theme="dark"] .oss-star.faved { color: var(--oss-accent, #f0a202); }
+/* #OSS-SIDEBAR: 侧栏里的开源分类项——长分类名允许折行，右侧计数弱化显示。 */
+.oss-side-item .side-label { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; line-height: 1.35; }
+.oss-side-count { color: var(--color-text-muted, #97a0ab); font-size: .78em; font-variant-numeric: tabular-nums; flex: 0 0 auto; }
+.oss-side-item.active .oss-side-count { color: inherit; opacity: .85; }
 .oss-grid {
   display: grid; grid-template-columns: 1fr; gap: 18px;
 }
@@ -3391,7 +3408,7 @@ html[data-theme="dark"] .oss-count { color: #a7b0bb; }
   border-top: 3px solid var(--oss-accent, #5961f9);
   border-radius: 13px; overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 2px 14px -6px rgba(21, 48, 79, .16);
-  transition: transform .16s, box-shadow .16s;
+  transition: transform .16s, box-shadow .16s; position: relative;
 }
 .oss-card:hover { transform: translateY(-3px); box-shadow: 0 8px 22px -8px rgba(21, 48, 79, .28); }
 .oss-cover { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: var(--color-surface, #f4f6fb); }
@@ -3427,6 +3444,9 @@ html[data-theme="dark"] .oss-count { color: #a7b0bb; }
   font-size: .66rem; padding: 2px 7px; border-radius: 5px;
   background: var(--color-primary-soft, #eef0ff); color: var(--color-primary-soft-text, #4b52e0); white-space: nowrap;
 }
+/* 同仓库的第二篇中文解读：角标链接，不占按钮行 */
+a.oss-badge-link { text-decoration: none; cursor: pointer; }
+a.oss-badge-link:hover { filter: brightness(.92); text-decoration: underline; }
 .oss-meta {
   display: flex; flex-wrap: wrap; gap: 10px; font-size: .72rem;
   color: var(--color-text-muted, #7a828d); margin-top: auto; padding-top: 6px;
@@ -3440,6 +3460,8 @@ html[data-theme="dark"] .oss-count { color: #a7b0bb; }
 }
 .oss-btn:hover { opacity: .82; }
 .oss-btn.primary { background: var(--oss-accent, #5961f9); border-color: var(--oss-accent, #5961f9); color: #fff; }
+button.oss-btn { cursor: pointer; font-family: inherit; }
+button.oss-btn:disabled { opacity: .6; cursor: default; }
 html[data-theme="dark"] .oss-chip { background: #22262b; border-color: #343a41; color: #eceef1; }
 html[data-theme="dark"] .oss-chip.active { background: #5961f9; border-color: #5961f9; color: #fff; }
 html[data-theme="dark"] .oss-card { background: #22262b; border-color: #343a41; border-top-color: var(--oss-accent, #5961f9); box-shadow: 0 2px 14px -6px rgba(0, 0, 0, .5); }
@@ -3450,3 +3472,34 @@ html[data-theme="dark"] .oss-cover { background: #2b3138; }
 html[data-theme="dark"] .oss-badge { background: rgba(154, 162, 255, .16); color: #c3c8ff; }
 html[data-theme="dark"] .oss-btn { background: #2b3138; border-color: #3a424b; color: #eceef1; }
 html[data-theme="dark"] .oss-btn.primary { background: var(--oss-accent, #5961f9); border-color: var(--oss-accent, #5961f9); color: #fff; }
+
+/* #OSS-FAV 收藏反馈 toast：右下角浮层，收藏/取消收藏都给一句明确回执 */
+.app-toast {
+  position: fixed; right: 24px; bottom: 28px; z-index: 9999;
+  max-width: min(360px, calc(100vw - 48px));
+  padding: 11px 18px; border-radius: 10px;
+  background: var(--color-text, #1a1d21); color: #fff;
+  font-size: .86rem; font-weight: 600; line-height: 1.4;
+  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, .45);
+  opacity: 0; transform: translateY(10px); pointer-events: none;
+  transition: opacity .2s ease, transform .2s ease;
+}
+.app-toast.visible { opacity: 1; transform: translateY(0); }
+html[data-theme="dark"] .app-toast { background: #f2f4f8; color: #1a1d21; }
+
+/* #237 我的工作台独立 tab：三格概览 + 空状态引导 */
+.ws-stats { display: flex; gap: 12px; margin: 4px 0 18px; }
+.ws-stat {
+  flex: 1; min-width: 0; padding: 14px 16px; border-radius: 12px;
+  background: var(--color-surface, #f4f6fb); border: 1px solid var(--color-border, #d8e4ef);
+  display: flex; flex-direction: column; gap: 2px;
+}
+.ws-stat-num { font-size: 1.5rem; font-weight: 750; color: var(--color-text, #1a1d21); line-height: 1.15; }
+.ws-stat-label { font-size: .75rem; color: var(--color-text-muted, #7a828d); }
+.ws-empty-link {
+  display: inline-block; margin-top: 10px; font-size: .85rem; font-weight: 650;
+  color: var(--color-primary-soft-text, #4b52e0); text-decoration: none;
+}
+.ws-empty-link:hover { text-decoration: underline; }
+html[data-theme="dark"] .ws-stat { background: #22262b; border-color: #343a41; }
+html[data-theme="dark"] .ws-stat-num { color: #eceef1; }

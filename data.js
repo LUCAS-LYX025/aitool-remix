@@ -10,6 +10,7 @@ window.APP_DATA = {
     "技术资源库",
     "开源项目探索",
     "方案中心",
+    "我的工作台",
     "关于我们"
   ],
   "aiUpcomingEvents": [
@@ -38539,7 +38540,8 @@ window.APP_DATA = {
       "stars": 213969,
       "isNew": false,
       "articleTitle": "我让AI写代码别再乱装依赖了，这个12万+星的项目治好了它的“过度设计病”",
-      "ghDesc": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote."
+      "ghDesc": "Makes your AI agent think like the laziest senior dev in the room. The best code is the code you never wrote.",
+      "localCover": "oss-covers/DietrichGebert-ponytail.webp"
     },
     {
       "id": "o2",
@@ -38557,7 +38559,8 @@ window.APP_DATA = {
       "stars": 1450,
       "isNew": true,
       "articleTitle": "我把 AI 编程助手挂在了 macOS Dock 上：点一下就能问，不用再切窗口",
-      "ghDesc": "tiny AI companions that live on your macOS dock"
+      "ghDesc": "tiny AI companions that live on your macOS dock",
+      "localCover": "oss-covers/ryanstephen-lil-agents.webp"
     },
     {
       "id": "o20",
@@ -38573,7 +38576,8 @@ window.APP_DATA = {
       "stars": 6360,
       "isNew": false,
       "articleTitle": "AI 改代码总翻车？与其死磕 Prompt，不如给它套上“缰绳”",
-      "ghDesc": "把 AI 编程当工业工程的实践库"
+      "ghDesc": "把 AI 编程当工业工程的实践库",
+      "localCover": "oss-covers/deusyu-harness-engineering.webp"
     },
     {
       "id": "o3",
@@ -38595,7 +38599,8 @@ window.APP_DATA = {
       "stars": 101908,
       "isNew": true,
       "articleTitle": "同时开着 Claude Code 和 Codex？用 T3 Code 一个面板统一管",
-      "ghDesc": "The best way to control Claude Code, Codex and more from any computer or phone"
+      "ghDesc": "The best way to control Claude Code, Codex and more from any computer or phone",
+      "localCover": "oss-covers/pingdotgg-t3code.webp"
     },
     {
       "id": "o4",
@@ -38617,7 +38622,8 @@ window.APP_DATA = {
       "stars": 29199,
       "isNew": false,
       "articleTitle": "AI 代理跑代码时，我用 cmux 给它搭了个监视台",
-      "ghDesc": "Open source Ghostty-based macOS terminal with vertical tabs and notifications for AI coding agents. Built for multitasking, organization, and programmability."
+      "ghDesc": "Open source Ghostty-based macOS terminal with vertical tabs and notifications for AI coding agents. Built for multitasking, organization, and programmability.",
+      "localCover": "oss-covers/manaflow-ai-cmux.webp"
     },
     {
       "id": "o16",
@@ -38633,7 +38639,8 @@ window.APP_DATA = {
       "stars": 11,
       "isNew": false,
       "articleTitle": "AI 编程工具太散找不到？这份按用途分类的导航清单，帮我省了不少检索时间",
-      "ghDesc": "按用途分类的 AI 编程工具导航清单"
+      "ghDesc": "按用途分类的 AI 编程工具导航清单",
+      "localCover": "oss-covers/chendongqi-awesome-ai-coding.webp"
     },
     {
       "id": "o18",
@@ -38649,7 +38656,8 @@ window.APP_DATA = {
       "stars": 323550,
       "isNew": false,
       "articleTitle": "你的 Claude Code 可能只发挥了 30%：这套开源方案把记忆、并行、安全全补齐",
-      "ghDesc": "Everything Claude Code — 增强方案合集"
+      "ghDesc": "Everything Claude Code — 增强方案合集",
+      "localCover": "oss-covers/affaan-m-ECC.webp"
     },
     {
       "id": "o5",
@@ -38671,7 +38679,8 @@ window.APP_DATA = {
       "stars": 24789,
       "isNew": false,
       "articleTitle": "不想被 Claude Code 订阅绑死？我试了这个能本地跑的开源 AI 工作台",
-      "ghDesc": "The open-source alternative to Claude Cowork (powered by opencode)"
+      "ghDesc": "The open-source alternative to Claude Cowork (powered by opencode)",
+      "localCover": "oss-covers/different-ai-openwork.webp"
     },
     {
       "id": "o6",
@@ -38689,7 +38698,8 @@ window.APP_DATA = {
       "stars": 60569,
       "isNew": false,
       "articleTitle": "AI 编程工具太多管不过来？我试了 Multica：把 Claude Code、Codex 当成队友来管理",
-      "ghDesc": "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable."
+      "ghDesc": "The team workspace for coding agents. Connect Antigravity, Claude Code, Codex, and more to one shared board. Self-hostable.",
+      "localCover": "oss-covers/multica-ai-multica.webp"
     },
     {
       "id": "o7",
@@ -38711,7 +38721,8 @@ window.APP_DATA = {
       "stars": 29398,
       "isNew": false,
       "articleTitle": "用 Claude Code 写代码，上下文还剩多少全靠猜？我给终端装了个「仪表盘」",
-      "ghDesc": "A Claude Code plugin that shows what's happening - context usage, active tools, running agents, and todo progress"
+      "ghDesc": "A Claude Code plugin that shows what's happening - context usage, active tools, running agents, and todo progress",
+      "localCover": "oss-covers/jarrodwatts-claude-hud.webp"
     },
     {
       "id": "o8",
@@ -38733,7 +38744,8 @@ window.APP_DATA = {
       "stars": 20668,
       "isNew": true,
       "articleTitle": "不会写代码，想法只能烂在脑子里？我试了下这门叫 Easy-Vibe 的开源课",
-      "ghDesc": "💻  Vibe Coding 101｜Your First Course For AI Product Builders."
+      "ghDesc": "💻  Vibe Coding 101｜Your First Course For AI Product Builders.",
+      "localCover": "oss-covers/datawhalechina-easy-vibe.webp"
     },
     {
       "id": "o21",
@@ -38749,7 +38761,8 @@ window.APP_DATA = {
       "stars": 254,
       "isNew": false,
       "articleTitle": "想搞懂 AI 编码助手内部是怎么跑起来的？这个开源项目把 Claude Code 的套路拆开了",
-      "ghDesc": "Claude Code like agent for study"
+      "ghDesc": "Claude Code like agent for study",
+      "localCover": "oss-covers/YYHDBL-MyCodeAgent.webp"
     },
     {
       "id": "o19",
@@ -38765,7 +38778,8 @@ window.APP_DATA = {
       "stars": 70512,
       "isNew": false,
       "articleTitle": "Claude Code 时而惊艳、时而“犯蠢”？从“氛围编程”到“智能体工程”的进阶笔记",
-      "ghDesc": "Claude Code 最佳实践"
+      "ghDesc": "Claude Code 最佳实践",
+      "localCover": "oss-covers/shanraisshan-claude-code-best-practice.webp"
     },
     {
       "id": "o9",
@@ -38787,7 +38801,8 @@ window.APP_DATA = {
       "stars": 155709,
       "isNew": true,
       "articleTitle": "AI 编码总跑偏？GitHub 开源了 Spec Kit：先立规范，再让 AI 照着干",
-      "ghDesc": "💫 Toolkit to help you get started with SDD or any other process!"
+      "ghDesc": "💫 Toolkit to help you get started with SDD or any other process!",
+      "localCover": "oss-covers/github-spec-kit.webp"
     },
     {
       "id": "o10",
@@ -38805,7 +38820,8 @@ window.APP_DATA = {
       "stars": 49175,
       "isNew": false,
       "articleTitle": "Cursor 改代码总踩雷？我把 GitNexus 这个本地代码知识图谱工具试了一遍",
-      "ghDesc": "GitNexus: The Zero-Server Code Intelligence Engine "
+      "ghDesc": "GitNexus: The Zero-Server Code Intelligence Engine ",
+      "localCover": "oss-covers/abhigyanpatwari-GitNexus.webp"
     },
     {
       "id": "o11",
@@ -38823,7 +38839,8 @@ window.APP_DATA = {
       "stars": 24011,
       "isNew": false,
       "articleTitle": "Claude Code 总觉得差点意思？我用 SuperClaude Framework 把它调成了开发搭档",
-      "ghDesc": "A configuration framework that enhances Claude Code with specialized commands, cognitive personas, and development methodologies."
+      "ghDesc": "A configuration framework that enhances Claude Code with specialized commands, cognitive personas, and development methodologies.",
+      "localCover": "oss-covers/SuperClaude-Org-SuperClaude_Framework.webp"
     },
     {
       "id": "o12",
@@ -38841,7 +38858,8 @@ window.APP_DATA = {
       "stars": 2844,
       "isNew": false,
       "articleTitle": "不用开电脑也不用 SSH：把 Claude Code 接进 Telegram，手机上聊天就能改代码",
-      "ghDesc": "A powerful Telegram bot that provides remote access to Claude Code, enabling developers to interact with their projects from anywhere with full AI assistance an"
+      "ghDesc": "A powerful Telegram bot that provides remote access to Claude Code, enabling developers to interact with their projects from anywhere with full AI assistance an",
+      "localCover": "oss-covers/overwirehq-claude-code-telegram.webp"
     },
     {
       "id": "o13",
@@ -38863,7 +38881,8 @@ window.APP_DATA = {
       "stars": 13953,
       "isNew": false,
       "articleTitle": "写代码卡壳还要切窗口查资料？把这个 AI 助手塞进终端试试",
-      "ghDesc": "A powerful AI coding agent. Built for the terminal."
+      "ghDesc": "A powerful AI coding agent. Built for the terminal.",
+      "localCover": "oss-covers/opencode-ai-opencode.webp"
     },
     {
       "id": "o14",
@@ -38881,7 +38900,8 @@ window.APP_DATA = {
       "stars": 517,
       "isNew": false,
       "articleTitle": "Cursor 聊天记录找不回来？这个开源工具能搜、能看、还能导出",
-      "ghDesc": "A web application for browsing and managing chat histories from the Cursor editor's AI chat feature. View, search, and export your AI conversations in various f"
+      "ghDesc": "A web application for browsing and managing chat histories from the Cursor editor's AI chat feature. View, search, and export your AI conversations in various f",
+      "localCover": "oss-covers/thomas-pedersen-cursor-chat-browser.webp"
     },
     {
       "id": "o15",
@@ -38903,7 +38923,8 @@ window.APP_DATA = {
       "stars": 95624,
       "isNew": true,
       "articleTitle": "开源版 Devin 实测：把 AI 程序员关进 Docker，它自己写代码改 Bug",
-      "ghDesc": "🙌 OpenHands: AI-Driven Development"
+      "ghDesc": "🙌 OpenHands: AI-Driven Development",
+      "localCover": "oss-covers/OpenHands-OpenHands.webp"
     },
     {
       "id": "o17",
@@ -38919,7 +38940,8 @@ window.APP_DATA = {
       "stars": 66335,
       "isNew": false,
       "articleTitle": "终端 40 年没变过，直到我装了这个开源项目",
-      "ghDesc": "A modern terminal built on Rust"
+      "ghDesc": "A modern terminal built on Rust",
+      "localCover": "oss-covers/warpdotdev-warp.webp"
     },
     {
       "id": "o22",
@@ -38936,7 +38958,8 @@ window.APP_DATA = {
       "isNew": false,
       "articleTitle": "别让AI乱写代码了！手把手教你搭一套“带紧箍咒”的开发流程（OpenSpec + Superpowers实战）",
       "ghDesc": "",
-      "secondUrl": "https://github.com/obra/superpowers"
+      "secondUrl": "https://github.com/obra/superpowers",
+      "localCover": "oss-covers/Fission-AI-OpenSpec.webp"
     },
     {
       "id": "o23",
@@ -38954,7 +38977,8 @@ window.APP_DATA = {
       "stars": 15343,
       "isNew": true,
       "articleTitle": "批量跑 AI Agent，Kubernetes 有点不够用",
-      "ghDesc": "Agent Executor (AX) is Google's open agentic orchestration runtime"
+      "ghDesc": "Agent Executor (AX) is Google's open agentic orchestration runtime",
+      "localCover": "oss-covers/google-ax.webp"
     },
     {
       "id": "o24",
@@ -38976,7 +39000,8 @@ window.APP_DATA = {
       "stars": 11250,
       "isNew": false,
       "articleTitle": "AI Agent搬进桌面，和你的应用“并排”干活",
-      "ghDesc": "Open-source agentic workspace enterprises can make their own. Connect the systems you already run — 100+ integrations, MCP, chat tools, apps, browser, local fil"
+      "ghDesc": "Open-source agentic workspace enterprises can make their own. Connect the systems you already run — 100+ integrations, MCP, chat tools, apps, browser, local fil",
+      "localCover": "oss-covers/holaboss-ai-holaOS.webp"
     },
     {
       "id": "o25",
@@ -38998,7 +39023,8 @@ window.APP_DATA = {
       "stars": 868,
       "isNew": false,
       "articleTitle": "别再为 AI Agent 单独开发 App 了：OpenClaw-Admin 一套网页后台接入 QQ/飞书/钉钉/企微",
-      "ghDesc": "Claw-Admin 是一个基于 Vue 3 构建的现代化 AI 智能体管理平台，同时支持 OpenClaw Gateway 和 Hermes Agent 两大 AI 智能体网关提供完整的 Web 管理界面。通过直观的可视化操作，用户可以轻松管理 AI 智能体、会话、模型、频道、技能等核心功能。"
+      "ghDesc": "Claw-Admin 是一个基于 Vue 3 构建的现代化 AI 智能体管理平台，同时支持 OpenClaw Gateway 和 Hermes Agent 两大 AI 智能体网关提供完整的 Web 管理界面。通过直观的可视化操作，用户可以轻松管理 AI 智能体、会话、模型、频道、技能等核心功能。",
+      "localCover": "oss-covers/itq5-OpenClaw-Admin.webp"
     },
     {
       "id": "o26",
@@ -39016,7 +39042,8 @@ window.APP_DATA = {
       "stars": 38113,
       "isNew": true,
       "articleTitle": "别再给 Agent 配 bot token 了：Buzz 把 AI 拉进同一个频道",
-      "ghDesc": "A hive mind communication platform"
+      "ghDesc": "A hive mind communication platform",
+      "localCover": "oss-covers/block-buzz.webp"
     },
     {
       "id": "o27",
@@ -39034,7 +39061,8 @@ window.APP_DATA = {
       "stars": 102388,
       "isNew": false,
       "articleTitle": "让 AI 通宵替你做实验：拆解 Karpathy 的 autoresearch",
-      "ghDesc": "AI agents running research on single-GPU nanochat training automatically"
+      "ghDesc": "AI agents running research on single-GPU nanochat training automatically",
+      "localCover": "oss-covers/karpathy-autoresearch.webp"
     },
     {
       "id": "o28",
@@ -39056,7 +39084,8 @@ window.APP_DATA = {
       "stars": 7613,
       "isNew": false,
       "articleTitle": "AI Agent 到底在不在干活？我给它整了间像素办公室，状态一目了然",
-      "ghDesc": "A pixel office for your OpenClaw: turn invisible work states into a cozy little space with characters, daily notes, and guest agents. Code under MIT; art assets"
+      "ghDesc": "A pixel office for your OpenClaw: turn invisible work states into a cozy little space with characters, daily notes, and guest agents. Code under MIT; art assets",
+      "localCover": "oss-covers/ringhyacinth-Star-Office-UI.webp"
     },
     {
       "id": "o29",
@@ -39078,7 +39107,8 @@ window.APP_DATA = {
       "stars": 18305,
       "isNew": false,
       "articleTitle": "Agent 只会等你发指令？来看看这个用 Rust 写的开源「Agent 操作系统」",
-      "ghDesc": "Open-source Agent Operating System"
+      "ghDesc": "Open-source Agent Operating System",
+      "localCover": "oss-covers/RightNow-AI-openfang.webp"
     },
     {
       "id": "o30",
@@ -39100,7 +39130,8 @@ window.APP_DATA = {
       "stars": 43184,
       "isNew": true,
       "articleTitle": "一台 $10 服务器塞下 500 个 AI Agent？这个开源框架有点东西",
-      "ghDesc": "The fastest, cheapest, most efficient open-source agent harness. Run more than 500 agents on a $10 VPS."
+      "ghDesc": "The fastest, cheapest, most efficient open-source agent harness. Run more than 500 agents on a $10 VPS.",
+      "localCover": "oss-covers/tinyhumansai-openhuman.webp"
     },
     {
       "id": "o31",
@@ -39122,7 +39153,8 @@ window.APP_DATA = {
       "stars": 33788,
       "isNew": false,
       "articleTitle": "OpenClaw 太重、启动太慢？我试了试这个 Rust 重写的轻量版 AI 助手网关",
-      "ghDesc": "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀"
+      "ghDesc": "Fast, small, and fully autonomous AI personal assistant infrastructure, any OS, any platform — deploy anywhere, swap anything 🦀",
+      "localCover": "oss-covers/zeroclaw-labs-zeroclaw.webp"
     },
     {
       "id": "o32",
@@ -39144,7 +39176,8 @@ window.APP_DATA = {
       "stars": 50778,
       "isNew": false,
       "articleTitle": "嫌 Agent 框架太重？我翻了 HKUDS 开源的 NanoBot 源码，小项目确实省事",
-      "ghDesc": "Your lightweight open-source personal agent."
+      "ghDesc": "Your lightweight open-source personal agent.",
+      "localCover": "oss-covers/HKUDS-nanobot.webp"
     },
     {
       "id": "o33",
@@ -39166,7 +39199,8 @@ window.APP_DATA = {
       "stars": 88263,
       "isNew": false,
       "articleTitle": "不预测数字，而是重演未来：多智能体仿真引擎 MiroFish 上手体验",
-      "ghDesc": "A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物"
+      "ghDesc": "A Simple and Universal Swarm Intelligence Engine, Predicting Anything. 简洁通用的群体智能引擎，预测万物",
+      "localCover": "oss-covers/666ghj-MiroFish.webp"
     },
     {
       "id": "o34",
@@ -39188,7 +39222,8 @@ window.APP_DATA = {
       "stars": 396260,
       "isNew": false,
       "articleTitle": "装了 OpenClaw 却不知道能干啥？这个开源清单给你 29 个真实跑过的用法",
-      "ghDesc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 "
+      "ghDesc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+      "localCover": "oss-covers/openclaw-openclaw.webp"
     },
     {
       "id": "o36",
@@ -39210,7 +39245,8 @@ window.APP_DATA = {
       "stars": 1601,
       "isNew": false,
       "articleTitle": "训练 Agent 还在靠人工标注？AgentEvolver 用三招让 AI 自己“进化”",
-      "ghDesc": "AgentEvolver: Towards Efficient Self-Evolving Agent System"
+      "ghDesc": "AgentEvolver: Towards Efficient Self-Evolving Agent System",
+      "localCover": "oss-covers/modelscope-AgentEvolver.webp"
     },
     {
       "id": "o37",
@@ -39232,7 +39268,8 @@ window.APP_DATA = {
       "stars": 5469,
       "isNew": false,
       "articleTitle": "手写 AI Agent 工作流太折腾？拖拽式可视化编辑器 CC Workflow Studio 上手记",
-      "ghDesc": "CC Workflow Studio"
+      "ghDesc": "CC Workflow Studio",
+      "localCover": "oss-covers/breaking-brake-cc-wf-studio.webp"
     },
     {
       "id": "o38",
@@ -39254,7 +39291,8 @@ window.APP_DATA = {
       "stars": 84431,
       "isNew": false,
       "articleTitle": "一个 AI 啃不动的大工程，RuFlo 让一群智能体分工来干",
-      "ghDesc": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive me"
+      "ghDesc": "🌊 The original agent harness. Deploy intelligent multi-player swarms, coordinate autonomous workflows, and build conversational AI systems. Features adaptive me",
+      "localCover": "oss-covers/ruvnet-ruflo.webp"
     },
     {
       "id": "o39",
@@ -39276,7 +39314,8 @@ window.APP_DATA = {
       "stars": 86500,
       "isNew": false,
       "articleTitle": "DeerFlow 实测：字节这套“AI 马具”，凭什么让大模型真正干活？",
-      "ghDesc": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message ga"
+      "ghDesc": "An open-source long-horizon SuperAgent harness that researches, codes, and creates. With the help of sandboxes, memories, tools, skill, subagents and message ga",
+      "localCover": "oss-covers/bytedance-deer-flow.webp"
     },
     {
       "id": "o40",
@@ -39295,7 +39334,8 @@ window.APP_DATA = {
       "stars": 5950,
       "isNew": true,
       "articleTitle": "AI 自己搞科研能做到哪一步？我上手跑了港大开源的 AI-Researcher",
-      "ghDesc": "[NeurIPS2025] \"AI-Researcher: Autonomous Scientific Innovation\" -- A production-ready version: https://novix.science/chat"
+      "ghDesc": "[NeurIPS2025] \"AI-Researcher: Autonomous Scientific Innovation\" -- A production-ready version: https://novix.science/chat",
+      "localCover": "oss-covers/HKUDS-AI-Researcher.webp"
     },
     {
       "id": "o41",
@@ -39317,7 +39357,8 @@ window.APP_DATA = {
       "stars": 31276,
       "isNew": false,
       "articleTitle": "写一个多 Agent 系统，其实不用从零开始：我实测了 OpenAI Agents SDK",
-      "ghDesc": "A lightweight, powerful framework for multi-agent workflows"
+      "ghDesc": "A lightweight, powerful framework for multi-agent workflows",
+      "localCover": "oss-covers/openai-openai-agents-python.webp"
     },
     {
       "id": "o42",
@@ -39339,7 +39380,8 @@ window.APP_DATA = {
       "stars": 98901,
       "isNew": false,
       "articleTitle": "2 毛钱生成一个 Agent 应用，这个开源项目有点东西",
-      "ghDesc": "A high-throughput and memory-efficient inference and serving engine for LLMs"
+      "ghDesc": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "localCover": "oss-covers/vllm-project-vllm.webp"
     },
     {
       "id": "o43",
@@ -39361,7 +39403,8 @@ window.APP_DATA = {
       "stars": 157298,
       "isNew": false,
       "articleTitle": "看 LangChain 文档就头大？我用“拖拽+连线”，搭了个能回答公司文档的 AI",
-      "ghDesc": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows."
+      "ghDesc": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+      "localCover": "oss-covers/langflow-ai-langflow.webp"
     },
     {
       "id": "o44",
@@ -39377,7 +39420,8 @@ window.APP_DATA = {
       "stars": 0,
       "isNew": false,
       "articleTitle": "投行研究员别再熬夜写研报了：Anthropic 这套开源 AI 代理，把重复活包了",
-      "ghDesc": ""
+      "ghDesc": "",
+      "localCover": "oss-covers/anthropics-financial-services.webp"
     },
     {
       "id": "o46",
@@ -39393,7 +39437,8 @@ window.APP_DATA = {
       "stars": 0,
       "isNew": false,
       "articleTitle": "不想把数据上云？我试了 Moltbot：一个能真在电脑上干活的本地 AI 助手",
-      "ghDesc": ""
+      "ghDesc": "",
+      "localCover": "oss-covers/moltbot-moltbot.webp"
     },
     {
       "id": "o47",
@@ -39411,7 +39456,8 @@ window.APP_DATA = {
       "stars": 23139,
       "isNew": false,
       "articleTitle": "让 AI 记住你是谁：19.6K Star 的 prime-agent 怎么做到的？",
-      "ghDesc": "A self-improving RLM agent for coding workflows and long-running autonomous tasks."
+      "ghDesc": "A self-improving RLM agent for coding workflows and long-running autonomous tasks.",
+      "localCover": "oss-covers/PrimeIntellect-ai-prime-agent.webp"
     },
     {
       "id": "o48",
@@ -39433,29 +39479,9 @@ window.APP_DATA = {
       "stars": 4290,
       "isNew": false,
       "articleTitle": "3个月3000 Star，这个开源项目在RAG链路上做对了什么？",
-      "ghDesc": "Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG."
-    },
-    {
-      "id": "o49",
-      "name": "Knowhere 上手",
-      "url": "https://github.com/Ontos-AI/knowhere",
-      "description": "Knowhere 四种接入方式实操",
-      "category": "记忆 / 上下文 / 知识库(RAG)",
-      "tags": [
-        "Python",
-        "agent-harness",
-        "ai-agents",
-        "claude-code",
-        "codex"
-      ],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/164367711",
-      "githubUrl": "https://github.com/Ontos-AI/knowhere",
-      "cover": "https://opengraph.githubassets.com/1/Ontos-AI/knowhere",
-      "createdAt": "2026-04-30",
-      "stars": 4290,
-      "isNew": false,
-      "articleTitle": "Knowhere 上手实战：四种方式把文档变成 AI 能读懂的结构化记忆",
-      "ghDesc": "Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG."
+      "ghDesc": "Knowhere extracts, parses, and outputs structured chunks ready for AI Agents and RAG.",
+      "localCover": "oss-covers/Ontos-AI-knowhere.webp",
+      "csdn2Url": "https://thundergod-lyx.blog.csdn.net/article/details/164367711"
     },
     {
       "id": "o50",
@@ -39473,7 +39499,8 @@ window.APP_DATA = {
       "stars": 34402,
       "isNew": false,
       "articleTitle": "给 AI 装一个“长期大脑”：YC 现任 CEO 开源的 GBrain 上手记",
-      "ghDesc": "Garry's Opinionated OpenClaw/Hermes Agent Brain"
+      "ghDesc": "Garry's Opinionated OpenClaw/Hermes Agent Brain",
+      "localCover": "oss-covers/garrytan-gbrain.webp"
     },
     {
       "id": "o57",
@@ -39489,7 +39516,8 @@ window.APP_DATA = {
       "stars": 2265,
       "isNew": false,
       "articleTitle": "AI Agent 总在长任务里“失忆”？我翻了 Codex 和 PowerContext 的上下文方案",
-      "ghDesc": "Codex / PowerContext 上下文管理"
+      "ghDesc": "Codex / PowerContext 上下文管理",
+      "localCover": "oss-covers/oceanbase-powercontext.webp"
     },
     {
       "id": "o56",
@@ -39505,7 +39533,8 @@ window.APP_DATA = {
       "stars": 14100,
       "isNew": false,
       "articleTitle": "会话一关就失忆？这个开源记忆层让 Agent 真正“记得住人”",
-      "ghDesc": "开源记忆层（原 EverMemOS，现更名 EverOS）"
+      "ghDesc": "开源记忆层（原 EverMemOS，现更名 EverOS）",
+      "localCover": "oss-covers/EverMind-AI-EverOS.webp"
     },
     {
       "id": "o51",
@@ -39527,7 +39556,8 @@ window.APP_DATA = {
       "stars": 2087,
       "isNew": false,
       "articleTitle": "把 PDF 丢给 AI，它替我出卷子、做闪卡、还念成播客——开源自部署版「NotebookLM」实测",
-      "ghDesc": "PageLM is a community driven version of NotebookLM & a education platform that transforms study materials into interactive resources like quizzes, flashcards, n"
+      "ghDesc": "PageLM is a community driven version of NotebookLM & a education platform that transforms study materials into interactive resources like quizzes, flashcards, n",
+      "localCover": "oss-covers/CaviraOSS-PageLM.webp"
     },
     {
       "id": "o52",
@@ -39549,7 +39579,8 @@ window.APP_DATA = {
       "stars": 123037,
       "isNew": false,
       "articleTitle": "每次开新会话 Claude 就失忆？用 Claude-Mem 给它装个“长期记忆”",
-      "ghDesc": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context b"
+      "ghDesc": "Persistent Context Across Sessions for Every Agent –  Captures everything your agent does during sessions, compresses it with AI, and injects relevant context b",
+      "localCover": "oss-covers/thedotmack-claude-mem.webp"
     },
     {
       "id": "o53",
@@ -39571,7 +39602,8 @@ window.APP_DATA = {
       "stars": 273050,
       "isNew": false,
       "articleTitle": "为什么 AI 助手总是“没记性”？聊聊 Hermes Agent 的记忆设计",
-      "ghDesc": "The agent that grows with you"
+      "ghDesc": "The agent that grows with you",
+      "localCover": "oss-covers/NousResearch-hermes-agent.webp"
     },
     {
       "id": "o54",
@@ -39593,7 +39625,8 @@ window.APP_DATA = {
       "stars": 39529,
       "isNew": false,
       "articleTitle": "知识库只会检索不会推理？腾讯开源 WeKnora，把零散文档变成自维护知识网",
-      "ghDesc": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki."
+      "ghDesc": "Open-source LLM knowledge platform: turn raw documents into a queryable RAG, an autonomous reasoning agent, and a self-maintaining Wiki.",
+      "localCover": "oss-covers/Tencent-WeKnora.webp"
     },
     {
       "id": "o55",
@@ -39611,7 +39644,8 @@ window.APP_DATA = {
       "stars": 4188,
       "isNew": false,
       "articleTitle": "PDF 收藏了一堆没读过？把它变成一张知识图谱，本地跑零成本",
-      "ghDesc": "Convert any text to a graph of knowledge. This can be used for Graph Augmented Generation or Knowledge Graph based QnA"
+      "ghDesc": "Convert any text to a graph of knowledge. This can be used for Graph Augmented Generation or Knowledge Graph based QnA",
+      "localCover": "oss-covers/rahulnyk-knowledge_graph.webp"
     },
     {
       "id": "o59",
@@ -39633,7 +39667,8 @@ window.APP_DATA = {
       "stars": 6666,
       "isNew": false,
       "articleTitle": "Anything to NotebookLM：一句话把微信文章、电子书、付费外媒变成播客、PPT 和测验题",
-      "ghDesc": "Claude Skill: Multi-source content processor for NotebookLM. Supports WeChat articles, web pages, YouTube, PDF, Markdown, search queries → Podcast/PPT/MindMap/Q"
+      "ghDesc": "Claude Skill: Multi-source content processor for NotebookLM. Supports WeChat articles, web pages, YouTube, PDF, Markdown, search queries → Podcast/PPT/MindMap/Q",
+      "localCover": "oss-covers/joeseesun-qiaomu-anything-to-notebooklm.webp"
     },
     {
       "id": "o60",
@@ -39651,7 +39686,8 @@ window.APP_DATA = {
       "stars": 3868,
       "isNew": false,
       "articleTitle": "传统 TTS 只会念稿？实测 SoulX-Podcast：多人对话、方言克隆、笑声叹息都能生成",
-      "ghDesc": "SoulX-Podcast is an inference codebase by the Soul AI team for generating high-fidelity podcasts from text."
+      "ghDesc": "SoulX-Podcast is an inference codebase by the Soul AI team for generating high-fidelity podcasts from text.",
+      "localCover": "oss-covers/Soul-AILab-SoulX-Podcast.webp"
     },
     {
       "id": "o61",
@@ -39669,7 +39705,8 @@ window.APP_DATA = {
       "stars": 57840,
       "isNew": false,
       "articleTitle": "一次生成 90 分钟、4 人对话语音：微软开源 VibeVoice 拆解",
-      "ghDesc": "Open-Source Frontier Voice AI"
+      "ghDesc": "Open-Source Frontier Voice AI",
+      "localCover": "oss-covers/microsoft-VibeVoice.webp"
     },
     {
       "id": "o62",
@@ -39691,7 +39728,8 @@ window.APP_DATA = {
       "stars": 25574,
       "isNew": false,
       "articleTitle": "IndexTTS 实测：音色克隆 + 情感控制，让 AI 配音不再像机器人",
-      "ghDesc": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System"
+      "ghDesc": "An Industrial-Level Controllable and Efficient Zero-Shot Text-To-Speech System",
+      "localCover": "oss-covers/index-tts-index-tts.webp"
     },
     {
       "id": "o63",
@@ -39709,7 +39747,8 @@ window.APP_DATA = {
       "stars": 23716,
       "isNew": true,
       "articleTitle": "让 Claude 看懂视频：/watch 安装、参数和几个坑",
-      "ghDesc": "Give Claude the ability to watch any video. /watch downloads, extracts frames, transcribes, hands it all to Claude."
+      "ghDesc": "Give Claude the ability to watch any video. /watch downloads, extracts frames, transcribes, hands it all to Claude.",
+      "localCover": "oss-covers/bradautomates-claude-video.webp"
     },
     {
       "id": "o64",
@@ -39731,7 +39770,8 @@ window.APP_DATA = {
       "stars": 5518,
       "isNew": false,
       "articleTitle": "论文里的架构图是张死 PNG？Edit-Banana 把它变回可编辑的 DrawIO",
-      "ghDesc": "Edit Banana: A framework for converting statistical formats into editable."
+      "ghDesc": "Edit Banana: A framework for converting statistical formats into editable.",
+      "localCover": "oss-covers/BIT-DataLab-Edit-Banana.webp"
     },
     {
       "id": "o65",
@@ -39753,7 +39793,8 @@ window.APP_DATA = {
       "stars": 14389,
       "isNew": false,
       "articleTitle": "想做一张专属城市海报？不用设计软件，一行命令就出图（MapToPoster 实测）",
-      "ghDesc": "Transform your favorite cities into beautiful, minimalist designs. MapToPoster lets you create and export visually striking map posters with code."
+      "ghDesc": "Transform your favorite cities into beautiful, minimalist designs. MapToPoster lets you create and export visually striking map posters with code.",
+      "localCover": "oss-covers/originalankur-maptoposter.webp"
     },
     {
       "id": "o66",
@@ -39775,7 +39816,8 @@ window.APP_DATA = {
       "stars": 16226,
       "isNew": false,
       "articleTitle": "banana-slides——一款开源 AI PPT 生成工具",
-      "ghDesc": "一站式原生AI PPT生成应用，几分钟内生成一套幻灯片; 支持上传任意模板图片，上传任意素材&智能解析，一句话/大纲/页面描述自动生成PPT，口头修改指定区域、一键导出可编辑ppt、视频等 - An AI-native slides generator based on nano banana/gpt-image🏞️"
+      "ghDesc": "一站式原生AI PPT生成应用，几分钟内生成一套幻灯片; 支持上传任意模板图片，上传任意素材&智能解析，一句话/大纲/页面描述自动生成PPT，口头修改指定区域、一键导出可编辑ppt、视频等 - An AI-native slides generator based on nano banana/gpt-image🏞️",
+      "localCover": "oss-covers/Anionex-banana-slides.webp"
     },
     {
       "id": "o67",
@@ -39795,7 +39837,8 @@ window.APP_DATA = {
       "stars": 13455,
       "isNew": false,
       "articleTitle": "想法直接变视频，角色还不崩？我上手测了下这个多智能体框架 ViMax",
-      "ghDesc": "\"ViMax: Agentic Video Generation (Director, Screenwriter, Producer, and Video Generator All-in-One)\""
+      "ghDesc": "\"ViMax: Agentic Video Generation (Director, Screenwriter, Producer, and Video Generator All-in-One)\"",
+      "localCover": "oss-covers/HKUDS-ViMax.webp"
     },
     {
       "id": "o68",
@@ -39817,7 +39860,8 @@ window.APP_DATA = {
       "stars": 2044,
       "isNew": true,
       "articleTitle": "监控录像找人翻半天？让 AI 用大白话帮你搜视频",
-      "ghDesc": "NVIDIA AI Blueprint for video search and summarization (VSS) is a GPU-accelerated reference architecture for building video analytics agents with real-time veri"
+      "ghDesc": "NVIDIA AI Blueprint for video search and summarization (VSS) is a GPU-accelerated reference architecture for building video analytics agents with real-time veri",
+      "localCover": "oss-covers/NVIDIA-AI-Blueprints-video-search-and-summarization.webp"
     },
     {
       "id": "o69",
@@ -39839,7 +39883,8 @@ window.APP_DATA = {
       "stars": 32719,
       "isNew": false,
       "articleTitle": "试了下 MoneyPrinterV2：短视频从选题到发布，真能全自动吗",
-      "ghDesc": "Automate the process of making money online."
+      "ghDesc": "Automate the process of making money online.",
+      "localCover": "oss-covers/FujiwaraChoki-MoneyPrinterV2.webp"
     },
     {
       "id": "o70",
@@ -39860,7 +39905,8 @@ window.APP_DATA = {
       "stars": 79698,
       "isNew": false,
       "articleTitle": "不会 AE/PR 也能做视频？用 React 写视频的 Remotion 上手实测",
-      "ghDesc": "🎥      Make videos programmatically with React"
+      "ghDesc": "🎥      Make videos programmatically with React",
+      "localCover": "oss-covers/remotion-dev-remotion.webp"
     },
     {
       "id": "o71",
@@ -39882,7 +39928,8 @@ window.APP_DATA = {
       "stars": 63512,
       "isNew": true,
       "articleTitle": "设计稿到代码总差一层翻译？这个开源工具把属性直接写成 CSS",
-      "ghDesc": "Penpot: The open-source design platform for Product teams that need scalable collaboration."
+      "ghDesc": "Penpot: The open-source design platform for Product teams that need scalable collaboration.",
+      "localCover": "oss-covers/penpot-penpot.webp"
     },
     {
       "id": "o72",
@@ -39904,7 +39951,8 @@ window.APP_DATA = {
       "stars": 202136,
       "isNew": false,
       "articleTitle": "MarkItDown 实测：一行命令把 PDF、Word、PPT 转成大模型爱读的 Markdown",
-      "ghDesc": "Python tool for converting files and office documents to Markdown."
+      "ghDesc": "Python tool for converting files and office documents to Markdown.",
+      "localCover": "oss-covers/microsoft-markitdown.webp"
     },
     {
       "id": "o73",
@@ -39926,7 +39974,8 @@ window.APP_DATA = {
       "stars": 12809,
       "isNew": false,
       "articleTitle": "PDF 书签乱、扫描件搜不了字、复制打印还被锁？聊聊这个免费的 Windows PDF 工具箱",
-      "ghDesc": "PDF补丁丁——PDF工具箱，可以编辑书签、剪裁旋转页面、解除限制、提取或合并文档，探查文档结构，提取图片、转成图片等等"
+      "ghDesc": "PDF补丁丁——PDF工具箱，可以编辑书签、剪裁旋转页面、解除限制、提取或合并文档，探查文档结构，提取图片、转成图片等等",
+      "localCover": "oss-covers/wmjordan-PDFPatcher.webp"
     },
     {
       "id": "o74",
@@ -39944,7 +39993,8 @@ window.APP_DATA = {
       "stars": 40084,
       "isNew": false,
       "articleTitle": "学了十几年英语还是开不了口？我扒了李笑来这个开源项目：AI 当助教，核心就一个字",
-      "ghDesc": "人人都能用英语"
+      "ghDesc": "人人都能用英语",
+      "localCover": "oss-covers/ZuodaoTech-everyone-can-use-english.webp"
     },
     {
       "id": "o75",
@@ -39966,7 +40016,8 @@ window.APP_DATA = {
       "stars": 19504,
       "isNew": false,
       "articleTitle": "把浏览器直接交给 AI：Browser Harness 上手记",
-      "ghDesc": "Let Claude Code, Codex or Cursor use your real Chrome, logged in as you. One prompt to set up. Open source, MIT."
+      "ghDesc": "Let Claude Code, Codex or Cursor use your real Chrome, logged in as you. One prompt to set up. Open source, MIT.",
+      "localCover": "oss-covers/browser-use-browser-harness.webp"
     },
     {
       "id": "o76",
@@ -39988,29 +40039,9 @@ window.APP_DATA = {
       "stars": 33502,
       "isNew": true,
       "articleTitle": "还在为爬虫处理 Cookie 烦恼？这个工具把浏览器登录态搬进终端",
-      "ghDesc": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives."
-    },
-    {
-      "id": "o77",
-      "name": "网站→CLI 编译器",
-      "url": "https://github.com/jackwener/OpenCLI",
-      "description": "把网站编译成稳定 CLI，省 token 还更稳",
-      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
-      "tags": [
-        "JavaScript",
-        "agent-browser",
-        "ai-agent",
-        "ai-agents",
-        "ai-tools"
-      ],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/167490586",
-      "githubUrl": "https://github.com/jackwener/OpenCLI",
-      "cover": "https://opengraph.githubassets.com/1/jackwener/OpenCLI",
-      "createdAt": "2026-03-14",
-      "stars": 33502,
-      "isNew": false,
-      "articleTitle": "AI 操作网页每次都烧 token、还动不动失败？我试了下这个把网站“编译”成 CLI 的开源项目",
-      "ghDesc": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives."
+      "ghDesc": "Make Any Website your CLI & automate your logged-in Chrome for AI agents (Claude Code, Cursor, MCP). 170+ built-in site adapters + general browser primitives.",
+      "localCover": "oss-covers/jackwener-OpenCLI.webp",
+      "csdn2Url": "https://thundergod-lyx.blog.csdn.net/article/details/167490586"
     },
     {
       "id": "o78",
@@ -40030,7 +40061,8 @@ window.APP_DATA = {
       "stars": 26787,
       "isNew": false,
       "articleTitle": "「打开美团搜附近的火锅店」，说完手机自己动了：实测开源项目 Open-AutoGLM",
-      "ghDesc": "An Open Phone Agent Model & Framework. Unlocking the AI Phone for Everyone"
+      "ghDesc": "An Open Phone Agent Model & Framework. Unlocking the AI Phone for Everyone",
+      "localCover": "oss-covers/zai-org-Open-AutoGLM.webp"
     },
     {
       "id": "o79",
@@ -40052,7 +40084,8 @@ window.APP_DATA = {
       "stars": 5253,
       "isNew": false,
       "articleTitle": "AI 会思考却点不动金蝶的按钮？这个开源项目给 Agent 装上了「鼠标键盘」",
-      "ghDesc": "Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises."
+      "ghDesc": "Agent-ready RPA suite with out-of-the-box automation tools. Built for individuals and enterprises.",
+      "localCover": "oss-covers/iflytek-astron-rpa.webp"
     },
     {
       "id": "o80",
@@ -40074,7 +40107,8 @@ window.APP_DATA = {
       "stars": 39598,
       "isNew": true,
       "articleTitle": "让 AI 替你点鼠标：字节开源的桌面代理上手记",
-      "ghDesc": "The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra"
+      "ghDesc": "The Open-Source Multimodal AI Agent Stack: Connecting Cutting-Edge AI Models and Agent Infra",
+      "localCover": "oss-covers/bytedance-UI-TARS-desktop.webp"
     },
     {
       "id": "o81",
@@ -40096,7 +40130,8 @@ window.APP_DATA = {
       "stars": 1635,
       "isNew": false,
       "articleTitle": "本地服务想让外网访问？我试了这个 Rust 写的内网穿透工具，一条命令就够",
-      "ghDesc": "A lightweight high-performance tunneling tool (~5 MB binary) for exposing local services to the public internet. Supports multiple transport and application pro"
+      "ghDesc": "A lightweight high-performance tunneling tool (~5 MB binary) for exposing local services to the public internet. Supports multiple transport and application pro",
+      "localCover": "oss-covers/orbien-org-orbien.webp"
     },
     {
       "id": "o82",
@@ -40118,7 +40153,8 @@ window.APP_DATA = {
       "stars": 15588,
       "isNew": false,
       "articleTitle": "想把项目部署到自己服务器，又不想手搓 CI/CD？我试了下这个开源 PaaS（Openship）",
-      "ghDesc": "Self-hosted deployment platform"
+      "ghDesc": "Self-hosted deployment platform",
+      "localCover": "oss-covers/oblien-openship.webp"
     },
     {
       "id": "o88",
@@ -40134,7 +40170,8 @@ window.APP_DATA = {
       "stars": 25000,
       "isNew": false,
       "articleTitle": "还在 GitHub Releases 里翻安装包？这个跨平台“应用商店”一键搞定",
-      "ghDesc": "像应用商店一样逛 GitHub 开源软件"
+      "ghDesc": "像应用商店一样逛 GitHub 开源软件",
+      "localCover": "oss-covers/rainxchzed-Github-Store.webp"
     },
     {
       "id": "o83",
@@ -40156,7 +40193,8 @@ window.APP_DATA = {
       "stars": 8752,
       "isNew": false,
       "articleTitle": "自托管健身平台 Workout.cool：训练计划、进度追踪、动作库一站搞定（附部署实测）",
-      "ghDesc": "🏋 Modern open-source fitness coaching platform. Create workout plans, track progress, and access a comprehensive exercise database."
+      "ghDesc": "🏋 Modern open-source fitness coaching platform. Create workout plans, track progress, and access a comprehensive exercise database.",
+      "localCover": "oss-covers/Snouzy-workout-cool.webp"
     },
     {
       "id": "o84",
@@ -40178,7 +40216,8 @@ window.APP_DATA = {
       "stars": 10074,
       "isNew": false,
       "articleTitle": "Jira 让你适应工具，Kaneo 让工具适应你",
-      "ghDesc": "⚡ Project management that doesn't become the project. Boards, Gantt charts, and GitHub integration. Self-host it or use Kaneo Cloud."
+      "ghDesc": "⚡ Project management that doesn't become the project. Boards, Gantt charts, and GitHub integration. Self-host it or use Kaneo Cloud.",
+      "localCover": "oss-covers/usekaneo-kaneo.webp"
     },
     {
       "id": "o85",
@@ -40200,7 +40239,8 @@ window.APP_DATA = {
       "stars": 116013,
       "isNew": false,
       "articleTitle": "Supabase 真能成为 Firebase 的平替吗？我花了半天试了一圈",
-      "ghDesc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications."
+      "ghDesc": "The Postgres development platform. Supabase gives you a dedicated Postgres database to build your web, mobile, and AI applications.",
+      "localCover": "oss-covers/supabase-supabase.webp"
     },
     {
       "id": "o86",
@@ -40222,7 +40262,8 @@ window.APP_DATA = {
       "stars": 47643,
       "isNew": false,
       "articleTitle": "一个文件就是一台文件服务器：copyparty 实测，断点续传 / WebDAV / FTP / 媒体库全都有",
-      "ghDesc": "Portable file server with accelerated resumable uploads, dedup, WebDAV, SFTP, FTP, TFTP, zeroconf, media indexer, thumbnails++ all in one file"
+      "ghDesc": "Portable file server with accelerated resumable uploads, dedup, WebDAV, SFTP, FTP, TFTP, zeroconf, media indexer, thumbnails++ all in one file",
+      "localCover": "oss-covers/9001-copyparty.webp"
     },
     {
       "id": "o89",
@@ -40238,7 +40279,8 @@ window.APP_DATA = {
       "stars": 346617,
       "isNew": false,
       "articleTitle": "自建服务不知道装什么？我翻完了这份 100+ 分类的自托管开源清单",
-      "ghDesc": "100+ 自托管开源清单"
+      "ghDesc": "100+ 自托管开源清单",
+      "localCover": "oss-covers/awesome-selfhosted-awesome-selfhosted.webp"
     },
     {
       "id": "o87",
@@ -40260,7 +40302,8 @@ window.APP_DATA = {
       "stars": 80144,
       "isNew": false,
       "articleTitle": "配置 HTTPS 还在手动申证书？我试了下 Caddy，发现它能自动搞定",
-      "ghDesc": "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS"
+      "ghDesc": "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS",
+      "localCover": "oss-covers/caddyserver-caddy.webp"
     },
     {
       "id": "o90",
@@ -40278,7 +40321,8 @@ window.APP_DATA = {
       "stars": 2365,
       "isNew": false,
       "articleTitle": "AI 助手只会回文字？一行命令让它学会「发自拍」——Clawra 上手与原理拆解",
-      "ghDesc": "Clawra - Openclaw as your companion"
+      "ghDesc": "Clawra - Openclaw as your companion",
+      "localCover": "oss-covers/sumelabs-clawra.webp"
     },
     {
       "id": "o91",
@@ -40294,7 +40338,8 @@ window.APP_DATA = {
       "stars": 29372,
       "isNew": false,
       "articleTitle": "内容要发 14 个平台？我把这摊脏活交给了 4 个 AI 代理",
-      "ghDesc": "4 Agent 内容分发"
+      "ghDesc": "4 Agent 内容分发",
+      "localCover": "oss-covers/yikart-AiToEarn.webp"
     },
     {
       "id": "o93",
@@ -40328,7 +40373,8 @@ window.APP_DATA = {
       "stars": 18408,
       "isNew": false,
       "articleTitle": "别再手写 curl 调飞书接口了：这个官方 CLI 让人和 AI 都能用一条命令干活",
-      "ghDesc": "The official Lark/飞书 CLI tool, maintained by the larksuite team — built for humans and AI Agents. Covers core business domains including Messenger, Docs, Base, "
+      "ghDesc": "The official Lark/飞书 CLI tool, maintained by the larksuite team — built for humans and AI Agents. Covers core business domains including Messenger, Docs, Base, ",
+      "localCover": "oss-covers/larksuite-cli.webp"
     },
     {
       "id": "o95",
@@ -40350,7 +40396,8 @@ window.APP_DATA = {
       "stars": 34873,
       "isNew": false,
       "articleTitle": "Claude Cowork 用着别扭？这个免费开源的跨平台 AI 办公助手，我替你试了",
-      "ghDesc": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you lik"
+      "ghDesc": "Open-source 24/7 Cowork app for OpenClaw, Hermes, Claude Code, Codex, OpenCode and 20+ more CLI Agent | Customize your assistants | Team them up｜Star if you lik",
+      "localCover": "oss-covers/iOfficeAI-AionUi.webp"
     },
     {
       "id": "o96",
@@ -40372,7 +40419,8 @@ window.APP_DATA = {
       "stars": 39499,
       "isNew": false,
       "articleTitle": "未读 1000+ 治不好？我用这个开源 RSS 阅读器，把全网订阅收进一条时间线",
-      "ghDesc": "🧡 Folo is the AI RSS Reader"
+      "ghDesc": "🧡 Folo is the AI RSS Reader",
+      "localCover": "oss-covers/RSSNext-Folo.webp"
     },
     {
       "id": "o97",
@@ -40388,7 +40436,8 @@ window.APP_DATA = {
       "stars": 0,
       "isNew": true,
       "articleTitle": "AI 工具越收藏越乱？我把 348 个工具塞进了一个能搜能比的页面",
-      "ghDesc": ""
+      "ghDesc": "",
+      "localCover": "oss-covers/LUCAS-LYX025-aitool-remix.webp"
     },
     {
       "id": "o98",
@@ -40404,7 +40453,8 @@ window.APP_DATA = {
       "stars": 0,
       "isNew": true,
       "articleTitle": "从跑完到敢交付：QA Toolkit 的 2026复盘",
-      "ghDesc": ""
+      "ghDesc": "",
+      "localCover": "oss-covers/LUCAS-LYX025-qa-toolkit.webp"
     },
     {
       "id": "o99",
@@ -40422,7 +40472,8 @@ window.APP_DATA = {
       "stars": 61339,
       "isNew": false,
       "articleTitle": "GPT-2 训练成本从 4.3 万美元降到 48 美元？我试了一下 nanochat",
-      "ghDesc": "The best ChatGPT that $100 can buy."
+      "ghDesc": "The best ChatGPT that $100 can buy.",
+      "localCover": "oss-covers/karpathy-nanochat.webp"
     },
     {
       "id": "o101",
@@ -40438,7 +40489,8 @@ window.APP_DATA = {
       "stars": 8608,
       "isNew": false,
       "articleTitle": "不联网也能在手机上跑大模型？聊聊这个 NPU 优先的开源 AI 运行时",
-      "ghDesc": "跨平台本地多模态推理 SDK"
+      "ghDesc": "跨平台本地多模态推理 SDK",
+      "localCover": "oss-covers/NexaAI-nexa-sdk.webp"
     },
     {
       "id": "o100",
@@ -40460,7 +40512,8 @@ window.APP_DATA = {
       "stars": 84225,
       "isNew": false,
       "articleTitle": "显存不够还想微调大模型？试试 Unsloth：训练快 2 倍，显存省 70%",
-      "ghDesc": "Local UI to run and train LLMs and diffusion models fast. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more."
+      "ghDesc": "Local UI to run and train LLMs and diffusion models fast. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, MiniMax-H3, Gemma 4, FLUX and more.",
+      "localCover": "oss-covers/unslothai-unsloth.webp"
     },
     {
       "id": "o102",
@@ -40482,7 +40535,8 @@ window.APP_DATA = {
       "stars": 10437,
       "isNew": false,
       "articleTitle": "源码解读：Fork 后本地跑，看 SoduWork 四条核心链路",
-      "ghDesc": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted."
+      "ghDesc": "The AI-native engine for teams and their agents. Multi-harness, multi-agent, self-hosted.",
+      "localCover": "oss-covers/mdiri-ai-SoduWork.webp"
     },
     {
       "id": "o103",
@@ -40500,7 +40554,8 @@ window.APP_DATA = {
       "stars": 88014,
       "isNew": false,
       "articleTitle": "让 AI 审代码漏洞，结果到底能不能信？拆一下 Cloudflare 的 security-audit",
-      "ghDesc": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings"
+      "ghDesc": "A coding-agent skill for multi-phase security audits with independently verified, machine-readable findings",
+      "localCover": "oss-covers/cloudflare-security-audit-skill.webp"
     },
     {
       "id": "o104",
@@ -40522,7 +40577,8 @@ window.APP_DATA = {
       "stars": 1574,
       "isNew": false,
       "articleTitle": "阿里开源 skill-up：Agent Skill 终于不用“凭感觉”发布了",
-      "ghDesc": "Evaluate Agent Skills and environments. Evolve Skills with evidence."
+      "ghDesc": "Evaluate Agent Skills and environments. Evolve Skills with evidence.",
+      "localCover": "oss-covers/alibaba-skill-up.webp"
     },
     {
       "id": "o105",
@@ -40544,7 +40600,8 @@ window.APP_DATA = {
       "stars": 13788,
       "isNew": false,
       "articleTitle": "整本书喂给 AI 总抓不住重点？我把书“炼”成了技能包",
-      "ghDesc": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）"
+      "ghDesc": "把书、长视频、播客等高价值内容蒸馏成可执行的 Agent Skills（Distill high-value content from books, long-form videos, podcasts, and more into executable Agent Skills）",
+      "localCover": "oss-covers/kangarooking-cangjie-skill.webp"
     },
     {
       "id": "o106",
@@ -40562,7 +40619,8 @@ window.APP_DATA = {
       "stars": 301,
       "isNew": false,
       "articleTitle": "怕 AI Agent 乱删文件？Tank-OS 把它锁进不可变系统",
-      "ghDesc": ""
+      "ghDesc": "",
+      "localCover": "oss-covers/LobsterTrap-tank-os.webp"
     },
     {
       "id": "o114",
@@ -40578,7 +40636,8 @@ window.APP_DATA = {
       "stars": 141034,
       "isNew": false,
       "articleTitle": "AI 生成的页面总差点“高级感”？我用一份 Markdown 文件，让 AI 画出了 Linear 那个味儿",
-      "ghDesc": "用 Markdown 设计规范让 AI 页面更有质感"
+      "ghDesc": "用 Markdown 设计规范让 AI 页面更有质感",
+      "localCover": "oss-covers/VoltAgent-awesome-design-md.webp"
     },
     {
       "id": "o107",
@@ -40600,7 +40659,8 @@ window.APP_DATA = {
       "stars": 125031,
       "isNew": true,
       "articleTitle": "AI 写代码总偷工减料？给编码助手装上 Agent Skills",
-      "ghDesc": "Production-grade engineering skills for AI coding agents."
+      "ghDesc": "Production-grade engineering skills for AI coding agents.",
+      "localCover": "oss-covers/addyosmani-agent-skills.webp"
     },
     {
       "id": "o108",
@@ -40618,7 +40678,8 @@ window.APP_DATA = {
       "stars": 348352,
       "isNew": false,
       "articleTitle": "你的 .claude 目录是空的吗？这套 Claude Code 技能库值得抄作业",
-      "ghDesc": "Skills for Real Engineers. Straight from my .agents directory."
+      "ghDesc": "Skills for Real Engineers. Straight from my .agents directory.",
+      "localCover": "oss-covers/mattpocock-skills.webp"
     },
     {
       "id": "o109",
@@ -40636,7 +40697,8 @@ window.APP_DATA = {
       "stars": 856,
       "isNew": false,
       "articleTitle": "我用 second-brain-skills 把 Claude Code 升级成了“第二大脑”：PPT、品牌手册、SOP 一人搞定",
-      "ghDesc": "A collection of Claude Skills to turn Claude Code into a Second Brain"
+      "ghDesc": "A collection of Claude Skills to turn Claude Code into a Second Brain",
+      "localCover": "oss-covers/coleam00-second-brain-skills.webp"
     },
     {
       "id": "o110",
@@ -40658,7 +40720,8 @@ window.APP_DATA = {
       "stars": 164157,
       "isNew": false,
       "articleTitle": "AI生成的UI总像半成品？我试了这个开源技能，终于像那么回事了",
-      "ghDesc": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+      "ghDesc": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms.",
+      "localCover": "oss-covers/nextlevelbuilder-ui-ux-pro-max-skill.webp"
     },
     {
       "id": "o111",
@@ -40680,7 +40743,8 @@ window.APP_DATA = {
       "stars": 15071,
       "isNew": true,
       "articleTitle": "AI 决策查无对证？给 Agent 加一层能追溯的账本",
-      "ghDesc": "Graph-Native Semantic Layer for Trustworthy Enterprise AI "
+      "ghDesc": "Graph-Native Semantic Layer for Trustworthy Enterprise AI ",
+      "localCover": "oss-covers/semantica-agi-semantica.webp"
     },
     {
       "id": "o112",
@@ -40701,7 +40765,8 @@ window.APP_DATA = {
       "stars": 145184,
       "isNew": false,
       "articleTitle": "为什么同样的大模型，Cursor 就是更好用？我扒了 30+ 款 AI 工具的系统提示词，找到了答案",
-      "ghDesc": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qode"
+      "ghDesc": "FULL Augment Code, Claude Code, Cluely, CodeBuddy, Comet, Cursor, Devin AI, Junie, Kiro, Leap.new, Lovable, Manus, NotionAI, Orchids.app, Perplexity, Poke, Qode",
+      "localCover": "oss-covers/x1xhlol-system-prompts-and-models-of-ai-tools.webp"
     },
     {
       "id": "o115",
@@ -40719,7 +40784,8 @@ window.APP_DATA = {
       "stars": 1637,
       "isNew": false,
       "articleTitle": "梦醒就忘？用树莓派+AI 做个床头盒子，醒来张嘴说说，梦就变成能回放的视频",
-      "ghDesc": "Dream Recorder is an open-source venture by Modem. Developed in close collaboration with Mark Hinch (software & hardware), Ben Levinas and Joe Tsao (industrial "
+      "ghDesc": "Dream Recorder is an open-source venture by Modem. Developed in close collaboration with Mark Hinch (software & hardware), Ben Levinas and Joe Tsao (industrial ",
+      "localCover": "oss-covers/modem-works-dream-recorder.webp"
     }
   ],
   "ossCategories": [

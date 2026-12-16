@@ -590,19 +590,23 @@ def test_every_tool_section_renders(offline_app, tab):
 
 
 def test_hero_quick_tiles_match_tab_names(app_module):
-    """四个快捷入口名实相符：前线快报/热门工具/技术资源库/场景配方，
-    不再用旧称「每日快讯 / 提示词库」，且都落到对应栏目。"""
+    """四个快捷入口与顶栏 tab 一一对应：前线快报/方案中心/技术资源库/开源项目探索，
+    不再用旧称「热门工具 / 场景配方」，且都落到对应栏目。"""
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     html = app_module._hero_after_search(data)
     assert html.count("feature-tile") == 4, "四个快捷入口都要在"
-    assert "前线快报" in html, "前线快报 入口在（不是旧名「每日快讯」）"
-    assert "技术资源库" in html, "技术资源库 入口在（不是旧名「提示词库」）"
+    for name in ("前线快报", "方案中心", "技术资源库", "开源项目探索"):
+        assert name in html, f"{name} 入口要与顶栏 tab 名一致"
+    assert "热门工具" not in html, "旧的「热门工具」入口名不应再出现"
+    assert "场景配方" not in html, "旧的「场景配方」入口名不应再出现"
     assert "每日快讯" not in html, "旧的「每日快讯」入口名不应再出现"
     assert "提示词库" not in html, "旧的「提示词库」入口名不应再出现"
     # 技术资源库入口落到技术资源库栏目，不再带 AI提示指令 分类
     assert "tab=%E6%8A%80%E6%9C%AF%E8%B5%84%E6%BA%90%E5%BA%93" in html, "技术资源库入口要跳技术资源库栏目"
     assert "category=AI%E6%8F%90%E7%A4%BA%E6%8C%87%E4%BB%A4" not in html, "入口不再带旧分类深链"
-    assert "tab=%E6%96%B9%E6%A1%88%E4%B8%AD%E5%BF%83" in html, "场景配方仍跳方案中心"
+    assert "tab=%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E6%8E%A2%E7%B4%A2" in html, "开源项目探索入口要跳开源探索栏目"
+    assert "tab=%E6%96%B9%E6%A1%88%E4%B8%AD%E5%BF%83" in html, "第二格快捷入口要跳方案中心"
+    assert ">AI资源库</a>" not in html and ">AI资源库</span>" not in html, "快捷入口不再叫 AI资源库"
 
 
 def test_category_selector_falls_back_without_pills(app_module, monkeypatch):

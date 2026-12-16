@@ -165,6 +165,8 @@
       (data.announcement && data.announcement.sections && data.announcement.sections[0] && data.announcement.sections[0].id) ||
       'aboutSite',
     workspace: loadWorkspace(),
+    // #237: 工作台独立 tab 的侧栏收藏类型筛选
+    workspaceKind: '全部',
     decision: { section: '全部', task: '', open: false, api: false, chinese: false, free: false, private: false,
       weights: { price: 3, openSource: 3, api: 3, chinese: 3, scenario: 4, maintenance: 2 } },
     // #204: 命名决策方案 + 对比回放选中项
@@ -219,6 +221,26 @@
     } catch (error) {
       // Private browsing / storage disabled: keep the in-memory copy only.
     }
+  }
+
+  // #OSS-FAV: 收藏/取消收藏的即时反馈。同一个 toast 节点复用，连点只重启动画。
+  let toastTimer = null;
+  function showToast(message, icon) {
+    let box = document.querySelector('.app-toast');
+    if (!box) {
+      box = document.createElement('div');
+      box.className = 'app-toast';
+      box.setAttribute('role', 'status');
+      box.setAttribute('aria-live', 'polite');
+      document.body.appendChild(box);
+    }
+    box.textContent = (icon ? icon + ' ' : '') + message;
+    box.classList.add('visible');
+    if (toastTimer) window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => {
+      box.classList.remove('visible');
+      toastTimer = null;
+    }, 2600);
   }
 
   function loadRecipeProgress() {
@@ -447,6 +469,7 @@
     技术资源库: 'flask',
     开源项目探索: 'code',
     方案中心: 'layers',
+    我的工作台: 'folder',
     AI资源库: 'sparkle',
     // #222: 技术资源库五大分类（大分类 -> 子分类两级导航）
     测试工具: 'flask',
@@ -537,16 +560,37 @@
     官方文档: 'file',
     课程平台: 'cap',
     资讯知识库: 'news',
+    // #OSS-SIDEBAR: 开源项目探索侧栏分类图标，与 generate_sidebar_icons.py 同源。
+    '写代码 / AI 编程助手': 'code',
+    '搭 AI Agent / 多智能体编排': 'brain',
+    '记忆 / 上下文 / 知识库(RAG)': 'book',
+    '语音 / 配音 / TTS / 播客': 'mic',
+    '视频 / 图像 / 海报 / PPT': 'video',
+    '文档 / PDF / 笔记整理': 'file',
+    '浏览器 / 手机 / 电脑 自动化(RPA)': 'monitor',
+    '自托管 / 部署 / 运维 / 文件服务': 'server',
+    '内容分发 / 多平台发布': 'globe',
+    '代理网络 / 内网穿透 / 网络工具': 'network',
+    '办公 / 协作 / 效率': 'bolt',
+    '模型训练 / 微调 / 本地推理': 'cube',
+    'Agent Skill / 提示词 / 代码审计': 'shield',
+    '硬件 / 创意 DIY': 'puzzle',
   };
 
+  // #237: 我的工作台升级为顶栏独立 tab，方案中心侧栏只剩五个方案类视图。
   const WORKBENCH_VIEWS = [
     { key: '场景配方', icon: 'pen' },
     { key: '平替雷达', icon: 'network' },
     { key: '选型决策器', icon: 'bolt' },
     { key: '每日发现', icon: 'sparkle' },
-    { key: '学习路径', icon: 'book' },
-    { key: '我的工作台', icon: 'folder' }
+    { key: '学习路径', icon: 'book' }
   ];
+  // 工作台侧栏按收藏类型筛选，与 app.py WORKSPACE_KINDS / nav_icons 同源。
+  const WORKSPACE_KINDS = ['工具', '开源项目', '配方', '配方链', '决策记录', '每日发现', '学习路径', '平替组', '其他'];
+  const WORKSPACE_KIND_ICONS = {
+    全部: 'all', 工具: 'sparkle', 开源项目: 'code', 配方: 'pen', 配方链: 'network',
+    决策记录: 'bolt', 每日发现: 'sparkle', 学习路径: 'book', 平替组: 'network', 其他: 'folder'
+  };
 
   function workbenchButtons() {
     return WORKBENCH_VIEWS.map((v) => {
@@ -620,11 +664,13 @@
     // 该入口外链到 Streamlit 快报专页（?standalone=1），不再错误地 fallback 到 tabs[0]。
     // URL 来自 data.json.siteMeta.newsPageUrl（单一真相源，改域名只改一处）。
     const newsUrl = (data.siteMeta && data.siteMeta.newsPageUrl) || '';
+    // #226: 四个快捷入口名与顶栏 tab 一一对应，不再用「热门工具 / 场景配方」旧称。
     const picks = [
       { href: newsUrl, text: '前线快报', tone: 'blue', mark: '✦', live: true },
-      { tab: tabs.find((t) => t === 'AI资源库') || tabs[1], text: '热门工具', tone: 'green', mark: '◈' },
+      // #233: 第二格由 AI资源库 换成 方案中心（顶栏仍有 AI资源库，入口更突出工作台）。
+      { tab: tabs.find((t) => t === '方案中心') || tabs[4] || tabs[1], text: '方案中心', tone: 'green', mark: '◈' },
       { tab: tabs.find((t) => t === '技术资源库') || tabs[1], text: '技术资源库', tone: 'pink', mark: '✎' },
-      { tab: tabs.find((t) => t === '方案中心') || tabs[0], text: '场景配方', tone: 'cyan', mark: '▤' },
+      { tab: tabs.find((t) => t === '开源项目探索') || tabs[2], text: '开源项目探索', tone: 'cyan', mark: '▤' },
     ].filter((p) => p.tab || p.href);
     return `
       <div class="feature-strip" role="group" aria-label="快捷入口">
@@ -643,21 +689,62 @@
     `;
   }
 
+  // #OSS-SIDEBAR: 开源分类的侧栏按钮，复用 side-item 视觉与 data-oss-cat 事件
+  // （与旧主区胶囊同一事件路径，只是换到左侧栏），分类名较长，用 side-label 容纳换行。
+  function ossCategorySidebarButtons() {
+    const cats = data.ossCategories || [];
+    const chosen = state.ossCat || '全部';
+    const count = (data.ossProjects || []).length;
+    const entries = [['全部', count]].concat(
+      cats.map((c) => [c, (data.ossProjects || []).filter((p) => (p.category || '') === c).length])
+    );
+    return entries.map(([c, n]) => {
+      const on = c === chosen;
+      return `<button type="button" class="side-item oss-side-item${on ? ' active' : ''}"` +
+        ` data-oss-cat="${escapeHtml(c)}" aria-pressed="${on}" title="${escapeHtml(c)} (${n})">` +
+        `<span class="side-icon" data-icon="${escapeHtml(SIDE_ICONS[c] || 'sparkle')}" aria-hidden="true"></span>` +
+        `<span class="side-label">${escapeHtml(c)} <span class="oss-side-count">${n}</span></span></button>`;
+    }).join('');
+  }
+
+  // #237: 工作台独立 tab 的侧栏——按收藏类型筛选，复用 side-item 视觉。
+  function workspaceSidebarButtons() {
+    const favs = state.workspace.favorites || [];
+    const counts = {};
+    favs.forEach((ref) => {
+      const k = WORKSPACE_KINDS.indexOf(ref.kind) >= 0 ? ref.kind : '其他';
+      counts[k] = (counts[k] || 0) + 1;
+    });
+    return [['全部', favs.length]].concat(WORKSPACE_KINDS.map((k) => [k, counts[k] || 0]))
+      .map(([k, n]) => {
+        const on = (state.workspaceKind || '全部') === k;
+        return `<button type="button" class="side-item${on ? ' active' : ''}"` +
+          ` data-ws-kind="${escapeHtml(k)}" aria-pressed="${on}" title="${escapeHtml(k)} (${n})">` +
+          `<span class="side-icon" data-icon="${escapeHtml(WORKSPACE_KIND_ICONS[k] || 'folder')}" aria-hidden="true"></span>` +
+          `<span class="side-label">${escapeHtml(k)}${n ? ` <span class="oss-side-count">${n}</span>` : ''}</span></button>`;
+      }).join('');
+  }
+
   function renderCategorySidebar(payload, countMap) {
     const selected = selectedCategory(state.activeTab);
     // <992px: bottom drawer (toggled by data-filter-toggle).
     // >=992px: sticky sidebar. Same DOM, CSS decides the presentation.
+    const sideContent =
+      state.activeTab === '方案中心'
+        ? workbenchButtons()
+        : state.activeTab === '我的工作台'
+        ? workspaceSidebarButtons()
+        : state.activeTab === '开源项目探索'
+        ? ossCategorySidebarButtons()
+        : categoryButtons(payload.categories, countMap, selected, 'side-item', true);
     return `
       <div class="drawer-overlay" data-drawer-overlay hidden></div>
       <aside class="sidebar" data-filter-drawer role="dialog" aria-label="分类筛选">
-        <p class="side-title">快速筛选</p>
-        <div class="side-list" data-side-list>
-          ${
-            state.activeTab === '方案中心'
-              ? workbenchButtons()
-              : categoryButtons(payload.categories, countMap, selected, 'side-item', true)
-          }
-        </div>
+        <p class="side-title">${
+          state.activeTab === '开源项目探索' ? '开源分类'
+          : state.activeTab === '我的工作台' ? '收藏类型' : '快速筛选'
+        }</p>
+        <div class="side-list" data-side-list>${sideContent}</div>
       </aside>
     `;
   }
@@ -1155,7 +1242,8 @@
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
     技术资源库: ['技术资源库', '覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。'],
     开源项目探索: ['开源项目探索', '发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。'],
-    方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
+    方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
+    我的工作台: ['我的工作台', '汇总你的收藏与标签，把常用的工具、配方与决策集中在一处；按类型筛选、打标签、导出清单，不登录也不上传。'],
     关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
   };
 
@@ -1443,6 +1531,8 @@
     ['aiTools', 'aiResources', 'techResources', 'testTools', 'learningSites'].forEach((key) => {
       (data[key] || []).forEach((item) => { if (item && item.name) items.push(item); });
     });
+    // #OSS-LINK: 开源项目探索也是全站内容源，每日发现同样从它抽取。
+    (data.ossProjects || []).forEach((item) => { if (item && item.name) items.push(item); });
     return items;
   }
 
@@ -1460,27 +1550,43 @@
     const created = escapeHtml(item.createdAt || '');
     const stars = Number(item.stars || 0);
     const starsTxt = stars >= 1000 ? `★ ${(stars / 1000).toFixed(1)}k` : (stars ? `★ ${stars}` : '');
-    const cover = item.cover ? escapeHtml(item.cover) : '';
+    // #OSS-COVER: 优先用仓库内置 WebP（快、不受 GitHub 图床限流），没有再回退外链。
+    const cover = item.localCover ? escapeHtml('static/' + item.localCover) : (item.cover ? escapeHtml(item.cover) : '');
     const initial = escapeHtml(((item.name || '开').slice(0, 1) || '开').toUpperCase());
     // #231 有封面时封面自带仓库名/描述/Stars：正文省略标题与 stars，alt 设为项目名兼顾无障碍
+    // #OSS-COVER: 先显示分类色块 + 首字占位，封面加载成功后再覆盖。
+    // 旧逻辑只在 onerror 时才显示占位：弱网/本地预览时图片长时间 pending 会留白。
     const coverHtml = cover
-      ? `<div class="oss-cover" style="--oss-accent:${color}"><img src="${cover}" alt="${name}" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="oss-cover-fallback" style="display:none">${initial}</div></div>`
+      ? `<div class="oss-cover" style="--oss-accent:${color}"><img src="${cover}" alt="${name}" loading="lazy" onload="this.nextElementSibling.style.display='none'" onerror="this.style.display='none'"><div class="oss-cover-fallback" style="display:flex">${initial}</div></div>`
       : `<div class="oss-cover" style="--oss-accent:${color}"><div class="oss-cover-fallback" style="display:flex">${initial}</div></div>`;
     const titleHtml = cover ? '' : `<h3 class="oss-title">${name}</h3>`;
     const cardClass = cover ? 'oss-card oss-card--covered' : 'oss-card';
     const isNew = item.isNew ? '<span class="oss-new">NEW</span>' : '';
     const meta = [created ? `<span class="oss-date">创建于 ${created}</span>` : '',
       (!cover && starsTxt) ? `<span class="oss-stars">${escapeHtml(starsTxt)}</span>` : ''].filter(Boolean).join('');
-    const badges = (item.tags || []).slice(0, 3).map((t) => `<span class="oss-badge">${escapeHtml(t)}</span>`).join('');
+    let badges = (item.tags || []).slice(0, 3).map((t) => `<span class="oss-badge">${escapeHtml(t)}</span>`).join('');
+    // 同一仓库的第二篇中文解读：去重后合并成角标链接，不占按钮行、不丢文章入口。
+    const csdn2 = item.csdn2Url ? sanitizeHttpUrl(item.csdn2Url) : '';
+    if (csdn2) badges += `<a class="oss-badge oss-badge-link" href="${escapeHtml(csdn2)}" target="_blank" rel="noopener noreferrer">解读 ② ↗</a>`;
     const gh = item.githubUrl ? sanitizeHttpUrl(item.githubUrl) : '';
     const gh2 = item.secondUrl ? sanitizeHttpUrl(item.secondUrl) : '';
     const csdn = item.csdnUrl ? sanitizeHttpUrl(item.csdnUrl) : '';
     // 一个条目关联两个仓库时（如 OpenSpec + Superpowers）并列出第二个入口。
-    const links = [
+    const linkBtns = [
       gh ? `<a class="oss-btn primary" href="${escapeHtml(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>` : '',
       gh2 ? `<a class="oss-btn" href="${escapeHtml(gh2)}" target="_blank" rel="noopener noreferrer">GitHub ② ↗</a>` : '',
       csdn ? `<a class="oss-btn" href="${escapeHtml(csdn)}" target="_blank" rel="noopener noreferrer">中文解读 ↗</a>` : ''
-    ].filter(Boolean).join('');
+    ].filter(Boolean);
+    // #OSS-STAR: 收藏星标放在按钮行、与 GitHub / 中文解读并排（按钮 flex:1 平分，
+    // 星标固定宽度），点一下收藏、再点取消。状态由工作台 favorites 的 key 判断。
+    const oid = escapeHtml(String(item.id || item.name || ''));
+    const favKey = '开源项目:开源项目探索:' + (item.name || oid);
+    const faved = state.workspace.favorites.some((f) => f.key === favKey);
+    const star = `<button type="button" class="oss-star${faved ? ' faved' : ''}"` +
+      ` data-oss-fav="${oid}" aria-pressed="${faved}"` +
+      ` title="${faved ? '取消收藏' : '收藏到工作台'}" aria-label="${faved ? '取消收藏' : '收藏到工作台'}">` +
+      `${faved ? '★' : '☆'}</button>`;
+    const links = linkBtns.concat(star).join('');
     return `<article class="${cardClass}" style="--oss-accent:${color}">${coverHtml}
       <div class="oss-body">
         <div class="oss-cat">${escapeHtml(item.category || '')}${isNew}</div>
@@ -1505,10 +1611,8 @@
     const needle = String(state.ossQuery || '').trim().toLowerCase();
     let shown = chosen === '全部' ? projects : projects.filter((p) => (p.category || '') === chosen);
     shown = shown.filter((p) => ossMatches(p, needle));
-    const chips = ['全部'].concat(cats).map((c) => {
-      const on = c === chosen;
-      return `<button type="button" class="oss-chip${on ? ' active' : ''}" data-oss-cat="${escapeHtml(c)}" aria-pressed="${on}">${escapeHtml(c)}</button>`;
-    }).join('');
+    // #OSS-SIDEBAR: 分类胶囊已移到左侧栏，主区只保留搜索框 + 计数 + 卡片，
+    // 首屏不再被一长排分类挤占。
     const cards = shown.length ? shown.map((p) => renderOssCard(p, cats)).join('')
       : '<div class="empty">没有匹配的开源项目，换个关键词试试。</div>';
     return `<section class="main-panel"><div class="toolboard">
@@ -1519,7 +1623,6 @@
           aria-label="搜索开源项目" value="${escapeHtml(state.ossQuery || '')}" />
       </div>
       <p class="oss-count" data-oss-count aria-live="polite">找到 ${shown.length} / ${projects.length} 个开源项目</p>
-      <div class="oss-chips" role="group" aria-label="开源分类">${chips}</div>
       <div class="oss-grid">${cards}</div>
     </div></section>`;
   }
@@ -1967,38 +2070,8 @@
     return lines.join('\n');
   }
 
-  // #128+#148: 「技术资源库」栏顶部是纯静态介绍卡（姊妹项目 qa-toolkit），
-  // 之前只在 Streamlit 端渲染，静态端整栏都看不到。文案统一放在 data.json
-  // 的 toolset 里，两端读同一份，避免以后又各写一遍。
-  function renderToolsetPanel() {
-    const cfg = data.toolset || {};
-    if (!cfg.title) return '<section class="main-panel"><div class="empty">栏目内容缺失。</div></section>';
-    const points = (cfg.points || [])
-      .map((point) => `<span class="toolset-point">${escapeHtml(point)}</span>`)
-      .join('');
-    const logo = escapeHtml(cfg.logo || '');
-    const appUrl = sanitizeHttpUrl(cfg.appUrl || '');
-    const repoUrl = sanitizeHttpUrl(cfg.repoUrl || '');
-    return `
-      <section class="main-panel">
-        <div class="toolset-intro">
-          <div class="toolset-top">
-            ${logo ? `<img class="toolset-logo" src="${logo}" alt="QA Toolkit 徽标" loading="lazy" />` : ''}
-            <div>
-              <h2 class="toolset-title">${escapeHtml(cfg.title)}</h2>
-              <p class="toolset-subtitle">${escapeHtml(cfg.subtitle || '')}</p>
-            </div>
-          </div>
-          <p class="toolset-desc">${escapeHtml(cfg.description || '')}</p>
-          <div class="toolset-points">${points}</div>
-          <div class="toolset-actions">
-            ${appUrl ? `<a class="toolset-btn toolset-btn-primary" href="${escapeHtml(appUrl)}" target="_blank" rel="noopener noreferrer">在线体验 ↗</a>` : ''}
-            ${repoUrl ? `<a class="toolset-btn toolset-btn-secondary" href="${escapeHtml(repoUrl)}" target="_blank" rel="noopener noreferrer">查看源码与文档 ↗</a>` : ''}
-          </div>
-        </div>
-      </section>
-    `;
-  }
+  // #OSS: 技术资源库顶部姊妹项目介绍卡已下线——QA Toolkit 等项目已收进
+  // 「开源项目探索」栏，避免同一项目在两栏重复展示。
 
   // #170: 资源对比从「两个折叠面板各填一次下拉」改成一组选项切换：测试工具 /
   // 学习资源一次只显示一种，条目用可点 chip 勾选（最多 3 个）。Streamlit 端
@@ -2207,13 +2280,27 @@
         if (!key || itemSearchText(item).includes(key)) matches.push({ section, item });
       });
     });
+    // #OSS-LINK: 开源项目是独立数据源，纳入工作台全站搜索与收藏。
+    (data.ossProjects || []).forEach((item) => {
+      if (!key || itemSearchText(item).includes(key)) matches.push({ section: '开源项目探索', item });
+    });
     const labels = matches.slice(0, 30).map((m) => `${m.section} · ${m.item.name}`);
     const favorites = state.workspace.favorites;
     const tagOptions = Array.from(new Set([...(state.workspace.tags || []), ...favorites.flatMap((r) => r.tags || [])]));
+    // #237: 侧栏收藏类型筛选。保留完整列表的下标做 data-* 值，筛选后不串位。
+    const kindOf = (ref) => (WORKSPACE_KINDS.indexOf(ref.kind) >= 0 ? ref.kind : '其他');
+    const shown = favorites.map((ref, index) => ({ ref, index }))
+      .filter(({ ref }) => (state.workspaceKind || '全部') === '全部' || kindOf(ref) === state.workspaceKind);
+    const sections = new Set(favorites.map((r) => r.section || '其他'));
+    const stats = `<div class="ws-stats">
+        <div class="ws-stat"><span class="ws-stat-num">${favorites.length}</span><span class="ws-stat-label">已收藏条目</span></div>
+        <div class="ws-stat"><span class="ws-stat-num">${sections.size}</span><span class="ws-stat-label">覆盖栏目</span></div>
+        <div class="ws-stat"><span class="ws-stat-num">${(state.workspace.tags || []).length}</span><span class="ws-stat-label">自定义标签</span></div>
+      </div>`;
 
-    const favoritesHtml = favorites.length
-      ? favorites
-          .map((ref, index) => {
+    const favoritesHtml = shown.length
+      ? shown
+          .map(({ ref, index }) => {
             // #100: recipe chains show their toolchain; #101: decision records
             // show constraints/weights/ranking and offer config reuse.
             let detail = '';
@@ -2250,7 +2337,9 @@
             `;
           })
           .join('')
-      : '<div class="empty">还没有收藏。先在上方搜索并加入，或在配方/决策器里收藏。</div>';
+      : (favorites.length
+          ? '<div class="empty">该类型下还没有收藏，试试左侧其它类型。</div>'
+          : '<div class="empty">还没有收藏。先在上方搜索并加入，或去「开源项目探索」点卡片里的星标收藏。</div>');
 
     return `
       <section class="main-panel">
@@ -2259,6 +2348,7 @@
             <h2>我的工作台</h2>
             <p>收藏、打标签、导出清单——不登录、不上传，数据保存在本机浏览器。</p>
           </div>
+          ${stats}
           <div class="decision-controls">
             <label>全站搜索并收藏
               <input data-workspace-search value="${escapeHtml(state.workspaceSearch)}" placeholder="输入工具名或关键词" />
@@ -2272,7 +2362,7 @@
             </label>
             <button class="panel-btn subtle" type="button" data-add-tag>添加标签</button>
           </div>
-          <div class="meta-row"><span>已收藏 ${favorites.length} 项</span><span>可选标签：${escapeHtml(tagOptions.join(' / ') || '无')}</span></div>
+          <div class="meta-row"><span>已收藏 ${shown.length} 项${(state.workspaceKind || '全部') !== '全部' ? ' · ' + escapeHtml(state.workspaceKind) : ''}</span><span>可选标签：${escapeHtml(tagOptions.join(' / ') || '无')}</span></div>
           <div class="panel-grid workspace-grid">${favoritesHtml}</div>
           <div class="decision-actions">
             <button class="panel-btn" type="button" data-export-ws="json">导出 JSON</button>
@@ -2333,10 +2423,13 @@
     const countMap = payload.categories.length
       ? categoryCountMap(searched, payload.categories)
       : { 全部: searched.length };
-    // #149: 方案中心 也用左侧栏，只是栏里放的是三个视图而不是分类
+    // #149: 方案中心 也用左侧栏，只是栏里放的是视图而不是分类。
+    // #OSS-SIDEBAR: 开源项目探索虽有 special 主面板，但分类已移到左侧栏，也要显示侧栏。
     const isWorkbenchTab = state.activeTab === '方案中心';
+    const isOssTab = state.activeTab === '开源项目探索';
+    const isWorkspaceTab = state.activeTab === '我的工作台';
     const hasCategorySidebar =
-      !isAnnouncement && (isWorkbenchTab || (!special && payload.categories.length > 0));
+      !isAnnouncement && (isWorkbenchTab || isOssTab || isWorkspaceTab || (!special && payload.categories.length > 0));
     const shellClass = hasCategorySidebar || isAnnouncement ? 'content-shell' : 'content-shell single';
     const results = isAnnouncement ? null : resultsHtml(payload, true);
 
@@ -2371,8 +2464,7 @@
             ? special
             : isAnnouncement
             ? renderAnnouncementPanel()
-            :               `${isToolset ? renderToolsetPanel() : ''}
-              <section class="main-panel">
+            :               `<section class="main-panel">
                 <div class="toolboard" data-results-anchor>
                   ${showMainSearch ? curatedSectionsHtml() : ''}
                   ${showMainSearch ? '' : renderFilters(payload, countMap)}
@@ -2612,10 +2704,20 @@
       return;
     }
 
+    // #237: 工作台独立 tab 的收藏类型筛选——就地重渲染面板。
+    const wsKindBtn = event.target.closest('[data-ws-kind]');
+    if (wsKindBtn) {
+      state.workspaceKind = wsKindBtn.getAttribute('data-ws-kind') || '全部';
+      closeFilterDrawer();
+      render();
+      return;
+    }
+
     // #OSS: 开源项目探索分类胶囊——就地重渲染面板，不滚动、不走通用筛选。
     const ossCatBtn = event.target.closest('[data-oss-cat]');
     if (ossCatBtn) {
       state.ossCat = ossCatBtn.getAttribute('data-oss-cat') || '全部';
+      closeFilterDrawer();
       render();
       return;
     }
@@ -3019,6 +3121,35 @@
       saveWorkspace();
       render();
       return;
+    }
+
+    // #OSS-STAR: 卡片星标——点一下收藏、再点取消（toggle），实心/空心就地切换。
+    const starBtn = event.target.closest('[data-oss-fav]');
+    if (starBtn) {
+      const oid = starBtn.getAttribute('data-oss-fav') || '';
+      const item = (data.ossProjects || []).find((p) => String(p.id || p.name) === oid);
+      if (!item) return;
+      const key = '开源项目:开源项目探索:' + (item.name || oid);
+      const at = state.workspace.favorites.findIndex((f) => f.key === key);
+      if (at >= 0) {
+        state.workspace.favorites.splice(at, 1);
+        starBtn.classList.remove('faved');
+        starBtn.textContent = '☆';
+        starBtn.setAttribute('aria-pressed', 'false');
+        starBtn.setAttribute('aria-label', '收藏到工作台');
+        starBtn.title = '收藏到工作台';
+        showToast('已取消收藏', '☆');
+      } else {
+        state.workspace.favorites.push({ key, kind: '开源项目', section: '开源项目探索', name: item.name || oid,
+          url: item.githubUrl || item.url || '', tags: (item.tags || []).slice(0, 6) });
+        starBtn.classList.add('faved');
+        starBtn.textContent = '★';
+        starBtn.setAttribute('aria-pressed', 'true');
+        starBtn.setAttribute('aria-label', '取消收藏');
+        starBtn.title = '取消收藏';
+        showToast('已收藏至「我的工作台」', '⭐');
+      }
+      saveWorkspace(); return;
     }
 
     // #203 每日发现 / 学习路径：收藏进工作台（按 key 幂等）。
