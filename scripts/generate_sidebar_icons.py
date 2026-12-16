@@ -73,6 +73,7 @@ CATEGORY_ICONS: dict[str, str] = {
     "技术资源库": "flask",
     "开源项目探索": "code",
     "方案中心": "layers",
+    "我的工作台": "folder",
     "AI资源库": "sparkle",
     # #222: 技术资源库五大分类（大分类 -> 子分类两级导航）
     "测试工具": "flask",
@@ -163,6 +164,21 @@ CATEGORY_ICONS: dict[str, str] = {
     "官方文档": "file",
     "课程平台": "cap",
     "资讯知识库": "news",
+    # #OSS-SIDEBAR: 开源项目探索侧栏分类（14 类 + 全部），避免侧栏项退化成纯色方块。
+    "写代码 / AI 编程助手": "code",
+    "搭 AI Agent / 多智能体编排": "brain",
+    "记忆 / 上下文 / 知识库(RAG)": "book",
+    "语音 / 配音 / TTS / 播客": "mic",
+    "视频 / 图像 / 海报 / PPT": "video",
+    "文档 / PDF / 笔记整理": "file",
+    "浏览器 / 手机 / 电脑 自动化(RPA)": "monitor",
+    "自托管 / 部署 / 运维 / 文件服务": "server",
+    "内容分发 / 多平台发布": "globe",
+    "代理网络 / 内网穿透 / 网络工具": "network",
+    "办公 / 协作 / 效率": "bolt",
+    "模型训练 / 微调 / 本地推理": "cube",
+    "Agent Skill / 提示词 / 代码审计": "shield",
+    "硬件 / 创意 DIY": "puzzle",
 }
 
 DEFAULT_ICON = "sparkle"
@@ -203,6 +219,17 @@ def build_css() -> str:
             slug = CATEGORY_ICONS.get(str(category), DEFAULT_ICON)
             lines.append(
                 f'[data-testid="stSidebar"] [data-testid="stRadioGroup"][aria-label="{tab} 子标签"] '
+                f'label:has(input[value="{index}"])::before {{ --side-icon: url("{_data_uri(slug)}"); }}'
+            )
+    # #OSS-SIDEBAR: 开源分类 radio 的 aria-label 是「开源分类」（不是 "<tab> 子标签"），
+    # 分类来自 data.json 的 ossCategories；同样按索引注入图标，避免侧栏退化成色块。
+    oss_categories = list(data.get("ossCategories") or [])
+    if oss_categories:
+        lines.append("/* 开源项目探索 · 开源分类 */")
+        for index, category in enumerate(["全部", *oss_categories]):
+            slug = CATEGORY_ICONS.get(str(category), DEFAULT_ICON)
+            lines.append(
+                '[data-testid="stSidebar"] [data-testid="stRadioGroup"][aria-label="开源分类"] '
                 f'label:has(input[value="{index}"])::before {{ --side-icon: url("{_data_uri(slug)}"); }}'
             )
     return "\n".join(lines) + "\n"

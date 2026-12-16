@@ -647,6 +647,174 @@ def test_spotlight_chips_filter_only_and_short_title():
     assert "sec2.scrollIntoView" in bridge, "侧栏子项定位保持不变"
 
 
+def test_oss_search_and_link_cleanup():
+    """开源探索：搜索、双仓库链接、说明文案与去强调，双端同源。"""
+    import json
+    app = _load_app()
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+    projects = {it["id"]: it for it in d["ossProjects"]}
+
+    # 非项目条目已删除 113 -> 110；#237 再按 GitHub 仓库去重 110 -> 108。
+    assert len(d["ossProjects"]) == 108
+    for oid in ("o92", "o58", "o45", "o49", "o77"):
+        assert oid not in projects
+    # 同一仓库只允许一张卡片；被合并的第二篇解读收进 csdn2Url。
+    from collections import Counter
+    dup = [u for u, n in Counter(str(x.get("githubUrl") or "") for x in d["ossProjects"]).items() if u and n > 1]
+    assert not dup, f"同仓库重复卡片：{dup}"
+    assert projects["o48"]["csdn2Url"].endswith("164367711")
+    assert projects["o76"]["csdn2Url"].endswith("167490586")
+
+    # 5 个链接补齐，OpenSpec 带第二仓库入口。
+    expect = {
+        "o98": "https://github.com/LUCAS-LYX025/qa-toolkit",
+        "o97": "https://github.com/LUCAS-LYX025/aitool-remix",
+        "o46": "https://github.com/moltbot/moltbot",
+        "o44": "https://github.com/anthropics/financial-services",
+        "o22": "https://github.com/Fission-AI/OpenSpec",
+    }
+    for oid, url in expect.items():
+        assert projects[oid]["githubUrl"] == url
+        assert projects[oid]["url"] == url
+        assert projects[oid]["cover"].startswith("https://opengraph.githubassets.com/")
+    assert projects["o22"]["secondUrl"] == "https://github.com/obra/superpowers"
+
+    # 说明文案换成简短版，排序强调行去掉（双端）。
+    assert app.TAB_INTRO[app.OSS_TAB][1] == "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"
+    assert "排序依据 GitHub 仓库创建时间" not in src
+    assert "越新越靠前" not in src
+    assert "按分类浏览值得关注的 GitHub 开源项目" not in app_js
+
+    # 搜索：双端都有关键词过滤，URL 也纳入命中，且与分类叠加。
+    assert 'st.text_input(' in src and 'key="oss_search"' in src
+    assert "def _oss_match" in src
+    assert "data-oss-search" in app_js and "function ossMatches" in app_js
+    assert "state.ossQuery" in app_js
+    assert "找到 ${shown.length} / ${projects.length} 个开源项目" in app_js
+
+    # 第二仓库入口双端都渲染。
+    assert "secondUrl" in src and "GitHub ② ↗" in src
+    assert "item.secondUrl" in app_js and "GitHub ② ↗" in app_js
+
+    # #OSS-SIDEBAR: 开源分类从主区横排胶囊移到左侧栏——侧栏 radio 归入
+    # session_state["oss_category"]，主区不再渲染 st.pills 分类；侧栏 DOM 生成，
+    # 左上角品牌 logo + 标题有处可挂。
+    assert "def _oss_categories_sidebar(" in src
+    assert 'st.sidebar.radio(\n        "开源分类", options, key="oss_category",' in src
+    assert "format_func=lambda value, c=counts:" in src
+    assert "st.session_state.get(\"oss_category\"" in src
+    assert "st.pills(\"开源分类\"" not in src
+    assert "oss_sidebar_anchor" not in src
+
+    # #OSS-COVER: st.markdown 会剥离 inline onload/onerror，封面降级必须靠桥接脚本
+    # 用 addEventListener 绑定 load/error，否则已加载的封面被彩色占位永久盖住。
+    assert "function ensureOssCoverFallback()" in src
+    assert "img.addEventListener('load', showCover)" in src
+    assert "ensureOssCoverFallback();" in src
+    # 封面本地化：双端优先级 localCover > cover 外链。
+    assert 'cover = STATIC_BASE + local_cover if local_cover' in src
+    assert "'static/' + item.localCover" in app_js
+
+
+def test_oss_links_into_workbench_and_discovery():
+    """#OSS-LINK: 新增开源探索后，方案中心三处联动双端同源：收藏、每日发现、工作台搜索。"""
+    import json
+    app = _load_app()
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+
+    # ① 每日发现候选池纳入 ossProjects（双端）。
+    assert "data.get(\"ossProjects\", [])" in src.split("_all_items_for_discovery")[1].split("def render_discover_tab")[0]
+    assert "data.ossProjects" in app_js.split("function allItemsForDiscovery")[1].split("function ossCatColor")[0]
+
+    # ② 工作台全站搜索纳入开源（双端）。
+    assert "matches.append((OSS_TAB, item))" in src
+    assert "section: '开源项目探索'" in app_js
+
+    # ③ 开源卡片收藏进工作台（双端）：星标放在按钮行内、与 GitHub/中文解读
+    # 并排（oss-btn flex:1 平分、星标固定宽度），点一下收藏、再点取消（toggle）。
+    assert '_workspace_ref("开源项目", OSS_TAB, name, gh' in src
+    assert "oss_fav_" in src
+    assert "_workspace_remove(fav_key)" in src
+    assert "data-oss-fav" in src and "data-oss-fav" in app_js
+    assert "'开源项目:开源项目探索:'" in app_js
+    # 位置守卫：星标必须进 .oss-links 按钮行，不能回退到封面右上角绝对定位。
+    assert "links.append(star_html)" in src
+    assert "linkBtns.concat(star)" in app_js
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    star_css = css.split(".oss-star {")[1].split("}", 1)[0]
+    assert "position: absolute" not in star_css, "星标不应绝对定位到封面，应与按钮并排"
+
+    # 数据侧：开源项目带 name/id/url/tags，能直接喂给发现卡与收藏 ref。
+    for p in d["ossProjects"]:
+        assert p.get("id") and p.get("name")
+        assert (p.get("githubUrl") or p.get("url") or "").startswith("https://")
+
+
+def test_oss_fav_is_idempotent_with_toast():
+    """#237: 收藏动作由 on_click args 固定，重复转发不会翻转；双端都有提示语。"""
+    app = _load_app()
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+
+    assert "def _oss_fav_callback" in src
+    assert "on_click=_oss_fav_callback" in src
+    assert 'st.toast("已收藏至「我的工作台」"' in src
+    assert 'st.toast("已取消收藏"' in src
+    # 不再按当前 faved 取反（旧实现重复触发会把收藏翻回未收藏）。
+    toggle = src.split("def _oss_fav_callback")[1].split("def ")[0]
+    assert '_workspace_add(' in toggle and '_workspace_remove(' in toggle
+    assert "if remove:" in toggle
+    assert "showToast('已收藏至「我的工作台」'" in app_js
+    assert "showToast('已取消收藏'" in app_js
+    assert ".app-toast" in (ROOT / "styles.css").read_text(encoding="utf-8")
+    # st.toast 的 icon 必须是单个 emoji；"☆" 会抛 StreamlitAPIException 中断整页。
+    import re
+    from streamlit.string_util import validate_icon_or_emoji
+    icons = re.findall(r'icon="([^"]+)"', toggle)
+    assert len(icons) == 2, "收藏 / 取消收藏都要有 toast 图标"
+    for icon in icons:
+        validate_icon_or_emoji(icon)
+
+
+def test_workspace_becomes_standalone_tab():
+    """#237: 我的工作台升级为顶栏独立 tab，方案中心侧栏不再含它；双端同源。"""
+    import json
+    app = _load_app()
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
+
+    assert "我的工作台" in d["tabs"]
+    assert d["tabs"].index("我的工作台") == d["tabs"].index("方案中心") + 1
+    assert "我的工作台" in app.TAB_INTRO
+    assert "我的工作台" not in app.WORKBENCH_VIEWS
+    assert "def _workspace_sidebar" in src
+    assert "render_workspace_tab(data, _workspace_sidebar())" in src
+    assert "ws-stats" in src and "ws-stats" in app_js
+    assert "workspaceKind" in app_js and "workspaceSidebarButtons" in app_js
+    assert "data-ws-kind" in app_js
+    assert "'收藏类型'" in src
+    # 顶栏 tab 图标与生成器 / 静态端同源。
+    assert app.CATEGORY_ICON_SLUGS.get("我的工作台") == "folder"
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import generate_sidebar_icons
+    assert generate_sidebar_icons.CATEGORY_ICONS.get("我的工作台") == "folder"
+
+
+def test_oss_dedupe_secondary_article_link():
+    """#237: 同仓库第二篇中文解读以角标链接呈现，不占按钮行、双端同源。"""
+    src = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    assert "csdn2Url" in src and "oss-badge-link" in src
+    assert "csdn2Url" in app_js and "oss-badge-link" in app_js
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
+    assert "a.oss-badge-link" in css
+
+
 def test_check_cdn_version_gate_passes():
     """构建门禁：tag 存在、static/ 树与 HEAD 一致、无 @main 残留。"""
     sys.path.insert(0, str(ROOT / "scripts"))

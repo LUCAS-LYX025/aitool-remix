@@ -88,7 +88,7 @@ STATIC_BASE = "/app/static/"
 # IMPORTANT: CDN_VERSION must point to a tag whose ``static/`` tree matches
 # this checkout, otherwise newly added icons would 404 on the CDN. The
 # ``check_cdn_version.py`` build gate enforces this on every PR/CI run.
-CDN_VERSION = "v1.9.9"
+CDN_VERSION = "v1.9.10"
 CDN_REPO = "LUCAS-LYX025/aitool-remix"
 CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
@@ -119,9 +119,12 @@ WORKSPACE_TAB = "我的工作台"
 ALTERNATIVES_TAB = "平替雷达"
 DISCOVER_TAB = "每日发现"
 PATHS_TAB = "学习路径"
-# #149: 四个功能视图合并成「方案中心」一栏，内部用侧栏在 配方 / 平替 / 选型 / 工作台 之间切换。
+# #237: 我的工作台升级为顶栏独立 tab，不再做方案中心的第六个视图；
+# 方案中心侧栏只剩五个方案类视图。
 WORKBENCH_TAB = "方案中心"
-WORKBENCH_VIEWS = ("场景配方", ALTERNATIVES_TAB, "选型决策器", "我的工作台", DISCOVER_TAB, PATHS_TAB)
+WORKBENCH_VIEWS = ("场景配方", ALTERNATIVES_TAB, "选型决策器", DISCOVER_TAB, PATHS_TAB)
+# 工作台侧栏按收藏类型筛选；固定选项避免收藏清空时 radio options 抖动报错。
+WORKSPACE_KINDS = ("工具", "开源项目", "配方", "配方链", "决策记录", "每日发现", "学习路径", "平替组", "其他")
 LINK_STATUS_PATH = BASE_DIR / "link-status.json"
 AI_NEWS_FEEDS = [
     {
@@ -5392,14 +5395,15 @@ def _hero_after_search(data: dict) -> str:
     """
     tabs = [str(t) for t in (data.get("tabs") or [])]
     news_tab = next((t for t in tabs if "快报" in t), "")
-    # 四个快捷入口与栏目名一一对应，名实相符：
-    # 前线快报 → 快报栏目；热门工具 → AI资源库；技术资源库 → 技术资源库栏目；
-    # 场景配方 → 方案中心。入口名不再用旧称「每日快讯 / 提示词库」。
+    # 四个快捷入口与顶栏 tab 名一一对应（#226）：
+    # 前线快报 → 快报栏目；方案中心 → 方案中心；技术资源库 → 技术资源库栏目；
+    # 开源项目探索 → 开源探索栏。入口名直接用栏目名，不再用「热门工具 / 场景配方」等内部旧称。
+    # #233: 第二格由 AI资源库 换成 方案中心（顶栏仍有 AI资源库，入口更突出工作台）。
     tiles = [
         ("blue", "✦", "前线快报", {"tab": news_tab}),
-        ("green", "◈", "热门工具", {"tab": "AI资源库"}),
+        ("green", "◈", "方案中心", {"tab": WORKBENCH_TAB}),
         ("pink", "✎", "技术资源库", {"tab": TEST_TOOLSET_TAB}),
-        ("cyan", "▤", "场景配方", {"tab": "方案中心"}),
+        ("cyan", "▤", "开源项目探索", {"tab": OSS_TAB}),
     ]
     tile_html = "".join(
         f'<a class="feature-tile {tone}" href="?{urlencode(params)}">'
@@ -5511,20 +5515,60 @@ _UI_BRIDGE_JS = """
     for (var g = 0; g < groups.length; g++) {
       var grp = groups[g];
       var label = grp.getAttribute('aria-label') || '';
-      if (label !== '视图' && label !== '内容导航') continue;
+      if (label !== '视图' && label !== '内容导航' && label !== '收藏类型') continue;
       var opts = grp.querySelectorAll('[data-testid=stRadioOption]');
       for (var i = 0; i < opts.length; i++) {
         var opt = opts[i];
         if (opt.querySelector('.nav-radio-icon')) continue;
         var p = opt.querySelector('p');
         var text = ((p ? p.textContent : opt.textContent) || '').trim();
-        var slug = NAV_ICONS[text];
+        // #237: 工作台「收藏类型」的 format_func 会在文本后追加 " (n)"，
+        // 查图标时先剥掉计数后缀，否则带计数的项退化成灰色方块。
+        var slug = NAV_ICONS[text] || NAV_ICONS[text.replace(/\\s*\\(\\d+\\)\\s*$/, '')];
         if (!slug) continue;
         var ico = doc.createElement('span');
         ico.className = 'side-icon nav-radio-icon';
         ico.setAttribute('data-icon', slug);
         ico.setAttribute('aria-hidden', 'true');
         opt.insertBefore(ico, opt.firstChild);
+      }
+    }
+  }
+
+  // #OSS-COVER: st.markdown 会剥离 inline onload/onerror，导致「封面加载成功后
+  // 隐藏彩色占位」的逻辑在 Streamlit 端失效——已加载的封面被占位块 permanently 盖住，
+  // 表现为整屏空白块。改用 addEventListener 绑定（JS 注册的监听器不会被剥离）。
+  function ensureOssCoverFallback() {
+    var imgs = doc.querySelectorAll('.oss-cover img');
+    for (var i = 0; i < imgs.length; i++) {
+      var img = imgs[i];
+      // #OSS-COVER-SYNC: 即便已绑定过，也每次按当前加载结果同步一次。
+      // 背景：loading=lazy 的图片会晚于 DOM 就绪才 load；若那一帧没有
+      // MutationObserver 回调（如切 tab 后静止），旧逻辑因 data-cover-bound
+      // 提前 continue，load 回调里 captured 的 fb 又可能在 rerun 重建 DOM 后失效，
+      // 于是封面已加载却永久停在字母占位块（本地快、线上慢时更明显）。
+      var fbNow = img.parentNode ? img.parentNode.querySelector('.oss-cover-fallback') : null;
+      if (fbNow && img.naturalWidth > 0) {
+        img.style.display = 'block';
+        fbNow.style.display = 'none';
+      }
+      if (img.getAttribute('data-cover-bound') === '1') continue;
+      img.setAttribute('data-cover-bound', '1');
+      // 事件回调里实时取 fallback，不用绑定时捕获的旧引用（rerun 会换节点）。
+      var showCover = function () {
+        var fb = this.parentNode ? this.parentNode.querySelector('.oss-cover-fallback') : null;
+        if (fb) fb.style.display = 'none';
+      };
+      var showFallback = function () {
+        this.style.display = 'none';
+        var fb = this.parentNode ? this.parentNode.querySelector('.oss-cover-fallback') : null;
+        if (fb) fb.style.display = 'flex';
+      };
+      img.addEventListener('load', showCover);
+      img.addEventListener('error', showFallback);
+      // 图片可能已缓存完成（load 不会再触发），立即按结果同步一次。
+      if (img.complete) {
+        if (img.naturalWidth > 0) showCover.call(img); else showFallback.call(img);
       }
     }
   }
@@ -5638,7 +5682,7 @@ _UI_BRIDGE_JS = """
       '.oss-card{background:var(--color-surface-raised,#fff)!important;border:1px solid var(--color-border,#d8e4ef)!important;' +
       'border-top:3px solid var(--oss-accent,#5961f9)!important;border-radius:13px!important;overflow:hidden;' +
       'margin-bottom:18px!important;box-shadow:0 2px 14px -6px rgba(21,48,79,.16)!important;' +
-      'display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s;}' +
+      'display:flex;flex-direction:column;transition:transform .16s,box-shadow .16s;position:relative;}' +
       '.oss-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px -8px rgba(21,48,79,.28)!important;}' +
       '.oss-cover{position:relative;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--color-surface,#f4f6fb)!important;}' +
       '.oss-cover img{width:100%;height:100%;object-fit:cover;display:block;}' +
@@ -5660,6 +5704,8 @@ _UI_BRIDGE_JS = """
       '.oss-badges{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px!important;}' +
       '.oss-badge{font-size:.66rem;padding:2px 7px;border-radius:5px;background:var(--color-primary-soft,#eef0ff);' +
       'color:var(--color-primary-soft-text,#4b52e0);white-space:nowrap;}' +
+      'a.oss-badge-link{text-decoration:none!important;cursor:pointer;}' +
+      'a.oss-badge-link:hover{filter:brightness(.92);text-decoration:underline!important;}' +
       '.oss-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:.72rem;color:var(--color-text-muted,#7a828d)!important;' +
       'margin-top:auto!important;padding-top:6px!important;}' +
       '.oss-stars{color:#e8590c!important;font-weight:700;}' +
@@ -5676,6 +5722,29 @@ _UI_BRIDGE_JS = """
       'html[data-theme="dark"] .oss-cover{background:#2b3138!important;}' +
       'html[data-theme="dark"] .oss-badge{background:rgba(154,162,255,.16)!important;color:#c3c8ff!important;}' +
       'html[data-theme="dark"] .oss-btn{background:#2b3138!important;border-color:#3a424b!important;color:#eceef1!important;}' +
+      /* #OSS-STAR: 按钮行内的收藏星标（空心☆/实心★），与 GitHub/中文解读并排。 */
+      '.oss-star{flex:0 0 40px;min-width:40px;display:flex;align-items:center;justify-content:center;' +
+      'border:1px solid var(--color-border,#d8e4ef);border-radius:7px;background:var(--color-surface,#f4f6fb);' +
+      'color:#8a94a2;font-size:1.15rem;line-height:1;cursor:pointer;' +
+      'transition:transform .15s,color .15s,background .15s;}' +
+      '.oss-star:hover{transform:scale(1.06);color:#f0a202;border-color:#f0a202;}' +
+      '.oss-star.faved{color:var(--oss-accent,#f0a202)!important;}' +
+      'html[data-theme="dark"] .oss-star{background:#2b3138;border-color:#3a424b;color:#9aa4b0;}' +
+      'html[data-theme="dark"] .oss-star.faved{color:var(--oss-accent,#f0a202)!important;}' +
+      /* 承载 toggle 的原生 st.button 视觉隐藏，仅由星标转发点击触发。 */
+      '[class*="st-key-oss_fav_"]{display:none!important;}' +
+      /* #237 我的工作台独立 tab 的三格概览与空状态引导 */
+      '.ws-stats{display:flex;gap:12px;margin:4px 0 18px!important;}' +
+      '.ws-stat{flex:1;min-width:0;padding:14px 16px;border-radius:12px;' +
+      'background:var(--color-surface,#f4f6fb);border:1px solid var(--color-border,#d8e4ef);' +
+      'display:flex;flex-direction:column;gap:2px;}' +
+      '.ws-stat-num{font-size:1.5rem;font-weight:750;color:var(--color-text,#1a1d21);line-height:1.15;}' +
+      '.ws-stat-label{font-size:.75rem;color:var(--color-text-muted,#7a828d);}' +
+      '.ws-empty-link{display:inline-block;margin-top:10px;font-size:.85rem;font-weight:650;' +
+      'color:var(--color-primary-soft-text,#4b52e0);text-decoration:none!important;}' +
+      '.ws-empty-link:hover{text-decoration:underline!important;}' +
+      'html[data-theme="dark"] .ws-stat{background:#22262b!important;border-color:#343a41!important;}' +
+      'html[data-theme="dark"] .ws-stat-num{color:#eceef1!important;}' +
       /* #226 侧栏顶部品牌图标：底图 sidebar-logo.svg 在 CDN 降级/图片未落地时会留白，
          用内联花瓣 mark 作 ::before 兜底，展开态显示、收起态复用既有 sidebar::before，不重复。 */
       '[data-testid="stSidebar"] .side-brand-overlay::before{' +
@@ -6124,6 +6193,27 @@ _UI_BRIDGE_JS = """
   );
   win.addEventListener('resize', ensureToggle);
 
+  // #OSS-FAV: 星标转发单独走捕获阶段。卡片 HTML 由 st.markdown 注入，
+  // Streamlit 的 React root 会在容器层处理合成事件并 stopPropagation，
+  // 冒泡阶段的 document 监听偶发收不到（表现为「首次点击没反应，再点才行」）。
+  // 捕获阶段先于 React root，转发后用 stopPropagation 截断，避免重复 toggle。
+  doc.addEventListener('click', function (event) {
+    var target = event.target;
+    if (!target || !target.closest) return;
+    var star = target.closest('[data-oss-fav]');
+    if (!star) return;
+    event.preventDefault();
+    event.stopPropagation();
+    if (star.getAttribute('data-fav-busy') === '1') return;
+    star.setAttribute('data-fav-busy', '1');
+    var oid = star.getAttribute('data-oss-fav') || '';
+    var nativeFav = doc.querySelector('.st-key-oss_fav_' + oid + ' button');
+    if (nativeFav && !nativeFav.disabled) nativeFav.click();
+    win.setTimeout(function () {
+      try { star.removeAttribute('data-fav-busy'); } catch (e) {}
+    }, 1200);
+  }, true);
+
   doc.addEventListener('click', function (event) {
     var target = event.target;
     if (!target || !target.closest) return;
@@ -6454,6 +6544,7 @@ _UI_BRIDGE_JS = """
     ensureSidebarTrees();
     ensureNavIcons();
     ensureUIRefine();
+    ensureOssCoverFallback();
     applySearchState();
     syncNativeSidebar();
     ensureStaticFallback();
@@ -6501,6 +6592,12 @@ def render_ui_bridge() -> None:
     for _meta in WORKBENCH_META.values():
         nav_icons[_meta[1]] = _meta[0]
     nav_icons.update(ANN_ICONS)
+    # #237: 工作台「收藏类型」侧栏图标，与静态端 workspaceSidebarButtons 同源。
+    nav_icons.update({
+        "全部": "all", "工具": "sparkle", "开源项目": "code", "配方": "pen",
+        "配方链": "network", "决策记录": "bolt", "每日发现": "sparkle",
+        "学习路径": "book", "平替组": "network", "其他": "folder",
+    })
     nav_payload = json.dumps(nav_icons, ensure_ascii=False).replace("</", "<\\/")
     # #207: 注入固定版本 CDN 前缀（与 to_cdn_url 共用 CDN_BASE 单一真相源）。
     bridge = (
@@ -6518,8 +6615,9 @@ def render_ui_bridge() -> None:
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
     "技术资源库": ("技术资源库", "覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。"),
-    OSS_TAB: ("开源项目探索", "按分类浏览值得关注的 GitHub 开源项目，卡片展示封面、简介与创建时间，排序依据仓库创建时间而非文章发布时间；点击直达仓库或中文实战解读。"),
-    "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径 · 我的工作台：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
+    OSS_TAB: ("开源项目探索", "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"),
+    "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
+    WORKSPACE_TAB: ("我的工作台", "汇总你的收藏与标签，把常用的工具、配方与决策集中在一处；按类型筛选、打标签、导出清单，不登录也不上传。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
     "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
 }
@@ -7031,6 +7129,7 @@ CATEGORY_ICON_SLUGS = {
     "OpenClaw": "users",
     "技术资源库": "flask",
     "方案中心": "layers",
+    "我的工作台": "folder",
     "AI资源库": "sparkle",
     # #222/#224: 技术资源库九大分类（大分类 -> 子分类两级导航）
     "测试工具": "flask",
@@ -8250,48 +8349,6 @@ def render_ai_news_tab(data: dict | None = None) -> None:
     _render_news_body(data)
 
 
-def render_test_toolset_tab() -> None:
-    # #128: 文案统一放在 data.json 的 toolset，静态端读同一份；这里不再硬编码，
-    # 避免两端各写一遍然后慢慢漂移。
-    cfg = (load_data() or {}).get("toolset") or {}
-    title = str(cfg.get("title") or "QA Toolkit · 测试工程师常用工具集")
-    # #153: 栏目名已经由封面卡给出，这里不再重复一个 subheader
-
-
-    logo = load_toolset_logo_data_uri()
-    app_href = _safe_href(str(cfg.get("appUrl") or TEST_TOOLSET_URL))
-    repo_href = _safe_href(str(cfg.get("repoUrl") or "https://github.com/LUCAS-LYX025/qa-toolkit"))
-
-    points_html = "".join(
-        f"<span class='toolset-point'>{escape(str(point))}</span>"
-        for point in (cfg.get("points") or [])
-    )
-    logo_html = (
-        f"<img class='toolset-logo' src='{logo}' alt='QA Toolkit 徽标'/>" if logo else ""
-    )
-
-    intro_html = (
-        "<div class='toolset-intro'>"
-        "<div class='toolset-top'>"
-        f"{logo_html}"
-        "<div>"
-        f"<div class='toolset-title'>{escape(title)}</div>"
-        f"<div class='toolset-subtitle'>{escape(str(cfg.get('subtitle') or ''))}</div>"
-        "</div>"
-        "</div>"
-        f"<p class='toolset-desc'>{escape(str(cfg.get('description') or ''))}</p>"
-        f"<div class='toolset-points'>{points_html}</div>"
-        "<div class='toolset-actions'>"
-        f"<a class='toolset-btn toolset-btn-primary' href='{app_href}' target='_blank' "
-        "rel='noopener noreferrer'>在线体验 ↗</a>"
-        f"<a class='toolset-btn toolset-btn-secondary' href='{repo_href}' target='_blank' "
-        "rel='noopener noreferrer'>查看源码与文档 ↗</a>"
-        "</div>"
-        "</div>"
-    )
-    st.markdown(intro_html, unsafe_allow_html=True)
-
-
 @st.cache_data(ttl=3600, show_spinner=False)
 def load_link_status() -> dict:
     """Read the weekly link-health snapshot. Missing file simply disables badges."""
@@ -8358,6 +8415,21 @@ def _workspace_add(ref: dict) -> bool:
 def _workspace_remove(key: str) -> None:
     state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
     state["favorites"] = [x for x in state.get("favorites", []) if x.get("key") != key]
+
+
+def _oss_fav_callback(fav_key: str, name: str, gh: str, tags: list[str], remove: bool) -> None:
+    """#OSS-FAV: 星标点击回调。动作（add / remove）在按钮渲染时随 args 固定，
+    即使桥接脚本因 rerun 时序重复转发同一次点击，也只是重复执行同一个幂等动作，
+    不会把「收藏」翻转成「取消收藏」——旧实现按当前 faved 取反，重复触发就会
+    出现「收藏了但工作台是 0 项 / 切页后又变未收藏」。两个动作都给 toast 反馈。
+    """
+    if remove:
+        _workspace_remove(fav_key)
+        # st.toast 的 icon 只接受 emoji；"☆" 会抛 StreamlitAPIException 中断整页渲染。
+        st.toast("已取消收藏", icon="↩️")
+    else:
+        _workspace_add(_workspace_ref("开源项目", OSS_TAB, name, gh, tags=tags))
+        st.toast("已收藏至「我的工作台」", icon="⭐")
 
 
 DECISION_AXES = {
@@ -8556,6 +8628,11 @@ def _all_items_for_discovery(data: dict) -> list[dict]:
         for item in data.get(key, []) or []:
             if isinstance(item, dict) and item.get("name"):
                 items.append(item)
+    # #OSS-LINK: 开源项目探索是新增内容源，每日发现也应从这里抽取，
+    # 否则 110 个项目永远进不了「每天发现一个」的候选池。
+    for item in data.get("ossProjects", []) or []:
+        if isinstance(item, dict) and item.get("name"):
+            items.append(item)
     return items
 
 
@@ -8665,7 +8742,7 @@ def _oss_cat_color(categories: list[str], cat: str) -> str:
     return _OSS_CAT_COLORS[idx % len(_OSS_CAT_COLORS)]
 
 
-def _oss_card_html(item: dict, categories: list[str]) -> str:
+def _oss_card_html(item: dict, categories: list[str], faved: bool = False) -> str:
     """单张开源项目卡片：封面 + 标题 + 简介 + 徽章 + 元信息 + 双入口。
 
     #231 去重：GitHub social preview 封面自带仓库名/描述/Stars，
@@ -8679,15 +8756,24 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
     created = str(item.get("createdAt", "") or "")
     stars = int(item.get("stars", 0) or 0)
     stars_txt = f"★ {stars / 1000:.1f}k" if stars >= 1000 else (f"★ {stars}" if stars else "")
-    cover = str(item.get("cover", "") or "")
+    # #OSS-COVER: 封面优先用仓库内置 WebP（静态资源快且不受 opengraph 图床限流），
+    # 没有本地图时才回退到外链。localCover 形如 "oss-covers/xxx.webp"。
+    # 用 /app/static/ 本地路径：本地预览直接命中，Cloud 下由桥接脚本
+    # applyCdnFallback 自动镜像到 CDN（与图标/CSS 同一套降级机制）；
+    # 不能在 Python 端直接 to_cdn_url——那样本地预览也会强制走 CDN tag，而新封面
+    # 尚未进入已发布 tag 会 404。
+    local_cover = str(item.get("localCover", "") or "")
+    cover = STATIC_BASE + local_cover if local_cover else str(item.get("cover", "") or "")
     initial = escape((str(item.get("name", ""))[:1] or "开").upper())
-    # 封面：有 GitHub social preview 用之，onerror 降级到分类色块 + 首字
+    # 封面：先显示分类色块 + 首字占位，GitHub social preview 加载成功后再覆盖。
+    # 旧逻辑只在 onerror 时显示占位：弱网/本地预览下图片长时间 pending 会留白。
     if cover:
         cover_html = (
             f"<div class='oss-cover' style='--oss-accent:{color}'>"
             f"<img src='{escape(cover)}' alt='{name}' loading='lazy' "
-            f"onerror=\"this.style.display='none';this.nextElementSibling.style.display='flex'\">"
-            f"<div class='oss-cover-fallback' style='display:none'>{initial}</div>"
+            f"onload=\"this.nextElementSibling.style.display='none'\" "
+            f"onerror=\"this.style.display='none'\">"
+            f"<div class='oss-cover-fallback' style='display:flex'>{initial}</div>"
             f"</div>"
         )
     else:
@@ -8707,7 +8793,16 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
     meta_html = f"<div class='oss-meta'>{''.join(meta_bits)}</div>" if meta_bits else ""
     tags = [str(t) for t in (item.get("tags", []) or [])[:3]]
     badge_html = "".join(f"<span class='oss-badge'>{escape(t)}</span>" for t in tags)
+    # 同一仓库的第二篇中文解读：去重后合并到这里，用一个不占按钮行的轻量
+    # 角标链接呈现，既不重复出卡片，也不丢文章入口。
+    csdn2 = str(item.get("csdn2Url", "") or "")
+    if csdn2:
+        badge_html += (
+            f"<a class='oss-badge oss-badge-link' href='{_safe_href(csdn2)}' "
+            f"target='_blank' rel='noopener noreferrer'>解读 ② ↗</a>"
+        )
     gh = str(item.get("githubUrl", "") or "")
+    gh2 = str(item.get("secondUrl", "") or "")
     csdn = str(item.get("csdnUrl", "") or "")
     links = []
     if gh:
@@ -8715,12 +8810,29 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
             f"<a class='oss-btn primary' href='{_safe_href(gh)}' target='_blank' "
             f"rel='noopener noreferrer'>GitHub ↗</a>"
         )
+    # 一个条目关联两个仓库时（如 OpenSpec + Superpowers）并列出第二个入口。
+    if gh2:
+        links.append(
+            f"<a class='oss-btn' href='{_safe_href(gh2)}' target='_blank' "
+            f"rel='noopener noreferrer'>GitHub ② ↗</a>"
+        )
     if csdn:
         links.append(
             f"<a class='oss-btn' href='{_safe_href(csdn)}' target='_blank' "
             f"rel='noopener noreferrer'>中文解读 ↗</a>"
         )
-    links_html = f"<div class='oss-links'>{''.join(links)}</div>" if links else ""
+    # #OSS-STAR: 收藏星标放在按钮行、与 GitHub / 中文解读并排（oss-btn flex:1
+    # 平分，星标固定宽度），点一下收藏、再点取消。事件由桥接脚本转发到
+    # 每个卡片对应的隐藏 st.button（toggle 写 session_state）。
+    star_label = "取消收藏" if faved else "收藏到工作台"
+    oid = escape(str(item.get("id", "") or name))
+    star_html = (
+        f"<button type='button' class='oss-star{' faved' if faved else ''}' "
+        f"data-oss-fav='{oid}' aria-pressed='{str(faved).lower()}' "
+        f"title='{star_label}' aria-label='{star_label}'>{'★' if faved else '☆'}</button>"
+    )
+    links.append(star_html)  # 星标始终是按钮行的最后一项
+    links_html = f"<div class='oss-links'>{''.join(links)}</div>"
     return (
         f"<article class='{card_class}' style='--oss-accent:{color}'>{cover_html}"
         f"<div class='oss-body'>"
@@ -8729,6 +8841,28 @@ def _oss_card_html(item: dict, categories: list[str]) -> str:
         f"<p class='oss-desc'>{desc}</p>"
         f"{f'<div class={chr(39)}oss-badges{chr(39)}>{badge_html}</div>' if badge_html else ''}"
         f"{meta_html}{links_html}</div></article>"
+    )
+
+
+def _oss_categories_sidebar(data: dict) -> None:
+    """#OSS-SIDEBAR: 把开源分类渲染到左侧栏（与其它栏目筛选交互一致）。
+
+    侧栏 radio 的值写进 session_state["oss_category"]，由 render_oss_explore_tab
+    读取做筛选；这个值同时是 tab 分支生成侧栏 DOM 的副作用来源，品牌 overlay
+    得以挂载。选项前移到此处统一 seed，避免会话里残留非法值让 radio 报错。
+    """
+    projects = data.get("ossProjects", []) or []
+    categories = [str(c) for c in (data.get("ossCategories") or [])]
+    options = ["全部"] + categories
+    if st.session_state.get("oss_category") not in options:
+        st.session_state["oss_category"] = "全部"
+    # 侧栏每项带条数，与技术资源库侧栏及静态端一致。
+    counts = {"全部": len(projects)}
+    for cat in categories:
+        counts[cat] = sum(1 for p in projects if str(p.get("category", "")) == cat)
+    st.sidebar.radio(
+        "开源分类", options, key="oss_category",
+        format_func=lambda value, c=counts: f"{value} ({c.get(value, 0)})",
     )
 
 
@@ -8741,24 +8875,57 @@ def render_oss_explore_tab(data: dict) -> None:
         st.info("暂无开源项目条目。")
         return
     render_spotlight(OSS_TAB, len(projects), len(categories))
-    st.caption("排序依据 GitHub 仓库创建时间（越新越靠前），非 CSDN 文章发布时间；带 NEW 标记为近期新收录。")
-    # 分类就地筛选：全部 + 各分类
-    options = ["全部"] + [str(c) for c in categories]
-    try:
-        picked = st.pills("开源分类", options, key="oss_category", default="全部")
-    except Exception:
-        picked = st.selectbox("开源分类", options, key="oss_category")
-    picked = picked or "全部"
+    # #OSS-SEARCH: 站内搜索 + 分类就地筛选叠加生效；搜索框放在醒目位置补上顶部留白。
+    query = st.text_input(
+        "搜索开源项目",
+        placeholder="搜索项目名称、简介、标签或分类…",
+        key="oss_search",
+    )
+    # #OSS-SIDEBAR: 分类筛选已移到左侧栏（_oss_categories_sidebar 渲染），
+    # 这里只读取侧栏 radio 写入的 session_state，主区不再重复一排胶囊。
+    picked = str(st.session_state.get("oss_category", "全部") or "全部")
     shown = projects if picked == "全部" else [p for p in projects if str(p.get("category", "")) == picked]
+    needle = str(query or "").strip().lower()
+    if needle:
+        def _oss_match(p: dict) -> bool:
+            hay = " ".join(
+                [str(p.get("name", "")), str(p.get("description", "")),
+                 str(p.get("category", "")), str(p.get("articleTitle", "")),
+                 str(p.get("ghDesc", "")), str(p.get("url", "")),
+                 str(p.get("githubUrl", "")), str(p.get("secondUrl", "")),
+                 str(p.get("csdnUrl", ""))]
+                + [str(t) for t in (p.get("tags", []) or [])]
+            ).lower()
+            return needle in hay
+        shown = [p for p in shown if _oss_match(p)]
+    st.caption(f"找到 {len(shown)} / {len(projects)} 个开源项目")
     # 三列网格；数据已按 createdAt 降序（无 GitHub 置底）
     cols = st.columns(3)
-    slots: list[list[str]] = [[], [], []]
+    slots: list[list[dict]] = [[], [], []]
     for idx, item in enumerate(shown):
-        slots[idx % 3].append(_oss_card_html(item, categories))
-    for col, html_list in zip(cols, slots):
+        slots[idx % 3].append(item)
+    for col, items in zip(cols, slots):
         with col:
-            for html in html_list:
-                st.markdown(html, unsafe_allow_html=True)
+            for item in items:
+                name = str(item.get("name", ""))
+                gh = str(item.get("githubUrl", "") or item.get("url", "") or "")
+                fav_key = f"开源项目:{OSS_TAB}:{name}"
+                faved = any(
+                    x.get("key") == fav_key
+                    for x in st.session_state.get("workspace_v1", {}).get("favorites", [])
+                )
+                st.markdown(_oss_card_html(item, categories, faved), unsafe_allow_html=True)
+                # #OSS-FAV: 视觉上星标嵌在卡片里（桥接脚本转发点击），这里保留
+                # 一个原生 st.button 承载 toggle 逻辑；用 CSS 隐藏，避免露出文字按钮。
+                # 动作由 on_click 的 args 固定（add / remove 幂等），不在回调里按
+                # 当前 faved 取反，避免 rerun 时序导致重复转发时把收藏翻回去。
+                st.button(
+                    "收藏切换", key=f"oss_fav_{item.get('id', name)}",
+                    on_click=_oss_fav_callback,
+                    args=(fav_key, name, gh,
+                          [str(t) for t in (item.get("tags", []) or [])[:6]], faved),
+                    help="收藏 / 取消收藏该开源项目",
+                )
 
 
 def render_recipe_tab(data: dict) -> None:
@@ -9073,15 +9240,47 @@ def _workspace_markdown(state: dict) -> str:
     return "\n".join(lines)
 
 
-def render_workspace_tab(data: dict) -> None:
-    st.markdown("#### 我的工作台")
-    st.caption(
-        "收藏、打标签、导出清单——不登录、不上传。Streamlit 版保存在当前会话，"
-        "用导出 / 导入 JSON 在设备间迁移；静态版保存在浏览器 localStorage。"
-    )
+def _workspace_sidebar() -> str:
+    """#237: 工作台独立 tab 的侧栏——按收藏类型筛选，顺带让左上角品牌区
+    有 st.sidebar.* 可挂载（无侧栏调用时品牌 overlay 会留白）。"""
+    state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
+    favs = state.get("favorites", [])
+    counts: dict[str, int] = {}
+    for ref in favs:
+        kind = str(ref.get("kind") or "其他")
+        if kind not in WORKSPACE_KINDS:
+            kind = "其他"
+        counts[kind] = counts.get(kind, 0) + 1
+
+    def _fmt(kind: str) -> str:
+        if kind == "全部":
+            return f"全部 ({len(favs)})"
+        return f"{kind} ({counts[kind]})" if counts.get(kind) else kind
+
+    picked = st.sidebar.radio("收藏类型", ["全部", *WORKSPACE_KINDS], format_func=_fmt,
+                              key="workspace_filter")
+    st.sidebar.caption("不登录、不上传；可用导出 / 导入 JSON 在设备间迁移。")
+    return str(picked or "全部")
+
+
+def render_workspace_tab(data: dict, filter_kind: str = "全部") -> None:
     state = st.session_state.setdefault("workspace_v1", {"favorites": [], "tags": []})
     state.setdefault("favorites", [])
     state.setdefault("tags", [])
+    favorites_all = state["favorites"]
+    # #237 页面设计：顶部三格概览，一眼看到收藏规模、覆盖栏目与自定义标签数。
+    sections = {str(r.get("section") or "其他") for r in favorites_all}
+    st.markdown(
+        "<div class='ws-stats'>"
+        f"<div class='ws-stat'><span class='ws-stat-num'>{len(favorites_all)}</span>"
+        "<span class='ws-stat-label'>已收藏条目</span></div>"
+        f"<div class='ws-stat'><span class='ws-stat-num'>{len(sections)}</span>"
+        "<span class='ws-stat-label'>覆盖栏目</span></div>"
+        f"<div class='ws-stat'><span class='ws-stat-num'>{len(state['tags'])}</span>"
+        "<span class='ws-stat-label'>自定义标签</span></div>"
+        "</div>",
+        unsafe_allow_html=True,
+    )
 
     add_col, tag_col = st.columns([3, 2])
     with add_col:
@@ -9093,6 +9292,11 @@ def render_workspace_tab(data: dict) -> None:
                 if key and key not in text_blob(item):
                     continue
                 matches.append((sec, item))
+        # #OSS-LINK: 开源项目是独立数据源，不在 section_payload 里，单独纳入全站搜索。
+        for item in data.get("ossProjects", []) or []:
+            if key and key not in text_blob(item):
+                continue
+            matches.append((OSS_TAB, item))
         labels = [f"{sec} · {item.get('name')}" for sec, item in matches[:30]]
         choice = st.selectbox("选择条目", labels if labels else ["（无匹配）"], key="workspace_choice")
         if st.button("加入收藏", key="workspace_add") and matches and choice != "（无匹配）":
@@ -9108,13 +9312,26 @@ def render_workspace_tab(data: dict) -> None:
                 state["tags"].append(tag)
             st.success(f"已添加标签 {tag}")
 
-    favorites = state["favorites"]
-    st.markdown(f"**已收藏 {len(favorites)} 项**")
-    if not favorites:
-        st.info("还没有收藏。先在上方搜索并加入，或在场景配方 / 选型决策器里点收藏。")
+    # #237: 侧栏按收藏类型筛选；用完整列表的下标做 widget key，筛选后不串位。
+    def _kind_of(ref: dict) -> str:
+        k = str(ref.get("kind") or "其他")
+        return k if k in WORKSPACE_KINDS else "其他"
+
+    shown = [(idx, ref) for idx, ref in enumerate(state["favorites"])
+             if filter_kind == "全部" or _kind_of(ref) == filter_kind]
+    st.markdown(f"**已收藏 {len(shown)} 项**" + (f" · {filter_kind}" if filter_kind != "全部" else ""))
+    if not shown:
+        if not state["favorites"]:
+            st.info("还没有收藏。可在上方搜索并加入，或去「开源项目探索」点卡片里的星标收藏。")
+            st.markdown(
+                "<a class='ws-empty-link' href='?tab=%E5%BC%80%E6%BA%90%E9%A1%B9%E7%9B%AE%E6%8E%A2%E7%B4%A2'>"
+                "去开源项目探索逛逛 →</a>", unsafe_allow_html=True,
+            )
+        else:
+            st.info(f"「{filter_kind}」下还没有收藏，试试左侧其它类型。")
     else:
-        tag_options = sorted(set(state["tags"]) | {t for ref in favorites for t in ref.get("tags", [])})
-        for idx, ref in enumerate(list(favorites)):
+        tag_options = sorted(set(state["tags"]) | {t for _idx, ref in shown for t in ref.get("tags", [])})
+        for idx, ref in shown:
             cols = st.columns([3, 2, 1])
             with cols[0]:
                 name = str(ref.get("name", "未命名"))
@@ -9271,16 +9488,19 @@ def main() -> None:
     elif active_tab == AI_NEWS_TAB:
         render_ai_news_tab(data)
     elif active_tab == TEST_TOOLSET_TAB:
-        # #148: 三个测试栏目合并后，这一栏既有姊妹项目介绍卡，也有工具/学习网站列表
-        # #153: 封面卡要排在最前面，所以这里先渲染，再让 render_tools 跳过页头
+        # #OSS: 姊妹项目介绍卡已下线——QA Toolkit 等现已收进「开源项目探索」栏，
+        # 这里只保留九大分类的工具/文档列表，避免同一项目在两栏重复展示。
         _items, _cats = section_payload(data, active_tab)
         _picked = str(st.session_state.get("category_by_tab", {}).get(active_tab, "全部") or "全部")
         render_spotlight(active_tab, len(_items) or None, len(_cats) or None,
                          category_list=[str(c) for c in _cats], selected=_picked)
-        render_test_toolset_tab()
         render_tools(data, active_tab, head=False)
     elif active_tab == OSS_TAB:
         # #OSS: 开源项目探索——独立图文卡片 tab，按 GitHub 创建时间排序。
+        # #OSS-SIDEBAR: 分类从主区横排胶囊移到左侧栏，与其它栏目筛选交互一致，
+        # 首屏不再被 13 个分类挤占；同时 st.sidebar.* 让侧栏 DOM 生成，品牌
+        # overlay 有处可挂（左上角 logo + 标题不再留白）。
+        _oss_categories_sidebar(data)
         render_oss_explore_tab(data)
     elif active_tab == WORKBENCH_TAB:
         # #149: 三个视图放在侧栏切换，主区一次只渲染一个，页面不再拉得很长
@@ -9305,7 +9525,9 @@ def main() -> None:
     elif active_tab == DECISION_TAB:
         render_decision_tab(data)
     elif active_tab == WORKSPACE_TAB:
-        render_workspace_tab(data)
+        # #237: 我的工作台独立 tab——统一 L2 聚焦头 + 侧栏按收藏类型筛选。
+        render_spotlight(WORKSPACE_TAB)
+        render_workspace_tab(data, _workspace_sidebar())
     else:
         render_tools(data, active_tab)
 

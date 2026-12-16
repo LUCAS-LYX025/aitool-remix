@@ -197,9 +197,7 @@ test('javascript: URLs are not turned into links', () => {
   dom.window.close();
 });
 
-test('toolset tab renders the sibling project intro card', () => {
-  // #128: the tab used to be Streamlit-only, so the static build silently lost
-  // a whole section. Copy now comes from data.json.toolset.
+test('#OSS: 技术资源库不再渲染姊妹项目介绍卡（已并入开源项目探索）', () => {
   const dom = boot();
   const { document, window } = dom.window;
   const btn = [...document.querySelectorAll('[data-tab]')].find(
@@ -208,16 +206,9 @@ test('toolset tab renders the sibling project intro card', () => {
   assert.ok(btn, 'toolset tab should be rendered in the static build');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
 
-  const intro = document.querySelector('.toolset-intro');
-  assert.ok(intro, 'toolset intro card should render');
-  assert.match(intro.textContent, /QA Toolkit/, 'title should come from data.json');
-  assert.ok(document.querySelector('.toolset-logo'), 'logo should render from the bundled asset');
-  const links = [...document.querySelectorAll('.toolset-btn')].map((a) => a.href);
-  assert.strictEqual(links.length, 2, 'both CTAs should render');
-  assert.ok(
-    links.every((href) => href.startsWith('https://')),
-    'CTAs must point at https URLs'
-  );
+  assert.ok(!document.querySelector('.toolset-intro'), '介绍卡应下线，避免与开源探索重复');
+  assert.ok(!document.querySelector('.toolset-logo'), '介绍卡 logo 不应再出现');
+  assert.ok(document.querySelector('.toolboard'), '列表主体仍应正常渲染');
   dom.window.close();
 });
 
@@ -268,11 +259,9 @@ test('decision tab renders candidates and prompt', () => {
 test('workspace tab renders favorites and export actions', () => {
   const dom = boot();
   const { document, window } = dom.window;
-  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
+  const btn = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '我的工作台');
   assert.ok(btn, 'workspace tab should exist');
   btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
-  const wbView = document.querySelector('[data-workbench-view="我的工作台"]');
-  if (wbView) wbView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   assert.ok(document.querySelector('[data-workspace-search]'), 'workspace search should render');
   assert.ok(document.querySelector('[data-add-fav]'), 'add favorite button should render');
   assert.ok(document.querySelector('[data-export-ws="json"]'), 'JSON export should render');
@@ -460,10 +449,10 @@ test('issue #101: decision record saves constraints/weights/ranking and reuses c
   assert.ok(typeof record.decision.open === 'boolean', 'record has constraints');
 
   // reuse: go to workspace and click 复用配置
-  const wsTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '方案中心');
+  // #237: 我的工作台已是顶栏独立 tab。
+  const wsTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === '我的工作台');
+  assert.ok(wsTab, '我的工作台 独立 tab 应存在');
   wsTab.click();
-  const wsView = document.querySelector('[data-workbench-view="我的工作台"]');
-  if (wsView) wsView.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const reuse = document.querySelector('[data-reuse-decision]');
   assert.ok(reuse, 'workspace shows the reuse button for decision records');
   reuse.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
@@ -830,7 +819,7 @@ test('#211: 方案中心聚焦头随视图切换，平替雷达/每日发现/学
     assert.strictEqual(head.getAttribute('data-view'), view, `${view} 头带 data-view`);
     // 视图胶囊是展示态 span（非 button），避免与侧栏同名按钮造成角色歧义
     const chips = head.querySelectorAll('[data-spotlight-view]');
-    assert.strictEqual(chips.length, 6, '方案视图胶囊 6 个');
+    assert.strictEqual(chips.length, 5, '方案视图胶囊 5 个（我的工作台已独立成 tab）');
     assert.strictEqual([...chips].filter((c) => c.classList.contains('active')).length, 1, '恰好一个视图高亮');
     assert.ok([...chips].every((c) => c.tagName === 'SPAN'), '胶囊不是 button，不与侧栏按钮争 role');
     dom.window.close();
@@ -962,7 +951,7 @@ test('#168: 软件测试「全部」按左侧目录全量分组，顺序一一�
     .filter((c) => c !== '全部');
   assert.strictEqual(sections.length, 9, '#222/#224: 九大分类各渲染一个板块');
   assert.deepStrictEqual(sections, side, '右侧板块顺序必须与左侧目录一致');
-  assert.ok(document.querySelector('.toolset-intro'), '介绍卡要保留');
+  assert.ok(!document.querySelector('.toolset-intro'), '介绍卡已并入开源探索，不应再出现');
   dom.window.close();
 });
 
@@ -1036,13 +1025,21 @@ test('#196: 快捷入口名实相符，Prompt / OpenClaw 收在 AI资源库', ()
   const data = dom.window.APP_DATA;
   const tiles = [...document.querySelectorAll('.feature-tile')];
   const names = tiles.map((t) => t.textContent);
-  assert.ok(names.some((n) => n.includes('前线快报')), '前线快报 入口在（不是旧名「每日快讯」）');
-  assert.ok(names.some((n) => n.includes('技术资源库')), '技术资源库 入口在（不是旧名「提示词库」）');
+  for (const name of ['前线快报', '方案中心', '技术资源库', '开源项目探索']) {
+    assert.ok(names.some((n) => n.includes(name)), `${name} 入口要与顶栏 tab 名一致`);
+  }
+  assert.ok(!names.some((n) => n.includes('热门工具')), '旧的「热门工具」入口名不应再出现');
+  assert.ok(!names.some((n) => n.includes('场景配方')), '旧的「场景配方」入口名不应再出现');
   assert.ok(!names.some((n) => n.includes('每日快讯')), '旧的「每日快讯」入口名不应再出现');
   assert.ok(!names.some((n) => n.includes('提示词库')), '旧的「提示词库」入口名不应再出现');
   const techTile = tiles.find((t) => t.textContent.includes('技术资源库'));
   assert.strictEqual(techTile.getAttribute('data-feature-tab'), '技术资源库', '入口落到技术资源库栏目');
   assert.strictEqual(techTile.getAttribute('data-feature-category'), null, '入口不再带旧分类深链');
+  const ossTile = tiles.find((t) => t.textContent.includes('开源项目探索'));
+  assert.strictEqual(ossTile.getAttribute('data-feature-tab'), '开源项目探索', '入口落到开源项目探索栏目');
+  const wbTile = tiles.find((t) => t.textContent.includes('方案中心'));
+  assert.strictEqual(wbTile.getAttribute('data-feature-tab'), '方案中心', '第二格入口落到方案中心');
+  assert.ok(!names.some((n) => n.trim().includes('AI资源库')), '快捷入口不再叫 AI资源库');
 
   // AI提示指令 / OpenClaw 仍收在 AI资源库：切到该栏目后侧栏可见、计数正确。
   const aiTab = [...document.querySelectorAll('[data-tab]')].find((b) => b.getAttribute('data-tab') === 'AI资源库');
@@ -1271,6 +1268,13 @@ test('#202: 清除筛选恢复全部配方', () => {
 function openWorkbenchView(label) {
   const dom = boot();
   const { document, window } = dom.window;
+  // #237: 我的工作台已升级为顶栏独立 tab，不再走方案中心的视图按钮。
+  if (label === '我的工作台') {
+    const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '我的工作台');
+    assert.ok(tab, '我的工作台 独立 tab 应存在');
+    tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    return dom;
+  }
   const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '方案中心');
   tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   const view = document.querySelector(`[data-workbench-view="${label}"]`);
@@ -1454,5 +1458,168 @@ test('#P2 静态站默认仍落在 AI资源库（无深链）', () => {
   const dom = boot();
   const active = dom.window.document.querySelector('[data-tab].active');
   assert.strictEqual(active.getAttribute('data-tab'), 'AI资源库', 'default tab stays AI资源库');
+  dom.window.close();
+});
+
+test('#OSS-SIDEBAR: 开源分类在左侧栏，主区不再有横排胶囊', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const aside = document.querySelector('aside.sidebar');
+  assert.ok(aside, 'OSS tab should render the category sidebar');
+  assert.match(document.querySelector('.side-title').textContent, /开源分类/);
+  const cats = [...document.querySelectorAll('aside.sidebar [data-oss-cat]')];
+  assert.ok(cats.length >= 14, 'all OSS categories should live in the sidebar');
+  assert.ok(cats.some((b) => b.getAttribute('data-oss-cat') === '全部'), '全部 category present');
+  assert.strictEqual(document.querySelector('.oss-chips'), null, 'no inline category chips in main panel');
+  // 侧栏分类仍可切换：点到某分类后主区卡片按该分类过滤、侧栏激活态同步。
+  const hw = cats.find((b) => b.getAttribute('data-oss-cat') === '硬件 / 创意 DIY');
+  assert.ok(hw, 'hardware category present in sidebar');
+  hw.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  const sideNow = [...document.querySelectorAll('aside.sidebar [data-oss-cat]')];
+  const hwNow = sideNow.find((b) => b.getAttribute('data-oss-cat') === '硬件 / 创意 DIY');
+  assert.strictEqual(hwNow.getAttribute('aria-pressed'), 'true', 'clicked category becomes active in sidebar');
+  assert.ok(document.querySelectorAll('.oss-card').length > 0, 'cards still render after category switch');
+  dom.window.close();
+});
+
+test('#OSS: 开源项目探索搜索框过滤、计数与分类叠加', async () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-oss-search]');
+  assert.ok(input, 'OSS tab should render a search box');
+  const count = () => document.querySelector('[data-oss-count]').textContent;
+  assert.match(count(), /108 \/ 108/, 'baseline should show 108 deduped projects');
+
+  input.value = 'qa-toolkit';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  assert.match(count(), /1 \/ 108/, 'URL keyword should match QA Toolkit');
+  assert.strictEqual(document.querySelectorAll('.oss-card').length, 1);
+  assert.ok(document.querySelector('[data-oss-search]'), 'search input survives re-render');
+
+  // 切到不匹配的分类后，搜索与分类叠加，结果为空。
+  const chip = [...document.querySelectorAll('[data-oss-cat]')]
+    .find((b) => b.getAttribute('data-oss-cat') === '硬件 / 创意 DIY');
+  chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  await sleep(50);
+  assert.match(count(), /0 \/ 108/, 'category + keyword should intersect');
+
+  dom.window.close();
+});
+
+test('#OSS: 双仓库条目渲染第二个 GitHub 入口', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-oss-search]');
+  input.value = 'OpenSpec';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  return sleep(250).then(() => {
+    const buttons = [...document.querySelectorAll('.oss-btn')];
+    assert.strictEqual(buttons.length, 3, 'GitHub + second GitHub + 中文解读（收藏已改为封面星标）');
+    assert.match(buttons[0].textContent, /GitHub ↗/);
+    assert.match(buttons[1].textContent, /GitHub ② ↗/);
+    assert.ok(buttons[1].getAttribute('href').includes('obra/superpowers'));
+    assert.ok(document.querySelector('.oss-star'), '收藏星标仍在封面右上角');
+    dom.window.close();
+  });
+});
+
+test('#OSS-STAR: 卡片封面星标点一下收藏、再点取消（toggle）', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-oss-search]');
+  input.value = 'qa-toolkit';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  return sleep(250).then(() => {
+    const star = document.querySelector('[data-oss-fav]');
+    assert.ok(star, '开源卡片封面要有收藏星标');
+    assert.strictEqual(star.textContent, '☆', '初始为空心星');
+    const favs = () => JSON.parse(window.localStorage.getItem('aitool-remix-workspace-v1') || '{}').favorites || [];
+    // 第一次点击：收藏，实心星 + 写入工作台。
+    star.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    assert.strictEqual(star.textContent, '★', '收藏后变实心星');
+    assert.strictEqual(star.getAttribute('aria-pressed'), 'true');
+    assert.ok(star.classList.contains('faved'));
+    assert.strictEqual(favs().filter((f) => f.kind === '开源项目').length, 1, '收藏 1 项');
+    assert.match(favs()[0].name, /QA Toolkit/i);
+    // 第二次点击：取消收藏，回到空心星 + 从工作台移除。
+    star.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+    assert.strictEqual(star.textContent, '☆', '取消后回到空心星');
+    assert.strictEqual(star.getAttribute('aria-pressed'), 'false');
+    assert.strictEqual(favs().filter((f) => f.kind === '开源项目').length, 0, '取消后 0 项');
+    dom.window.close();
+  });
+});
+
+test('#OSS-LINK: 工作台全站搜索纳入开源项目', async () => {
+  const dom = openWorkbenchView('我的工作台');
+  const { document, window } = dom.window;
+  const input = document.querySelector('[data-workspace-search]');
+  assert.ok(input, '工作台搜索框应存在');
+  input.value = 'QA Toolkit';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await sleep(250);
+  const options = [...document.querySelectorAll('[data-workspace-choice] option')]
+    .map((o) => o.textContent).join(' ');
+  assert.match(options, /开源项目探索/, '开源项目应出现在工作台搜索候选里');
+  dom.window.close();
+});
+
+test('#OSS-LINK: 每日发现候选池构造纳入开源数据源', () => {
+  const dom = openWorkbenchView('每日发现');
+  const { document } = dom.window;
+  const names = [...document.querySelectorAll('.discover-card h3')].map((h) => h.textContent);
+  assert.ok(names.length > 0, '每日发现应有卡片');
+  // 候选池函数必须显式把 ossProjects 纳入，否则 108 个开源项目永远抽不到。
+  const fn = APP_JS.match(/function allItemsForDiscovery\(\)\s*\{[\s\S]*?\n  \}/);
+  assert.ok(fn, 'allItemsForDiscovery 函数应存在');
+  assert.match(fn[0], /data\.ossProjects/, '每日发现候选池应包含 ossProjects');
+  dom.window.close();
+});
+
+test('#237: 我的工作台独立 tab + 侧栏收藏类型筛选 + 概览', () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => b.textContent === '我的工作台');
+  assert.ok(tab, '顶栏应有独立的「我的工作台」tab');
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-workspace-search]'), '独立 tab 应渲染工作台面板');
+  assert.strictEqual(document.querySelectorAll('.ws-stats .ws-stat').length, 3, '三格概览');
+  assert.strictEqual(document.querySelector('aside.sidebar .side-title').textContent.trim(), '收藏类型');
+  const kinds = [...document.querySelectorAll('[data-ws-kind]')].map((b) => b.getAttribute('data-ws-kind'));
+  assert.ok(kinds.includes('全部') && kinds.includes('开源项目'), '侧栏应有收藏类型筛选');
+  assert.strictEqual(document.querySelector('[data-workbench-view="我的工作台"]'), null, '方案中心不再含工作台视图');
+  // 切到某个类型，面板仍在工作台 tab 内
+  const code = [...document.querySelectorAll('[data-ws-kind]')].find((b) => b.getAttribute('data-ws-kind') === '开源项目');
+  code.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  assert.ok(document.querySelector('[data-workspace-search]'), '筛选后面板仍在');
+  assert.match(document.querySelector('.meta-row').textContent, /开源项目/, '计数行标注当前类型');
+  dom.window.close();
+});
+
+test('#237: 星标收藏给出 toast 回执（收藏 / 取消）', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const star = document.querySelector('[data-oss-fav]');
+  assert.ok(star, '星标应存在');
+  star.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  let toast = document.querySelector('.app-toast.visible');
+  assert.ok(toast, '收藏后应出现 toast');
+  assert.match(toast.textContent, /已收藏至「我的工作台」/);
+  star.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  toast = document.querySelector('.app-toast.visible');
+  assert.match(toast.textContent, /已取消收藏/);
+  dom.window.close();
+});
+
+test('#237: 同仓库去重与第二篇解读角标', () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document } = dom.window;
+  const d = dom.window.APP_DATA;
+  const urls = d.ossProjects.map((p) => p.githubUrl || '');
+  assert.strictEqual(new Set(urls).size, urls.length, '同一 GitHub 仓库只允许一张卡片');
+  assert.strictEqual(d.ossProjects.length, 108);
+  assert.ok(document.querySelector('a.oss-badge-link'), '第二篇解读应渲染成角标链接');
+  assert.strictEqual(document.querySelectorAll('.oss-card').length, 108);
   dom.window.close();
 });
