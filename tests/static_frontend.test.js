@@ -680,34 +680,61 @@ test('#141: curated sections render above results and expand in place', () => {
   dom.window.close();
 });
 
-test('#247: 热点 Skill 分类汇总迁到开源项目探索（默认展示，搜索时隐藏）', async () => {
+test('#247/#249: 高星仓库精选在开源项目探索里用并排 tab 切换分组', async () => {
   const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
   const { document, window } = dom.window;
   const hot = document.querySelector('.skillhot-shell');
-  assert.ok(hot, '开源项目探索应展示热点 Skill 板块');
-  assert.ok(hot.querySelectorAll('.skillhot-card').length >= 4, '热点 Skill 卡片存在');
+  assert.ok(hot, '开源项目探索应展示高星仓库精选板块');
   assert.match(hot.querySelector('.skillhot-head').textContent, /高星仓库精选/, '#248: 模块改名');
   assert.match(hot.querySelector('.skillhot-status').textContent, /15\.2k\+ Star/, '标明收录阈值');
-  assert.strictEqual(hot.querySelectorAll('.skillhot-group').length, 3, '三组：官方 / 社区 / 测试自动化');
-  // #248: e2e-inc/e2e 作为 Star 阈值基准加入热点；超过它的仓库也一起收录
-  const names = [...hot.querySelectorAll('.skillhot-name')].map((n) => n.textContent);
-  assert.ok(names.some((t) => t.indexOf('e2e') !== -1), 'e2e (e2e-inc) 应出现在热点卡片中');
-  assert.ok(hot.querySelector('a[href="https://github.com/e2e-inc/e2e"]'), 'e2e 下载地址指向 GitHub 仓库');
-  assert.ok(hot.querySelector('a[href="https://github.com/microsoft/playwright"]'), 'Playwright（高于阈值）应展示');
-  assert.ok(hot.querySelector('a[href="https://github.com/promptfoo/promptfoo"]'), 'Promptfoo 应展示');
-  assert.ok(hot.querySelectorAll('.skillhot-card').length >= 19, '阈值以上的仓库全部展示');
+
+  // #249: 三组并排 tab，只渲染当前组
+  const tabs = [...hot.querySelectorAll('.skillhot-tabs [data-skillhot-group]')];
+  assert.deepStrictEqual(
+    tabs.map((b) => b.getAttribute('data-skillhot-group')),
+    ['官方高星基础', '社区高热实践库', '测试与自动化高星'],
+    '三组 tab 并排'
+  );
+  assert.strictEqual(tabs[0].getAttribute('aria-selected'), 'true', '默认选中第一组');
+  assert.ok(tabs.every((b) => /\d+/.test(b.querySelector('.skillhot-tab-count').textContent)), 'tab 带条数');
+  assert.strictEqual(hot.querySelectorAll('.skillhot-group').length, 1, '一次只渲染当前分组');
+  assert.strictEqual(hot.querySelectorAll('.skillhot-card').length, 5, '第一组 5 个仓库');
+  assert.strictEqual(hot.querySelector('[data-skillhot-active]').getAttribute('data-skillhot-active'), '官方高星基础');
+  assert.strictEqual(hot.querySelector('a[href="https://github.com/e2e-inc/e2e"]'), null, 'e2e 不在第一组');
+
+  // 切到「测试与自动化高星」：e2e 阈值基准与 Playwright / Promptfoo 都在
+  tabs[2].dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  let now = document.querySelector('.skillhot-shell');
+  assert.strictEqual(now.querySelector('[data-skillhot-active]').getAttribute('data-skillhot-active'), '测试与自动化高星');
+  assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 7, '第三组 7 个仓库');
+  assert.ok(now.querySelector('a[href="https://github.com/e2e-inc/e2e"]'), 'e2e 下载地址');
+  assert.ok(now.querySelector('a[href="https://github.com/microsoft/playwright"]'), 'Playwright 应展示');
+  assert.ok(now.querySelector('a[href="https://github.com/promptfoo/promptfoo"]'), 'Promptfoo 应展示');
+  assert.strictEqual(
+    now.querySelector('[data-skillhot-group="测试与自动化高星"]').getAttribute('aria-selected'),
+    'true',
+    '选中态跟随切换'
+  );
+
+  // 切到「社区高热实践库」
+  [...document.querySelectorAll('[data-skillhot-group]')]
+    .find((b) => b.getAttribute('data-skillhot-group') === '社区高热实践库')
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  now = document.querySelector('.skillhot-shell');
+  assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 7, '第二组 7 个仓库');
+  assert.ok(now.querySelector('a[href="https://github.com/VoltAgent/awesome-openclaw-skills"]'));
+
   // 板块在开源项目网格之前，作为入口；计数行仍在
   const board = document.querySelector('.toolboard');
-  const html = board.innerHTML;
-  assert.ok(html.indexOf('skillhot-shell') < html.indexOf('oss-grid'), 'Skill 板块在项目网格之前');
+  assert.ok(board.innerHTML.indexOf('skillhot-shell') < board.innerHTML.indexOf('oss-grid'), '高星仓库精选在项目网格之前');
   assert.ok(document.querySelector('[data-oss-count]'), '开源计数行保留');
 
-  // 搜索关键词后，Skill 板块让位给项目结果
+  // 搜索关键词后，板块让位给项目结果
   const input = document.querySelector('[data-oss-search]');
   input.value = 'qa-toolkit';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await new Promise((r) => setTimeout(r, 260));
-  assert.strictEqual(document.querySelector('.skillhot-shell'), null, '搜索时隐藏 Skill 板块');
+  assert.strictEqual(document.querySelector('.skillhot-shell'), null, '搜索时隐藏高星仓库精选');
   assert.strictEqual(document.querySelectorAll('.oss-card').length, 1, '项目结果仍按关键词过滤');
   dom.window.close();
 });
