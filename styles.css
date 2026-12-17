@@ -4149,3 +4149,71 @@ html[data-theme="dark"] .ann-link-btn:hover {
   background: #262b3a;
   color: #c3c8ff;
 }
+
+/* #249: 高星仓库精选——分组并排 tab 切换（替代三组纵向堆叠，省屏幕高度）。 */
+.skillhot-tabs {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 6px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 2px 0 12px;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--color-neutral-100, #f1f3f5);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.skillhot-tabs::-webkit-scrollbar { display: none; }
+
+.skillhot-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--color-text-muted, #5f6673);
+  font-size: .82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.skillhot-tab:hover { color: var(--color-text, #282a2d); }
+
+.skillhot-tab.on {
+  background: var(--color-surface, #ffffff);
+  color: var(--color-primary-soft-text, #4b52e0);
+  box-shadow: 0 1px 4px rgba(21, 48, 79, .12);
+}
+
+.skillhot-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(89, 97, 249, .12);
+  font-size: .68rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.skillhot-tab.on .skillhot-tab-count {
+  background: rgba(89, 97, 249, .16);
+}
+
+html[data-theme="dark"] .skillhot-tabs { background: #26292e; }
+html[data-theme="dark"] .skillhot-tab { color: #9aa1a9; }
+html[data-theme="dark"] .skillhot-tab:hover { color: #e6e8ea; }
+html[data-theme="dark"] .skillhot-tab.on {
+  background: #20242a;
+  color: #c3c8ff;
+  box-shadow: none;
+}
