@@ -34788,6 +34788,87 @@ window.APP_DATA = {
       "aliases": [
         "阮一峰博客"
       ]
+    },
+    {
+      "id": "tr27",
+      "name": "SegmentFault 思否",
+      "url": "https://segmentfault.com/",
+      "description": "国内开发者技术问答与分享社区，覆盖前后端、运维、移动等话题，提供问答、专栏与技术文章，是中文技术交流活跃社区。",
+      "category": "社区交流",
+      "tags": [
+        "问答",
+        "开发者社区",
+        "国内",
+        "社区交流"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "技术问答",
+          "经验交流",
+          "中文社区"
+        ]
+      },
+      "aliases": [
+        "思否"
+      ]
+    },
+    {
+      "id": "tr28",
+      "name": "菜鸟教程",
+      "url": "https://www.runoob.com/",
+      "description": "国内经典编程入门学习站，覆盖 HTML、Java、Python、SQL 等众多语言与技术的基础教程与在线实例，适合快速查阅与上手。",
+      "category": "课程平台",
+      "tags": [
+        "教程",
+        "入门",
+        "在线实例",
+        "课程平台"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "编程入门",
+          "基础教程",
+          "在线实例"
+        ]
+      },
+      "aliases": [
+        "runoob"
+      ]
+    },
+    {
+      "id": "tr29",
+      "name": "w3schools",
+      "url": "https://www.w3schools.com/",
+      "description": "全球知名的 Web 技术在线教程与参考手册站，覆盖 HTML、CSS、JavaScript、SQL 等，提供可运行的 Tryit 实例与速查手册。",
+      "category": "课程平台",
+      "tags": [
+        "教程",
+        "Web",
+        "速查手册",
+        "课程平台"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "Web 入门",
+          "在线教程",
+          "速查参考"
+        ]
+      },
+      "aliases": [
+        "W3Schools"
+      ]
     }
   ],
   "devResources": [
@@ -35198,6 +35279,88 @@ window.APP_DATA = {
           "工程实践"
         ]
       }
+    },
+    {
+      "id": "dev18",
+      "name": "OpenAPI Specification",
+      "url": "https://spec.openapis.org/oas/latest.html",
+      "description": "描述 REST API 的开放规范（原 Swagger 规范），用与语言无关的格式定义接口，是 API 设计、文档生成与代码生成的通用标准。",
+      "category": "API 与文档",
+      "tags": [
+        "OpenAPI",
+        "API 规范",
+        "标准",
+        "API 与文档"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "API 设计",
+          "接口规范",
+          "文档生成"
+        ]
+      },
+      "aliases": [
+        "OAS",
+        "Swagger Specification"
+      ]
+    },
+    {
+      "id": "dev19",
+      "name": "Stoplight",
+      "url": "https://stoplight.io/",
+      "description": "围绕 OpenAPI 的 API 设计协作平台，提供可视化建模、文档托管、Mock 服务与契约测试，帮助团队落地 API 优先开发。",
+      "category": "API 与文档",
+      "tags": [
+        "API 设计",
+        "协作",
+        "OpenAPI",
+        "API 与文档"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "API 设计",
+          "文档协作",
+          "契约测试"
+        ]
+      },
+      "aliases": [
+        "Stoplight Studio"
+      ]
+    },
+    {
+      "id": "dev20",
+      "name": "GitBook",
+      "url": "https://www.gitbook.com/",
+      "description": "基于 Git/Markdown 的文档协作与出版平台，支持版本管理、团队协作与站点发布，常用于技术文档与知识库建设。",
+      "category": "API 与文档",
+      "tags": [
+        "文档",
+        "Markdown",
+        "知识库",
+        "API 与文档"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "文档协作",
+          "知识库",
+          "技术写作"
+        ]
+      },
+      "aliases": [
+        "GitBook Docs"
+      ]
     }
   ],
   "archResources": [
@@ -35608,6 +35771,87 @@ window.APP_DATA = {
           "工程实践"
         ]
       }
+    },
+    {
+      "id": "arch18",
+      "name": "ByteByteGo",
+      "url": "https://bytebytego.com/",
+      "description": "由前 Google/Netflix 工程师 Alex Xu 出品的系统设计图解与课程站，用可视化方式讲解分布式系统、面试高频架构题与真实案例。",
+      "category": "系统设计参考",
+      "tags": [
+        "系统设计",
+        "图解",
+        "面试",
+        "系统设计参考"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "系统设计学习",
+          "架构图解",
+          "面试准备"
+        ]
+      },
+      "aliases": [
+        "Alex Xu"
+      ]
+    },
+    {
+      "id": "arch19",
+      "name": "DDIA（数据密集型应用系统设计）",
+      "url": "https://dataintensive.net/",
+      "description": "Martin Kleppmann 的经典著作《Designing Data-Intensive Applications》官方站，系统讲解可靠、可扩展、可维护数据系统的底层原理。",
+      "category": "系统设计参考",
+      "tags": [
+        "数据系统",
+        "书籍",
+        "分布式",
+        "系统设计参考"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "数据系统设计",
+          "架构原理",
+          "深入原理"
+        ]
+      },
+      "aliases": [
+        "Designing Data-Intensive Applications"
+      ]
+    },
+    {
+      "id": "arch20",
+      "name": "High Scalability",
+      "url": "http://highscalability.com/",
+      "description": "长期更新大型网站与系统的真实架构案例库，收录 Uber、Netflix、Twitter 等公司的可扩展性实践与设计权衡分析。",
+      "category": "系统设计参考",
+      "tags": [
+        "架构案例",
+        "可扩展性",
+        "博客",
+        "系统设计参考"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "架构案例",
+          "可扩展性实践",
+          "设计权衡"
+        ]
+      },
+      "aliases": [
+        "High Scalability Blog"
+      ]
     }
   ],
   "opsResources": [
@@ -36066,6 +36310,87 @@ window.APP_DATA = {
           "工程实践"
         ]
       }
+    },
+    {
+      "id": "ops20",
+      "name": "Pulumi",
+      "url": "https://www.pulumi.com/",
+      "description": "用通用编程语言（TypeScript/Python/Go 等）定义云资源的开源基础设施即代码平台，支持 AWS、Azure、GCP 与 Kubernetes，可复用软件工程实践管理基础设施。",
+      "category": "基础设施即代码",
+      "tags": [
+        "IaC",
+        "多云",
+        "编程语言",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "基础设施编排",
+          "多云部署",
+          "DevOps"
+        ]
+      },
+      "aliases": [
+        "Pulumi IaC"
+      ]
+    },
+    {
+      "id": "ops21",
+      "name": "Crossplane",
+      "url": "https://crossplane.io/",
+      "description": "基于 Kubernetes 的开源控制平面，用 CRD 声明式管理跨云基础设施与托管服务，让平台团队通过 K8s API 交付云资源。",
+      "category": "基础设施即代码",
+      "tags": [
+        "Kubernetes",
+        "控制平面",
+        "多云",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "平台工程",
+          "跨云管理",
+          "K8s 扩展"
+        ]
+      },
+      "aliases": [
+        "Crossplane.io"
+      ]
+    },
+    {
+      "id": "ops22",
+      "name": "AWS CloudFormation",
+      "url": "https://aws.amazon.com/cloudformation/",
+      "description": "AWS 官方基础设施即代码服务，用 JSON/YAML 模板声明式创建与管理 AWS 资源，按模板编排整个技术栈并支持漂移检测。",
+      "category": "基础设施即代码",
+      "tags": [
+        "AWS",
+        "IaC",
+        "模板",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AWS 资源编排",
+          "声明式部署",
+          "云资源管理"
+        ]
+      },
+      "aliases": [
+        "CloudFormation"
+      ]
     }
   ],
   "embeddedResources": [
@@ -37270,6 +37595,115 @@ window.APP_DATA = {
           "工程实践"
         ]
       }
+    },
+    {
+      "id": "sec29",
+      "name": "ISO 27001",
+      "url": "https://www.iso.org/standard/27001",
+      "description": "国际信息安全管理体系（ISMS）标准，规定建立、实施与持续改进信息安全管理体系的要求，是组织安全认证与合规的通用框架。",
+      "category": "合规标准",
+      "tags": [
+        "ISO",
+        "信息安全管理",
+        "认证",
+        "合规标准"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "安全认证",
+          "ISMS 建设",
+          "合规审计"
+        ]
+      },
+      "aliases": [
+        "ISO/IEC 27001"
+      ]
+    },
+    {
+      "id": "sec30",
+      "name": "OWASP Top 10",
+      "url": "https://owasp.org/www-project-top-ten/",
+      "description": "OWASP 发布的十大 Web 应用安全风险权威清单，定期更新，是安全测试、代码审计与合规评估的通用参考基线。",
+      "category": "合规标准",
+      "tags": [
+        "OWASP",
+        "Web 安全",
+        "风险清单",
+        "合规标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "安全基线",
+          "代码审计",
+          "风险评估"
+        ]
+      },
+      "aliases": [
+        "OWASP Top 10 Risks"
+      ]
+    },
+    {
+      "id": "sec31",
+      "name": "等保 2.0",
+      "url": "https://www.djbh.net/",
+      "description": "中国网络安全等级保护 2.0 制度，按等级对信息系统提出安全通用与扩展要求，是国内政企合规与测评的核心依据。",
+      "category": "合规标准",
+      "tags": [
+        "等保",
+        "等级保护",
+        "国内合规",
+        "合规标准"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "等级测评",
+          "等保建设",
+          "国内合规"
+        ]
+      },
+      "aliases": [
+        "网络安全等级保护",
+        "等保2.0"
+      ]
+    },
+    {
+      "id": "sec32",
+      "name": "SOC 2",
+      "url": "https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services",
+      "description": "AICPA 制定的服务组织控制报告标准，围绕安全性、可用性、保密性等信托服务准则出具审计报告，是 SaaS 服务商常见合规证明。",
+      "category": "合规标准",
+      "tags": [
+        "AICPA",
+        "审计报告",
+        "SaaS 合规",
+        "合规标准"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "服务组织审计",
+          "SaaS 合规",
+          "信托准则"
+        ]
+      },
+      "aliases": [
+        "System and Organization Controls"
+      ]
     }
   ],
   "dataAiResources": [
@@ -37944,6 +38378,87 @@ window.APP_DATA = {
           "工程实践"
         ]
       }
+    },
+    {
+      "id": "dai29",
+      "name": "Apache ECharts",
+      "url": "https://echarts.apache.org/",
+      "description": "百度开源并捐赠 Apache 的纯 JavaScript 图表库，开箱即用地提供折线、柱状、饼图到关系图、地图等丰富可视化，交互能力强。",
+      "category": "BI与可视化",
+      "tags": [
+        "图表",
+        "可视化",
+        "Apache",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "数据可视化",
+          "大屏看板",
+          "交互图表"
+        ]
+      },
+      "aliases": [
+        "ECharts"
+      ]
+    },
+    {
+      "id": "dai30",
+      "name": "Tableau",
+      "url": "https://www.tableau.com/",
+      "description": "商业化数据可视化与 BI 平台，通过拖拽式界面快速构建交互式仪表板，擅长探索式分析与可视化叙事。",
+      "category": "BI与可视化",
+      "tags": [
+        "BI",
+        "可视化",
+        "商业",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "商业智能",
+          "仪表板",
+          "探索式分析"
+        ]
+      },
+      "aliases": [
+        "Tableau Desktop"
+      ]
+    },
+    {
+      "id": "dai31",
+      "name": "DataEase",
+      "url": "https://www.dataease.cn/",
+      "description": "国产开源数据可视化分析平台，支持接多数据源、拖拽式制作仪表板与大屏，定位为易上手的开源 BI 替代方案。",
+      "category": "BI与可视化",
+      "tags": [
+        "BI",
+        "国产",
+        "开源",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "数据可视化",
+          "仪表板",
+          "大屏"
+        ]
+      },
+      "aliases": [
+        "DataEase BI"
+      ]
     }
   ],
   "mobileNetworkResources": [
@@ -38450,6 +38965,222 @@ window.APP_DATA = {
           "工程实践"
         ]
       }
+    },
+    {
+      "id": "mn22",
+      "name": "Xcode",
+      "url": "https://developer.apple.com/xcode/",
+      "description": "Apple 官方集成开发环境，用于开发 iOS、macOS、watchOS 与 tvOS 应用，内置 Swift 编译器、Interface Builder 与模拟器。",
+      "category": "iOS开发",
+      "tags": [
+        "Apple",
+        "IDE",
+        "iOS",
+        "iOS开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "原生开发",
+          "应用构建",
+          "调试"
+        ]
+      },
+      "aliases": [
+        "Xcode IDE"
+      ]
+    },
+    {
+      "id": "mn23",
+      "name": "CocoaPods",
+      "url": "https://cocoapods.org/",
+      "description": "iOS/macOS 项目广泛使用的第三方依赖管理器，通过 Podfile 声明式管理库依赖并自动集成到 Xcode 工程。",
+      "category": "iOS开发",
+      "tags": [
+        "依赖管理",
+        "Cocoa",
+        "iOS",
+        "iOS开发"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "依赖管理",
+          "库集成",
+          "Cocoa"
+        ]
+      },
+      "aliases": [
+        "Podfile"
+      ]
+    },
+    {
+      "id": "mn24",
+      "name": "Swift Package Manager",
+      "url": "https://www.swift.org/package-manager/",
+      "description": "Swift 官方跨平台依赖管理与构建工具，深度集成 Xcode，用于分发和引用 Swift 与 Objective-C 代码包。",
+      "category": "iOS开发",
+      "tags": [
+        "Swift",
+        "依赖管理",
+        "官方",
+        "iOS开发"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "依赖管理",
+          "包分发",
+          "Swift 构建"
+        ]
+      },
+      "aliases": [
+        "SwiftPM"
+      ]
+    },
+    {
+      "id": "mn25",
+      "name": "mitmproxy",
+      "url": "https://mitmproxy.org/",
+      "description": "开源交互式 HTTPS 中间人代理工具，支持拦截、查看、重放与修改 HTTP/HTTPS 流量，常用于抓包调试与接口分析。",
+      "category": "抓包与诊断",
+      "tags": [
+        "抓包",
+        "代理",
+        "开源",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "流量抓包",
+          "接口调试",
+          "HTTPS 分析"
+        ]
+      },
+      "aliases": [
+        "mitmproxy"
+      ]
+    },
+    {
+      "id": "mn26",
+      "name": "Reqable",
+      "url": "https://reqable.com/",
+      "description": "现代化跨平台 HTTP/HTTPS 抓包与 API 调试工具，界面友好，支持流量拦截、重写与 Mock，是 Charles/Fiddler 的国产替代品。",
+      "category": "抓包与诊断",
+      "tags": [
+        "抓包",
+        "API 调试",
+        "国产",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "抓包调试",
+          "API 测试",
+          "流量分析"
+        ]
+      },
+      "aliases": [
+        "Reqable 抓包"
+      ]
+    },
+    {
+      "id": "mn27",
+      "name": "jsDelivr",
+      "url": "https://www.jsdelivr.com/",
+      "description": "面向 npm、GitHub 与 WordPress 的免费开源 CDN，支持按版本固定资源、按文件范围加载，是前端静态资源加速的常用公共 CDN。",
+      "category": "CDN与内容分发",
+      "tags": [
+        "CDN",
+        "开源",
+        "前端",
+        "CDN与内容分发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "静态资源加速",
+          "开源 CDN",
+          "前端加速"
+        ]
+      },
+      "aliases": [
+        "jsDelivr CDN"
+      ]
+    },
+    {
+      "id": "mn28",
+      "name": "unpkg",
+      "url": "https://unpkg.com/",
+      "description": "面向 npm 包的免费 CDN，直接通过 URL 引用任意 npm 包的指定版本文件，常用于前端演示与快速原型加载依赖。",
+      "category": "CDN与内容分发",
+      "tags": [
+        "CDN",
+        "npm",
+        "前端",
+        "CDN与内容分发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "npm 加速",
+          "前端 CDN",
+          "静态资源"
+        ]
+      },
+      "aliases": [
+        "unpkg CDN"
+      ]
+    },
+    {
+      "id": "mn29",
+      "name": "阿里云 CDN",
+      "url": "https://www.aliyun.com/product/cdn",
+      "description": "阿里云内容分发网络服务，通过全球边缘节点加速静态与动态内容，提供 HTTPS、缓存策略、刷新预热与安全防护。",
+      "category": "CDN与内容分发",
+      "tags": [
+        "阿里云",
+        "CDN",
+        "云服务",
+        "CDN与内容分发"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "内容分发",
+          "网站加速",
+          "边缘缓存"
+        ]
+      },
+      "aliases": [
+        "阿里云内容分发网络"
+      ]
     }
   ],
   "aiCategories": [
@@ -42856,6 +43587,7 @@ window.APP_DATA = {
     "aibiao-com": "icons/aibiao-com.png",
     "aic-oceanengine-com": "icons/aic-oceanengine-com.png",
     "aichat1234-com": "icons/aichat1234-com.png",
+    "aicpa-cima-com": "icons/aicpa-cima-com.png",
     "aidaxue-com": "icons/aidaxue-com.ico",
     "aigaitushenqi-com": "icons/aigaitushenqi-com.svg",
     "aigaixie-com": "icons/aigaixie-com.png",
@@ -42989,6 +43721,7 @@ window.APP_DATA = {
     "browserstack-com": "icons/browserstack-com.png",
     "burp-suite": "icons/burp-suite.ico",
     "bylo-ai": "icons/bylo-ai.png",
+    "bytebytego-com": "icons/bytebytego-com.png",
     "caffe-berkeleyvision-org": "icons/caffe-berkeleyvision-org.png",
     "cailiaoxing-com": "icons/cailiaoxing-com.png",
     "calicat-cn": "icons/calicat-cn.png",
@@ -43061,6 +43794,7 @@ window.APP_DATA = {
     "cn-bing-com": "icons/cn-bing-com.png",
     "cn-framesprite-com": "icons/cn-framesprite-com.png",
     "cnnvd-org-cn": "icons/cnnvd-org-cn.png",
+    "cocoapods-org": "icons/cocoapods-org.png",
     "coda-io": "icons/coda-io.png",
     "code-claude-com": "icons/code-claude-com.png",
     "code-fittentech-com": "icons/code-fittentech-com.png",
@@ -43107,6 +43841,7 @@ window.APP_DATA = {
     "creatifyone-com": "icons/creatifyone-com.png",
     "creator-nightcafe-studio": "icons/creator-nightcafe-studio.png",
     "cronai-ai": "icons/cronai-ai.svg",
+    "crossplane-io": "icons/crossplane-io.png",
     "cscxigua-com": "icons/cscxigua-com.png",
     "csdn-net": "icons/csdn-net.ico",
     "csrc-nist-gov": "icons/csrc-nist-gov.png",
@@ -43129,7 +43864,9 @@ window.APP_DATA = {
     "dashi-aliyun-com": "icons/dashi-aliyun-com.ico",
     "databricks-com": "icons/databricks-com.png",
     "datacamp-com": "icons/datacamp-com.png",
+    "dataease-cn": "icons/dataease-cn.png",
     "dataify-com": "icons/dataify-com.png",
+    "dataintensive-net": "icons/dataintensive-net.png",
     "debuild-app": "icons/debuild-app.png",
     "decktopus-com": "icons/decktopus-com.png",
     "deepai-org": "icons/deepai-org.png",
@@ -43168,6 +43905,7 @@ window.APP_DATA = {
     "dis-chatdesks-cn": "icons/dis-chatdesks-cn.png",
     "dis-csqixiang-cn": "icons/dis-csqixiang-cn.png",
     "djangoproject-com": "icons/djangoproject-com.png",
+    "djbh-net": "icons/djbh-net.png",
     "dmxapi-cn": "icons/dmxapi-cn.png",
     "docker-com": "icons/docker-com.svg",
     "docs-anthropic-com": "icons/docs-anthropic-com.png",
@@ -43208,6 +43946,7 @@ window.APP_DATA = {
     "eazo-ai": "icons/eazo-ai.png",
     "ebcloud-com": "icons/ebcloud-com.png",
     "ebsynth-com": "icons/ebsynth-com.ico",
+    "echarts-apache-org": "icons/echarts-apache-org.png",
     "ecloud-10086-cn": "icons/ecloud-10086-cn.png",
     "editage-cn": "icons/editage-cn.ico",
     "edrawsoft-cn": "icons/edrawsoft-cn.png",
@@ -43292,6 +44031,7 @@ window.APP_DATA = {
     "giiso-com": "icons/giiso-com.png",
     "gikyapi-com": "icons/gikyapi-com.png",
     "git-scm-com": "icons/git-scm-com.ico",
+    "gitbook-com": "icons/gitbook-com.png",
     "gitfluence-com": "icons/gitfluence-com.ico",
     "github-com": "icons/github-com.png",
     "gitmind-cn": "icons/gitmind-cn.ico",
@@ -43335,6 +44075,7 @@ window.APP_DATA = {
     "hiddendoor-co": "icons/hiddendoor-co.png",
     "higgsfield-com": "icons/higgsfield-com.ico",
     "highreach-ai": "icons/highreach-ai.png",
+    "highscalability-com": "icons/highscalability-com.png",
     "hihaibao-com": "icons/hihaibao-com.png",
     "hocoos-com": "icons/hocoos-com.png",
     "holopix-cn": "icons/holopix-cn.png",
@@ -43401,6 +44142,7 @@ window.APP_DATA = {
     "isc-org": "icons/isc-org.png",
     "isheji-com": "icons/isheji-com.png",
     "islide-cc": "icons/islide-cc.png",
+    "iso-org": "icons/iso-org.png",
     "istio-io": "icons/istio-io.png",
     "istqb-org": "icons/istqb-org.png",
     "itingnao-com": "icons/itingnao-com.ico",
@@ -43425,6 +44167,7 @@ window.APP_DATA = {
     "joypix-com": "icons/joypix-com.svg",
     "jpghd-com": "icons/jpghd-com.png",
     "js-design": "icons/js-design.png",
+    "jsdelivr-com": "icons/jsdelivr-com.png",
     "jucloud-cgref-cn": "icons/jucloud-cgref-cn.png",
     "juejin-cn": "icons/juejin-cn.png",
     "juhuo-cn": "icons/juhuo-cn.png",
@@ -43611,6 +44354,7 @@ window.APP_DATA = {
     "miora-design": "icons/miora-design.png",
     "miro-com": "icons/miro-com.png",
     "mirrordraw-cn": "icons/mirrordraw-cn.png",
+    "mitmproxy-org": "icons/mitmproxy-org.png",
     "mixboard-google-com": "icons/mixboard-google-com.png",
     "ml-explore-github-io": "icons/ml-explore-github-io.png",
     "mlflow-org": "icons/mlflow-org.png",
@@ -43830,6 +44574,7 @@ window.APP_DATA = {
     "promptvine-com": "icons/promptvine-com.svg",
     "publicprompts-art": "icons/publicprompts-art.png",
     "pulsemcp-com": "icons/pulsemcp-com.ico",
+    "pulumi-com": "icons/pulumi-com.png",
     "pytest-org": "icons/pytest-org.png",
     "pytorch-org": "icons/pytorch-org.png",
     "qa_toolkit_logo": "icons/qa_toolkit_logo.webp",
@@ -43878,6 +44623,7 @@ window.APP_DATA = {
     "renoise-ai": "icons/renoise-ai.png",
     "replika-com": "icons/replika-com.png",
     "replit-com": "icons/replit-com.png",
+    "reqable-com": "icons/reqable-com.png",
     "research-nvidia-com": "icons/research-nvidia-com.png",
     "research-stability-ai": "icons/research-stability-ai.png",
     "resemble-ai": "icons/resemble-ai.png",
@@ -43898,6 +44644,7 @@ window.APP_DATA = {
     "ruanyifeng-com": "icons/ruanyifeng-com.ico",
     "rubriq-com": "icons/rubriq-com.ico",
     "runninghub-com": "icons/runninghub-com.svg",
+    "runoob-com": "icons/runoob-com.png",
     "runwayml-com": "icons/runwayml-com.png",
     "rytr-me": "icons/rytr-me.png",
     "safurai-com": "icons/safurai-com.png",
@@ -43915,6 +44662,7 @@ window.APP_DATA = {
     "seede-ai": "icons/seede-ai.png",
     "seelesai-go-link": "icons/seelesai-go-link.png",
     "segger-com": "icons/segger-com.png",
+    "segmentfault-com": "icons/segmentfault-com.png",
     "seko-cgref-cn": "icons/seko-cgref-cn.png",
     "selecttranslate-com": "icons/selecttranslate-com.png",
     "selenium-dev": "icons/selenium-dev.png",
@@ -43985,6 +44733,7 @@ window.APP_DATA = {
     "stepfun-com": "icons/stepfun-com.png",
     "stitch-withgoogle-com": "icons/stitch-withgoogle-com.png",
     "stockimg-ai": "icons/stockimg-ai.png",
+    "stoplight-io": "icons/stoplight-io.png",
     "streamlake-com": "icons/streamlake-com.png",
     "structurizr-com": "icons/structurizr-com.png",
     "studio-wanaka-app": "icons/studio-wanaka-app.png",
@@ -44095,6 +44844,7 @@ window.APP_DATA = {
     "udio-com": "icons/udio-com.png",
     "uizard-io": "icons/uizard-io.ico",
     "undress-app": "icons/undress-app.png",
+    "unpkg-com": "icons/unpkg-com.png",
     "unscreen-com": "icons/unscreen-com.png",
     "updream-cgref-cn": "icons/updream-cgref-cn.png",
     "upscale-media": "icons/upscale-media.png",
@@ -44141,6 +44891,7 @@ window.APP_DATA = {
     "vozo-ai": "icons/vozo-ai.ico",
     "vrew-voyagerx-com": "icons/vrew-voyagerx-com.ico",
     "vuejs-org": "icons/vuejs-org.svg",
+    "w3schools-com": "icons/w3schools-com.png",
     "waclaw-ihuiwa-com": "icons/waclaw-ihuiwa-com.png",
     "wandb-ai": "icons/wandb-ai.png",
     "wanderboat-ai": "icons/wanderboat-ai.png",
