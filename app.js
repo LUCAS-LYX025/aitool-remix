@@ -187,6 +187,8 @@
     decisionReplayPicks: [],
     // #OSS-SEARCH: 开源项目探索的关键词，与分类胶囊叠加生效
     ossQuery: '',
+    // #249: 高星仓库精选当前选中的分组 tab（空 = 第一组）
+    skillHotGroup: '',
     // #240: 前线快报的来源筛选 / 关键词 / 已展开条数
     // #244: 来源/区域多选（null = 全选），时间范围，刷新中标记
     newsFeeds: null,
@@ -1236,37 +1238,49 @@
   function skillHotspotsHtml() {
     const groups = data.skillHotspots || [];
     if (!groups.length || state.activeTab !== '开源项目探索') return '';
-    const sections = groups.map((group) => {
-      const cards = (group.items || []).map((item) => {
-        const name = escapeHtml(item.name || '未命名 Skill');
-        const star = escapeHtml(item.star || 'N/A');
-        const archived = item.archived ? '<span class="skillhot-archived">已归档</span>' : '';
-        const url = sanitizeHttpUrl(item.downloadUrl || '');
-        const download = url
-          ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">下载地址</a>`
-          : '下载地址待补充';
-        const cmd = item.downloadCmd
-          ? `<div class="skillhot-row">命令：<code>${escapeHtml(item.downloadCmd)}</code></div>`
-          : '';
-        const fresh = item.freshAt
-          ? `<div class="skillhot-row">最近提交：${escapeHtml(item.freshAt)}</div>`
-          : '';
-        const tags = (item.scenarios || []).slice(0, 5)
-          .map((x) => `<span class="skillhot-tag">${escapeHtml(x)}</span>`).join('');
-        return `<article class="skillhot-card">
+    // #249: 三组仓库改成并排 tab 切换（原生 tablist 语义），一次只铺当前组，省纵向空间。
+    const activeCat = groups.some((g) => (g.category || '热点分类') === state.skillHotGroup)
+      ? state.skillHotGroup
+      : (groups[0].category || '热点分类');
+    const tabs = groups
+      .map((group) => {
+        const cat = group.category || '热点分类';
+        const on = cat === activeCat;
+        return `<button type="button" class="skillhot-tab${on ? ' on' : ''}" data-skillhot-group="${escapeHtml(cat)}" role="tab" aria-selected="${on}">${escapeHtml(cat)}<span class="skillhot-tab-count">${(group.items || []).length}</span></button>`;
+      })
+      .join('');
+    const active = groups.find((g) => (g.category || '热点分类') === activeCat) || groups[0];
+    const cards = (active.items || []).map((item) => {
+      const name = escapeHtml(item.name || '未命名 Skill');
+      const star = escapeHtml(item.star || 'N/A');
+      const archived = item.archived ? '<span class="skillhot-archived">已归档</span>' : '';
+      const url = sanitizeHttpUrl(item.downloadUrl || '');
+      const download = url
+        ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">下载地址</a>`
+        : '下载地址待补充';
+      const cmd = item.downloadCmd
+        ? `<div class="skillhot-row">命令：<code>${escapeHtml(item.downloadCmd)}</code></div>`
+        : '';
+      const fresh = item.freshAt
+        ? `<div class="skillhot-row">最近提交：${escapeHtml(item.freshAt)}</div>`
+        : '';
+      const tags = (item.scenarios || []).slice(0, 5)
+        .map((x) => `<span class="skillhot-tag">${escapeHtml(x)}</span>`).join('');
+      return `<article class="skillhot-card">
           <div class="skillhot-top"><div class="skillhot-name">${name}${archived}</div><span class="skillhot-star">⭐ ${star}</span></div>
           <div class="skillhot-desc">${escapeHtml(item.summary || '暂无说明')}</div>
           <div class="skillhot-row">下载：${download}</div>${cmd}${fresh}
           <div class="skillhot-tags">${tags}</div></article>`;
-      }).join('');
-      const stamp = group.updatedAt ? ` · 更新于 ${escapeHtml(group.updatedAt)}` : '';
-      return `<section class="skillhot-group">
-        <div class="skillhot-group-title">${escapeHtml(group.category || '热点分类')}${stamp}</div>
-        <div class="skillhot-grid">${cards}</div></section>`;
     }).join('');
+    const stamp = active.updatedAt ? ` · 更新于 ${escapeHtml(active.updatedAt)}` : '';
     return `<section class="skillhot-shell">
       <div class="skillhot-head">高星仓库精选<span class="skillhot-status">按 Star 初筛 · 收录 15.2k+ Star 仓库 · 静态版展示内置快照，Streamlit 版每 60 分钟自动更新</span></div>
-      ${sections}</section>`;
+      <div class="skillhot-tabs" role="tablist" aria-label="仓库分组">${tabs}</div>
+      <section class="skillhot-group" role="tabpanel" data-skillhot-active="${escapeHtml(activeCat)}">
+        <div class="skillhot-group-title">${escapeHtml(activeCat)}${stamp}</div>
+        <div class="skillhot-grid">${cards}</div>
+      </section>
+    </section>`;
   }
 
   function curatedSectionsHtml() {
@@ -3405,6 +3419,14 @@
         const anchor = app.querySelector('.daily-digest');
         if (anchor && anchor.scrollIntoView) anchor.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
+      return;
+    }
+
+    // #249: 高星仓库精选分组 tab——并排切换，只渲染当前组卡片。
+    const skillHotTab = event.target.closest('[data-skillhot-group]');
+    if (skillHotTab) {
+      state.skillHotGroup = skillHotTab.getAttribute('data-skillhot-group') || '';
+      render();
       return;
     }
 
