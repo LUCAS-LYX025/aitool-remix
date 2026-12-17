@@ -42272,7 +42272,7 @@ window.APP_DATA = {
           },
           {
             "label": "开源项目探索",
-            "text": "收录 GitHub 开源项目与热点 Skill 分类汇总，按领域浏览，一键直达仓库与中文实战解读。"
+            "text": "收录 GitHub 开源项目与高星仓库精选（Skill / MCP / 测试自动化），按领域浏览，一键直达仓库与中文实战解读。"
           },
           {
             "label": "前线快报",
@@ -42329,7 +42329,7 @@ window.APP_DATA = {
             "text": "测试与 AI 实践相关的整理会同步发在 CSDN 博客和微信公众号，站点这边保持精简。"
           }
         ],
-        "footer": "仓库：github.com/LUCAS-LYX025/aitool-remix"
+        "footer": "作者主页：github.com/LUCAS-LYX025 · 站点仓库：github.com/LUCAS-LYX025/aitool-remix"
       },
       {
         "id": "follow",
@@ -42344,7 +42344,9 @@ window.APP_DATA = {
             "desc": "开源项目深度解读、AI 工具评测与测试开发实践长文，持续更新。",
             "image": "assets/promo-csdn.png",
             "alt": "CSDN 博客二维码",
-            "hint": "扫码查看博客主页"
+            "hint": "扫码查看博客主页",
+            "href": "https://thundergod-lyx.blog.csdn.net/",
+            "linkLabel": "前往 CSDN 博客"
           },
           {
             "badge": "微信公众号",
@@ -42355,7 +42357,17 @@ window.APP_DATA = {
             "hint": "微信扫一扫关注公众号"
           }
         ],
-        "footer": "长按二维码可直接识别；也欢迎把站点分享给身边做 AI 与测试的朋友。"
+        "footer": "长按二维码可直接识别；也欢迎把站点分享给身边做 AI 与测试的朋友。",
+        "links": [
+          {
+            "label": "CSDN 博客主页",
+            "href": "https://thundergod-lyx.blog.csdn.net/"
+          },
+          {
+            "label": "GitHub 主页",
+            "href": "https://github.com/LUCAS-LYX025/"
+          }
+        ]
       }
     ]
   },
@@ -43882,12 +43894,12 @@ window.APP_DATA = {
   "skillHotspots": [
     {
       "category": "官方高星基础",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-17",
       "items": [
         {
           "id": "hs1",
           "name": "Anthropic Skills",
-          "star": "≈203k",
+          "star": "≈208.8k",
           "summary": "Claude Skill 官方基线仓库，覆盖结构、权限、版本组织与示例，适合作为团队统一 Skill 标准的起点。",
           "downloadUrl": "https://github.com/anthropics/skills",
           "downloadCmd": "git clone https://github.com/anthropics/skills.git",
@@ -43895,25 +43907,55 @@ window.APP_DATA = {
             "团队 Skill 标准化与模板库建设",
             "新项目 Skill 脚手架",
             "企业内网 Skill 合规落地"
-          ]
+          ],
+          "freshAt": "2026-12-05 01:29"
+        },
+        {
+          "id": "hs9",
+          "name": "Claude Code",
+          "star": "≈159.5k",
+          "summary": "Anthropic 官方终端 Agent 编程工具，能读代码库、改文件、跑命令，适合把 Skill 与工程流程直接落到日常开发里。",
+          "downloadUrl": "https://github.com/anthropics/claude-code",
+          "downloadCmd": "git clone https://github.com/anthropics/claude-code.git",
+          "scenarios": [
+            "终端 Agent 编程与重构",
+            "Skill / 插件工作流落地",
+            "团队研发提效"
+          ],
+          "freshAt": "2026-12-17 08:54"
         },
         {
           "id": "hs2",
           "name": "Anthropic Claude Cookbooks",
-          "star": "≈55.5k",
+          "star": "≈56.4k",
           "summary": "官方场景化范例集合，强调“可运行、可复用”的任务模板，适合快速验证业务流程与提示策略。",
           "downloadUrl": "https://github.com/anthropics/claude-cookbooks",
           "downloadCmd": "git clone https://github.com/anthropics/claude-cookbooks.git",
           "scenarios": [
-            "客服/运营流程自动化原型",
+            "客服 / 运营流程自动化原型",
             "工作流提示词模板沉淀",
             "多场景 A/B 提示实验"
-          ]
+          ],
+          "freshAt": "2026-12-16 02:39"
+        },
+        {
+          "id": "hs4",
+          "name": "Claude Plugins Official Directory",
+          "star": "≈50k",
+          "summary": "官方插件目录，集中给出插件来源与安装说明，适合做“可控扩展能力”选型清单。",
+          "downloadUrl": "https://github.com/anthropics/claude-plugins-official",
+          "downloadCmd": "git clone https://github.com/anthropics/claude-plugins-official.git",
+          "scenarios": [
+            "插件选型与合规评审",
+            "插件白名单维护",
+            "团队统一安装入口"
+          ],
+          "freshAt": "2026-12-17 01:35"
         },
         {
           "id": "hs3",
           "name": "Anthropic Courses",
-          "star": "≈23.2k",
+          "star": "≈23.8k",
           "summary": "官方课程仓库，偏“教学 + 实战”路线，覆盖 Agent、评估、生产化实践，适合团队培养与入门上手。",
           "downloadUrl": "https://github.com/anthropics/courses",
           "downloadCmd": "git clone https://github.com/anthropics/courses.git",
@@ -43922,44 +43964,75 @@ window.APP_DATA = {
             "新人入门路线设计",
             "技术分享与学习打卡"
           ],
+          "freshAt": "2026-08-28 17:37",
           "archived": true
-        },
-        {
-          "id": "hs4",
-          "name": "Claude Plugins Official Directory",
-          "star": "≈48.8k",
-          "summary": "官方插件目录，集中给出插件来源与安装说明，适合做“可控扩展能力”选型清单。",
-          "downloadUrl": "https://github.com/anthropics/claude-plugins-official",
-          "downloadCmd": "git clone https://github.com/anthropics/claude-plugins-official.git",
-          "scenarios": [
-            "插件选型与合规评审",
-            "插件白名单维护",
-            "团队统一安装入口"
-          ]
         }
       ]
     },
     {
       "category": "社区高热实践库",
-      "updatedAt": "2026-12-01",
+      "updatedAt": "2026-12-17",
       "items": [
+        {
+          "id": "hs12",
+          "name": "Addy Osmani Agent Skills",
+          "star": "≈125.3k",
+          "summary": "面向 AI 编码 Agent 的生产级工程 Skill 集，覆盖代码审查、测试、性能与发布等开发实践。",
+          "downloadUrl": "https://github.com/addyosmani/agent-skills",
+          "downloadCmd": "git clone https://github.com/addyosmani/agent-skills.git",
+          "scenarios": [
+            "工程规范 Skill 化",
+            "代码审查与质量门禁",
+            "研发流程标准化"
+          ],
+          "freshAt": "2026-12-03 13:46"
+        },
+        {
+          "id": "hs13",
+          "name": "Awesome MCP Servers",
+          "star": "≈99.3k",
+          "summary": "社区维护的 MCP Server 大全，按场景汇总可接入 Claude、Cursor 等客户端的工具服务。",
+          "downloadUrl": "https://github.com/punkpeye/awesome-mcp-servers",
+          "downloadCmd": "git clone https://github.com/punkpeye/awesome-mcp-servers.git",
+          "scenarios": [
+            "MCP 服务选型",
+            "给 Agent 接外部工具",
+            "MCP 生态盘点"
+          ],
+          "freshAt": "2026-12-17 05:59"
+        },
+        {
+          "id": "hs14",
+          "name": "Model Context Protocol Servers",
+          "star": "≈92.9k",
+          "summary": "MCP 官方参考 Server 集合，覆盖文件、数据库、搜索等常用能力，是自建 MCP 服务的基线示例。",
+          "downloadUrl": "https://github.com/modelcontextprotocol/servers",
+          "downloadCmd": "git clone https://github.com/modelcontextprotocol/servers.git",
+          "scenarios": [
+            "MCP 服务开发参考",
+            "Agent 工具链搭建",
+            "协议能力验证"
+          ],
+          "freshAt": "2026-12-13 17:08"
+        },
         {
           "id": "hs5",
           "name": "ComposioHQ awesome-claude-skills",
-          "star": "≈80.7k",
+          "star": "≈81.8k",
           "summary": "社区高活跃聚合清单，覆盖开发、自动化、生产力等多领域，是快速筛选热门 Skill 的首选入口。",
-          "downloadUrl": "https://github.com/composiohq/awesome-claude-skills",
-          "downloadCmd": "git clone https://github.com/composiohq/awesome-claude-skills.git",
+          "downloadUrl": "https://github.com/ComposioHQ/awesome-claude-skills",
+          "downloadCmd": "git clone https://github.com/ComposioHQ/awesome-claude-skills.git",
           "scenarios": [
             "热点 Skill 快速发现",
-            "按场景选型（开发/运营/写作）",
+            "按场景选型（开发 / 运营 / 写作）",
             "竞品能力盘点"
-          ]
+          ],
+          "freshAt": "2026-09-18 15:16"
         },
         {
           "id": "hs6",
           "name": "Awesome Claude Code",
-          "star": "≈59.1k",
+          "star": "≈60.2k",
           "summary": "面向 Claude Code 生态的高热清单，聚焦工程提效、代码工作流与工具链集成。",
           "downloadUrl": "https://github.com/hesreallyhim/awesome-claude-code",
           "downloadCmd": "git clone https://github.com/hesreallyhim/awesome-claude-code.git",
@@ -43967,12 +44040,27 @@ window.APP_DATA = {
             "研发流程提效",
             "代码审查与测试协同",
             "工程化工具链补齐"
-          ]
+          ],
+          "freshAt": "2026-12-17 11:07"
+        },
+        {
+          "id": "hs11",
+          "name": "Awesome OpenClaw Skills",
+          "star": "≈54.3k",
+          "summary": "OpenClaw 生态高星 Skill 合集，覆盖 5,400+ 个已筛选分类的 Skill，适合按场景快速查找现成能力。",
+          "downloadUrl": "https://github.com/VoltAgent/awesome-openclaw-skills",
+          "downloadCmd": "git clone https://github.com/VoltAgent/awesome-openclaw-skills.git",
+          "scenarios": [
+            "OpenClaw Skill 检索",
+            "按分类挑选现成能力",
+            "搭个人自动化工作流"
+          ],
+          "freshAt": "2026-12-13 12:05"
         },
         {
           "id": "hs7",
           "name": "travisvn awesome-claude-skills",
-          "star": "≈16k",
+          "star": "≈16.1k",
           "summary": "社区精选 Skill 目录，结构清晰、入门友好，适合先小范围试点再扩展到团队。",
           "downloadUrl": "https://github.com/travisvn/awesome-claude-skills",
           "downloadCmd": "git clone https://github.com/travisvn/awesome-claude-skills.git",
@@ -43980,7 +44068,112 @@ window.APP_DATA = {
             "个人工作流强化",
             "小团队试点落地",
             "场景化 Skill 组合搭建"
-          ]
+          ],
+          "freshAt": "2026-04-29 03:30"
+        }
+      ]
+    },
+    {
+      "category": "测试与自动化高星",
+      "updatedAt": "2026-12-17",
+      "items": [
+        {
+          "id": "hs15",
+          "name": "Playwright",
+          "star": "≈102.7k",
+          "summary": "微软开源的 Web 测试与自动化框架，支持 Chromium、Firefox、WebKit 多浏览器并行，适合端到端测试落地。",
+          "downloadUrl": "https://github.com/microsoft/playwright",
+          "downloadCmd": "git clone https://github.com/microsoft/playwright.git",
+          "scenarios": [
+            "Web E2E 自动化",
+            "多浏览器回归测试",
+            "CI 持续测试"
+          ],
+          "freshAt": "2026-12-17 09:55"
+        },
+        {
+          "id": "hs17",
+          "name": "Cypress",
+          "star": "≈51.1k",
+          "summary": "面向前端开发者的一体化 E2E 测试框架，调试体验好、上手快，适合前端与 QA 协作做回归测试。",
+          "downloadUrl": "https://github.com/cypress-io/cypress",
+          "downloadCmd": "git clone https://github.com/cypress-io/cypress.git",
+          "scenarios": [
+            "前端 E2E 测试",
+            "组件测试与回归",
+            "开发自测流水线"
+          ],
+          "freshAt": "2026-12-17 10:17"
+        },
+        {
+          "id": "hs16",
+          "name": "Playwright MCP",
+          "star": "≈41.1k",
+          "summary": "Playwright 官方 MCP Server，让 AI Agent 通过浏览器自动化做页面操作与验证，适合 Agent 驱动的测试与巡检。",
+          "downloadUrl": "https://github.com/microsoft/playwright-mcp",
+          "downloadCmd": "git clone https://github.com/microsoft/playwright-mcp.git",
+          "scenarios": [
+            "AI Agent 操作浏览器",
+            "自动化巡检与冒烟",
+            "UI 测试用例生成"
+          ],
+          "freshAt": "2026-12-16 04:27"
+        },
+        {
+          "id": "hs18",
+          "name": "Grafana k6",
+          "star": "≈32.6k",
+          "summary": "Grafana 开源性能压测工具，用 Go 与 JavaScript 编写脚本，适合接口压测与 SLA 验证。",
+          "downloadUrl": "https://github.com/grafana/k6",
+          "downloadCmd": "git clone https://github.com/grafana/k6.git",
+          "scenarios": [
+            "接口性能压测",
+            "容量评估与基准测试",
+            "CI 性能门禁"
+          ],
+          "freshAt": "2026-12-16 02:03"
+        },
+        {
+          "id": "hs20",
+          "name": "Promptfoo",
+          "star": "≈28.5k",
+          "summary": "AI 应用评测与红队工具，测试 Prompt、Agent 与 RAG 输出，支持对比模型与安全扫描。",
+          "downloadUrl": "https://github.com/promptfoo/promptfoo",
+          "downloadCmd": "git clone https://github.com/promptfoo/promptfoo.git",
+          "scenarios": [
+            "Prompt / Agent 评测",
+            "RAG 质量回归",
+            "AI 安全红队扫描"
+          ],
+          "freshAt": "2026-12-17 07:47"
+        },
+        {
+          "id": "hs19",
+          "name": "Midscene",
+          "star": "≈16k",
+          "summary": "用自然语言驱动 UI 的 E2E 测试与自动化工具，支持 AI 理解页面并执行操作，适合低代码自动化测试。",
+          "downloadUrl": "https://github.com/web-infra-dev/midscene",
+          "downloadCmd": "git clone https://github.com/web-infra-dev/midscene.git",
+          "scenarios": [
+            "自然语言 E2E 测试",
+            "AI UI 自动化",
+            "多端页面操作验证"
+          ],
+          "freshAt": "2026-12-16 18:53"
+        },
+        {
+          "id": "hs8",
+          "name": "e2e (e2e-inc)",
+          "star": "≈15.2k",
+          "summary": "开源端到端测试框架，覆盖 Web、移动端与桌面端；支持精确 locator 与自然语言步骤混写，适合自动化测试与 AI 驱动 UI 测试落地。",
+          "downloadUrl": "https://github.com/e2e-inc/e2e",
+          "downloadCmd": "git clone https://github.com/e2e-inc/e2e.git",
+          "scenarios": [
+            "Web / 移动端 E2E 自动化",
+            "自然语言测试步骤编排",
+            "AI Agent 驱动 UI 测试"
+          ],
+          "freshAt": "2026-12-17 11:12"
         }
       ]
     }
