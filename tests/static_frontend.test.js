@@ -1519,12 +1519,12 @@ test('#OSS: 开源项目探索搜索框过滤、计数与分类叠加', async ()
   const input = document.querySelector('[data-oss-search]');
   assert.ok(input, 'OSS tab should render a search box');
   const count = () => document.querySelector('[data-oss-count]').textContent;
-  assert.match(count(), /108 \/ 108/, 'baseline should show 108 deduped projects');
+  assert.match(count(), /109 \/ 109/, 'baseline should show 109 projects (OpenSpec split into two)');
 
   input.value = 'qa-toolkit';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await sleep(250);
-  assert.match(count(), /1 \/ 108/, 'URL keyword should match QA Toolkit');
+  assert.match(count(), /1 \/ 109/, 'URL keyword should match QA Toolkit');
   assert.strictEqual(document.querySelectorAll('.oss-card').length, 1);
   assert.ok(document.querySelector('[data-oss-search]'), 'search input survives re-render');
 
@@ -1533,25 +1533,40 @@ test('#OSS: 开源项目探索搜索框过滤、计数与分类叠加', async ()
     .find((b) => b.getAttribute('data-oss-cat') === '硬件 / 创意 DIY');
   chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   await sleep(50);
-  assert.match(count(), /0 \/ 108/, 'category + keyword should intersect');
+  assert.match(count(), /0 \/ 109/, 'category + keyword should intersect');
 
   dom.window.close();
 });
 
-test('#OSS: 双仓库条目渲染第二个 GitHub 入口', () => {
+test('#OSS: OpenSpec 与 Superpowers 拆成两张独立卡片', () => {
   const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
   const { document, window } = dom.window;
   const input = document.querySelector('[data-oss-search]');
   input.value = 'OpenSpec';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   return sleep(250).then(() => {
-    const buttons = [...document.querySelectorAll('.oss-btn')];
-    assert.strictEqual(buttons.length, 3, 'GitHub + second GitHub + 中文解读（收藏已改为封面星标）');
+    const cards = [...document.querySelectorAll('.oss-card')];
+    const openSpecCard = cards.find((c) => [...c.querySelectorAll('.oss-btn')]
+      .some((b) => (b.getAttribute('href') || '').includes('Fission-AI/OpenSpec')));
+    assert.ok(openSpecCard, 'OpenSpec 关键词命中其独立卡片');
+    const buttons = [...openSpecCard.querySelectorAll('.oss-btn')];
+    assert.strictEqual(buttons.length, 2, '单卡片只保留 GitHub + 中文解读，不再有第二个 GitHub 按钮');
     assert.match(buttons[0].textContent, /GitHub ↗/);
-    assert.match(buttons[1].textContent, /GitHub ② ↗/);
-    assert.ok(buttons[1].getAttribute('href').includes('obra/superpowers'));
+    assert.ok(!buttons.some((b) => /GitHub ②/.test(b.textContent)), '拆条后不再有 GitHub ② 双入口');
     assert.ok(document.querySelector('.oss-star'), '收藏星标仍在封面右上角');
-    dom.window.close();
+
+    // Superpowers 作为独立卡片，有自己的 GitHub 链接与 stars
+    input.value = 'superpowers';
+    input.dispatchEvent(new window.Event('input', { bubbles: true }));
+    return sleep(250).then(() => {
+      const spCards = [...document.querySelectorAll('.oss-card')];
+      const spCard = spCards.find((c) => [...c.querySelectorAll('.oss-btn')]
+        .some((b) => (b.getAttribute('href') || '').includes('obra/superpowers')));
+      assert.ok(spCard, 'Superpowers 独立成一张卡片并直连其仓库');
+      // 两张卡片各有独立 GitHub 链接，互不为第二入口
+      assert.ok(openSpecCard !== spCard, 'OpenSpec 与 Superpowers 是两张不同的卡片');
+      dom.window.close();
+    });
   });
 });
 
@@ -1649,9 +1664,9 @@ test('#237: 同仓库去重与第二篇解读角标', () => {
   const d = dom.window.APP_DATA;
   const urls = d.ossProjects.map((p) => p.githubUrl || '');
   assert.strictEqual(new Set(urls).size, urls.length, '同一 GitHub 仓库只允许一张卡片');
-  assert.strictEqual(d.ossProjects.length, 108);
+  assert.strictEqual(d.ossProjects.length, 109);
   assert.ok(document.querySelector('a.oss-badge-link'), '第二篇解读应渲染成角标链接');
-  assert.strictEqual(document.querySelectorAll('.oss-card').length, 108);
+  assert.strictEqual(document.querySelectorAll('.oss-card').length, 109);
   dom.window.close();
 });
 
