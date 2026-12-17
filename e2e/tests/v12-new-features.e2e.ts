@@ -45,15 +45,10 @@ test.describe('v1.2.0 新特性', () => {
     await expect(screen.getByRole('heading', '场景配方库')).toBeVisible();
   });
 
-  test('首页资源计数文案一致（数据口径）', async ({ app, screen }) => {
+  test('#247: 首页不再展示收录量统计文案', async ({ app, screen }) => {
     await app.open();
-    // hero 动态总数与 promo 静态文案必须一致，否则用户看到两个数
-    const heroTotal = await screen.getByText('共收录', { exact: false }).first().textContent();
-    const promo = await screen.getByText('每周自动巡检', { exact: false }).last().textContent();
-    const heroNum = (heroTotal || '').match(/共收录\s*(\d+)/);
-    const promoNum = (promo || '').match(/(\d+)\s*个资源/);
-    expect(heroNum, 'hero 应含资源总数').not.toBeNull();
-    expect(promoNum, 'promo 应含资源总数').not.toBeNull();
-    expect(heroNum![1], 'hero 与 promo 的资源总数必须一致').toBe(promoNum![1]);
+    await expect(screen.getByText('共收录', { exact: false })).toHaveCount(0);
+    await expect(screen.getByText('每周自动巡检', { exact: false })).toHaveCount(0);
+    await expect(screen.getByRole('tab', 'AI资源库')).toBeVisible();
   });
 });

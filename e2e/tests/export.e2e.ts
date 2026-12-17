@@ -38,8 +38,9 @@ test.describe('对比表导出与数据新鲜度', () => {
     await expect(exportBtn).toHaveCount(0);
   });
 
-  test('首页展示真实的链接核验日期或兜底文案', async ({ app, screen }) => {
+  test('#247: 首页不再展示链接核验日期 / 每周巡检统计行', async ({ app, screen }) => {
     await app.open();
-    await expect(screen.getByText(/最近核验 \d{4}-\d{2}-\d{2}|每周自动巡检链接/)).toBeVisible();
+    await expect(screen.getByText('共收录', { exact: false })).toHaveCount(0);
+    await expect(screen.getByText('每周自动巡检', { exact: false })).toHaveCount(0);
   });
 });
