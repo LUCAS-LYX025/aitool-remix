@@ -270,7 +270,7 @@ flowchart LR
 | --- | --- | --- |
 | 入口 | 「我的工作台」的收藏默认存在浏览器 localStorage；登录 WorkBuddy 账号后会写入云数据库 `public.favorites`（RLS 按 `owner_id` 隔离），换设备登录即自动并集同步。云接入层是 `cloud.js`（SDK 走 CDN、按需加载），初始化参数全部来自 `workbuddy_cloud_service` 的 publicConfig；**重新发布若换了域名，要重新 activate 取 endpoint 并同步到 `cloud.js`**。
 
-`app.py`（9692 行） | `index.html` + `app.js` |
+`app.py`（9767 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 7 个 tab（含前线快报 + 开源项目探索 + 我的工作台；方案中心内含五视图） | 7 个 tab（含前线快报；五视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时（专页模式 `?standalone=1`） | ✅ 自带渲染：`news.js` 快照 + 来源筛选 / 搜索 / 收藏进工作台（`scripts/build_static_news.py` 生成） |
@@ -421,9 +421,9 @@ flowchart LR
 
 `scripts/check_links.py --snapshot` 每周由 GitHub Actions 跑一次（也可手动触发），生成 `link-status.json`。只把明确死链、不可达和跨站跳转到不同主机的链接记为异常；403 / 429 等反爬状态不算异常，避免误杀。两个前端读取该文件，在卡片上标记「链接异常」。
 
-### Skill 热点
+### 高星仓库精选
 
-「AI资源库」首页热门看板里，热点 Skill 与热门工具上下堆叠；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
+「开源项目探索」默认视图展示「高星仓库精选」（官方高星基础 / 社区高热实践库 / 测试与自动化高星），收录 Star 不低于 15.2k（以 e2e-inc/e2e 的 Star 数为阈值）；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
 
 - 刷新间隔 60 分钟，6 个线程并发
 - 结果缓存到 `.cache/skill_hotspots_snapshot.json`，最长容忍 30 天陈旧数据
