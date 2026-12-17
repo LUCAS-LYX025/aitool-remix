@@ -29163,6 +29163,651 @@
         "ai.iagent.dev",
         "iAgent 网关"
       ]
+    },
+    {
+      "id": "1356",
+      "name": "Turnitin",
+      "url": "https://www.turnitin.com/",
+      "description": "全球高校广泛使用的论文查重与学术诚信平台，比对海量论文与网页数据库检测重复内容，并提供 AI 写作痕迹检测与评分反馈。",
+      "category": "AI内容检测",
+      "tags": [
+        "查重",
+        "学术诚信",
+        "AI检测",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "论文查重",
+          "学术诚信",
+          "AI写作检测"
+        ]
+      },
+      "aliases": [
+        "Turnitin 查重",
+        "turnitin.com"
+      ]
+    },
+    {
+      "id": "1357",
+      "name": "Originality.ai",
+      "url": "https://originality.ai/",
+      "description": "面向内容发布方的 AI 内容检测与查重工具，可识别 ChatGPT 等模型生成文本并检查抄袭，常用于编辑审核与 SEO 内容质检。",
+      "category": "AI内容检测",
+      "tags": [
+        "AI检测",
+        "查重",
+        "内容审核",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "AI文本检测",
+          "抄袭检查",
+          "内容质检"
+        ]
+      },
+      "aliases": [
+        "Originality AI",
+        "originality.ai"
+      ]
+    },
+    {
+      "id": "1358",
+      "name": "Copyleaks",
+      "url": "https://copyleaks.com/",
+      "description": "企业级 AI 内容检测与抄袭检测平台，支持文本、代码与文件的相似度比对和 AI 生成内容识别，提供 API 与批量扫描。",
+      "category": "AI内容检测",
+      "tags": [
+        "AI检测",
+        "查重",
+        "企业",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "抄袭检测",
+          "AI内容识别",
+          "批量扫描"
+        ]
+      },
+      "aliases": [
+        "Copyleaks 查重",
+        "copyleaks.com"
+      ]
+    },
+    {
+      "id": "1359",
+      "name": "Winston AI",
+      "url": "https://gowinston.ai/",
+      "description": "主打高准确率的 AI 文本检测工具，面向教师、学生与出版方，识别 ChatGPT、Gemini 等生成内容并附可疑度标注。",
+      "category": "AI内容检测",
+      "tags": [
+        "AI检测",
+        "文本检测",
+        "教育",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "AI文本检测",
+          "教育审核",
+          "可疑度分析"
+        ]
+      },
+      "aliases": [
+        "Winston AI Detector",
+        "gowinston.ai"
+      ]
+    },
+    {
+      "id": "1360",
+      "name": "Sapling AI",
+      "url": "https://sapling.ai/",
+      "description": "结合 AI 写作增强与 AI 内容检测的文案工具，可识别机器生成文本并给出改写建议，兼顾语法校对与原创性判断。",
+      "category": "AI内容检测",
+      "tags": [
+        "AI检测",
+        "写作辅助",
+        "语法",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI内容检测",
+          "文案润色",
+          "语法校对"
+        ]
+      },
+      "aliases": [
+        "Sapling",
+        "sapling.ai"
+      ]
+    },
+    {
+      "id": "1361",
+      "name": "Hive AI",
+      "url": "https://thehive.ai/",
+      "description": "计算机视觉内容审核平台，用 AI 识别图片、视频与文本中的违规内容、深度伪造与不当元素，供平台做内容安全过滤。",
+      "category": "AI内容检测",
+      "tags": [
+        "内容审核",
+        "计算机视觉",
+        "深度伪造",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "内容安全",
+          "违规识别",
+          "Deepfake 检测"
+        ]
+      },
+      "aliases": [
+        "Hive AI Moderation",
+        "thehive.ai"
+      ]
+    },
+    {
+      "id": "1362",
+      "name": "知网",
+      "url": "https://www.cnki.net/",
+      "description": "中国知网，国内权威的学术资源与论文查重平台，提供学术不端文献检测（AMLC/TMLC）与期刊、学位论文数据库检索。",
+      "category": "AI内容检测",
+      "tags": [
+        "查重",
+        "学术",
+        "数据库",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "论文查重",
+          "学术不端检测",
+          "文献检索"
+        ]
+      },
+      "aliases": [
+        "CNKI",
+        "中国知网",
+        "cnki.net"
+      ]
+    },
+    {
+      "id": "1363",
+      "name": "PaperPass",
+      "url": "https://www.paperpass.com/",
+      "description": "国内老牌论文查重系统，比对中文文献与网络资源检测重复率，面向学生提供初稿查重与降重建议。",
+      "category": "AI内容检测",
+      "tags": [
+        "查重",
+        "论文",
+        "中文",
+        "AI内容检测"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "论文查重",
+          "重复率检测",
+          "降重"
+        ]
+      },
+      "aliases": [
+        "PaperPass 查重",
+        "paperpass.com"
+      ]
+    },
+    {
+      "id": "1364",
+      "name": "Consensus",
+      "url": "https://consensus.app/",
+      "description": "面向学术研究的 AI 搜索引擎，只用同行评审论文作答并为每个结论附上引用来源，擅长循证问答与文献综合。",
+      "category": "AI搜索",
+      "tags": [
+        "学术搜索",
+        "论文",
+        "循证",
+        "AI搜索"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "学术检索",
+          "循证问答",
+          "文献综合"
+        ]
+      },
+      "aliases": [
+        "Consensus AI",
+        "consensus.app"
+      ]
+    },
+    {
+      "id": "1365",
+      "name": "Connected Papers",
+      "url": "https://www.connectedpapers.com/",
+      "description": "可视化论文关系图谱工具，基于共引与相似度把相关研究串成网络图，帮助研究者快速摸清某领域的文献脉络。",
+      "category": "AI搜索",
+      "tags": [
+        "论文",
+        "知识图谱",
+        "文献",
+        "AI搜索"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文献发现",
+          "引用图谱",
+          "领域梳理"
+        ]
+      },
+      "aliases": [
+        "ConnectedPapers",
+        "connectedpapers.com"
+      ]
+    },
+    {
+      "id": "1366",
+      "name": "ResearchRabbit",
+      "url": "https://www.researchrabbit.ai/",
+      "description": "AI 驱动的文献发现与追踪工具，用图谱方式推荐相关论文并持续跟踪最新研究，被称为文献版的「音乐推荐」。",
+      "category": "AI搜索",
+      "tags": [
+        "文献",
+        "推荐",
+        "研究",
+        "AI搜索"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "文献发现",
+          "研究追踪",
+          "论文推荐"
+        ]
+      },
+      "aliases": [
+        "Research Rabbit",
+        "researchrabbit.ai"
+      ]
+    },
+    {
+      "id": "1367",
+      "name": "Tavily",
+      "url": "https://tavily.com/",
+      "description": "专为 AI 应用与智能体设计的实时搜索 API，返回精简、结构化的检索结果，方便 LLM 与 RAG 系统接入网络信息。",
+      "category": "AI搜索",
+      "tags": [
+        "搜索API",
+        "RAG",
+        "开发者",
+        "AI搜索"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI应用搜索",
+          "RAG 检索",
+          "实时信息"
+        ]
+      },
+      "aliases": [
+        "Tavily AI",
+        "tavily.com"
+      ]
+    },
+    {
+      "id": "1368",
+      "name": "Exa",
+      "url": "https://exa.ai/",
+      "description": "面向 AI 的神经网络搜索引擎，提供基于语义的网页搜索 API 与内容抽取，供智能体和开发者获取高质量网络数据。",
+      "category": "AI搜索",
+      "tags": [
+        "搜索API",
+        "语义搜索",
+        "开发者",
+        "AI搜索"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "语义搜索",
+          "内容抽取",
+          "智能体数据"
+        ]
+      },
+      "aliases": [
+        "Exa AI",
+        "exa.ai"
+      ]
+    },
+    {
+      "id": "1369",
+      "name": "SearXNG",
+      "url": "https://searxng.org/",
+      "description": "开源免费的元搜索引擎，聚合多个搜索源且不追踪用户隐私，可自建实例，是注重隐私的通用搜索替代方案。",
+      "category": "AI搜索",
+      "tags": [
+        "开源",
+        "元搜索",
+        "隐私",
+        "AI搜索"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "隐私搜索",
+          "自建搜索",
+          "聚合检索"
+        ]
+      },
+      "aliases": [
+        "SearXNG 元搜索",
+        "searxng.org"
+      ]
+    },
+    {
+      "id": "1370",
+      "name": "Mubert",
+      "url": "https://mubert.com/",
+      "description": "AI 实时生成免版税音乐的平台，输入风格或情绪即可持续产出适配视频、播客与应用的背景音乐，支持 API 接入。",
+      "category": "AI音频",
+      "tags": [
+        "音乐生成",
+        "免版税",
+        "背景音乐",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "AI作曲",
+          "背景音乐",
+          "视频配乐"
+        ]
+      },
+      "aliases": [
+        "Mubert AI",
+        "mubert.com"
+      ]
+    },
+    {
+      "id": "1371",
+      "name": "Soundful",
+      "url": "https://soundful.com/",
+      "description": "AI 音乐生成平台，按流派快速创作原创免版税音轨，供创作者用于视频、播客与商业项目并支持下载与商用授权。",
+      "category": "AI音频",
+      "tags": [
+        "音乐生成",
+        "免版税",
+        "商用",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "AI作曲",
+          "音轨生成",
+          "商用配乐"
+        ]
+      },
+      "aliases": [
+        "Soundful AI",
+        "soundful.com"
+      ]
+    },
+    {
+      "id": "1372",
+      "name": "Murf AI",
+      "url": "https://murf.ai/",
+      "description": "云端 AI 语音生成平台，提供大量自然音色与多语言语音合成，用于配音、演示视频与有声内容制作并支持团队协作。",
+      "category": "AI音频",
+      "tags": [
+        "语音合成",
+        "配音",
+        "TTS",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI配音",
+          "语音合成",
+          "视频旁白"
+        ]
+      },
+      "aliases": [
+        "Murf.ai",
+        "murf.ai"
+      ]
+    },
+    {
+      "id": "1373",
+      "name": "Cleanvoice",
+      "url": "https://cleanvoice.ai/",
+      "description": "AI 播客与录音后期工具，自动去除口误、填充词、沉默与背景噪音，一键生成章节与文字稿，提升音频后期效率。",
+      "category": "AI音频",
+      "tags": [
+        "音频降噪",
+        "播客",
+        "后期",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "录音降噪",
+          "口误清理",
+          "播客后期"
+        ]
+      },
+      "aliases": [
+        "Cleanvoice AI",
+        "cleanvoice.ai"
+      ]
+    },
+    {
+      "id": "1374",
+      "name": "Moises",
+      "url": "https://moises.ai/",
+      "description": "AI 音乐分离与练习工具，可从歌曲中分离人声、鼓、贝斯等音轨，支持变速变调与节拍检测，供音乐人练习与混音。",
+      "category": "AI音频",
+      "tags": [
+        "音轨分离",
+        "音乐",
+        "练习",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "人声分离",
+          "音轨提取",
+          "音乐练习"
+        ]
+      },
+      "aliases": [
+        "Moises AI",
+        "moises.ai"
+      ]
+    },
+    {
+      "id": "1375",
+      "name": "Podcastle",
+      "url": "https://podcastle.ai/",
+      "description": "一体化 AI 播客创作平台，从录音、降噪、转录到配音与剪辑全流程覆盖，让创作者在浏览器里完成专业级播客制作。",
+      "category": "AI音频",
+      "tags": [
+        "播客",
+        "录音",
+        "转录",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "播客制作",
+          "AI降噪",
+          "语音转录"
+        ]
+      },
+      "aliases": [
+        "Podcastle AI",
+        "podcastle.ai"
+      ]
+    },
+    {
+      "id": "1376",
+      "name": "Auphonic",
+      "url": "https://auphonic.com/",
+      "description": "AI 音频后期处理服务，自动做电平均衡、降噪、去除回声与语音增强，常用于播客、广播与有声书的批量母带处理。",
+      "category": "AI音频",
+      "tags": [
+        "音频处理",
+        "降噪",
+        "母带",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "音频母带",
+          "自动均衡",
+          "降噪增强"
+        ]
+      },
+      "aliases": [
+        "Auphonic 音频",
+        "auphonic.com"
+      ]
+    },
+    {
+      "id": "1377",
+      "name": "NaturalReader",
+      "url": "https://www.naturalreaders.com/",
+      "description": "老牌文字转语音工具，提供自然音色与多语言朗读，支持把 PDF、网页与文档转成音频，面向阅读辅助与有声内容创作。",
+      "category": "AI音频",
+      "tags": [
+        "TTS",
+        "朗读",
+        "辅助阅读",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文字转语音",
+          "文档朗读",
+          "阅读辅助"
+        ]
+      },
+      "aliases": [
+        "Natural Reader",
+        "naturalreaders.com"
+      ]
+    },
+    {
+      "id": "1378",
+      "name": "WellSaid Labs",
+      "url": "https://wellsaidlabs.com/",
+      "description": "企业级 AI 语音合成平台，提供高质量真人感音色与品牌声音定制，用于企业培训、广告与产品配音并支持 API 集成。",
+      "category": "AI音频",
+      "tags": [
+        "语音合成",
+        "企业",
+        "配音",
+        "AI音频"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "企业配音",
+          "语音合成",
+          "品牌声音"
+        ]
+      },
+      "aliases": [
+        "WellSaid Labs AI",
+        "wellsaidlabs.com"
+      ]
     }
   ],
   "aiCategories": [
