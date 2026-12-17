@@ -1898,3 +1898,31 @@ test('#242: 侧栏样式是移动优先抽屉 + 桌面复位', () => {
   // 桌面复位块
   assert.match(CSS, /@media \(min-width: 992px\)[\s\S]*?\.sidebar\.open\s*\{[^}]*transform:\s*none/);
 });
+
+test('#247: 快报刷新按快照时间给出如实反馈', async () => {
+  const dom = boot();
+  const { document, window } = dom.window;
+  const tab = [...document.querySelectorAll('[data-tab]')].find((b) => String(b.textContent).indexOf('快报') >= 0);
+  tab.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+
+  const btn = document.querySelector('[data-news-refresh]');
+  assert.ok(btn, '应有刷新按钮');
+
+  // 同时间戳重拉 -> 「已是最新快照」；用假 news.js 让 injected script onload 立即返回同载荷。
+  const beforeTs = window.APP_NEWS.updated_ts;
+  const origAppend = document.head.appendChild.bind(document.head);
+  document.head.appendChild = function (node) {
+    if (node.tagName === 'SCRIPT' && /news\.js/.test(node.src || '')) {
+      setTimeout(() => node.onload && node.onload(), 0);
+      return node;
+    }
+    return origAppend(node);
+  };
+  btn.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 60));
+  const toast = document.querySelector('.app-toast');
+  assert.ok(toast, '刷新后应出现 toast');
+  assert.match(toast.textContent, /已是最新快照/, '同时间戳应如实提示已是最新，而非谎称已更新');
+  assert.equal(window.APP_NEWS.updated_ts, beforeTs, '快照时间不应被改动');
+  dom.window.close();
+});

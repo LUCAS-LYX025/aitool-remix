@@ -15,6 +15,13 @@
     const payload = window.APP_NEWS;
     return payload && Array.isArray(payload.events) ? payload : NEWS_EMPTY;
   }
+  // #247: 快报快照时间统一格式化，hero 与刷新 toast 共用同一口径。
+  function newsStamp(ts) {
+    if (!ts) return '—';
+    const dt = new Date(Number(ts) * 1000);
+    const pad = (n) => String(n).padStart(2, '0');
+    return `${dt.getMonth() + 1}月${dt.getDate()}日 ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
+  }
   const NEWS_PAGE = 30;
   // #246: 每日快讯分页与 Streamlit 端一致（NEWS_DIGEST_PAGE_SIZE = 20）
   const NEWS_DIGEST_PAGE_SIZE = 20;
@@ -1959,12 +1966,7 @@
     const page = Math.min(Math.max(1, state.newsPage || 1), totalPages);
     const pageEvents = all.slice((page - 1) * pageSize, page * pageSize);
     const groups = newsGroupByDay(pageEvents);
-    const updated = (() => {
-      if (!newsData().updated_ts) return '—';
-      const dt = new Date(Number(newsData().updated_ts) * 1000);
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${dt.getMonth() + 1}月${dt.getDate()}日 ${pad(dt.getHours())}:${pad(dt.getMinutes())}`;
-    })();
+    const updated = newsStamp(newsData().updated_ts);
     const loading = !newsEvents().length;
 
     const digest = loading
@@ -3384,14 +3386,22 @@
       return;
     }
     // 刷新：静态站没有服务端抓取，重新拉一次 news.js 快照（带 cache-bust）。
+    // #247: 快照由 CI 每天重建，重拉后对比时间戳，如实告诉用户是否真的变新了，
+    // 避免「点了没反应」的错觉——按钮本身只能取回已发布的快照，不能实时抓取。
     if (event.target.closest('[data-news-refresh]')) {
       if (!state.newsRefreshing) {
         state.newsRefreshing = true;
         render();
+        const beforeTs = Number(newsData().updated_ts) || 0;
         reloadNewsSnapshot()
-          .then(() => {
+          .then((payload) => {
             state.newsRefreshing = false;
-            showToast('快照已更新', '⟳');
+            const afterTs = Number(payload && payload.updated_ts) || 0;
+            if (afterTs > beforeTs) {
+              showToast(`已更新至 ${newsStamp(afterTs)} 的快照`, '✅');
+            } else {
+              showToast(`已是最新快照（${newsStamp(afterTs || beforeTs)}）`, '⟳');
+            }
             render();
           })
           .catch(() => {
