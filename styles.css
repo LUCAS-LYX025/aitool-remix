@@ -4094,3 +4094,58 @@ html[data-theme="dark"] .skillhot-row code {
   border-color: #343a41;
   color: #b9c0ff;
 }
+
+/* #248: 关注作者——推广卡片链接 + 作者主页链接行（CSDN 博客 / GitHub 主页）。 */
+a.ann-promo-qr { text-decoration: none; }
+
+.ann-promo-link {
+  display: inline-block;
+  width: fit-content;
+  font-size: .78rem;
+  font-weight: 700;
+  color: var(--color-primary-soft-text, #4b52e0);
+  text-decoration: none;
+}
+
+.ann-promo-link:hover { text-decoration: underline; }
+
+.ann-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ann-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid #cfe3f5;
+  background: #f4faff;
+  color: #2b5a7b;
+  font-size: .82rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color .16s ease, background .16s ease, transform .16s ease;
+}
+
+.ann-link-btn:hover {
+  border-color: var(--color-primary, #5961f9);
+  background: var(--color-primary-soft, #eef0ff);
+  color: var(--color-primary-soft-text, #4b52e0);
+  transform: translateY(-1px);
+}
+
+html[data-theme="dark"] .ann-promo-link { color: #a9b0ff; }
+html[data-theme="dark"] .ann-link-btn {
+  background: #20242a;
+  border-color: #313741;
+  color: #aab6c2;
+}
+html[data-theme="dark"] .ann-link-btn:hover {
+  border-color: var(--color-primary, #5961f9);
+  background: #262b3a;
+  color: #c3c8ff;
+}
