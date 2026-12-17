@@ -1047,3 +1047,9 @@ def test_skill_hotspots_named_repo_board_and_announcement_has_author_links():
         assert token in app_js, f"静态端缺少 {token}"
     for token in (".ann-promo-link", ".ann-links", ".ann-link-btn"):
         assert token in css, f"静态样式缺少 {token}"
+
+    # #249: 分组用并排 tab 切换（Streamlit 用原生 st.tabs，静态端用 data-skillhot-group）
+    assert "st.tabs([blk[\"label\"] for blk in group_blocks])" in app_py
+    assert "data-skillhot-group" in app_js and "skillhot-tabs" in app_js
+    assert "state.skillHotGroup" in app_js
+    assert ".skillhot-tabs" in css and ".skillhot-tab" in css
