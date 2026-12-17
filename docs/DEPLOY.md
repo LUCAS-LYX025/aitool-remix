@@ -44,18 +44,17 @@
 
 Streamlit 版图标改为**浏览器可缓存的静态 URL**（#114 起按需加载，#164 后由 base64 改为 `/app/static/` 静态路径 + jsDelivr CDN 兜底）：内存里只保留 `stem → 路径` 的轻量索引，渲染时按命中的 stem 取静态 URL，浏览器缓存后跨 rerun 零重传。早期方案把全部图标以 base64 常驻内存、每次 rerun 膨胀数 MB；改为静态 URL 后 HTML 载荷与内存都显著下降。
 
-## GitHub Pages（方案 B / 静态优先门面）
+## 静态发布（GitHub Pages / WorkBuddy 云）
 
-线上采用「静态优先」双入口：静态站是主门面（AI资源库 / 技术资源库 / 方案中心），Streamlit 只保留实时快报专页。静态站由 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml) 在每次 `main` 更新后自动发布到 GitHub Pages：
+线上采用「静态优先 + Streamlit 实时补充」：静态站提供 7 个 tab（含本地快报页、高星仓库精选与收藏云同步），Streamlit 负责服务端实时抓取。静态产物统一由 `scripts/build_static_bundle.py` 生成到 `dist/`：`index.html` + `app.js` / `styles.css` / `data.js`(+`.gz`/`.br`) / `news.js` / `cloud.js` / `sw.js`，以及 `assets/`、`fonts/`、`icons/`、`static/oss-covers/`。漏掉任一目录就会导致整片缺图。
 
-- `build` job 只暂存门面所需文件：`index.html` + `app.js`/`styles.css`/`data.js`(+`.gz`/`.br`)/`sw.js`，以及 `assets/`、`fonts/`、`icons/`、`static/`。
-- `deploy` job 用官方 `actions/deploy-pages@v4` 发布到 `github-pages` 环境。
+**GitHub Pages**：当前仓库设置为 **Deploy from a branch → main / root**，`main` 更新后即发布到 `https://lucas-lyx025.github.io/aitool-remix/`。仓库另保留 [`.github/workflows/deploy-pages.yml`](../.github/workflows/deploy-pages.yml)（Actions 方案）；若改用 Actions，需管理员在 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**，届时 workflow 的 `build` job 暂存上述文件、`deploy` job 用 `actions/deploy-pages@v4` 发布。
 
-**首次启用（需仓库管理员操作一次）**：仓库 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**。之后每次推送 `main` 自动部署，无需手动。
+**WorkBuddy 云发布站（国内直连）**：当前地址 `https://aitool-remix-lucas8.app.workbuddy.host/?sharecode=YXHOXG7I6Z`（重新发布换域名时以新链接为准）。它跑同一份 `dist/`，额外启用 `cloud.js`：WorkBuddy OAuth 登录 + `public.favorites` 表同步收藏，RLS 按 `owner_id` 隔离。换域名后必须重新 activate 云服务，把新的 endpoint / publishableKey / oauthRelayBaseUrl 同步到 `cloud.js`，否则 SDK 的 Origin 自检会让云登录不可用。
 
-所有静态资源均为相对路径（`icons/xxx`、`fonts/xxx`、`./assets/...`），Pages 的子路径（`https://<user>.github.io/<repo>/`）部署不会破图。线上地址写在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），前端与 Streamlit 都从这里读——换域名只改这一处并重生成 `data.js`。
+所有静态资源均为相对路径（`icons/xxx`、`fonts/xxx`、`./assets/...`），Pages 的子路径（`https://<user>.github.io/<repo>/`）部署不会破图。规范地址写在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），前端与 Streamlit 都从这里读——换域名只改这一处并重生成 `data.js`。
 
-前端页面的 `?tab=` 深链在静态端也可用；深链到「前线快报」会跳转到 Streamlit 专页（`?tab=快报&standalone=1`）。
+前端页面的 `?tab=` 深链在静态端也可用，包括 `?tab=🚀 前线快报`：快报由本地 `news.js` 快照渲染，不再跳 Streamlit。只有 `news.js` 缺失时才回退到 `newsPageUrl` 指定的 Streamlit 专页。
 
 ## 内容定时刷新（动态内容）
 
@@ -63,6 +62,6 @@ Streamlit 版图标改为**浏览器可缓存的静态 URL**（#114 起按需加
 
 - `content-discovery.yml`：每周一跑 `discover_tools.py`，候选归档到 `docs/candidates/` 并开 Issue。GitHub 源用 Actions 自带的 `GITHUB_TOKEN` 提额。
 - `link-check.yml`：每周一在外链巡检之外加 `--track-content`，把官网标题/描述变化写进 `content-status.json`。
-- `news-refresh.yml`：每天先跑 `fetch_qa_news_hub.py --limit 400`（配置 `QA_NEWS_HUB_API_URL` 时）把新订阅文章按归一 URL 累加进 `qa_news_hub_seed.json`（不覆盖旧条目），再跑 `fetch_news.py` 合并 12 路 RSS 生成 `news_seed.json`，供 Streamlit 快报专页冷启动；在线专页仍实时抓取。首次初始化用 `fetch_qa_news_hub.py --per-column 180 --limit 3000` 让五个栏目各有约 180 条。
+- `news-refresh.yml`：每天先跑 `fetch_qa_news_hub.py --limit 400`（配置 `QA_NEWS_HUB_API_URL` 时）把新订阅文章按归一 URL 累加进 `qa_news_hub_seed.json`（不覆盖旧条目），再跑 `fetch_news.py` 合并 12 路 RSS 生成 `news_seed.json`，供 Streamlit 快报专页冷启动；静态站还要再跑 `build_static_news.py` 生成 `news.js` 才会同步更新。在线专页仍实时抓取。首次初始化用 `fetch_qa_news_hub.py --per-column 180 --limit 3000` 让五个栏目各有约 180 条。
 
 这些文件都是普通文本，随 `main` 一起发布；静态门的缓存表无需为它们单独调整。人工确认候选后，仍按 `CONTRIBUTING.md` 的收录流程修改 `data.json` 并走 PR。

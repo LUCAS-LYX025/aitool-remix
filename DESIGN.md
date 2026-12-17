@@ -12,7 +12,7 @@
 
 **为什么**：早期静态版是手工维护的快照，悄悄落后了 Streamlit 版 37 个条目——用户看到两个版本内容不一样，却没人及时发现。把数据收敛到一份、把派生过程脚本化、把一致性做成测试，才能杜绝这种「静默漂移」。
 
-**取舍**：静态版渲染 4 个 `role=tab` 栏目（AI资源库 / 技术资源库 / 方案中心 / 关于我们；前线快报为 Streamlit 专页独有），方案中心的六个视图（场景配方 / 平替雷达 / 选型决策器 / 每日发现 / 学习路径 / 我的工作台）完整实现（同源数据 + 同款打分逻辑）；工具对比 / 前线快报 / Skill 热点实时拉取依赖 Python 运行期，只在 Streamlit 版——静态版的热点用 `data.js` 内置快照展示（见 §41/§42）。这是明确的能力边界，不是遗漏——静态版的定位就是「零依赖、扔到任意托管就能跑」。
+**取舍（当前状态，后续 #66 有更新）**：静态版现在渲染全部 7 个 `role=tab` 栏目（🚀 前线快报 / AI资源库 / 技术资源库 / 开源项目探索 / 方案中心 / 我的工作台 / 关于我们），方案中心六视图与资源对比都完整实现（同源数据 + 同款打分逻辑）；前线快报由 `news.js` 快照在本地渲染同款页面，高星仓库精选由 `data.js` 快照渲染 7 组 tab。只有 12 路新闻的实时抓取与 GitHub Star 定时拉取依赖 Python 运行期，留在 Streamlit 版——静态端的定位仍是「零依赖、扔到任意托管就能跑」。
 
 ## 2. 两个前端，一份数据，各取所需
 
@@ -88,7 +88,7 @@
 
 ## 11. 静态版收窄 Python 运行期能力，纯前端能力全量保留
 
-**决策**：对比面板、新闻 / 热点快照、GitHub Star 实时拉取只在 Streamlit 版；静态版保留浏览 / 筛选 / 搜索 / 方案中心六视图（4 个 `role=tab` 栏目，六视图收进「方案中心」侧栏；只有依赖实时抓取的「前线快报」是 Streamlit 专页，热点用内置快照展示）。
+**决策（历史，当前状态见 §66）**：当时的边界是对比面板与实时拉取只在 Streamlit 版；后续静态版补齐了对比面板、本地快报页与七组高星仓库 tab，只剩「实时抓取」留在 Streamlit 端。静态版保留浏览 / 筛选 / 搜索 / 方案中心六视图，并把六视图收进「方案中心」侧栏。
 
 **为什么**：收窄的能力要么依赖 Python 运行期，要么需要运行时发网络请求。静态版一旦引入这些，就不再是「零依赖、可离线、可放任意对象存储」的形态。配方 / 决策器 / 工作台是纯前端实现（打分与收藏逻辑在 `app.js` 内闭合），不破坏这个前提，所以两端都有。
 
@@ -677,3 +677,23 @@ UI 合规报告初稿列出 3 项"未完全满足"，本轮逐项关闭：
 **取舍**：不用把遮罩右移到 78px 来"留间距"，那会露出旧字；盖住旧字再给新文字加内边距才是正解。收起态选择器不写死 label，避免上游再改文案时又失效。
 
 **验证**：pytest 198 passed、jsdom 71/71、五个 `--check` 全绿；浏览器实测 agent 卡片 12/页、倒计时 10 张、刷新按钮在标签行右端、展开态无残留「A」、收起态 80px rail 且品牌文字 `display:none`、子项文字全部隐藏。
+
+## 62. 国内可访问发布、静态快报对齐、高星分组与收藏云同步（#239-245）
+
+**问题**：Streamlit Community Cloud 域名在国内受 DNS 污染，线上门面必须走静态托管；静态快报页与 Streamlit 版样式/交互不一致；「Skill 热点」放在 AI资源库 首屏过占版面，且只有三组老仓库，和用户的收藏标准（以 `e2e-inc/e2e` ≈15.2k Star 为门槛）不符；收藏只能存本机，换设备要导 JSON；README / 演示素材还停留在旧版界面。
+
+**方案**：
+- **三入口**：GitHub Pages（legacy `main` root）与 WorkBuddy 云发布站同时跑 `dist/`，Streamlit 保留实时专页。地址写在 `data.json.siteMeta`，云站额外靠 `cloud.js` 接 WorkBuddy OAuth + `public.favorites`（RLS 按 `owner_id` 隔离，UNIQUE(owner_id,item_key)），登录时做云端/本地并集同步，增删增量推送；Origin 与 endpoint 不同源时自检为不可用，不降级到跨域请求。
+- **静态快报对齐**：`scripts/build_static_news.py` 把种子写成 `news.js`；静态页补齐 `.daily-hero` / `.daily-banner` / `.daily-refresh` / `.daily-digest` / `.digest-day-label` / `.news-cat-pills` / `.news-pager`，分类取自 `core/pure.news_category`，20 条一页。`news.js` 用 `async` 加载，首屏不被 1MB 快照阻塞；只有快照缺失才回退 Streamlit 专页。
+- **高星仓库精选**：`data.json.skillHotspots` 扩到 7 组 / 44 仓库（官方高星基础、社区高热实践库、测试与自动化高星、AI Agent 与应用、AI 编程工具、大模型与推理、安全与渗透测试），门槛 Star ≥ 15.2k。从 AI资源库移到「开源项目探索」默认视图；静态端用 `.skillhot-tabs` 并排 tab 切换（状态在 `state.skillHotGroup`），Streamlit 端用 `st.tabs` + CSS 覆盖隐藏焦点指示；搜索时隐藏该板块，给项目结果让位。
+- **工作台与侧栏**：收藏/取消有 toast 回执，按 `key` 去重，切换 tab 不丢状态；移动端侧栏是底部抽屉，`@media (min-width: 992px)` 才恢复常驻；强化品牌花瓣展开/收起幂等，修复图标重叠与收起后无展开入口。
+- **关于我们**：`announcement.sections` 增加 `follow`，展示 CSDN 二维码、公众号二维码与 CSDN / GitHub 主页链接；去掉首页 hero 的「共收录 N 个资源 · 每周自动巡检链接」。
+- **文档与素材**：README 修正被改坏的对比表、补齐 7 tab / 1534 图标（png/svg/ico 口径） / 109 项目 / 44 高星仓库 / 三个发布入口；`record_screenshots.py` 补两张新截图（开源项目探索、静态快报）和主演示动图里的高星分组切换，修掉素材契约把 12 个资源数组误写成 5 个的口径漂移，并支持 `PW_CHROME_EXECUTABLE` / `WB_STREAMLIT_PYTHON` 复用本机浏览器与解释器。
+
+**取舍**：
+- 静态端不做 GitHub Star 定时拉取：快照由构建期生成，避免把所有访客的浏览器变成 GitHub API 客户端。
+- 云同步只同步收藏引用与标签，不做全文索引或浏览历史；未登录时行为与旧版完全一致。
+- 素材契约沿用 `tests/test_data.py` 的 12 数组口径（1717），不再用只数 5 个数组的旧 `siteTotal`——后者是早期 hero 统计的遗留物，hero 统计行已下线。
+- DESIGN 里 #55/#58 的「快报外链专页」是当时的历史决策，保留原文；当前行为以本节和 README 为准。
+
+**验证**：6 项构建门禁 + pytest 215 passed + jsdom 87 passed；Playwright 重录 13 张截图 / 5 段动图，`record_screenshots.py --check` 通过；GitHub Pages、WorkBuddy 云站、本地 Streamlit 三端逐 tab 核对图片零破损。

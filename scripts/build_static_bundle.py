@@ -21,11 +21,17 @@ ROOT = Path(__file__).resolve().parent.parent
 # 入口与前端资源（顺序无关，缺一个页面就坏一块）。
 FILES = [
     "index.html",
+    "favicon.ico",
     "cloud.js",
     "app.js",
     "styles.css",
     "data.js",
+    "data.js.gz",
+    "data.js.br",
     "news.js",
+    "sw.js",
+    "link-status.json",
+    "_headers",
 ]
 
 # 目录：assets 放品牌 svg / 背景图 / 侧栏图标 css，fonts 是子集化字体，
