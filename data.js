@@ -28678,6 +28678,35 @@ window.APP_DATA = {
         "水果API",
         "cscxigua"
       ]
+    },
+    {
+      "id": "1355",
+      "name": "iAgent",
+      "url": "https://ai.iagent.dev/",
+      "description": "统一 API 网关，用 OpenAI Responses 与 Anthropic Messages 协议把 Codex、Claude Code 等客户端接入主流云模型，可按模型和令牌查看每次请求的用量与费用，按量付费",
+      "category": "AI开发平台",
+      "tags": [
+        "API网关",
+        "模型接入",
+        "API中转",
+        "新收录"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "模型调用",
+          "API中转",
+          "客户端接入"
+        ]
+      },
+      "aliases": [
+        "iAgent API",
+        "ai.iagent.dev",
+        "iAgent 网关"
+      ]
     }
   ],
   "aiResources": [
@@ -42810,6 +42839,7 @@ window.APP_DATA = {
     "ai-facebook-com": "icons/ai-facebook-com.png",
     "ai-gitee-com": "icons/ai-gitee-com.png",
     "ai-google-dev": "icons/ai-google-dev.png",
+    "ai-iagent-dev": "icons/ai-iagent-dev.png",
     "ai-iterms-com": "icons/ai-iterms-com.png",
     "ai-jurilu-com": "icons/ai-jurilu-com.ico",
     "ai-kezhan365-com": "icons/ai-kezhan365-com.png",
