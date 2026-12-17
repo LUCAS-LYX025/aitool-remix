@@ -62,6 +62,8 @@ Streamlit 版图标改为**浏览器可缓存的静态 URL**（#114 起按需加
 
 - `content-discovery.yml`：每周一跑 `discover_tools.py`，候选归档到 `docs/candidates/` 并开 Issue。GitHub 源用 Actions 自带的 `GITHUB_TOKEN` 提额。
 - `link-check.yml`：每周一在外链巡检之外加 `--track-content`，把官网标题/描述变化写进 `content-status.json`。
-- `news-refresh.yml`：每天先跑 `fetch_qa_news_hub.py --limit 400`（配置 `QA_NEWS_HUB_API_URL` 时）把新订阅文章按归一 URL 累加进 `qa_news_hub_seed.json`（不覆盖旧条目），再跑 `fetch_news.py` 合并 12 路 RSS 生成 `news_seed.json`，供 Streamlit 快报专页冷启动；静态站还要再跑 `build_static_news.py` 生成 `news.js` 才会同步更新。在线专页仍实时抓取。首次初始化用 `fetch_qa_news_hub.py --per-column 180 --limit 3000` 让五个栏目各有约 180 条。
+- `news-refresh.yml`：每天先跑 `fetch_qa_news_hub.py --limit 400`（配置 `QA_NEWS_HUB_API_URL` 时）把新订阅文章按归一 URL 累加进 `qa_news_hub_seed.json`（不覆盖旧条目），再跑 `fetch_news.py` 合并 12 路 RSS 生成 `news_seed.json`，再跑 `build_static_news.py` 生成静态站要用的 `news.js`。首次初始化用 `fetch_qa_news_hub.py --per-column 180 --limit 3000` 让五个栏目各有约 180 条。
+  - **提交方式（#247）**：`main` 受 ruleset 保护（GH013：必须通过 PR），不能直推。工作流改为推临时分支 → 开 PR → `gh pr merge` 自合并。前置条件：仓库 Settings → Actions → General → Workflow permissions 里开启 **Allow GitHub Actions to create and approve pull requests**（对应 `PUT /actions/permissions/workflow` 的 `can_approve_pull_request_reviews: true`），否则 `gh pr create` 会因 `GitHub Actions is not permitted to create or approve pull requests` 失败。ruleset 要求 0 个 approving review，因此 bot 可自合并。
+  - 静态端「立即刷新快报」按钮只能重拉已发布的 `news.js` 快照（没有服务端抓取能力）：对比时间戳，变新则提示「已更新至 X」，未变则提示「已是最新快照」。真正的实时抓取只有 Streamlit 专页有。
 
 这些文件都是普通文本，随 `main` 一起发布；静态门的缓存表无需为它们单独调整。人工确认候选后，仍按 `CONTRIBUTING.md` 的收录流程修改 `data.json` 并走 PR。
