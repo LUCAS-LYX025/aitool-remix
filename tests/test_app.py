@@ -829,12 +829,14 @@ def test_snapshot_date_text(app_module):
 
 
 def test_hero_omits_snapshot_date(app_module, offline_app, data):
-    # #230: fixtured checkedAt 存在，但 hero 不再展示「最近核验 YYYY-MM-DD」。
+    # #247: hero 不再展示核验日期，也不再展示「共收录 N 个资源 · 每周自动巡检链接」。
     checked = app_module.load_link_status().get("checkedAt", "")
     assert app_module.snapshot_date_text(checked), "fixture link-status.json should carry a valid checkedAt"
     hero = app_module._hero_after_search(data)
     assert "最近核验" not in hero
-    assert "每周自动巡检链接" in hero
+    assert "每周自动巡检链接" not in hero
+    assert "hero-total" not in hero
+    assert "共收录" not in hero
 
 
 # --------------------------------------------------------------------------- #
