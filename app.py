@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import base64
+import hashlib
 import json
 import os
 import re
@@ -88,7 +89,7 @@ STATIC_BASE = "/app/static/"
 # IMPORTANT: CDN_VERSION must point to a tag whose ``static/`` tree matches
 # this checkout, otherwise newly added icons would 404 on the CDN. The
 # ``check_cdn_version.py`` build gate enforces this on every PR/CI run.
-CDN_VERSION = "v1.9.14"
+CDN_VERSION = "v1.9.15"
 CDN_REPO = "LUCAS-LYX025/aitool-remix"
 CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
@@ -3198,20 +3199,71 @@ _HEADER_CSS = r"""
             background: var(--color-surface, #ffffff);
             overflow: hidden;
         }
+        /* #NEXT: 每日快讯头 + 分类筛选条重设——去掉大面积渐变和紫实心块，
+           改成克制的白底细描边 + 主色下划线激活态，层次更清楚、也更耐看。 */
         .daily-digest-head {
-            display: flex; align-items: center; gap: 12px;
-            padding: 10px 18px;
-            border-bottom: 1px solid #e5eff8;
-            background: linear-gradient(90deg, #eef0ff, #fdf4fb);
-            color: #4b52e0;
-            font-weight: 800;
-            font-size: 0.98rem;
+            display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px;
+            padding: 16px 20px 14px;
+            border-bottom: 1px solid #eef1f6;
+            background: #fff;
+            color: #2b2f36;
+            font-weight: 750;
+            font-size: 1.05rem;
+            letter-spacing: 0.2px;
+        }
+        .daily-digest-head::before {
+            content: ""; width: 4px; height: 18px; border-radius: 4px;
+            background: linear-gradient(180deg, #5961f9, #8b6cf0);
+            align-self: center;
         }
         .daily-digest-head span {
-            margin-left: 8px;
-            font-size: 0.76rem;
+            margin-left: 2px;
+            font-size: 0.78rem;
             font-weight: 500;
-            color: #8a9199;
+            letter-spacing: 0.2px;
+            color: #9aa1ac;
+        }
+        /* 只作用于「快讯分类」这一组（Streamlit 1.67 把 st.pills 渲染成
+           stButtonGroup + 内层 role=radiogroup 的 button），避免影响其他 tab 的筛选器 */
+        [data-testid="stButtonGroup"]:has([aria-label="快讯分类"]) {
+            padding: 12px 20px 14px;
+            background: #fff !important;
+            border-bottom: 1px solid #eef1f6;
+        }
+        [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] {
+            gap: 8px; row-gap: 8px; flex-wrap: wrap;
+        }
+        [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button {
+            position: relative;
+            border: 1px solid #e6e9f0 !important;
+            border-radius: 10px !important;
+            padding: 7px 15px 9px !important;
+            background: #f8f9fc !important;
+            color: #5b6472 !important;
+            font-size: 0.84rem !important;
+            font-weight: 600 !important;
+            box-shadow: none !important;
+            transition: background 0.18s ease, color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+        }
+        [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button:hover {
+            border-color: #c8cdfa !important;
+            background: #f0f1ff !important;
+            color: #4b52e0 !important;
+        }
+        [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button::after {
+            content: ""; position: absolute; left: 15px; right: 15px; bottom: 4px;
+            height: 2px; border-radius: 2px; background: transparent;
+            transition: background 0.18s ease;
+        }
+        [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button[aria-checked="true"] {
+            border-color: #d9dcff !important;
+            background: #f0f1ff !important;
+            color: #4b52e0 !important;
+            font-weight: 700 !important;
+            box-shadow: 0 2px 8px rgba(89, 97, 249, 0.08) !important;
+        }
+        [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button[aria-checked="true"]::after {
+            background: #5961f9;
         }
         .digest-day { padding: 4px 20px 8px; }
         .digest-day-label {
@@ -5095,13 +5147,30 @@ _HEADER_CSS = r"""
         html[data-theme="dark"] .daily-digest {
             background: #1b1e22 !important; border-color: #343a41 !important; box-shadow: none !important;
         }
-        html[data-theme="dark"] .news-head,
-        html[data-theme="dark"] .daily-digest-head {
+        html[data-theme="dark"] .news-head {
             background: linear-gradient(90deg, #262a44, #2e2030) !important; border-bottom-color: #343a41 !important;
         }
+        html[data-theme="dark"] .daily-digest-head {
+            background: #1b1e22 !important; border-bottom-color: #343a41 !important;
+        }
         html[data-theme="dark"] .news-title-main,
-        html[data-theme="dark"] .daily-digest-head { color: #c3c8ff !important; }
+        html[data-theme="dark"] .daily-digest-head { color: #e6e8ff !important; }
         html[data-theme="dark"] .daily-digest-head span { color: #8b929a !important; }
+        html[data-theme="dark"] [data-testid="stButtonGroup"]:has([aria-label="快讯分类"]) {
+            background: #1b1e22 !important; border-bottom-color: #343a41 !important;
+        }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button {
+            border-color: #3a4048 !important; background: #23272c !important; color: #b9c0ca !important;
+        }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button:hover {
+            border-color: #6a72d8 !important; background: #2a2e44 !important; color: #c3c8ff !important;
+        }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button[aria-checked="true"] {
+            border-color: #6a72d8 !important; background: #2a2e44 !important; color: #c3c8ff !important; box-shadow: none !important;
+        }
+        html[data-theme="dark"] [data-testid="stButtonGroup"] [aria-label="快讯分类"][role="radiogroup"] button[aria-checked="true"]::after {
+            background: #9aa2ff;
+        }
         html[data-theme="dark"] .news-meta,
         html[data-theme="dark"] .news-summary,
         html[data-theme="dark"] .news-source-line { color: #a9b0ba !important; }
@@ -5356,9 +5425,25 @@ def _header_css_href() -> str:
     跨 rerun 零重传。外置文件缺失时返回空串，render_header 回退到内联。
     """
     if STATIC_DIR.is_dir():
-        fingerprinted = sorted(STATIC_DIR.glob("header.*.css"))
-        if fingerprinted:
-            return f"{STATIC_BASE}{fingerprinted[-1].name}"
+        # 不能取 sorted(glob)[-1]：发布沙箱跨版本保留旧文件，旧指纹若字典序更大
+        # （如 755eaf67 > 3e02abb1）会被选中，导致线上永远加载旧 CSS。
+        # 改为按当前 _HEADER_CSS 内容算指纹（与 build_header_css.py 的 _css_body 同口径），
+        # 只引用那一个确切文件；旧文件留着也不会被误用。
+        body = _HEADER_CSS
+        if "<style>" in body and "</style>" in body:
+            body = body.split("<style>", 1)[1].split("</style>", 1)[0]
+        icons = sorted(STATIC_DIR.glob("sidebar-icons.*.css"))
+        if icons:
+            body = re.sub(
+                r'@import\s+url\([^)]*sidebar-icons[^)]*\)\s*;',
+                icons[-1].read_text(encoding="utf-8"),
+                body,
+                count=1,
+            )
+        digest = hashlib.md5(body.encode("utf-8")).hexdigest()[:8]
+        target = STATIC_DIR / f"header.{digest}.css"
+        if target.is_file():
+            return f"{STATIC_BASE}{target.name}"
     return ""
 
 

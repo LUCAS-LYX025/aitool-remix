@@ -28709,6 +28709,34 @@ window.APP_DATA = {
       ]
     },
     {
+      "id": "1379",
+      "name": "MixAI",
+      "url": "https://imixai.xyz/",
+      "description": "大模型 API 聚合与测试平台，公开目录按接口类型筛选，可用同一个 OpenAI 兼容客户端对比 GPT、Claude、Gemini 对测试用例的回答，部分模型支持 Anthropic Messages 与 Gemini 原生调用格式；付费服务，按模型与分组计费",
+      "category": "AI开发平台",
+      "tags": [
+        "API",
+        "多模型",
+        "模型测试",
+        "新收录"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "模型对比",
+          "API测试",
+          "模型接入"
+        ]
+      },
+      "aliases": [
+        "MixAI API",
+        "imixai.xyz"
+      ]
+    },
+    {
       "id": "1356",
       "name": "Turnitin",
       "url": "https://www.turnitin.com/",
@@ -45375,6 +45403,7 @@ window.APP_DATA = {
     "imgcook-com": "icons/imgcook-com.png",
     "imglarger-com": "icons/imglarger-com.png",
     "imiaoban-com": "icons/imiaoban-com.png",
+    "imixai-xyz": "icons/imixai-xyz.png",
     "improvado-io": "icons/improvado-io.svg",
     "infoq-cn": "icons/infoq-cn.png",
     "infoq": "icons/infoq.png",

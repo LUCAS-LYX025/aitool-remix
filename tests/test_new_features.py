@@ -272,7 +272,7 @@ def test_cloud_payload_stays_small():
     # #198: 品牌 logo 必须带内容指纹，否则 CDN 缓存旧字（线上曾长期显示「AI工具集」）。
     logo_href = app._embedded_asset("logo-remix.svg")
     assert logo_href.startswith("/app/static/logo-remix.") and logo_href.endswith(".svg"), logo_href
-    assert len(header_css) < 135_000, len(header_css)  # #225 hot-title深色+收起态logo +0.4KB；#224 刷新按钮嵌入横幅 +0.8KB；#220/221 刷新按钮移位+侧栏图标间距 +0.5KB；#290 设计系统 token 块 + 快报移动优先/首屏压缩 CSS +5KB；#218 分页按内容聚拢居中 +0.5KB；#216/217 分页单行+侧栏品牌名 +1.5KB；#215 分页下移+快报去汉堡 +0.6KB；#214 刷新按钮移到主内容区 +0.5KB；#213 分页器实底高亮方块样式 +0.9KB；深色徽标描边化 +0.9KB；#198 快讯图文卡片 +1.4KB； #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB；#201 深色补全（L2头/Skill热点/快讯/原生筛选/快讯标题）+5.5KB；关于我们页/内容导航/方案中心原生组件/前线快报卡片与跑马灯深色 +4.2KB；NEWS方块/高级设置滑块标签深色 +0.8KB
+    assert len(header_css) < 142_000, len(header_css)  # 每日快讯筛选条重设 +3.5KB（白底描边/下划线激活态/深色适配）；#225 hot-title深色+收起态logo +0.4KB；#224 刷新按钮嵌入横幅 +0.8KB；#220/221 刷新按钮移位+侧栏图标间距 +0.5KB；#290 设计系统 token 块 + 快报移动优先/首屏压缩 CSS +5KB；#218 分页按内容聚拢居中 +0.5KB；#216/217 分页单行+侧栏品牌名 +1.5KB；#215 分页下移+快报去汉堡 +0.6KB；#214 刷新按钮移到主内容区 +0.5KB；#213 分页器实底高亮方块样式 +0.9KB；深色徽标描边化 +0.9KB；#198 快讯图文卡片 +1.4KB； #176 深色盲区 +40KB；#185 顶栏点按反馈 +0.5KB；#186 hero 收尾留白 +0.3KB；#188 热门看板 +0.6KB；前线快报每日快讯 redesign +4.4KB；#201 深色补全（L2头/Skill热点/快讯/原生筛选/快讯标题）+5.5KB；关于我们页/内容导航/方案中心原生组件/前线快报卡片与跑马灯深色 +4.2KB；NEWS方块/高级设置滑块标签深色 +0.8KB
 
     static_icons = ROOT / "static" / "icons"
     assert len(list(static_icons.glob("*.webp"))) > 500, "raster thumbnails missing"
