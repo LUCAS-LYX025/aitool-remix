@@ -3668,12 +3668,6 @@ _HEADER_CSS = r"""
         .feature-strip a.feature-tile.cyan { color: #1a5563; }
         .feature-mark { font-size: 16px; line-height: 1; color: inherit; }
 
-        .hero-total {
-            text-align: center;
-            color: #6c757d;
-            font-size: 12px;
-            margin: 12px 0 0;
-        }
         /* #177: 两条渐变横幅（深蓝→紫、深青→青）在整个页面里最抢眼，
            信息量却最低；降级成一行居中的弱提示，让 hero 只有一条视觉主线。 */
         .promo-banners {
@@ -4640,6 +4634,9 @@ _HEADER_CSS = r"""
             border-top: 7px solid var(--color-primary, #5961f9);
         }
         [data-testid="stTextInput"]:has(input[aria-label="搜索"]) { position: relative; }
+        /* #247: 放大镜必须相对「输入框根容器」定位——stTextInput 外壳可能带 label /
+           额外留白，相对它 right:9px 会把按钮甩到输入框外面（技术资源库截图复现）。 */
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) [data-testid="stTextInputRootElement"] { position: relative; }
         [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input { padding-right: 58px !important; }
         .st-search-submit {
             position: absolute;
@@ -5272,7 +5269,12 @@ def _embedded_asset(name: str) -> str:
     path = Path(__file__).resolve().parent / "assets" / name
     if not path.exists():
         return ""
-    mime = "image/svg+xml" if path.suffix == ".svg" else "image/png"
+    mime = {
+        ".svg": "image/svg+xml",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".webp": "image/webp",
+    }.get(path.suffix.lower(), "image/png")
     return "data:" + mime + ";base64," + base64.b64encode(path.read_bytes()).decode("ascii")
 
 
@@ -5434,14 +5436,11 @@ def _hero_after_search(data: dict) -> str:
         + "</div>"
         for gi, group in enumerate(_search_groups(data))
     )
-    # #230: 去掉 hero 的核验日期——日期随巡检变化，放在首屏反而像过期标记。
-    link_note = "每周自动巡检链接"
+    # #247: 去掉 hero 底部的收录量与巡检统计行——与静态端一致，
+    # 首屏只留搜索 / 引擎 / 快捷入口，不再堆统计文案。
     return (
         f'<div class="search-engines" role="group" aria-label="搜索目标">{engine_blocks}</div>'
         f'<div class="feature-strip" role="group" aria-label="快捷入口">{tile_html}</div>'
-        f'<p class="hero-total">共收录 {_site_total(data)} 个资源 · {link_note}</p>'
-        # #177: 原来这里还有两条渐变横幅（「每日 AI 快报」「951 个资源」），
-        # 和上面这行合计重复三次同一件事，首屏噪音太大，已并入 hero-total。
         # issue #141: 热门工具现在由 render_tools 里的板块呈现；这里只留滚动
         # 锚点，不再重复显示旧标签（点侧栏分类仍需滚到结果区顶部）。
         '<div class="section-label" data-results-anchor aria-hidden="true"></div>'
@@ -5960,13 +5959,17 @@ _UI_BRIDGE_JS = """
     if (!input) return;
     var host = input.closest('[data-testid="stTextInput"]');
     if (!host || host.querySelector('[data-search-submit]')) return;
+    // #247: 按钮挂到输入框根容器（与 input 同宽同起点），right:9px 才落在框内；
+    // 挂到 stTextInput 外壳时，外壳含 label / 额外留白会把按钮挤到框外。
+    var root = input.closest('[data-testid="stTextInputRootElement"]') || input.parentElement || host;
+    try { root.style.position = 'relative'; } catch (e) {}
     var btn = doc.createElement('button');
     btn.type = 'button';
     btn.className = 'st-search-submit';
     btn.setAttribute('data-search-submit', '');
     btn.setAttribute('aria-label', '开始搜索');
     btn.title = '开始搜索';
-    host.appendChild(btn);
+    root.appendChild(btn);
   }
 
   function applyCollapsed() {
@@ -6652,11 +6655,11 @@ def render_ui_bridge() -> None:
 TAB_INTRO = {
     "Skill": ("Skill 索引", "可搜索的完整 Skill 列表；上方热点是高星自动榜单。"),
     "技术资源库": ("技术资源库", "覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。"),
-    OSS_TAB: ("开源项目探索", "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"),
+    OSS_TAB: ("开源项目探索", "发现值得关注的 GitHub 开源项目与高星 Skill 仓库，按领域分类浏览，一键直达仓库与中文实战解读。"),
     "方案中心": ("方案中心", "场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径：把工具组合成方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。"),
-    WORKSPACE_TAB: ("我的工作台", "汇总你的收藏与标签，把常用的工具、配方与决策集中在一处；按类型筛选、打标签、导出清单，不登录也不上传。"),
+    WORKSPACE_TAB: ("我的工作台", "汇总你的收藏与标签，把常用的工具、开源项目与方案集中在一处；按类型筛选、打标签、导出清单，登录 WorkBuddy 账号后还能跨设备同步。"),
     "🚀 前线快报": ("AI 前线快报", "按来源聚合的每日快讯，可筛选信源与时间窗。"),
-    "关于我们": ("关于我们", "站点定位、内容范围、收录方式与联系渠道。"),
+    "关于我们": ("关于我们", "站点定位、内容范围、收录方式、联系渠道与作者博客公众号。"),
 }
 
 # #211 UI 统一：方案中心六个视图各有图标/标题/描述，与静态端 WORKBENCH_META 同源。
@@ -6669,7 +6672,7 @@ WORKBENCH_META = {
     "我的工作台": ("folder", "我的工作台", "汇总你的收藏与标签，把常用的工具、配方与决策集中在一处。"),
 }
 # #211: 关于我们内容导航图标，与静态端 ANN_ICONS 同源。
-ANN_ICONS = {"关于本站": "sparkle", "探索本站": "globe", "收录与反馈": "pen", "联系我们": "phone"}
+ANN_ICONS = {"关于本站": "sparkle", "探索本站": "globe", "收录与反馈": "pen", "联系我们": "phone", "关注作者": "users"}
 
 
 def render_spotlight(
@@ -6817,6 +6820,34 @@ def render_announcement(data: dict) -> None:
         else ""
     )
 
+    # #247: 「关注作者」——CSDN 博客 / 微信公众号二维码推广卡片。
+    promo_cards = []
+    for item in (current.get("promos", []) or []):
+        if not isinstance(item, dict):
+            continue
+        img_name = Path(str(item.get("image", "") or "")).name
+        img_src = _embedded_asset(img_name) if img_name else ""
+        if not img_src:
+            continue
+        badge = escape(str(item.get("badge", "") or ""))
+        ptitle = escape(str(item.get("title", "") or ""))
+        pdesc = escape(str(item.get("desc", "") or ""))
+        phint = escape(str(item.get("hint", "") or ""))
+        alt = escape(str(item.get("alt", "") or ptitle or "二维码"))
+        badge_html = f'<span class="ann-promo-badge">{badge}</span>' if badge else ""
+        desc_html = f'<p class="ann-promo-desc">{pdesc}</p>' if pdesc else ""
+        hint_html = f'<p class="ann-promo-hint">{phint}</p>' if phint else ""
+        promo_cards.append(
+            '<article class="ann-promo">'
+            f'<div class="ann-promo-qr"><img src="{img_src}" alt="{alt}" loading="lazy" /></div>'
+            '<div class="ann-promo-body">'
+            f"{badge_html}"
+            f'<h3 class="ann-promo-title">{ptitle}</h3>'
+            f"{desc_html}{hint_html}"
+            "</div></article>"
+        )
+    promos_html = f'<div class="ann-promos">{"".join(promo_cards)}</div>' if promo_cards else ""
+
     st.markdown(
         """
         <style>
@@ -6941,24 +6972,109 @@ def render_announcement(data: dict) -> None:
             transform: translateY(-1px);
             box-shadow: 0 10px 18px rgba(39, 109, 138, 0.32);
         }
+        /* #247: 关注作者——二维码推广卡片（与静态端同款） */
+        .ann-promos {
+            display: grid;
+            gap: 12px;
+            margin-top: 4px;
+        }
+        .ann-promo {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 14px;
+            border: 1px solid #ddeaf6;
+            border-radius: 14px;
+            background: #ffffff;
+            transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
+        }
+        .ann-promo:hover {
+            border-color: var(--color-primary, #5961f9);
+            box-shadow: 0 8px 20px -10px rgba(21, 48, 79, .28);
+            transform: translateY(-1px);
+        }
+        .ann-promo-qr {
+            flex: 0 0 auto;
+            display: grid;
+            place-items: center;
+            width: 128px;
+            height: 128px;
+            padding: 8px;
+            border: 1px solid #e3ebf5;
+            border-radius: 12px;
+            background: #ffffff;
+        }
+        .ann-promo-qr img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border-radius: 6px;
+        }
+        .ann-promo-body {
+            min-width: 0;
+            display: grid;
+            gap: 6px;
+            align-content: center;
+        }
+        .ann-promo-badge {
+            display: inline-block;
+            width: fit-content;
+            padding: 2px 9px;
+            border-radius: 999px;
+            background: #eef0ff;
+            color: #4b52e0;
+            font-size: 0.7rem;
+            font-weight: 700;
+        }
+        .ann-promo-title {
+            margin: 0;
+            font-size: 1rem;
+            font-weight: 800;
+            color: #14263a;
+            line-height: 1.35;
+        }
+        .ann-promo-desc {
+            margin: 0;
+            font-size: 0.84rem;
+            line-height: 1.55;
+            color: #4b5563;
+        }
+        .ann-promo-hint {
+            margin: 0;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #4b52e0;
+        }
+        @media (min-width: 640px) {
+            .ann-promos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        html[data-theme="dark"] .ann-promo {
+            background: #20242a;
+            border-color: #313741;
+        }
+        html[data-theme="dark"] .ann-promo-qr { background: #ffffff; }
+        html[data-theme="dark"] .ann-promo-title { color: #e6e8ea; }
+        html[data-theme="dark"] .ann-promo-desc { color: #aab6c2; }
+        html[data-theme="dark"] .ann-promo-badge { background: #2d3160; color: #a9b0ff; }
+        html[data-theme="dark"] .ann-promo-hint { color: #a9b0ff; }
         </style>
         """,
         unsafe_allow_html=True,
     )
 
-    st.markdown(
-        f"""
-        <section class="ann-shell">
-            <div class="ann-kicker">ABOUT US</div>
-            <div class="ann-title">{title}</div>
-            <div class="ann-intro">{intro}</div>
-            <ul class="ann-list">{bullet_html}</ul>
-            {footer_html}
-            {cta_html}
-        </section>
-        """,
-        unsafe_allow_html=True,
+    # #247: 用拼接字符串输出，避免 Markdown 把缩进成块的 HTML（尤其无 bullets 的推广页）
+    # 当成代码块转义；也顺带让整段结构在 AppTest 里更好断言。
+    bullets_block = f'<ul class="ann-list">{bullet_html}</ul>' if bullet_html else ""
+    ann_html = (
+        '<section class="ann-shell">'
+        '<div class="ann-kicker">ABOUT US</div>'
+        f'<div class="ann-title">{title}</div>'
+        f'<div class="ann-intro">{intro}</div>'
+        f"{bullets_block}{promos_html}{footer_html}{cta_html}"
+        "</section>"
     )
+    st.markdown(ann_html, unsafe_allow_html=True)
 
 
 def render_skill_hotspots(data: dict) -> None:
@@ -7719,14 +7835,13 @@ def render_tools(data: dict, tab: str, head: bool = True) -> None:
         if _picked and _picked != "全部":
             sub_cat, sub_label = str(selected), _picked
 
-    # #152: 热门工具那块只属于首页，其他栏目直接进列表
-    # #188/#190: 热点 Skill 搬进这块「热门」看板，与热门工具上下堆叠共用一个板块头；
-    # Skill 已并进 AI资源库 的 Skill 分类，顶栏入口下线，全量索引从侧栏分类进入。
+    # #152: 热门工具那块只属于首页，其他栏目直接进列表。
+    # #247: 热点 Skill 汇总已迁到「开源项目探索」（见 render_oss_explore_tab），
+    # 首页热门看板只留热门工具。
     if tab == "AI资源库" and not search and selected in (None, "全部"):
         for key, title, icon in SECTION_DEFS:
             pool = _section_items(data, tab, key)
             _render_one_section(key, title, icon, pool, link_failed, local_icons, name_overrides)
-        render_skill_hotspots(data)
 
     # #145/#160: 有分类的列表栏目统一按分类拆成多个板块（参考站版式），
     # 每个板块自带子分类胶囊和「查看更多」，与 AI资源库 基准的内容节奏一致。
@@ -8935,6 +9050,10 @@ def render_oss_explore_tab(data: dict) -> None:
             ).lower()
             return needle in hay
         shown = [p for p in shown if _oss_match(p)]
+    # #247: 热点 Skill 分类汇总迁到开源项目探索：它本质是高星 GitHub 仓库榜单，
+    # 归到开源项目更顺；只在默认视图（全部 + 无搜索词）展示，筛选/搜索时让位给项目结果。
+    if picked == "全部" and not needle:
+        render_skill_hotspots(data)
     st.caption(f"找到 {len(shown)} / {len(projects)} 个开源项目")
     # 三列网格；数据已按 createdAt 降序（无 GitHub 置底）
     cols = st.columns(3)
@@ -9296,7 +9415,7 @@ def _workspace_sidebar() -> str:
 
     picked = st.sidebar.radio("收藏类型", ["全部", *WORKSPACE_KINDS], format_func=_fmt,
                               key="workspace_filter")
-    st.sidebar.caption("不登录、不上传；可用导出 / 导入 JSON 在设备间迁移。")
+    st.sidebar.caption("收藏保存在当前会话；可用导出 / 导入 JSON 在设备间迁移。")
     return str(picked or "全部")
 
 
