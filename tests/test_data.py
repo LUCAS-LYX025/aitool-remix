@@ -1085,8 +1085,11 @@ def test_hot_rotation_and_skill_hotspots_are_shared_across_both_builds():
         raw = str(it.get("star", "")).replace("≈", "").replace("k", "").strip()
         value = float(raw) if raw else 0.0
         assert value >= threshold, f"{it.get('name')} 的 Star {it.get('star')} 低于 e2e 阈值"
-    assert len(hotspot_items) >= 19, "Star 高于阈值的仓库应进入热点"
-    assert len(static["skillHotspots"]) == 3, "热点分为官方 / 社区 / 测试自动化三组"
+    assert len(hotspot_items) >= 44, "Star 高于阈值的仓库应进入热点"
+    assert len(static["skillHotspots"]) == 7, "热点分为 7 组：官方 / 社区 / 测试 / Agent / 编程 / 大模型 / 安全"
+    cats = [g.get("category") for g in static["skillHotspots"]]
+    assert cats == ["官方高星基础", "社区高热实践库", "测试与自动化高星",
+                    "AI Agent 与应用", "AI 编程工具", "大模型与推理", "安全与渗透测试"]
 
     data = validate_data.load_data()
     pool = [it for it in data["aiTools"] if "热门" in (it.get("tags") or [])]
