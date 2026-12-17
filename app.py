@@ -6837,16 +6837,48 @@ def render_announcement(data: dict) -> None:
         badge_html = f'<span class="ann-promo-badge">{badge}</span>' if badge else ""
         desc_html = f'<p class="ann-promo-desc">{pdesc}</p>' if pdesc else ""
         hint_html = f'<p class="ann-promo-hint">{phint}</p>' if phint else ""
+        raw_href = str(item.get("href", "") or "")
+        phref = _safe_href(raw_href) if raw_href else ""
+        qr_img = f'<img src="{img_src}" alt="{alt}" loading="lazy" />'
+        if phref and phref != "#":
+            link_label = escape(str(item.get("linkLabel", "") or "查看主页"))
+            qr_html = (
+                f'<a class="ann-promo-qr" href="{phref}" target="_blank" '
+                f'rel="noopener noreferrer" title="{link_label}">{qr_img}</a>'
+            )
+            promo_link_html = (
+                f'<a class="ann-promo-link" href="{phref}" target="_blank" '
+                f'rel="noopener noreferrer">{link_label} ↗</a>'
+            )
+        else:
+            qr_html = f'<div class="ann-promo-qr">{qr_img}</div>'
+            promo_link_html = ""
         promo_cards.append(
             '<article class="ann-promo">'
-            f'<div class="ann-promo-qr"><img src="{img_src}" alt="{alt}" loading="lazy" /></div>'
+            f"{qr_html}"
             '<div class="ann-promo-body">'
             f"{badge_html}"
             f'<h3 class="ann-promo-title">{ptitle}</h3>'
-            f"{desc_html}{hint_html}"
+            f"{desc_html}{hint_html}{promo_link_html}"
             "</div></article>"
         )
     promos_html = f'<div class="ann-promos">{"".join(promo_cards)}</div>' if promo_cards else ""
+
+    # #248: 作者主页链接行（CSDN 博客 / GitHub 主页）
+    link_items = []
+    for link in (current.get("links", []) or []):
+        if not isinstance(link, dict):
+            continue
+        llabel = escape(str(link.get("label", "") or ""))
+        raw_lhref = str(link.get("href", "") or "")
+        lhref = _safe_href(raw_lhref) if raw_lhref else ""
+        if not llabel or not lhref or lhref == "#":
+            continue
+        link_items.append(
+            f'<a class="ann-link-btn" href="{lhref}" target="_blank" '
+            f'rel="noopener noreferrer">{llabel} ↗</a>'
+        )
+    links_html = f'<div class="ann-links">{"".join(link_items)}</div>' if link_items else ""
 
     st.markdown(
         """
@@ -7046,6 +7078,42 @@ def render_announcement(data: dict) -> None:
             font-weight: 600;
             color: #4b52e0;
         }
+        a.ann-promo-qr { text-decoration: none; }
+        .ann-promo-link {
+            display: inline-block;
+            width: fit-content;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #4b52e0 !important;
+            text-decoration: none !important;
+        }
+        .ann-promo-link:hover { text-decoration: underline !important; }
+        .ann-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .ann-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 7px 14px;
+            border-radius: 999px;
+            border: 1px solid #cfe3f5;
+            background: #f4faff;
+            color: #2b5a7b !important;
+            font-size: 0.82rem;
+            font-weight: 700;
+            text-decoration: none !important;
+            transition: border-color .16s ease, background .16s ease, transform .16s ease;
+        }
+        .ann-link-btn:hover {
+            border-color: #5961f9;
+            background: #eef0ff;
+            color: #4b52e0 !important;
+            transform: translateY(-1px);
+        }
         @media (min-width: 640px) {
             .ann-promos { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         }
@@ -7058,6 +7126,13 @@ def render_announcement(data: dict) -> None:
         html[data-theme="dark"] .ann-promo-desc { color: #aab6c2; }
         html[data-theme="dark"] .ann-promo-badge { background: #2d3160; color: #a9b0ff; }
         html[data-theme="dark"] .ann-promo-hint { color: #a9b0ff; }
+        html[data-theme="dark"] .ann-promo-link { color: #a9b0ff !important; }
+        html[data-theme="dark"] .ann-link-btn {
+            background: #20242a; border-color: #313741; color: #aab6c2 !important;
+        }
+        html[data-theme="dark"] .ann-link-btn:hover {
+            border-color: #5961f9; background: #262b3a; color: #c3c8ff !important;
+        }
         </style>
         """,
         unsafe_allow_html=True,
@@ -7071,7 +7146,7 @@ def render_announcement(data: dict) -> None:
         '<div class="ann-kicker">ABOUT US</div>'
         f'<div class="ann-title">{title}</div>'
         f'<div class="ann-intro">{intro}</div>'
-        f"{bullets_block}{promos_html}{footer_html}{cta_html}"
+        f"{bullets_block}{promos_html}{links_html}{footer_html}{cta_html}"
         "</section>"
     )
     st.markdown(ann_html, unsafe_allow_html=True)
@@ -7139,14 +7214,14 @@ def _render_skill_hotspots_body(seed_groups: list[dict]) -> None:
     # #188: 原来这里三条 st.caption 把热门工具网格和热点看板撑开近 100px。
     # 挪进同一个板块头下的小字，两块紧贴成一个连续看板。
     if auto_collect:
-        status = f"按 Star 初筛 · 每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟自动更新"
+        status = f"按 Star 初筛 · 收录 15.2k+ Star 仓库 · 每 {SKILL_HOTSPOT_REFRESH_MINUTES} 分钟自动更新"
     else:
-        status = "按 Star 初筛 · 当前为静态数据"
+        status = "按 Star 初筛 · 收录 15.2k+ Star 仓库 · 当前为静态数据"
     if used_stale_snapshot:
         status += " · 已加载本地缓存，可手动刷新"
     status_html = f"<span class='skillhot-status'>{escape(status)}</span>"
     _title_slot.markdown(
-        f"<div class='skillhot-head'>热点 Skill 分类汇总{status_html}</div>",
+        f"<div class='skillhot-head'>高星仓库精选{status_html}</div>",
         unsafe_allow_html=True,
     )
 
@@ -9050,7 +9125,7 @@ def render_oss_explore_tab(data: dict) -> None:
             ).lower()
             return needle in hay
         shown = [p for p in shown if _oss_match(p)]
-    # #247: 热点 Skill 分类汇总迁到开源项目探索：它本质是高星 GitHub 仓库榜单，
+    # #247: 高星 Skill 仓库迁到开源项目探索：它本质是高星 GitHub 仓库榜单，
     # 归到开源项目更顺；只在默认视图（全部 + 无搜索词）展示，筛选/搜索时让位给项目结果。
     if picked == "全部" and not needle:
         render_skill_hotspots(data)
