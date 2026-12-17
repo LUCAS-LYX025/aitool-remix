@@ -44176,6 +44176,380 @@ window.APP_DATA = {
           "freshAt": "2026-12-17 11:12"
         }
       ]
+    },
+    {
+      "category": "AI Agent 与应用",
+      "updatedAt": "2026-12-17",
+      "items": [
+        {
+          "id": "hs21",
+          "name": "n8n",
+          "star": "≈214.4k",
+          "summary": "AI 工作流自动化平台，可视化串联节点与原生 AI 能力，适合把重复业务流程、数据同步和 Agent 任务自动化。",
+          "downloadUrl": "https://github.com/n8n-io/n8n",
+          "downloadCmd": "git clone https://github.com/n8n-io/n8n.git",
+          "scenarios": [
+            "AI 工作流编排",
+            "业务系统自动化集成",
+            "定时任务与数据同步"
+          ],
+          "freshAt": "2026-12-17 10:54"
+        },
+        {
+          "id": "hs22",
+          "name": "Dify",
+          "star": "≈163.2k",
+          "summary": "可视化搭建 Agent 工作流与 RAG 管线的开源平台，支持多模型与工具接入，适合快速做 AI 应用原型与团队协作。",
+          "downloadUrl": "https://github.com/langgenius/dify",
+          "downloadCmd": "git clone https://github.com/langgenius/dify.git",
+          "scenarios": [
+            "RAG 知识库应用",
+            "Agent 工作流搭建",
+            "多模型应用编排"
+          ],
+          "freshAt": "2026-12-17 11:54"
+        },
+        {
+          "id": "hs23",
+          "name": "Open WebUI",
+          "star": "≈161.3k",
+          "summary": "可自托管的 AI 对话界面，兼容 Ollama 与 OpenAI 等 API，适合团队统一入口接入本地或云端大模型。",
+          "downloadUrl": "https://github.com/open-webui/open-webui",
+          "downloadCmd": "git clone https://github.com/open-webui/open-webui.git",
+          "scenarios": [
+            "自托管 AI 聊天入口",
+            "多模型聚合使用",
+            "团队内部 AI 平台"
+          ],
+          "freshAt": "2026-12-17 08:36"
+        },
+        {
+          "id": "hs24",
+          "name": "LangChain",
+          "star": "≈150.9k",
+          "summary": "Agent 工程平台与开发生态，提供模型、工具、检索与编排抽象，适合系统化构建和调试 LLM 应用。",
+          "downloadUrl": "https://github.com/langchain-ai/langchain",
+          "downloadCmd": "git clone https://github.com/langchain-ai/langchain.git",
+          "scenarios": [
+            "LLM 应用开发框架",
+            "Agent 工具调用编排",
+            "RAG 应用工程化"
+          ],
+          "freshAt": "2026-12-17 06:53"
+        },
+        {
+          "id": "hs25",
+          "name": "Browser Use",
+          "star": "≈123.7k",
+          "summary": "让 AI Agent 直接操作浏览器的开源基础设施，适合做网页自动化、数据采集与浏览器驱动的工作流。",
+          "downloadUrl": "https://github.com/browser-use/browser-use",
+          "downloadCmd": "git clone https://github.com/browser-use/browser-use.git",
+          "scenarios": [
+            "AI 操作浏览器",
+            "网页自动化与采集",
+            "Agent 端到端任务"
+          ],
+          "freshAt": "2026-12-17 03:51"
+        },
+        {
+          "id": "hs26",
+          "name": "RAGFlow",
+          "star": "≈95.6k",
+          "summary": "基于深度文档理解的 RAG 引擎，擅长解析复杂 PDF / 表格并构建检索问答，适合企业知识库与文档问答。",
+          "downloadUrl": "https://github.com/infiniflow/ragflow",
+          "downloadCmd": "git clone https://github.com/infiniflow/ragflow.git",
+          "scenarios": [
+            "企业知识库问答",
+            "复杂文档解析",
+            "RAG 检索质量优化"
+          ],
+          "freshAt": "2026-12-17 11:41"
+        },
+        {
+          "id": "hs27",
+          "name": "LobeHub (LobeChat)",
+          "star": "≈86.7k",
+          "summary": "面向团队协作的 AI 超级 Agent 与聊天客户端，支持多模型、插件与知识库，适合自建 AI 工作台。",
+          "downloadUrl": "https://github.com/lobehub/lobehub",
+          "downloadCmd": "git clone https://github.com/lobehub/lobehub.git",
+          "scenarios": [
+            "团队 AI 工作台",
+            "多模型聊天客户端",
+            "插件与知识库扩展"
+          ],
+          "freshAt": "2026-12-17 11:58"
+        },
+        {
+          "id": "hs28",
+          "name": "CrewAI",
+          "star": "≈62k",
+          "summary": "面向角色扮演与自治协作的多 Agent 编排框架，适合把复杂任务拆成多个协作 Agent 完成。",
+          "downloadUrl": "https://github.com/crewAIInc/crewAI",
+          "downloadCmd": "git clone https://github.com/crewAIInc/crewAI.git",
+          "scenarios": [
+            "多 Agent 协作编排",
+            "角色化任务分解",
+            "自动化研究流程"
+          ],
+          "freshAt": "2026-12-17 09:07"
+        }
+      ]
+    },
+    {
+      "category": "AI 编程工具",
+      "updatedAt": "2026-12-17",
+      "items": [
+        {
+          "id": "hs29",
+          "name": "OpenCode",
+          "star": "≈233.6k",
+          "summary": "开源终端 AI 编程 Agent，支持多模型与多端使用，适合在命令行里完成代码理解、修改与任务执行。",
+          "downloadUrl": "https://github.com/anomalyco/opencode",
+          "downloadCmd": "git clone https://github.com/anomalyco/opencode.git",
+          "scenarios": [
+            "终端 AI 编程",
+            "多模型切换",
+            "项目级重构"
+          ],
+          "freshAt": "2026-12-17 11:58"
+        },
+        {
+          "id": "hs30",
+          "name": "OpenAI Codex",
+          "star": "≈138.8k",
+          "summary": "OpenAI 开源的终端 Coding Agent，能读写代码、运行命令并提交改动，适合把重复开发任务交给 Agent。",
+          "downloadUrl": "https://github.com/openai/codex",
+          "downloadCmd": "git clone https://github.com/openai/codex.git",
+          "scenarios": [
+            "终端 Coding Agent",
+            "代码修改与验证",
+            "自动化开发任务"
+          ],
+          "freshAt": "2026-12-17 11:20"
+        },
+        {
+          "id": "hs31",
+          "name": "Gemini CLI",
+          "star": "≈110k",
+          "summary": "Google 开源的终端 AI Agent，把 Gemini 能力带进命令行，支持大上下文代码分析与工具调用。",
+          "downloadUrl": "https://github.com/google-gemini/gemini-cli",
+          "downloadCmd": "git clone https://github.com/google-gemini/gemini-cli.git",
+          "scenarios": [
+            "终端代码问答",
+            "大上下文项目分析",
+            "脚本与命令自动化"
+          ],
+          "freshAt": "2026-12-17 09:16"
+        },
+        {
+          "id": "hs32",
+          "name": "Cline",
+          "star": "≈72.2k",
+          "summary": "开源的 IDE / CLI Coding Agent，支持文件读写、终端执行与浏览器操作，适合在编辑器里闭环完成开发任务。",
+          "downloadUrl": "https://github.com/cline/cline",
+          "downloadCmd": "git clone https://github.com/cline/cline.git",
+          "scenarios": [
+            "IDE 内 AI 编程",
+            "多步骤开发任务",
+            "代码审查与修改"
+          ],
+          "freshAt": "2026-12-17 04:55"
+        },
+        {
+          "id": "hs33",
+          "name": "Goose",
+          "star": "≈57.8k",
+          "summary": "可扩展的开源 AI Agent，不止代码建议，还能安装、执行和编辑，适合本地自动化的工程助手。",
+          "downloadUrl": "https://github.com/aaif-goose/goose",
+          "downloadCmd": "git clone https://github.com/aaif-goose/goose.git",
+          "scenarios": [
+            "本地工程自动化",
+            "可扩展 Agent 工具",
+            "代码与文档处理"
+          ],
+          "freshAt": "2026-12-17 06:54"
+        },
+        {
+          "id": "hs34",
+          "name": "Aider",
+          "star": "≈50.5k",
+          "summary": "终端 AI 结对编程工具，直接对本地 Git 仓库做代码修改与提交，适合小步迭代和重构。",
+          "downloadUrl": "https://github.com/Aider-AI/aider",
+          "downloadCmd": "git clone https://github.com/Aider-AI/aider.git",
+          "scenarios": [
+            "AI 结对编程",
+            "Git 仓库代码修改",
+            "重构与测试补齐"
+          ],
+          "freshAt": "2026-05-22 22:02"
+        },
+        {
+          "id": "hs35",
+          "name": "Continue",
+          "star": "≈36.7k",
+          "summary": "开源 IDE 编程 Agent，支持自定义模型与上下文，适合在 VS Code / JetBrains 里做代码补全与问答。",
+          "downloadUrl": "https://github.com/continuedev/continue",
+          "downloadCmd": "git clone https://github.com/continuedev/continue.git",
+          "scenarios": [
+            "IDE 编程助手",
+            "自定义模型接入",
+            "代码解释与补全"
+          ],
+          "freshAt": "2026-12-09 18:05"
+        }
+      ]
+    },
+    {
+      "category": "大模型与推理",
+      "updatedAt": "2026-12-17",
+      "items": [
+        {
+          "id": "hs36",
+          "name": "Ollama",
+          "star": "≈190.4k",
+          "summary": "本地运行各类开源大模型的工具，一条命令拉取并启动模型，适合本地开发、隐私场景与离线推理。",
+          "downloadUrl": "https://github.com/ollama/ollama",
+          "downloadCmd": "git clone https://github.com/ollama/ollama.git",
+          "scenarios": [
+            "本地大模型运行",
+            "隐私 / 离线推理",
+            "开发调试模型"
+          ],
+          "freshAt": "2026-12-17 11:27"
+        },
+        {
+          "id": "hs37",
+          "name": "Transformers",
+          "star": "≈169.9k",
+          "summary": "Hugging Face 的模型定义与推理框架，覆盖文本、视觉、语音等主流模型，适合模型微调与应用开发。",
+          "downloadUrl": "https://github.com/huggingface/transformers",
+          "downloadCmd": "git clone https://github.com/huggingface/transformers.git",
+          "scenarios": [
+            "模型加载与推理",
+            "微调与评估",
+            "多模态模型开发"
+          ],
+          "freshAt": "2026-12-17 11:14"
+        },
+        {
+          "id": "hs38",
+          "name": "llama.cpp",
+          "star": "≈139.5k",
+          "summary": "C/C++ 写的 LLM 推理引擎，支持量化模型与多平台部署，适合在消费级硬件上本地跑大模型。",
+          "downloadUrl": "https://github.com/ggml-org/llama.cpp",
+          "downloadCmd": "git clone https://github.com/ggml-org/llama.cpp.git",
+          "scenarios": [
+            "本地 / 边缘推理",
+            "量化模型部署",
+            "跨平台推理集成"
+          ],
+          "freshAt": "2026-12-17 11:36"
+        },
+        {
+          "id": "hs39",
+          "name": "vLLM",
+          "star": "≈99k",
+          "summary": "高吞吐、显存高效的 LLM 推理与服务引擎，适合生产环境的模型部署与高并发调用。",
+          "downloadUrl": "https://github.com/vllm-project/vllm",
+          "downloadCmd": "git clone https://github.com/vllm-project/vllm.git",
+          "scenarios": [
+            "生产级模型服务",
+            "高并发推理",
+            "OpenAI 兼容 API"
+          ],
+          "freshAt": "2026-12-17 11:54"
+        },
+        {
+          "id": "hs40",
+          "name": "Unsloth",
+          "star": "≈84.4k",
+          "summary": "本地高效微调与训练大模型的工具，支持多种模型与量化格式，适合低成本做领域微调。",
+          "downloadUrl": "https://github.com/unslothai/unsloth",
+          "downloadCmd": "git clone https://github.com/unslothai/unsloth.git",
+          "scenarios": [
+            "低成本模型微调",
+            "本地训练",
+            "LoRA / 量化训练"
+          ],
+          "freshAt": "2026-12-17 11:57"
+        }
+      ]
+    },
+    {
+      "category": "安全与渗透测试",
+      "updatedAt": "2026-12-17",
+      "items": [
+        {
+          "id": "hs41",
+          "name": "Payloads All The Things",
+          "star": "≈83.6k",
+          "summary": "Web 安全与渗透测试 Payload 速查库，覆盖常见漏洞与绕过技巧，适合安全测试与 CTF 参考。",
+          "downloadUrl": "https://github.com/swisskyrepo/PayloadsAllTheThings",
+          "downloadCmd": "git clone https://github.com/swisskyrepo/PayloadsAllTheThings.git",
+          "scenarios": [
+            "Web 漏洞测试",
+            "Payload 速查",
+            "CTF 练习"
+          ],
+          "freshAt": "2026-12-17 04:32"
+        },
+        {
+          "id": "hs42",
+          "name": "Strix",
+          "star": "≈80.8k",
+          "summary": "开源 AI 渗透测试工具，自动发现并协助修复应用漏洞，适合在安全测试流程里做自动化扫描与验证。",
+          "downloadUrl": "https://github.com/usestrix/strix",
+          "downloadCmd": "git clone https://github.com/usestrix/strix.git",
+          "scenarios": [
+            "AI 自动化渗透测试",
+            "应用漏洞发现",
+            "安全回归验证"
+          ],
+          "freshAt": "2026-12-17 00:19"
+        },
+        {
+          "id": "hs43",
+          "name": "SecLists",
+          "star": "≈75.4k",
+          "summary": "安全测试人员常用的字典合集，涵盖目录、口令、子域等列表，适合渗透测试与安全评估。",
+          "downloadUrl": "https://github.com/danielmiessler/SecLists",
+          "downloadCmd": "git clone https://github.com/danielmiessler/SecLists.git",
+          "scenarios": [
+            "渗透测试字典",
+            "目录与子域枚举",
+            "安全评估辅助"
+          ],
+          "freshAt": "2026-12-17 01:09"
+        },
+        {
+          "id": "hs44",
+          "name": "mitmproxy",
+          "star": "≈47.7k",
+          "summary": "支持 TLS 的交互式 HTTP 代理，可拦截查看与修改流量，适合接口调试、安全测试与自动化抓包。",
+          "downloadUrl": "https://github.com/mitmproxy/mitmproxy",
+          "downloadCmd": "git clone https://github.com/mitmproxy/mitmproxy.git",
+          "scenarios": [
+            "接口抓包与调试",
+            "TLS 流量分析",
+            "安全测试代理"
+          ],
+          "freshAt": "2026-12-16 07:35"
+        },
+        {
+          "id": "hs45",
+          "name": "OWASP Cheat Sheet Series",
+          "star": "≈34.5k",
+          "summary": "OWASP 安全实践速查手册合集，覆盖认证、输入校验、加密等主题，适合开发与安全评审时对照。",
+          "downloadUrl": "https://github.com/OWASP/CheatSheetSeries",
+          "downloadCmd": "git clone https://github.com/OWASP/CheatSheetSeries.git",
+          "scenarios": [
+            "安全开发基线",
+            "OWASP 检查清单",
+            "安全评审参考"
+          ],
+          "freshAt": "2026-12-15 15:03"
+        }
+      ]
     }
   ],
   "iconOverrides": {

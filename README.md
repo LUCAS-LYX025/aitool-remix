@@ -423,7 +423,7 @@ flowchart LR
 
 ### 高星仓库精选
 
-「开源项目探索」默认视图展示「高星仓库精选」（官方高星基础 / 社区高热实践库 / 测试与自动化高星），收录 Star 不低于 15.2k（以 e2e-inc/e2e 的 Star 数为阈值）；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
+「开源项目探索」默认视图展示「高星仓库精选」（官方高星基础 / 社区高热实践库 / 测试与自动化高星 / AI Agent 与应用 / AI 编程工具 / 大模型与推理 / 安全与渗透测试，共 7 组），收录 Star 不低于 15.2k（以 e2e-inc/e2e 的 Star 数为阈值）；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
 
 - 刷新间隔 60 分钟，6 个线程并发
 - 结果缓存到 `.cache/skill_hotspots_snapshot.json`，最长容忍 30 天陈旧数据
