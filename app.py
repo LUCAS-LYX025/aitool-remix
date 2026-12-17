@@ -7225,9 +7225,11 @@ def _render_skill_hotspots_body(seed_groups: list[dict]) -> None:
         unsafe_allow_html=True,
     )
 
-    group_html: list[str] = []
+    # #249: 分组改成并排 tab 切换，一次只渲染当前组，避免三组纵向堆叠太占屏幕。
+    group_blocks: list[dict] = []
     for group in groups:
-        category = escape(str(group.get("category", "热点分类")))
+        category_raw = str(group.get("category", "热点分类") or "热点分类")
+        category = escape(category_raw)
         updated_at = escape(str(group.get("updatedAt", "")))
         items = group.get("items", []) or []
         cards: list[str] = []
@@ -7263,18 +7265,67 @@ def _render_skill_hotspots_body(seed_groups: list[dict]) -> None:
                 f"<div class='skillhot-tags'>{scenario_html}</div>"
                 "</article>"
             )
-        group_html.append(
-            "<section class='skillhot-group'>"
-            f"<div class='skillhot-group-title'>{category}{f' · 更新于 {updated_at}' if updated_at else ''}</div>"
-            f"<div class='skillhot-grid'>{''.join(cards)}</div>"
-            "</section>"
+        group_blocks.append({
+            "label": f"{category_raw} ({len(items)})",
+            "category": category,
+            "stamp": f" · 更新于 {updated_at}" if updated_at else "",
+            "cards": "".join(cards),
+        })
+
+    # #249: 原生 st.tabs 样式换成站点同款胶囊分段控件（深浅色都适配）。
+    if len(group_blocks) > 1:
+        st.markdown(
+            """<style>
+            [data-testid="stTabs"] [role="tablist"],
+            [data-testid="stTabs"] [data-baseweb="tab-list"] {
+                gap: 6px; background: #f1f3f5; padding: 4px; border-radius: 12px;
+                width: fit-content; max-width: 100%; overflow-x: auto;
+                border-bottom: 0 !important; box-shadow: none !important;
+            }
+            [data-testid="stTabs"] [data-testid="stTab"],
+            [data-testid="stTabs"] [data-baseweb="tab"] {
+                height: 34px; padding: 0 14px; border-radius: 9px;
+                background: transparent; font-size: 0.84rem; font-weight: 600;
+                color: #5f6673; border: 0 !important;
+            }
+            [data-testid="stTabs"] [data-testid="stTab"]::after,
+            [data-testid="stTabs"] [data-testid="stTab"]::before,
+            [data-testid="stTabs"] [role="tablist"]::after,
+            [data-testid="stTabs"] .react-aria-SelectionIndicator,
+            [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+            [data-testid="stTabs"] [data-baseweb="tab-border"] { display: none !important; }
+            [data-testid="stTabs"] [data-testid="stTab"] p { font-size: 0.84rem; font-weight: 600; }
+            [data-testid="stTabs"] [aria-selected="true"] {
+                background: #ffffff !important; color: #4b52e0 !important;
+                box-shadow: 0 1px 4px rgba(21, 48, 79, .12);
+            }
+            html[data-theme="dark"] [data-testid="stTabs"] [role="tablist"],
+            html[data-theme="dark"] [data-testid="stTabs"] [data-baseweb="tab-list"] { background: #26292e; }
+            html[data-theme="dark"] [data-testid="stTabs"] [data-testid="stTab"],
+            html[data-theme="dark"] [data-testid="stTabs"] [data-baseweb="tab"] { color: #9aa1a9; }
+            html[data-theme="dark"] [data-testid="stTabs"] [aria-selected="true"] {
+                background: #20242a !important; color: #c3c8ff !important; box-shadow: none;
+            }
+            </style>""",
+            unsafe_allow_html=True,
         )
 
-    # #192: 标题已移到上面的 columns 左列，这里只渲染卡片网格。
-    st.markdown(
-        f"<section class='skillhot-shell'>{''.join(group_html)}</section>",
-        unsafe_allow_html=True,
-    )
+    def _group_markup(block: dict) -> str:
+        return (
+            "<section class='skillhot-shell'><section class='skillhot-group' role='tabpanel'>"
+            f"<div class='skillhot-group-title'>{block['category']}{block['stamp']}</div>"
+            f"<div class='skillhot-grid'>{block['cards']}</div>"
+            "</section></section>"
+        )
+
+    # #192: 标题已移到上面的 columns 左列，这里只渲染当前分组的卡片网格。
+    if len(group_blocks) > 1:
+        tabs = st.tabs([blk["label"] for blk in group_blocks])
+        for tab, blk in zip(tabs, group_blocks):
+            with tab:
+                st.markdown(_group_markup(blk), unsafe_allow_html=True)
+    elif group_blocks:
+        st.markdown(_group_markup(group_blocks[0]), unsafe_allow_html=True)
     if fetch_errors:
         st.caption(f"自动采集提示：{len(fetch_errors)} 个仓库本轮拉取失败，已自动回退缓存/静态数据。")
 
