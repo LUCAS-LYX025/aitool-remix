@@ -14,13 +14,14 @@
 
 ## 部署与安全说明
 
-这是一个**纯展示型导航站，没有后端服务，也没有账号体系**：
+这是一个**以静态展示为主的导航站，没有自建后端，也没有强制账号体系**：
 
 - **本地运行**：所有渲染在浏览器或本机 Streamlit 进程里完成，不上传使用者数据。静态版本地打开 `index.html` 即可，不走网络。
 - **外链过滤**：Python 端 `_is_safe_http_url` 只允许 `http` / `https` 且带主机名的 URL；静态版 `app.js` 用 `escapeHtml` 转义文本、校验 URL protocol，外链带 `target="_blank" rel="noopener noreferrer"`。发现绕过请按上面方式报告。
 - **数据即内容**：`data.json` / `data.js` 里的条目是渲染内容。收录第三方站点前请核实目标地址，避免收录钓鱼或恶意站点；`description`、`compare`、`aliases` 等字段会进入页面，注意不要写入不可信的 HTML 片段。
-- **运行期快照**：前线快报与 Skill 热点会请求外部 API，结果缓存到本机 `.cache/`（已加入 `.gitignore`），不进版本库。请把缓存目录视为不可信数据，不要放入敏感信息。
-- **云端部署**：Streamlit Community Cloud 上的实例由平台托管，遵循 Streamlit 自身的数据政策；静态托管（GitHub Pages / Vercel / 对象存储）只是分发静态文件。两者都不应有任何需要保密的配置写进仓库。
+- **运行期快照**：前线快报与高星仓库精选会请求外部 API，结果缓存到本机 `.cache/`（已加入 `.gitignore`），不进版本库。请把缓存目录视为不可信数据，不要放入敏感信息。
+- **收藏云同步（可选）**：静态站「使用 WorkBuddy 登录」由 WorkBuddy 托管身份与 `public.favorites` 表，RLS 按 `owner_id` 隔离，只写条目标识与标签，不收集浏览行为；未登录时收藏只存在浏览器 `localStorage`。换发布域名后须重新 activate 并同步 `cloud.js` 的 endpoint，Origin 自检失败会自动禁用云入口，不会降级到不安全的跨域请求。
+- **云端部署**：Streamlit Community Cloud 上的实例由平台托管，遵循 Streamlit 自身的数据政策；静态托管（GitHub Pages / WorkBuddy 云发布站 / Vercel / 对象存储）只是分发静态文件。两者都不应有任何需要保密的配置写进仓库。
 - **防休眠任务**：`.github/workflows/keep-awake.yml` 每 4 小时用无头浏览器访问应用自身的公开 URL（见 `STREAMLIT_APP_URL`）以保持唤醒。脚本通过 `/~/+/_stcore/health` 端点判定状态（休眠 400、醒着 200+ok），必要时点掉休眠门并轮询到唤醒成功，失败时让 CI 报警。只访问应用自身 URL、不上传任何数据，不需要任何凭据或 Secrets。
 - **第三方资源**：图标兜底链会请求站点 favicon、`icon.horse`、DuckDuckGo favicon 等外部服务；这些是展示用途，介意的读者可使用纯本地图标的静态版。
 

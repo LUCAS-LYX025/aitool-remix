@@ -32,7 +32,7 @@ npx e2e run tests/smoke.e2e.ts   # 单文件
 | `recipes.e2e.ts` | 配方搜索、收藏持久化 |
 | `decision.e2e.ts` | 排序、硬约束、收藏一致性（守护 issue #75） |
 | `workspace.e2e.ts` | 收藏、移除、标签 |
-| `v12-new-features.e2e.ts` | 搜索分组、测试栏目合并、三视图切换、资源计数一致性（守护 #140）、快报入口外链文案 |
+| `v12-new-features.e2e.ts` | 搜索分组、测试栏目合并、三视图切换、资源计数一致性（守护 #140）、快报入口站内跳转文案 |
 | `exploratory.e2e.ts` | 响应式 320/375px、键盘可达、持久化边界 |
 | `floating.e2e.ts` | 悬浮主题切换 / 返回顶部按钮 |
 | `alternatives.e2e.ts` | 平替雷达：搜索、分类 chip、桌面端可见性（守护 #197 的 `.alt-cats`） |
@@ -51,7 +51,7 @@ npx e2e run tests/smoke.e2e.ts   # 单文件
 - 主搜索框：`getByRole('textbox', '搜索名称、描述或标签')`（placeholder 随引擎变化，不宜用）
 - 搜索结果卡片：`getByRole('link', '打开 <工具名>')`
 - 方案中心三视图：`getByRole('button', '<视图名>')`（侧栏按钮，部分带 `›` 后缀用 `exact:false`）
-- 栏目深链：`?tab=<栏目名>`（URL 编码，方案 B 起静态端也支持；深链到「前线快报」会跳 Streamlit 专页）
+- 栏目深链：`?tab=<栏目名>`（URL 编码，静态端也支持；深链到「🚀 前线快报」会落到本地 `news.js` 快报页，不跳 Streamlit）
 
 DOM 契约变更（角色、data 属性）时，须同步更新本套件，CI 会拦截回归。静态站是 GitHub Pages 部署的主门面（`.github/workflows/deploy-pages.yml`），该工作流只做发布、不跑测试；测试全在 `ci.yml` 的 `e2e` job。
 

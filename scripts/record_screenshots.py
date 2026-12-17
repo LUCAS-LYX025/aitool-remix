@@ -43,6 +43,9 @@ SCREENSHOTS = [
     ("OpenClaw", "05_openclaw.jpg"),
     ("技术资源库", "06_test_tools.jpg"),
     ("关于我们", "08_announcement.jpg"),
+    # 最近几次改版的主角：开源项目探索里的高星仓库分组 tab、静态版快报页。
+    ("开源项目探索", "12_oss_projects.jpg"),
+    ("🚀 前线快报", "13_news.jpg"),
 ]
 # 方案中心的六个视图此前只有配方 / 选型 / 工作台有动图，#200/#203 新增的
 # 平替雷达 / 每日发现 / 学习路径没有配图，这里补三张静态截图。
@@ -82,8 +85,9 @@ def serve():
 def start_streamlit() -> tuple[subprocess.Popen, int]:
     """Boot a headless Streamlit instance on a free port for the deeplink demo."""
     s = _socket.socket(); s.bind(("127.0.0.1", 0)); port = s.getsockname()[1]; s.close()
+    streamlit_python = os.environ.get("WB_STREAMLIT_PYTHON") or sys.executable
     proc = subprocess.Popen(
-        [sys.executable, "-m", "streamlit", "run", "app.py",
+        [streamlit_python, "-m", "streamlit", "run", "app.py",
          "--server.headless", "true", "--server.port", str(port),
          "--browser.gatherUsageStats", "false"],
         cwd=str(ROOT), stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
@@ -101,8 +105,21 @@ def start_streamlit() -> tuple[subprocess.Popen, int]:
     raise RuntimeError("failed to start Streamlit for deeplink recording")
 
 
+def launch_browser(pw):
+    """Prefer a system Chrome when Playwright's bundled Chromium is unavailable.
+
+    Set PW_CHROME_EXECUTABLE=/path/to/chrome to re-record on machines without
+    ``playwright install chromium``; behavior is otherwise identical.
+    """
+    executable = os.environ.get("PW_CHROME_EXECUTABLE")
+    kwargs = {"headless": True, "args": ["--no-sandbox"]}
+    if executable:
+        kwargs["executable_path"] = executable
+    return pw.chromium.launch(**kwargs)
+
+
 def open_page(pw, viewport):
-    browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+    browser = launch_browser(pw)
     page = browser.new_page(viewport=viewport, device_scale_factor=1)
     page.goto(f"http://127.0.0.1:{PORT}/index.html", wait_until="networkidle")
     page.wait_for_timeout(900)
@@ -176,7 +193,7 @@ def record_learning_sites(pw, st_port: int):
     """#148: v1.2.0 merged 学习网站 into the 软件测试 tab on the static app,
     which shows only the QA Toolkit intro card there. Capture the Streamlit
     build instead, where the tab still lists tools + learning resources."""
-    browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+    browser = launch_browser(pw)
     page = browser.new_page(viewport={"width": 1440, "height": 960}, device_scale_factor=1)
     page.goto(f"http://127.0.0.1:{st_port}/", wait_until="networkidle")
     page.wait_for_timeout(6000)  # Streamlit first render is slow
@@ -202,9 +219,14 @@ def record_demo_main(pw):
     browser, page = open_page(pw, {"width": 1200, "height": 714})
     frames = []
     frame(page, frames, pause=400)
-    # 先演示真正的栏目切换，再回门面。快报由 Streamlit 专页提供，静态端不切它。
+    # 先演示真正的栏目切换；快报在静态端也是本地 tab（见 13_news.jpg），动图只取浏览主流程。
     page.locator('[data-tab="技术资源库"]').click(); frame(page, frames)
     page.locator('[data-tab="方案中心"]').click(); frame(page, frames)
+    # 开源项目探索：默认视图的高星仓库精选 + 并排分组 tab（最近的 UI 改版）。
+    page.locator('[data-tab="开源项目探索"]').click(); frame(page, frames)
+    group = page.locator('[data-skillhot-group]').nth(1)
+    if group.count():
+        group.click(); frame(page, frames)
     page.locator('[data-tab="AI资源库"]').click(); frame(page, frames)
     # Prompt/Skill live in AI资源库's sidebar.
     page.locator('aside [data-category="AI提示指令"]').click(); frame(page, frames)
@@ -276,7 +298,7 @@ def record_deeplink(pw, st_port: int):
     import urllib.parse
     # #148: use the wide viewport so the Streamlit sidebar is visible, matching
     # the other assets and the shipped v1.2.0 layout (960px hid the sidebar).
-    browser = pw.chromium.launch(headless=True, args=["--no-sandbox"])
+    browser = launch_browser(pw)
     page = browser.new_page(viewport={"width": 1200, "height": 714})
     url = f"http://127.0.0.1:{st_port}/?" + urllib.parse.urlencode({"tab": "AI资源库", "q": "ChatGPT"})
     page.goto(url, wait_until="networkidle")
@@ -302,7 +324,9 @@ def record_deeplink(pw, st_port: int):
 
 def record_workspace(pw):
     browser, page = open_page(pw, {"width": 1200, "height": 714})
-    open_workbench_view(page, "我的工作台")
+    # #237 起「我的工作台」是顶栏独立 tab，不再藏在方案中心侧栏里。
+    page.locator('[data-tab="我的工作台"]').click()
+    page.wait_for_timeout(700)
     frames = []
     frame(page, frames, pause=400)
     type_slow(page, '[data-workspace-search]', 'ChatGPT'); frame(page, frames)
@@ -345,12 +369,13 @@ def check_assets() -> int:
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     current_contract = {
         "tabs": data.get("tabs", []),
-        # #178: same 5-key口径 as app.js siteTotal / app.py _site_total.
-        # prompts/skills/mcps/openClaw are folded into aiTools as categories;
-        # counting them again would double-count. aiResources + techResources
-        # are real sections that the old 7-key口径 missed (1431 vs 1468).
+        # 与 app.py _site_total / tests/test_data.py 同一口径：12 个资源数组。
+        # prompts/skills/mcps/openClaw 已折进 aiTools，不重复计数；技术资源库的
+        # 9 个子库必须全算上，否则 README 的 1717 与素材契约会对不上。
         "total": sum(len(data.get(k) or []) for k in
-                     ("aiTools", "aiResources", "techResources", "testTools", "learningSites")),
+                     ("aiTools", "aiResources", "techResources", "testTools", "learningSites",
+                      "devResources", "archResources", "opsResources", "embeddedResources",
+                      "securityResources", "dataAiResources", "mobileNetworkResources")),
     }
     manifest_path = SHOTS / ".manifest.json"
     if not manifest_path.is_file():
@@ -379,15 +404,16 @@ def write_manifest():
     data = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     manifest = {
         "tabs": data.get("tabs", []),
-        # #178: same 5-key口径 as app.js siteTotal / app.py _site_total.
-        # prompts/skills/mcps/openClaw are folded into aiTools as categories;
-        # counting them again would double-count. aiResources + techResources
-        # are real sections that the old 7-key口径 missed (1431 vs 1468).
+        # 与 app.py _site_total / tests/test_data.py 同一口径：12 个资源数组。
+        # prompts/skills/mcps/openClaw 已折进 aiTools，不重复计数；技术资源库的
+        # 9 个子库必须全算上，否则 README 的 1717 与素材契约会对不上。
         "total": sum(len(data.get(k) or []) for k in
-                     ("aiTools", "aiResources", "techResources", "testTools", "learningSites")),
+                     ("aiTools", "aiResources", "techResources", "testTools", "learningSites",
+                      "devResources", "archResources", "opsResources", "embeddedResources",
+                      "securityResources", "dataAiResources", "mobileNetworkResources")),
         # 录制时的 UI 版本锚点（信息字段，不参与 --check 的 DOM 契约比对）。
         # UI 大改重录时同步更新这里，方便追溯素材对应哪版界面。
-        "ui_version": "v1.9.4",
+        "ui_version": "v1.9.14",
     }
     (SHOTS / ".manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

@@ -28,7 +28,7 @@ streamlit run app.py               # 全功能版，http://localhost:8501
 python3 -m http.server 8080        # 打开 http://localhost:8080/index.html
 ```
 
-线上采用**方案 B（静态优先）**：静态站是主门面（GitHub Pages 自动部署，见 `.github/workflows/deploy-pages.yml`），Streamlit 只保留实时快报专页（`?tab=前线快报&standalone=1`）。两个入口地址在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`）。改静态版时记住它是门面，务必守住图片显示与 `?tab=` 深链。
+线上是**静态优先 + Streamlit 实时补充**：静态站（GitHub Pages 与 WorkBuddy 云发布站）承担 7 个 tab 的全部浏览功能，快报由 `news.js` 快照在本页渲染；Streamlit 版负责 12 路新闻与 GitHub Star 的实时抓取，也支持 `?tab=前线快报&standalone=1` 专页模式。规范地址在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），云站地址见 `docs/DEPLOY.md`。改静态版时要守住图片显示、`?tab=` 深链与 `cloud.js` 的发布域名配置。
 
 ## 提交改动
 
@@ -99,17 +99,18 @@ cd e2e && npm ci && npx e2e run               # 浏览器 E2E 回归（Node 22+ 
 
 仓库每周一会自动跑 `discover_tools.py` 生成候选清单并开 Issue（`docs/candidates/` 下也有归档），`check_links.py --track-content` 会把官网标题/描述变化写进 `content-status.json`。这些都只是**待复核线索**，不会改 `data.json`——按上面的流程人工确认后再收录。
 
-线上采用「静态门面 + 快报专页」：静态站承担浏览功能，前线快报由 Streamlit 专页实时抓取。`fetch_qa_news_hub.py` 把 qa-news-hub 的订阅源文章导出为 `qa_news_hub_seed.json`，`fetch_news.py` 再与 12 路 RSS 合并生成 `news_seed.json` 作为专页冷启动种子；在线时仍按 30 分钟节奏刷新，不需要手工维护。每源固定 8 条；热榜（12 条/页）、Claude/Codex 专栏（9 条/页）、每日快讯（20 条/页）三块各自分页；快报页无侧栏，「立即刷新快报」按钮在页面顶部关键词筛选右侧。首次初始化订阅源种子用 `python3 scripts/fetch_qa_news_hub.py --per-column 180 --limit 3000`（五栏目各 180 条），日常增量用 `python3 scripts/fetch_qa_news_hub.py --limit 400`（按归一 URL 累加、不覆盖）。
+线上采用「静态快报页 + Streamlit 实时专页」：`fetch_qa_news_hub.py` 把 qa-news-hub 的订阅源文章导出为 `qa_news_hub_seed.json`，`fetch_news.py` 再与 12 路 RSS 合并生成 `news_seed.json`；`scripts/build_static_news.py` 从种子生成 `news.js`，静态站据此渲染与 Streamlit 版同款的快报页面（hero / banner / 每日摘要 / 日期分组 / 分类 pills / 20 条分页 / 来源筛选 / 搜索 / 收藏）。Streamlit 专页仍按 30 分钟节奏实时刷新，不需要手工维护。每源固定 8 条；热榜（12 条/页）、Claude/Codex 专栏（9 条/页）、每日快讯（20 条/页）三块各自分页；「立即刷新快报」按钮在页面顶部关键词筛选右侧。首次初始化订阅源种子用 `python3 scripts/fetch_qa_news_hub.py --per-column 180 --limit 3000`（五栏目各 180 条），日常增量用 `python3 scripts/fetch_qa_news_hub.py --limit 400`（按归一 URL 累加、不覆盖）。种子更新后要重跑 `build_static_news.py` 才会反映到静态站。
 ### 加图标
 
 1. 图标丢进 `icons/`，文件名建议用域名 slug，如 `openai-com.png`
 2. 在 `icons/name_overrides.json` 加映射：`{ "网站名称": "openai-com" }`
 3. 也可以跑 `python3 scripts/fetch_icons.py` 自动抓取缺失的图标
 
-### 加倒计时事件 / Skill 热点
+### 加倒计时事件 / 高星仓库分组
 
 - 倒计时事件在 `data.json` 的 `aiUpcomingEvents` 里追加，`target_at` 必须是带时区的未来时间，过期条目会让 `validate_data.py` 报错
-- Skill 热点在 `data.json` 的 `skillHotspots` 里按分类维护，条目含 GitHub 仓库地址时页面会定时拉最新 Star 和提交时间
+- 高星仓库在 `data.json` 的 `skillHotspots` 里按分组维护，渲染在「开源项目探索」默认视图，每组一个并排 tab；新增条目 Star 必须 ≥ 15.2k（`e2e-inc/e2e` 基准），`tests/test_data.py` 会守住 7 组 / 44 条的数量
+- Streamlit 端对含 GitHub 仓库地址的条目定时拉最新 Star 和提交时间；静态端用 `data.js` 快照展示
 
 ## 代码位置
 
@@ -117,17 +118,19 @@ cd e2e && npm ci && npx e2e run               # 浏览器 E2E 回归（Node 22+ 
 | --- | --- |
 | 加 / 改工具条目 | `data.json` 对应栏目数组 |
 | 改静态版渲染 | `app.js` + `styles.css`，数据来自 `data.js`（线上主门面） |
-| 改 Streamlit 版 | `app.py`，新闻 / 热点 / 对比逻辑都在这里（线上快报专页，`standalone` 模式见 `is_standalone_news()`） |
+| 改 Streamlit 版 | `app.py`，新闻 / 高星仓库 / 对比逻辑都在这里（`standalone` 快报专页模式见 `is_standalone_news()`） |
+| 改静态快报页 | `news.js` 由 `scripts/build_static_news.py` 生成；样式在 `styles.css` 的 `.daily-*` / `.digest-*` 规则里，改完要和 Streamlit 版对照 |
+| 改收藏云同步 | `cloud.js`（SDK + OAuth + `public.favorites`）；换发布域名后重新 activate 并同步 endpoint |
 | 改线上入口地址 | `data.json` 的 `siteMeta.staticSiteUrl` / `newsPageUrl`，改后重生成 `data.js` |
 | 改数据契约校验 | `scripts/validate_data.py` |
-| 改静态数据生成 | `scripts/build_static_data.py` |
+| 改静态数据生成 | `scripts/build_static_data.py`；整站产物打包用 `scripts/build_static_bundle.py` |
 | 加新字 / 改文案 | 改完跑 `python3 scripts/build_font_subset.py` 重建字体子集 |
 | 更新演示截图 / 动图 | `python3 scripts/record_screenshots.py`（见下） |
 | 补图标 | `icons/` + `icons/name_overrides.json` |
 
 改完 `data.json` 一定要跑 `python3 scripts/build_static_data.py` 重新生成 `data.js`，否则静态版不生效，`tests/test_data.py` 也会因两者不一致而失败。若改动引入了新的汉字（如新工具描述），还要跑 `python3 scripts/build_font_subset.py` 重建 woff2 子集，否则缺字会回退到系统字体；CI 的 `build_font_subset.py --check` 会拦截这种情况。
 
-**演示素材**：`docs/screenshots/` 下的截图与动图由 `scripts/record_screenshots.py` 从真实运行的实例逐帧录制，不是设计稿。数据大改（工具数、栏目、界面）后应重录一次：先 `pip install playwright && playwright install chromium`，再 `python3 scripts/record_screenshots.py`（脚本会自动拉起静态服务与 Streamlit 实例）。`python3 scripts/record_screenshots.py --check` 校验素材时效 **与 DOM 契约**（录制时把栏目列表、条目总数写入 `docs/screenshots/.manifest.json`，比对当前 `data.json`；UI 改版或补条目后必须重录）。录制内容说明见 [SCREENSHOTS.md](docs/SCREENSHOTS.md)。
+**演示素材**：`docs/screenshots/` 下的截图与动图由 `scripts/record_screenshots.py` 从真实运行的实例逐帧录制，不是设计稿。数据大改（工具数、栏目、界面）后应重录一次：先 `pip install playwright && playwright install chromium`，再 `python3 scripts/record_screenshots.py`（脚本会自动拉起静态服务与 Streamlit 实例）。本机没有内置 Chromium 时可设 `PW_CHROME_EXECUTABLE` 指向系统 Chrome，`WB_STREAMLIT_PYTHON` 指向装了 Streamlit 的解释器。`python3 scripts/record_screenshots.py --check` 校验素材时效 **与 DOM 契约**（录制时把栏目列表、12 个资源数组的总数写入 `docs/screenshots/.manifest.json`，比对当前 `data.json`；UI 改版或补条目后必须重录）。新增栏目时记得在脚本的 `SCREENSHOTS` 列表里登记新截图。录制内容说明见 [SCREENSHOTS.md](docs/SCREENSHOTS.md)。
 
 ## 许可
 

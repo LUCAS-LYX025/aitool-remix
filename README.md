@@ -4,7 +4,7 @@
 
 > **本机两条路：[Streamlit 全功能版](#streamlit-版全功能) · [纯静态版](#纯静态版无需装依赖) · 数据结构见 [data.json](data.json)**
 
-> **线上双入口（静态优先 / 方案 B）**：[资源主站（静态门面）](https://lucas-lyx025.github.io/aitool-remix/) 承担 AI资源库 / 技术资源库 / 方案中心等全部浏览功能，首屏约 220ms；[前线快报专页](https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1) 保留需要服务端实时抓取的快报与热点。主站首页「前线快报」入口点击后跳转到专页，专页顶部有「返回资源主站」。两个地址都在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`）单一真相源里。静态产物由 `scripts/build_static_bundle.py` 统一打包（`index.html` + `app.js` + `styles.css` + `data.js` + `news.js` + `assets/` + `fonts/` + `icons/` + `static/oss-covers/`，约 26MB；漏一个目录就会整片缺图）。静态站用 GitHub Pages 部署（见 [.github/workflows/deploy-pages.yml](.github/workflows/deploy-pages.yml) 与 [docs/DEPLOY.md](docs/DEPLOY.md)）。
+> **线上入口**：[GitHub Pages 静态站](https://lucas-lyx025.github.io/aitool-remix/) 与 [WorkBuddy 云发布站](https://aitool-remix-lucas8.app.workbuddy.host/?sharecode=YXHOXG7I6Z) 都提供完整的静态版体验：7 个 tab、本地快报页（`news.js` 快照）、高星仓库精选 7 组并排切换、方案中心六视图，以及 WorkBuddy 登录后的收藏云同步（云站可国内直连；重新发布若换域名需更新云接入配置）。[Streamlit 全功能版](https://aitool-remix-lucas.streamlit.app/?tab=%F0%9F%9A%80%20%E5%89%8D%E7%BA%BF%E5%BF%AB%E6%8A%A5&standalone=1) 保留服务端实时抓取的快报与热点，国内访问可能受限。`data.json.siteMeta` 里的 `staticSiteUrl` / `newsPageUrl` 是前两个规范地址的单一真相源，云站地址见 [docs/DEPLOY.md](docs/DEPLOY.md)。静态产物由 `scripts/build_static_bundle.py` 统一打包（`index.html` + `favicon.ico` + `app.js` + `styles.css` + `data.js`(+`.gz`/`.br`) + `news.js` + `cloud.js` + `sw.js` + `assets/` + `fonts/` + `icons/` + `static/oss-covers/`，约 27MB；漏一个目录就会整片缺图）。详见 [部署](#部署) 与 [docs/DEPLOY.md](docs/DEPLOY.md)。
 
 <div align="center">
 
@@ -16,11 +16,11 @@
 
 **云服务（收藏跨设备同步 + WorkBuddy 账号登录） · 双端同源 · 分类筛选 · 关键词搜索 · 横向对比 · 平替雷达 · 场景配方（角色筛选 + 执行进度） · 选型决策器（命名方案 + 回放对比） · 每日发现 · 学习路径 · 价格/许可徽标 · 筛选态提示 · 我的工作台 · 前线快报 · 本地图标**
 
-![aitool-remix 功能演示：栏目切换、关键词搜索、分类筛选](docs/screenshots/demo-main.gif)
+![aitool-remix 功能演示：栏目切换、高星分组、关键词搜索、分类筛选](docs/screenshots/demo-main.gif)
 
-*动图演示：栏目切换 → 关键词搜索 → 分类筛选（静态版；横向对比与快报为 Streamlit 全功能版专属，见 [演示文档](docs/SCREENSHOTS.md)）*
+*动图演示：栏目切换 → 高星仓库分组切换 → 关键词搜索 → 分类筛选（静态版；实时快报抓取为 Streamlit 全功能版专属，静态版有同款快报页面，见 [演示文档](docs/SCREENSHOTS.md)）*
 
-收录 AI资源库（含 Prompt / MCP / OpenClaw / Skill 分类）· 技术资源库（含软件测试工具、学习网站）· 开源项目探索（108 个 GitHub 项目图文卡片）· 前线快报
+收录 AI资源库（含 Prompt / MCP / OpenClaw / Skill 分类）· 技术资源库（含软件测试工具、学习网站）· 开源项目探索（109 个 GitHub 项目图文卡片 + 44 个高星仓库精选）· 前线快报
 
 </div>
 
@@ -80,7 +80,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 | **带着约束做选型** | 选型决策器支持硬约束过滤 + 加权评分，还能一键生成可复制的选型 Prompt；多份命名方案可并列回放对比 |
 | **每天发现新工具** | 「每日发现」按日期从全站稳定挑选 3 个工具，刷新不变、可分享；「学习路径」把学习网站、工具、配方串成可跟做的路线 |
 | **一眼看清价格与许可** | 卡片上直接显示价格 / 开源只读徽标，数据来自人工整理的 compare 字段并标注「仅供参考」，可一键纠错 |
-| **把常用东西收进工作台** | 工具 / 配方 / 平替 / 决策 / 每日发现 / 学习路径 / 开源项目都能收藏，打标签、导出 Markdown/JSON，不登录、不上传，Streamlit 会话与浏览器本地各自保存 |
+| **把常用东西收进工作台** | 工具 / 配方 / 平替 / 决策 / 每日发现 / 学习路径 / 开源项目都能收藏，打标签、导出 Markdown/JSON；静态版可登录 WorkBuddy 账号把收藏同步到云端，换设备继续用；未登录时仍只存本机 |
 
 ## 核心理念
 
@@ -116,7 +116,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 **热点和资讯会自动更新，不是死快照。**
 
 - 前线快报 12 源分层加权、快照 TTL 15 分钟
-- Skill 热点定时拉 GitHub Star 和最近提交；热门工具池按小时轮换一批 12 个
+- 高星仓库精选按 Star 阈值（15.2k+）收录 44 个仓库、7 组并排切换；Streamlit 端定时拉最新 Star 和提交时间
 - 外链每周自动巡检并生成 `link-status.json`，双端卡片直接标记异常链接
 - 数据契约校验与 `data.js` 一致性检查随测试运行
 
@@ -154,7 +154,7 @@ python3 -m http.server 8080
 # 打开 http://localhost:8080/index.html
 ```
 
-因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可。静态版的能力清单：**浏览、筛选、搜索，以及方案中心的六个视图（场景配方 / 平替雷达 / 选型决策器 / 每日发现 / 学习路径 / 我的工作台）**都可用（与 Streamlit 版同源同逻辑）；只有依赖 Python 运行期的**工具对比**不在静态版；**前线快报**在静态版由 `news.js` 快照自行渲染（来源筛选 / 搜索 / 收藏），不再外链 Streamlit 专页——国内访问 Streamlit 域名受限；**Skill 热点**在静态版以 `data.json` 快照静态展示（不定时拉取）。静态版支持 `?tab=` 深链，落到指定栏目（含 `?tab=🚀 前线快报`）；只有 `news.js` 缺失时才回退到 Streamlit 专页。
+因为用的是相对路径，直接把 `index.html`、`app.js`、`data.js`、`styles.css` 和 `icons/` 拷到一个目录里也能跑，双击 `index.html` 即可（完整部署还要带上 `news.js`、`assets/`、`fonts/` 和 `static/oss-covers/`，见 `scripts/build_static_bundle.py`）。静态版现在与 Streamlit 版同源同构：**浏览、筛选、搜索、资源对比（最多 3 项，支持导出 Markdown）、方案中心六视图（场景配方 / 平替雷达 / 选型决策器 / 每日发现 / 学习路径 / 我的工作台）**都可用；**前线快报**由 `news.js` 快照自行渲染，样式与 Streamlit 版对齐（hero / banner / 每日摘要 / 日期分组 / 分类 pills / 分页 20 条一页 / 来源筛选 / 搜索 / 收藏），不再外链 Streamlit 专页——国内访问 Streamlit 域名受限；**高星仓库精选**以 `data.json` 快照展示 7 组并排 tab（不定时拉取）。静态版支持 `?tab=` 深链，落到指定栏目（含 `?tab=🚀 前线快报`）；只有 `news.js` 缺失时才回退到 Streamlit 专页。
 
 </details>
 
@@ -207,8 +207,8 @@ flowchart LR
   A --> C[app.py<br/>Streamlit 全功能版]
   B --> D[data.js<br/>静态版数据]
   D --> E[index.html + app.js<br/>纯静态版]
-  C --> F[筛选 · 搜索 · 对比<br/>前线快报 · Skill 热点]
-  E --> G[筛选 · 搜索]
+  C --> F[筛选 · 搜索 · 对比<br/>前线快报 · 高星仓库精选]
+  E --> G[筛选 · 搜索 · 对比 · 本地快报 · 云同步]
   A --> H[validate_data.py<br/>契约校验]
   H --> A
 ```
@@ -228,16 +228,22 @@ flowchart LR
 | --- | --- | --- | --- |
 | AI 资源库 | 1427 | 17 | AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测（按 ai-bot.cn 的使用场景分类）+ AI提示指令 / AI训练模型 / MCP / OpenClaw / Skill |
 | 技术资源库 | 290 | 9 | 九大层面（测试工具 / 开发资源 / 架构设计 / 运维部署 / 嵌入式与硬件 / 安全与网络安全 / 数据与AI工程 / 移动端与网络通信 / 学习资源），每个层面下再按细分方向设子分类，侧栏可展开逐级筛选 |
-| **合计** | **1717** | — | 全部带 `compare` 对比字段（覆盖率 100%） |
+| **合计** | **1717** | — | 全部带 `compare` 对比字段（覆盖率 100%）；开源项目单列，不计入此合计 |
 
 顶栏只留两个工具栏目：**AI资源库** 与 **技术资源库**。AI资源库 的分类口径参考 [ai-bot.cn](https://ai-bot.cn/) 按使用场景划分：写作、图像、视频、办公、智能体、聊天助手、编程、设计、音频、搜索、开发平台、内容检测；MCP（25 条）、Prompt（39 条，现名「AI提示指令」）、OpenClaw（23 条）、Skill（26 条）、AI训练模型（19 条）也收在这里。与 AI 不直接相关的开发工具（VS Code / Vite / Vercel / GitHub）、榜单与文献站、软件测试工具和学习网站，统一进「技术资源库」。老链接 `?tab=AI工具`、`?tab=软件测试`、`?tab=MCP`、`?tab=Prompt`、`?tab=Skill` 都会落到对应栏目，不会掉回首页。
 
 > **一次全量扩充**：为对齐主流 AI 导航站的覆盖面，2026-12 一次补入 589 个工具，并按 ai-bot.cn 的场景分类重新归档。收录前按「名称 + 别名 + 归一化 URL」去重，重复条目（如文心一言、Qwen、Sora）不重复上架；失效域名（Kimi、Tabnine）已替换为当前官网。逐条明细见 [docs/added-tools-589.csv](docs/added-tools-589.csv)。
 
-另外两个动态栏目：
+另一个独立板块：
 
-- **前线快报**：聚合 12 个 AI 新闻源，实时头条 + 热度趋势榜 + 发布会倒计时卡片
-- **开源项目探索**：108 个 GitHub 开源项目的图文卡片库，领域分类放在左侧栏筛选（与其它栏目一致，首屏不被分类挤占）、支持关键词搜索，一键直达仓库与中文实战解读；按 GitHub 仓库去重（同仓库多篇文章合并为「解读 ②」角标）；按钮行内星标点一下收藏、再点取消并给 toast 回执（收进「我的工作台」）；QA Toolkit 等姊妹项目已收进这里，技术资源库不再重复展示项目介绍卡
+| 板块 | 项目 | 分组 | 说明 |
+| --- | --- | --- | --- |
+| 开源项目探索 | 109 | 14 领域 + 7 组高星精选 | GitHub 图文卡片；高星精选按 Star ≥ 15.2k 收录 44 个仓库，7 组并排 tab 切换 |
+
+另外两个栏目：
+
+- **前线快报**：聚合 12 个 AI 新闻源，实时头条 + 热度趋势榜 + 发布会倒计时卡片；静态版由 `news.js` 快照渲染同款页面，Streamlit 版负责实时抓取
+- **开源项目探索**：109 个 GitHub 开源项目的图文卡片库，领域分类放在左侧栏筛选（与其它栏目一致，首屏不被分类挤占）、支持关键词搜索，一键直达仓库与中文实战解读；按 GitHub 仓库去重（同仓库多篇文章合并为「解读 ②」角标）；按钮行内星标点一下收藏、再点取消并给 toast 回执（收进「我的工作台」）；默认视图的「高星仓库精选」按 7 组并排 tab 切换（44 个仓库，Star ≥ 15.2k）；QA Toolkit 等姊妹项目已收进这里，技术资源库不再重复展示项目介绍卡
 
 <details>
 <summary>展开看界面截图（含顶部动图演示）</summary>
@@ -260,6 +266,10 @@ flowchart LR
 | --- | --- |
 | ![技术资源库（Streamlit）](docs/screenshots/07_learning_sites.jpg) | ![关于我们](docs/screenshots/08_announcement.jpg) |
 
+| 开源项目探索 · 高星仓库精选 | 前线快报（静态版） |
+| --- | --- |
+| ![开源项目探索](docs/screenshots/12_oss_projects.jpg) | ![前线快报](docs/screenshots/13_news.jpg) |
+
 </details>
 
 ## 两个前端，一份数据
@@ -268,19 +278,18 @@ flowchart LR
 
 | | Streamlit 版 | 纯静态版 |
 | --- | --- | --- |
-| 入口 | 「我的工作台」的收藏默认存在浏览器 localStorage；登录 WorkBuddy 账号后会写入云数据库 `public.favorites`（RLS 按 `owner_id` 隔离），换设备登录即自动并集同步。云接入层是 `cloud.js`（SDK 走 CDN、按需加载），初始化参数全部来自 `workbuddy_cloud_service` 的 publicConfig；**重新发布若换了域名，要重新 activate 取 endpoint 并同步到 `cloud.js`**。
-
-`app.py`（9818 行） | `index.html` + `app.js` |
+| 入口 | `app.py`（9818 行） | `index.html` + `app.js`（+ `news.js` / `cloud.js`） |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
-| 栏目 | 7 个 tab（含前线快报 + 开源项目探索 + 我的工作台；方案中心内含五视图） | 7 个 tab（含前线快报；五视图收进「方案中心」侧栏） |
-| 前线快报 | ✅ 12 源聚合 + 倒计时（专页模式 `?standalone=1`） | ✅ 自带渲染：`news.js` 快照 + 来源筛选 / 搜索 / 收藏进工作台（`scripts/build_static_news.py` 生成） |
-| 工具对比 | ✅ 最多选 3 个横向对比 | ❌ |
-| Skill 热点 | ✅ 定时拉 GitHub Star | ✅ 内置快照静态展示（无定时拉取） |
+| 栏目 | 7 个 tab（前线快报 / AI资源库 / 技术资源库 / 开源项目探索 / 方案中心 / 我的工作台 / 关于我们） | 同 7 个 tab；方案中心六视图收进侧栏 |
+| 前线快报 | ✅ 12 源实时聚合 + 倒计时（`?standalone=1` 专页模式） | ✅ `news.js` 快照渲染同款页面：hero / banner / 每日摘要 / 日期分组 / 分类 pills / 20 条分页 / 来源筛选 / 搜索 / 收藏 |
+| 资源对比 | ✅ 最多选 3 个横向对比 + 导出 Markdown | ✅ 同款对比面板「资源对比」+ 导出 Markdown（可选工具 / 学习资源池） |
+| 高星仓库精选 | ✅ 7 组 / 44 仓库，定时拉 GitHub Star | ✅ 同 7 组并排 tab，使用 `data.json` 快照（不定时拉取） |
 | 分类筛选 / 搜索 | ✅ | ✅ |
-| 场景配方 / 选型决策器 / 我的工作台 | ✅ | ✅（同款交互，收藏存 localStorage） |
+| 场景配方 / 选型决策器 / 我的工作台 | ✅ | ✅（同款交互；静态版可登录 WorkBuddy 账号云同步收藏） |
 | 卡片纠错入口 | ✅ | ✅（预填 Issue 模板） |
-| `?tab=` 深链 | ✅ | ✅（方案 B 起支持；深链到快报自动跳专页） |
-| 部署 | Streamlit Cloud（快报专页） | GitHub Pages（主门面）/ 任意静态托管 |
+| `?tab=` 深链 | ✅ | ✅（含 `?tab=🚀 前线快报`，直接落到本地快报页） |
+| 云同步收藏 | —（会话 + 导出 / 导入迁移） | ✅ `cloud.js` + WorkBuddy OAuth，`public.favorites` 表按 `owner_id` 隔离；未登录时存 `localStorage` |
+| 部署 | Streamlit Community Cloud（国内访问受限） | GitHub Pages / WorkBuddy 云发布站 / 任意静态托管 |
 
 ## 功能细节
 
@@ -301,11 +310,13 @@ flowchart LR
 - 选择具体「时间范围」时会排除发布时间无法解析的条目（「全部」下仍然展示）
 - `aiUpcomingEvents` 里未过期的事件渲染成倒计时卡片；过期条目会被 `scripts/validate_data.py` 拦下
 
-### 工具对比（Beta）
+静态版不走服务端，但页面结构已经对齐 Streamlit 版：`scripts/build_static_news.py` 把快照写进 `news.js`，前端渲染 hero / banner /「今日快讯」摘要 / 日期分组 / 分类 pills /「全部 / 未读」筛选 / 20 条一页的翻页控件，并支持关键词搜索与收藏进工作台。样式差异（字号、卡片、分页条）已逐项对齐，截图见 [docs/SCREENSHOTS.md](docs/SCREENSHOTS.md)。
 
-**它做什么**：把几个候选工具的关键属性并排摆在一张表里，省掉逐个点开官网、翻定价页的功夫。Streamlit 版和静态版都有对比面板；顶部演示动图的最后一段就是这个操作。
+### 资源对比
 
-**怎么用**：进任一栏目（如「AI资源库」）→ 点开卡片区顶部的「工具对比（Beta）」折叠条 → 勾选最多 3 个工具（如 ChatGPT / Claude / Gemini）→ 对比表按价格、开源、API、中文支持、适用场景几个维度拉出来。选满 2 个后点「导出对比表」，会下载一份 Markdown 表格，可直接发给同事或贴进文档；表格末尾自带数据来源与「仅供参考」脚注。
+**它做什么**：把几个候选工具的关键属性并排摆在一张表里，省掉逐个点开官网、翻定价页的功夫。Streamlit 版与静态版都有对比面板（静态版标题为「资源对比」），选满 2 项即可导出 Markdown。
+
+**怎么用**：进任一工具栏目 → 展开对比面板 → 勾选最多 3 个条目（如 ChatGPT / Claude / Gemini；技术资源库可在「工具 / 学习资源」之间切换对比池）→ 对比表按价格、开源、API、中文支持、适用场景几个维度拉出来。选满 2 个后点「导出对比表」，会下载一份 Markdown 表格，可直接发给同事或贴进文档；表格末尾自带数据来源与「仅供参考」脚注。
 
 每个条目的 `compare` 字段是对比表的数据来源：
 
@@ -413,9 +424,10 @@ flowchart LR
 
 ### 我的工作台
 
-- Streamlit 版用 `session_state` 保存收藏与标签，支持导出 / 导入 JSON、导出 Markdown
+- Streamlit 版用 `session_state` 保存收藏与标签，支持导出 / 导入 JSON、导出 Markdown；换设备靠导出文件迁移
 - 静态版用 `localStorage`（键 `aitool-remix-workspace-v1`），刷新不丢，支持同样的导出 / 导入
-- 不登录、不上传；换设备靠导出文件迁移
+- 静态版可点「使用 WorkBuddy 登录」：OAuth 登录后在发布域名内把本地收藏与云端 `public.favorites` 做并集合并，后续增删实时推送；表按 `owner_id` + RLS 隔离，换设备登录即同步。云接入层 `cloud.js` 从 CDN 按需加载 SDK，初始化参数来自 WorkBuddy 云服务 publicConfig；**重新发布换了域名要重新 activate 并同步 endpoint**
+- 收藏 / 取消收藏都有 toast 回执，同一条目按 `key` 去重，不会重复上架；未登录时完全本机保存，不上传
 
 ### 链接健康
 
@@ -423,11 +435,11 @@ flowchart LR
 
 ### 高星仓库精选
 
-「开源项目探索」默认视图展示「高星仓库精选」（官方高星基础 / 社区高热实践库 / 测试与自动化高星 / AI Agent 与应用 / AI 编程工具 / 大模型与推理 / 安全与渗透测试，共 7 组），收录 Star 不低于 15.2k（以 e2e-inc/e2e 的 Star 数为阈值）；Streamlit 版会定时去 GitHub 拉仓库的 Star 数和最近提交时间：
+「开源项目探索」默认视图展示「高星仓库精选」，7 组并排 tab 切换：**官方高星基础（5）/ 社区高热实践库（7）/ 测试与自动化高星（7）/ AI Agent 与应用（8）/ AI 编程工具（7）/ 大模型与推理（5）/ 安全与渗透测试（5）**。共 44 个仓库，收录门槛是 Star 不低于 15.2k（以 `e2e-inc/e2e` 的 Star 数为基准）。
 
-- 刷新间隔 60 分钟，6 个线程并发
-- 结果缓存到 `.cache/skill_hotspots_snapshot.json`，最长容忍 30 天陈旧数据
-- 快照写入失败不影响页面渲染，只是会退化成静态数据
+- 静态版从 `data.json` 的同名快照渲染，分组状态写进 URL，刷新后仍停在该组；搜索时自动让位给项目结果
+- Streamlit 版每 60 分钟、6 线程并发去 GitHub 拉最新 Star 和最近提交时间，结果缓存到 `.cache/skill_hotspots_snapshot.json`，最长容忍 30 天陈旧数据
+- 快照写入失败不影响页面渲染，只是退化成静态数据；卡片上的星标可一键收藏进「我的工作台」
 
 ### 图标
 
@@ -528,7 +540,7 @@ flowchart TB
 <details>
 <summary>使用边界</summary>
 
-- 静态版支持浏览、筛选、搜索，以及方案中心的六个视图（场景配方 / 平替雷达 / 选型决策器 / 每日发现 / 学习路径 / 我的工作台）；工具对比依赖 Python 运行期，只在 Streamlit 版可用；前线快报从静态首页外链到 Streamlit 专页实时查看；Skill 热点静态版用快照展示、不定时拉取。
+- 静态版支持浏览、筛选、搜索、资源对比、方案中心六个视图、本地快报页与 7 组高星仓库精选；只有「实时抓取」依赖 Streamlit 运行期，静态端用构建时生成的 `news.js` / `data.js` 快照。静态版可登录 WorkBuddy 账号同步收藏，未登录时不需要账号。
 - 新闻源和站点链接都可能失效，发现 404 欢迎提 issue，附上条目名称即可。
 - `compare` 字段是人工整理的判断，仅供参考，工具能力以官方为准。
 - `.icon_targets.tsv` 和 `docs/screenshots/` 是维护工具产物，不影响运行。
@@ -541,19 +553,21 @@ flowchart TB
 
 | 你的操作 | 数据去哪 |
 | --- | --- |
-| 用静态版浏览、筛选、搜索 | 只读本地 `data.js` 和 `icons/`，不走网络 |
+| 用静态版浏览、筛选、搜索、看快报 | 只读本地 `data.js`、`news.js` 和 `icons/`，不请求服务端 |
 | 用 Streamlit 版浏览 | 读 `data.json`；新闻 / 热点会请求对应外部 API |
-| 前线快报 / Skill 热点刷新 | 结果缓存到本机 `.cache/`，已加入 `.gitignore` |
+| 前线快报 / 高星仓库刷新 | 结果缓存到本机 `.cache/`，已加入 `.gitignore` |
+| 静态版收藏（未登录） | 浏览器 `localStorage`（`aitool-remix-workspace-v1`），不上传 |
+| 静态版收藏（WorkBuddy 登录） | 云端 `public.favorites`，`owner_id` + RLS 隔离；仅存条目标识与标签，不收集浏览行为 |
 | 点卡片跳转工具 | 直接打开第三方站点，不经本站中转 |
 
-`.cache/` 是运行期新闻 / 热点快照，不进版本库。站点本身没有账号体系，也不收集使用者信息。收录的均为第三方站点，版权归各自所有者。
+`.cache/` 是运行期新闻 / 热点快照，不进版本库。站点没有强制账号体系；只有主动点「使用 WorkBuddy 登录」才会启用收藏云同步。收录的均为第三方站点，版权归各自所有者。
 
 ## 常见问题
 
 <details>
 <summary><b>静态版和 Streamlit 版该选哪个？</b></summary>
 
-想零依赖、扔到 GitHub Pages 就跑 → 静态版（方案中心六视图都能用）；还要工具对比、实时快报和实时刷新的 Skill 热点 → Streamlit 版（静态版的热点用内置快照展示）。两者共用数据，收藏和筛选体验一致。
+想零依赖、扔到 GitHub Pages / WorkBuddy 云站就跑 → 静态版（对比、方案中心六视图、本地快报页、7 组高星仓库都能用；收藏可登录云同步）；需要服务端实时抓取 12 路新闻、实时 GitHub Star → Streamlit 版（国内域名可能受限）。两者共用数据，收藏和筛选体验一致。
 
 </details>
 
@@ -591,15 +605,17 @@ flowchart TB
 | --- | --- |
 | ✅ 已完成 | 1717 个条目的结构化收录，2 个工具栏目（AI资源库 / 技术资源库）+ 方案中心 / 关于我们 + 前线快报 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
-| ✅ 已完成 | 工具对比、前线快报、Skill 热点、五级图标兜底链 |
+| ✅ 已完成 | 双端资源对比（含导出 Markdown）、前线快报、高星仓库精选、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
-| ✅ 已完成 | 场景配方库、选型决策器、无账号个人工作台、每周链接健康快照 |
+| ✅ 已完成 | 场景配方库、选型决策器、个人工作台（可选 WorkBuddy 云同步）、每周链接健康快照 |
 | ✅ 已完成 | 平替雷达：商业工具 ↔ 开源/免费替代关系，双端同源 + 数据契约校验 |
-| ✅ 已完成 | 对比表一键导出 Markdown；首页展示真实链接核验日期（不编造条目更新时间） |
+| ✅ 已完成 | 静态版本地快报页与 Streamlit 版样式对齐（hero / banner / 摘要 / 日期分组 / 分类 pills / 分页） |
 | ✅ 已完成 | 场景配方按适用角色筛选 + 验收清单勾选记录执行进度（本地持久化），双端同源 |
 | ✅ 已完成 | 每日发现（按日期确定性挑选）+ 学习路径视图；决策方案命名保存 + 并列回放对比 |
-| ✅ 已完成 | 开源项目探索独立 tab（108 项目 / 分类 / 搜索 / 双仓库入口 / 按仓库去重），并接入工作台收藏、每日发现候选池与全站搜索 |
+| ✅ 已完成 | 开源项目探索独立 tab（109 项目 / 分类 / 搜索 / 双仓库入口 / 按仓库去重），并接入工作台收藏、每日发现候选池与全站搜索 |
+| ✅ 已完成 | 高星仓库精选扩到 7 组 / 44 仓库（Star ≥ 15.2k），分组并排 tab 切换；关于我们补上作者主页与公众号 / CSDN 推广位 |
 | ✅ 已完成 | 卡片定价/开源短徽标（免费增值、去重、未收录不占位）+ 全局筛选态常驻提示 + 引导式空状态；纠错入口一键反馈 |
+| ✅ 已完成 | WorkBuddy 账号登录 + 收藏跨设备云同步（RLS 按 owner 隔离）；GitHub Pages 与 WorkBuddy 云双静态发布 |
 | 进行中 | 根据巡检结果替换失效条目；扩充平替关系覆盖 |
 | 计划中 | 更多工具收录与数据时效维护（欢迎在 Issues 提需求） |
 
@@ -716,19 +732,27 @@ python3 scripts/fetch_news.py --max-per-feed 8
 
 `title` 和 `target_at` 必填，`target_at` 用带时区的 ISO 时间，`window_hours` 决定提前多久开始展示。
 
-**加 Skill 热点分组**：在 `data.json` 的 `skillHotspots` 里按分类维护（渲染在「AI资源库」首页热门看板）：
+**加高星仓库分组**：在 `data.json` 的 `skillHotspots` 里按分类维护，渲染在「开源项目探索」默认视图的「高星仓库精选」，每组一个并排 tab：
 
 ```json
 {
-  "category": "分类名",
-  "updatedAt": "2026-04-25",
+  "category": "分组名",
+  "updatedAt": "2026-12-17",
   "items": [
-    { "name": "...", "star": 12000, "summary": "...", "downloadUrl": "https://github.com/...", "scenarios": ["..."] }
+    {
+      "id": "hs46",
+      "name": "仓库名",
+      "star": 15200,
+      "summary": "一句话说清它解决什么问题",
+      "downloadUrl": "https://github.com/...",
+      "downloadCmd": "git clone https://github.com/...",
+      "scenarios": ["适用场景1", "适用场景2"]
+    }
   ]
 }
 ```
 
-条目里只要有 GitHub 仓库地址，页面就会定时去拉最新 Star 和最近提交时间。
+门槛是 Star ≥ 15.2k（`e2e-inc/e2e` 的 Star 数），`tests/test_data.py` 会守住分组数和条目数。条目只要有 GitHub 仓库地址，Streamlit 端就会定时去拉最新 Star 和最近提交时间；静态端用 `data.js` 里的快照展示。
 
 ## 目录结构
 
@@ -796,11 +820,13 @@ aitool-remix/
 
 ## 部署
 
-线上采用**方案 B（静态优先）双入口**，两个地址写在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），前端与 Streamlit 都从这里读，换域名只改这一处。
+线上是**静态优先 + Streamlit 实时补充**：规范地址写在 `data.json.siteMeta`（`staticSiteUrl` / `newsPageUrl`），前端与 Streamlit 都从这里读，换域名只改这一处并重新生成 `data.js`。国内推荐用 WorkBuddy 云站，境外可用 GitHub Pages / Streamlit。
 
-**静态门面（GitHub Pages，主入口）**：[deploy-pages 工作流](.github/workflows/deploy-pages.yml) 在每次推 `main` 后自动把静态站发布到 `https://lucas-lyx025.github.io/aitool-remix/`。首次启用需仓库管理员到 Settings → Pages → Build and deployment → Source 选 **GitHub Actions**，之后全自动。图标/字体均为相对路径，子路径部署不破图。也可把 `index.html`、`app.js`、`data.js`、`styles.css`、`icons/` 等内容上传到 Vercel / 对象存储等任意静态托管（仓库已内置 `_headers` / `vercel.json` / `nginx.conf.example` / `sw.js`）。缓存头、文本压缩与离线缓存约定见 [docs/DEPLOY.md](docs/DEPLOY.md)。`data.js.gz`（gzip 约 170KB）与 `data.js.br`（brotli 约 130KB）由构建脚本自动生成，供托管直接服务。
+**GitHub Pages（静态站）**：当前仓库 Pages 设置为 **Deploy from a branch → main / root**，`main` 更新后即发布到 `https://lucas-lyx025.github.io/aitool-remix/`。仓库另保留 [deploy-pages 工作流](.github/workflows/deploy-pages.yml)（Actions 方案）；若要切换，需管理员在 Settings → Pages → Build and deployment 把 Source 改成 **GitHub Actions**。图标 / 字体均为相对路径，子路径部署不破图。也可把 `scripts/build_static_bundle.py` 产出的 `dist/` 上传到 Vercel / 对象存储（仓库内置 `_headers` / `vercel.json` / `nginx.conf.example` / `sw.js`）。缓存头、压缩与离线缓存见 [docs/DEPLOY.md](docs/DEPLOY.md)。
 
-**快报专页（Streamlit Community Cloud）**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。带 `?tab=前线快报&standalone=1` 时进入专页模式（隐藏其它栏目、显示返回主站入口）。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建。
+**WorkBuddy 云发布站（国内直连）**：当前地址 `https://aitool-remix-lucas8.app.workbuddy.host/?sharecode=YXHOXG7I6Z`（重新发布换域名时以新链接为准）。它和 Pages 跑同一份 `dist/`，额外启用 `cloud.js`：WorkBuddy OAuth 登录 + `public.favorites` 表同步收藏，RLS 按 `owner_id` 隔离。云接入参数来自 `workbuddy_cloud_service` 的 publicConfig；**换域名后必须重新 activate 并把新 endpoint / publishableKey / oauthRelayBaseUrl 同步回 `cloud.js`**。
+
+**Streamlit 全功能版**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。带 `?tab=前线快报&standalone=1` 时进入专页模式（隐藏其它栏目、显示返回主站入口）。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建；国内访问该域名可能受限，快报与高星仓库在静态站也有对应页面。
 
 **防休眠**：Community Cloud 会在应用约 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 4 小时用真实浏览器（Playwright + Chromium）访问一次线上应用。判定状态用 `/~/+/_stcore/health` 端点：醒着返回 `200 + ok`，休眠返回 `400`（主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断）。落在休眠门时脚本会点掉「Yes, get this app back up!」按钮，并轮询 health 直到重新返回 ok（冷启动实测 2~5 分钟）——只有真正唤醒才算成功，否则 CI 标红报警，不会静默假成功。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
 
@@ -826,11 +852,11 @@ cd tests && npm install && npm test
 cd e2e && npm ci && npx e2e doctor && npx e2e run
 ```
 
-测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Skill 热点与新闻均用 st.fragment 局部刷新，不触发整页 reload。方案 B 相关：快报入口外链、静态站 `?tab=` 深链、Streamlit standalone 专页模式均有专项测试。
+测试覆盖：`?tab=`/`?q=`/`?category=` 深链接恢复、每个工具栏目渲染、`st.pills` 缺失时的降级路径、价格推断的词边界（避免 `prompt` 被误判为付费）、危险 URL 过滤、倒计时过期校验、`data.js` 与 `data.json` 一致性，以及静态版的中文输入法组合、光标保持、分类计数、本地图标与键盘可达性。Streamlit 端的高星仓库与新闻用 `st.fragment` 局部刷新，不触发整页 reload；静态端有本地快报页、7 组高星 tab、云同步与 `?tab=` 深链的专项测试，Streamlit `standalone` 专页模式也有测试。
 
 ## 安全
 
-站点只做第三方链接的展示，不收集使用者信息，也没有账号体系。如果发现收录的条目指向可疑站点，请通过 [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) 反馈，不要在公开 Issue 里贴敏感信息。安全问题请按 [SECURITY.md](SECURITY.md) 通过 GitHub Security 页私下报告。
+站点只做第三方链接的展示，默认不收集使用者信息、不要求账号；只有静态站点「使用 WorkBuddy 登录」才会使用 WorkBuddy 身份并在 `public.favorites` 存收藏条目（RLS 按 `owner_id` 隔离），不收集浏览行为。如果发现收录的条目指向可疑站点，请通过 [Issues](https://github.com/LUCAS-LYX025/aitool-remix/issues) 反馈，不要在公开 Issue 里贴敏感信息。安全问题请按 [SECURITY.md](SECURITY.md) 通过 GitHub Security 页私下报告。
 
 ## 说明与致谢
 

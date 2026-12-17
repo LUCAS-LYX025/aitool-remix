@@ -920,8 +920,9 @@ def test_static_bundle_includes_every_asset_dir():
     spec.loader.exec_module(module)
 
     required = set(module.REQUIRED)
-    for name in ("index.html", "app.js", "styles.css", "data.js", "news.js"):
+    for name in ("index.html", "favicon.ico", "app.js", "styles.css", "data.js", "news.js"):
         assert name in required, f"打包清单缺入口文件 {name}"
+        assert (ROOT / name).exists(), f"{name} 不存在，静态产物会缺文件"
     # icons/ 是这次事故的根因：资源站图标全在这里。
     for name in ("assets", "fonts", "icons", "static/oss-covers"):
         assert name in required, f"打包清单缺目录 {name}"

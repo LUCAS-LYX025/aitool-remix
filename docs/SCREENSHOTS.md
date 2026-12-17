@@ -3,7 +3,7 @@
 本页用**真实运行截图 + 动图**展示 aitool-remix 的核心功能，并说明每个功能**做什么、怎么用、看什么**。
 
 > 所有素材均在本地实际启动的实例上用 Playwright 逐帧采集，不是设计稿。
-> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**；深链接演示与「技术资源库（含学习资源）」截图来自 **Streamlit 版**（静态版该栏目 #168 后也已显示完整分组列表，此处保留 Streamlit 截图仅为演示两端一致）。
+> 常规栏目截图与场景配方 / 选型决策器 / 工作台 / 主演示动图来自**静态版**（含新增的「开源项目探索 · 高星仓库精选」与「前线快报」静态页截图）；深链接演示与「技术资源库（含学习资源）」截图来自 **Streamlit 版**（静态版该栏目 #168 后也已显示完整分组列表，此处保留 Streamlit 截图仅为演示两端一致）。静态版现在是 7 个 tab（含本地快报页），不再把快报外链到 Streamlit。
 > 动图为 GIF，无需插件，直接在浏览器或 Markdown 预览中播放。
 > 图片集中存放在 [`docs/screenshots/`](screenshots/)，README 中也引用了其中的关键几张。
 > 数据变更后用 `python3 scripts/record_screenshots.py` 一键重录（详见文末「演示说明」）。
@@ -24,24 +24,24 @@
 
 ## 一、浏览、搜索与筛选
 
-**做什么**：把 1513 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
+**做什么**：把 1717 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
 
 **怎么用**：
 
-1. 打开应用后默认进入「AI资源库」栏目，顶部显示当前栏目的结果总数（如「结果 1402/1402」）。
-2. 点顶部栏目 tab 切换到 技术资源库 / 方案中心 / 关于我们（静态门面共 4 个栏目；Prompt、MCP、OpenClaw、Skill 已并入 AI资源库，作为侧栏分类，不再单独占一个 tab）。「🚀 前线快报」是实时资讯，静态版首页的快捷入口会外链到 Streamlit 快报专页；在 Streamlit 版顶部也可直接切到该栏目。
+1. 打开应用后默认进入「AI资源库」栏目，顶部显示当前栏目的结果总数（如「结果 1427/1427」）。
+2. 顶部是 7 个 tab：🚀 前线快报 / AI资源库 / 技术资源库 / 开源项目探索 / 方案中心 / 我的工作台 / 关于我们。Prompt、MCP、OpenClaw、Skill 已并入 AI资源库，作为侧栏分类，不再单独占一个 tab。静态版「🚀 前线快报」由 `news.js` 快照在本页渲染，不外链 Streamlit；Streamlit 版则实时抓取。
 3. 在栏目内的分类 pills（如 AI图像、AI视频、AI写作）里点一个，只看这一类。
 4. 在「搜索」框输入关键词并回车，结果数实时变化；支持 `aliases` 别名，搜「通义千问」也能命中。
 5. 想多条件复用时，用深链接把当前状态存进 URL（见第五节）。
 
-**看什么**：下图演示「栏目切换 → 关键词搜索 → 分类筛选 → 勾选工具对比」的完整流程。
+**看什么**：下图演示「栏目切换 → 高星仓库分组切换 → 关键词搜索 → 分类筛选」的完整流程。
 
-![栏目切换、搜索、分类筛选与横向对比演示](screenshots/demo-main.gif)
+![栏目切换、高星分组、搜索与分类筛选演示](screenshots/demo-main.gif)
 
 <details>
 <summary>静态截图：AI资源库 / 技术资源库</summary>
 
-| AI资源库（1402 条） | 技术资源库（111 条） |
+| AI资源库（1427 条） | 技术资源库（290 条） |
 | --- | --- |
 | ![AI资源库](screenshots/01_ai_tools.jpg) | ![技术资源库](screenshots/06_test_tools.jpg) |
 
@@ -51,18 +51,18 @@
 
 ## 二、横向对比：勾选 3 个工具拉表
 
-**做什么**：选工具最烦的是逐个点开看。勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出一张对比表，一次看清差异。这是全功能版（Streamlit）才有的能力，纯静态版没有（因此下方演示动图不含对比段落）。
+**做什么**：选工具最烦的是逐个点开看。勾选最多 3 个条目，按价格、开源、API、中文支持、适用场景拉出一张对比表，一次看清差异。**双端都有**：Streamlit 版叫「工具对比」，静态版叫「资源对比」，选满 2 项还能导出 Markdown。
 
 **怎么用**：
 
-1. 进任一栏目（如「AI资源库」）。
-2. 点开卡片区顶部的「工具对比（Beta）」折叠条。
-3. 在下拉里勾选最多 3 个工具（如 ChatGPT / Claude / Gemini）。
+1. 进任一工具栏目（如「AI资源库」或「技术资源库」）。
+2. 展开卡片区顶部的对比面板；技术资源库可在「工具 / 学习资源」两个对比池之间切换。
+3. 点选最多 3 个条目（如 ChatGPT / Claude / Gemini）。
 4. 对比表按五个维度并排展示；字段缺失时会从标签和描述里推断，不会直接空白。
 
 > 字段缺失时的推断是有意设计：数据总有补不齐的时候，页面不该因此白屏，只是对比结果不够准。
 
-**看什么**：启动 Streamlit 全功能版后，进任一栏目展开卡片区顶部的「工具对比（Beta）」折叠条即可体验；顶部 [演示动图](#一浏览搜索与筛选) 展示的是静态版的「栏目切换 → 搜索 → 分类筛选」流程（静态版无对比面板）。
+**看什么**：双端都能直接体验。顶部 [演示动图](#一浏览搜索与筛选) 是静态版的浏览流程录屏（不含对比段落），对比操作按上面四步点一遍即可看到表格与导出按钮。
 
 ---
 
@@ -117,10 +117,12 @@
 
    ```text
    http://localhost:8501/?tab=AI资源库&q=ChatGPT&category=AI聊天助手
+   # 静态版同样支持（含 ?tab=🚀 前线快报）：
+   http://localhost:8080/index.html?tab=AI资源库&q=ChatGPT&category=AI聊天助手
    ```
 
 3. 发给别人，对方打开就是同一个视图。
-4. 源码里对应的函数是 `_hydrate_state_from_query()`，启动时读 `tab`、`q`、`category`、`ann` 四个参数回填状态。
+4. Streamlit 源码里对应的函数是 `_hydrate_state_from_query()`，启动时读 `tab`、`q`、`category`、`ann` 四个参数回填状态；静态版由 `app.js` 的 URL 解析做同样的事。
 
 **看什么**：下图用 `?tab=AI资源库&q=ChatGPT` 打开，栏目自动选中「AI资源库」、搜索框自动填入 ChatGPT、结果收敛到个位数。
 
@@ -130,7 +132,7 @@
 
 ## 六、我的工作台：收藏、标签、导出
 
-**做什么**：收藏、打标签、导出清单——不登录、不上传。Streamlit 版保存在当前会话，用导出 / 导入 JSON 在设备间迁移；静态版保存在浏览器 `localStorage`，刷新也不丢。
+**做什么**：收藏、打标签、导出清单。Streamlit 版保存在当前会话，用导出 / 导入 JSON 在设备间迁移；静态版默认保存在浏览器 `localStorage`，刷新也不丢，还可以点「使用 WorkBuddy 登录」把收藏同步到云端 `public.favorites`，换设备登录即自动并集同步。未登录时不上传任何数据。
 
 **怎么用**：
 
@@ -152,15 +154,21 @@
 
 **前线快报**
 
-12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照。线上采用「静态门面 + 快报专页」：静态站首页的「前线快报」入口跳到 Streamlit 专页（`?standalone=1`），每 30 分钟在 `st.fragment` 局部刷新，不打断筛选状态；`news_seed.json` 由 CI 每天生成，只作冷启动种子。启动 Streamlit 版后切到「🚀 前线快报」即可查看。
+12 个新闻源按 S/A/B 分级加权，S 级包括 OpenAI、DeepMind、arXiv、Hugging Face。抓取设 4.2 秒超时和 12 线程并发，结果存成快照（TTL 15 分钟），源全挂时回退到 7 天内的旧快照；Streamlit 版每 30 分钟在 `st.fragment` 局部刷新，不打断筛选状态，`news_seed.json` 由 CI 每天生成作冷启动种子。静态版不再外链专页：点击顶部「🚀 前线快报」tab 或首页快捷入口，直接用 `news.js` 快照渲染同款页面（hero / banner / 每日摘要 / 日期分组 / 分类 pills / 20 条分页 / 来源筛选 / 搜索 / 收藏），国内也能打开。
+
+![前线快报（静态版，与 Streamlit 版样式对齐）](screenshots/13_news.jpg)
 
 **关于我们**
 
 ![关于我们栏目（四段式介绍与章节导航）](screenshots/08_announcement.jpg)
 
-**Skill 热点**
+**高星仓库精选**
 
-「AI资源库」首页热门看板里，热点 Skill 与热门工具上下堆叠。Streamlit 版定时去 GitHub 拉 Star 数和最近提交时间，6 线程并发，缓存 60 分钟；快照写入失败不影响渲染，只退化成静态数据。静态版用同一份种子数据展示，不拉取。
+「开源项目探索」默认视图展示高星仓库精选：7 组并排 tab（官方高星基础 / 社区高热实践库 / 测试与自动化高星 / AI Agent 与应用 / AI 编程工具 / 大模型与推理 / 安全与渗透测试），共 44 个仓库，门槛是 Star ≥ 15.2k（以 `e2e-inc/e2e` 为基准）。Streamlit 版定时去 GitHub 拉 Star 数和最近提交时间，6 线程并发，缓存 60 分钟；快照写入失败不影响渲染，只退化成静态数据。静态版用 `data.js` 快照展示，切组状态会写进 URL。
+
+![开源项目探索 · 高星仓库精选（7 组 tab）](screenshots/12_oss_projects.jpg)
+
+**AI资源库 · Skill 分类**
 
 ![AI资源库 · Skill 分类](screenshots/03_skills.jpg)
 
@@ -194,12 +202,12 @@
 
 | 项目 | 说明 |
 | --- | --- |
-| 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；对比 / 快报仅 Streamlit 版有，热点静态版为快照展示 |
-| 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 960×600（三视图 1200×714，方案中心侧栏在 ≥992px 常驻） |
-| 数据来源 | 仓库内 `data.json`，1513 个条目；静态版收藏 / 标签存浏览器 `localStorage`，Streamlit 版存当前会话，均不上传 |
-| 素材位置 | `docs/screenshots/*.jpg`（截图）、`docs/screenshots/*.gif`（动图） |
-| 动图清单 | `demo-main.gif`、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
-| 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`）；`--check` 校验素材时效 + DOM 契约（栏目列表与条目总数，见 `docs/screenshots/.manifest.json`），UI 改版后必须重录 |
-| 复现方式 | 启动后按上文步骤操作即可；深链接是 Streamlit 功能，需启动 Streamlit 版后用文中示例 URL 打开 |
+| 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；两端都有对比面板与快报页面，静态端用快照、Streamlit 端实时抓取 |
+| 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 1200×714（方案中心侧栏在 ≥992px 常驻） |
+| 数据来源 | 仓库内 `data.json`，1717 个工具条目 + 109 个开源项目（其中高星精选 44 个）；静态版收藏 / 标签存浏览器 `localStorage`，也可登录 WorkBuddy 账号同步到云端，Streamlit 版存当前会话 |
+| 素材位置 | `docs/screenshots/*.jpg`（含新增 `12_oss_projects.jpg` / `13_news.jpg`）、`docs/screenshots/*.gif` |
+| 动图清单 | `demo-main.gif`（含高星分组 tab）、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
+| 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`，脚本会自动拉起静态服务与 Streamlit）；没有内置 Chromium 时可设 `PW_CHROME_EXECUTABLE` 指向本机 Chrome。`--check` 校验素材时效 + DOM 契约（栏目列表与 12 个资源数组的总数，见 `docs/screenshots/.manifest.json`），UI 改版后必须重录 |
+| 复现方式 | 启动后按上文步骤操作即可；深链接双端都支持，Streamlit 示例用 `localhost:8501`，静态版用 `localhost:8080/index.html?...` |
 
 > 需要新增或更新演示素材？见 [CONTRIBUTING.md](../CONTRIBUTING.md)。
