@@ -1076,6 +1076,17 @@ def test_hot_rotation_and_skill_hotspots_are_shared_across_both_builds():
     assert "HOT_ROTATE_SECONDS = 3600" in app_py and "HOT_ROTATE_SECONDS = 3600" in app_js
     assert "skillhot-shell" in css and "skillhot-grid" in css, "静态端缺热点 Skill 样式"
     assert static.get("skillHotspots"), "静态数据缺热点 Skill 种子"
+    # #248: 热点以 e2e-inc/e2e 的 Star 数为准入阈值——它本身在内，Star 比它高的仓库均可展示
+    hotspot_items = [it for g in static["skillHotspots"] for it in g.get("items", [])]
+    assert any(str(it.get("downloadUrl", "")) == "https://github.com/e2e-inc/e2e" for it in hotspot_items), \
+        "热点仓库应包含 e2e-inc/e2e"
+    threshold = 15.2  # e2e ≈15.2k Stars，作为准入基线
+    for it in hotspot_items:
+        raw = str(it.get("star", "")).replace("≈", "").replace("k", "").strip()
+        value = float(raw) if raw else 0.0
+        assert value >= threshold, f"{it.get('name')} 的 Star {it.get('star')} 低于 e2e 阈值"
+    assert len(hotspot_items) >= 19, "Star 高于阈值的仓库应进入热点"
+    assert len(static["skillHotspots"]) == 3, "热点分为官方 / 社区 / 测试自动化三组"
 
     data = validate_data.load_data()
     pool = [it for it in data["aiTools"] if "热门" in (it.get("tags") or [])]
@@ -1282,6 +1293,11 @@ def test_about_us_replaces_announcement_in_both_builds():
     for promo in follow["promos"]:
         assert promo["title"] and promo["desc"] and promo["alt"] and promo["hint"]
         assert (ROOT / promo["image"]).is_file(), f"推广二维码图片缺失：{promo['image']}"
+    # #248: CSDN 卡片直链 + 作者主页链接行（CSDN 博客 / GitHub 主页）
+    assert follow["promos"][0]["href"] == "https://thundergod-lyx.blog.csdn.net/"
+    links = {l["label"]: l["href"] for l in follow["links"]}
+    assert links["CSDN 博客主页"] == "https://thundergod-lyx.blog.csdn.net/"
+    assert links["GitHub 主页"] == "https://github.com/LUCAS-LYX025/"
 
     # 参考 about-us 的章节骨架，但内容贴合本项目：开源、收录规则、Issue、双端同源
     blob = json.dumps(sections, ensure_ascii=False)
