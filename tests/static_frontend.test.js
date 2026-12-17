@@ -675,10 +675,31 @@ test('#141: curated sections render above results and expand in place', () => {
   assert.ok(hot.querySelector('.section-rotated'), 'rotation timestamp present');
   assert.strictEqual(hot.querySelector('.section-skill-link'), null, 'Skill quick entry removed from hot board');
 
-  // #188: 热点 Skill 与热门工具上下堆叠，静态端也有同源的种子看板
-  const hotspots = document.querySelector('.skillhot-shell');
-  assert.ok(hotspots, 'hot Skill board rendered next to the hot tools board');
-  assert.ok(hotspots.querySelectorAll('.skillhot-card').length >= 4, 'hotspot cards present');
+  // #247: 热点 Skill 已迁到「开源项目探索」，AI资源库首页不再出现
+  assert.strictEqual(document.querySelector('.skillhot-shell'), null, 'AI资源库首页不再展示 Skill 热点');
+  dom.window.close();
+});
+
+test('#247: 热点 Skill 分类汇总迁到开源项目探索（默认展示，搜索时隐藏）', async () => {
+  const dom = boot('http://localhost:8080/index.html?tab=开源项目探索');
+  const { document, window } = dom.window;
+  const hot = document.querySelector('.skillhot-shell');
+  assert.ok(hot, '开源项目探索应展示热点 Skill 板块');
+  assert.ok(hot.querySelectorAll('.skillhot-card').length >= 4, '热点 Skill 卡片存在');
+  assert.match(hot.querySelector('.skillhot-head').textContent, /热点 Skill 分类汇总/);
+  // 板块在开源项目网格之前，作为入口；计数行仍在
+  const board = document.querySelector('.toolboard');
+  const html = board.innerHTML;
+  assert.ok(html.indexOf('skillhot-shell') < html.indexOf('oss-grid'), 'Skill 板块在项目网格之前');
+  assert.ok(document.querySelector('[data-oss-count]'), '开源计数行保留');
+
+  // 搜索关键词后，Skill 板块让位给项目结果
+  const input = document.querySelector('[data-oss-search]');
+  input.value = 'qa-toolkit';
+  input.dispatchEvent(new window.Event('input', { bubbles: true }));
+  await new Promise((r) => setTimeout(r, 260));
+  assert.strictEqual(document.querySelector('.skillhot-shell'), null, '搜索时隐藏 Skill 板块');
+  assert.strictEqual(document.querySelectorAll('.oss-card').length, 1, '项目结果仍按关键词过滤');
   dom.window.close();
 });
 
@@ -786,7 +807,7 @@ test('关于我们: 四段式介绍在静态端可切换且与 Streamlit 同构'
 
   tabs.find((b) => b.getAttribute('data-tab') === '关于我们').click();
   assert.strictEqual(document.querySelector('aside.sidebar .side-title').textContent.trim(), '内容导航');
-  assert.strictEqual(document.querySelectorAll('[data-ann]').length, 4, '四个章节入口');
+  assert.strictEqual(document.querySelectorAll('[data-ann]').length, 5, '五个章节入口（含关注作者）');
   assert.strictEqual(document.querySelector('.ann-kicker').textContent.trim(), 'ABOUT US');
   assert.match(document.querySelector('.ann-title').textContent, /aitool-remix/);
   assert.strictEqual(document.querySelectorAll('.ann-list .ann-label').length, 4, '首章节 4 条小标题说明');
@@ -799,22 +820,30 @@ test('关于我们: 四段式介绍在静态端可切换且与 Streamlit 同构'
   submit.click();
   assert.match(document.querySelector('.ann-title').textContent, /收录/);
   assert.strictEqual(document.querySelectorAll('.ann-list .ann-label').length, 4);
+
+  // #247: 关注作者——CSDN 博客 / 微信公众号二维码推广卡片
+  const follow = [...document.querySelectorAll('[data-ann]')].find(
+    (b) => b.getAttribute('data-ann') === 'follow'
+  );
+  assert.ok(follow, '关于我们应有「关注作者」章节');
+  assert.strictEqual(follow.querySelector('.side-icon').getAttribute('data-icon'), 'users', '侧栏图标用 users');
+  follow.click();
+  assert.match(document.querySelector('.ann-title').textContent, /关注作者/);
+  assert.strictEqual(document.querySelectorAll('.ann-promo').length, 2, '两张推广卡片');
+  const imgs = [...document.querySelectorAll('.ann-promo img')].map((img) => img.getAttribute('src'));
+  assert.ok(imgs.some((src) => /promo-csdn\.png$/.test(src)), 'CSDN 博客二维码');
+  assert.ok(imgs.some((src) => /promo-wechat\.jpg$/.test(src)), '微信公众号二维码');
+  assert.strictEqual(document.querySelector('.ann-list'), null, '无 bullets 时不渲染空列表');
   dom.window.close();
 });
 
-test('#140: hero 的资源总数等于真实条数（#177 起 promo 横幅已并入 hero）', () => {
+test('#247: hero 底部不再展示「共收录 N 个资源 · 每周自动巡检链接」', () => {
   const dom = boot();
-  const { document, window } = dom.window;
-  const heroText = document.querySelector('.hero-total').textContent;
-  const heroNum = Number((heroText.match(/共收录\s*(\d+)/) || [])[1]);
-  assert.ok(heroNum > 0, 'hero 应含资源总数');
-  assert.strictEqual(document.querySelector('.promo-b'), null, 'promo 横幅已移除，不应再出现重复计数');
-
-  // 数值必须等于 data.js 里五个唯一数据源的条数之和（资源组已并入 aiResources）
-  const d = window.APP_DATA;
-  const keys = ['aiTools', 'aiResources', 'techResources', 'testTools', 'learningSites'];
-  const real = keys.reduce((sum, k) => sum + ((d[k] || []).length || 0), 0);
-  assert.strictEqual(heroNum, real, 'hero 总数必须等于 data.js 真实条数');
+  const { document } = dom.window;
+  assert.strictEqual(document.querySelector('.hero-total'), null, 'hero-total 已下线');
+  assert.ok(!/共收录/.test(document.querySelector('.hero').textContent), '首屏不再出现共收录文案');
+  assert.ok(!/每周自动巡检链接/.test(document.querySelector('.hero').textContent), '巡检文案已去掉');
+  assert.strictEqual(document.querySelector('.promo-b'), null, 'promo 横幅不存在');
   dom.window.close();
 });
 
@@ -1219,13 +1248,12 @@ test('#201: 少于 2 项时不显示导出按钮', () => {
   dom.window.close();
 });
 
-test('#230: hero 固定显示巡检文案，不展示最近核验日期', async () => {
+test('#230/#247: hero 不展示最近核验日期与巡检文案', async () => {
   const dom = boot();
   const { document } = dom.window;
-  const total = document.querySelector('.hero-total');
-  assert.ok(total, 'hero-total should render');
-  assert.match(total.textContent, /每周自动巡检链接/);
-  assert.doesNotMatch(total.textContent, /最近核验|链接核验于/);
+  assert.strictEqual(document.querySelector('.hero-total'), null, '#247: hero-total 已移除');
+  const heroText = document.querySelector('.hero').textContent;
+  assert.doesNotMatch(heroText, /最近核验|链接核验于|每周自动巡检链接/);
   dom.window.close();
 });
 
