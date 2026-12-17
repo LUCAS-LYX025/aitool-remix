@@ -692,8 +692,8 @@ test('#247/#249: 高星仓库精选在开源项目探索里用并排 tab 切换�
   const tabs = [...hot.querySelectorAll('.skillhot-tabs [data-skillhot-group]')];
   assert.deepStrictEqual(
     tabs.map((b) => b.getAttribute('data-skillhot-group')),
-    ['官方高星基础', '社区高热实践库', '测试与自动化高星'],
-    '三组 tab 并排'
+    ['官方高星基础', '社区高热实践库', '测试与自动化高星', 'AI Agent 与应用', 'AI 编程工具', '大模型与推理', '安全与渗透测试'],
+    '七组 tab 并排'
   );
   assert.strictEqual(tabs[0].getAttribute('aria-selected'), 'true', '默认选中第一组');
   assert.ok(tabs.every((b) => /\d+/.test(b.querySelector('.skillhot-tab-count').textContent)), 'tab 带条数');
@@ -723,6 +723,39 @@ test('#247/#249: 高星仓库精选在开源项目探索里用并排 tab 切换�
   now = document.querySelector('.skillhot-shell');
   assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 7, '第二组 7 个仓库');
   assert.ok(now.querySelector('a[href="https://github.com/VoltAgent/awesome-openclaw-skills"]'));
+
+  // #250: 新增高星分组：AI Agent 与应用 / AI 编程工具 / 大模型与推理 / 安全与渗透测试
+  [...document.querySelectorAll('[data-skillhot-group]')]
+    .find((b) => b.getAttribute('data-skillhot-group') === 'AI Agent 与应用')
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  now = document.querySelector('.skillhot-shell');
+  assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 8, 'AI Agent 与应用 8 个');
+  assert.ok(now.querySelector('a[href="https://github.com/langgenius/dify"]'));
+  assert.ok(now.querySelector('a[href="https://github.com/langchain-ai/langchain"]'));
+
+  [...document.querySelectorAll('[data-skillhot-group]')]
+    .find((b) => b.getAttribute('data-skillhot-group') === 'AI 编程工具')
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  now = document.querySelector('.skillhot-shell');
+  assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 7, 'AI 编程工具 7 个');
+  assert.ok(now.querySelector('a[href="https://github.com/openai/codex"]'));
+  assert.ok(now.querySelector('a[href="https://github.com/anomalyco/opencode"]'));
+
+  [...document.querySelectorAll('[data-skillhot-group]')]
+    .find((b) => b.getAttribute('data-skillhot-group') === '大模型与推理')
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  now = document.querySelector('.skillhot-shell');
+  assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 5, '大模型与推理 5 个');
+  assert.ok(now.querySelector('a[href="https://github.com/ollama/ollama"]'));
+  assert.ok(now.querySelector('a[href="https://github.com/vllm-project/vllm"]'));
+
+  [...document.querySelectorAll('[data-skillhot-group]')]
+    .find((b) => b.getAttribute('data-skillhot-group') === '安全与渗透测试')
+    .dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
+  now = document.querySelector('.skillhot-shell');
+  assert.strictEqual(now.querySelectorAll('.skillhot-card').length, 5, '安全与渗透测试 5 个');
+  assert.ok(now.querySelector('a[href="https://github.com/usestrix/strix"]'));
+  assert.ok(now.querySelector('a[href="https://github.com/OWASP/CheatSheetSeries"]'));
 
   // 板块在开源项目网格之前，作为入口；计数行仍在
   const board = document.querySelector('.toolboard');
