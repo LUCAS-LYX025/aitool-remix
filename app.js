@@ -1248,12 +1248,15 @@
         const cmd = item.downloadCmd
           ? `<div class="skillhot-row">命令：<code>${escapeHtml(item.downloadCmd)}</code></div>`
           : '';
+        const fresh = item.freshAt
+          ? `<div class="skillhot-row">最近提交：${escapeHtml(item.freshAt)}</div>`
+          : '';
         const tags = (item.scenarios || []).slice(0, 5)
           .map((x) => `<span class="skillhot-tag">${escapeHtml(x)}</span>`).join('');
         return `<article class="skillhot-card">
           <div class="skillhot-top"><div class="skillhot-name">${name}${archived}</div><span class="skillhot-star">⭐ ${star}</span></div>
           <div class="skillhot-desc">${escapeHtml(item.summary || '暂无说明')}</div>
-          <div class="skillhot-row">下载：${download}</div>${cmd}
+          <div class="skillhot-row">下载：${download}</div>${cmd}${fresh}
           <div class="skillhot-tags">${tags}</div></article>`;
       }).join('');
       const stamp = group.updatedAt ? ` · 更新于 ${escapeHtml(group.updatedAt)}` : '';
@@ -1262,7 +1265,7 @@
         <div class="skillhot-grid">${cards}</div></section>`;
     }).join('');
     return `<section class="skillhot-shell">
-      <div class="skillhot-head">热点 Skill 分类汇总<span class="skillhot-status">按 Star 初筛的高星 Skill 仓库 · 静态版展示内置快照，Streamlit 版每 60 分钟自动更新</span></div>
+      <div class="skillhot-head">高星仓库精选<span class="skillhot-status">按 Star 初筛 · 收录 15.2k+ Star 仓库 · 静态版展示内置快照，Streamlit 版每 60 分钟自动更新</span></div>
       ${sections}</section>`;
   }
 
@@ -1420,18 +1423,33 @@
           .map((item) => {
             const rawPath = String(item.image || '').trim();
             if (!/^assets\/[A-Za-z0-9._-]+$/.test(rawPath)) return '';
+            const href = item.href ? sanitizeHttpUrl(item.href) : '';
+            const qrImg = `<img src="./${escapeHtml(rawPath)}" alt="${escapeHtml(item.alt || item.title || '二维码')}" loading="lazy" />`;
+            const qrHtml = href
+              ? `<a class="ann-promo-qr" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(item.linkLabel || item.title || '打开主页')}">${qrImg}</a>`
+              : `<div class="ann-promo-qr">${qrImg}</div>`;
             return `<article class="ann-promo">
-                <div class="ann-promo-qr"><img src="./${escapeHtml(rawPath)}" alt="${escapeHtml(item.alt || item.title || '二维码')}" loading="lazy" /></div>
+                ${qrHtml}
                 <div class="ann-promo-body">
                   ${item.badge ? `<span class="ann-promo-badge">${escapeHtml(item.badge)}</span>` : ''}
                   <h3 class="ann-promo-title">${escapeHtml(item.title || '')}</h3>
                   ${item.desc ? `<p class="ann-promo-desc">${escapeHtml(item.desc)}</p>` : ''}
                   ${item.hint ? `<p class="ann-promo-hint">${escapeHtml(item.hint)}</p>` : ''}
+                  ${href ? `<a class="ann-promo-link" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.linkLabel || '查看主页')} ↗</a>` : ''}
                 </div>
               </article>`;
           })
           .join('')}</div>`
       : '';
+    // #248: 作者主页链接行（CSDN 博客 / GitHub 主页）
+    const links = (current.links || [])
+      .map((link) => {
+        const href = link && link.href ? sanitizeHttpUrl(link.href) : '';
+        if (!href || !link.label) return '';
+        return `<a class="ann-link-btn" href="${escapeHtml(href)}" target="_blank" rel="noopener noreferrer">${escapeHtml(link.label)} ↗</a>`;
+      })
+      .filter(Boolean);
+    const linksHtml = links.length ? `<div class="ann-links">${links.join('')}</div>` : '';
     const footer = current.footer ? `<div class="ann-footer">${escapeHtml(current.footer)}</div>` : '';
     const ctaUrl = current.ctaUrl ? sanitizeHttpUrl(current.ctaUrl) : '';
     const cta =
@@ -1447,6 +1465,7 @@
           <div class="ann-intro">${escapeHtml(current.intro || '')}</div>
           ${bullets ? `<ul class="ann-list">${bullets}</ul>` : ''}
           ${promosHtml}
+          ${linksHtml}
           ${footer}
           ${cta}
         </article>
@@ -2026,7 +2045,7 @@
     // 首屏不再被一长排分类挤占。
     const cards = shown.length ? shown.map((p) => renderOssCard(p, cats)).join('')
       : '<div class="empty">没有匹配的开源项目，换个关键词试试。</div>';
-    // #247: 默认视图（全部 + 无搜索词）先铺「热点 Skill 分类汇总」当入口，
+    // #247: 默认视图（全部 + 无搜索词）先铺「高星仓库精选」当入口，
     // 再进入开源项目网格；筛选或搜索时只留项目结果。
     const showSkillHot = chosen === '全部' && !needle;
     const skillHot = showSkillHot ? skillHotspotsHtml() : '';

@@ -1028,26 +1028,22 @@ def test_skill_hotspots_moved_to_oss_and_search_submit_anchored():
     assert "root.appendChild(btn);" in app_py
 
 
-def test_skill_hotspots_moved_to_oss_and_search_submit_anchored():
-    """#247: 热点 Skill 迁到开源项目探索；搜索放大镜相对输入框根容器定位。"""
+def test_skill_hotspots_named_repo_board_and_announcement_has_author_links():
+    """#248: 模块改名「高星 Skill 仓库」；关于我们提供 CSDN / GitHub 主页链接。"""
     app_py = (ROOT / "app.py").read_text(encoding="utf-8")
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+    css = (ROOT / "styles.css").read_text(encoding="utf-8")
 
-    # Streamlit：render_skill_hotspots 只在开源项目探索里调用，AI资源库分支移除
-    oss_fn = app_py.split("def render_oss_explore_tab", 1)[1].split("\ndef ", 1)[0]
-    assert "render_skill_hotspots(data)" in oss_fn, "开源项目探索应渲染热点 Skill"
-    ai_block = app_py.split(
-        'if tab == "AI资源库" and not search and selected in (None, "全部"):', 1
-    )[1].split("if tab in SECTION_TABS:", 1)[0]
-    assert "render_skill_hotspots(data)" not in ai_block, "AI资源库不应再渲染热点 Skill"
+    # 名称统一：双端标题不再用旧名
+    assert "高星仓库精选" in app_py and "高星仓库精选" in app_js
+    assert "热点 Skill 分类汇总" not in app_py + app_js
+    # Star 准入阈值（以 e2e ≈15.2k 为基准）写进状态文案
+    assert "15.2k+ Star" in app_py and "15.2k+ Star" in app_js
 
-    # 静态端：skillHotspotsHtml 只在 renderOssPanel 内，curatedSectionsHtml 不再拼它
-    oss_panel = app_js.split("function renderOssPanel()", 1)[1].split("function renderDiscoverPanel", 1)[0]
-    assert "skillHotspotsHtml()" in oss_panel, "静态端开源项目探索应渲染热点 Skill"
-    curated = app_js.split("function curatedSectionsHtml()", 1)[1].split("// #160/#168", 1)[0]
-    assert "skillHotspotsHtml" not in curated, "静态端 AI资源库首页不应再渲染热点 Skill"
-
-    # 搜索放大镜：定位容器改成输入框根容器（否则外壳含留白时按钮甩出框外）
-    assert '[data-testid="stTextInputRootElement"] { position: relative; }' in app_py
-    assert """input.closest('[data-testid="stTextInputRootElement"]')""" in app_py
-    assert "root.appendChild(btn);" in app_py
+    # 关于我们链接：双端都渲染 promos 直链与 links 行
+    for token in ("ann-promo-link", "ann-links", "ann-link-btn", "links_html", "linkLabel"):
+        assert token in app_py, f"Streamlit 缺少 {token}"
+    for token in ("ann-promo-link", "ann-links", "ann-link-btn", "linksHtml"):
+        assert token in app_js, f"静态端缺少 {token}"
+    for token in (".ann-promo-link", ".ann-links", ".ann-link-btn"):
+        assert token in css, f"静态样式缺少 {token}"

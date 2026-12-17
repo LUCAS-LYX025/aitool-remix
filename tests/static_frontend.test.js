@@ -686,7 +686,16 @@ test('#247: 热点 Skill 分类汇总迁到开源项目探索（默认展示，�
   const hot = document.querySelector('.skillhot-shell');
   assert.ok(hot, '开源项目探索应展示热点 Skill 板块');
   assert.ok(hot.querySelectorAll('.skillhot-card').length >= 4, '热点 Skill 卡片存在');
-  assert.match(hot.querySelector('.skillhot-head').textContent, /热点 Skill 分类汇总/);
+  assert.match(hot.querySelector('.skillhot-head').textContent, /高星仓库精选/, '#248: 模块改名');
+  assert.match(hot.querySelector('.skillhot-status').textContent, /15\.2k\+ Star/, '标明收录阈值');
+  assert.strictEqual(hot.querySelectorAll('.skillhot-group').length, 3, '三组：官方 / 社区 / 测试自动化');
+  // #248: e2e-inc/e2e 作为 Star 阈值基准加入热点；超过它的仓库也一起收录
+  const names = [...hot.querySelectorAll('.skillhot-name')].map((n) => n.textContent);
+  assert.ok(names.some((t) => t.indexOf('e2e') !== -1), 'e2e (e2e-inc) 应出现在热点卡片中');
+  assert.ok(hot.querySelector('a[href="https://github.com/e2e-inc/e2e"]'), 'e2e 下载地址指向 GitHub 仓库');
+  assert.ok(hot.querySelector('a[href="https://github.com/microsoft/playwright"]'), 'Playwright（高于阈值）应展示');
+  assert.ok(hot.querySelector('a[href="https://github.com/promptfoo/promptfoo"]'), 'Promptfoo 应展示');
+  assert.ok(hot.querySelectorAll('.skillhot-card').length >= 19, '阈值以上的仓库全部展示');
   // 板块在开源项目网格之前，作为入口；计数行仍在
   const board = document.querySelector('.toolboard');
   const html = board.innerHTML;
@@ -834,6 +843,14 @@ test('关于我们: 四段式介绍在静态端可切换且与 Streamlit 同构'
   assert.ok(imgs.some((src) => /promo-csdn\.png$/.test(src)), 'CSDN 博客二维码');
   assert.ok(imgs.some((src) => /promo-wechat\.jpg$/.test(src)), '微信公众号二维码');
   assert.strictEqual(document.querySelector('.ann-list'), null, '无 bullets 时不渲染空列表');
+
+  // #248: CSDN 二维码与链接可直达主页；作者链接行含 CSDN / GitHub 主页
+  const csdnLink = document.querySelector('.ann-promo a.ann-promo-qr[href="https://thundergod-lyx.blog.csdn.net/"]');
+  assert.ok(csdnLink, 'CSDN 二维码应链到博客主页');
+  assert.ok(document.querySelector('.ann-promo-link[href="https://thundergod-lyx.blog.csdn.net/"]'), 'CSDN 卡片应有直达链接');
+  const linkHrefs = [...document.querySelectorAll('.ann-links .ann-link-btn')].map((a) => a.getAttribute('href'));
+  assert.ok(linkHrefs.includes('https://thundergod-lyx.blog.csdn.net/'), '链接行含 CSDN 博客主页');
+  assert.ok(linkHrefs.includes('https://github.com/LUCAS-LYX025/'), '链接行含 GitHub 主页');
   dom.window.close();
 });
 
