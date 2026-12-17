@@ -733,11 +733,12 @@ def test_aibot_visual_spec_is_bundled():
     for token in (
         'class="hero-scope"',
         'class="feature-strip"',
-        'class="hero-total"',
         'class="search-engines"',
         'def _hero_after_search',
     ):
         assert token in app_py, f"Streamlit hero missing {token}"
+    assert 'class="hero-total"' not in app_py, "#247: hero 收录量统计文案已下线"
+    assert "每周自动巡检链接" not in app_py
     # 卡片图标与文字之间要留出舒适间距（用户反馈 8px 太挤），两版必须同步。
     assert ".card-top {\n  flex: 1;\n  min-width: 0;\n  gap: 14px;" in css, "static card icon gap"
     assert "align-items: flex-start;" in css, "static card text block top aligned"
@@ -1266,19 +1267,27 @@ def test_about_us_replaces_announcement_in_both_builds():
     assert "公告" not in data["tabs"], "旧栏目名必须下线"
 
     sections = data["announcement"]["sections"]
-    assert [sec["id"] for sec in sections] == ["aboutSite", "explore", "submit", "contact"]
-    assert [sec["label"] for sec in sections] == ["关于本站", "探索本站", "收录与反馈", "联系我们"]
+    # #247: 新增「关注作者」推广页（CSDN 博客 + 微信公众号二维码）。
+    assert [sec["id"] for sec in sections] == ["aboutSite", "explore", "submit", "contact", "follow"]
+    assert [sec["label"] for sec in sections] == ["关于本站", "探索本站", "收录与反馈", "联系我们", "关注作者"]
     for sec in sections:
         assert sec["title"] and sec["intro"] and sec["footer"]
-        assert sec["bullets"]
+        assert sec["bullets"] or sec.get("promos"), f"{sec['id']} 既没有条目也没有推广卡片"
         for bullet in sec["bullets"]:
             assert isinstance(bullet, dict) and bullet.get("label") and bullet.get("text"), \
                 "介绍条目统一用「小标题 + 说明」结构"
 
+    follow = sections[-1]
+    assert [p["image"] for p in follow["promos"]] == ["assets/promo-csdn.png", "assets/promo-wechat.jpg"]
+    for promo in follow["promos"]:
+        assert promo["title"] and promo["desc"] and promo["alt"] and promo["hint"]
+        assert (ROOT / promo["image"]).is_file(), f"推广二维码图片缺失：{promo['image']}"
+
     # 参考 about-us 的章节骨架，但内容贴合本项目：开源、收录规则、Issue、双端同源
     blob = json.dumps(sections, ensure_ascii=False)
-    for token in ("开源", "收录不收费", "GitHub", "data.json", "方案中心"):
+    for token in ("开源", "收录不收费", "GitHub", "data.json", "方案中心", "CSDN", "公众号", "Skill"):
         assert token in blob, f"介绍文案缺少关键信息：{token}"
+    assert "近千个条目" not in blob, "收录规模文案应贴近当前实际，不再写「近千」"
 
     payload = build_static_data.build_payload()
     assert "关于我们" in payload["tabs"] and "公告" not in payload["tabs"]
@@ -1290,7 +1299,12 @@ def test_about_us_replaces_announcement_in_both_builds():
     for token in ("关于我们", "内容导航", "ann-shell", "ann-label", "ABOUT US", "暂无关于我们内容"):
         assert token in app_py, f"Streamlit 缺少 {token}"
         assert token in app_js, f"静态端缺少 {token}"
-    for token in ("ann-shell", "ann-kicker", "ann-label", "ann-footer"):
+    # #247: 推广二维码卡片双端同构
+    for token in ("ann-promos", "ann-promo-qr", "promos_html", '"关注作者": "users"'):
+        assert token in app_py, f"Streamlit 缺少 {token}"
+    for token in ("ann-promos", "ann-promo-qr", "follow: 'users'"):
+        assert token in app_js, f"静态端缺少 {token}"
+    for token in ("ann-shell", "ann-kicker", "ann-label", "ann-footer", "ann-promos", "ann-promo"):
         assert token in css, f"静态样式缺少 {token}"
     assert "站内公告" not in app_py + app_js, "旧栏目副标题必须下线"
     assert "公告菜单" not in app_py + app_js, "侧栏标题必须同步改名"
@@ -1386,12 +1400,12 @@ def test_documented_entry_total_matches_data():
     assert sum(section_nums) == real, "README 收录表分项之和与实际不符"
     assert not re.search(r"\|\s*Prompt\s*\|\s*\d+\s*\|", readme), "Prompt 不再是独立栏目行"
 
-    # 静态版 app.js 不得硬编码总数（hero 必须用 siteTotal() 动态渲染）。
-    # #177: 两条 promo 横幅已并入 hero-total 一行，检查点跟着改。
+    # #247: hero 底部的「共收录 N 个资源 · 每周自动巡检链接」整行已下线，双端都不应再出现。
     app_js = (ROOT / "app.js").read_text(encoding="utf-8")
-    hardcoded = re.search(r"共收录 (\d+) 个资源", app_js)
-    assert not hardcoded, "app.js hero 不得硬编码资源总数，应使用 siteTotal()"
-    assert '<p class="hero-total">共收录 ${siteTotal()} 个资源' in app_js, "app.js hero 应使用 siteTotal() 动态渲染"
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    assert "hero-total" not in app_js, "app.js hero 统计文案已下线"
+    assert "hero-total" not in app_py, "app.py hero 统计文案已下线"
+    assert "每周自动巡检链接" not in app_js + app_py
 
 
 def test_documented_icon_count_matches_data():

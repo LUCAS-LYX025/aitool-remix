@@ -640,11 +640,11 @@ def test_spotlight_chips_filter_only_and_short_title():
     assert "测试 · 开发 · 架构" not in app_js
     assert app_js.count("技术资源库: ['技术资源库'") == 1
 
-    # 核验日期：hero 固定文案，双端都不再拼「最近核验」。
-    # _hero_after_search 依赖 streamlit 上下文，行为由 test_app.py 覆盖，这里做源码守卫。
+    # 核验日期与收录量统计：#247 起 hero 不再拼「最近核验 / 共收录 N 个资源 / 巡检」。
     assert "最近核验" not in src
     assert "最近核验" not in app_js
-    assert "每周自动巡检链接" in src and "每周自动巡检链接" in app_js
+    assert "每周自动巡检链接" not in src and "每周自动巡检链接" not in app_js
+    assert "hero-total" not in src and "hero-total" not in app_js
 
     # 顶部胶囊只筛选、不定位：静态端 spot-chip 点击跳过 scrollToResults；
     # Streamlit 端胶囊是 ?tab=&category= 深链（不带 subcat），不会触发板块定位。
@@ -696,7 +696,7 @@ def test_oss_search_and_link_cleanup():
     assert projects["o116"]["stars"] > 0 and projects["o116"]["createdAt"]
 
     # 说明文案换成简短版，排序强调行去掉（双端）。
-    assert app.TAB_INTRO[app.OSS_TAB][1] == "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"
+    assert app.TAB_INTRO[app.OSS_TAB][1] == "发现值得关注的 GitHub 开源项目与高星 Skill 仓库，按领域分类浏览，一键直达仓库与中文实战解读。"
     assert "排序依据 GitHub 仓库创建时间" not in src
     assert "越新越靠前" not in src
     assert "按分类浏览值得关注的 GitHub 开源项目" not in app_js
@@ -1001,3 +1001,53 @@ def test_cloud_service_integration_contract():
 
     bundle = (ROOT / "scripts" / "build_static_bundle.py").read_text(encoding="utf-8")
     assert '"cloud.js"' in bundle, "打包清单必须包含 cloud.js"
+
+
+def test_skill_hotspots_moved_to_oss_and_search_submit_anchored():
+    """#247: 热点 Skill 迁到开源项目探索；搜索放大镜相对输入框根容器定位。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+
+    # Streamlit：render_skill_hotspots 只在开源项目探索里调用，AI资源库分支移除
+    oss_fn = app_py.split("def render_oss_explore_tab", 1)[1].split("\ndef ", 1)[0]
+    assert "render_skill_hotspots(data)" in oss_fn, "开源项目探索应渲染热点 Skill"
+    ai_block = app_py.split(
+        'if tab == "AI资源库" and not search and selected in (None, "全部"):', 1
+    )[1].split("if tab in SECTION_TABS:", 1)[0]
+    assert "render_skill_hotspots(data)" not in ai_block, "AI资源库不应再渲染热点 Skill"
+
+    # 静态端：skillHotspotsHtml 只在 renderOssPanel 内，curatedSectionsHtml 不再拼它
+    oss_panel = app_js.split("function renderOssPanel()", 1)[1].split("function renderDiscoverPanel", 1)[0]
+    assert "skillHotspotsHtml()" in oss_panel, "静态端开源项目探索应渲染热点 Skill"
+    curated = app_js.split("function curatedSectionsHtml()", 1)[1].split("// #160/#168", 1)[0]
+    assert "skillHotspotsHtml" not in curated, "静态端 AI资源库首页不应再渲染热点 Skill"
+
+    # 搜索放大镜：定位容器改成输入框根容器（否则外壳含留白时按钮甩出框外）
+    assert '[data-testid="stTextInputRootElement"] { position: relative; }' in app_py
+    assert """input.closest('[data-testid="stTextInputRootElement"]')""" in app_py
+    assert "root.appendChild(btn);" in app_py
+
+
+def test_skill_hotspots_moved_to_oss_and_search_submit_anchored():
+    """#247: 热点 Skill 迁到开源项目探索；搜索放大镜相对输入框根容器定位。"""
+    app_py = (ROOT / "app.py").read_text(encoding="utf-8")
+    app_js = (ROOT / "app.js").read_text(encoding="utf-8")
+
+    # Streamlit：render_skill_hotspots 只在开源项目探索里调用，AI资源库分支移除
+    oss_fn = app_py.split("def render_oss_explore_tab", 1)[1].split("\ndef ", 1)[0]
+    assert "render_skill_hotspots(data)" in oss_fn, "开源项目探索应渲染热点 Skill"
+    ai_block = app_py.split(
+        'if tab == "AI资源库" and not search and selected in (None, "全部"):', 1
+    )[1].split("if tab in SECTION_TABS:", 1)[0]
+    assert "render_skill_hotspots(data)" not in ai_block, "AI资源库不应再渲染热点 Skill"
+
+    # 静态端：skillHotspotsHtml 只在 renderOssPanel 内，curatedSectionsHtml 不再拼它
+    oss_panel = app_js.split("function renderOssPanel()", 1)[1].split("function renderDiscoverPanel", 1)[0]
+    assert "skillHotspotsHtml()" in oss_panel, "静态端开源项目探索应渲染热点 Skill"
+    curated = app_js.split("function curatedSectionsHtml()", 1)[1].split("// #160/#168", 1)[0]
+    assert "skillHotspotsHtml" not in curated, "静态端 AI资源库首页不应再渲染热点 Skill"
+
+    # 搜索放大镜：定位容器改成输入框根容器（否则外壳含留白时按钮甩出框外）
+    assert '[data-testid="stTextInputRootElement"] { position: relative; }' in app_py
+    assert """input.closest('[data-testid="stTextInputRootElement"]')""" in app_py
+    assert "root.appendChild(btn);" in app_py

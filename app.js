@@ -834,7 +834,7 @@
 
   // 栏目已改名「关于我们」，内部键 announcement / data-ann 沿用不改。
   // #211: 内容导航与方案中心视图侧栏对齐——线性图标 + aria-pressed 激活态。
-  const ANN_ICONS = { aboutSite: 'sparkle', explore: 'globe', submit: 'pen', contact: 'phone' };
+  const ANN_ICONS = { aboutSite: 'sparkle', explore: 'globe', submit: 'pen', contact: 'phone', follow: 'users' };
   function renderAnnouncementSidebar() {
     const sections = (data.announcement && data.announcement.sections) || [];
     return `
@@ -1230,12 +1230,12 @@
     return categoryGroups(items, categories).map(([cat, pool]) => categorySectionHtml(cat, pool, animate)).join('');
   }
 
-  // #188/#190: 热点 Skill 搬到 AI资源库 首页，与热门工具上下堆叠共用热门看板；
-  // Skill 条目本身已并入 AI资源库 的同名分类。静态端没有服务端定时拉取，用与
-  // Streamlit 相同的 data.json 种子。
+  // #247: 热点 Skill 汇总迁到「开源项目探索」——它本质是高星 GitHub 仓库榜单，
+  // 和开源项目卡片放在一起更顺；仅在默认视图（全部 + 无搜索词）显示，搜索/筛选
+  // 项目时让位给项目结果。数据仍来自 data.json 的 skillHotspots 种子，双端同源。
   function skillHotspotsHtml() {
     const groups = data.skillHotspots || [];
-    if (!groups.length || state.activeTab !== 'AI资源库') return '';
+    if (!groups.length || state.activeTab !== '开源项目探索') return '';
     const sections = groups.map((group) => {
       const cards = (group.items || []).map((item) => {
         const name = escapeHtml(item.name || '未命名 Skill');
@@ -1262,15 +1262,14 @@
         <div class="skillhot-grid">${cards}</div></section>`;
     }).join('');
     return `<section class="skillhot-shell">
-      <div class="skillhot-head">热点 Skill 分类汇总<span class="skillhot-status">按 Star 初筛 · 静态版按内置快照展示，Streamlit 版定时拉取更新</span></div>
+      <div class="skillhot-head">热点 Skill 分类汇总<span class="skillhot-status">按 Star 初筛的高星 Skill 仓库 · 静态版展示内置快照，Streamlit 版每 60 分钟自动更新</span></div>
       ${sections}</section>`;
   }
 
   function curatedSectionsHtml() {
     // 仅在默认「全部」分类且无搜索词时显示，和 Streamlit 端一致。
     if (state.search || selectedCategory(state.activeTab) !== '全部') return '';
-    return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('')
-      + skillHotspotsHtml();
+    return SECTION_DEFS.map((def) => sectionHtml(def.key, def.title, def.icon, sectionPool(state.activeTab, def.key), false)).join('');
   }
 
   // #160/#168: 有分类的列表栏目统一走「一分类一板块」（参考站版式），与 AI资源库
@@ -1324,10 +1323,10 @@
     MCP: ['MCP 服务与工具链', '官方资源、开发框架、注册表与调试工具一站查。'],
     OpenClaw: ['OpenClaw 生态', '命名沿革、官方文档、技能市场与社区资源。'],
     技术资源库: ['技术资源库', '覆盖软件测试、开发、架构、运维、嵌入式硬件、网络安全、数据与 AI 工程、移动端与网络通信、学习资源九大层面，每个层面下再按细分方向查找工具与文档。'],
-    开源项目探索: ['开源项目探索', '发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。'],
+    开源项目探索: ['开源项目探索', '发现值得关注的 GitHub 开源项目与高星 Skill 仓库，按领域分类浏览，一键直达仓库与中文实战解读。'],
     方案中心: ['方案中心', '场景配方 · 平替雷达 · 选型决策器 · 每日发现 · 学习路径：组合方案、找开源平替、按权重选型、每天发现新工具、照学习路线进阶。'],
-    我的工作台: ['我的工作台', '汇总你的收藏与标签，把常用的工具、配方与决策集中在一处；按类型筛选、打标签、导出清单，不登录也不上传。'],
-    关于我们: ['关于我们', '站点定位、内容范围、收录方式与联系渠道。']
+    我的工作台: ['我的工作台', '汇总你的收藏与标签，把常用的工具、开源项目与方案集中在一处；按类型筛选、打标签、导出清单，登录 WorkBuddy 账号后还能跨设备同步。'],
+    关于我们: ['关于我们', '站点定位、内容范围、收录方式、联系渠道与作者博客公众号。']
   };
 
   // #211 UI 统一：方案中心六个视图各有自己的图标/标题/描述，focus 头随当前
@@ -1414,6 +1413,25 @@
         return `<li><span class="ann-no">${String(idx + 1).padStart(2, '0')}</span><span class="ann-line">${body}</span></li>`;
       })
       .join('');
+    // #247: 关注作者——二维码推广卡片（图片只接受 assets/ 下的相对路径，避免外链/穿越）。
+    const promos = (current.promos || []).filter((item) => item && item.image);
+    const promosHtml = promos.length
+      ? `<div class="ann-promos">${promos
+          .map((item) => {
+            const rawPath = String(item.image || '').trim();
+            if (!/^assets\/[A-Za-z0-9._-]+$/.test(rawPath)) return '';
+            return `<article class="ann-promo">
+                <div class="ann-promo-qr"><img src="./${escapeHtml(rawPath)}" alt="${escapeHtml(item.alt || item.title || '二维码')}" loading="lazy" /></div>
+                <div class="ann-promo-body">
+                  ${item.badge ? `<span class="ann-promo-badge">${escapeHtml(item.badge)}</span>` : ''}
+                  <h3 class="ann-promo-title">${escapeHtml(item.title || '')}</h3>
+                  ${item.desc ? `<p class="ann-promo-desc">${escapeHtml(item.desc)}</p>` : ''}
+                  ${item.hint ? `<p class="ann-promo-hint">${escapeHtml(item.hint)}</p>` : ''}
+                </div>
+              </article>`;
+          })
+          .join('')}</div>`
+      : '';
     const footer = current.footer ? `<div class="ann-footer">${escapeHtml(current.footer)}</div>` : '';
     const ctaUrl = current.ctaUrl ? sanitizeHttpUrl(current.ctaUrl) : '';
     const cta =
@@ -1427,7 +1445,8 @@
           <div class="ann-kicker">ABOUT US</div>
           <div class="ann-title">${escapeHtml(current.title || '')}</div>
           <div class="ann-intro">${escapeHtml(current.intro || '')}</div>
-          <ul class="ann-list">${bullets}</ul>
+          ${bullets ? `<ul class="ann-list">${bullets}</ul>` : ''}
+          ${promosHtml}
           ${footer}
           ${cta}
         </article>
@@ -2007,6 +2026,13 @@
     // 首屏不再被一长排分类挤占。
     const cards = shown.length ? shown.map((p) => renderOssCard(p, cats)).join('')
       : '<div class="empty">没有匹配的开源项目，换个关键词试试。</div>';
+    // #247: 默认视图（全部 + 无搜索词）先铺「热点 Skill 分类汇总」当入口，
+    // 再进入开源项目网格；筛选或搜索时只留项目结果。
+    const showSkillHot = chosen === '全部' && !needle;
+    const skillHot = showSkillHot ? skillHotspotsHtml() : '';
+    const countText = needle
+      ? `找到 ${shown.length} / ${projects.length} 个开源项目`
+      : `找到 ${shown.length} / ${projects.length} 个开源项目 · 按 GitHub 仓库归档`;
     return `<section class="main-panel"><div class="toolboard">
       <div class="oss-searchbar">
         <span class="oss-search-icon" aria-hidden="true">⌕</span>
@@ -2014,7 +2040,8 @@
           placeholder="搜索项目名称、简介、标签或分类…"
           aria-label="搜索开源项目" value="${escapeHtml(state.ossQuery || '')}" />
       </div>
-      <p class="oss-count" data-oss-count aria-live="polite">找到 ${shown.length} / ${projects.length} 个开源项目</p>
+      ${skillHot}
+      <p class="oss-count" data-oss-count aria-live="polite">${countText}</p>
       <div class="oss-grid">${cards}</div>
     </div></section>`;
   }
@@ -2860,7 +2887,7 @@
         <div class="toolboard">
           <div class="panel-intro">
             <h2>我的工作台</h2>
-            <p>收藏、打标签、导出清单——不登录、不上传，数据保存在本机浏览器。</p>
+            <p>收藏工具、开源项目与方案，打标签、导出清单；默认只保存在本机浏览器，登录 WorkBuddy 账号后可跨设备同步。</p>
           </div>
           ${workspaceCloudBar()}
           ${stats}
@@ -2972,7 +2999,6 @@
         <p>${escapeHtml((data.siteMeta && data.siteMeta.subtitle) || '')}</p>
         ${renderSearchGroups()}
         ${renderFilters(payload, countMap, true) + renderFeatureStrip()}
-        <p class="hero-total">共收录 ${siteTotal()} 个资源 · 每周自动巡检链接</p>
       </header>`
           : isNewsTab
           ? ''

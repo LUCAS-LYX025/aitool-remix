@@ -1940,12 +1940,6 @@
         .feature-strip a.feature-tile.cyan { color: #1a5563; }
         .feature-mark { font-size: 16px; line-height: 1; color: inherit; }
 
-        .hero-total {
-            text-align: center;
-            color: #6c757d;
-            font-size: 12px;
-            margin: 12px 0 0;
-        }
         /* #177: 两条渐变横幅（深蓝→紫、深青→青）在整个页面里最抢眼，
            信息量却最低；降级成一行居中的弱提示，让 hero 只有一条视觉主线。 */
         .promo-banners {
@@ -2912,6 +2906,9 @@
             border-top: 7px solid var(--color-primary, #5961f9);
         }
         [data-testid="stTextInput"]:has(input[aria-label="搜索"]) { position: relative; }
+        /* #247: 放大镜必须相对「输入框根容器」定位——stTextInput 外壳可能带 label /
+           额外留白，相对它 right:9px 会把按钮甩到输入框外面（技术资源库截图复现）。 */
+        [data-testid="stTextInput"]:has(input[aria-label="搜索"]) [data-testid="stTextInputRootElement"] { position: relative; }
         [data-testid="stTextInput"]:has(input[aria-label="搜索"]) input { padding-right: 58px !important; }
         .st-search-submit {
             position: absolute;

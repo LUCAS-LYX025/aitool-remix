@@ -270,7 +270,7 @@ flowchart LR
 | --- | --- | --- |
 | 入口 | 「我的工作台」的收藏默认存在浏览器 localStorage；登录 WorkBuddy 账号后会写入云数据库 `public.favorites`（RLS 按 `owner_id` 隔离），换设备登录即自动并集同步。云接入层是 `cloud.js`（SDK 走 CDN、按需加载），初始化参数全部来自 `workbuddy_cloud_service` 的 publicConfig；**重新发布若换了域名，要重新 activate 取 endpoint 并同步到 `cloud.js`**。
 
-`app.py`（9573 行） | `index.html` + `app.js` |
+`app.py`（9692 行） | `index.html` + `app.js` |
 | 数据源 | `data.json`（全量） | `data.js`（由 `data.json` 生成） |
 | 栏目 | 7 个 tab（含前线快报 + 开源项目探索 + 我的工作台；方案中心内含五视图） | 7 个 tab（含前线快报；五视图收进「方案中心」侧栏） |
 | 前线快报 | ✅ 12 源聚合 + 倒计时（专页模式 `?standalone=1`） | ✅ 自带渲染：`news.js` 快照 + 来源筛选 / 搜索 / 收藏进工作台（`scripts/build_static_news.py` 生成） |
