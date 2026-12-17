@@ -9,6 +9,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   refresh-news:
@@ -41,7 +42,12 @@ jobs:
       - name: Rebuild static news payload
         run: python3 scripts/build_static_news.py
 
-      - name: Commit snapshot
+      # main 受 ruleset 保护（GH013: changes must be made through a pull
+      # request），直接 git push 会被拒。改为推到临时分支 + 开 PR + 自合并：
+      # ruleset 要求 0 个 approving review，GITHUB_TOKEN 可直接合并自己的 PR。
+      - name: Commit snapshot via pull request
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -50,5 +56,13 @@ jobs:
             echo "news seed unchanged"
             exit 0
           fi
+          BRANCH="chore/news-snapshot-$(date -u +%Y%m%dT%H%M%SZ)"
+          git checkout -b "$BRANCH"
           git commit -m "chore: refresh daily news snapshot"
-          git push
+          git push origin "$BRANCH"
+          PR_URL=$(gh pr create --base main --head "$BRANCH" \
+            --title "chore: refresh daily news snapshot ($(date -u +%Y-%m-%d))" \
+            --body "Automated daily AI news snapshot refresh from RSS feeds. Merged by the workflow because the ruleset requires 0 approving reviews.")
+          echo "opened $PR_URL"
+          gh pr merge "$BRANCH" --merge --delete-branch
+          echo "merged news snapshot PR"

@@ -98,3 +98,16 @@ def test_workflows_commit_only_review_artifacts():
     assert "news-snapshot.json" not in news  # no unused root copy for the static facade
     assert "discover_tools.py" in discovery
     assert "--create-issue" in discovery
+
+
+def test_news_refresh_uses_pull_request_not_direct_push():
+    """#247: main 受 ruleset 保护（GH013），快照刷新必须走 PR，不能直推。"""
+    news = (ROOT / ".github/workflows/news-refresh.yml").read_text(encoding="utf-8")
+    assert "pull-requests: write" in news, "需要 PR 写权限"
+    assert "GH_TOKEN" in news, "需要 gh CLI token"
+    assert "gh pr create" in news, "必须开 PR"
+    assert "gh pr merge" in news, "必须合并 PR"
+    assert "git push origin \"$BRANCH\"" in news, "推到临时分支而非 main"
+    # 不能再有裸的 `git push`（那会直推受保护的 main 并被 GH013 拒绝）
+    bare_push = [ln.strip() for ln in news.splitlines() if ln.strip() == "git push"]
+    assert not bare_push, f"发现直推 main 的命令: {bare_push}"
