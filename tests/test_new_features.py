@@ -663,8 +663,9 @@ def test_oss_search_and_link_cleanup():
     d = json.loads((ROOT / "data.json").read_text(encoding="utf-8"))
     projects = {it["id"]: it for it in d["ossProjects"]}
 
-    # 非项目条目已删除 113 -> 110；#237 再按 GitHub 仓库去重 110 -> 108。
-    assert len(d["ossProjects"]) == 108
+    # 非项目条目已删除 113 -> 110；#237 再按 GitHub 仓库去重 110 -> 108；
+    # OpenSpec + Superpowers 按用户选择拆成两条独立卡片，108 -> 109。
+    assert len(d["ossProjects"]) == 109
     for oid in ("o92", "o58", "o45", "o49", "o77"):
         assert oid not in projects
     # 同一仓库只允许一张卡片；被合并的第二篇解读收进 csdn2Url。
@@ -686,7 +687,13 @@ def test_oss_search_and_link_cleanup():
         assert projects[oid]["githubUrl"] == url
         assert projects[oid]["url"] == url
         assert projects[oid]["cover"].startswith("https://opengraph.githubassets.com/")
-    assert projects["o22"]["secondUrl"] == "https://github.com/obra/superpowers"
+    # OpenSpec 与 Superpowers 拆成两张独立卡片，各自有仓库/封面/元数据
+    assert projects["o22"]["name"] == "OpenSpec"
+    assert "o116" in projects
+    assert projects["o116"]["name"] == "Superpowers"
+    assert projects["o116"]["githubUrl"] == "https://github.com/obra/superpowers"
+    assert projects["o116"]["cover"].startswith("https://opengraph.githubassets.com/")
+    assert projects["o116"]["stars"] > 0 and projects["o116"]["createdAt"]
 
     # 说明文案换成简短版，排序强调行去掉（双端）。
     assert app.TAB_INTRO[app.OSS_TAB][1] == "发现值得关注的 GitHub 开源项目，按领域分类浏览，一键直达仓库与中文实战解读。"

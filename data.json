@@ -43279,6 +43279,26 @@
       "localCover": "oss-covers/shanraisshan-claude-code-best-practice.webp"
     },
     {
+      "id": "o116",
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers",
+      "description": "Superpowers 编码工作流：把测试驱动、代码审查等实践变成可组合技能",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "skills",
+        "workflow",
+        "claude-code"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/164476521",
+      "articleTitle": "别让AI乱写代码了！手把手教你搭一套“带紧箍咒”的开发流程（OpenSpec + Superpowers实战）",
+      "githubUrl": "https://github.com/obra/superpowers",
+      "cover": "https://opengraph.githubassets.com/1/obra/superpowers",
+      "createdAt": "2025-10-09",
+      "stars": 338620,
+      "ghDesc": "An agentic skills framework & software development methodology that works.",
+      "isNew": false
+    },
+    {
       "id": "o9",
       "name": "Spec Kit",
       "url": "https://github.com/github/spec-kit",
@@ -43300,6 +43320,23 @@
       "articleTitle": "AI 编码总跑偏？GitHub 开源了 Spec Kit：先立规范，再让 AI 照着干",
       "ghDesc": "💫 Toolkit to help you get started with SDD or any other process!",
       "localCover": "oss-covers/github-spec-kit.webp"
+    },
+    {
+      "id": "o22",
+      "name": "OpenSpec",
+      "url": "https://github.com/Fission-AI/OpenSpec",
+      "description": "用 OpenSpec 规范驱动开发，让 AI 编码先对齐再动手",
+      "category": "写代码 / AI 编程助手",
+      "tags": [],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/164476521",
+      "githubUrl": "https://github.com/Fission-AI/OpenSpec",
+      "cover": "https://opengraph.githubassets.com/1/Fission-AI/OpenSpec",
+      "createdAt": "2025-08-05",
+      "stars": 77162,
+      "isNew": false,
+      "articleTitle": "别让AI乱写代码了！手把手教你搭一套“带紧箍咒”的开发流程（OpenSpec + Superpowers实战）",
+      "ghDesc": "Spec-driven development (SDD) for AI coding assistants.",
+      "localCover": "oss-covers/Fission-AI-OpenSpec.webp"
     },
     {
       "id": "o10",
@@ -43439,24 +43476,6 @@
       "articleTitle": "终端 40 年没变过，直到我装了这个开源项目",
       "ghDesc": "A modern terminal built on Rust",
       "localCover": "oss-covers/warpdotdev-warp.webp"
-    },
-    {
-      "id": "o22",
-      "name": "OpenSpec + Superpowers",
-      "url": "https://github.com/Fission-AI/OpenSpec",
-      "description": "用 OpenSpec 管方向、Superpowers 管质量的开发流程（含 superpowers 子项目）",
-      "category": "写代码 / AI 编程助手",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/164476521",
-      "githubUrl": "https://github.com/Fission-AI/OpenSpec",
-      "cover": "https://opengraph.githubassets.com/1/Fission-AI/OpenSpec",
-      "createdAt": "",
-      "stars": 0,
-      "isNew": false,
-      "articleTitle": "别让AI乱写代码了！手把手教你搭一套“带紧箍咒”的开发流程（OpenSpec + Superpowers实战）",
-      "ghDesc": "",
-      "secondUrl": "https://github.com/obra/superpowers",
-      "localCover": "oss-covers/Fission-AI-OpenSpec.webp"
     },
     {
       "id": "o23",
@@ -43608,6 +43627,23 @@
       "localCover": "oss-covers/RightNow-AI-openfang.webp"
     },
     {
+      "id": "o44",
+      "name": "Anthropic 投行研报代理",
+      "url": "https://github.com/anthropics/financial-services",
+      "description": "把研报类重复劳动包给开源 AI 代理流水线",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/167894919",
+      "githubUrl": "https://github.com/anthropics/financial-services",
+      "cover": "https://opengraph.githubassets.com/1/anthropics/financial-services",
+      "createdAt": "2026-02-23",
+      "stars": 41892,
+      "isNew": false,
+      "articleTitle": "投行研究员别再熬夜写研报了：Anthropic 这套开源 AI 代理，把重复活包了",
+      "ghDesc": "",
+      "localCover": "oss-covers/anthropics-financial-services.webp"
+    },
+    {
       "id": "o30",
       "name": "OpenHuman",
       "url": "https://github.com/tinyhumansai/openhuman",
@@ -43721,6 +43757,23 @@
       "articleTitle": "装了 OpenClaw 却不知道能干啥？这个开源清单给你 29 个真实跑过的用法",
       "ghDesc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
       "localCover": "oss-covers/openclaw-openclaw.webp"
+    },
+    {
+      "id": "o46",
+      "name": "Moltbot",
+      "url": "https://github.com/moltbot/moltbot",
+      "description": "本地运行、真在电脑上干活的 AI 助手",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/166121640",
+      "githubUrl": "https://github.com/moltbot/moltbot",
+      "cover": "https://opengraph.githubassets.com/1/moltbot/moltbot",
+      "createdAt": "2025-11-24",
+      "stars": 396260,
+      "isNew": false,
+      "articleTitle": "不想把数据上云？我试了 Moltbot：一个能真在电脑上干活的本地 AI 助手",
+      "ghDesc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
+      "localCover": "oss-covers/moltbot-moltbot.webp"
     },
     {
       "id": "o36",
@@ -43902,40 +43955,6 @@
       "articleTitle": "看 LangChain 文档就头大？我用“拖拽+连线”，搭了个能回答公司文档的 AI",
       "ghDesc": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
       "localCover": "oss-covers/langflow-ai-langflow.webp"
-    },
-    {
-      "id": "o44",
-      "name": "Anthropic 投行研报代理",
-      "url": "https://github.com/anthropics/financial-services",
-      "description": "把研报类重复劳动包给开源 AI 代理流水线",
-      "category": "搭 AI Agent / 多智能体编排",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/167894919",
-      "githubUrl": "https://github.com/anthropics/financial-services",
-      "cover": "https://opengraph.githubassets.com/1/anthropics/financial-services",
-      "createdAt": "",
-      "stars": 0,
-      "isNew": false,
-      "articleTitle": "投行研究员别再熬夜写研报了：Anthropic 这套开源 AI 代理，把重复活包了",
-      "ghDesc": "",
-      "localCover": "oss-covers/anthropics-financial-services.webp"
-    },
-    {
-      "id": "o46",
-      "name": "Moltbot",
-      "url": "https://github.com/moltbot/moltbot",
-      "description": "本地运行、真在电脑上干活的 AI 助手",
-      "category": "搭 AI Agent / 多智能体编排",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/166121640",
-      "githubUrl": "https://github.com/moltbot/moltbot",
-      "cover": "https://opengraph.githubassets.com/1/moltbot/moltbot",
-      "createdAt": "",
-      "stars": 0,
-      "isNew": false,
-      "articleTitle": "不想把数据上云？我试了 Moltbot：一个能真在电脑上干活的本地 AI 助手",
-      "ghDesc": "",
-      "localCover": "oss-covers/moltbot-moltbot.webp"
     },
     {
       "id": "o47",
@@ -44855,6 +44874,23 @@
       "ghDesc": ""
     },
     {
+      "id": "o97",
+      "name": "aitool-remix",
+      "url": "https://github.com/LUCAS-LYX025/aitool-remix",
+      "description": "开源 AI 工具导航站，348 工具可搜可比+场景配方+选型打分",
+      "category": "办公 / 协作 / 效率",
+      "tags": [],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/171760814",
+      "githubUrl": "https://github.com/LUCAS-LYX025/aitool-remix",
+      "cover": "https://opengraph.githubassets.com/1/LUCAS-LYX025/aitool-remix",
+      "createdAt": "2026-04-20",
+      "stars": 4,
+      "isNew": true,
+      "articleTitle": "AI 工具越收藏越乱？我把 348 个工具塞进了一个能搜能比的页面",
+      "ghDesc": "AI tools directory & awesome list: 348 curated AI / QA testing tools, prompts, MCP & learning resources. Search, filter, compare side-by-sid",
+      "localCover": "oss-covers/LUCAS-LYX025-aitool-remix.webp"
+    },
+    {
       "id": "o94",
       "name": "飞书官方 CLI",
       "url": "https://github.com/larksuite/cli",
@@ -44872,6 +44908,23 @@
       "articleTitle": "别再手写 curl 调飞书接口了：这个官方 CLI 让人和 AI 都能用一条命令干活",
       "ghDesc": "The official Lark/飞书 CLI tool, maintained by the larksuite team — built for humans and AI Agents. Covers core business domains including Messenger, Docs, Base, ",
       "localCover": "oss-covers/larksuite-cli.webp"
+    },
+    {
+      "id": "o98",
+      "name": "QA Toolkit",
+      "url": "https://github.com/LUCAS-LYX025/qa-toolkit",
+      "description": "17 个测试工具整合为本地应用，造数到验收签字一体化",
+      "category": "办公 / 协作 / 效率",
+      "tags": [],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/171758428",
+      "githubUrl": "https://github.com/LUCAS-LYX025/qa-toolkit",
+      "cover": "https://opengraph.githubassets.com/1/LUCAS-LYX025/qa-toolkit",
+      "createdAt": "2025-09-25",
+      "stars": 10,
+      "isNew": true,
+      "articleTitle": "从跑完到敢交付：QA Toolkit 的 2026复盘",
+      "ghDesc": "QA 测试工具箱 / Streamlit toolkit：AI 生成测试用例、接口测试与自动化、性能/安全测试、造数据、日志分析、禅道缺陷绩效；test case generator, API testing, load testing, test data generator,",
+      "localCover": "oss-covers/LUCAS-LYX025-qa-toolkit.webp"
     },
     {
       "id": "o95",
@@ -44918,40 +44971,6 @@
       "articleTitle": "未读 1000+ 治不好？我用这个开源 RSS 阅读器，把全网订阅收进一条时间线",
       "ghDesc": "🧡 Folo is the AI RSS Reader",
       "localCover": "oss-covers/RSSNext-Folo.webp"
-    },
-    {
-      "id": "o97",
-      "name": "aitool-remix",
-      "url": "https://github.com/LUCAS-LYX025/aitool-remix",
-      "description": "开源 AI 工具导航站，348 工具可搜可比+场景配方+选型打分",
-      "category": "办公 / 协作 / 效率",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/171760814",
-      "githubUrl": "https://github.com/LUCAS-LYX025/aitool-remix",
-      "cover": "https://opengraph.githubassets.com/1/LUCAS-LYX025/aitool-remix",
-      "createdAt": "",
-      "stars": 0,
-      "isNew": true,
-      "articleTitle": "AI 工具越收藏越乱？我把 348 个工具塞进了一个能搜能比的页面",
-      "ghDesc": "",
-      "localCover": "oss-covers/LUCAS-LYX025-aitool-remix.webp"
-    },
-    {
-      "id": "o98",
-      "name": "QA Toolkit",
-      "url": "https://github.com/LUCAS-LYX025/qa-toolkit",
-      "description": "17 个测试工具整合为本地应用，造数到验收签字一体化",
-      "category": "办公 / 协作 / 效率",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/171758428",
-      "githubUrl": "https://github.com/LUCAS-LYX025/qa-toolkit",
-      "cover": "https://opengraph.githubassets.com/1/LUCAS-LYX025/qa-toolkit",
-      "createdAt": "",
-      "stars": 0,
-      "isNew": true,
-      "articleTitle": "从跑完到敢交付：QA Toolkit 的 2026复盘",
-      "ghDesc": "",
-      "localCover": "oss-covers/LUCAS-LYX025-qa-toolkit.webp"
     },
     {
       "id": "o99",
