@@ -10,7 +10,7 @@
 
 # aitool-remix
 
-## 1720 个 AI 与技术资源，收进一个能筛、能搜、能对比的页面
+## 1721 个 AI 与技术资源，收进一个能筛、能搜、能对比的页面
 
 **收藏夹只是一堆链接；这里给每个条目补上用途说明、标签和结构化对比字段，让它从「书签备份」变成真正能用的索引。**
 
@@ -62,8 +62,8 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![entries](https://img.shields.io/badge/entries-1720-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-1537-blue)](#图标)
+[![entries](https://img.shields.io/badge/entries-1721-4CAF50)](#收录了什么)
+[![icons](https://img.shields.io/badge/local%20icons-1538-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -72,7 +72,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 
 | | |
 | --- | --- |
-| **记住每个工具是干什么的** | 1720 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
+| **记住每个工具是干什么的** | 1721 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
 | **同类工具直接横着比** | 勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出对比表，不用一个个点开试；一键导出 Markdown 发给同事 |
 | **给商业工具找开源平替** | 平替雷达把「ChatGPT ↔ 开源/免费替代」这类关系显式整理好，搜工具名或场景就能查 |
 | **AI 圈的动静集中看** | 前线快报聚合 12 个新闻源，实时头条 + 热度趋势 + 发布会倒计时，不用在十几个站点之间来回切 |
@@ -92,7 +92,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 
 **每条链接都补上用途、标签和对比字段。**
 
-- 1720 个条目统一数据结构，带 `compare` 对比字段
+- 1721 个条目统一数据结构，带 `compare` 对比字段
 - 分类筛选 + 关键词搜索，找东西不用翻收藏夹
 - 产品更名 / 收购后的旧名也能搜到（`aliases`）
 - 场景配方跨栏目串联工具、步骤、Prompt 与验收清单
@@ -226,9 +226,9 @@ flowchart LR
 
 | 栏目 | 条目 | 分类数 | 说明 |
 | --- | --- | --- | --- |
-| AI 资源库 | 1430 | 17 | AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测（按 ai-bot.cn 的使用场景分类）+ AI提示指令 / AI训练模型 / MCP / OpenClaw / Skill |
+| AI 资源库 | 1431 | 17 | AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测（按 ai-bot.cn 的使用场景分类）+ AI提示指令 / AI训练模型 / MCP / OpenClaw / Skill |
 | 技术资源库 | 290 | 9 | 九大层面（测试工具 / 开发资源 / 架构设计 / 运维部署 / 嵌入式与硬件 / 安全与网络安全 / 数据与AI工程 / 移动端与网络通信 / 学习资源），每个层面下再按细分方向设子分类，侧栏可展开逐级筛选 |
-| **合计** | **1720** | — | 全部带 `compare` 对比字段（覆盖率 100%）；开源项目单列，不计入此合计 |
+| **合计** | **1721** | — | 全部带 `compare` 对比字段（覆盖率 100%）；开源项目单列，不计入此合计 |
 
 顶栏只留两个工具栏目：**AI资源库** 与 **技术资源库**。AI资源库 的分类口径参考 [ai-bot.cn](https://ai-bot.cn/) 按使用场景划分：写作、图像、视频、办公、智能体、聊天助手、编程、设计、音频、搜索、开发平台、内容检测；MCP（25 条）、Prompt（39 条，现名「AI提示指令」）、OpenClaw（23 条）、Skill（26 条）、AI训练模型（19 条）也收在这里。与 AI 不直接相关的开发工具（VS Code / Vite / Vercel / GitHub）、榜单与文献站、软件测试工具和学习网站，统一进「技术资源库」。老链接 `?tab=AI工具`、`?tab=软件测试`、`?tab=MCP`、`?tab=Prompt`、`?tab=Skill` 都会落到对应栏目，不会掉回首页。
 
@@ -445,7 +445,7 @@ flowchart LR
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 1537 个图标文件、210 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 1538 个图标文件、211 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -603,7 +603,7 @@ flowchart TB
 
 | 状态 | 事项 |
 | --- | --- |
-| ✅ 已完成 | 1720 个条目的结构化收录，2 个工具栏目（AI资源库 / 技术资源库）+ 方案中心 / 关于我们 + 前线快报 |
+| ✅ 已完成 | 1721 个条目的结构化收录，2 个工具栏目（AI资源库 / 技术资源库）+ 方案中心 / 关于我们 + 前线快报 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 双端资源对比（含导出 Markdown）、前线快报、高星仓库精选、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
@@ -765,8 +765,8 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 1537 个本地图标（png/svg/ico），另有 webp 品牌徽标
-│   ├── name_overrides.json     # 名称 → 图标文件名映射（210 条）
+├── icons/                      # 1538 个本地图标（png/svg/ico），另有 webp 品牌徽标
+│   ├── name_overrides.json     # 名称 → 图标文件名映射（211 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
 │   └── pure.py                 # 从 app.py 抽出的 47 个零副作用函数（文本/时间/评分等）
