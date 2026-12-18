@@ -29412,6 +29412,39 @@ window.APP_DATA = {
           "AI配音"
         ]
       }
+    },
+    {
+      "id": "1382",
+      "name": "Shuffle",
+      "url": "https://www.textshuffle.com/",
+      "description": "面向商家与创作者的 AI 短视频生成与多平台发布助手：发一张产品照片或视频、用对话说明改动，即可生成带配文的短视频与图文；预览确认后可立即或定时发布到 Instagram、TikTok、YouTube 等已连接账号，也支持 Magic Edit 剪辑提速与按点数创作图片/视频/音乐。提供远程 MCP 端点，可从 Claude、ChatGPT、Cursor、Codex 起草、定时发帖并查看表现，自备素材发布免费、AI 生成消耗点数。",
+      "category": "AI视频",
+      "tags": [
+        "AI短视频",
+        "多平台发布",
+        "定时发布",
+        "图文配文",
+        "MCP",
+        "新收录"
+      ],
+      "aliases": [
+        "Text Shuffle",
+        "Shuffle AI",
+        "textshuffle.com"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "商品短视频",
+          "多平台分发",
+          "定时发布",
+          "社媒配文",
+          "Agent发帖"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -44850,7 +44883,8 @@ window.APP_DATA = {
     "阮一峰的网络日志": "icons/ruanyifeng-com.ico",
     "Hookcut MCP": "icons/cancelyoursaas-com.svg",
     "Magic Hour": "icons/magichour-ai.png",
-    "Health Vietnam": "icons/healthvietnam-com.png"
+    "Health Vietnam": "icons/healthvietnam-com.png",
+    "Shuffle": "icons/textshuffle-com.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -46144,6 +46178,7 @@ window.APP_DATA = {
     "testrail-com": "icons/testrail-com.png",
     "testwo-com": "icons/testwo-com.ico",
     "texta-ai": "icons/texta-ai.png",
+    "textshuffle-com": "icons/textshuffle-com.png",
     "texttospeech-im": "icons/texttospeech-im.ico",
     "texttovideo-com": "icons/texttovideo-com.ico",
     "tezign-com": "icons/tezign-com.png",
