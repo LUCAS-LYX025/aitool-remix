@@ -29380,6 +29380,38 @@ window.APP_DATA = {
         "WellSaid Labs AI",
         "wellsaidlabs.com"
       ]
+    },
+    {
+      "id": "1380",
+      "name": "Magic Hour",
+      "url": "https://magichour.ai/",
+      "description": "浏览器端 AI 视频、图像与音频创作编辑平台，支持文生视频、图生视频、口型同步、换脸、AI 修图与 AI 配音，可在同一工作台跨 Kling、Seedance、Veo 等模型接续创作，并提供 REST API 与 Python/Node/Go/Rust SDK 及托管 MCP 服务器。",
+      "category": "AI视频",
+      "tags": [
+        "文生视频",
+        "图生视频",
+        "口型同步",
+        "AI视频编辑",
+        "AI配音",
+        "新收录"
+      ],
+      "aliases": [
+        "Magic Hour AI",
+        "magichour.ai"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "文生视频",
+          "图生视频",
+          "口型同步",
+          "AI图像编辑",
+          "AI配音"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -32732,6 +32764,38 @@ window.APP_DATA = {
         ]
       },
       "subcategory": "AI训练模型"
+    },
+    {
+      "id": "1381",
+      "name": "Health Vietnam",
+      "url": "https://healthvietnam.com/zh",
+      "description": "循证医学与营养健康平台，提供零鉴权只读 Remote MCP（Streamable HTTP，9 个工具，覆盖 8 语种指南检索、ICD-10/WHO ATC 知识图谱与 41 个亚太临床营养计算器）及 5 个开放 SKILL.md 技能包，兼容 Claude Code、Cursor、Codex 等，在线站与接口免费、文档采用 CC BY 4.0。",
+      "category": "MCP",
+      "tags": [
+        "MCP",
+        "医疗健康",
+        "临床计算器",
+        "Agent Skills",
+        "零鉴权",
+        "新收录"
+      ],
+      "aliases": [
+        "Health Vietnam MCP",
+        "healthvietnam.com",
+        "越南健康"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "医学指南检索",
+          "临床营养计算",
+          "MCP接入",
+          "Agent技能"
+        ]
+      }
     }
   ],
   "techResources": [
@@ -44784,7 +44848,9 @@ window.APP_DATA = {
     "Roadmap.sh": "icons/roadmap-sh.png",
     "廖雪峰的官方网站": "icons/liaoxuefeng-com.svg",
     "阮一峰的网络日志": "icons/ruanyifeng-com.ico",
-    "Hookcut MCP": "icons/cancelyoursaas-com.svg"
+    "Hookcut MCP": "icons/cancelyoursaas-com.svg",
+    "Magic Hour": "icons/magichour-ai.png",
+    "Health Vietnam": "icons/healthvietnam-com.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -45338,6 +45404,7 @@ window.APP_DATA = {
     "happycapy-ai": "icons/happycapy-ai.png",
     "hashcat-net": "icons/hashcat-net.png",
     "headshotpro-com": "icons/headshotpro-com.png",
+    "healthvietnam-com": "icons/healthvietnam-com.png",
     "helicone-ai": "icons/helicone-ai.png",
     "hellome-art": "icons/hellome-art.png",
     "helm-sh": "icons/helm-sh.png",
@@ -45573,6 +45640,7 @@ window.APP_DATA = {
     "lyricstudio-net": "icons/lyricstudio-net.png",
     "maestro-dev": "icons/maestro-dev.png",
     "magiceraser-io": "icons/magiceraser-io.png",
+    "magichour-ai": "icons/magichour-ai.png",
     "magician-design": "icons/magician-design.png",
     "magicstudio-com": "icons/magicstudio-com.png",
     "mailchimp-com": "icons/mailchimp-com.png",
