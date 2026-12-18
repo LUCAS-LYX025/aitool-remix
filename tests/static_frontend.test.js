@@ -1139,7 +1139,8 @@ test('#181: MCP 收在 AI资源库，点分类就地筛选', () => {
     (b) => b.getAttribute('data-category') === 'MCP'
   );
   assert.ok(btn, 'AI资源库 侧栏要有 MCP 分类');
-  assert.ok(btn.textContent.includes('(25)'), 'MCP 计数等于 25 条');
+  const mcpCount = data.aiResources.filter((i) => i.category === 'MCP').length;
+  assert.ok(btn.textContent.includes(`(${mcpCount})`), `MCP 计数等于 ${mcpCount} 条`);
 
   btn.click();
   const active = document.querySelector('[data-side-list] [data-category="MCP"]').closest('.side-item');
