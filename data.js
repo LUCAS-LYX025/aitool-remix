@@ -29445,6 +29445,593 @@ window.APP_DATA = {
           "Agent发帖"
         ]
       }
+    },
+    {
+      "id": "1383",
+      "name": "Zed",
+      "url": "https://zed.dev",
+      "category": "AI编程",
+      "description": "Rust 编写的高性能协作代码编辑器，内置 Agent 面板支持多模型、MCP 扩展、BYOK 与本地 Ollama，可全程离线使用。",
+      "tags": [
+        "代码编辑器",
+        "AI Agent",
+        "MCP",
+        "多模型",
+        "高性能",
+        "新收录"
+      ],
+      "aliases": [
+        "Zed AI",
+        "zed.dev"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "代码编辑",
+          "AI结对编程",
+          "多模型接入",
+          "团队协作"
+        ]
+      }
+    },
+    {
+      "id": "1384",
+      "name": "Aider",
+      "url": "https://aider.chat",
+      "category": "AI编程",
+      "description": "终端 AI 结对编程工具，为代码库建图、自动 Git 提交、改动后自动 lint/测试，支持 Claude/DeepSeek/GPT 及本地模型。",
+      "tags": [
+        "终端编程",
+        "结对编程",
+        "Git集成",
+        "开源",
+        "多模型",
+        "新收录"
+      ],
+      "aliases": [
+        "aider.chat",
+        "AI pair programming"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "结对编程",
+          "Git自动提交",
+          "大型代码库",
+          "多语言开发"
+        ]
+      }
+    },
+    {
+      "id": "1385",
+      "name": "Gemini CLI",
+      "url": "https://geminicli.com",
+      "category": "AI编程",
+      "description": "Google 官方开源终端 AI Agent，内置 Google 搜索接地、文件/shell/网页工具、MCP 与 GEMINI.md 记忆，个人账号每日 1000 次免费额度。",
+      "tags": [
+        "终端Agent",
+        "Google",
+        "开源",
+        "MCP",
+        "1M上下文",
+        "新收录"
+      ],
+      "aliases": [
+        "google-gemini/gemini-cli",
+        "Gemini 命令行"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "终端编程",
+          "代码库问答",
+          "MCP扩展",
+          "自动化脚本"
+        ]
+      }
+    },
+    {
+      "id": "1386",
+      "name": "Qwen Code",
+      "url": "https://github.com/QwenLM/qwen-code",
+      "category": "AI编程",
+      "description": "阿里开源终端编程 Agent，支持 OpenAI/Anthropic/Gemini/Qwen 多协议切换，内置 Auto-Memory、子代理、MCP 与 SDK。",
+      "tags": [
+        "终端Agent",
+        "千问",
+        "多协议",
+        "中文",
+        "开源",
+        "新收录"
+      ],
+      "aliases": [
+        "QwenLM/qwen-code",
+        "通义千问 Code"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "终端编程",
+          "中文开发",
+          "多模型切换",
+          "Agent扩展"
+        ]
+      }
+    },
+    {
+      "id": "1387",
+      "name": "Firecrawl",
+      "url": "https://firecrawl.dev",
+      "category": "AI开发平台",
+      "description": "面向 AI Agent 的网页数据基础设施，一个 API 完成搜索、抓取、爬站与浏览器交互，输出干净的 Markdown/JSON。",
+      "tags": [
+        "网页抓取",
+        "Agent数据",
+        "搜索API",
+        "爬虫",
+        "开源",
+        "新收录"
+      ],
+      "aliases": [
+        "firecrawl.dev",
+        "Firecrawl API"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent数据采集",
+          "网页抓取",
+          "搜索增强",
+          "RAG"
+        ]
+      }
+    },
+    {
+      "id": "1388",
+      "name": "Browserbase",
+      "url": "https://www.browserbase.com",
+      "category": "AI开发平台",
+      "description": "云端浏览器 Agent 基础设施，提供无头浏览器集群、会话回放、验证码处理与 Model Gateway，兼容 Stagehand/Playwright。",
+      "tags": [
+        "浏览器Agent",
+        "云浏览器",
+        "会话回放",
+        "反爬",
+        "部署",
+        "新收录"
+      ],
+      "aliases": [
+        "browserbase.com"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "浏览器Agent部署",
+          "会话调试",
+          "验证码处理",
+          "无API网站自动化"
+        ]
+      }
+    },
+    {
+      "id": "1389",
+      "name": "Stagehand",
+      "url": "https://stagehand.dev",
+      "category": "AI智能体",
+      "description": "Browserbase 开源的浏览器 Agent SDK，提供 act/extract/observe/agent 四个自然语言原语，兼容 Playwright，支持 TS/Python/Go。",
+      "tags": [
+        "浏览器Agent",
+        "自动化",
+        "Playwright",
+        "开源",
+        "自愈",
+        "新收录"
+      ],
+      "aliases": [
+        "Browserbase Stagehand"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "浏览器自动化",
+          "网页Agent操作",
+          "数据采集",
+          "流程自愈"
+        ]
+      }
+    },
+    {
+      "id": "1390",
+      "name": "LangGraph",
+      "url": "https://langchain.com/langgraph/",
+      "category": "AI智能体",
+      "description": "LangChain 出品的低层 Agent 编排框架，用图/状态/检查点实现多智能体循环、人在回路与长期记忆，MIT 开源。",
+      "tags": [
+        "Agent编排",
+        "多智能体",
+        "状态机",
+        "人在回路",
+        "开源",
+        "新收录"
+      ],
+      "aliases": [
+        "langchain-ai/langgraph",
+        "LangGraph Platform"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "多智能体编排",
+          "状态化Agent",
+          "人在回路",
+          "长期记忆"
+        ]
+      }
+    },
+    {
+      "id": "1391",
+      "name": "CrewAI",
+      "url": "https://crewai.com",
+      "category": "AI智能体",
+      "description": "角色驱动的多智能体框架，Crew 负责自治协作、Flow 负责确定性编排，内置记忆、MCP/A2A 与链路追踪。",
+      "tags": [
+        "多智能体",
+        "角色协作",
+        "工作流",
+        "MCP",
+        "开源",
+        "新收录"
+      ],
+      "aliases": [
+        "CrewAI AMP",
+        "crewai.com"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "多智能体协作",
+          "流程编排",
+          "企业部署",
+          "可视化构建"
+        ]
+      }
+    },
+    {
+      "id": "1392",
+      "name": "Pydantic AI",
+      "url": "https://ai.pydantic.dev",
+      "category": "AI智能体",
+      "description": "Pydantic 团队的 Python Agent 框架，端到端类型安全、结构化输出、OTel 可观测与持久化执行，模型全兼容。",
+      "tags": [
+        "Python",
+        "类型安全",
+        "Agent框架",
+        "结构化输出",
+        "可观测性",
+        "新收录"
+      ],
+      "aliases": [
+        "ai.pydantic.dev"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "类型安全Agent",
+          "结构化输出",
+          "Evals评测",
+          "持久化执行"
+        ]
+      }
+    },
+    {
+      "id": "1393",
+      "name": "smolagents",
+      "url": "https://github.com/huggingface/smolagents",
+      "category": "AI智能体",
+      "description": "Hugging Face 轻量 Agent 框架，核心约千行代码，主打 CodeAgent「代码即行动」，支持多智能体、MCP 与 Wasm 沙箱执行。",
+      "tags": [
+        "轻量级",
+        "代码Agent",
+        "多智能体",
+        "HuggingFace",
+        "开源",
+        "新收录"
+      ],
+      "aliases": [
+        "Hugging Face smolagents",
+        "huggingface/smolagents"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "轻量Agent",
+          "代码即行动",
+          "多智能体",
+          "沙箱执行"
+        ]
+      }
+    },
+    {
+      "id": "1394",
+      "name": "Google Flow",
+      "url": "https://labs.google/flow",
+      "category": "AI视频",
+      "description": "Google Labs 的 AI 电影制作平台，基于 Veo/Nano Banana，支持文生视频、首尾帧、场景延展与对白式编辑，原生音画同步。",
+      "tags": [
+        "AI视频生成",
+        "电影制作",
+        "场景延展",
+        "首尾帧",
+        "原生音频",
+        "新收录"
+      ],
+      "aliases": [
+        "Flow",
+        "Google Veo",
+        "Veo 3"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "短片创作",
+          "社交媒体视频",
+          "概念分镜",
+          "广告素材"
+        ]
+      }
+    },
+    {
+      "id": "1395",
+      "name": "Kapwing",
+      "url": "https://www.kapwing.com",
+      "category": "AI视频",
+      "description": "浏览器端协作式视频编辑器，提供 AI 字幕/翻译、智能剪辑、AI 配音与文生视频，适合团队社媒内容快速产出。",
+      "tags": [
+        "在线视频剪辑",
+        "AI字幕",
+        "协作编辑",
+        "智能剪辑",
+        "视频翻译",
+        "新收录"
+      ],
+      "aliases": [
+        "kapwing.com",
+        "Kapwing AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "社媒视频",
+          "团队协作剪辑",
+          "字幕翻译",
+          "短视频制作"
+        ]
+      }
+    },
+    {
+      "id": "1396",
+      "name": "Cartesia",
+      "url": "https://cartesia.ai",
+      "category": "AI音频",
+      "description": "主打超低延迟的语音 AI 平台，提供 Sonic TTS、Ink STT 与 Voice Agents，首发语音延迟约 90ms，面向实时语音智能体。",
+      "tags": [
+        "文本转语音",
+        "语音克隆",
+        "语音智能体",
+        "低延迟",
+        "语音识别",
+        "新收录"
+      ],
+      "aliases": [
+        "Cartesia Sonic",
+        "Sonic 3"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "语音客服",
+          "实时语音助手",
+          "配音",
+          "语音克隆"
+        ]
+      }
+    },
+    {
+      "id": "1397",
+      "name": "Topaz Photo AI",
+      "url": "https://www.topazlabs.com/topaz-photo-ai",
+      "category": "AI图像",
+      "description": "Topaz Labs 桌面图像增强工具，整合降噪、锐化、面部恢复与 Gigapixel 放大，支持本地批量修复低质量照片。",
+      "tags": [
+        "图像增强",
+        "降噪锐化",
+        "人脸修复",
+        "图片放大",
+        "批量修图",
+        "新收录"
+      ],
+      "aliases": [
+        "Topaz Gigapixel AI",
+        "Topaz Photo"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "老照片修复",
+          "摄影后期",
+          "图片放大",
+          "电商图增强"
+        ]
+      }
+    },
+    {
+      "id": "1398",
+      "name": "Relume",
+      "url": "https://www.relume.io",
+      "category": "AI设计",
+      "description": "AI 建站工具，通过提示词快速生成网站地图、线框图、文案与样式指南，组件可一键导出至 Figma、Webflow 和 React。",
+      "tags": [
+        "网站地图",
+        "线框图生成",
+        "AI建站",
+        "组件库",
+        "设计系统",
+        "新收录"
+      ],
+      "aliases": [
+        "relume.io",
+        "Relume AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "网站规划",
+          "线框设计",
+          "客户提案",
+          "原型搭建"
+        ]
+      }
+    },
+    {
+      "id": "1399",
+      "name": "Granola",
+      "url": "https://www.granola.ai",
+      "category": "AI办公",
+      "description": "AI 会议笔记助手，不派机器人入会，后台采集音频并与手写笔记融合，自动生成结构化纪要、待办与会前简报。",
+      "tags": [
+        "会议记录",
+        "AI笔记",
+        "语音转写",
+        "待办提取",
+        "日历同步",
+        "新收录"
+      ],
+      "aliases": [
+        "Granola.ai",
+        "Granola AI"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "会议纪要",
+          "待办提取",
+          "会前简报",
+          "知识检索"
+        ]
+      }
+    },
+    {
+      "id": "1400",
+      "name": "Kagi",
+      "url": "https://kagi.com",
+      "category": "AI搜索",
+      "description": "用户付费、无广告的独立搜索引擎，聚合多引擎结果，提供 Instant AI 答案，支持站点加权/屏蔽且不记录搜索。",
+      "tags": [
+        "无广告搜索",
+        "AI答案",
+        "隐私",
+        "个性化排序",
+        "付费搜索",
+        "新收录"
+      ],
+      "aliases": [
+        "Kagi Search",
+        "Kagi Assistant"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "日常搜索",
+          "AI问答",
+          "隐私搜索",
+          "文献检索"
+        ]
+      }
+    },
+    {
+      "id": "1401",
+      "name": "Scite",
+      "url": "https://scite.ai",
+      "category": "AI搜索",
+      "description": "学术文献检索平台，用 Smart Citations 区分引用是支持/反驳/提及论文结论，覆盖 3 亿+文献全文检索，提供 API/MCP。",
+      "tags": [
+        "学术搜索",
+        "引文分析",
+        "文献综述",
+        "科研",
+        "可信度评估",
+        "新收录"
+      ],
+      "aliases": [
+        "scite.ai",
+        "Scite Assistant"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "文献检索",
+          "引文核实",
+          "文献综述",
+          "论文可信度评估"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -34899,6 +35486,78 @@ window.APP_DATA = {
           "工作流"
         ]
       }
+    },
+    {
+      "id": "tt56",
+      "name": "Bruno",
+      "url": "https://www.usebruno.com",
+      "description": "Git 原生、离线优先的开源 API 客户端，集合以纯文本 .bru 存储可随代码版本控制，支持 CLI 批量运行。",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "API客户端",
+        "Git协作",
+        "离线优先",
+        "接口测试"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "接口调试",
+          "接口自动化",
+          "Git 协作"
+        ]
+      }
+    },
+    {
+      "id": "tt57",
+      "name": "Giskard",
+      "url": "https://giskard.ai",
+      "description": "AI Agent/LLM 测试与红队平台，开源 Python 库覆盖 OWASP LLM Top 10 扫描、幻觉与越狱检测。",
+      "category": "AI测试专属工具",
+      "tags": [
+        "LLM测试",
+        "红队扫描",
+        "RAG评估",
+        "OWASP LLM"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "LLM 测试",
+          "红队扫描",
+          "RAG 评估"
+        ]
+      }
+    },
+    {
+      "id": "tt58",
+      "name": "Detox",
+      "url": "https://wix.github.io/Detox",
+      "description": "Wix 开源灰盒移动端 E2E 框架，靠自动同步消除不稳定性，深度适配 React Native 新架构，默认集成 Jest。",
+      "category": "移动端测试工具",
+      "tags": [
+        "移动端E2E",
+        "React Native",
+        "灰盒测试",
+        "CI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "移动端 E2E",
+          "React Native 测试",
+          "CI 集成"
+        ]
+      }
     }
   ],
   "learningSites": [
@@ -35639,6 +36298,30 @@ window.APP_DATA = {
       "aliases": [
         "W3Schools"
       ]
+    },
+    {
+      "id": "tr30",
+      "name": "Educative",
+      "url": "https://www.educative.io",
+      "description": "交互式开发者学习平台，1600+ 文本课程含浏览器内编码环境，擅长系统设计、面试准备与 GenAI。",
+      "category": "课程平台",
+      "tags": [
+        "系统设计",
+        "面试准备",
+        "交互课程",
+        "技能进阶"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "系统设计与面试",
+          "技能进阶",
+          "实战课程"
+        ]
+      }
     }
   ],
   "devResources": [
@@ -36131,6 +36814,105 @@ window.APP_DATA = {
       "aliases": [
         "GitBook Docs"
       ]
+    },
+    {
+      "id": "dev21",
+      "name": "Scalar",
+      "url": "https://scalar.com",
+      "description": "开源 API 文档平台，导入 OpenAPI 即生成交互式参考文档并内置 API 调试客户端，可自托管，被视为 Swagger UI 的现代替代。",
+      "category": "API 与文档",
+      "tags": [
+        "API文档",
+        "OpenAPI",
+        "交互文档",
+        "开发者体验"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "API 与文档",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev22",
+      "name": "Hono",
+      "url": "https://hono.dev",
+      "description": "基于 Web 标准的轻量高性能 Web 框架，零依赖、TS 原生，一套代码可跑 Cloudflare Workers/Deno/Bun/Node.js。",
+      "category": "后端框架",
+      "tags": [
+        "Web标准",
+        "边缘计算",
+        "TypeScript",
+        "后端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "后端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dev23",
+      "name": "Drizzle ORM",
+      "url": "https://orm.drizzle.team",
+      "description": "无头 TypeScript ORM，零依赖约 7.4KB，提供类 SQL 与关系型双查询 API，适配 PG/MySQL/SQLite 及无服务器数据库。",
+      "category": "数据库与存储",
+      "tags": [
+        "ORM",
+        "TypeScript",
+        "SQL",
+        "数据库与存储"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据库与存储",
+          "技术选型",
+          "工程实践"
+        ]
+      },
+      "aliases": [
+        "Drizzle"
+      ]
+    },
+    {
+      "id": "dev24",
+      "name": "Astro",
+      "url": "https://astro.build",
+      "description": "内容驱动型 Web 框架，岛屿架构默认零 JS，可混用 React/Vue/Svelte，适合文档、博客与电商站。",
+      "category": "前端框架",
+      "tags": [
+        "静态站点",
+        "岛屿架构",
+        "零JS",
+        "前端框架"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "前端框架",
+          "技术选型",
+          "工程实践"
+        ]
+      }
     }
   ],
   "archResources": [
@@ -36622,6 +37404,54 @@ window.APP_DATA = {
       "aliases": [
         "High Scalability Blog"
       ]
+    },
+    {
+      "id": "arch21",
+      "name": "Dapr",
+      "url": "https://dapr.io",
+      "description": "CNCF 可移植事件驱动运行时，sidecar 提供服务调用/发布订阅/状态/Actor/工作流等构建块，屏蔽底层平台差异。",
+      "category": "微服务与分布式",
+      "tags": [
+        "sidecar",
+        "事件驱动",
+        "微服务",
+        "微服务与分布式"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "微服务与分布式",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "arch22",
+      "name": "Mermaid",
+      "url": "https://mermaid.js.org",
+      "description": "类 Markdown 文本语法的「图表即代码」工具，GitHub/GitLab 原生渲染，支持流程图/时序/甘特/类图。",
+      "category": "架构图与可视化",
+      "tags": [
+        "图表即代码",
+        "文档",
+        "可视化",
+        "架构图与可视化"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "架构图与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
     }
   ],
   "opsResources": [
@@ -37161,6 +37991,108 @@ window.APP_DATA = {
       "aliases": [
         "CloudFormation"
       ]
+    },
+    {
+      "id": "ops23",
+      "name": "OpenTofu",
+      "url": "https://opentofu.org",
+      "description": "Terraform 的开源分支，Linux 基金会治理、2025 年进入 CNCF 沙箱，MPL-2.0，兼容 HCL 并新增状态加密。",
+      "category": "基础设施即代码",
+      "tags": [
+        "IaC",
+        "Terraform",
+        "CNCF",
+        "基础设施即代码"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "基础设施即代码",
+          "技术选型",
+          "工程实践"
+        ]
+      },
+      "aliases": [
+        "OpenTF"
+      ]
+    },
+    {
+      "id": "ops24",
+      "name": "Dagger",
+      "url": "https://dagger.io",
+      "description": "用代码（8 种语言 SDK）定义可复现的容器化 CI/CD 流水线，内容寻址缓存 + OpenTelemetry 追踪，引擎自托管。",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "可编程CI",
+        "容器化",
+        "可复现构建",
+        "CI/CD"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "CI/CD 与交付",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "ops25",
+      "name": "Grafana Tempo",
+      "url": "https://grafana.com/oss/tempo/",
+      "description": "开源高扩展分布式追踪后端，仅需对象存储，兼容 Jaeger/Zipkin/OTel，TraceQL 查询并与 Loki/Prometheus 联动。",
+      "category": "监控与可观测",
+      "tags": [
+        "链路追踪",
+        "TraceQL",
+        "可观测性",
+        "监控与可观测"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "监控与可观测",
+          "技术选型",
+          "工程实践"
+        ]
+      },
+      "aliases": [
+        "Tempo"
+      ]
+    },
+    {
+      "id": "ops26",
+      "name": "K9s",
+      "url": "https://k9scli.io",
+      "description": "终端 UI 管理 Kubernetes，实时查看资源/日志、端口转发、XRay 依赖图，支持 CRD 与插件扩展。",
+      "category": "容器与编排",
+      "tags": [
+        "Kubernetes",
+        "终端UI",
+        "集群运维",
+        "容器与编排"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "容器与编排",
+          "技术选型",
+          "工程实践"
+        ]
+      }
     }
   ],
   "embeddedResources": [
@@ -37687,6 +38619,81 @@ window.APP_DATA = {
         "chinese": "部分",
         "scenarios": [
           "物联网平台",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb23",
+      "name": "RIOT OS",
+      "url": "https://www.riot-os.org",
+      "description": "面向 IoT 的开源微内核 RTOS，支持 100+ 板卡（AVR/MSP430/ESP32/RISC-V/ARM），原生端口可在 Linux/macOS 运行，集成 6LoWPAN/LoRaWAN/Thread。",
+      "category": "RTOS实时系统",
+      "tags": [
+        "RTOS",
+        "IoT",
+        "微内核",
+        "RTOS实时系统"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "RTOS实时系统",
+          "技术选型",
+          "工程实践"
+        ]
+      },
+      "aliases": [
+        "RIOT"
+      ]
+    },
+    {
+      "id": "emb24",
+      "name": "Wokwi",
+      "url": "https://wokwi.com",
+      "description": "浏览器端电路仿真器，支持 Arduino/ESP32/STM32/RP2040，含 WiFi/MQTT 模拟、逻辑分析仪与 GDB 调试。",
+      "category": "硬件调试与工具链",
+      "tags": [
+        "电路仿真",
+        "ESP32",
+        "在线实验室",
+        "硬件调试与工具链"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "硬件调试与工具链",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "emb25",
+      "name": "TinyGo",
+      "url": "https://tinygo.org",
+      "description": "面向微控制器与 WASM 的 Go 编译器，可将 Go 编译到 Arduino/ESP32/RP2040 等资源受限设备。",
+      "category": "单片机与开发板",
+      "tags": [
+        "Go",
+        "微控制器",
+        "WASM",
+        "单片机与开发板"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "单片机与开发板",
           "技术选型",
           "工程实践"
         ]
@@ -38474,6 +39481,81 @@ window.APP_DATA = {
       "aliases": [
         "System and Organization Controls"
       ]
+    },
+    {
+      "id": "sec33",
+      "name": "Semgrep",
+      "url": "https://semgrep.dev",
+      "description": "开源语义静态分析（SAST），用类代码 YAML 规则覆盖 30+ 语言，可嵌入 IDE/pre-commit/CI，社区规则库 2000+。",
+      "category": "安全加固",
+      "tags": [
+        "SAST",
+        "代码审计",
+        "DevSecOps",
+        "安全加固"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "安全加固",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "sec34",
+      "name": "OSV",
+      "url": "https://osv.dev",
+      "description": "Google 主导的开源漏洞库与查询服务，统一 OSV JSON Schema，聚合 20+ 生态，提供 REST API 与 commit 级精确匹配。",
+      "category": "漏洞情报",
+      "tags": [
+        "漏洞数据库",
+        "供应链安全",
+        "SBOM",
+        "漏洞情报"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "漏洞情报",
+          "技术选型",
+          "工程实践"
+        ]
+      },
+      "aliases": [
+        "Open Source Vulnerabilities"
+      ]
+    },
+    {
+      "id": "sec35",
+      "name": "Sigstore",
+      "url": "https://www.sigstore.dev",
+      "description": "开源无密钥签名体系（Fulcio 短期证书 + Rekor 透明日志 + cosign），为镜像/软件包/AI 模型提供来源证明。",
+      "category": "密码学",
+      "tags": [
+        "无密钥签名",
+        "供应链安全",
+        "来源证明",
+        "密码学"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "密码学",
+          "技术选型",
+          "工程实践"
+        ]
+      }
     }
   ],
   "dataAiResources": [
@@ -39229,6 +40311,78 @@ window.APP_DATA = {
       "aliases": [
         "DataEase BI"
       ]
+    },
+    {
+      "id": "dai32",
+      "name": "Feast",
+      "url": "https://feast.dev",
+      "description": "开源特征存储，统一离线历史特征与低延迟在线服务，时间点正确连接防数据泄露，适配 Redis/BigQuery/Snowflake。",
+      "category": "MLOps",
+      "tags": [
+        "特征存储",
+        "特征工程",
+        "在线服务",
+        "MLOps"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "MLOps",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai33",
+      "name": "StarRocks",
+      "url": "https://www.starrocks.com",
+      "description": "Apache 2.0 高性能 MPP 分析库，全向量化引擎 + CBO + 主键表实时更新，兼容 MySQL 协议并支持湖仓联邦查询。",
+      "category": "数据仓库与湖仓",
+      "tags": [
+        "MPP",
+        "OLAP",
+        "实时数仓",
+        "数据仓库与湖仓"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "数据仓库与湖仓",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "dai34",
+      "name": "Lightdash",
+      "url": "https://www.lightdash.com",
+      "description": "开源自助 BI，直接复用 dbt 模型与指标定义生成图表/仪表板，支持 YAML 即代码、数据血缘与嵌入分析。",
+      "category": "BI与可视化",
+      "tags": [
+        "自助BI",
+        "dbt",
+        "指标平台",
+        "BI与可视化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "BI与可视化",
+          "技术选型",
+          "工程实践"
+        ]
+      }
     }
   ],
   "mobileNetworkResources": [
@@ -39951,6 +41105,81 @@ window.APP_DATA = {
       "aliases": [
         "阿里云内容分发网络"
       ]
+    },
+    {
+      "id": "mn30",
+      "name": "Tauri",
+      "url": "https://tauri.app",
+      "description": "Web 前端 + Rust 后端构建桌面与移动应用，复用系统原生 WebView，包体可小至 600KB，安全性优先。",
+      "category": "跨平台开发",
+      "tags": [
+        "跨平台",
+        "Rust",
+        "桌面应用",
+        "跨平台开发"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "跨平台开发",
+          "技术选型",
+          "工程实践"
+        ]
+      },
+      "aliases": [
+        "Tauri 2.0"
+      ]
+    },
+    {
+      "id": "mn31",
+      "name": "HTTP Toolkit",
+      "url": "https://httptoolkit.com",
+      "description": "开源跨平台 HTTP(S) 拦截调试器，一键抓取浏览器/Node/Android·iOS App/Docker 流量，支持断点改包与 Mock 重写。",
+      "category": "抓包与诊断",
+      "tags": [
+        "HTTP调试",
+        "抓包",
+        "流量拦截",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "抓包与诊断",
+          "技术选型",
+          "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "mn32",
+      "name": "Proxyman",
+      "url": "https://proxyman.io",
+      "description": "macOS/iOS/Android 原生 HTTP(S) 调试代理，支持 SSL 解密、GraphQL/WebSocket、断点/Map Local/JS 脚本。",
+      "category": "抓包与诊断",
+      "tags": [
+        "HTTP代理",
+        "macOS",
+        "WebSocket",
+        "抓包与诊断"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "抓包与诊断",
+          "技术选型",
+          "工程实践"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -44884,7 +46113,12 @@ window.APP_DATA = {
     "Hookcut MCP": "icons/cancelyoursaas-com.svg",
     "Magic Hour": "icons/magichour-ai.png",
     "Health Vietnam": "icons/healthvietnam-com.png",
-    "Shuffle": "icons/textshuffle-com.png"
+    "Shuffle": "icons/textshuffle-com.png",
+    "Detox": "icons/detox-io.png",
+    "Qwen Code": "icons/qwen-code.png",
+    "smolagents": "icons/smolagents.png",
+    "Google Flow": "icons/flow-google.png",
+    "LangGraph": "icons/langgraph.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -44942,6 +46176,7 @@ window.APP_DATA = {
     "ai-kezhan365-com": "icons/ai-kezhan365-com.png",
     "ai-koalaoffice-com": "icons/ai-koalaoffice-com.png",
     "ai-meta-com": "icons/ai-meta-com.ico",
+    "ai-pydantic-dev": "icons/ai-pydantic-dev.png",
     "ai-qisemiyun-com": "icons/ai-qisemiyun-com.png",
     "ai-sohu-com": "icons/ai-sohu-com.png",
     "ai-wps-cn": "icons/ai-wps-cn.png",
@@ -44955,6 +46190,7 @@ window.APP_DATA = {
     "aichat1234-com": "icons/aichat1234-com.png",
     "aicpa-cima-com": "icons/aicpa-cima-com.png",
     "aidaxue-com": "icons/aidaxue-com.ico",
+    "aider-chat": "icons/aider-chat.png",
     "aigaitushenqi-com": "icons/aigaitushenqi-com.svg",
     "aigaixie-com": "icons/aigaixie-com.png",
     "aigc-360-com": "icons/aigc-360-com.png",
@@ -45027,6 +46263,7 @@ window.APP_DATA = {
     "ashbyhq-com": "icons/ashbyhq-com.png",
     "askcodi-com": "icons/askcodi-com.ico",
     "astria-ai": "icons/astria-ai.ico",
+    "astro-build": "icons/astro-build.png",
     "astron-claw-cgref-cn": "icons/astron-claw-cgref-cn.png",
     "atlassian-com": "icons/atlassian-com.png",
     "atoms-cgref-cn": "icons/atoms-cgref-cn.png",
@@ -45085,6 +46322,7 @@ window.APP_DATA = {
     "brancher-ai": "icons/brancher-ai.png",
     "brandmark-io": "icons/brandmark-io.png",
     "browse-ai": "icons/browse-ai.png",
+    "browserbase-com": "icons/browserbase-com.png",
     "browserstack-com": "icons/browserstack-com.png",
     "burp-suite": "icons/burp-suite.ico",
     "bylo-ai": "icons/bylo-ai.png",
@@ -45098,6 +46336,7 @@ window.APP_DATA = {
     "canva-cn": "icons/canva-cn.png",
     "canva-com": "icons/canva-com.png",
     "capcut-cn": "icons/capcut-cn.png",
+    "cartesia-ai": "icons/cartesia-ai.png",
     "cascadeur-com": "icons/cascadeur-com.ico",
     "catpaw-meituan-com": "icons/catpaw-meituan-com.png",
     "chanjing-com": "icons/chanjing-com.ico",
@@ -45212,6 +46451,7 @@ window.APP_DATA = {
     "creatie-ai": "icons/creatie-ai.png",
     "creatifyone-com": "icons/creatifyone-com.png",
     "creator-nightcafe-studio": "icons/creator-nightcafe-studio.png",
+    "crewai-com": "icons/crewai-com.png",
     "cronai-ai": "icons/cronai-ai.svg",
     "crossplane-io": "icons/crossplane-io.png",
     "cscxigua-com": "icons/cscxigua-com.png",
@@ -45228,10 +46468,12 @@ window.APP_DATA = {
     "d-id-com": "icons/d-id-com.png",
     "d-qq-com": "icons/d-qq-com.png",
     "daftart-ai": "icons/daftart-ai.png",
+    "dagger-io": "icons/dagger-io.png",
     "dagster-io": "icons/dagster-io.png",
     "daimax-cn": "icons/daimax-cn.png",
     "dakou-iflow-cn": "icons/dakou-iflow-cn.png",
     "danqingmiaobi-com": "icons/danqingmiaobi-com.png",
+    "dapr-io": "icons/dapr-io.png",
     "dart-dev": "icons/dart-dev.png",
     "dashi-aliyun-com": "icons/dashi-aliyun-com.ico",
     "databricks-com": "icons/databricks-com.png",
@@ -45260,6 +46502,7 @@ window.APP_DATA = {
     "designkit-cn": "icons/designkit-cn.png",
     "designkit-com": "icons/designkit-com.png",
     "designs-ai": "icons/designs-ai.ico",
+    "detox-io": "icons/detox-io.png",
     "devchat-ai": "icons/devchat-ai.png",
     "developer-aliyun-com": "icons/developer-aliyun-com.ico",
     "developer-android-com": "icons/developer-android-com.png",
@@ -45322,6 +46565,7 @@ window.APP_DATA = {
     "ecloud-10086-cn": "icons/ecloud-10086-cn.png",
     "editage-cn": "icons/editage-cn.ico",
     "edrawsoft-cn": "icons/edrawsoft-cn.png",
+    "educative-io": "icons/educative-io.png",
     "effidit-qq-com": "icons/effidit-qq-com.png",
     "elastic-co": "icons/elastic-co.png",
     "elephas-app": "icons/elephas-app.png",
@@ -45349,6 +46593,7 @@ window.APP_DATA = {
     "fastapi-tiangolo-com": "icons/fastapi-tiangolo-com.png",
     "fastgpt-cn": "icons/fastgpt-cn.ico",
     "fastly-com": "icons/fastly-com.png",
+    "feast-dev": "icons/feast-dev.png",
     "feelfish-com": "icons/feelfish-com.png",
     "feishu-cn": "icons/feishu-cn.png",
     "feixianglaoshi-com": "icons/feixianglaoshi-com.png",
@@ -45357,6 +46602,7 @@ window.APP_DATA = {
     "figma-com": "icons/figma-com.ico",
     "fino3d-com": "icons/fino3d-com.ico",
     "firebase-studio": "icons/firebase-studio.png",
+    "firecrawl-dev": "icons/firecrawl-dev.png",
     "fireflies-ai": "icons/fireflies-ai.png",
     "firefly-adobe-com": "icons/firefly-adobe-com.png",
     "first-org": "icons/first-org.png",
@@ -45366,6 +46612,7 @@ window.APP_DATA = {
     "floatboat-ai": "icons/floatboat-ai.png",
     "florafauna-ai": "icons/florafauna-ai.ico",
     "flova-tv": "icons/flova-tv.png",
+    "flow-google": "icons/flow-google.png",
     "flowgpt-com": "icons/flowgpt-com.png",
     "flowith-com": "icons/flowith-com.png",
     "flowith-net": "icons/flowith-net.png",
@@ -45392,6 +46639,7 @@ window.APP_DATA = {
     "gatling-io": "icons/gatling-io.png",
     "gatling": "icons/gatling.png",
     "gemini-google-com": "icons/gemini-google-com.png",
+    "geminicli-com": "icons/geminicli-com.png",
     "generated-photos": "icons/generated-photos.png",
     "genmo-ai": "icons/genmo-ai.png",
     "genspark-ai": "icons/genspark-ai.png",
@@ -45403,6 +46651,7 @@ window.APP_DATA = {
     "getmunch-com": "icons/getmunch-com.png",
     "giiso-com": "icons/giiso-com.png",
     "gikyapi-com": "icons/gikyapi-com.png",
+    "giskard-ai": "icons/giskard-ai.png",
     "git-scm-com": "icons/git-scm-com.ico",
     "gitbook-com": "icons/gitbook-com.png",
     "gitfluence-com": "icons/gitfluence-com.ico",
@@ -45421,6 +46670,7 @@ window.APP_DATA = {
     "grafana-com": "icons/grafana-com.png",
     "gramara-com": "icons/gramara-com.png",
     "grammarly-com": "icons/grammarly-com.png",
+    "granola-ai": "icons/granola-ai.png",
     "grok-com": "icons/grok-com.png",
     "gstarcad-com": "icons/gstarcad-com.png",
     "guangsuxiezuo-com": "icons/guangsuxiezuo-com.svg",
@@ -45455,6 +46705,7 @@ window.APP_DATA = {
     "hocoos-com": "icons/hocoos-com.png",
     "holopix-cn": "icons/holopix-cn.png",
     "holtchas-github-io": "icons/holtchas-github-io.svg",
+    "hono-dev": "icons/hono-dev.png",
     "hoppscotch-io": "icons/hoppscotch-io.ico",
     "hoppycopy-co": "icons/hoppycopy-co.png",
     "hotpot-ai": "icons/hotpot-ai.png",
@@ -45462,6 +46713,7 @@ window.APP_DATA = {
     "httpie-io": "icons/httpie-io.png",
     "httprunner-com": "icons/httprunner-com.png",
     "httprunner": "icons/httprunner.ico",
+    "httptoolkit-com": "icons/httptoolkit-com.png",
     "huasheng-ai": "icons/huasheng-ai.png",
     "huaweicloud-com": "icons/huaweicloud-com.png",
     "hub-minimax-io": "icons/hub-minimax-io.png",
@@ -45552,13 +46804,16 @@ window.APP_DATA = {
     "jyshare-com": "icons/jyshare-com.png",
     "k3s-io": "icons/k3s-io.png",
     "k6-io": "icons/k6-io.png",
+    "k9scli-io": "icons/k9scli-io.png",
     "kacha-ai": "icons/kacha-ai.png",
     "kaedim3d-com": "icons/kaedim3d-com.png",
     "kafka-apache-org": "icons/kafka-apache-org.png",
     "kaggle-com": "icons/kaggle-com.png",
+    "kagi-com": "icons/kagi-com.png",
     "kali-org": "icons/kali-org.png",
     "kaopuai-com": "icons/kaopuai-com.ico",
     "kapippt-com": "icons/kapippt-com.svg",
+    "kapwing-com": "icons/kapwing-com.png",
     "karatelabs-io": "icons/karatelabs-io.png",
     "katalon-com": "icons/katalon-com.png",
     "katuai-cn": "icons/katuai-cn.png",
@@ -45604,6 +46859,7 @@ window.APP_DATA = {
     "langboat-com": "icons/langboat-com.png",
     "langchain-com": "icons/langchain-com.png",
     "langfuse-com": "icons/langfuse-com.png",
+    "langgraph": "icons/langgraph.png",
     "laper-cgref-cn": "icons/laper-cgref-cn.png",
     "larkagent-cn": "icons/larkagent-cn.png",
     "larksuite-com": "icons/larksuite-com.ico",
@@ -45625,6 +46881,7 @@ window.APP_DATA = {
     "libtv-cgref-cn": "icons/libtv-cgref-cn.png",
     "lickmv-cgref-cn": "icons/lickmv-cgref-cn.png",
     "lickv-com": "icons/lickv-com.png",
+    "lightdash-com": "icons/lightdash-com.png",
     "lightning-ai": "icons/lightning-ai.png",
     "lightvela-com": "icons/lightvela-com.png",
     "likli-net": "icons/likli-net.png",
@@ -45707,6 +46964,7 @@ window.APP_DATA = {
     "mendeley-com": "icons/mendeley-com.png",
     "mengdong-com": "icons/mengdong-com.ico",
     "meoo-com": "icons/meoo-com.png",
+    "mermaid-js-org": "icons/mermaid-js-org.png",
     "meta-ai": "icons/meta-ai.png",
     "metabase-com": "icons/metabase-com.png",
     "metalaw-ai": "icons/metalaw-ai.svg",
@@ -45833,6 +47091,7 @@ window.APP_DATA = {
     "openrouter-ai": "icons/openrouter-ai.ico",
     "opentelemetry-io": "icons/opentelemetry-io.png",
     "opentext-com": "icons/opentext-com.png",
+    "opentofu-org": "icons/opentofu-org.png",
     "openvas-org": "icons/openvas-org.png",
     "openwall-com": "icons/openwall-com.png",
     "operator-gc-com-cn": "icons/operator-gc-com-cn.png",
@@ -45842,7 +47101,9 @@ window.APP_DATA = {
     "orchard-ink": "icons/orchard-ink.png",
     "originality-ai": "icons/originality-ai.png",
     "orkas-ai": "icons/orkas-ai.png",
+    "orm-drizzle-team": "icons/orm-drizzle-team.png",
     "oshwhub-com": "icons/oshwhub-com.png",
+    "osv-dev": "icons/osv-dev.png",
     "otter-ai": "icons/otter-ai.png",
     "owasp-org": "icons/owasp-org.png",
     "owasp-zap": "icons/owasp-zap.ico",
@@ -45956,6 +47217,7 @@ window.APP_DATA = {
     "promptstorm-app": "icons/promptstorm-app.ico",
     "prompttools-ai": "icons/prompttools-ai.png",
     "promptvine-com": "icons/promptvine-com.svg",
+    "proxyman-io": "icons/proxyman-io.png",
     "publicprompts-art": "icons/publicprompts-art.png",
     "pulsemcp-com": "icons/pulsemcp-com.ico",
     "pulumi-com": "icons/pulumi-com.png",
@@ -45976,6 +47238,7 @@ window.APP_DATA = {
     "quest-ai": "icons/quest-ai.png",
     "quillbot-com": "icons/quillbot-com.png",
     "quiver-ai": "icons/quiver-ai.png",
+    "qwen-code": "icons/qwen-code.png",
     "qwenpaw-agentscope-io": "icons/qwenpaw-agentscope-io.png",
     "qwenwork-ai": "icons/qwenwork-ai.png",
     "qwenwork-cn": "icons/qwenwork-cn.png",
@@ -46000,6 +47263,7 @@ window.APP_DATA = {
     "refly-ai": "icons/refly-ai.png",
     "refraction-dev": "icons/refraction-dev.png",
     "registry-modelcontextprotocol-io": "icons/registry-modelcontextprotocol-io.png",
+    "relume-io": "icons/relume-io.png",
     "remini-ai": "icons/remini-ai.ico",
     "remove-bg": "icons/remove-bg.png",
     "remusic-ai": "icons/remusic-ai.png",
@@ -46021,6 +47285,7 @@ window.APP_DATA = {
     "ribbet-ai": "icons/ribbet-ai.png",
     "ribbi-ai": "icons/ribbi-ai.png",
     "riffusion-com": "icons/riffusion-com.png",
+    "riot-os-org": "icons/riot-os-org.png",
     "roadmap-sh": "icons/roadmap-sh.png",
     "robotframework-org": "icons/robotframework-org.ico",
     "rokoko-com": "icons/rokoko-com.png",
@@ -46037,9 +47302,11 @@ window.APP_DATA = {
     "saner-ai": "icons/saner-ai.png",
     "sapling-ai": "icons/sapling-ai.png",
     "sayloai-com": "icons/sayloai-com.png",
+    "scalar-com": "icons/scalar-com.png",
     "scale-com": "icons/scale-com.png",
     "sci-draw-com": "icons/sci-draw-com.png",
     "scikit-learn-org": "icons/scikit-learn-org.png",
+    "scite-ai": "icons/scite-ai.png",
     "scribblediffusion-com": "icons/scribblediffusion-com.png",
     "sdk-vercel-ai": "icons/sdk-vercel-ai.png",
     "seaart-ai": "icons/seaart-ai.png",
@@ -46056,6 +47323,7 @@ window.APP_DATA = {
     "selenium-ide-ai": "icons/selenium-ide-ai.png",
     "selenium": "icons/selenium.png",
     "semanticscholar-org": "icons/semanticscholar-org.png",
+    "semgrep-dev": "icons/semgrep-dev.png",
     "seo-ai": "icons/seo-ai.png",
     "sheetplus-ai": "icons/sheetplus-ai.png",
     "shejijia-com": "icons/shejijia-com.png",
@@ -46069,6 +47337,7 @@ window.APP_DATA = {
     "shuwoom-com": "icons/shuwoom-com.jpg",
     "shuyanai-com": "icons/shuyanai-com.png",
     "siemens-com": "icons/siemens-com.ico",
+    "sigstore-dev": "icons/sigstore-dev.png",
     "similarweb-com": "icons/similarweb-com.png",
     "singclaw-ai": "icons/singclaw-ai.png",
     "site-mockito-org": "icons/site-mockito-org.ico",
@@ -46086,6 +47355,7 @@ window.APP_DATA = {
     "smartread-cc": "icons/smartread-cc.png",
     "smith-langchain-com": "icons/smith-langchain-com.png",
     "smithery-ai": "icons/smithery-ai.png",
+    "smolagents": "icons/smolagents.png",
     "snackprompt-com": "icons/snackprompt-com.png",
     "snapedit-app": "icons/snapedit-app.ico",
     "snowflake-com": "icons/snowflake-com.png",
@@ -46117,6 +47387,8 @@ window.APP_DATA = {
     "stablediffusionweb-com": "icons/stablediffusionweb-com.png",
     "stablevideo-com": "icons/stablevideo-com.png",
     "stackoverflow-com": "icons/stackoverflow-com.ico",
+    "stagehand-dev": "icons/stagehand-dev.png",
+    "starrocks-com": "icons/starrocks-com.png",
     "starryai-com": "icons/starryai-com.png",
     "stepfun-com": "icons/stepfun-com.png",
     "stitch-withgoogle-com": "icons/stitch-withgoogle-com.png",
@@ -46150,6 +47422,7 @@ window.APP_DATA = {
     "tapvid-ai": "icons/tapvid-ai.png",
     "tarkcloud-com": "icons/tarkcloud-com.png",
     "taskade-com": "icons/taskade-com.png",
+    "tauri-app": "icons/tauri-app.png",
     "tavafa-com": "icons/tavafa-com.png",
     "tavily-com": "icons/tavily-com.png",
     "tavus-io": "icons/tavus-io.png",
@@ -46195,6 +47468,7 @@ window.APP_DATA = {
     "timelyapp-com": "icons/timelyapp-com.ico",
     "tingji-baidu-com": "icons/tingji-baidu-com.png",
     "tingwu-aliyun-com": "icons/tingwu-aliyun-com.png",
+    "tinygo-org": "icons/tinygo-org.png",
     "tipkay-com": "icons/tipkay-com.png",
     "tldrthis-com": "icons/tldrthis-com.png",
     "todesk-com": "icons/todesk-com.png",
@@ -46241,6 +47515,7 @@ window.APP_DATA = {
     "updream-cgref-cn": "icons/updream-cgref-cn.png",
     "upscale-media": "icons/upscale-media.png",
     "useblackbox-io": "icons/useblackbox-io.png",
+    "usebruno-com": "icons/usebruno-com.png",
     "usegalileo-ai": "icons/usegalileo-ai.png",
     "usesuperflow-com": "icons/usesuperflow-com.svg",
     "uxbot-cn": "icons/uxbot-cn.png",
@@ -46321,6 +47596,7 @@ window.APP_DATA = {
     "wiremock-org": "icons/wiremock-org.svg",
     "wireshark-org": "icons/wireshark-org.png",
     "withpoly-com": "icons/withpoly-com.ico",
+    "wokwi-com": "icons/wokwi-com.png",
     "wondercraft-ai": "icons/wondercraft-ai.ico",
     "wordai-com": "icons/wordai-com.png",
     "wordtune-com": "icons/wordtune-com.png",
@@ -46402,6 +47678,7 @@ window.APP_DATA = {
     "zaple-ai": "icons/zaple-ai.png",
     "zaproxy-org": "icons/zaproxy-org.png",
     "zcode-z-ai": "icons/zcode-z-ai.png",
+    "zed-dev": "icons/zed-dev.png",
     "zendesk-com": "icons/zendesk-com.png",
     "zenmux-ai": "icons/zenmux-ai.png",
     "zentao-net": "icons/zentao-net.png",
