@@ -41559,7 +41559,8 @@ window.APP_DATA = {
       "createdAt": "2025-10-09",
       "stars": 338620,
       "ghDesc": "An agentic skills framework & software development methodology that works.",
-      "isNew": false
+      "isNew": false,
+      "localCover": "oss-covers/obra-superpowers.webp"
     },
     {
       "id": "o9",
@@ -43565,6 +43566,122 @@ window.APP_DATA = {
       "articleTitle": "梦醒就忘？用树莓派+AI 做个床头盒子，醒来张嘴说说，梦就变成能回放的视频",
       "ghDesc": "Dream Recorder is an open-source venture by Modem. Developed in close collaboration with Mark Hinch (software & hardware), Ben Levinas and Joe Tsao (industrial ",
       "localCover": "oss-covers/modem-works-dream-recorder.webp"
+    },
+    {
+      "id": "o117",
+      "name": "Understand Anything",
+      "url": "https://github.com/KnowifyLab/Understand-Anything",
+      "description": "Tree-sitter+LLM 混合架构，把代码库变成可交互知识图谱",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "codebase-analysis",
+        "knowledge-graph",
+        "claude-code",
+        "tree-sitter"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168659443",
+      "githubUrl": "https://github.com/KnowifyLab/Understand-Anything",
+      "cover": "https://opengraph.githubassets.com/1/KnowifyLab/Understand-Anything",
+      "createdAt": "2026-12-17",
+      "stars": 96911,
+      "isNew": true,
+      "articleTitle": "接手老系统不用一行行硬啃：Understand Anything 把代码库变成一张能点的地图",
+      "ghDesc": "Graphs that teach > graphs that impress. Turn any code into an interactive knowledge graph you can explore, search, and ask questions about.",
+      "localCover": "oss-covers/KnowifyLab-Understand-Anything.webp"
+    },
+    {
+      "id": "o118",
+      "name": "Academic Research Skills",
+      "url": "https://github.com/Imbad0202/academic-research-skills",
+      "description": "Claude Code 学术研究技能套件，两道强制关卡防 AI 编造参考文献",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "academic-writing",
+        "ai-research",
+        "claude-code",
+        "literature-review",
+        "peer-review"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168443264",
+      "githubUrl": "https://github.com/Imbad0202/academic-research-skills",
+      "cover": "https://opengraph.githubassets.com/1/Imbad0202/academic-research-skills",
+      "createdAt": "2026-12-17",
+      "stars": 61090,
+      "isNew": true,
+      "articleTitle": "AI 写论文总爱编参考文献？这个开源项目设了两道跳不过的关卡",
+      "ghDesc": "Academic Research Skills for Claude Code: research → write → review → revise → finalize",
+      "localCover": "oss-covers/Imbad0202-academic-research-skills.webp"
+    },
+    {
+      "id": "o119",
+      "name": "CLI-Anything",
+      "url": "https://github.com/HKUDS/CLI-Anything",
+      "description": "7 步自动把无 API 的 GUI 软件封装成 Agent 可调用的 CLI",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "agent-native",
+        "cli",
+        "ai-agents",
+        "hkuds"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168436601",
+      "githubUrl": "https://github.com/HKUDS/CLI-Anything",
+      "cover": "https://opengraph.githubassets.com/1/HKUDS/CLI-Anything",
+      "createdAt": "2026-12-16",
+      "stars": 74535,
+      "isNew": true,
+      "articleTitle": "没有 API 的软件，AI 代理怎么用？这个项目用 7 步把软件包成 CLI",
+      "ghDesc": "CLI-Anything: Making ALL Software Agent-Native -- CLI-Hub: https://clianything.cc/",
+      "localCover": "oss-covers/HKUDS-CLI-Anything.webp"
+    },
+    {
+      "id": "o120",
+      "name": "Open-Generative-AI",
+      "url": "https://github.com/Anil-matcha/Open-Generative-AI",
+      "description": "可自部署的开源 AI 图像/视频创作工作室，集成 800+ 模型",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "JavaScript",
+        "ai-image-generation",
+        "ai-video-generation",
+        "lipsync",
+        "text-to-video"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168432790",
+      "githubUrl": "https://github.com/Anil-matcha/Open-Generative-AI",
+      "cover": "https://opengraph.githubassets.com/1/Anil-matcha/Open-Generative-AI",
+      "createdAt": "2026-12-15",
+      "stars": 39326,
+      "isNew": true,
+      "articleTitle": "不想再交 AI 视频订阅费？这个开源工作室能自己部署",
+      "ghDesc": "Free AI image & video generation studio with 800+ models. No content filters. Self-hosted, MIT licensed.",
+      "localCover": "oss-covers/Anil-matcha-Open-Generative-AI.webp"
+    },
+    {
+      "id": "o121",
+      "name": "OpenClawInstaller",
+      "url": "https://github.com/miaoxworld/OpenClawInstaller",
+      "description": "OpenClaw 一键部署工具，一条命令配置模型与聊天渠道",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Shell",
+        "openclaw",
+        "clawdbot",
+        "moltbot",
+        "deploy"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/166790432",
+      "githubUrl": "https://github.com/miaoxworld/OpenClawInstaller",
+      "cover": "https://opengraph.githubassets.com/1/miaoxworld/OpenClawInstaller",
+      "createdAt": "2026-10-08",
+      "stars": 3389,
+      "isNew": true,
+      "articleTitle": "把 Claude/GPT 接进飞书、Telegram、Discord：一条命令跑起来的 OpenClaw 部署工具",
+      "ghDesc": "ClawdBot / OpenClaw 一键部署工具",
+      "localCover": "oss-covers/miaoxworld-OpenClawInstaller.webp"
     }
   ],
   "ossCategories": [
