@@ -413,7 +413,7 @@ def write_manifest():
                       "securityResources", "dataAiResources", "mobileNetworkResources")),
         # 录制时的 UI 版本锚点（信息字段，不参与 --check 的 DOM 契约比对）。
         # UI 大改重录时同步更新这里，方便追溯素材对应哪版界面。
-        "ui_version": "v2.0.1",
+        "ui_version": "v2.0.2",
     }
     (SHOTS / ".manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"

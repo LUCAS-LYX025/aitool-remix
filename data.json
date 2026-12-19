@@ -40364,6 +40364,517 @@
           "Agent技能"
         ]
       }
+    },
+    {
+      "id": "1402",
+      "name": "Graphify",
+      "url": "https://github.com/Graphify-Labs/graphify",
+      "description": "把代码库、文档、SQL、配置与 PDF 解析成可查询知识图谱的 Skill，本地 AST 解析、每条边都可解释，无需向量库",
+      "category": "Skill",
+      "tags": [
+        "Graphify",
+        "知识图谱",
+        "Claude Code",
+        "代码分析",
+        "AST"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "代码库理解",
+          "知识图谱",
+          "Agent Skill"
+        ]
+      },
+      "aliases": [
+        "Graphify Skill"
+      ]
+    },
+    {
+      "id": "1403",
+      "name": "shadcn improve",
+      "url": "https://github.com/shadcn/improve",
+      "description": "用最强模型审计代码库并写下执行计划，交给更便宜的模型执行，降低重构成本",
+      "category": "Skill",
+      "tags": [
+        "代码审计",
+        "代码审查",
+        "Agent",
+        "规划",
+        "shadcn"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "代码审计",
+          "代码规划",
+          "Agent"
+        ]
+      },
+      "aliases": [
+        "improve"
+      ]
+    },
+    {
+      "id": "1404",
+      "name": "codebase-memory-mcp",
+      "url": "https://github.com/DeusData/codebase-memory-mcp",
+      "description": "为开发者与 AI 智能体提供本地代码智能，把代码/文档/基础设施连成持久图谱，支持变更感知的测试筛选",
+      "category": "Skill",
+      "tags": [
+        "代码智能",
+        "MCP",
+        "知识图谱",
+        "代码分析",
+        "Claude Code"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "代码智能",
+          "知识图谱",
+          "MCP"
+        ]
+      },
+      "aliases": [
+        "CBM"
+      ]
+    },
+    {
+      "id": "1405",
+      "name": "OpenHands",
+      "url": "https://github.com/OpenHands/OpenHands",
+      "description": "自托管的 AI 软件开发平台，用 Docker 沙箱并行执行 issue 到 PR 的开发任务，提供 Web UI、CLI 与 SDK",
+      "category": "AI训练模型",
+      "tags": [
+        "OpenHands",
+        "AI Agent",
+        "自托管",
+        "Devin",
+        "开发平台"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "自主开发",
+          "任务托管",
+          "Agent 平台"
+        ]
+      },
+      "aliases": [
+        "OpenDevin"
+      ]
+    },
+    {
+      "id": "1406",
+      "name": "Goose",
+      "url": "https://github.com/block/goose",
+      "description": "Block 开源的通用 AI 智能体，CLI+桌面+API，支持 MCP 扩展与可分享的 recipe，可完全离线跑本地模型",
+      "category": "AI训练模型",
+      "tags": [
+        "Goose",
+        "AI Agent",
+        "MCP",
+        "Block",
+        "离线"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "通用智能体",
+          "扩展",
+          "离线运行"
+        ]
+      },
+      "aliases": [
+        "block/goose"
+      ]
+    },
+    {
+      "id": "1407",
+      "name": "Codewhale",
+      "url": "https://github.com/codewhale-hq/Codewhale",
+      "description": "Rust 编写的开源编码智能体，覆盖终端/Web/桌面，支持任意模型、多智能体编队、MCP 插件与系统级沙箱",
+      "category": "AI训练模型",
+      "tags": [
+        "Codewhale",
+        "编码智能体",
+        "Rust",
+        "多智能体",
+        "MCP"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "编码助手",
+          "多智能体",
+          "沙箱"
+        ]
+      },
+      "aliases": [
+        "Codewhale Agent"
+      ]
+    },
+    {
+      "id": "1408",
+      "name": "Crush",
+      "url": "https://github.com/charmbracelet/crush",
+      "description": "Charm 团队打造的终端编码智能体，界面精致，可自由切换模型或接入自定义 OpenAI/Anthropic 兼容端点",
+      "category": "AI训练模型",
+      "tags": [
+        "Crush",
+        "终端",
+        "编码智能体",
+        "Charm",
+        "多模型"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "终端编码",
+          "多模型切换",
+          "编码助手"
+        ]
+      }
+    },
+    {
+      "id": "1409",
+      "name": "vibe-kanban",
+      "url": "https://github.com/BloopAI/vibe-kanban",
+      "description": "看板界面并行调度 Claude Code、Codex 等编码智能体，每个任务独立 git worktree，让多 agent 协作可视化",
+      "category": "AI训练模型",
+      "tags": [
+        "vibe-kanban",
+        "看板",
+        "多智能体",
+        "任务管理",
+        "Bloop"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "任务看板",
+          "多智能体编排",
+          "协作"
+        ]
+      }
+    },
+    {
+      "id": "1410",
+      "name": "freebuff",
+      "url": "https://github.com/CodebuffAI/freebuff",
+      "description": "免费 unlimited 的 AI 编码智能体，覆盖桌面/终端/浏览器与全栈应用部署，内置 Buffy 个人助理",
+      "category": "AI训练模型",
+      "tags": [
+        "freebuff",
+        "编码智能体",
+        "免费",
+        "全栈部署",
+        "AI Agent"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "编码助手",
+          "应用部署",
+          "AI Agent"
+        ]
+      },
+      "aliases": [
+        "Codebuff"
+      ]
+    },
+    {
+      "id": "1411",
+      "name": "LibreChat",
+      "url": "https://github.com/danny-avila/LibreChat",
+      "description": "开源自托管的 AI 聊天平台，统一接入多家模型，支持 Agent、MCP、代码解释器与多用户管理",
+      "category": "AI训练模型",
+      "tags": [
+        "LibreChat",
+        "自托管",
+        "AI 聊天",
+        "MCP",
+        "多模型"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI 对话",
+          "自托管",
+          "多模型聚合"
+        ]
+      }
+    },
+    {
+      "id": "1412",
+      "name": "Diffusers.js",
+      "url": "https://github.com/huggingface/diffusers-js",
+      "description": "Hugging Face 推出的浏览器端扩散模型库，用 WebGPU 在本地跑图像/视频/音乐生成，无需服务器与 API Key",
+      "category": "AI训练模型",
+      "tags": [
+        "Diffusers.js",
+        "WebGPU",
+        "浏览器",
+        "扩散模型",
+        "Hugging Face"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "浏览器推理",
+          "图像生成",
+          "端侧 AI"
+        ]
+      },
+      "aliases": [
+        "diffusers js"
+      ]
+    },
+    {
+      "id": "1413",
+      "name": "Z-Image",
+      "url": "https://github.com/Tongyi-MAI/Z-Image",
+      "description": "阿里通义开源的 60 亿参数轻量图像生成与编辑模型，消费级显卡即可快速出图，写实人像与创意海报稳定",
+      "category": "AI训练模型",
+      "tags": [
+        "Z-Image",
+        "文生图",
+        "通义",
+        "ComfyUI",
+        "图像生成"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "是",
+        "scenarios": [
+          "文生图",
+          "图像编辑",
+          "本地生图"
+        ]
+      },
+      "aliases": [
+        "通义 Z-Image"
+      ]
+    },
+    {
+      "id": "1414",
+      "name": "ACE-Step 1.5",
+      "url": "https://github.com/ace-step/ACE-Step-1.5",
+      "description": "开源本地 AI 音乐生成模型，按提示词生成带人声的完整歌曲或纯音乐，支持翻唱、重绘与音轨分离，4GB 显存可跑",
+      "category": "AI训练模型",
+      "tags": [
+        "ACE-Step",
+        "AI 音乐",
+        "文生音乐",
+        "本地生成",
+        "Suno 替代"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "音乐生成",
+          "本地推理",
+          "音轨分离"
+        ]
+      },
+      "aliases": [
+        "ACE-Step"
+      ]
+    },
+    {
+      "id": "1415",
+      "name": "YuE",
+      "url": "https://github.com/multimodal-art-projection/YuE",
+      "description": "YuE2 开源歌曲生成模型，先规划可编辑的 ABC 乐谱再渲染人声，支持零样本翻唱，Apache-2.0 代码",
+      "category": "AI训练模型",
+      "tags": [
+        "YuE",
+        "歌曲生成",
+        "音乐",
+        "零样本翻唱",
+        "开源模型"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "歌曲生成",
+          "乐谱编辑",
+          "翻唱"
+        ]
+      },
+      "aliases": [
+        "YuE2"
+      ]
+    },
+    {
+      "id": "1416",
+      "name": "FreeVideo",
+      "url": "https://github.com/FlashML-org/FreeVideo",
+      "description": "本地运行 MiniMax H3 的视频生成引擎，最低 8GB 显存即可，自动适配硬件加速路径，支持首尾帧/参考图与长片",
+      "category": "AI训练模型",
+      "tags": [
+        "FreeVideo",
+        "视频生成",
+        "MiniMax H3",
+        "本地推理",
+        "ComfyUI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "文生视频",
+          "图生视频",
+          "本地创作"
+        ]
+      }
+    },
+    {
+      "id": "1417",
+      "name": "H3 Creator Studio",
+      "url": "https://github.com/animede/h3-creator-studio",
+      "description": "本地 AI 创作工作室，把图像/带声视频/音乐/配音/MV/短片六条流水线装进一个浏览器界面，自动管理显存",
+      "category": "AI训练模型",
+      "tags": [
+        "H3 Creator Studio",
+        "本地创作",
+        "视频生成",
+        "音乐生成",
+        "低显存"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "本地创作",
+          "视频生成",
+          "AI MV"
+        ]
+      },
+      "aliases": [
+        "YUZU Creator Studio"
+      ]
+    },
+    {
+      "id": "1418",
+      "name": "FreeToken",
+      "url": "https://github.com/FlashML-org/FreeToken",
+      "description": "把数据中心级模型推理带到桌面的开源工具，在本地高效运行大模型",
+      "category": "AI训练模型",
+      "tags": [
+        "FreeToken",
+        "本地推理",
+        "大模型",
+        "模型服务",
+        "FlashML"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "本地推理",
+          "模型服务",
+          "大模型运行"
+        ]
+      }
+    },
+    {
+      "id": "1419",
+      "name": "uzu",
+      "url": "https://github.com/trymirai/uzu",
+      "description": "Rust 编写的高性能 AI 模型推理引擎，聚焦低延迟本地推理",
+      "category": "AI训练模型",
+      "tags": [
+        "uzu",
+        "推理引擎",
+        "Rust",
+        "高性能",
+        "本地推理"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "模型推理",
+          "高性能计算",
+          "本地部署"
+        ]
+      }
+    },
+    {
+      "id": "1420",
+      "name": "codex-security",
+      "url": "https://github.com/openai/codex-security",
+      "description": "OpenAI 官方的 Codex 安全 SDK 与 CLI，用于自动化发现与修复代码安全漏洞",
+      "category": "AI训练模型",
+      "tags": [
+        "codex-security",
+        "代码安全",
+        "OpenAI",
+        "漏洞扫描",
+        "SDK"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "代码安全",
+          "漏洞扫描",
+          "安全审计"
+        ]
+      }
     }
   ],
   "resourceCategories": [
@@ -41107,6 +41618,327 @@
       "aliases": [
         "Swagger 规范"
       ]
+    },
+    {
+      "id": "1421",
+      "name": "Ghostty",
+      "url": "https://github.com/ghostty-org/ghostty",
+      "description": "Zig 编写的跨平台原生终端模拟器，macOS 用 Swift/Metal、Linux 用 GTK4/OpenGL，快且高度可定制",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Ghostty",
+        "终端",
+        "Zig",
+        "Terminal",
+        "macOS"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "终端模拟器",
+          "Shell",
+          "开发环境"
+        ]
+      },
+      "aliases": [
+        "ghostty"
+      ]
+    },
+    {
+      "id": "1422",
+      "name": "Bun",
+      "url": "https://github.com/oven-sh/bun",
+      "description": "极快的 JavaScript/TypeScript 运行时，集 bundler、测试运行器与包管理器于一体，可直接运行 TS/JSX",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Bun",
+        "JavaScript",
+        "运行时",
+        "包管理",
+        "Rust"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "部分",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "JS 运行时",
+          "构建工具",
+          "包管理"
+        ]
+      }
+    },
+    {
+      "id": "1423",
+      "name": "Coolify",
+      "url": "https://github.com/coollabsio/coolify",
+      "description": "开源可自托管的 PaaS，替代 Vercel/Heroku/Netlify，可在自有服务器部署站点、数据库与 360+ 一键服务",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Coolify",
+        "自托管",
+        "PaaS",
+        "部署",
+        "Docker"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "自托管部署",
+          "PaaS",
+          "DevOps"
+        ]
+      }
+    },
+    {
+      "id": "1424",
+      "name": "SurrealDB",
+      "url": "https://github.com/surrealdb/surrealdb",
+      "description": "可扩展的分布式文档-图数据库，面向实时 Web，支持类型化查询与多模型数据",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "SurrealDB",
+        "数据库",
+        "图数据库",
+        "Rust",
+        "实时"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "数据库",
+          "图数据库",
+          "实时应用"
+        ]
+      }
+    },
+    {
+      "id": "1425",
+      "name": "NocoDB",
+      "url": "https://github.com/nocodb/nocodb",
+      "description": "开源可自托管的 Airtable 替代，把数据库变成电子表格界面来构建应用",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "NocoDB",
+        "Airtable",
+        "数据库",
+        "自托管",
+        "低代码"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "表格数据库",
+          "低代码",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "1426",
+      "name": "Appwrite",
+      "url": "https://github.com/appwrite/appwrite",
+      "description": "开源后端即服务平台，内置认证、数据库、存储、函数与面向智能体的 MCP 服务",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Appwrite",
+        "后端即服务",
+        "认证",
+        "数据库",
+        "MCP"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "后端服务",
+          "认证",
+          "数据库"
+        ]
+      }
+    },
+    {
+      "id": "1427",
+      "name": "new-api",
+      "url": "https://github.com/QuantumNous/new-api",
+      "description": "开源自托管 AI 模型聚合网关，把多家大模型转成 OpenAI/Claude/Gemini 兼容格式统一分发",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "new-api",
+        "AI 网关",
+        "模型聚合",
+        "自托管",
+        "Go"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "模型网关",
+          "API 聚合",
+          "自托管"
+        ]
+      },
+      "aliases": [
+        "AI 模型网关"
+      ]
+    },
+    {
+      "id": "1428",
+      "name": "Trailbase",
+      "url": "https://github.com/trailbaseio/trailbase",
+      "description": "亚毫秒级单文件 Firebase 替代，基于 Rust/SQLite/Wasmtime，内置类型安全 API、实时订阅、认证与管理界面",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "Trailbase",
+        "Firebase",
+        "SQLite",
+        "Rust",
+        "后端"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "后端即服务",
+          "数据库",
+          "实时 API"
+        ]
+      }
+    },
+    {
+      "id": "1429",
+      "name": "KiviDB",
+      "url": "https://github.com/kividbio/kividb",
+      "description": "Rust 编写的多线程 Redis/Valkey 替代，协议兼容并内置全文与向量检索",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "KiviDB",
+        "Redis",
+        "数据库",
+        "Rust",
+        "向量检索"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "内存数据库",
+          "缓存",
+          "向量检索"
+        ]
+      }
+    },
+    {
+      "id": "1430",
+      "name": "FastAPI",
+      "url": "https://github.com/fastapi/fastapi",
+      "description": "基于标准 Python 类型注解的现代 Web 框架，高性能异步、自动生成 OpenAPI 文档，AI 应用 API 首选",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "FastAPI",
+        "Python",
+        "Web 框架",
+        "API",
+        "异步"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "API 开发",
+          "Web 框架",
+          "后端"
+        ]
+      }
+    },
+    {
+      "id": "1431",
+      "name": "shadcn/ui",
+      "url": "https://github.com/shadcn-ui/ui",
+      "description": "可复制粘贴的 React 组件集合，基于 Radix UI 与 Tailwind CSS，强调可定制与代码所有权",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "shadcn/ui",
+        "React",
+        "组件库",
+        "Tailwind",
+        "前端"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "UI 组件",
+          "前端开发",
+          "设计系统"
+        ]
+      },
+      "aliases": [
+        "shadcn ui"
+      ]
+    },
+    {
+      "id": "1432",
+      "name": "Portainer",
+      "url": "https://github.com/portainer/portainer",
+      "description": "轻量容器管理 UI，让 Docker 与 Kubernetes 的管理变得简单，支持图形化运维",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Portainer",
+        "Docker",
+        "Kubernetes",
+        "容器",
+        "运维"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "容器管理",
+          "运维",
+          "可视化"
+        ]
+      }
     }
   ],
   "techCategories": [
