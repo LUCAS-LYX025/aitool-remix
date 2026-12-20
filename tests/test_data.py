@@ -845,6 +845,8 @@ ICON_GAPS: set[str] = {
     "Argo CD", "C4 model", "microservices.io", "YApi",
     # #224: 新分类里这几个站的 favicon 也是灰色占位块，同样只走在线兜底。
     "Arm CMSIS", "OWASP ASVS", "IETF", "OpenSCAP", "OpenSSL", "RT-Thread",
+    # v2.0.4 新增条目：icon.horse 对这些域名只返回灰色字母占位块，走在线兜底。
+    "Clockwise", "KillerPDF", "OpenPencil", "Pixlane", "Woodpecker CI",
 }
 
 

@@ -152,11 +152,15 @@ test('every bundled item resolves to a local icon (938/938, no letter placeholde
     } catch { return ''; }
   };
   const itemKeys = ['aiTools', 'prompts', 'skills', 'mcps', 'openClaw', 'testTools', 'learningSites'];
+  // Mirrors Python-side ICON_GAPS: these sites only return grey letter tiles,
+  // so they intentionally use the online favicon fallback with no bundled asset.
+  const iconGaps = new Set(['Clockwise', 'KillerPDF', 'OpenPencil', 'Pixlane', 'Woodpecker CI']);
   const missing = [];
   let total = 0;
   for (const key of itemKeys) {
     for (const item of D[key] || []) {
       total += 1;
+      if (iconGaps.has(item.name)) continue;
       const local = overrides[item.name] || byStem[slug(item.url || '')] || '';
       if (!local) missing.push(`${key}:${item.name}`);
     }
