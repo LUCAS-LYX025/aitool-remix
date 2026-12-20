@@ -40875,6 +40875,742 @@
           "安全审计"
         ]
       }
+    },
+    {
+      "id": "1433",
+      "name": "RAGFlow",
+      "url": "https://github.com/infiniflow/ragflow",
+      "description": "Agent 原生 RAG 引擎，融合文档解析、智能检索与引用，为 LLM 构建上下文层（v1.0）",
+      "category": "AI训练模型",
+      "tags": [
+        "RAGFlow",
+        "RAG",
+        "知识库",
+        "文档解析",
+        "Agent"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "RAG 检索",
+          "知识库",
+          "文档问答"
+        ]
+      },
+      "aliases": [
+        "RAG Flow"
+      ]
+    },
+    {
+      "id": "1434",
+      "name": "LightRAG",
+      "url": "https://github.com/HKUDS/LightRAG",
+      "description": "基于知识图谱的简单快速 RAG 框架，双层检索实体与概念，支持多后端存储（EMNLP2025）",
+      "category": "AI训练模型",
+      "tags": [
+        "LightRAG",
+        "RAG",
+        "知识图谱",
+        "检索",
+        "HKUDS"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "图检索",
+          "RAG",
+          "知识图谱"
+        ]
+      }
+    },
+    {
+      "id": "1435",
+      "name": "GraphRAG",
+      "url": "https://github.com/microsoft/graphrag",
+      "description": "微软开源的模块化图 RAG 框架，通过知识图谱做全局与局部检索",
+      "category": "AI训练模型",
+      "tags": [
+        "GraphRAG",
+        "RAG",
+        "知识图谱",
+        "微软",
+        "检索"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图检索",
+          "RAG",
+          "知识图谱"
+        ]
+      }
+    },
+    {
+      "id": "1436",
+      "name": "Graphiti",
+      "url": "https://github.com/getzep/graphiti",
+      "description": "为 AI Agent 构建实时知识图谱，支持增量更新与时序推理",
+      "category": "AI训练模型",
+      "tags": [
+        "Graphiti",
+        "知识图谱",
+        "Agent",
+        "实时",
+        "Zep"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "知识图谱",
+          "Agent 记忆",
+          "实时检索"
+        ]
+      }
+    },
+    {
+      "id": "1437",
+      "name": "PageIndex",
+      "url": "https://github.com/VectifyAI/PageIndex",
+      "description": "无向量的推理式 RAG 文档索引，用层级树+LLM 推理替代向量相似度检索",
+      "category": "AI训练模型",
+      "tags": [
+        "PageIndex",
+        "RAG",
+        "文档索引",
+        "无向量",
+        "推理"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "文档检索",
+          "RAG",
+          "推理式检索"
+        ]
+      }
+    },
+    {
+      "id": "1438",
+      "name": "MaxKB",
+      "url": "https://github.com/1Panel-dev/MaxKB",
+      "description": "企业级知识库 Agent 平台，内置 RAG、工作流编排与 MCP 工具（GPL-3.0）",
+      "category": "AI训练模型",
+      "tags": [
+        "MaxKB",
+        "知识库",
+        "RAG",
+        "Agent",
+        "1Panel"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "企业知识库",
+          "RAG",
+          "工作流"
+        ]
+      }
+    },
+    {
+      "id": "1439",
+      "name": "Open WebUI",
+      "url": "https://github.com/open-webui/open-webui",
+      "description": "用户友好的自托管 AI 界面，支持 Ollama/OpenAI 兼容接口、RAG 与多模型",
+      "category": "AI训练模型",
+      "tags": [
+        "Open WebUI",
+        "自托管",
+        "AI 界面",
+        "Ollama",
+        "多模型"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "AI 对话",
+          "自托管",
+          "RAG"
+        ]
+      },
+      "aliases": [
+        "OpenWebUI"
+      ]
+    },
+    {
+      "id": "1440",
+      "name": "DeerFlow",
+      "url": "https://github.com/bytedance/deer-flow",
+      "description": "字节开源的长程 SuperAgent 框架，集成沙箱、记忆、工具、子代理与消息网关",
+      "category": "AI训练模型",
+      "tags": [
+        "DeerFlow",
+        "SuperAgent",
+        "字节",
+        "多智能体",
+        "深度研究"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "深度研究",
+          "长程任务",
+          "多智能体"
+        ]
+      }
+    },
+    {
+      "id": "1441",
+      "name": "Milvus",
+      "url": "https://github.com/milvus-io/milvus",
+      "description": "高性能云原生向量数据库，面向可扩展的近似最近邻检索，生产级 RAG 首选",
+      "category": "AI训练模型",
+      "tags": [
+        "Milvus",
+        "向量数据库",
+        "ANN",
+        "云原生",
+        "RAG"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "向量检索",
+          "RAG",
+          "相似度搜索"
+        ]
+      }
+    },
+    {
+      "id": "1442",
+      "name": "Qdrant",
+      "url": "https://github.com/qdrant/qdrant",
+      "description": "Rust 编写的高性能大规模向量数据库，支持过滤检索与混合搜索",
+      "category": "AI训练模型",
+      "tags": [
+        "Qdrant",
+        "向量数据库",
+        "Rust",
+        "混合搜索"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "向量检索",
+          "相似度搜索",
+          "RAG"
+        ]
+      }
+    },
+    {
+      "id": "1443",
+      "name": "mem0",
+      "url": "https://github.com/mem0ai/mem0",
+      "description": "面向 AI Agent 的记忆层，为应用提供持久化上下文，即插即用、生产就绪",
+      "category": "AI训练模型",
+      "tags": [
+        "mem0",
+        "Agent 记忆",
+        "记忆层",
+        "上下文",
+        "持久化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent 记忆",
+          "上下文管理",
+          "持久化"
+        ]
+      }
+    },
+    {
+      "id": "1444",
+      "name": "Cognee",
+      "url": "https://github.com/topoteretes/cognee",
+      "description": "开源 Agent 记忆 SDK，用知识图谱与向量混合方式为 AI 构建结构化记忆",
+      "category": "AI训练模型",
+      "tags": [
+        "Cognee",
+        "Agent 记忆",
+        "知识图谱",
+        "SDK",
+        "RAG"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent 记忆",
+          "知识图谱",
+          "检索"
+        ]
+      }
+    },
+    {
+      "id": "1445",
+      "name": "Opik",
+      "url": "https://github.com/comet-ml/opik",
+      "description": "Comet 开源的 LLM 可观测与评测平台，追踪、LLM-as-judge 评测、提示优化与 Guardrails",
+      "category": "AI训练模型",
+      "tags": [
+        "Opik",
+        "可观测",
+        "评测",
+        "LLM",
+        "Comet"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "LLM 评测",
+          "可观测",
+          "Agent 追踪"
+        ]
+      }
+    },
+    {
+      "id": "1446",
+      "name": "Phoenix",
+      "url": "https://github.com/Arize-ai/phoenix",
+      "description": "基于 OpenTelemetry 的 AI 可观测与评测平台，追踪 LLM 与 RAG 应用",
+      "category": "AI训练模型",
+      "tags": [
+        "Phoenix",
+        "可观测",
+        "OpenTelemetry",
+        "评测",
+        "Arize"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "LLM 追踪",
+          "评测",
+          "RAG 诊断"
+        ]
+      }
+    },
+    {
+      "id": "1447",
+      "name": "LangWatch",
+      "url": "https://github.com/langwatch/langwatch",
+      "description": "开源 Agent 可观测与评测平台，支持追踪、评测与模拟",
+      "category": "AI训练模型",
+      "tags": [
+        "LangWatch",
+        "可观测",
+        "评测",
+        "Agent",
+        "模拟"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "Agent 评测",
+          "可观测",
+          "模拟"
+        ]
+      }
+    },
+    {
+      "id": "1448",
+      "name": "Laminar",
+      "url": "https://github.com/lmnr-ai/lmnr",
+      "description": "专为 AI Agent 设计的开源可观测平台，转录式追踪、SQL 查询与代码优先评测",
+      "category": "AI训练模型",
+      "tags": [
+        "Laminar",
+        "可观测",
+        "Agent",
+        "追踪",
+        "评测"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent 追踪",
+          "可观测",
+          "评测"
+        ]
+      }
+    },
+    {
+      "id": "1449",
+      "name": "Logfire",
+      "url": "https://github.com/pydantic/logfire",
+      "description": "Pydantic 出品的 production LLM/Agent 可观测平台，与 Pydantic AI 深度集成",
+      "category": "AI训练模型",
+      "tags": [
+        "Logfire",
+        "可观测",
+        "Pydantic",
+        "LLM",
+        "追踪"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "生产可观测",
+          "LLM 追踪",
+          "监控"
+        ]
+      }
+    },
+    {
+      "id": "1450",
+      "name": "Bifrost",
+      "url": "https://github.com/maximhq/bifrost",
+      "description": "高性能开源 AI 网关，统一 OpenAI 兼容 API 接入上万模型，故障转移/负载均衡/语义缓存",
+      "category": "AI训练模型",
+      "tags": [
+        "Bifrost",
+        "AI 网关",
+        "LLM 网关",
+        "MCP",
+        "高性能"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "模型网关",
+          "负载均衡",
+          "语义缓存"
+        ]
+      }
+    },
+    {
+      "id": "1451",
+      "name": "OmniRoute",
+      "url": "https://github.com/cheaper-inference/OmniRoute",
+      "description": "自托管 AI 网关，一个 OpenAI 兼容端点统一接入数百家模型供应商，路由/回退/token 压缩",
+      "category": "AI训练模型",
+      "tags": [
+        "OmniRoute",
+        "AI 网关",
+        "自托管",
+        "模型聚合",
+        "token 压缩"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "模型网关",
+          "自托管",
+          "路由"
+        ]
+      }
+    },
+    {
+      "id": "1452",
+      "name": "Mastra",
+      "url": "https://github.com/mastra-ai/mastra",
+      "description": "现代 TypeScript AI Agent 框架，内置模型路由、工作流、记忆与本地开发 UI",
+      "category": "AI训练模型",
+      "tags": [
+        "Mastra",
+        "TypeScript",
+        "Agent 框架",
+        "工作流",
+        "记忆"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent 开发",
+          "工作流",
+          "TypeScript"
+        ]
+      }
+    },
+    {
+      "id": "1453",
+      "name": "Agno",
+      "url": "https://github.com/agno-agi/agno",
+      "description": "Python Agent 平台，以 Agent/团队/工作流三原语构建，自带 AgentOS 运行时与 MCP",
+      "category": "AI训练模型",
+      "tags": [
+        "Agno",
+        "Python",
+        "Agent 框架",
+        "AgentOS",
+        "工作流"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent 开发",
+          "多智能体",
+          "工作流"
+        ]
+      }
+    },
+    {
+      "id": "1454",
+      "name": "claude-mem",
+      "url": "https://github.com/thedotmack/claude-mem",
+      "description": "为各类编码 Agent 提供跨会话持久上下文，自动捕获、压缩并注入相关记忆",
+      "category": "Skill",
+      "tags": [
+        "claude-mem",
+        "持久记忆",
+        "上下文",
+        "Claude Code",
+        "Agent"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "跨会话记忆",
+          "上下文管理",
+          "Agent Skill"
+        ]
+      }
+    },
+    {
+      "id": "1455",
+      "name": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "本地插件，把工具输出留在本地并用 SQLite FTS5 索引，只为 Agent 喂关键片段，省 99% 上下文",
+      "category": "Skill",
+      "tags": [
+        "context-mode",
+        "token 压缩",
+        "上下文",
+        "Claude Code",
+        "本地插件"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "部分",
+        "api": "不适用",
+        "chinese": "否",
+        "scenarios": [
+          "上下文压缩",
+          "token 节省",
+          "Agent Skill"
+        ]
+      }
+    },
+    {
+      "id": "1456",
+      "name": "rtk",
+      "url": "https://github.com/rtk-ai/rtk",
+      "description": "CLI 代理，在 AI 编程 Agent 读取命令输出前压缩，减少常见开发命令 60%+ token 消耗",
+      "category": "Skill",
+      "tags": [
+        "rtk",
+        "token 压缩",
+        "CLI",
+        "编码 Agent",
+        "效率"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "否",
+        "scenarios": [
+          "token 节省",
+          "命令压缩",
+          "Agent 效率"
+        ]
+      }
+    },
+    {
+      "id": "1457",
+      "name": "archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "description": "让编程 Agent 把想法、方案或代码库变成可交互、可分享的 HTML 图解",
+      "category": "AI训练模型",
+      "tags": [
+        "archify",
+        "架构图",
+        "图解",
+        "Agent",
+        "可视化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "架构可视化",
+          "代码图解",
+          "Agent Skill"
+        ]
+      },
+      "aliases": [
+        "Archify"
+      ]
+    },
+    {
+      "id": "1458",
+      "name": "HyperFrames",
+      "url": "https://github.com/heygen-com/hyperframes",
+      "description": "把 HTML/CSS 与可寻址动画编译成确定性 MP4，面向用代码造视频的开发者与 Agent",
+      "category": "AI训练模型",
+      "tags": [
+        "HyperFrames",
+        "视频生成",
+        "动画",
+        "HTML/CSS",
+        "HeyGen"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "代码视频",
+          "动画生成",
+          "视频编辑"
+        ]
+      }
+    },
+    {
+      "id": "1459",
+      "name": "autoresearch",
+      "url": "https://github.com/karpathy/autoresearch",
+      "description": "Karpathy 开源的轻量研究框架，让 AI Agent 在单卡上自主改代码、跑实验、按指标保留结果",
+      "category": "AI训练模型",
+      "tags": [
+        "autoresearch",
+        "AI 研究",
+        "单卡训练",
+        "Agent",
+        "karpathy"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "未知",
+        "api": "不适用",
+        "chinese": "否",
+        "scenarios": [
+          "自主研究",
+          "LLM 训练",
+          "实验框架"
+        ]
+      }
+    },
+    {
+      "id": "1460",
+      "name": "LoopForge",
+      "url": "https://github.com/Tencent/LoopForge",
+      "description": "腾讯开源的云端自进化研发平台，面向团队多人协同，用 Main Bot + 共享工作区 + 五层 SOP 流水线交付",
+      "category": "AI训练模型",
+      "tags": [
+        "LoopForge",
+        "腾讯",
+        "研发平台",
+        "多智能体",
+        "代码评审"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "团队协作",
+          "研发交付",
+          "Coding Agent"
+        ]
+      }
+    },
+    {
+      "id": "1461",
+      "name": "Open Code Review",
+      "url": "https://github.com/alibaba/open-code-review",
+      "description": "阿里内部用了两年的 AI 代码评审工具，Go 编写，发现上百万缺陷后开源",
+      "category": "Skill",
+      "tags": [
+        "Open Code Review",
+        "代码评审",
+        "阿里",
+        "Go",
+        "代码质量"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "代码评审",
+          "代码质量",
+          "CI 集成"
+        ]
+      },
+      "aliases": [
+        "OCR Review"
+      ]
     }
   ],
   "resourceCategories": [
@@ -41937,6 +42673,396 @@
           "容器管理",
           "运维",
           "可视化"
+        ]
+      }
+    },
+    {
+      "id": "1462",
+      "name": "MarkItDown",
+      "url": "https://github.com/microsoft/markitdown",
+      "description": "微软开源工具，把 Office 文档、PDF、图片等转成 Markdown，LLM  ingestion 默认第一步",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "MarkItDown",
+        "Markdown",
+        "文档转换",
+        "微软",
+        "Python"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "文档转换",
+          "Markdown",
+          "数据预处理"
+        ]
+      }
+    },
+    {
+      "id": "1463",
+      "name": "MinerU",
+      "url": "https://github.com/opendatalab/MinerU",
+      "description": "复杂 PDF/Office 文档结构化解析，保留表格与公式，面向 Agent 的命令行文档读取器",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "MinerU",
+        "PDF",
+        "文档解析",
+        "OCR",
+        "结构化"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "部分",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "文档解析",
+          "PDF 结构化",
+          "OCR"
+        ]
+      }
+    },
+    {
+      "id": "1464",
+      "name": "Docling",
+      "url": "https://github.com/docling-project/docling",
+      "description": "文档解析 Python 库，带强文档模型，PDF/Office 转结构化数据供 GenAI 使用",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "Docling",
+        "文档解析",
+        "Python",
+        "PDF",
+        "RAG"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "文档解析",
+          "结构化",
+          "RAG 预处理"
+        ]
+      }
+    },
+    {
+      "id": "1465",
+      "name": "Crawl4AI",
+      "url": "https://github.com/unclecode/crawl4ai",
+      "description": "面向 AI Agent 的开源网页爬取与抽取工具，可自托管、输出 LLM 友好的 Markdown",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Crawl4AI",
+        "网页爬取",
+        "爬虫",
+        "AI Agent",
+        "抽取"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "网页爬取",
+          "数据抽取",
+          "RAG 数据"
+        ]
+      }
+    },
+    {
+      "id": "1466",
+      "name": "Haystack",
+      "url": "https://github.com/deepset-ai/haystack",
+      "description": "开源 AI 编排框架，用于构建 RAG、搜索与 Agent 应用，组件化可检视",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Haystack",
+        "RAG",
+        "编排框架",
+        "搜索",
+        "Python"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "RAG 框架",
+          "搜索",
+          "Agent 编排"
+        ]
+      }
+    },
+    {
+      "id": "1467",
+      "name": "pgvector",
+      "url": "https://github.com/pgvector/pgvector",
+      "description": "PostgreSQL 的开源向量相似度搜索扩展，RAG 与 AI 应用主流选择",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "pgvector",
+        "PostgreSQL",
+        "向量数据库",
+        "扩展",
+        "相似度搜索"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "向量检索",
+          "Postgres",
+          "相似度搜索"
+        ]
+      }
+    },
+    {
+      "id": "1468",
+      "name": "xerj",
+      "url": "https://github.com/xerj-org/xerj",
+      "description": "单二进制 Rust 搜索引擎与 MCP 服务，索引代码/文档/日志，支持 BM25/向量/混合检索",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "xerj",
+        "搜索引擎",
+        "Rust",
+        "MCP",
+        "混合检索"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "全文搜索",
+          "Agent 记忆",
+          "RAG"
+        ]
+      }
+    },
+    {
+      "id": "1469",
+      "name": "qmd",
+      "url": "https://github.com/tobi/qmd",
+      "description": "本地 Markdown/文档混合搜索 CLI，带 MCP 服务，离线可跑",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "qmd",
+        "本地搜索",
+        "Markdown",
+        "CLI",
+        "MCP"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "本地搜索",
+          "知识库检索",
+          "MCP"
+        ]
+      }
+    },
+    {
+      "id": "1470",
+      "name": "ParadeDB",
+      "url": "https://github.com/paradedb/paradedb",
+      "description": "基于 Postgres 的搜索数据库，一套库同时做业务数据、全文与向量混合检索",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "ParadeDB",
+        "PostgreSQL",
+        "全文搜索",
+        "向量检索",
+        "数据库"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "混合搜索",
+          "Postgres",
+          "数据库"
+        ]
+      }
+    },
+    {
+      "id": "1471",
+      "name": "zvec",
+      "url": "https://github.com/alibaba/zvec",
+      "description": "阿里开源的轻量进程内向量数据库，快速低开销，适合本地与边缘 RAG",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "zvec",
+        "向量数据库",
+        "阿里",
+        "进程内",
+        "C++"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "是",
+        "scenarios": [
+          "向量检索",
+          "本地 RAG",
+          "嵌入式"
+        ]
+      }
+    },
+    {
+      "id": "1472",
+      "name": "Unstructured",
+      "url": "https://github.com/Unstructured-IO/unstructured",
+      "description": "开源文档 ETL，把复杂文档转成结构化数据供 LLM 使用，支持分区/清洗/分块/嵌入",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "Unstructured",
+        "文档 ETL",
+        "数据预处理",
+        "RAG",
+        "结构化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "文档 ETL",
+          "数据预处理",
+          "RAG"
+        ]
+      }
+    },
+    {
+      "id": "1473",
+      "name": "PaddleOCR",
+      "url": "https://github.com/PaddlePaddle/PaddleOCR",
+      "description": "百度开源的轻量 OCR 工具包，支持 100+ 语言，把 PDF/图片转成结构化数据",
+      "category": "开发工具",
+      "subcategory": "数据文档",
+      "tags": [
+        "PaddleOCR",
+        "OCR",
+        "百度",
+        "文档解析",
+        "中文"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "OCR",
+          "文字识别",
+          "文档解析"
+        ]
+      }
+    },
+    {
+      "id": "1474",
+      "name": "Uptime Kuma",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "description": "自建网站监控工具，支持 HTTP/TCP/PING/DNS 监控与多渠道告警，可视化状态页",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Uptime Kuma",
+        "监控",
+        "自托管",
+        "告警",
+        "运维"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "不适用",
+        "chinese": "部分",
+        "scenarios": [
+          "网站监控",
+          "可用性",
+          "告警"
+        ]
+      }
+    },
+    {
+      "id": "1475",
+      "name": "Memos",
+      "url": "https://github.com/usememos/memos",
+      "description": "开源自托管的轻量笔记与知识库，无广告、可私有部署",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "Memos",
+        "笔记",
+        "知识库",
+        "自托管",
+        "Go"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "笔记",
+          "知识库",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "1476",
+      "name": "PicList",
+      "url": "https://github.com/Kuingsmile/PicList",
+      "description": "基于 PicGo 的图片上传与管理工具，支持多图床与自动链接",
+      "category": "开发工具",
+      "subcategory": "开发工具",
+      "tags": [
+        "PicList",
+        "图床",
+        "图片管理",
+        "PicGo",
+        "效率"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "图床",
+          "图片上传",
+          "效率工具"
         ]
       }
     }
