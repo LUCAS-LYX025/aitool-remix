@@ -1,0 +1,36 @@
+name: CDN Warm
+
+# Cold-cache guard (#271 follow-up): the Streamlit Cloud fallback mirrors
+# static/ assets on jsDelivr at @CDN_VERSION (an immutable tag). A freshly
+# pushed tag is not cached yet — the first origin fetch returns 404, and the
+# UI renders completely unstyled during that window. Warm the cache as soon as
+# a release tag lands, before any real user hits the app.
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-tags: true  # check_cdn_version.py verifies the pinned tag's static/ tree
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Verify CDN tag matches this checkout
+        run: python3 scripts/check_cdn_version.py
+
+      - name: Warm critical render assets (CSS / SVG / backgrounds)
+        run: python3 scripts/warm_cdn.py --core --concurrency 8 --retries 5 --timeout 30
+
+      - name: Warm remaining static assets (icons / covers / promo)
+        run: python3 scripts/warm_cdn.py --concurrency 12 --retries 5 --timeout 30
