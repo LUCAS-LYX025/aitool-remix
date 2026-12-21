@@ -847,6 +847,8 @@ ICON_GAPS: set[str] = {
     "Arm CMSIS", "OWASP ASVS", "IETF", "OpenSCAP", "OpenSSL", "RT-Thread",
     # v2.0.4 新增条目：icon.horse 对这些域名只返回灰色字母占位块，走在线兜底。
     "Clockwise", "KillerPDF", "OpenPencil", "Pixlane", "Woodpecker CI",
+    # v2.0.5 新增条目：这些域名只返回灰色字母占位块或无 favicon，走在线兜底。
+    "Thine", "Better Analyst", "Craft Anything", "jq",
 }
 
 
