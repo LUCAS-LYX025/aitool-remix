@@ -24,7 +24,7 @@
 
 ## 一、浏览、搜索与筛选
 
-**做什么**：把 1922 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
+**做什么**：把 1923 个条目收进一张卡片墙，每条写清楚用途和标签。顶部一排栏目，进入后可按分类 pills 和关键词把范围迅速缩小，是打开应用后的第一个页面。
 
 **怎么用**：
 
@@ -204,7 +204,7 @@
 | --- | --- |
 | 启动方式 | 按 [README 快速开始](../README.md#快速开始) 启动 Streamlit 版（全功能）或直接打开静态版 `index.html`；两端都有对比面板与快报页面，静态端用快照、Streamlit 端实时抓取 |
 | 采集环境 | 本地 Playwright + Chromium 真实操作逐帧截图合成；栏目截图 1440×960、动图 1200×714（方案中心侧栏在 ≥992px 常驻） |
-| 数据来源 | 仓库内 `data.json`，1922 个工具条目 + 114 个开源项目（其中高星精选 44 个）；静态版收藏 / 标签存浏览器 `localStorage`，也可登录 WorkBuddy 账号同步到云端，Streamlit 版存当前会话 |
+| 数据来源 | 仓库内 `data.json`，1923 个工具条目 + 118 个开源项目（其中高星精选 44 个）；静态版收藏 / 标签存浏览器 `localStorage`，也可登录 WorkBuddy 账号同步到云端，Streamlit 版存当前会话 |
 | 素材位置 | `docs/screenshots/*.jpg`（含新增 `12_oss_projects.jpg` / `13_news.jpg`）、`docs/screenshots/*.gif` |
 | 动图清单 | `demo-main.gif`（含高星分组 tab）、`tutorial-recipe.gif`、`tutorial-decision.gif`、`tutorial-deeplink.gif`、`tutorial-workspace.gif` |
 | 一键重录 | `python3 scripts/record_screenshots.py`（需 `pip install playwright && playwright install chromium`，脚本会自动拉起静态服务与 Streamlit）；没有内置 Chromium 时可设 `PW_CHROME_EXECUTABLE` 指向本机 Chrome。`--check` 校验素材时效 + DOM 契约（栏目列表与 12 个资源数组的总数，见 `docs/screenshots/.manifest.json`），UI 改版后必须重录 |
