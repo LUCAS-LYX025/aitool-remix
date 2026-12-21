@@ -30857,6 +30857,36 @@ window.APP_DATA = {
           "数据集成"
         ]
       }
+    },
+    {
+      "id": "1511",
+      "name": "SealedIn",
+      "url": "https://sealedin.ai/",
+      "description": "免注册的隐私向 AI 模型路由，无需账号或邮箱即可调用无审查与 abliterated 模型；公开 MCP 端点可免 Key 发现模型、价格与 API 文档，推理单独预付费",
+      "category": "AI开发平台",
+      "tags": [
+        "AI路由",
+        "MCP",
+        "隐私保护",
+        "免注册",
+        "无审查模型"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "模型路由",
+          "MCP模型发现",
+          "免注册调用",
+          "无审查模型"
+        ]
+      },
+      "aliases": [
+        "SealedIn AI router",
+        "sealedin.ai"
+      ]
     }
   ],
   "aiResources": [
@@ -47598,6 +47628,98 @@ window.APP_DATA = {
       "articleTitle": "把 Claude/GPT 接进飞书、Telegram、Discord：一条命令跑起来的 OpenClaw 部署工具",
       "ghDesc": "ClawdBot / OpenClaw 一键部署工具",
       "localCover": "oss-covers/miaoxworld-OpenClawInstaller.webp"
+    },
+    {
+      "id": "o122",
+      "name": "CC Switch",
+      "url": "https://github.com/farion1231/cc-switch",
+      "description": "Tauri+Rust 跨平台桌面面板，集中管理 12 款编程 CLI 的 Provider、MCP 与 Skills，支持直连/路由/聚合三种模式",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Rust",
+        "Tauri",
+        "claude-code",
+        "provider-manager",
+        "mcp"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/170597324",
+      "githubUrl": "https://github.com/farion1231/cc-switch",
+      "cover": "https://opengraph.githubassets.com/1/farion1231/cc-switch",
+      "createdAt": "2025-08-04",
+      "stars": 162822,
+      "isNew": true,
+      "articleTitle": "CC Switch 实测：Claude Code、Codex、Gemini 的 Provider 配置集中管理",
+      "ghDesc": "A cross-platform desktop All-in-One assistant for Claude Code, Codex, OpenCode, DeepSeek Harness.",
+      "localCover": "oss-covers/farion1231-cc-switch.webp"
+    },
+    {
+      "id": "o123",
+      "name": "OpenMontage",
+      "url": "https://github.com/OpenMontageInc/OpenMontage",
+      "description": "开源 AI 视频制作框架，在编程助手里用自然语言跑完 12 条视频流水线，Remotion/HyperFrames 双引擎加四重质量门禁",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "ai-video",
+        "remotion",
+        "agent-skills",
+        "ffmpeg"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/170044867",
+      "githubUrl": "https://github.com/OpenMontageInc/OpenMontage",
+      "cover": "https://opengraph.githubassets.com/1/OpenMontageInc/OpenMontage",
+      "createdAt": "2026-03-29",
+      "stars": 90067,
+      "isNew": true,
+      "articleTitle": "OpenMontage 实测：在编程助手里用自然语言跑完 12 条视频流水线",
+      "ghDesc": "Create and edit videos with AI agents. An open-source video production system.",
+      "localCover": "oss-covers/OpenMontageInc-OpenMontage.webp"
+    },
+    {
+      "id": "o124",
+      "name": "Omnigent",
+      "url": "https://github.com/omnigent-ai/omnigent",
+      "description": "元编排层 meta-harness，统一托管 Claude Code/Codex 等 Agent，提供沙箱隔离、三级策略、预算控制与多端实时协作",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "agent-framework",
+        "orchestration",
+        "sandbox",
+        "governance"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/170349750",
+      "githubUrl": "https://github.com/omnigent-ai/omnigent",
+      "cover": "https://opengraph.githubassets.com/1/omnigent-ai/omnigent",
+      "createdAt": "2026-06-13",
+      "stars": 11900,
+      "isNew": true,
+      "articleTitle": "Omnigent 实测：把 Claude Code、Codex 的 Agent 统一托管",
+      "ghDesc": "Open-source AI agent framework and meta-harness: orchestrate Claude Code, Codex, Cursor, Pi with policies and sandboxing.",
+      "localCover": "oss-covers/omnigent-ai-omnigent.webp"
+    },
+    {
+      "id": "o125",
+      "name": "taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill",
+      "description": "给 Claude Code/Cursor 装一套前端审美规范的 Agent Skill，基于 247 个精选网站研究的六步流程生成有品位的落地页",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "agent-skills",
+        "design",
+        "claude-code",
+        "frontend"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/169942702",
+      "githubUrl": "https://github.com/Leonxlnx/taste-skill",
+      "cover": "https://opengraph.githubassets.com/1/Leonxlnx/taste-skill",
+      "createdAt": "2026-02-19",
+      "stars": 131762,
+      "isNew": true,
+      "articleTitle": "taste-skill 实测：给 Claude Code 配一套前端审美规范",
+      "ghDesc": "Agent skills that give coding agents taste: art direction, reference images and a browser self-check loop.",
+      "localCover": "oss-covers/Leonxlnx-taste-skill.webp"
     }
   ],
   "ossCategories": [
@@ -51378,6 +51500,7 @@ window.APP_DATA = {
     "scribblediffusion-com": "icons/scribblediffusion-com.png",
     "sdk-vercel-ai": "icons/sdk-vercel-ai.png",
     "seaart-ai": "icons/seaart-ai.png",
+    "sealedin-ai": "icons/sealedin-ai.png",
     "sealreply-com": "icons/sealreply-com.png",
     "searxng-org": "icons/searxng-org.png",
     "seavideo-tv": "icons/seavideo-tv.png",
