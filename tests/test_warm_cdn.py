@@ -55,7 +55,8 @@ def test_collect_files_core_is_subset():
         (200, "image/webp", b"RIFF....", True),
         (404, "text/html", b"<html>404</html>", False),
         (200, "text/html", b"<html>error</html>", False),
-        (200, "application/json", b'{"error":"not found"}', False),
+        (200, "application/json", b'{"seeds":[]}', True),  # valid JSON asset
+        (200, "application/json", b"Couldn't find the requested file", False),
         (200, "text/plain", b"Couldn't find the requested file", False),
         (500, "text/css", b"", False),
     ],
