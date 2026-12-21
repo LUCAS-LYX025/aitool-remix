@@ -30425,6 +30425,438 @@ window.APP_DATA = {
           "项目任务协调"
         ]
       }
+    },
+    {
+      "id": "1493",
+      "name": "Browser Use",
+      "url": "https://github.com/browser-use/browser-use",
+      "description": "开源 AI 浏览器自动化框架，让智能体访问网页、点击、填表与提取结构化数据，支持云端与本地部署",
+      "category": "AI智能体",
+      "tags": [
+        "智能体",
+        "浏览器",
+        "自动化",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "网页自动化",
+          "数据采集",
+          "智能体框架"
+        ]
+      }
+    },
+    {
+      "id": "1494",
+      "name": "Wispr Flow",
+      "url": "https://wisprflow.ai/",
+      "description": "AI 语音听写工具，按住说话即可把口语转成干净文字并自动润色，支持跨应用全局输入与自定义词库",
+      "category": "AI办公",
+      "tags": [
+        "听写",
+        "语音输入",
+        "效率",
+        "润色"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "语音输入",
+          "跨应用听写",
+          "文字润色"
+        ]
+      }
+    },
+    {
+      "id": "1495",
+      "name": "Superwhisper",
+      "url": "https://superwhisper.com/",
+      "description": "离线优先的 macOS 语音听写工具，本地运行语音模型保护隐私，内置多场景脚本可一键整理为邮件、笔记或消息",
+      "category": "AI办公",
+      "tags": [
+        "听写",
+        "离线",
+        "隐私",
+        "macOS"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "离线听写",
+          "隐私场景",
+          "格式整理"
+        ]
+      }
+    },
+    {
+      "id": "1496",
+      "name": "Aqua Voice",
+      "url": "https://aquavoice.com/",
+      "description": "AI 语音输入工具，主打高准确率与无限量听写，说话即可在任意应用中得到连贯文字，支持多语言混合",
+      "category": "AI办公",
+      "tags": [
+        "听写",
+        "语音输入",
+        "多语言",
+        "效率"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "语音输入",
+          "多语言听写",
+          "长文本"
+        ]
+      }
+    },
+    {
+      "id": "1497",
+      "name": "TwinMind",
+      "url": "https://twinmind.com/",
+      "description": "AI 会议与对话记录助手，在桌面、手机与浏览器后台聆听讲座、访谈和面谈，自动生成结构化笔记、转写与待办",
+      "category": "AI办公",
+      "tags": [
+        "会议",
+        "记录",
+        "转写",
+        "笔记"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "会议记录",
+          "讲座转写",
+          "待办提取"
+        ]
+      }
+    },
+    {
+      "id": "1498",
+      "name": "Thine",
+      "url": "https://thine.app/",
+      "description": "免费 AI 记事应用，早上开启一次即可在 iPhone 或 Apple Watch 后台全天聆听，把每段对话自动整理成带转写与待办的独立笔记",
+      "category": "AI办公",
+      "tags": [
+        "笔记",
+        "听写",
+        "iOS",
+        "后台记录"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "全天候记录",
+          "对话转写",
+          "待办管理"
+        ]
+      }
+    },
+    {
+      "id": "1499",
+      "name": "Sembly AI",
+      "url": "https://sembly.ai/",
+      "description": "AI 会议助手，自动加入并录制 Zoom/Meet/Teams 会议，生成多语言转写、摘要与洞察，并支持全局会议内容检索",
+      "category": "AI办公",
+      "tags": [
+        "会议",
+        "转写",
+        "摘要",
+        "检索"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "会议纪要",
+          "多语言转写",
+          "会议检索"
+        ]
+      }
+    },
+    {
+      "id": "1500",
+      "name": "Hitem 3D",
+      "url": "https://hitem3d.ai/",
+      "description": "单张图片生成高清 3D 模型的 AI 工具，面向电商与游戏资产制作，输出带纹理的可编辑网格",
+      "category": "AI图像",
+      "tags": [
+        "3D生成",
+        "图生3D",
+        "电商",
+        "游戏"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "3D建模",
+          "图生模型",
+          "资产制作"
+        ]
+      }
+    },
+    {
+      "id": "1501",
+      "name": "Pixelfox AI",
+      "url": "https://pixelfox.ai/",
+      "description": "免注册的多合一 AI 图像与视频编辑套件，提供抠图、改图、画质增强与视频处理等常用功能",
+      "category": "AI图像",
+      "tags": [
+        "图片编辑",
+        "视频编辑",
+        "抠图",
+        "增强"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "图片编辑",
+          "视频处理",
+          "画质增强"
+        ]
+      }
+    },
+    {
+      "id": "1502",
+      "name": "Unwatermark",
+      "url": "https://unwatermark.ai/",
+      "description": "极简 AI 去水印工具，通过智能重绘去除图片与视频中的水印、文字和多余对象，保留背景自然过渡",
+      "category": "AI图像",
+      "tags": [
+        "去水印",
+        "重绘",
+        "图片",
+        "视频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "图片去水印",
+          "视频去水印",
+          "对象移除"
+        ]
+      }
+    },
+    {
+      "id": "1503",
+      "name": "Lynote",
+      "url": "https://lynote.ai/",
+      "description": "面向写作场景的 AI 改写器，集成文本拟人化与多模型检测，从句式和节奏层面改写并高亮 AI 生成占比与风险评分",
+      "category": "AI写作",
+      "tags": [
+        "改写",
+        "降重",
+        "AI检测",
+        "写作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "文本改写",
+          "AI检测",
+          "降重润色"
+        ]
+      }
+    },
+    {
+      "id": "1504",
+      "name": "Rosebud AI",
+      "url": "https://rosebud.ai/",
+      "description": "用自然语言生成可玩游戏的 AI 创作平台，输入提示词即可产出游戏素材、角色与世界，支持在浏览器直接试玩",
+      "category": "AI编程",
+      "tags": [
+        "游戏",
+        "生成",
+        "素材",
+        "创作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "游戏生成",
+          "素材创作",
+          "快速原型"
+        ]
+      }
+    },
+    {
+      "id": "1505",
+      "name": "Submagic",
+      "url": "https://www.submagic.co/",
+      "description": "AI 短视频剪辑工具，自动为长视频切片、生成动态字幕与特效，面向社媒创作者批量产出竖屏短视频",
+      "category": "AI视频",
+      "tags": [
+        "短视频",
+        "字幕",
+        "剪辑",
+        "社媒"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "短视频剪辑",
+          "自动字幕",
+          "社媒运营"
+        ]
+      }
+    },
+    {
+      "id": "1506",
+      "name": "MovieFlow",
+      "url": "https://moveflow.tech/",
+      "description": "节点式画布的 AI 视频创作平台，把脚本、分镜、图片、视频与音频组织在可复用工作流中，适合专业影视流程",
+      "category": "AI视频",
+      "tags": [
+        "视频",
+        "工作流",
+        "分镜",
+        "节点画布"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "视频工作流",
+          "分镜管理",
+          "批量生成"
+        ]
+      }
+    },
+    {
+      "id": "1507",
+      "name": "Better Analyst",
+      "url": "https://betteranalyst.ai/",
+      "description": "对话式 AI 数据分析工具，上传表格用自然语言提问即可生成图表与洞察，免代码完成数据清洗与可视化",
+      "category": "AI办公",
+      "tags": [
+        "数据分析",
+        "可视化",
+        "表格",
+        "对话"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "数据分析",
+          "图表生成",
+          "表格问答"
+        ]
+      }
+    },
+    {
+      "id": "1508",
+      "name": "Hex",
+      "url": "https://hex.tech/",
+      "description": "面向数据团队的协作式 Notebook 平台，融合 SQL、Python 与 AI 助手，可把分析结果发布为可交互的数据应用",
+      "category": "AI开发平台",
+      "tags": [
+        "Notebook",
+        "数据",
+        "协作",
+        "AI助手"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "数据分析",
+          "协作 notebook",
+          "数据应用"
+        ]
+      }
+    },
+    {
+      "id": "1509",
+      "name": "Craft Anything",
+      "url": "https://craftanything.com/",
+      "description": "AI 逆向与重建工具，可观察任意网站、应用或游戏的实现方式并辅助复刻，帮助开发者学习并快速搭建同类产品",
+      "category": "AI编程",
+      "tags": [
+        "逆向",
+        "复刻",
+        "学习",
+        "开发"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "网站复刻",
+          "实现分析",
+          "快速原型"
+        ]
+      }
+    },
+    {
+      "id": "1510",
+      "name": "Medplum",
+      "url": "https://www.medplum.com/",
+      "description": "开源医疗 FHIR 开发平台，提供合规后端、患者数据 API 与开发者工具，帮助快速构建医疗健康应用",
+      "category": "AI开发平台",
+      "tags": [
+        "医疗",
+        "FHIR",
+        "开源",
+        "后端"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "医疗应用",
+          "FHIR后端",
+          "数据集成"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -36528,6 +36960,321 @@ window.APP_DATA = {
         ]
       },
       "subcategory": "开发工具"
+    },
+    {
+      "id": "1478",
+      "name": "fzf",
+      "url": "https://github.com/junegunn/fzf",
+      "description": "开源命令行模糊查找工具，可在文件、历史命令、分支等任意列表中快速交互筛选，是终端工作流的高频效率组件",
+      "category": "开发工具",
+      "tags": [
+        "终端",
+        "模糊查找",
+        "开源",
+        "CLI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文件查找",
+          "命令历史",
+          "交互筛选"
+        ]
+      }
+    },
+    {
+      "id": "1479",
+      "name": "ripgrep",
+      "url": "https://github.com/BurntSushi/ripgrep",
+      "description": "Rust 编写的递归文本搜索工具，默认遵循 gitignore、速度极快，是 grep 在现代代码仓库中的高效替代品",
+      "category": "开发工具",
+      "tags": [
+        "搜索",
+        "Rust",
+        "开源",
+        "CLI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "代码搜索",
+          "文本检索",
+          "批量查找"
+        ]
+      }
+    },
+    {
+      "id": "1480",
+      "name": "fd",
+      "url": "https://github.com/sharkdp/fd",
+      "description": "开源命令行文件查找工具，语法更简洁、默认忽略隐藏与 gitignore 项，是 find 的现代化替代",
+      "category": "开发工具",
+      "tags": [
+        "文件查找",
+        "Rust",
+        "开源",
+        "CLI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文件查找",
+          "批量操作",
+          "终端效率"
+        ]
+      }
+    },
+    {
+      "id": "1481",
+      "name": "bat",
+      "url": "https://github.com/sharkdp/bat",
+      "description": "带语法高亮与 Git 变更标记的 cat 替代工具，支持自动分页与行号显示，让终端查看代码更清晰",
+      "category": "开发工具",
+      "tags": [
+        "终端",
+        "开源",
+        "CLI",
+        "高亮"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文件查看",
+          "语法高亮",
+          "终端阅读"
+        ]
+      }
+    },
+    {
+      "id": "1482",
+      "name": "delta",
+      "url": "https://github.com/dandavison/delta",
+      "description": "开源 Git 差异与 blame 增强工具，提供语法高亮、并排对比与行内高亮，显著改善终端下的代码审查体验",
+      "category": "开发工具",
+      "tags": [
+        "Git",
+        "diff",
+        "开源",
+        "代码审查"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "代码审查",
+          "差异对比",
+          "终端展示"
+        ]
+      }
+    },
+    {
+      "id": "1483",
+      "name": "Alacritty",
+      "url": "https://alacritty.org/",
+      "description": "Rust 编写的 GPU 加速终端模拟器，跨平台、配置简单且性能出色，专注速度与可移植性",
+      "category": "开发工具",
+      "tags": [
+        "终端",
+        "Rust",
+        "开源",
+        "GPU"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "终端模拟",
+          "性能优化",
+          "跨平台"
+        ]
+      }
+    },
+    {
+      "id": "1484",
+      "name": "WezTerm",
+      "url": "https://wezfurlong.org/wezterm/",
+      "description": "Rust 编写的跨平台终端模拟器与多路复用器，内置 GPU 渲染、标签页、分屏与 Lua 配置，支持 macOS/Linux/Windows",
+      "category": "开发工具",
+      "tags": [
+        "终端",
+        "Rust",
+        "开源",
+        "多路复用"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "终端模拟",
+          "分屏多标签",
+          "跨平台"
+        ]
+      }
+    },
+    {
+      "id": "1485",
+      "name": "Starship",
+      "url": "https://starship.rs/",
+      "description": "跨 Shell 的轻量命令行提示符工具，用 Rust 编写，根据当前目录与 Git 状态智能显示信息，开箱即用且高度可定制",
+      "category": "开发工具",
+      "tags": [
+        "Shell",
+        "提示符",
+        "开源",
+        "Rust"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "终端提示符",
+          "Git状态",
+          "跨Shell"
+        ]
+      }
+    },
+    {
+      "id": "1486",
+      "name": "eza",
+      "url": "https://eza.rocks/",
+      "description": "现代 ls 替代品，用 Rust 编写，提供彩色输出、Git 状态集成、树形视图与更合理的信息排序",
+      "category": "开发工具",
+      "tags": [
+        "终端",
+        "文件列表",
+        "开源",
+        "Rust"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "文件列表",
+          "目录浏览",
+          "Git集成"
+        ]
+      }
+    },
+    {
+      "id": "1487",
+      "name": "jq",
+      "url": "https://jqlang.org/",
+      "description": "轻量级命令行 JSON 处理器，可用简洁表达式切片、过滤、映射与转换 JSON 数据，是脚本与 API 调试的常用工具",
+      "category": "开发工具",
+      "tags": [
+        "JSON",
+        "CLI",
+        "开源",
+        "数据处理"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "JSON处理",
+          "数据转换",
+          "脚本调试"
+        ]
+      }
+    },
+    {
+      "id": "1488",
+      "name": "GitButler",
+      "url": "https://gitbutler.com/",
+      "description": "面向多分支并行开发的 Git 客户端，可在同一工作区同时处理多个虚拟分支，并提供完整撤销历史",
+      "category": "开发工具",
+      "tags": [
+        "Git",
+        "开源",
+        "分支管理",
+        "客户端"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "并行分支",
+          "版本管理",
+          "代码协作"
+        ]
+      }
+    },
+    {
+      "id": "1489",
+      "name": "code-server",
+      "url": "https://coder.com/",
+      "description": "在任意服务器上运行 VS Code 并通过浏览器访问，支持平板或低配设备远程编码，保持与桌面版一致的扩展生态",
+      "category": "开发工具",
+      "tags": [
+        "IDE",
+        "远程",
+        "开源",
+        "浏览器"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "远程开发",
+          "浏览器IDE",
+          "跨设备编码"
+        ]
+      }
+    },
+    {
+      "id": "1490",
+      "name": "Uniterm",
+      "url": "https://github.com/ys-ll/uniterm",
+      "description": "Go 编写的跨平台终端，统一支持 SSH、RDP、SFTP、数据库、Kubernetes 等 30 多种协议，内置 AI 智能体执行多轮命令",
+      "category": "开发工具",
+      "tags": [
+        "终端",
+        "多协议",
+        "开源",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "多协议连接",
+          "运维终端",
+          "AI辅助"
+        ]
+      },
+      "aliases": [
+        "kty"
+      ]
     }
   ],
   "testTools": [
@@ -37932,6 +38679,30 @@ window.APP_DATA = {
           "移动端 E2E",
           "React Native 测试",
           "CI 集成"
+        ]
+      }
+    },
+    {
+      "id": "tt59",
+      "name": "dev-proxy",
+      "url": "https://github.com/dotnet/dev-proxy",
+      "description": "微软开源的命令行 HTTP 调试代理，可模拟 API 故障、限流与延迟等混沌场景，用于测试应用在异常网络与服务端表现",
+      "category": "接口/自动化测试工具",
+      "tags": [
+        "API测试",
+        "混沌工程",
+        "开源",
+        "代理"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "故障注入",
+          "接口测试",
+          "混沌验证"
         ]
       }
     }
@@ -39457,6 +40228,198 @@ window.APP_DATA = {
           "MCP服务"
         ]
       }
+    },
+    {
+      "id": "dev31",
+      "name": "Mockoon",
+      "url": "https://mockoon.com/",
+      "description": "开源本地 Mock API 工具，无需后端即可在桌面或命令行快速搭建仿真 REST 接口，支持路由、延迟与模板响应",
+      "category": "API 与文档",
+      "tags": [
+        "Mock",
+        "API",
+        "开源",
+        "本地"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "接口模拟",
+          "本地开发",
+          "原型调试"
+        ]
+      }
+    },
+    {
+      "id": "dev32",
+      "name": "Rest erm",
+      "url": "https://github.com/unkn0wn-root/resterm",
+      "description": "Go 编写的终端 API 客户端，请求以纯文本 .http 文件保存在仓库中，支持 HTTP/GraphQL/gRPC/WebSocket/SSE 与 CI 运行器",
+      "category": "API 与文档",
+      "tags": [
+        "API",
+        "终端",
+        "开源",
+        "CI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "接口测试",
+          "终端调试",
+          "API即代码"
+        ]
+      }
+    },
+    {
+      "id": "dev33",
+      "name": "DBeaver",
+      "url": "https://dbeaver.io/",
+      "description": "开源通用数据库客户端，通过 JDBC 连接 80 多种数据库，提供数据浏览、SQL 编辑、ER 图与导入导出",
+      "category": "数据库与存储",
+      "tags": [
+        "数据库",
+        "SQL",
+        "开源",
+        "客户端"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "数据库管理",
+          "SQL编辑",
+          "数据迁移"
+        ]
+      }
+    },
+    {
+      "id": "dev34",
+      "name": "pgAdmin",
+      "url": "https://www.pgadmin.org/",
+      "description": "PostgreSQL 官方开源图形化管理工具，提供数据库设计、查询、备份恢复与服务器监控的 Web 界面",
+      "category": "数据库与存储",
+      "tags": [
+        "PostgreSQL",
+        "开源",
+        "管理",
+        "Web"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "数据库管理",
+          "备份恢复",
+          "性能监控"
+        ]
+      }
+    },
+    {
+      "id": "dev35",
+      "name": "Adminer",
+      "url": "https://www.adminer.org/",
+      "description": "单文件 PHP 编写的开源数据库管理界面，上传一个文件即可通过浏览器管理 MySQL/PostgreSQL/SQLite 等多种数据库",
+      "category": "数据库与存储",
+      "tags": [
+        "数据库",
+        "PHP",
+        "开源",
+        "单文件"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "数据库管理",
+          "轻量部署",
+          "SQL查询"
+        ]
+      }
+    },
+    {
+      "id": "dev36",
+      "name": "pgboxdb",
+      "url": "https://github.com/pgrundev/pgx",
+      "description": "Rust 编写的轻量 PostgreSQL 运行时，可在单进程内隔离数千个数据库，专为需要多租户隔离的 AI 智能体基础设施设计",
+      "category": "数据库与存储",
+      "tags": [
+        "PostgreSQL",
+        "Rust",
+        "开源",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "多租户数据库",
+          "AI基础设施",
+          "数据库隔离"
+        ]
+      }
+    },
+    {
+      "id": "dev37",
+      "name": "Budibase",
+      "url": "https://budibase.com/",
+      "description": "开源低代码平台，基于自有数据库与 API 快速搭建内部管理面板、工作流与 AI 应用，支持自托管",
+      "category": "后端框架",
+      "tags": [
+        "低代码",
+        "开源",
+        "内部工具",
+        "自托管"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "内部工具",
+          "管理面板",
+          "低代码开发"
+        ]
+      }
+    },
+    {
+      "id": "dev38",
+      "name": "Directus",
+      "url": "https://directus.io/",
+      "description": "开源 Headless CMS，把任意 SQL 数据库直接转为 REST/GraphQL API 与管理后台，兼顾内容管理与数据工具",
+      "category": "后端框架",
+      "tags": [
+        "CMS",
+        "开源",
+        "API",
+        "数据库"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "内容管理",
+          "API生成",
+          "管理后台"
+        ]
+      }
     }
   ],
   "archResources": [
@@ -40683,6 +41646,126 @@ window.APP_DATA = {
           "日志采集",
           "可观测",
           "数据处理"
+        ]
+      }
+    },
+    {
+      "id": "ops29",
+      "name": "rustrak",
+      "url": "https://github.com/rustrak/rustrak",
+      "description": "Rust 编写的自托管 Sentry 替代品，把错误追踪、性能监控、日志与 AI 智能体链路追踪收进一个小容器，兼容 Sentry SDK",
+      "category": "监控与可观测",
+      "tags": [
+        "监控",
+        "Sentry",
+        "开源",
+        "自托管"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "错误追踪",
+          "性能监控",
+          "链路追踪"
+        ]
+      }
+    },
+    {
+      "id": "ops30",
+      "name": "codeburn",
+      "url": "https://github.com/getagentseal/codeburn",
+      "description": "开源本地工具，按模型、项目与任务追踪 37 种 AI 编码工具与智能体（Claude Code、Cursor、Codex 等）的 Token 用量与成本",
+      "category": "CI/CD 与交付",
+      "tags": [
+        "成本",
+        "AI编码",
+        "开源",
+        "CLI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "用量统计",
+          "成本追踪",
+          "多工具支持"
+        ]
+      }
+    },
+    {
+      "id": "ops31",
+      "name": "OpenChoreo",
+      "url": "https://github.com/openriti-platform/openriti",
+      "description": "面向 Kubernetes 的开源内部开发者平台，提供标准化应用交付、环境管理与自助服务能力",
+      "category": "容器与编排",
+      "tags": [
+        "Kubernetes",
+        "开源",
+        "平台工程",
+        "交付"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "内部平台",
+          "应用交付",
+          "K8s编排"
+        ]
+      }
+    },
+    {
+      "id": "ops32",
+      "name": "Zerobyte",
+      "url": "https://github.com/nicotsx/zerobyte",
+      "description": "面向自托管用户的备份自动化工具，基于 restic 提供定时加密备份、多存储后端与直观的 Web 管理界面",
+      "category": "基础设施即代码",
+      "tags": [
+        "备份",
+        "自托管",
+        "开源",
+        "加密"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "自动备份",
+          "加密存储",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "ops33",
+      "name": "kubefwd",
+      "url": "https://github.com/txn2/kubefwd",
+      "description": "命令行工具，将 Kubernetes 集群内服务的端口批量转发到本地，让开发者像在本机一样通过服务名访问集群应用",
+      "category": "容器与编排",
+      "tags": [
+        "Kubernetes",
+        "端口转发",
+        "开源",
+        "本地开发"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "部分",
+        "scenarios": [
+          "本地开发",
+          "端口转发",
+          "K8s调试"
         ]
       }
     }
@@ -42172,6 +43255,54 @@ window.APP_DATA = {
           "代码安全"
         ]
       }
+    },
+    {
+      "id": "sec37",
+      "name": "OpenShell",
+      "url": "https://github.com/ai-openshell/openshell",
+      "description": "NVIDIA 开源的 AI 智能体沙箱运行时，用内核级策略强制执行与形式化验证隔离自主智能体，管控文件、网络与凭据访问",
+      "category": "安全加固",
+      "tags": [
+        "沙箱",
+        "AI智能体",
+        "开源",
+        "隔离"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "智能体隔离",
+          "权限管控",
+          "安全运行"
+        ]
+      }
+    },
+    {
+      "id": "sec38",
+      "name": "Tracekit",
+      "url": "https://github.com/Cygnux-Labs/Tracekit",
+      "description": "开源 AI 智能体追踪与审计工具，防篡改记录智能体行为、在工具调用前执行策略门禁，并给出可复核的决策依据",
+      "category": "安全加固",
+      "tags": [
+        "审计",
+        "AI智能体",
+        "开源",
+        "策略"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "行为审计",
+          "策略门禁",
+          "合规追踪"
+        ]
+      }
     }
   ],
   "dataAiResources": [
@@ -43094,6 +44225,78 @@ window.APP_DATA = {
           "SQL 编辑",
           "多引擎连接",
           "插件扩展"
+        ]
+      }
+    },
+    {
+      "id": "dai39",
+      "name": "Prefect",
+      "url": "https://www.prefect.io/",
+      "description": "开源数据工作流编排框架，用普通 Python 代码构建、调度与观测可靠的数据管道，支持动态工作流与失败重试",
+      "category": "数据管道与编排",
+      "tags": [
+        "工作流",
+        "开源",
+        "数据工程",
+        "Python"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "数据编排",
+          "任务调度",
+          "管道观测"
+        ]
+      }
+    },
+    {
+      "id": "dai40",
+      "name": "mcp-context-forge",
+      "url": "https://github.com/IBM/mcp-context-forge",
+      "description": "IBM 开源的 AI 网关与 MCP 代理，为 MCP、A2A 与 REST/gRPC API 提供统一端点，集中管理发现、防护与调用优化",
+      "category": "LLM应用开发",
+      "tags": [
+        "MCP",
+        "网关",
+        "开源",
+        "AI"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "API网关",
+          "MCP管理",
+          "智能体工具"
+        ]
+      }
+    },
+    {
+      "id": "dai41",
+      "name": "Speaches",
+      "url": "https://github.com/speaches-ai/speaches",
+      "description": "开源自托管语音模型服务器，提供与 OpenAI 兼容的语音转写与语音合成 API，方便本地替换云端语音服务",
+      "category": "LLM应用开发",
+      "tags": [
+        "语音",
+        "开源",
+        "自托管",
+        "API"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "部分",
+        "scenarios": [
+          "语音转写",
+          "语音合成",
+          "本地部署"
         ]
       }
     }
@@ -48979,6 +50182,7 @@ window.APP_DATA = {
     "acestudio-cn": "icons/acestudio-cn.png",
     "acgnai-art": "icons/acgnai-art.png",
     "adbuddy-qq-com": "icons/adbuddy-qq-com.png",
+    "adminer-org": "icons/adminer-org.png",
     "adobe-com": "icons/adobe-com.png",
     "adr-github-io": "icons/adr-github-io.png",
     "adsturbo-ai": "icons/adsturbo-ai.png",
@@ -49053,6 +50257,7 @@ window.APP_DATA = {
     "aiyou-art": "icons/aiyou-art.png",
     "ajelix-com": "icons/ajelix-com.png",
     "akkio-com": "icons/akkio-com.png",
+    "alacritty-org": "icons/alacritty-org.png",
     "aliyun-com": "icons/aliyun-com.ico",
     "allurereport-org": "icons/allurereport-org.ico",
     "alphavow-com": "icons/alphavow-com.png",
@@ -49082,6 +50287,7 @@ window.APP_DATA = {
     "appicons-ai": "icons/appicons-ai.png",
     "appium": "icons/appium.png",
     "applitools-com": "icons/applitools-com.png",
+    "aquavoice-com": "icons/aquavoice-com.png",
     "arc-tencent-com": "icons/arc-tencent-com.png",
     "arc42-org": "icons/arc42-org.png",
     "arduino-cc": "icons/arduino-cc.png",
@@ -49158,6 +50364,7 @@ window.APP_DATA = {
     "browse-ai": "icons/browse-ai.png",
     "browserbase-com": "icons/browserbase-com.png",
     "browserstack-com": "icons/browserstack-com.png",
+    "budibase-com": "icons/budibase-com.png",
     "burp-suite": "icons/burp-suite.ico",
     "bylo-ai": "icons/bylo-ai.png",
     "bytebytego-com": "icons/bytebytego-com.png",
@@ -49252,6 +50459,7 @@ window.APP_DATA = {
     "codefuse-alipay-com": "icons/codefuse-alipay-com.png",
     "codegeex-cn": "icons/codegeex-cn.png",
     "codeium-com": "icons/codeium-com.png",
+    "coder-com": "icons/coder-com.png",
     "coderabbit-ai": "icons/coderabbit-ai.ico",
     "coderider-gitlab-cn": "icons/coderider-gitlab-cn.png",
     "codesandbox-io": "icons/codesandbox-io.png",
@@ -49318,6 +50526,7 @@ window.APP_DATA = {
     "dataease-cn": "icons/dataease-cn.png",
     "dataify-com": "icons/dataify-com.png",
     "dataintensive-net": "icons/dataintensive-net.png",
+    "dbeaver-io": "icons/dbeaver-io.png",
     "debuild-app": "icons/debuild-app.png",
     "decktopus-com": "icons/decktopus-com.png",
     "deepai-org": "icons/deepai-org.png",
@@ -49354,6 +50563,7 @@ window.APP_DATA = {
     "dify-ai": "icons/dify-ai.png",
     "digen-ai": "icons/digen-ai.png",
     "dingtalk-com": "icons/dingtalk-com.png",
+    "directus-io": "icons/directus-io.png",
     "dis-chatdesks-cn": "icons/dis-chatdesks-cn.png",
     "dis-csqixiang-cn": "icons/dis-csqixiang-cn.png",
     "djangoproject-com": "icons/djangoproject-com.png",
@@ -49420,6 +50630,7 @@ window.APP_DATA = {
     "exactly-ai": "icons/exactly-ai.png",
     "excalidraw-com": "icons/excalidraw-com.png",
     "expressjs-com": "icons/expressjs-com.png",
+    "eza-rocks": "icons/eza-rocks.png",
     "fable-app": "icons/fable-app.png",
     "faceswapper-ai": "icons/faceswapper-ai.png",
     "facet-ai": "icons/facet-ai.png",
@@ -49495,6 +50706,7 @@ window.APP_DATA = {
     "giskard-ai": "icons/giskard-ai.png",
     "git-scm-com": "icons/git-scm-com.ico",
     "gitbook-com": "icons/gitbook-com.png",
+    "gitbutler-com": "icons/gitbutler-com.png",
     "gitfluence-com": "icons/gitfluence-com.ico",
     "github-com": "icons/github-com.png",
     "gitmind-cn": "icons/gitmind-cn.ico",
@@ -49534,6 +50746,7 @@ window.APP_DATA = {
     "hellome-art": "icons/hellome-art.png",
     "helm-sh": "icons/helm-sh.png",
     "help-openai-com": "icons/help-openai-com.png",
+    "hex-tech": "icons/hex-tech.png",
     "heycli-com": "icons/heycli-com.png",
     "heyfriday-cn": "icons/heyfriday-cn.png",
     "heygen-com": "icons/heygen-com.ico",
@@ -49543,6 +50756,7 @@ window.APP_DATA = {
     "highreach-ai": "icons/highreach-ai.png",
     "highscalability-com": "icons/highscalability-com.png",
     "hihaibao-com": "icons/hihaibao-com.png",
+    "hitem3d-ai": "icons/hitem3d-ai.png",
     "hocoos-com": "icons/hocoos-com.png",
     "holopix-cn": "icons/holopix-cn.png",
     "holtchas-github-io": "icons/holtchas-github-io.svg",
@@ -49771,6 +50985,7 @@ window.APP_DATA = {
     "lumi-ai": "icons/lumi-ai.svg",
     "lumina-sh": "icons/lumina-sh.png",
     "luobiai-com": "icons/luobiai-com.svg",
+    "lynote-ai": "icons/lynote-ai.png",
     "lyricsintosong-ai": "icons/lyricsintosong-ai.webp",
     "lyricstudio-net": "icons/lyricstudio-net.png",
     "maestro-dev": "icons/maestro-dev.png",
@@ -49799,6 +51014,7 @@ window.APP_DATA = {
     "mcpzone-org": "icons/mcpzone-org.svg",
     "me-bot": "icons/me-bot.png",
     "media-io": "icons/media-io.png",
+    "medplum-com": "icons/medplum-com.png",
     "meeting-iflyrec-com": "icons/meeting-iflyrec-com.ico",
     "meeting-tencent-com": "icons/meeting-tencent-com.png",
     "meijian-com": "icons/meijian-com.png",
@@ -49838,6 +51054,7 @@ window.APP_DATA = {
     "ml-explore-github-io": "icons/ml-explore-github-io.png",
     "mlflow-org": "icons/mlflow-org.png",
     "mochiani-com": "icons/mochiani-com.png",
+    "mockoon-com": "icons/mockoon-com.png",
     "modaiyun-com": "icons/modaiyun-com.png",
     "modao-cc": "icons/modao-cc.ico",
     "model-platform-skyagents-tiangong-cn": "icons/model-platform-skyagents-tiangong-cn.png",
@@ -49856,6 +51073,7 @@ window.APP_DATA = {
     "motiff-com": "icons/motiff-com.ico",
     "motiofy-ai": "icons/motiofy-ai.png",
     "move-ai": "icons/move-ai.jpg",
+    "moveflow-tech": "icons/moveflow-tech.png",
     "mowen-com": "icons/mowen-com.png",
     "moxby-com": "icons/moxby-com.png",
     "moxt-ai": "icons/moxt-ai.png",
@@ -49975,6 +51193,7 @@ window.APP_DATA = {
     "perplexity-ai": "icons/perplexity-ai.ico",
     "pexo-ai": "icons/pexo-ai.png",
     "pfpmaker-com": "icons/pfpmaker-com.png",
+    "pgadmin-org": "icons/pgadmin-org.png",
     "photo-baidu-com": "icons/photo-baidu-com.png",
     "photogrid-app": "icons/photogrid-app.png",
     "photoroom-com": "icons/photoroom-com.ico",
@@ -49997,6 +51216,7 @@ window.APP_DATA = {
     "pixai-art": "icons/pixai-art.png",
     "pixcakeai-com": "icons/pixcakeai-com.ico",
     "pixelcut-ai": "icons/pixelcut-ai.png",
+    "pixelfox-ai": "icons/pixelfox-ai.png",
     "pixmax-cn": "icons/pixmax-cn.png",
     "pixso-cn": "icons/pixso-cn.png",
     "pixtv-cgref-cn": "icons/pixtv-cgref-cn.png",
@@ -50038,6 +51258,7 @@ window.APP_DATA = {
     "ppt-isheji-com": "icons/ppt-isheji-com.ico",
     "ppt-quark-cn": "icons/ppt-quark-cn.png",
     "pptr-dev": "icons/pptr-dev.ico",
+    "prefect-io": "icons/prefect-io.png",
     "presentations-ai": "icons/presentations-ai.png",
     "preview-io": "icons/preview-io.png",
     "prezi-com": "icons/prezi-com.ico",
@@ -50135,6 +51356,7 @@ window.APP_DATA = {
     "roadmap-sh": "icons/roadmap-sh.png",
     "robotframework-org": "icons/robotframework-org.ico",
     "rokoko-com": "icons/rokoko-com.png",
+    "rosebud-ai": "icons/rosebud-ai.png",
     "rossum-ai": "icons/rossum-ai.png",
     "rows-com": "icons/rows-com.png",
     "ruanyifeng-com": "icons/ruanyifeng-com.ico",
@@ -50169,6 +51391,7 @@ window.APP_DATA = {
     "selenium-ide-ai": "icons/selenium-ide-ai.png",
     "selenium": "icons/selenium.png",
     "semanticscholar-org": "icons/semanticscholar-org.png",
+    "sembly-ai": "icons/sembly-ai.png",
     "semgrep-dev": "icons/semgrep-dev.png",
     "seo-ai": "icons/seo-ai.png",
     "sheetplus-ai": "icons/sheetplus-ai.png",
@@ -50237,6 +51460,7 @@ window.APP_DATA = {
     "stagehand-dev": "icons/stagehand-dev.png",
     "starrocks-com": "icons/starrocks-com.png",
     "starryai-com": "icons/starryai-com.png",
+    "starship-rs": "icons/starship-rs.png",
     "stepfun-com": "icons/stepfun-com.png",
     "stitch-withgoogle-com": "icons/stitch-withgoogle-com.png",
     "stockimg-ai": "icons/stockimg-ai.png",
@@ -50244,6 +51468,7 @@ window.APP_DATA = {
     "streamlake-com": "icons/streamlake-com.png",
     "structurizr-com": "icons/structurizr-com.png",
     "studio-wanaka-app": "icons/studio-wanaka-app.png",
+    "submagic-co": "icons/submagic-co.png",
     "sudowrite-com": "icons/sudowrite-com.png",
     "suno-com": "icons/suno-com.png",
     "supabase-com": "icons/supabase-com.ico",
@@ -50251,6 +51476,7 @@ window.APP_DATA = {
     "supernormal-com": "icons/supernormal-com.png",
     "superset-apache-org": "icons/superset-apache-org.png",
     "supertone-ai": "icons/supertone-ai.png",
+    "superwhisper-com": "icons/superwhisper-com.png",
     "svelte-dev": "icons/svelte-dev.png",
     "swagger-io": "icons/swagger-io.png",
     "swdt-com": "icons/swdt-com.ico",
@@ -50348,6 +51574,7 @@ window.APP_DATA = {
     "turnitin-com": "icons/turnitin-com.png",
     "tusiart-com": "icons/tusiart-com.png",
     "tv-filmora-cn": "icons/tv-filmora-cn.png",
+    "twinmind-com": "icons/twinmind-com.png",
     "twinny-dev": "icons/twinny-dev.png",
     "type-ai": "icons/type-ai.png",
     "typeface-ai": "icons/typeface-ai.png",
@@ -50360,6 +51587,7 @@ window.APP_DATA = {
     "undress-app": "icons/undress-app.png",
     "unpkg-com": "icons/unpkg-com.png",
     "unscreen-com": "icons/unscreen-com.png",
+    "unwatermark-ai": "icons/unwatermark-ai.png",
     "updream-cgref-cn": "icons/updream-cgref-cn.png",
     "upscale-media": "icons/upscale-media.png",
     "useblackbox-io": "icons/useblackbox-io.png",
@@ -50436,6 +51664,7 @@ window.APP_DATA = {
     "weta365-com": "icons/weta365-com.png",
     "wetest-qq-com": "icons/wetest-qq-com.png",
     "weydub-com": "icons/weydub-com.png",
+    "wezfurlong-org": "icons/wezfurlong-org.png",
     "whacka-app": "icons/whacka-app.png",
     "whatthediff-ai": "icons/whatthediff-ai.svg",
     "whee-com": "icons/whee-com.png",
@@ -50444,6 +51673,7 @@ window.APP_DATA = {
     "windsurf-com": "icons/windsurf-com.png",
     "wiremock-org": "icons/wiremock-org.svg",
     "wireshark-org": "icons/wireshark-org.png",
+    "wisprflow-ai": "icons/wisprflow-ai.png",
     "withpoly-com": "icons/withpoly-com.ico",
     "wokwi-com": "icons/wokwi-com.png",
     "wondercraft-ai": "icons/wondercraft-ai.ico",
