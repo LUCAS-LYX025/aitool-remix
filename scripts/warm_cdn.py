@@ -96,11 +96,15 @@ def collect_files(core_only: bool) -> list[Path]:
 
 
 def looks_ok(status: int, content_type: str, body_head: bytes) -> bool:
-    """A jsDelivr 404 is an HTML/JSON error page, never the requested asset."""
+    """A jsDelivr 404 is an HTML error page / body marker, not a real asset.
+
+    Note: application/json is a VALID asset type here (news_snapshot_seed.json)
+    and must pass — only text/html and the jsDelivr "Couldn't find..." body
+    marker identify a cold-cache 404.
+    """
     if status != 200:
         return False
-    ct = content_type.lower()
-    if "text/html" in ct or "application/json" in ct:
+    if "text/html" in content_type.lower():
         return False
     if _BODY_MISS in body_head.lower():
         return False
