@@ -51574,6 +51574,85 @@ window.APP_DATA = {
       "stars": 5472,
       "isNew": true,
       "ghDesc": "Skill to give Claude Code (and any coding agent) the ability to generate beautiful and practical Excalidraw diagrams."
+    },
+    {
+      "id": "o310",
+      "name": "andrej-karpathy-skills",
+      "url": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "description": "一份 CLAUDE.md 文件治好 LLM 写代码的四个臭毛病",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "CLAUDE.md",
+        "claude-code"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168557257",
+      "githubUrl": "https://github.com/multica-ai/andrej-karpathy-skills",
+      "cover": "https://opengraph.githubassets.com/1/multica-ai/andrej-karpathy-skills",
+      "createdAt": "2026-01-27",
+      "stars": 242511,
+      "isNew": true,
+      "articleTitle": "LLM 写代码的四个臭毛病，被一个 CLAUDE.md 文件治好",
+      "ghDesc": ""
+    },
+    {
+      "id": "o311",
+      "name": "claude-plugins-official",
+      "url": "https://github.com/anthropics/claude-plugins-official",
+      "description": "Anthropic 官方 Claude Code 插件目录与极简插件规范",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "plugins",
+        "claude-code"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168446845",
+      "githubUrl": "https://github.com/anthropics/claude-plugins-official",
+      "cover": "https://opengraph.githubassets.com/1/anthropics/claude-plugins-official",
+      "createdAt": "2025-11-20",
+      "stars": 50383,
+      "isNew": true,
+      "articleTitle": "翻完 Claude Code 官方插件目录：315 个插件之外，这套极简规范更值得抄",
+      "ghDesc": ""
+    },
+    {
+      "id": "o312",
+      "name": "free-claude-code",
+      "url": "https://github.com/Alishahryar1/free-claude-code",
+      "description": "本地代理把 Claude Code 请求转到免费模型接口，零成本使用",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Python",
+        "proxy",
+        "free-api"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/167693383",
+      "githubUrl": "https://github.com/Alishahryar1/free-claude-code",
+      "cover": "https://opengraph.githubassets.com/1/Alishahryar1/free-claude-code",
+      "createdAt": "2026-01-28",
+      "stars": 81498,
+      "isNew": true,
+      "articleTitle": "free-claude-code 实测：本地代理接免费模型接口的可用性与边界",
+      "ghDesc": ""
+    },
+    {
+      "id": "o313",
+      "name": "OpenHarness",
+      "url": "https://github.com/HKUDS/OpenHarness",
+      "description": "港大开源的 AI Agent 基础设施框架，工具/记忆/权限一次配齐",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "harness",
+        "multi-agent"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168020359",
+      "githubUrl": "https://github.com/HKUDS/OpenHarness",
+      "cover": "https://opengraph.githubassets.com/1/HKUDS/OpenHarness",
+      "createdAt": "2026-04-01",
+      "stars": 16335,
+      "isNew": true,
+      "articleTitle": "手搓 AI 代理太累？OpenHarness 把工具、记忆、权限一次配齐",
+      "ghDesc": ""
     }
   ],
   "ossCategories": [
