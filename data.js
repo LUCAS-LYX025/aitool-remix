@@ -48383,6 +48383,1359 @@ window.APP_DATA = {
       "articleTitle": "taste-skill 实测：给 Claude Code 配一套前端审美规范",
       "ghDesc": "Agent skills that give coding agents taste: art direction, reference images and a browser self-check loop.",
       "localCover": "oss-covers/Leonxlnx-taste-skill.webp"
+    },
+    {
+      "id": "o126",
+      "name": "caveman",
+      "url": "https://github.com/JuliusBrussee/caveman",
+      "description": "给编程 Agent 压缩 token 的 Skill + 本地代理，少花钱写同样的代码",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Go",
+        "agent-skills",
+        "proxy"
+      ],
+      "githubUrl": "https://github.com/JuliusBrussee/caveman",
+      "cover": "https://opengraph.githubassets.com/1/JuliusBrussee/caveman",
+      "createdAt": "2026-04-04",
+      "stars": 128095,
+      "isNew": true,
+      "ghDesc": "why use many token when few token do trick. Skill + local proxy for coding agents: shorter answers, smaller tool output, every original recoverable."
+    },
+    {
+      "id": "o127",
+      "name": "context-mode",
+      "url": "https://github.com/mksglu/context-mode",
+      "description": "把工具输出挡在编程 Agent 上下文之外，本地插件省下大量 token",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "JavaScript",
+        "context",
+        "plugin"
+      ],
+      "githubUrl": "https://github.com/mksglu/context-mode",
+      "cover": "https://opengraph.githubassets.com/1/mksglu/context-mode",
+      "createdAt": "2026-02-23",
+      "stars": 43715,
+      "isNew": true,
+      "ghDesc": "Free, local plugin that keeps tool output out of your coding agent's context window. Sandbox and SQLite FTS5 search, 99% fewer bytes in context. Works with Claude Code, Codex, Pi, OMP, OpenCode, Gemini CLI, Copilot CLI and 4 more agents. Zero telemetry."
+    },
+    {
+      "id": "o128",
+      "name": "freebuff",
+      "url": "https://github.com/CodebuffAI/freebuff",
+      "description": "桌面 / 终端 / 浏览器全平台免费的 AI 编程 Agent",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "coding-agent"
+      ],
+      "githubUrl": "https://github.com/CodebuffAI/freebuff",
+      "cover": "https://opengraph.githubassets.com/1/CodebuffAI/freebuff",
+      "createdAt": "2024-07-09",
+      "stars": 15022,
+      "isNew": true,
+      "ghDesc": "Free unlimited AI coding agent for desktop, terminal (CLI), browser, and full-stack app deployment — plus Buffy personal AI assistant. Used by 1M+ developers."
+    },
+    {
+      "id": "o129",
+      "name": "gentle-ai",
+      "url": "https://github.com/Gentleman-Programming/gentle-ai",
+      "description": "一条命令配置好 Claude Code / Cursor / OpenCode 等编程 Agent",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Go",
+        "cli",
+        "config"
+      ],
+      "githubUrl": "https://github.com/Gentleman-Programming/gentle-ai",
+      "cover": "https://opengraph.githubassets.com/1/Gentleman-Programming/gentle-ai",
+      "createdAt": "2026-02-27",
+      "stars": 10075,
+      "isNew": true,
+      "ghDesc": "Gentle-AI configures the AI coding agents you already use: Claude Code, Cursor, OpenCode, Codex, Pi, and more. Choose persistent memory, Organic-Driven Development, curated skills, MCP servers, personas, and optional bounded review. Open source, no agent lock-in."
+    },
+    {
+      "id": "o130",
+      "name": "cc-haha",
+      "url": "https://github.com/NanmiCoder/cc-haha",
+      "description": "本地优先的跨平台 Claude Code 桌面工作台，多 Agent 协作与 Git Worktree",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "desktop",
+        "worktree"
+      ],
+      "githubUrl": "https://github.com/NanmiCoder/cc-haha",
+      "cover": "https://opengraph.githubassets.com/1/NanmiCoder/cc-haha",
+      "createdAt": "2026-03-31",
+      "stars": 15905,
+      "isNew": true,
+      "ghDesc": "本地优先的跨平台 Claude Code / AI Agent 桌面工作台：多 Agent 协作、Git Worktree、代码 Diff、技能市场、多模型、Computer Use、桌面宠物；支持微信、飞书、钉钉及 H5 等远程访问。 | Local-first Claude Code / AI Agent desktop workspace: multi-agent teams, Git worktrees, diffs, skills marketplace, multi-model, Computer Use, task-aware desktop pets; remote via WeChat, Feishu, DingTalk, Telegram, WhatsApp & H5."
+    },
+    {
+      "id": "o131",
+      "name": "CodePilot",
+      "url": "https://github.com/op7418/CodePilot",
+      "description": "多模型 AI Agent 桌面客户端，可接任意模型并扩展 MCP 与技能",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "desktop",
+        "mcp"
+      ],
+      "githubUrl": "https://github.com/op7418/CodePilot",
+      "cover": "https://opengraph.githubassets.com/1/op7418/CodePilot",
+      "createdAt": "2026-02-06",
+      "stars": 6555,
+      "isNew": true,
+      "ghDesc": "A multi-model AI agent desktop client — connect any AI provider, extend with MCP & skills, control from your phone. Built with Electron + Next.js."
+    },
+    {
+      "id": "o132",
+      "name": "crewAI",
+      "url": "https://github.com/crewAIInc/crewAI",
+      "description": "角色扮演式多智能体编排框架，让多个 Agent 分工协作",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "multi-agent"
+      ],
+      "githubUrl": "https://github.com/crewAIInc/crewAI",
+      "cover": "https://opengraph.githubassets.com/1/crewAIInc/crewAI",
+      "createdAt": "2023-10-27",
+      "stars": 62115,
+      "isNew": true,
+      "ghDesc": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks."
+    },
+    {
+      "id": "o133",
+      "name": "haystack",
+      "url": "https://github.com/deepset-ai/haystack",
+      "description": "面向生产环境的 AI 编排框架，构建上下文工程应用",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "orchestration"
+      ],
+      "githubUrl": "https://github.com/deepset-ai/haystack",
+      "cover": "https://opengraph.githubassets.com/1/deepset-ai/haystack",
+      "createdAt": "2019-11-14",
+      "stars": 27296,
+      "isNew": true,
+      "ghDesc": "Open-source AI orchestration framework for building context-engineered, production-ready LLM applications. Design modular pipelines and agent workflows with explicit control over retrieval, routing, memory, and generation. Built for scalable agents, RAG, multimodal applications, semantic search, and conversational systems."
+    },
+    {
+      "id": "o134",
+      "name": "12-factor-agents",
+      "url": "https://github.com/humanlayer/12-factor-agents",
+      "description": "把 LLM 应用做可靠的十二要素原则与示例",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "best-practices"
+      ],
+      "githubUrl": "https://github.com/humanlayer/12-factor-agents",
+      "cover": "https://opengraph.githubassets.com/1/humanlayer/12-factor-agents",
+      "createdAt": "2025-03-30",
+      "stars": 27770,
+      "isNew": true,
+      "ghDesc": "What are the principles we can use to build LLM-powered software that is actually good enough to put in the hands of production customers?"
+    },
+    {
+      "id": "o135",
+      "name": "swarms",
+      "url": "https://github.com/kyegomez/swarms",
+      "description": "企业级多智能体编排框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "multi-agent"
+      ],
+      "githubUrl": "https://github.com/kyegomez/swarms",
+      "cover": "https://opengraph.githubassets.com/1/kyegomez/swarms",
+      "createdAt": "2023-05-11",
+      "stars": 7479,
+      "isNew": true,
+      "ghDesc": "The Enterprise-Grade Multi-Agent Orchestration Framework. Website: https://swarms.ai"
+    },
+    {
+      "id": "o136",
+      "name": "Shannon",
+      "url": "https://github.com/Kocoro-lab/Shannon",
+      "description": "面向生产的多智能体编排框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Go",
+        "multi-agent"
+      ],
+      "githubUrl": "https://github.com/Kocoro-lab/Shannon",
+      "cover": "https://opengraph.githubassets.com/1/Kocoro-lab/Shannon",
+      "createdAt": "2025-08-29",
+      "stars": 2355,
+      "isNew": true,
+      "ghDesc": "A production-oriented multi-agent orchestration framework."
+    },
+    {
+      "id": "o137",
+      "name": "agent-orchestrator",
+      "url": "https://github.com/OrchestratorInc/agent-orchestrator",
+      "description": "从任务到合并 PR，统一规划、运行与监督 Agent 集群",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "desktop",
+        "orchestration"
+      ],
+      "githubUrl": "https://github.com/OrchestratorInc/agent-orchestrator",
+      "cover": "https://opengraph.githubassets.com/1/OrchestratorInc/agent-orchestrator",
+      "createdAt": "2026-02-13",
+      "stars": 16082,
+      "isNew": true,
+      "ghDesc": "Plan, run and supervise fleets of agents from task to merged PR. Desktop (macOS, Windows, Linux) + iPhone & Android apps.  Supports Claude Code, Codex & 35+ coding agents."
+    },
+    {
+      "id": "o138",
+      "name": "dapr-agents",
+      "url": "https://github.com/dapr/dapr-agents",
+      "description": "基于 Dapr 的容错 Python Agent 框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "dapr",
+        "resilient"
+      ],
+      "githubUrl": "https://github.com/dapr/dapr-agents",
+      "cover": "https://opengraph.githubassets.com/1/dapr/dapr-agents",
+      "createdAt": "2025-01-02",
+      "stars": 786,
+      "isNew": true,
+      "ghDesc": "Build agentic AI that survives failures. Dapr Agents is a Python framework for AI agents and multi-agent systems, with durable agentic workflows, agent memory, AI agent orchestration, MCP support, and built-in observability. Runs on Kubernetes."
+    },
+    {
+      "id": "o139",
+      "name": "agent-framework",
+      "url": "https://github.com/microsoft/agent-framework",
+      "description": "微软官方多智能体编排与部署框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "microsoft"
+      ],
+      "githubUrl": "https://github.com/microsoft/agent-framework",
+      "cover": "https://opengraph.githubassets.com/1/microsoft/agent-framework",
+      "createdAt": "2025-04-28",
+      "stars": 450,
+      "isNew": true,
+      "ghDesc": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Python and .NET."
+    },
+    {
+      "id": "o140",
+      "name": "agentos",
+      "url": "https://github.com/framerslab/agentos",
+      "description": "带长期认知记忆的 TypeScript AI Agent 框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "memory",
+        "typescript"
+      ],
+      "githubUrl": "https://github.com/framerslab/agentos",
+      "cover": "https://opengraph.githubassets.com/1/framerslab/agentos",
+      "createdAt": "2025-10-28",
+      "stars": 699,
+      "isNew": true,
+      "ghDesc": "Open-source TypeScript AI agent framework. Agents with long-term cognitive memory, multi-agent orchestration, runtime tool forging, RAG, guardrails and voice, across 14 LLM providers through one API."
+    },
+    {
+      "id": "o141",
+      "name": "heym",
+      "url": "https://github.com/heymrun/heym",
+      "description": "编排 Agent、自动化业务流程并可靠运行",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "workflow"
+      ],
+      "githubUrl": "https://github.com/heymrun/heym",
+      "cover": "https://opengraph.githubassets.com/1/heymrun/heym",
+      "createdAt": "2026-03-28",
+      "stars": 1452,
+      "isNew": true,
+      "ghDesc": "Build agentic systems. Run them with confidence. Orchestrate agents, automate business processes, inspect every execution, and keep humans in control. Deploy Heym on your own infrastructure(k8s - docker)"
+    },
+    {
+      "id": "o142",
+      "name": "kelos",
+      "url": "https://github.com/kelos-dev/kelos",
+      "description": "Kubernetes 原生框架，编排自主 AI 编程 Agent",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Go",
+        "kubernetes"
+      ],
+      "githubUrl": "https://github.com/kelos-dev/kelos",
+      "cover": "https://opengraph.githubassets.com/1/kelos-dev/kelos",
+      "createdAt": "2026-02-01",
+      "stars": 373,
+      "isNew": true,
+      "ghDesc": "Kelos - The Kubernetes-native framework for orchestrating autonomous AI coding agents."
+    },
+    {
+      "id": "o143",
+      "name": "memsearch",
+      "url": "https://github.com/zilliztech/memsearch",
+      "description": "给各类 AI Agent 用的持久化统一记忆层",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Python",
+        "memory",
+        "rag"
+      ],
+      "githubUrl": "https://github.com/zilliztech/memsearch",
+      "cover": "https://opengraph.githubassets.com/1/zilliztech/memsearch",
+      "createdAt": "2026-02-09",
+      "stars": 3096,
+      "isNew": true,
+      "ghDesc": "A persistent, unified memory layer for all your AI agents (e.g. Claude Code, Codex, DSH), backed by Markdown and Milvus."
+    },
+    {
+      "id": "o144",
+      "name": "Awesome-AI-Memory",
+      "url": "https://github.com/IAAR-Shanghai/Awesome-AI-Memory",
+      "description": "LLM 与 Agent 记忆领域的精选知识库",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Python",
+        "awesome",
+        "memory"
+      ],
+      "githubUrl": "https://github.com/IAAR-Shanghai/Awesome-AI-Memory",
+      "cover": "https://opengraph.githubassets.com/1/IAAR-Shanghai/Awesome-AI-Memory",
+      "createdAt": "2025-12-01",
+      "stars": 1344,
+      "isNew": true,
+      "ghDesc": "Awesome AI Memory | LLM Memory | A curated knowledge base on AI memory for LLMs and agents, covering long-term memory, reasoning, retrieval, and memory-native system design.  Awesome-AI-Memory 是一个 集中式、持续更新的 AI 记忆知识库，系统性整理了与 大模型记忆（LLM Memory）与智能体记忆（Agent Memory） 相关的前沿研究、工程框架、系统设计、评测基准与真实应用实践。"
+    },
+    {
+      "id": "o145",
+      "name": "swarmvault",
+      "url": "https://github.com/swarmclawai/swarmvault",
+      "description": "本地优先的 LLM Wiki，知识图谱 + RAG 知识库",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "TypeScript",
+        "knowledge-graph",
+        "local-first"
+      ],
+      "githubUrl": "https://github.com/swarmclawai/swarmvault",
+      "cover": "https://opengraph.githubassets.com/1/swarmclawai/swarmvault",
+      "createdAt": "2026-04-06",
+      "stars": 747,
+      "isNew": true,
+      "ghDesc": "The local-first LLM Wiki: open-source knowledge graph builder, RAG knowledge base, and agent memory store. Built on Andrej Karpathy's pattern. An Obsidian alternative for personal knowledge management, AI second brain, and durable Claude Code / Codex / OpenClaw memory."
+    },
+    {
+      "id": "o146",
+      "name": "My-Brain-Is-Full-Crew",
+      "url": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+      "description": "把聊天里的碎片想法整理成第二大脑的 Markdown 技能",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Shell",
+        "second-brain"
+      ],
+      "githubUrl": "https://github.com/gnekt/My-Brain-Is-Full-Crew",
+      "cover": "https://opengraph.githubassets.com/1/gnekt/My-Brain-Is-Full-Crew",
+      "createdAt": "2026-03-21",
+      "stars": 3983,
+      "isNew": true,
+      "ghDesc": "Built by a PhD who couldn't make any other second brain stick. You dump thoughts in chat and 8 AI agents + 14 skills organize your vault, links, meetings, email and deadlines on Claude Code, Codex CLI, Antigravity CLI and OpenCode, in any language."
+    },
+    {
+      "id": "o147",
+      "name": "soundbox",
+      "url": "https://github.com/mirli-ai/soundbox",
+      "description": "ElevenLabs / Suno 的开源替代，AI 音效与带歌词音乐生成",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "TypeScript",
+        "music",
+        "sound-effects"
+      ],
+      "githubUrl": "https://github.com/mirli-ai/soundbox",
+      "cover": "https://opengraph.githubassets.com/1/mirli-ai/soundbox",
+      "createdAt": "2026-10-13",
+      "stars": 542,
+      "isNew": true,
+      "ghDesc": "Free, open-source alternative to ElevenLabs and Suno: AI sound effects, music with lyrics, text-to-speech and voice cloning from open-weight models. Desktop app for Windows, macOS and Linux, an HTTP API, and a 49-tool MCP server with skills for Claude Code."
+    },
+    {
+      "id": "o148",
+      "name": "izwi",
+      "url": "https://github.com/izwi-ai/izwi",
+      "description": "本机运行的语音 AI：转写、TTS、声音克隆与对话",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Rust",
+        "local-first",
+        "voice"
+      ],
+      "githubUrl": "https://github.com/izwi-ai/izwi",
+      "cover": "https://opengraph.githubassets.com/1/izwi-ai/izwi",
+      "createdAt": "2026-01-23",
+      "stars": 517,
+      "isNew": true,
+      "ghDesc": "Voice AI that runs on your own machine: speech-to-text, text-to-speech, voice cloning, diarization, and voice chat behind an OpenAI-compatible API. Desktop app, web UI, CLI, or self-hosted server."
+    },
+    {
+      "id": "o149",
+      "name": "qwen3-tts-apple-silicon",
+      "url": "https://github.com/kapi2800/qwen3-tts-apple-silicon",
+      "description": "在 Apple Silicon Mac 上本地跑 Qwen3-TTS，支持声音克隆",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "apple-silicon",
+        "tts"
+      ],
+      "githubUrl": "https://github.com/kapi2800/qwen3-tts-apple-silicon",
+      "cover": "https://opengraph.githubassets.com/1/kapi2800/qwen3-tts-apple-silicon",
+      "createdAt": "2026-01-28",
+      "stars": 600,
+      "isNew": true,
+      "ghDesc": "Run Qwen3-TTS text-to-speech locally on Mac (M1/M2/M3/M4). Voice cloning, voice design, custom voices. 100% offline using MLX."
+    },
+    {
+      "id": "o150",
+      "name": "speech-studio",
+      "url": "https://github.com/timoncool/speech-studio",
+      "description": "Windows 免费离线 AI 语音工作室，克隆与内置音色",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Rust",
+        "offline",
+        "windows"
+      ],
+      "githubUrl": "https://github.com/timoncool/speech-studio",
+      "cover": "https://opengraph.githubassets.com/1/timoncool/speech-studio",
+      "createdAt": "2026-10-15",
+      "stars": 451,
+      "isNew": true,
+      "ghDesc": "Free offline AI voice studio for Windows — text-to-speech with cloned and built-in voices, and speech recognition with speakers. Russian done right. 100% local, one native .exe, zero Python."
+    },
+    {
+      "id": "o151",
+      "name": "vui",
+      "url": "https://github.com/fluxions-ai/vui",
+      "description": "2.19 亿参数的小型上下文感知 TTS 模型",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "tts",
+        "small-model"
+      ],
+      "githubUrl": "https://github.com/fluxions-ai/vui",
+      "cover": "https://opengraph.githubassets.com/1/fluxions-ai/vui",
+      "createdAt": "2025-06-05",
+      "stars": 793,
+      "isNew": true,
+      "ghDesc": "Vui Nano — a small, context-aware text-to-speech model trained on real conversations. 219M active params (305M total), Apache 2.0, voice cloning, streaming, runs on CPU (dependency-free C build). Ships with a full real-time voice assistant: WebRTC, ASR, local LLM, OpenAI Realtime API compatible."
+    },
+    {
+      "id": "o152",
+      "name": "CloneTTS",
+      "url": "https://github.com/sipeter/CloneTTS",
+      "description": "离线 Android 系统级声音克隆 TTS 引擎",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "android",
+        "offline"
+      ],
+      "githubUrl": "https://github.com/sipeter/CloneTTS",
+      "cover": "https://opengraph.githubassets.com/1/sipeter/CloneTTS",
+      "createdAt": "2026-03-21",
+      "stars": 956,
+      "isNew": true,
+      "ghDesc": "A lightweight, offline Android Text-to-Speech (TTS) engine enabling seamless system-wide voice cloning and high-fidelity text reading. / 运行在安卓本地的轻量级文字转语音 (TTS) 引擎，支持离线发音人提取、零门槛音色克隆与双擎系统级全局听书。"
+    },
+    {
+      "id": "o153",
+      "name": "chatterbox-tts-api",
+      "url": "https://github.com/travisvn/chatterbox-tts-api",
+      "description": "基于 Chatterbox 的本地 OpenAI 兼容 TTS API",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "tts",
+        "api"
+      ],
+      "githubUrl": "https://github.com/travisvn/chatterbox-tts-api",
+      "cover": "https://opengraph.githubassets.com/1/travisvn/chatterbox-tts-api",
+      "createdAt": "2025-05-31",
+      "stars": 705,
+      "isNew": true,
+      "ghDesc": "Local, OpenAI-compatible text-to-speech (TTS) API using Chatterbox, enabling users to generate voice cloned speech anywhere the OpenAI API is used (e.g. Open WebUI, AnythingLLM, etc.)"
+    },
+    {
+      "id": "o154",
+      "name": "frontend-slides",
+      "url": "https://github.com/zarazhangrui/frontend-slides",
+      "description": "用编程 Agent 的前端能力在网页里做出漂亮幻灯片",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "JavaScript",
+        "slides",
+        "frontend"
+      ],
+      "githubUrl": "https://github.com/zarazhangrui/frontend-slides",
+      "cover": "https://opengraph.githubassets.com/1/zarazhangrui/frontend-slides",
+      "createdAt": "2026-01-28",
+      "stars": 34892,
+      "isNew": true,
+      "ghDesc": "Create beautiful slides on the web using a coding agent's frontend skills"
+    },
+    {
+      "id": "o155",
+      "name": "archify",
+      "url": "https://github.com/tt-a1i/archify",
+      "description": "把任意想法、计划或代码库转成交互图或一页式答案",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "JavaScript",
+        "diagram",
+        "visualization"
+      ],
+      "githubUrl": "https://github.com/tt-a1i/archify",
+      "cover": "https://opengraph.githubassets.com/1/tt-a1i/archify",
+      "createdAt": "2026-04-15",
+      "stars": 113062,
+      "isNew": true,
+      "ghDesc": "Turn any idea, plan, or codebase into an interactive diagram or one-page answer: 10 diagram types, Architecture Diagnosis, Story video and PR walkthroughs. An Agent Skill for Claude Code, Codex, Cursor and more."
+    },
+    {
+      "id": "o156",
+      "name": "stickman-video-director",
+      "url": "https://github.com/doorlessai/stickman-video-director",
+      "description": "把剧本变成火柴人动画视频的 Agent 技能",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "animation",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/doorlessai/stickman-video-director",
+      "cover": "https://opengraph.githubassets.com/1/doorlessai/stickman-video-director",
+      "createdAt": "2026-08-03",
+      "stars": 13060,
+      "isNew": true,
+      "ghDesc": "AI Agent Skill (Claude Code, Codex & more): Turn any script into animated stickman videos for faceless YouTube, Shorts & TikTok. 20+ styles with voiceover, captions & SFX. Free & open-source (MIT)."
+    },
+    {
+      "id": "o157",
+      "name": "huashu-design",
+      "url": "https://github.com/alchaincyf/huashu-design",
+      "description": "在 Agent 里一句话生成可交付网页、原型、宣传图与 PPTX",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "HTML",
+        "design",
+        "pptx"
+      ],
+      "githubUrl": "https://github.com/alchaincyf/huashu-design",
+      "cover": "https://opengraph.githubassets.com/1/alchaincyf/huashu-design",
+      "createdAt": "2026-04-19",
+      "stars": 32667,
+      "isNew": true,
+      "ghDesc": "Huashu Design 3.4 · 在 agent 里打一句话，拿回能交付的设计：网页 / App 原型 / App Store 宣传图 / 小红书图文 / 可编辑 PPTX / 动画 / 信息图 · 六个候选挑三个方向 · 92 种带样张的风格库 · 该是图的地方放真图 · HTML-native design skill for Claude Code, Codex, Cursor & any agent"
+    },
+    {
+      "id": "o158",
+      "name": "text-extract-api",
+      "url": "https://github.com/CatchTheTornado/text-extract-api",
+      "description": "用现代 OCR 解析 PDF / Word / PPTX 的文档提取 API",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Python",
+        "ocr",
+        "api"
+      ],
+      "githubUrl": "https://github.com/CatchTheTornado/text-extract-api",
+      "cover": "https://opengraph.githubassets.com/1/CatchTheTornado/text-extract-api",
+      "createdAt": "2024-10-23",
+      "stars": 3194,
+      "isNew": true,
+      "ghDesc": "Document (PDF, Word, PPTX ...) extraction and parse API using state of the art modern OCRs + Ollama supported models. Anonymize documents. Remove PII. Convert any document or picture to structured JSON or Markdown"
+    },
+    {
+      "id": "o159",
+      "name": "paddleocr-local",
+      "url": "https://github.com/CHEN010325/paddleocr-local",
+      "description": "本地优先的五模型文档解析工作台，覆盖 PDF / Office",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Python",
+        "ocr",
+        "local-first"
+      ],
+      "githubUrl": "https://github.com/CHEN010325/paddleocr-local",
+      "cover": "https://opengraph.githubassets.com/1/CHEN010325/paddleocr-local",
+      "createdAt": "2026-02-23",
+      "stars": 150,
+      "isNew": true,
+      "ghDesc": "Local-first document parsing workbench for five OCR models: PDF/Office to Markdown with WebUI, model switching, CLI and Apple Silicon support."
+    },
+    {
+      "id": "o160",
+      "name": "MinerU-Skill",
+      "url": "https://github.com/Nebutra/MinerU-Skill",
+      "description": "AI 原生文档解析，PDF / Office / 图片转干净 Markdown",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Python",
+        "markdown",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/Nebutra/MinerU-Skill",
+      "cover": "https://opengraph.githubassets.com/1/Nebutra/MinerU-Skill",
+      "createdAt": "2026-02-13",
+      "stars": 141,
+      "isNew": true,
+      "ghDesc": "AI-Native document parser: PDF, Office & images → clean Markdown with LaTeX, tables & OCR. Zero-dependency CLI & skill for Claude Code, Cursor & AI agents."
+    },
+    {
+      "id": "o161",
+      "name": "notebooklm-py",
+      "url": "https://github.com/teng-lin/notebooklm-py",
+      "description": "Google NotebookLM 的非官方 Python API 与 Agent 技能",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Python",
+        "notebooklm",
+        "python"
+      ],
+      "githubUrl": "https://github.com/teng-lin/notebooklm-py",
+      "cover": "https://opengraph.githubassets.com/1/teng-lin/notebooklm-py",
+      "createdAt": "2026-01-07",
+      "stars": 20633,
+      "isNew": true,
+      "ghDesc": "Unofficial Python API and agentic skill for Google Gemini Notebook. Full programmatic access to Gemini Notebook's features—including capabilities the web UI doesn't expose—via Python, CLI, and AI agents like Claude Code, Codex, and OpenClaw."
+    },
+    {
+      "id": "o162",
+      "name": "mobile-mcp",
+      "url": "https://github.com/mobile-next/mobile-mcp",
+      "description": "让 AI Agent 驱动 iOS / Android 应用的 MCP 服务",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "TypeScript",
+        "mcp",
+        "mobile"
+      ],
+      "githubUrl": "https://github.com/mobile-next/mobile-mcp",
+      "cover": "https://opengraph.githubassets.com/1/mobile-next/mobile-mcp",
+      "createdAt": "2025-03-28",
+      "stars": 11510,
+      "isNew": true,
+      "ghDesc": "Mobile MCP: let AI agents drive your iOS and Android apps. MCP server for simulators, emulators and real devices. Works with Claude Code, Codex, Cursor and any MCP client."
+    },
+    {
+      "id": "o163",
+      "name": "ego-lite",
+      "url": "https://github.com/citrolabs/ego-lite",
+      "description": "专为 AI Agent 打造的极速浏览器，复用已登录会话做自动化",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "JavaScript",
+        "browser",
+        "automation"
+      ],
+      "githubUrl": "https://github.com/citrolabs/ego-lite",
+      "cover": "https://opengraph.githubassets.com/1/citrolabs/ego-lite",
+      "createdAt": "2026-04-16",
+      "stars": 29143,
+      "isNew": true,
+      "ghDesc": "The fastest browser for AI agents to run browser automation, built for sharing your logged-in browser state with your AI agents, like Codex or Claude Code, without disturbing you. Zero cost, zero config."
+    },
+    {
+      "id": "o164",
+      "name": "Interceptor",
+      "url": "https://github.com/Hacker-Valley-Media/Interceptor",
+      "description": "给 AI Agent 用的浏览器自动化与 Computer Use，一个 CLI + MCP",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "TypeScript",
+        "computer-use",
+        "mcp"
+      ],
+      "githubUrl": "https://github.com/Hacker-Valley-Media/Interceptor",
+      "cover": "https://opengraph.githubassets.com/1/Hacker-Valley-Media/Interceptor",
+      "createdAt": "2026-03-18",
+      "stars": 716,
+      "isNew": true,
+      "ghDesc": "Browser automation and computer use for AI agents. One CLI and MCP server for your signed-in browser, native macOS apps, and real iPhones."
+    },
+    {
+      "id": "o165",
+      "name": "playwright_mcp",
+      "url": "https://github.com/oss-invisible/playwright_mcp",
+      "description": "绕过反爬与验证码的隐形 Playwright MCP 服务",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "Python",
+        "playwright",
+        "mcp"
+      ],
+      "githubUrl": "https://github.com/oss-invisible/playwright_mcp",
+      "cover": "https://opengraph.githubassets.com/1/oss-invisible/playwright_mcp",
+      "createdAt": "2026-09-29",
+      "stars": 609,
+      "isNew": true,
+      "ghDesc": "invisible playwright mcp: Playwright MCP server undetected by anti-bots and captchas: AI agent browses the web on anti-detect stealth Firefox, Python, undetected browser automation, scraping, computer use."
+    },
+    {
+      "id": "o166",
+      "name": "skales",
+      "url": "https://github.com/skalesapp/skales",
+      "description": "跨 macOS / Windows / Linux / 手机的个人 AI Agent 控制台",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "cross-platform",
+        "harness"
+      ],
+      "githubUrl": "https://github.com/skalesapp/skales",
+      "cover": "https://opengraph.githubassets.com/1/skalesapp/skales",
+      "createdAt": "2026-03-08",
+      "stars": 2258,
+      "isNew": true,
+      "ghDesc": "Personal AI agent harness for macOS, Windows, Linux, Android & iOS. New: Skales Scout, lasting AI agents that keep working on your desk, each optionally in its own virtual machine. Chat, coding (Skales Code), Flow, automations, computer use, browser, voice, MCP, local LLMs (Ollama). BYOK, 26 providers. No Docker, no terminal."
+    },
+    {
+      "id": "o167",
+      "name": "coolify",
+      "url": "https://github.com/coollabsio/coolify",
+      "description": "可自托管的 PaaS，Vercel / Heroku / Netlify 的开源替代",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "PHP",
+        "paas",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/coollabsio/coolify",
+      "cover": "https://opengraph.githubassets.com/1/coollabsio/coolify",
+      "createdAt": "2021-01-25",
+      "stars": 68544,
+      "isNew": true,
+      "ghDesc": "An open-source, self-hostable PaaS alternative to Vercel, Heroku & Netlify that lets you easily deploy static sites, databases, full-stack applications and 360+ one-click services on your own servers."
+    },
+    {
+      "id": "o168",
+      "name": "dokploy",
+      "url": "https://github.com/Dokploy/dokploy",
+      "description": "开源自托管部署平台，Vercel / Netlify / Heroku 替代品",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "paas",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/Dokploy/dokploy",
+      "cover": "https://opengraph.githubassets.com/1/Dokploy/dokploy",
+      "createdAt": "2024-04-19",
+      "stars": 39159,
+      "isNew": true,
+      "ghDesc": "Open Source Alternative to Vercel, Netlify and Heroku."
+    },
+    {
+      "id": "o169",
+      "name": "LibreChat",
+      "url": "https://github.com/LibreChat-AI/LibreChat",
+      "description": "自托管 AI 平台，统一接入 OpenAI / Claude / Gemini 等模型",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "self-hosted",
+        "multi-model"
+      ],
+      "githubUrl": "https://github.com/LibreChat-AI/LibreChat",
+      "cover": "https://opengraph.githubassets.com/1/LibreChat-AI/LibreChat",
+      "createdAt": "2023-02-12",
+      "stars": 48443,
+      "isNew": true,
+      "ghDesc": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone."
+    },
+    {
+      "id": "o170",
+      "name": "self-hosted",
+      "url": "https://github.com/getsentry/self-hosted",
+      "description": "Sentry 自托管部署方案，功能完整的错误监控",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Shell",
+        "monitoring",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/getsentry/self-hosted",
+      "cover": "https://opengraph.githubassets.com/1/getsentry/self-hosted",
+      "createdAt": "2016-02-11",
+      "stars": 9670,
+      "isNew": true,
+      "ghDesc": "Sentry, feature-complete and packaged up for low-volume deployments and proofs-of-concept"
+    },
+    {
+      "id": "o171",
+      "name": "uncloud",
+      "url": "https://github.com/psviderski/uncloud",
+      "description": "跨机器部署与管理容器化应用的轻量工具",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "containers"
+      ],
+      "githubUrl": "https://github.com/psviderski/uncloud",
+      "cover": "https://opengraph.githubassets.com/1/psviderski/uncloud",
+      "createdAt": "2024-07-20",
+      "stars": 5679,
+      "isNew": true,
+      "ghDesc": "A lightweight tool for deploying and managing containerised applications across a network of Docker hosts. Bridging the gap between Docker and Kubernetes ✨"
+    },
+    {
+      "id": "o172",
+      "name": "paddler",
+      "url": "https://github.com/intentee/paddler",
+      "description": "自托管 LLM / VLM 的负载均衡与服务化平台",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Rust",
+        "llm",
+        "load-balancer"
+      ],
+      "githubUrl": "https://github.com/intentee/paddler",
+      "cover": "https://opengraph.githubassets.com/1/intentee/paddler",
+      "createdAt": "2024-04-27",
+      "stars": 1703,
+      "isNew": true,
+      "ghDesc": "Open-source LLM/VLM load balancer and serving platform for self-hosting LLMs (and VLMs) at scale 🏓🦙 Alternative to projects like llm-d, Docker Model Runner, etc but with less moving parts and simple deployments built around ggml ecosystem. Runs on CPU and GPU."
+    },
+    {
+      "id": "o173",
+      "name": "skillhub",
+      "url": "https://github.com/iflytek/skillhub",
+      "description": "企业自托管的 Agent Skill 注册与版本管理",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Java",
+        "agent-skills",
+        "registry"
+      ],
+      "githubUrl": "https://github.com/iflytek/skillhub",
+      "cover": "https://opengraph.githubassets.com/1/iflytek/skillhub",
+      "createdAt": "2026-03-11",
+      "stars": 5599,
+      "isNew": true,
+      "ghDesc": "Self-hosted, open-source agent skill registry for enterprises. Publish & version skill packages, govern with RBAC and audit logs, deploy   on-premise with Docker or Kubernetes."
+    },
+    {
+      "id": "o174",
+      "name": "checkcle",
+      "url": "https://github.com/operacle/checkcle",
+      "description": "自托管全栈监控平台，实时可观测",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "monitoring"
+      ],
+      "githubUrl": "https://github.com/operacle/checkcle",
+      "cover": "https://opengraph.githubassets.com/1/operacle/checkcle",
+      "createdAt": "2025-05-09",
+      "stars": 3337,
+      "isNew": true,
+      "ghDesc": "CheckCle is a self-hosted, open-source monitoring platform for seamless, real-time full-stack systems, applications, and infrastructure. It provides real-time uptime monitoring, distributed checks, incident tracking, and alerts. All deployable anywhere."
+    },
+    {
+      "id": "o175",
+      "name": "dockpanel",
+      "url": "https://github.com/ovexro/dockpanel",
+      "description": "Rust + React 服务器管理面板，站点 / 数据库 / Docker 一站管理",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Rust",
+        "panel",
+        "rust"
+      ],
+      "githubUrl": "https://github.com/ovexro/dockpanel",
+      "cover": "https://opengraph.githubassets.com/1/ovexro/dockpanel",
+      "createdAt": "2026-03-23",
+      "stars": 1106,
+      "isNew": true,
+      "ghDesc": "Modern server management panel built with Rust and React. Sites, databases, Docker apps, Git deploy, mail, DNS, monitoring, backups, and security — all in one panel."
+    },
+    {
+      "id": "o176",
+      "name": "zeabur",
+      "url": "https://github.com/zeabur-oss/zeabur",
+      "description": "从 Git / Docker Compose 在自有服务器部署应用",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Rust",
+        "paas",
+        "kubernetes"
+      ],
+      "githubUrl": "https://github.com/zeabur-oss/zeabur",
+      "cover": "https://opengraph.githubassets.com/1/zeabur-oss/zeabur",
+      "createdAt": "2026-10-24",
+      "stars": 778,
+      "isNew": true,
+      "ghDesc": "Deploy apps on your own server from Git, Docker Compose or an app template. Runs on Kubernetes."
+    },
+    {
+      "id": "o177",
+      "name": "temps",
+      "url": "https://github.com/gotempsh/temps",
+      "description": "AI 原生开源替代 Vercel + Sentry + PostHog 等一整套服务",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Rust",
+        "all-in-one",
+        "rust"
+      ],
+      "githubUrl": "https://github.com/gotempsh/temps",
+      "cover": "https://opengraph.githubassets.com/1/gotempsh/temps",
+      "createdAt": "2025-10-21",
+      "stars": 1178,
+      "isNew": true,
+      "ghDesc": "AI-native open-source alternative to Vercel + Sentry + PostHog + Pingdom + Resend + E2B. 440+ CLI operations with drop-in skills for Claude Code, Codex & OpenCode — deployments, analytics, session replay, error tracking, OpenTelemetry, email, sandboxes & AI gateway in one self-hosted Rust binary."
+    },
+    {
+      "id": "o178",
+      "name": "easy-uploader",
+      "url": "https://github.com/wanghaisheng/easy-uploader",
+      "description": "定时批量自动发布视频与内容到多平台",
+      "category": "内容分发 / 多平台发布",
+      "tags": [
+        "Python",
+        "scheduling",
+        "publish"
+      ],
+      "githubUrl": "https://github.com/wanghaisheng/easy-uploader",
+      "cover": "https://opengraph.githubassets.com/1/wanghaisheng/easy-uploader",
+      "createdAt": "2021-10-19",
+      "stars": 387,
+      "isNew": true,
+      "ghDesc": "Schedule and Publish contents erverywhere.Bulk auto video upload and Scheduling & Publishing Effortless for You & Your Entire Team. batch headless upload  all major social networks using this ultimate social media scheduler. Fret less, save time, and generate more leads!"
+    },
+    {
+      "id": "o179",
+      "name": "genoffice",
+      "url": "https://github.com/genspark-ai/genoffice",
+      "description": "免费开源 AI Office 套件，文档 / 表格 / 幻灯片 / PDF 编辑器",
+      "category": "办公 / 协作 / 效率",
+      "tags": [
+        "TypeScript",
+        "office",
+        "ai-suite"
+      ],
+      "githubUrl": "https://github.com/genspark-ai/genoffice",
+      "cover": "https://opengraph.githubassets.com/1/genspark-ai/genoffice",
+      "createdAt": "2026-07-31",
+      "stars": 15625,
+      "isNew": true,
+      "ghDesc": "Free, open-source AI Office suite: Docs, Sheets, Slides, PDF, Markdown and HTML editors with a built-in AI agent, plus a `genoffice` CLI and agent skill so Claude Code, Codex and Cursor can create and edit real .docx/.xlsx/.pptx files locally. Bring your own key. macOS, Windows & Linux."
+    },
+    {
+      "id": "o180",
+      "name": "CommunityServer",
+      "url": "https://github.com/ONLYOFFICE/CommunityServer",
+      "description": "开源办公套件与团队协作生产力工具",
+      "category": "办公 / 协作 / 效率",
+      "tags": [
+        "C#",
+        "office",
+        "collaboration"
+      ],
+      "githubUrl": "https://github.com/ONLYOFFICE/CommunityServer",
+      "cover": "https://opengraph.githubassets.com/1/ONLYOFFICE/CommunityServer",
+      "createdAt": "2014-07-05",
+      "stars": 3191,
+      "isNew": true,
+      "ghDesc": "Free open source office suite with business productivity tools: document and project management, CRM, mail aggregator."
+    },
+    {
+      "id": "o181",
+      "name": "leafen",
+      "url": "https://github.com/leafen-org/leafen",
+      "description": "Notion、Slack 与 Google Docs 的开源合一替代",
+      "category": "办公 / 协作 / 效率",
+      "tags": [
+        "Go",
+        "all-in-one",
+        "open-source"
+      ],
+      "githubUrl": "https://github.com/leafen-org/leafen",
+      "cover": "https://opengraph.githubassets.com/1/leafen-org/leafen",
+      "createdAt": "2026-11-04",
+      "stars": 138,
+      "isNew": true,
+      "ghDesc": "Leafen: Notion, Slack and Google Docs, rebuilt as open source — pages and databases, a messenger, a drive with office editors and an app platform on one self-hosted server, with MCP for AI agents."
+    },
+    {
+      "id": "o182",
+      "name": "Orion",
+      "url": "https://github.com/mechramc/Orion",
+      "description": "在 Apple Silicon 上本地训练与运行小型 LLM 的运行时",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Objective-C",
+        "apple-silicon",
+        "local-llm"
+      ],
+      "githubUrl": "https://github.com/mechramc/Orion",
+      "cover": "https://opengraph.githubassets.com/1/mechramc/Orion",
+      "createdAt": "2026-03-03",
+      "stars": 143,
+      "isNew": true,
+      "ghDesc": "Local AI runtime for training & running small LLMs directly on Apple Neural Engine (ANE). No CoreML. No Metal. Offline, on-device fine-tuning & inference on M-series silicon."
+    },
+    {
+      "id": "o183",
+      "name": "awesome-local-ai",
+      "url": "https://github.com/ethicals7s/awesome-local-ai",
+      "description": "152 个纯本地运行 LLM 的开源工具清单",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "awesome",
+        "local-llm"
+      ],
+      "githubUrl": "https://github.com/ethicals7s/awesome-local-ai",
+      "cover": "https://opengraph.githubassets.com/1/ethicals7s/awesome-local-ai",
+      "createdAt": "2025-11-30",
+      "stars": 122,
+      "isNew": true,
+      "ghDesc": "152 open-source tools to run LLMs 100% locally – no cloud, no API keys, no censorship"
+    },
+    {
+      "id": "o184",
+      "name": "marketingskills",
+      "url": "https://github.com/coreyhaines31/marketingskills",
+      "description": "面向 Claude Code / Agent 的营销技能库，涵盖 CRO / 文案 / SEO",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "agent-skills",
+        "marketing"
+      ],
+      "githubUrl": "https://github.com/coreyhaines31/marketingskills",
+      "cover": "https://opengraph.githubassets.com/1/coreyhaines31/marketingskills",
+      "createdAt": "2026-01-15",
+      "stars": 67654,
+      "isNew": true,
+      "ghDesc": "Marketing skills for Claude Code and AI agents. CRO, copywriting, SEO, analytics, and growth engineering."
+    },
+    {
+      "id": "o185",
+      "name": "scientific-agent-skills",
+      "url": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "description": "把 AI Agent 变成 AI 科学家的科研技能库",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "science"
+      ],
+      "githubUrl": "https://github.com/K-Dense-AI/scientific-agent-skills",
+      "cover": "https://opengraph.githubassets.com/1/K-Dense-AI/scientific-agent-skills",
+      "createdAt": "2025-10-19",
+      "stars": 61275,
+      "isNew": true,
+      "ghDesc": "Turn any AI agent into an AI Scientist. The #1 Agent Skills library for science, used by 250,000+ scientists worldwide. 177 ready-to-use validated skills plus 100+ scientific databases covering biology, chemistry, medicine, and drug discovery. Compatible with Cursor, Claude Code, Codex, Pi, Antigravity, and the open Agent Skills standard."
+    },
+    {
+      "id": "o186",
+      "name": "agentic-awesome-skills",
+      "url": "https://github.com/sickn33/agentic-awesome-skills",
+      "description": "3800+ 可复用 AI Agent 技能，适配 Claude Code / Codex / Cursor",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "awesome"
+      ],
+      "githubUrl": "https://github.com/sickn33/agentic-awesome-skills",
+      "cover": "https://opengraph.githubassets.com/1/sickn33/agentic-awesome-skills",
+      "createdAt": "2026-01-14",
+      "stars": 53555,
+      "isNew": true,
+      "ghDesc": "3,899+ reusable AI agent skills for Claude Code, Codex, Cursor and Gemini CLI. AAS Core adds local catalog discovery, agent-owned selection and plan preview. CLI, MCP and plugins."
+    },
+    {
+      "id": "o187",
+      "name": "agents",
+      "url": "https://github.com/wshobson/agents",
+      "description": "跨 Claude Code / Codex / Cursor / OpenCode 的插件、Agent 与技能集",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "plugins",
+        "agents"
+      ],
+      "githubUrl": "https://github.com/wshobson/agents",
+      "cover": "https://opengraph.githubassets.com/1/wshobson/agents",
+      "createdAt": "2025-07-24",
+      "stars": 44014,
+      "isNew": true,
+      "ghDesc": "Plugins, agents, skills, and commands for Claude Code, Codex CLI, Cursor, OpenCode, Antigravity CLI, GitHub Copilot, and Pi, written once in Markdown and adapted to each tool by generators with validation and evals."
+    },
+    {
+      "id": "o188",
+      "name": "Claude-Code-Game-Studios",
+      "url": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "description": "把 Claude Code 变成游戏开发工作室，49 个 Agent + 75 个工作流技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Shell",
+        "gamedev",
+        "agents"
+      ],
+      "githubUrl": "https://github.com/Donchitos/Claude-Code-Game-Studios",
+      "cover": "https://opengraph.githubassets.com/1/Donchitos/Claude-Code-Game-Studios",
+      "createdAt": "2026-02-12",
+      "stars": 43959,
+      "isNew": true,
+      "ghDesc": "Turn Claude Code into a full game dev studio — 49 AI agents, 75 workflow skills, and a complete coordination system mirroring real studio hierarchy."
+    },
+    {
+      "id": "o189",
+      "name": "SkillSpector",
+      "url": "https://github.com/NVIDIA/SkillSpector",
+      "description": "AI Agent 技能安全扫描器，检测漏洞与恶意模式",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "security",
+        "scanner"
+      ],
+      "githubUrl": "https://github.com/NVIDIA/SkillSpector",
+      "cover": "https://opengraph.githubassets.com/1/NVIDIA/SkillSpector",
+      "createdAt": "2026-03-21",
+      "stars": 30277,
+      "isNew": true,
+      "ghDesc": "Security scanner for AI agent skills. Detect vulnerabilities, malicious patterns, security risks, prompt injection, data exfiltration, and supply-chain risks in Claude Code, Codex, and MCP skills before you install them."
+    },
+    {
+      "id": "o190",
+      "name": "Anthropic-Cybersecurity-Skills",
+      "url": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+      "description": "817 个结构化网络安全技能，映射 MITRE ATT&CK 等框架",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "security",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/mukul975/Anthropic-Cybersecurity-Skills",
+      "cover": "https://opengraph.githubassets.com/1/mukul975/Anthropic-Cybersecurity-Skills",
+      "createdAt": "2026-02-25",
+      "stars": 37958,
+      "isNew": true,
+      "ghDesc": "817 structured cybersecurity skills for AI agents · Mapped to 6 frameworks: MITRE ATT&CK, NIST CSF 2.0, MITRE ATLAS, D3FEND, NIST AI RMF & MITRE F3 (Fight Fraud) · agentskills.io standard · Works with Claude Code, GitHub Copilot, Codex CLI, Cursor, Gemini CLI & 20+ platforms · 29 security domains · Apache 2.0"
+    },
+    {
+      "id": "o191",
+      "name": "claude-code-templates",
+      "url": "https://github.com/davila7/claude-code-templates",
+      "description": "Claude Code 组件注册表与 CLI：Agent / 命令 / 技能 / 钩子",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "cli",
+        "registry"
+      ],
+      "githubUrl": "https://github.com/davila7/claude-code-templates",
+      "cover": "https://opengraph.githubassets.com/1/davila7/claude-code-templates",
+      "createdAt": "2025-07-04",
+      "stars": 35165,
+      "isNew": true,
+      "ghDesc": "Open-source registry and CLI for Claude Code components: agents, commands, skills, hooks, MCPs, settings and mods"
+    },
+    {
+      "id": "o192",
+      "name": "khazix-skills",
+      "url": "https://github.com/KKKKhazix/khazix-skills",
+      "description": "数字生命卡兹克开源的 AI Skills 合集",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "agent-skills",
+        "chinese"
+      ],
+      "githubUrl": "https://github.com/KKKKhazix/khazix-skills",
+      "cover": "https://opengraph.githubassets.com/1/KKKKhazix/khazix-skills",
+      "createdAt": "2026-04-06",
+      "stars": 24415,
+      "isNew": true,
+      "ghDesc": "数字生命卡兹克开源的 AI Skills 合集 | agent-cast（多模型协作）、leader、storage-analyzer、aihot、neat-freak、hv-analysis、khazix-writer — Claude Code, Codex & 40+ agents"
+    },
+    {
+      "id": "o193",
+      "name": "skills-manager",
+      "url": "https://github.com/xingkongliang/skills-manager",
+      "description": "跨 50+ 编程 Agent 管理、同步与整理技能的轻量桌面应用",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Rust",
+        "rust",
+        "manager"
+      ],
+      "githubUrl": "https://github.com/xingkongliang/skills-manager",
+      "cover": "https://opengraph.githubassets.com/1/xingkongliang/skills-manager",
+      "createdAt": "2026-03-02",
+      "stars": 8196,
+      "isNew": true,
+      "ghDesc": "A lightweight desktop app to manage, sync, and organize AI agent skills across 50+ coding tools — Claude Code, Codex, Cursor, Copilot, Gemini CLI, and more."
+    },
+    {
+      "id": "o194",
+      "name": "superpowers-zh",
+      "url": "https://github.com/jnMetaCode/superpowers-zh",
+      "description": "superpowers 中文增强版，完整汉化并补充中国原创技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "agent-skills",
+        "chinese"
+      ],
+      "githubUrl": "https://github.com/jnMetaCode/superpowers-zh",
+      "cover": "https://opengraph.githubassets.com/1/jnMetaCode/superpowers-zh",
+      "createdAt": "2026-03-20",
+      "stars": 8760,
+      "isNew": true,
+      "ghDesc": "🦸 AI 编程超能力 · 中文增强版 — superpowers（250k+ stars）完整汉化 + 4 个中国原创 skills，让 Claude Code / Copilot CLI / Hermes Agent / Cursor / Windsurf / Kiro / Gemini CLI / Qoder 等 26 款 AI 编程工具真正会干活"
+    },
+    {
+      "id": "o195",
+      "name": "refly",
+      "url": "https://github.com/refly-ai/refly",
+      "description": "开源 Agent 技能构建器，用 Vibe Workflow 定义并运行技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "workflow",
+        "builder"
+      ],
+      "githubUrl": "https://github.com/refly-ai/refly",
+      "cover": "https://opengraph.githubassets.com/1/refly-ai/refly",
+      "createdAt": "2024-02-19",
+      "stars": 7610,
+      "isNew": true,
+      "ghDesc": "The first open-source agent skills builder. Define skills by vibe workflow, run on Claude Code, Cursor, Codex & more. Build Clawdbot 🦞· APIs for Lovable · Bots for Slack & Lark/Feishu · Skills are infrastructure, not prompts."
+    },
+    {
+      "id": "o196",
+      "name": "oh-story",
+      "url": "https://github.com/zenstory-ai/oh-story",
+      "description": "网文写作 Agent 技能包：扫榜、拆文、大纲、伏笔追踪与去 AI 味",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "writing",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/zenstory-ai/oh-story",
+      "cover": "https://opengraph.githubassets.com/1/zenstory-ai/oh-story",
+      "createdAt": "2026-04-22",
+      "stars": 9647,
+      "isNew": true,
+      "ghDesc": "网文写作 Agent 技能包：扫榜、拆文、大纲细纲、长短篇连载、伏笔追踪、去AI味与封面生成，适配 Claude Code / Codex 等 ｜ Agent skills for writing web novels"
+    },
+    {
+      "id": "o197",
+      "name": "web-access",
+      "url": "https://github.com/eze-is/web-access",
+      "description": "给本机 Agent 装上完整联网能力的技能：三层通道 + CDP + 并行分治",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "web-access",
+        "cdp"
+      ],
+      "githubUrl": "https://github.com/eze-is/web-access",
+      "cover": "https://opengraph.githubassets.com/1/eze-is/web-access",
+      "createdAt": "2026-03-18",
+      "stars": 9569,
+      "isNew": true,
+      "ghDesc": "给你的本机 Agent（如 Claude Code、Grok Bot 等）装上完整联网能力的 Skill：三层通道调度 + 浏览器 CDP + 并行分治，自动积累站点经验，不断优化联网效率"
+    },
+    {
+      "id": "o198",
+      "name": "social-media-research-skills",
+      "url": "https://github.com/ScrapeCreators/social-media-research-skills",
+      "description": "社交媒体研究技能：爆款帖子、评论挖掘与竞品拆解",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "research",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/ScrapeCreators/social-media-research-skills",
+      "cover": "https://opengraph.githubassets.com/1/ScrapeCreators/social-media-research-skills",
+      "createdAt": "2026-06-06",
+      "stars": 9933,
+      "isNew": true,
+      "ghDesc": "AI agent skills for social media research. Outlier posts, comment mining, competitor teardowns, ad libraries & trends across TikTok, Instagram, YouTube, Reddit, X, LinkedIn & more. Powered by ScrapeCreators. Works with Claude Code, Cursor, Codex, Gemini CLI."
+    },
+    {
+      "id": "o199",
+      "name": "planning-with-files",
+      "url": "https://github.com/OthmanAdi/planning-with-files",
+      "description": "给编程 Agent 用的 Markdown 文件规划技能，支持断点续作",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Shell",
+        "planning",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/OthmanAdi/planning-with-files",
+      "cover": "https://opengraph.githubassets.com/1/OthmanAdi/planning-with-files",
+      "createdAt": "2026-01-03",
+      "stars": 28714,
+      "isNew": true,
+      "ghDesc": "Planning with Files (PWF) is a Markdown planning skill for AI coding agents. Resume work after a context reset, keep parallel tasks separate and record what was tested. Works with Claude Code, Codex, Cursor, OpenCode, GitHub Copilot, Hermes Agent and Pi."
+    },
+    {
+      "id": "o200",
+      "name": "raptor",
+      "url": "https://github.com/gadievron/raptor",
+      "description": "把 Claude Code 变成通用攻防安全 Agent",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "security",
+        "agent"
+      ],
+      "githubUrl": "https://github.com/gadievron/raptor",
+      "cover": "https://opengraph.githubassets.com/1/gadievron/raptor",
+      "createdAt": "2025-10-17",
+      "stars": 4142,
+      "isNew": true,
+      "ghDesc": "Raptor turns Claude Code into a general-purpose AI offensive/defensive security agent. By using Claude.md and creating rules, sub-agents, and skills, and orchestrating security tool usage, we configure the agent for adversarial thinking, and perform research or attack/defense operations."
+    },
+    {
+      "id": "o201",
+      "name": "redamon",
+      "url": "https://github.com/samugit83/redamon",
+      "description": "自托管开源 AI 渗透测试框架",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "security",
+        "pentest"
+      ],
+      "githubUrl": "https://github.com/samugit83/redamon",
+      "cover": "https://opengraph.githubassets.com/1/samugit83/redamon",
+      "createdAt": "2025-12-29",
+      "stars": 3880,
+      "isNew": true,
+      "ghDesc": "Open-source, self-hosted AI penetration testing framework: maps your attack surface into a graph, autonomously exploits it from a Kali sandbox with human approval gates, and opens PRs that fix what it finds. MCP both ways: plug in any MCP server as a tool, or drive RedAmon from Claude Code or your own agent."
     }
   ],
   "ossCategories": [
