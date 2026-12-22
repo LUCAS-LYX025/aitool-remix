@@ -668,8 +668,9 @@ def test_oss_search_and_link_cleanup():
     # 2026-12-18 从 CSDN 分类页新增 5 个项目（Understand Anything 等），109 -> 114；
     # 2026-12-21 再新增 4 个项目（CC Switch / OpenMontage / Omnigent / taste-skill），114 -> 118；
     # 2026-12-22 删除重复改名项 o46(Moltbot→OpenClaw) 与非 GitHub 条目 o93，118 -> 116；
-    # 2026-12-22 补充 76 个真实高星 GitHub 项目（无中文解读，按 13 类均衡归档），116 -> 192。
-    assert len(d["ossProjects"]) == 192
+    # 2026-12-22 补充 76 个真实高星 GitHub 项目（无中文解读，按 13 类均衡归档），116 -> 192；
+    # 2026-12-22 再补 108 个至 300 个，覆盖 13 类。
+    assert len(d["ossProjects"]) == 300
     for oid in ("o92", "o58", "o45", "o49", "o77"):
         assert oid not in projects
     # 同一仓库只允许一张卡片；被合并的第二篇解读收进 csdn2Url。

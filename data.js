@@ -49736,6 +49736,1844 @@ window.APP_DATA = {
       "stars": 3880,
       "isNew": true,
       "ghDesc": "Open-source, self-hosted AI penetration testing framework: maps your attack surface into a graph, autonomously exploits it from a Kali sandbox with human approval gates, and opens PRs that fix what it finds. MCP both ways: plug in any MCP server as a tool, or drive RedAmon from Claude Code or your own agent."
+    },
+    {
+      "id": "o202",
+      "name": "ai-website-cloner-template",
+      "url": "https://github.com/JCodesMore/ai-website-cloner-template",
+      "description": "用 AI 编程 Agent 一条命令克隆任意网站",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "ai-coding"
+      ],
+      "githubUrl": "https://github.com/JCodesMore/ai-website-cloner-template",
+      "cover": "https://opengraph.githubassets.com/1/JCodesMore/ai-website-cloner-template",
+      "createdAt": "2026-03-13",
+      "stars": 41392,
+      "isNew": true,
+      "ghDesc": "Clone any website with one command using AI coding agents"
+    },
+    {
+      "id": "o203",
+      "name": "costrict",
+      "url": "https://github.com/zgsm-ai/costrict",
+      "description": "面向企业的严格 AI 编码与代码审查工具",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "code-review"
+      ],
+      "githubUrl": "https://github.com/zgsm-ai/costrict",
+      "cover": "https://opengraph.githubassets.com/1/zgsm-ai/costrict",
+      "createdAt": "2025-04-10",
+      "stars": 4469,
+      "isNew": true,
+      "ghDesc": "Costrict - strict AI coder for enterprises, quality first, including AI Agent, AI CodeReview, AI Completion. "
+    },
+    {
+      "id": "o204",
+      "name": "cc-sdd",
+      "url": "https://github.com/gotalab/cc-sdd",
+      "description": "把已确认规格转为长时自主实现的 SDD 工作流",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "sdd"
+      ],
+      "githubUrl": "https://github.com/gotalab/cc-sdd",
+      "cover": "https://opengraph.githubassets.com/1/gotalab/cc-sdd",
+      "createdAt": "2025-07-17",
+      "stars": 3816,
+      "isNew": true,
+      "ghDesc": "Turn approved specs into long-running autonomous implementation. A minimal, adaptable SDD harness with Agent Skills for Claude Code, Codex, Cursor, Copilot, Windsurf, OpenCode, Gemini CLI, and Antigravity."
+    },
+    {
+      "id": "o205",
+      "name": "css",
+      "url": "https://github.com/master-co/css",
+      "description": "面向开发者与 AI Agent 的标记驱动 CSS 编排语言",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "css"
+      ],
+      "githubUrl": "https://github.com/master-co/css",
+      "cover": "https://opengraph.githubassets.com/1/master-co/css",
+      "createdAt": "2021-12-03",
+      "stars": 1959,
+      "isNew": true,
+      "ghDesc": "A markup-driven CSS orchestration language for developers and AI agents."
+    },
+    {
+      "id": "o206",
+      "name": "pydantic-deepagents",
+      "url": "https://github.com/vstorm-co/pydantic-deepagents",
+      "description": "自托管 Claude Code 终端助手与 Python 框架",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Python",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/vstorm-co/pydantic-deepagents",
+      "cover": "https://opengraph.githubassets.com/1/vstorm-co/pydantic-deepagents",
+      "createdAt": "2025-11-29",
+      "stars": 1143,
+      "isNew": true,
+      "ghDesc": "Open-source, self-hosted Claude Code - a terminal AI assistant and the Python framework behind it. Tool-calling, sandboxed execution, multi-agent teams, skills, checkpoints, unlimited context - on Pydantic AI, any model."
+    },
+    {
+      "id": "o207",
+      "name": "agav",
+      "url": "https://github.com/prapaa-ai/agav",
+      "description": "面向真实代码仓库的终端原生 AI 编程助手",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "cli"
+      ],
+      "githubUrl": "https://github.com/prapaa-ai/agav",
+      "cover": "https://opengraph.githubassets.com/1/prapaa-ai/agav",
+      "createdAt": "2026-07-31",
+      "stars": 211,
+      "isNew": true,
+      "ghDesc": "Terminal-native AI coding assistant for real repositories. Inspect code, edit files, run tests, and verify changes from the CLI."
+    },
+    {
+      "id": "o208",
+      "name": "formax",
+      "url": "https://github.com/yusifeng/formax",
+      "description": "终端优先的软件工程 AI 助手",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "terminal"
+      ],
+      "githubUrl": "https://github.com/yusifeng/formax",
+      "cover": "https://opengraph.githubassets.com/1/yusifeng/formax",
+      "createdAt": "2025-12-30",
+      "stars": 182,
+      "isNew": true,
+      "ghDesc": "Terminal-first AI assistant for software engineering tasks (inspired by Claude Code v2.0.67)"
+    },
+    {
+      "id": "o209",
+      "name": "ouroboros",
+      "url": "https://github.com/Q00/ouroboros",
+      "description": "会自我进化的 Agent OS，分阶段面试把关",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "agent-os"
+      ],
+      "githubUrl": "https://github.com/Q00/ouroboros",
+      "cover": "https://opengraph.githubassets.com/1/Q00/ouroboros",
+      "createdAt": "2026-01-14",
+      "stars": 6453,
+      "isNew": true,
+      "ghDesc": "Agent OS: the agent gets smarter on its own. We just hold the line: Interview-gated, staged evaluation, budgeted evolution loop. MCP server, 14 runtimes: Claude Code, Codex CLI, Gemini CLI, OpenCode, Copilot, Kiro and more."
+    },
+    {
+      "id": "o210",
+      "name": "ruoyi-ai",
+      "url": "https://github.com/ageerle/ruoyi-ai",
+      "description": "企业级 AI Agent 框架，多模型管理与知识库",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Java",
+        "enterprise"
+      ],
+      "githubUrl": "https://github.com/ageerle/ruoyi-ai",
+      "cover": "https://opengraph.githubassets.com/1/ageerle/ruoyi-ai",
+      "createdAt": "2024-01-16",
+      "stars": 5869,
+      "isNew": true,
+      "ghDesc": "Enterprise-grade AI agent framework with multi-provider LLM management, secure knowledge bases and high-precision RAG, visual workflow orchestration, and multi-agent coordination."
+    },
+    {
+      "id": "o211",
+      "name": "headcount",
+      "url": "https://github.com/cbrock84/headcount",
+      "description": "按公司部门组织的 15+ 部门、125+ 技能 Agent 集群",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Markdown",
+        "organization"
+      ],
+      "githubUrl": "https://github.com/cbrock84/headcount",
+      "cover": "https://opengraph.githubassets.com/1/cbrock84/headcount",
+      "createdAt": "2026-08-28",
+      "stars": 2647,
+      "isNew": true,
+      "ghDesc": "An agent organization structured as a company — 15+ departments, 125+ skills, each independently installable, citing the standards and regulators that settle the question. Runs in Claude Code and ChatGPT."
+    },
+    {
+      "id": "o212",
+      "name": "AssetOpsBench",
+      "url": "https://github.com/ibm-foundation/AssetOpsBench",
+      "description": "工业 4.0 多智能体编排基准与框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Jupyter Notebook",
+        "benchmark"
+      ],
+      "githubUrl": "https://github.com/ibm-foundation/AssetOpsBench",
+      "cover": "https://opengraph.githubassets.com/1/ibm-foundation/AssetOpsBench",
+      "createdAt": "2025-05-01",
+      "stars": 2630,
+      "isNew": true,
+      "ghDesc": "AssetOpsBench - Industry 4.0: A unified benchmark and framework for building, orchestrating, and evaluating domain-specific AI agents for Industry 4.0 asset operations and maintenance, with 460+ scenarios, 5 specialist agents (IoT, FMSR, TSFM, Work Order,...), and multi-agent orchestration blueprints (MetaAgent, AgentHive) over MCP."
+    },
+    {
+      "id": "o213",
+      "name": "make-it-heavy",
+      "url": "https://github.com/Doriandarko/make-it-heavy",
+      "description": "用多智能体编排复刻 Grok Heavy 的 Python 框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "orchestration"
+      ],
+      "githubUrl": "https://github.com/Doriandarko/make-it-heavy",
+      "cover": "https://opengraph.githubassets.com/1/Doriandarko/make-it-heavy",
+      "createdAt": "2025-07-15",
+      "stars": 1114,
+      "isNew": true,
+      "ghDesc": "A Python framework that emulates Grok Heavy functionality using intelligent multi-agent orchestration. Deploy 4 (or more) specialized AI agents in parallel to deliver comprehensive, multi-perspective analysis on any query."
+    },
+    {
+      "id": "o214",
+      "name": "dynamiq",
+      "url": "https://github.com/dynamiq-ai/dynamiq",
+      "description": "面向 Agentic AI 与 LLM 应用的编排框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "orchestration"
+      ],
+      "githubUrl": "https://github.com/dynamiq-ai/dynamiq",
+      "cover": "https://opengraph.githubassets.com/1/dynamiq-ai/dynamiq",
+      "createdAt": "2024-09-26",
+      "stars": 1073,
+      "isNew": true,
+      "ghDesc": "Dynamiq is an orchestration framework for agentic AI and LLM applications"
+    },
+    {
+      "id": "o215",
+      "name": "itops-agent-platform",
+      "url": "https://github.com/qinshihu/itops-agent-platform",
+      "description": "企业多智能体 IT 运维平台，LLM 自动修复",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "ops"
+      ],
+      "githubUrl": "https://github.com/qinshihu/itops-agent-platform",
+      "cover": "https://opengraph.githubassets.com/1/qinshihu/itops-agent-platform",
+      "createdAt": "2026-05-20",
+      "stars": 986,
+      "isNew": true,
+      "ghDesc": "China's 1st enterprise multi-agent IT ops platform. LLM-powered auto-remediation for Zabbix/Prometheus. Docker deploy."
+    },
+    {
+      "id": "o216",
+      "name": "swarmclaw",
+      "url": "https://github.com/swarmclawai/swarmclaw",
+      "description": "自托管 AI Agent 运行时与多智能体框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/swarmclawai/swarmclaw",
+      "cover": "https://opengraph.githubassets.com/1/swarmclawai/swarmclaw",
+      "createdAt": "2026-02-18",
+      "stars": 731,
+      "isNew": true,
+      "ghDesc": "Open-source self-hosted AI agent runtime and multi-agent framework for autonomous agent swarms. Agent memory, MCP tools, schedules, delegation, and 23+ LLM providers (Claude, GPT, Gemini, OpenRouter, Ollama). A practical Claude Code and LangChain alternative."
+    },
+    {
+      "id": "o217",
+      "name": "agent-framework-go",
+      "url": "https://github.com/microsoft/agent-framework-go",
+      "description": "微软 Go 版 AI Agent 编排与部署框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Go",
+        "microsoft"
+      ],
+      "githubUrl": "https://github.com/microsoft/agent-framework-go",
+      "cover": "https://opengraph.githubassets.com/1/microsoft/agent-framework-go",
+      "createdAt": "2025-10-24",
+      "stars": 727,
+      "isNew": true,
+      "ghDesc": "A framework for building, orchestrating and deploying AI agents and multi-agent workflows with support for Go."
+    },
+    {
+      "id": "o218",
+      "name": "cubeplex",
+      "url": "https://github.com/cubeplexai/cubeplex",
+      "description": "团队工作区里托管 Agent 的云原生平台",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "team-workspace"
+      ],
+      "githubUrl": "https://github.com/cubeplexai/cubeplex",
+      "cover": "https://opengraph.githubassets.com/1/cubeplexai/cubeplex",
+      "createdAt": "2026-03-04",
+      "stars": 621,
+      "isNew": true,
+      "ghDesc": "CubePlex is a cloud-native platform for managed agents in team workspaces — skills, shared memory, MCP tools, persistent sandboxes, governed access, and self-hosted deploy on Docker Compose or Kubernetes."
+    },
+    {
+      "id": "o219",
+      "name": "azure-ai-travel-agents",
+      "url": "https://github.com/Azure-Samples/azure-ai-travel-agents",
+      "description": "基于 MCP 与多 Agent 的企业应用示例",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "mcp"
+      ],
+      "githubUrl": "https://github.com/Azure-Samples/azure-ai-travel-agents",
+      "cover": "https://opengraph.githubassets.com/1/Azure-Samples/azure-ai-travel-agents",
+      "createdAt": "2025-03-14",
+      "stars": 485,
+      "isNew": true,
+      "ghDesc": "A robust enterprise application sample (deployed on ACA) that leverages MCP and multiple AI agents orchestrated by Langchain.js, Llamaindex.TS and Microsoft Agent Framework."
+    },
+    {
+      "id": "o220",
+      "name": "open-assistant-api",
+      "url": "https://github.com/MLT-OSS/open-assistant-api",
+      "description": "自托管 Agent / GPT 编排 API",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/MLT-OSS/open-assistant-api",
+      "cover": "https://opengraph.githubassets.com/1/MLT-OSS/open-assistant-api",
+      "createdAt": "2024-01-03",
+      "stars": 368,
+      "isNew": true,
+      "ghDesc": "The Open Assistant API is a ready-to-use, open-source, self-hosted agent/gpts orchestration creation framework, supporting customized extensions for LLM, RAG, function call, and tools capabilities. It also supports seamless integration with the openai/langchain sdk."
+    },
+    {
+      "id": "o221",
+      "name": "PSAI",
+      "url": "https://github.com/dfinke/PSAI",
+      "description": "PowerShell 高自主性多智能体编排框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "PowerShell",
+        "orchestration"
+      ],
+      "githubUrl": "https://github.com/dfinke/PSAI",
+      "cover": "https://opengraph.githubassets.com/1/dfinke/PSAI",
+      "createdAt": "2024-04-14",
+      "stars": 277,
+      "isNew": true,
+      "ghDesc": "High-agency PowerShell AI framework for multi-agent orchestration and autonomous systems engineering"
+    },
+    {
+      "id": "o222",
+      "name": "kheish",
+      "url": "https://github.com/graniet/kheish",
+      "description": "长时运行、工具调用型 AI Agent 编排引擎",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Rust",
+        "long-running"
+      ],
+      "githubUrl": "https://github.com/graniet/kheish",
+      "cover": "https://opengraph.githubassets.com/1/graniet/kheish",
+      "createdAt": "2024-12-11",
+      "stars": 210,
+      "isNew": true,
+      "ghDesc": "Orchestration engine for long-running, tool-using AI agents"
+    },
+    {
+      "id": "o223",
+      "name": "swarms-rs",
+      "url": "https://github.com/The-Swarm-Corporation/swarms-rs",
+      "description": "Rust 企业级多智能体编排框架",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Rust",
+        "rust",
+        "multi-agent"
+      ],
+      "githubUrl": "https://github.com/The-Swarm-Corporation/swarms-rs",
+      "cover": "https://opengraph.githubassets.com/1/The-Swarm-Corporation/swarms-rs",
+      "createdAt": "2024-08-29",
+      "stars": 204,
+      "isNew": true,
+      "ghDesc": "The Enterprise-Grade Production-Ready Multi-Agent Orchestration Framework in Rust"
+    },
+    {
+      "id": "o224",
+      "name": "agent-kernel",
+      "url": "https://github.com/open-agent-kernel/agent-kernel",
+      "description": "面向企业 AI Agent 的操作系统，运行与扩展",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Python",
+        "agent-os"
+      ],
+      "githubUrl": "https://github.com/open-agent-kernel/agent-kernel",
+      "cover": "https://opengraph.githubassets.com/1/open-agent-kernel/agent-kernel",
+      "createdAt": "2025-07-18",
+      "stars": 200,
+      "isNew": true,
+      "ghDesc": "The Operating System for Scalable Enterprise AI Agents - Run, orchestrate, and deploy Compliant Enterprise AI Agents at scale across frameworks, without lock-in, rewrites or fragile glue code. Native support for MCP, A2A. Interface with all mainstream communication channels seamlessly out of the box, production ready from day one."
+    },
+    {
+      "id": "o225",
+      "name": "pro-workflow",
+      "url": "https://github.com/rohitg00/pro-workflow",
+      "description": "从纠正中学习、跨 50+ 技能复利的自纠正记忆",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "JavaScript",
+        "memory"
+      ],
+      "githubUrl": "https://github.com/rohitg00/pro-workflow",
+      "cover": "https://opengraph.githubassets.com/1/rohitg00/pro-workflow",
+      "createdAt": "2026-02-01",
+      "stars": 2994,
+      "isNew": true,
+      "ghDesc": "Claude Code learns from your corrections: self-correcting memory that compounds over 50+ sessions. Context engineering, parallel worktrees, agent teams, and 17 battle-tested skills."
+    },
+    {
+      "id": "o226",
+      "name": "karpathy-llm-wiki",
+      "url": "https://github.com/Astro-Han/karpathy-llm-wiki",
+      "description": "兼容 Agent Skills 的 Karpathy 风格 LLM Wiki",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Python",
+        "wiki"
+      ],
+      "githubUrl": "https://github.com/Astro-Han/karpathy-llm-wiki",
+      "cover": "https://opengraph.githubassets.com/1/Astro-Han/karpathy-llm-wiki",
+      "createdAt": "2026-04-05",
+      "stars": 2963,
+      "isNew": true,
+      "ghDesc": "Agent Skills-compatible LLM wiki for Claude Code, Cursor, and Codex. Build a Karpathy-style knowledge base from raw sources, citations, and linting."
+    },
+    {
+      "id": "o227",
+      "name": "sgpt",
+      "url": "https://github.com/Muennighoff/sgpt",
+      "description": "面向语义搜索的 GPT 句向量模型",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Jupyter Notebook",
+        "embeddings"
+      ],
+      "githubUrl": "https://github.com/Muennighoff/sgpt",
+      "cover": "https://opengraph.githubassets.com/1/Muennighoff/sgpt",
+      "createdAt": "2022-02-11",
+      "stars": 870,
+      "isNew": true,
+      "ghDesc": "SGPT: GPT Sentence Embeddings for Semantic Search"
+    },
+    {
+      "id": "o228",
+      "name": "latticedb",
+      "url": "https://github.com/jeffhajewski/latticedb",
+      "description": "单文件嵌入式知识图谱数据库，带向量检索",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Zig",
+        "knowledge-graph"
+      ],
+      "githubUrl": "https://github.com/jeffhajewski/latticedb",
+      "cover": "https://opengraph.githubassets.com/1/jeffhajewski/latticedb",
+      "createdAt": "2025-12-20",
+      "stars": 771,
+      "isNew": true,
+      "ghDesc": "Embedded single-file knowledge graph database with vector search and full-text search for AI/RAG apps"
+    },
+    {
+      "id": "o229",
+      "name": "kektordb",
+      "url": "https://github.com/sanonone/kektordb",
+      "description": "向量检索 + 时序知识图谱的 AI 记忆系统",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Go",
+        "memory"
+      ],
+      "githubUrl": "https://github.com/sanonone/kektordb",
+      "cover": "https://opengraph.githubassets.com/1/sanonone/kektordb",
+      "createdAt": "2025-09-05",
+      "stars": 90,
+      "isNew": true,
+      "ghDesc": "AI memory system combining vector search with temporal knowledge graph. Built-in cognitive engine for agents. Supports memory decay, contradiction detection, and MCP integration."
+    },
+    {
+      "id": "o230",
+      "name": "VieNeu-TTS",
+      "url": "https://github.com/pnnbao97/VieNeu-TTS",
+      "description": "端侧实时越南语 TTS 与即时声音克隆",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "tts"
+      ],
+      "githubUrl": "https://github.com/pnnbao97/VieNeu-TTS",
+      "cover": "https://opengraph.githubassets.com/1/pnnbao97/VieNeu-TTS",
+      "createdAt": "2025-10-28",
+      "stars": 3949,
+      "isNew": true,
+      "ghDesc": "Vietnamese TTS with instant voice cloning • On-device • Real-time CPU inference • 48kHz audio quality • Chuyển văn bản thành giọng nói tiếng Việt • Text to speech tiếng Việt • TTS tiếng Việt "
+    },
+    {
+      "id": "o231",
+      "name": "whisper_streaming",
+      "url": "https://github.com/ufal/whisper_streaming",
+      "description": "Whisper 长语音实时流式转写",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "whisper"
+      ],
+      "githubUrl": "https://github.com/ufal/whisper_streaming",
+      "cover": "https://opengraph.githubassets.com/1/ufal/whisper_streaming",
+      "createdAt": "2023-04-05",
+      "stars": 3690,
+      "isNew": true,
+      "ghDesc": "Whisper realtime streaming for long speech-to-text transcription and translation"
+    },
+    {
+      "id": "o232",
+      "name": "typewhisper-mac",
+      "url": "https://github.com/TypeWhisper/typewhisper-mac",
+      "description": "macOS 端侧本地语音转写，完全私密",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Swift",
+        "dictation"
+      ],
+      "githubUrl": "https://github.com/TypeWhisper/typewhisper-mac",
+      "cover": "https://opengraph.githubassets.com/1/TypeWhisper/typewhisper-mac",
+      "createdAt": "2026-02-12",
+      "stars": 1999,
+      "isNew": true,
+      "ghDesc": "Local speech-to-text for macOS  on-device AI, fully private, optional cloud"
+    },
+    {
+      "id": "o233",
+      "name": "amical",
+      "url": "https://github.com/amicalhq/amical",
+      "description": "macOS / Windows 免费开源语音输入",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "TypeScript",
+        "voice-typing"
+      ],
+      "githubUrl": "https://github.com/amicalhq/amical",
+      "cover": "https://opengraph.githubassets.com/1/amicalhq/amical",
+      "createdAt": "2025-05-08",
+      "stars": 1746,
+      "isNew": true,
+      "ghDesc": "Free, open source voice typing for macOS and Windows. Local speech-to-text with Whisper and Parakeet, also offline."
+    },
+    {
+      "id": "o234",
+      "name": "TranscriptionSuite",
+      "url": "https://github.com/homelab-00/TranscriptionSuite",
+      "description": "全本地私有多模型语音转写应用",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "TypeScript",
+        "stt"
+      ],
+      "githubUrl": "https://github.com/homelab-00/TranscriptionSuite",
+      "cover": "https://opengraph.githubassets.com/1/homelab-00/TranscriptionSuite",
+      "createdAt": "2025-04-25",
+      "stars": 834,
+      "isNew": true,
+      "ghDesc": "A fully local and private Speech-To-Text app, offering multiple model backends, diarization & calendar mode - Available for Windows, macOS & Linux"
+    },
+    {
+      "id": "o235",
+      "name": "speech-to-text",
+      "url": "https://github.com/reriiasu/speech-to-text",
+      "description": "基于 faster-whisper 的实时转写",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "HTML",
+        "whisper"
+      ],
+      "githubUrl": "https://github.com/reriiasu/speech-to-text",
+      "cover": "https://opengraph.githubassets.com/1/reriiasu/speech-to-text",
+      "createdAt": "2023-03-30",
+      "stars": 611,
+      "isNew": true,
+      "ghDesc": "Real-time transcription using faster-whisper"
+    },
+    {
+      "id": "o236",
+      "name": "betterwispr",
+      "url": "https://github.com/opennookorg/betterwispr",
+      "description": "macOS 本地优先开源听写工具",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Swift",
+        "dictation"
+      ],
+      "githubUrl": "https://github.com/opennookorg/betterwispr",
+      "cover": "https://opengraph.githubassets.com/1/opennookorg/betterwispr",
+      "createdAt": "2026-10-07",
+      "stars": 574,
+      "isNew": true,
+      "ghDesc": "Free, open-source, local-first dictation app for macOS. Hold a shortcut, speak, and text is typed into any app. On-device speech-to-text with Whisper, Parakeet and Apple speech. Private, offline, open-source Wispr Flow alternative."
+    },
+    {
+      "id": "o237",
+      "name": "ComfyUI-OmniVoice-TTS",
+      "url": "https://github.com/Saganaki22/ComfyUI-OmniVoice-TTS",
+      "description": "ComfyUI 零样本多语言 TTS 节点",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "comfyui"
+      ],
+      "githubUrl": "https://github.com/Saganaki22/ComfyUI-OmniVoice-TTS",
+      "cover": "https://opengraph.githubassets.com/1/Saganaki22/ComfyUI-OmniVoice-TTS",
+      "createdAt": "2026-04-02",
+      "stars": 573,
+      "isNew": true,
+      "ghDesc": "OmniVoice TTS nodes for ComfyUI - Zero-shot multilingual text-to-speech with voice cloning, voice design, and multi-speaker dialogue"
+    },
+    {
+      "id": "o238",
+      "name": "v-tts",
+      "url": "https://github.com/tronghieuit/v-tts",
+      "description": "轻量多说话人越南语 TTS 与零样本克隆",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "tts"
+      ],
+      "githubUrl": "https://github.com/tronghieuit/v-tts",
+      "cover": "https://opengraph.githubassets.com/1/tronghieuit/v-tts",
+      "createdAt": "2025-12-24",
+      "stars": 415,
+      "isNew": true,
+      "ghDesc": "The lightest Vietnamese Text-to-Speech with Multi-Speaker TTS and Zero-Shot Voice Cloning."
+    },
+    {
+      "id": "o239",
+      "name": "openasr",
+      "url": "https://github.com/QuintinShaw/openasr",
+      "description": "本地优先、fail-closed 的语音转写",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Rust",
+        "asr"
+      ],
+      "githubUrl": "https://github.com/QuintinShaw/openasr",
+      "cover": "https://opengraph.githubassets.com/1/QuintinShaw/openasr",
+      "createdAt": "2026-07-02",
+      "stars": 316,
+      "isNew": true,
+      "ghDesc": "Local-first speech-to-text: no cloud, no telemetry, fail-closed by design. One CLI, seven model families, signed model catalog, OpenAI-compatible local API."
+    },
+    {
+      "id": "o240",
+      "name": "typewhisper-win",
+      "url": "https://github.com/TypeWhisper/typewhisper-win",
+      "description": "Windows 本地语音转写与翻译",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "C#",
+        "dictation"
+      ],
+      "githubUrl": "https://github.com/TypeWhisper/typewhisper-win",
+      "cover": "https://opengraph.githubassets.com/1/TypeWhisper/typewhisper-win",
+      "createdAt": "2026-02-14",
+      "stars": 272,
+      "isNew": true,
+      "ghDesc": "TypeWhisper for Windows - Local speech-to-text with translation"
+    },
+    {
+      "id": "o241",
+      "name": "browser-whisper",
+      "url": "https://github.com/tanpreetjolly/browser-whisper",
+      "description": "浏览器 WebGPU 上的 Whisper 转写",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "TypeScript",
+        "webgpu"
+      ],
+      "githubUrl": "https://github.com/tanpreetjolly/browser-whisper",
+      "cover": "https://opengraph.githubassets.com/1/tanpreetjolly/browser-whisper",
+      "createdAt": "2026-03-09",
+      "stars": 239,
+      "isNew": true,
+      "ghDesc": "In-browser Whisper speech-to-text with WebGPU (WASM fallback). Transcribe audio & video locally, no server."
+    },
+    {
+      "id": "o242",
+      "name": "Breeze-TTS-2.cpp",
+      "url": "https://github.com/HoppouAI/Breeze-TTS-2.cpp",
+      "description": "C++ / GGUF 中英双语语音合成",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "C++",
+        "gguf"
+      ],
+      "githubUrl": "https://github.com/HoppouAI/Breeze-TTS-2.cpp",
+      "cover": "https://opengraph.githubassets.com/1/HoppouAI/Breeze-TTS-2.cpp",
+      "createdAt": "2026-08-26",
+      "stars": 232,
+      "isNew": true,
+      "ghDesc": "Bilingual English and Mandarin text to speech in C++ and GGUF. Voice design, cloning, direction and experimental voice conversion. Vulkan backend, streaming HTTP and WebSocket server, web UI and a C API."
+    },
+    {
+      "id": "o243",
+      "name": "qwentts.cpp",
+      "url": "https://github.com/ServeurpersoCom/qwentts.cpp",
+      "description": "基于 GGML 的本地声音克隆 TTS",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "C++",
+        "ggml"
+      ],
+      "githubUrl": "https://github.com/ServeurpersoCom/qwentts.cpp",
+      "cover": "https://opengraph.githubassets.com/1/ServeurpersoCom/qwentts.cpp",
+      "createdAt": "2026-05-01",
+      "stars": 226,
+      "isNew": true,
+      "ghDesc": "Local AI text-to-speech with voice cloning and voice design, powered by GGML. C++17 port of Qwen3-TTS (QwenLM/Qwen3-TTS). 10 languages, 24 kHz mono output, runs on CPU, CUDA, ROCm, Metal, Vulkan."
+    },
+    {
+      "id": "o244",
+      "name": "Voconly",
+      "url": "https://github.com/xinkyle/Voconly",
+      "description": "本地优先 AI 语音输入工具",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "C++",
+        "voice-typing"
+      ],
+      "githubUrl": "https://github.com/xinkyle/Voconly",
+      "cover": "https://opengraph.githubassets.com/1/xinkyle/Voconly",
+      "createdAt": "2026-07-03",
+      "stars": 182,
+      "isNew": true,
+      "ghDesc": "本地优先 AI 语音输入工具 | Local-first AI voice typing tool. 支持 Whisper/SenseVoice/Parakeet/Qwen asr，离线可用，LLM 智能润色. Open-source speech-to-text with LLM post-processing, works offline."
+    },
+    {
+      "id": "o245",
+      "name": "mlx-indextts",
+      "url": "https://github.com/solar2ain/mlx-indextts",
+      "description": "Apple MLX 上的 IndexTTS 高质量合成",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "mlx"
+      ],
+      "githubUrl": "https://github.com/solar2ain/mlx-indextts",
+      "cover": "https://opengraph.githubassets.com/1/solar2ain/mlx-indextts",
+      "createdAt": "2026-03-16",
+      "stars": 143,
+      "isNew": true,
+      "ghDesc": "MLX implementation of IndexTTS (v1.5, v2.0, and v2.5) — high-quality text-to-speech with voice cloning and emotion control, optimized for Apple Silicon ｜ 面向 Apple Silicon 的 IndexTTS（1.5、2.0 和 2.5）MLX 实现，支持语音合成、音色复刻和情绪控制。"
+    },
+    {
+      "id": "o246",
+      "name": "stable-diffusion-webui-distributed",
+      "url": "https://github.com/papuSpartan/stable-diffusion-webui-distributed",
+      "description": "串联多个 SD WebUI 实例加速出图",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "stable-diffusion"
+      ],
+      "githubUrl": "https://github.com/papuSpartan/stable-diffusion-webui-distributed",
+      "cover": "https://opengraph.githubassets.com/1/papuSpartan/stable-diffusion-webui-distributed",
+      "createdAt": "2023-03-06",
+      "stars": 182,
+      "isNew": true,
+      "ghDesc": "Chains stable-diffusion-webui instances together to facilitate faster image generation."
+    },
+    {
+      "id": "o247",
+      "name": "lora-pilot",
+      "url": "https://github.com/vavo/lora-pilot",
+      "description": "从数据集到 LoRA 训练再到成图成视频的一站式工具",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "lora"
+      ],
+      "githubUrl": "https://github.com/vavo/lora-pilot",
+      "cover": "https://opengraph.githubassets.com/1/vavo/lora-pilot",
+      "createdAt": "2025-12-26",
+      "stars": 94,
+      "isNew": true,
+      "ghDesc": "From dataset to trained LoRA to finished image or video. One browser workspace for your models, datasets, training, and generation. LoRA Pilot supports 62 training model groups, with ComfyUI, Kohya, AI Toolkit, and Diffusion Pipe included. Run on your own GPU or RunPod, and connect AI agents through MCP."
+    },
+    {
+      "id": "o248",
+      "name": "dsh-media-skills",
+      "url": "https://github.com/MJorgin/dsh-media-skills",
+      "description": "DeepSeek Harness 桌面图像工作台",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "JavaScript",
+        "image-workbench"
+      ],
+      "githubUrl": "https://github.com/MJorgin/dsh-media-skills",
+      "cover": "https://opengraph.githubassets.com/1/MJorgin/dsh-media-skills",
+      "createdAt": "2026-08-14",
+      "stars": 31,
+      "isNew": true,
+      "ghDesc": "DeepSeek Harness Desktop 图像工作台，支持豆包 CLI 生图、本地 Stable Diffusion、作品管理和截图 OCR。DSH plugin for image generation with Doubao CLI or SD WebUI, prompt reuse and screenshot review."
+    },
+    {
+      "id": "o249",
+      "name": "awesome-claude-video-skills",
+      "url": "https://github.com/zhuyansen/awesome-claude-video-skills",
+      "description": "让编程 Agent 制作视频的开源技能与工具集",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "video-skills"
+      ],
+      "githubUrl": "https://github.com/zhuyansen/awesome-claude-video-skills",
+      "cover": "https://opengraph.githubassets.com/1/zhuyansen/awesome-claude-video-skills",
+      "createdAt": "2026-09-27",
+      "stars": 4122,
+      "isNew": true,
+      "ghDesc": "Open-source skills and toolkits that let Claude Code, Codex and other coding agents make video. 180 repos by type, each security-graded. English / 中文."
+    },
+    {
+      "id": "o250",
+      "name": "bulkparse",
+      "url": "https://github.com/bulkgrid/bulkparse",
+      "description": "Rust 高速文档解析，PDF / Office 转结构化文本",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Rust",
+        "parser",
+        "rust"
+      ],
+      "githubUrl": "https://github.com/bulkgrid/bulkparse",
+      "cover": "https://opengraph.githubassets.com/1/bulkgrid/bulkparse",
+      "createdAt": "2026-11-13",
+      "stars": 48,
+      "isNew": true,
+      "ghDesc": "Fast document parsing in Rust. Turn PDFs, Office files, spreadsheets and more into Markdown and structured JSON also with built-in OCR. MIT licensed."
+    },
+    {
+      "id": "o251",
+      "name": "nowen-reader",
+      "url": "https://github.com/cropflre/nowen-reader",
+      "description": "开源自托管的漫画与小说书库",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Go",
+        "reader",
+        "self-hosted"
+      ],
+      "githubUrl": "https://github.com/cropflre/nowen-reader",
+      "cover": "https://opengraph.githubassets.com/1/cropflre/nowen-reader",
+      "createdAt": "2026-03-04",
+      "stars": 226,
+      "isNew": true,
+      "ghDesc": "NowenReader（弄文阅读）是开源自托管的漫画与小说书库。支持飞牛 fnOS 和 Docker 部署，自动扫描入库，按目录和标签找书。电脑上读到哪，手机上接着读。 | An open-source, self-hosted library for comics and novels. Deploy on fnOS or with Docker, scan your collection automatically, browse by folder or tag, and pick up where you left off on your phone."
+    },
+    {
+      "id": "o252",
+      "name": "ReadAnyDoc",
+      "url": "https://github.com/arpitpatel25/ReadAnyDoc",
+      "description": "开源文档解析与智能文档处理",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "Python",
+        "document-ai"
+      ],
+      "githubUrl": "https://github.com/arpitpatel25/ReadAnyDoc",
+      "cover": "https://opengraph.githubassets.com/1/arpitpatel25/ReadAnyDoc",
+      "createdAt": "2026-11-14",
+      "stars": 28,
+      "isNew": true,
+      "ghDesc": "ReadAnyDoc: open-source document parsing and intelligent document processing (IDP) for LLMs, a Reducto alternative. Parses PDFs, scans and forms into Markdown, tables and typed data with a citation for every value. Claude Haiku or any model. Python library, MCP server, Reducto-compatible API."
+    },
+    {
+      "id": "o253",
+      "name": "robotic-process-automation",
+      "url": "https://github.com/yihleego/robotic-process-automation",
+      "description": "微信 / 企微等平台的机器人流程自动化",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "Java",
+        "rpa"
+      ],
+      "githubUrl": "https://github.com/yihleego/robotic-process-automation",
+      "cover": "https://opengraph.githubassets.com/1/yihleego/robotic-process-automation",
+      "createdAt": "2022-03-03",
+      "stars": 313,
+      "isNew": true,
+      "ghDesc": "🤖 Robotic process automation (RPA) for WeChat, WeCom, etc. Support multiple clients and keep the computer unlocked when disconnect from the remote desktop."
+    },
+    {
+      "id": "o254",
+      "name": "native-devtools-mcp",
+      "url": "https://github.com/vectora-foundry/native-devtools-mcp",
+      "description": "截图与 OCR 的 Computer Use 浏览器自动化 MCP",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "Rust",
+        "mcp",
+        "computer-use"
+      ],
+      "githubUrl": "https://github.com/vectora-foundry/native-devtools-mcp",
+      "cover": "https://opengraph.githubassets.com/1/vectora-foundry/native-devtools-mcp",
+      "createdAt": "2026-01-14",
+      "stars": 143,
+      "isNew": true,
+      "ghDesc": "MCP server for computer use & browser automation  - screenshot, OCR, click, type, find_text, Chrome/Electron CDP, template matching. macOS, Windows & Android. Works with Claude, Cursor, and any MCP client."
+    },
+    {
+      "id": "o255",
+      "name": "google-flow-browser-mcp",
+      "url": "https://github.com/TMSSS05/google-flow-browser-mcp",
+      "description": "通过浏览器自动化控制 Google Flow 的 MCP",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "JavaScript",
+        "mcp"
+      ],
+      "githubUrl": "https://github.com/TMSSS05/google-flow-browser-mcp",
+      "cover": "https://opengraph.githubassets.com/1/TMSSS05/google-flow-browser-mcp",
+      "createdAt": "2026-05-30",
+      "stars": 139,
+      "isNew": true,
+      "ghDesc": "MCP server for controlling Google Flow via browser automation (Playwright + CDP)"
+    },
+    {
+      "id": "o256",
+      "name": "flashbrowse",
+      "url": "https://github.com/nhrbuilds/flashbrowse",
+      "description": "Token 压缩、AXTree 原生的无头浏览器控制器与 MCP",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "Rust",
+        "headless-browser"
+      ],
+      "githubUrl": "https://github.com/nhrbuilds/flashbrowse",
+      "cover": "https://opengraph.githubassets.com/1/nhrbuilds/flashbrowse",
+      "createdAt": "2026-11-08",
+      "stars": 124,
+      "isNew": true,
+      "ghDesc": "Token-compressed, AXTree-native headless browser controller and MCP server for AI agents. Sub-100ms CDP automation in pure Rust. Zero Python."
+    },
+    {
+      "id": "o257",
+      "name": "flagsmith",
+      "url": "https://github.com/Flagsmith/flagsmith",
+      "description": "开源特性开关、远程配置与实验平台",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Python",
+        "feature-flags"
+      ],
+      "githubUrl": "https://github.com/Flagsmith/flagsmith",
+      "cover": "https://opengraph.githubassets.com/1/Flagsmith/flagsmith",
+      "createdAt": "2018-06-05",
+      "stars": 10582,
+      "isNew": true,
+      "ghDesc": "Flagsmith is an open-source feature flag platform with remote config and experimentation. Choose from self-hosted or cloud deployment options."
+    },
+    {
+      "id": "o258",
+      "name": "awesome-selfhost-docker",
+      "url": "https://github.com/hotheadhacker/awesome-selfhost-docker",
+      "description": "Docker 可部署的自托管项目精选清单",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "HTML",
+        "awesome"
+      ],
+      "githubUrl": "https://github.com/hotheadhacker/awesome-selfhost-docker",
+      "cover": "https://opengraph.githubassets.com/1/hotheadhacker/awesome-selfhost-docker",
+      "createdAt": "2024-07-15",
+      "stars": 4192,
+      "isNew": true,
+      "ghDesc": "🚀 Curated list of open-source, self-hosted projects deployable with Docker and docker-compose. Your go-to resource for amazing self-hostable software."
+    },
+    {
+      "id": "o259",
+      "name": "self-hosted",
+      "url": "https://github.com/stoatchat/self-hosted",
+      "description": "自部署 Stoat 聊天服务",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "JavaScript",
+        "chat"
+      ],
+      "githubUrl": "https://github.com/stoatchat/self-hosted",
+      "cover": "https://opengraph.githubassets.com/1/stoatchat/self-hosted",
+      "createdAt": "2021-09-04",
+      "stars": 2717,
+      "isNew": true,
+      "ghDesc": "Deploy Stoat on your own infrastructure!"
+    },
+    {
+      "id": "o260",
+      "name": "frappe_docker",
+      "url": "https://github.com/frappe/frappe_docker",
+      "description": "ERPNext / Frappe 的 Docker 部署环境",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Python",
+        "erp"
+      ],
+      "githubUrl": "https://github.com/frappe/frappe_docker",
+      "cover": "https://opengraph.githubassets.com/1/frappe/frappe_docker",
+      "createdAt": "2017-08-03",
+      "stars": 2665,
+      "isNew": true,
+      "ghDesc": "Docker environment for developing, deploying, and running Frappe applications (ERPNext and custom apps) in production and development"
+    },
+    {
+      "id": "o261",
+      "name": "dyrectorio",
+      "url": "https://github.com/dyrector-io/dyrectorio",
+      "description": "自托管持续交付与部署平台",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "cd"
+      ],
+      "githubUrl": "https://github.com/dyrector-io/dyrectorio",
+      "cover": "https://opengraph.githubassets.com/1/dyrector-io/dyrectorio",
+      "createdAt": "2022-06-27",
+      "stars": 1844,
+      "isNew": true,
+      "ghDesc": "dyrector.io is a self-hosted continuous delivery & deployment platform with version management."
+    },
+    {
+      "id": "o262",
+      "name": "certmate",
+      "url": "https://github.com/fabriziosalmi/certmate",
+      "description": "自托管 TLS 证书控制面",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Python",
+        "tls"
+      ],
+      "githubUrl": "https://github.com/fabriziosalmi/certmate",
+      "cover": "https://opengraph.githubassets.com/1/fabriziosalmi/certmate",
+      "createdAt": "2025-06-24",
+      "stars": 1521,
+      "isNew": true,
+      "ghDesc": "Self-hosted control plane for TLS certificates, ready for 47-day certificates: issue, renew, discover, inventory and deploy them, and serve ACME for internal names and IPv4 addresses"
+    },
+    {
+      "id": "o263",
+      "name": "silo-server",
+      "url": "https://github.com/Silo-Server/silo-server",
+      "description": "Go + React 自托管媒体流服务器",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "media"
+      ],
+      "githubUrl": "https://github.com/Silo-Server/silo-server",
+      "cover": "https://opengraph.githubassets.com/1/Silo-Server/silo-server",
+      "createdAt": "2026-05-23",
+      "stars": 1512,
+      "isNew": true,
+      "ghDesc": "Self-hosted media streaming server with a Go backend, React web UI, Docker deployment, transcoding, and Jellyfin-compatible APIs."
+    },
+    {
+      "id": "o264",
+      "name": "zealot",
+      "url": "https://github.com/tryzealot/zealot",
+      "description": "自托管多平台 Beta 应用分发",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Ruby",
+        "app-distribution"
+      ],
+      "githubUrl": "https://github.com/tryzealot/zealot",
+      "cover": "https://opengraph.githubassets.com/1/tryzealot/zealot",
+      "createdAt": "2019-01-25",
+      "stars": 1381,
+      "isNew": true,
+      "ghDesc": "Self-hosted Beta App Distribution for Android, iOS, macOS, Linux and Windows apps | 开源自部署移动应用、 macOS、Linux 和 Windows 应用分发平台，提供 iOS、Android SDK、fastlane 等丰富组件库"
+    },
+    {
+      "id": "o265",
+      "name": "MyTube",
+      "url": "https://github.com/franklioxygen/MyTube",
+      "description": "自托管视频下载与播放器",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "media"
+      ],
+      "githubUrl": "https://github.com/franklioxygen/MyTube",
+      "cover": "https://opengraph.githubassets.com/1/franklioxygen/MyTube",
+      "createdAt": "2025-03-09",
+      "stars": 1324,
+      "isNew": true,
+      "ghDesc": "Self-hosted downloader and player for YouTube, Bilibili, Twitch, MissAV, and yt-dlp sites. Features channel subscriptions, auto-downloads, and local storage for media. Organize your library into collections with a sleek UI. Includes built-in Cloudflare Tunnel support for secure remote access without port forwarding. Docker-ready deployment."
+    },
+    {
+      "id": "o266",
+      "name": "distr",
+      "url": "https://github.com/distr-sh/distr",
+      "description": "在客户环境发布、授权、部署与调试应用",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "deployment"
+      ],
+      "githubUrl": "https://github.com/distr-sh/distr",
+      "cover": "https://opengraph.githubassets.com/1/distr-sh/distr",
+      "createdAt": "2024-11-19",
+      "stars": 1264,
+      "isNew": true,
+      "ghDesc": "Release, license, deploy, update and debug your app in customer environments: on-prem, BYOC and air-gapped. A built-in OCI registry with granular access control, license keys that verify offline, Docker Compose and Helm controllers, remote logs, metrics and support bundles. Self-hostable, Apache-2.0."
+    },
+    {
+      "id": "o267",
+      "name": "exoframe",
+      "url": "https://github.com/exoframejs/exoframe",
+      "description": "一行命令 Docker 部署的自托管工具",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "docker"
+      ],
+      "githubUrl": "https://github.com/exoframejs/exoframe",
+      "cover": "https://opengraph.githubassets.com/1/exoframejs/exoframe",
+      "createdAt": "2016-08-30",
+      "stars": 1153,
+      "isNew": true,
+      "ghDesc": "Exoframe is a self-hosted tool that allows simple one-command deployments using Docker"
+    },
+    {
+      "id": "o268",
+      "name": "wppconnect-server",
+      "url": "https://github.com/wppconnect-team/wppconnect-server",
+      "description": "自托管 WhatsApp REST API",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "whatsapp"
+      ],
+      "githubUrl": "https://github.com/wppconnect-team/wppconnect-server",
+      "cover": "https://opengraph.githubassets.com/1/wppconnect-team/wppconnect-server",
+      "createdAt": "2021-03-09",
+      "stars": 1073,
+      "isNew": true,
+      "ghDesc": "Self-hosted WhatsApp REST API built on WPPConnect. Manage sessions, messages, media, contacts, groups and webhooks, with Docker deployment and the WPPConnect Manager UI."
+    },
+    {
+      "id": "o269",
+      "name": "openrun",
+      "url": "https://github.com/openrundev/openrun",
+      "description": "团队内部工具声明式部署平台",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "internal-tools"
+      ],
+      "githubUrl": "https://github.com/openrundev/openrun",
+      "cover": "https://opengraph.githubassets.com/1/openrundev/openrun",
+      "createdAt": "2023-04-13",
+      "stars": 1017,
+      "isNew": true,
+      "ghDesc": "Deployment platform for teams to deploy internal tools. Deploy web apps declaratively, on a single-node or on Kubernetes, with OIDC/SAML auth and RBAC."
+    },
+    {
+      "id": "o270",
+      "name": "any-sync-dockercompose",
+      "url": "https://github.com/anyproto/any-sync-dockercompose",
+      "description": "Docker Compose 自部署 Anytype 后端",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Shell",
+        "anytype"
+      ],
+      "githubUrl": "https://github.com/anyproto/any-sync-dockercompose",
+      "cover": "https://opengraph.githubassets.com/1/anyproto/any-sync-dockercompose",
+      "createdAt": "2023-03-19",
+      "stars": 969,
+      "isNew": true,
+      "ghDesc": "Deploy your own any-sync network with Docker Compose - self-host Anytype backend"
+    },
+    {
+      "id": "o271",
+      "name": "swiftwave",
+      "url": "https://github.com/swiftwave-org/swiftwave",
+      "description": "轻量自托管 PaaS 部署管理平台",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "paas"
+      ],
+      "githubUrl": "https://github.com/swiftwave-org/swiftwave",
+      "cover": "https://opengraph.githubassets.com/1/swiftwave-org/swiftwave",
+      "createdAt": "2023-08-06",
+      "stars": 915,
+      "isNew": true,
+      "ghDesc": "Self-hosted lightweight PaaS solution to deploy and manage your applications on any VPS [Your own self-hosted Heroku, Vercel]"
+    },
+    {
+      "id": "o272",
+      "name": "Saltbox",
+      "url": "https://github.com/saltyorg/Saltbox",
+      "description": "Ansible 快速部署 Docker 媒体服务器",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Python",
+        "media-server"
+      ],
+      "githubUrl": "https://github.com/saltyorg/Saltbox",
+      "cover": "https://opengraph.githubassets.com/1/saltyorg/Saltbox",
+      "createdAt": "2021-06-10",
+      "stars": 894,
+      "isNew": true,
+      "ghDesc": "Ansible-based solution for rapidly deploying a Docker containerized cloud media server."
+    },
+    {
+      "id": "o273",
+      "name": "vpskit",
+      "url": "https://github.com/mariusdjen/vpskit",
+      "description": "Linux VPS 安全、部署与管理一条龙工具",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Shell",
+        "vps"
+      ],
+      "githubUrl": "https://github.com/mariusdjen/vpskit",
+      "cover": "https://opengraph.githubassets.com/1/mariusdjen/vpskit",
+      "createdAt": "2026-03-11",
+      "stars": 374,
+      "isNew": true,
+      "ghDesc": "The easiest way to secure, deploy and manage a Linux VPS"
+    },
+    {
+      "id": "o274",
+      "name": "docker-ddns",
+      "url": "https://github.com/dstapp/docker-ddns",
+      "description": "Docker + Go 动态 DNS 服务",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Go",
+        "ddns"
+      ],
+      "githubUrl": "https://github.com/dstapp/docker-ddns",
+      "cover": "https://opengraph.githubassets.com/1/dstapp/docker-ddns",
+      "createdAt": "2016-12-08",
+      "stars": 671,
+      "isNew": true,
+      "ghDesc": "Easy-to-deploy dynamic DNS with Docker, Go and Bind9"
+    },
+    {
+      "id": "o275",
+      "name": "Core",
+      "url": "https://github.com/mikopbx/Core",
+      "description": "开源小型企业 PBX 电话系统",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "PHP",
+        "pbx"
+      ],
+      "githubUrl": "https://github.com/mikopbx/Core",
+      "cover": "https://opengraph.githubassets.com/1/mikopbx/Core",
+      "createdAt": "2019-06-07",
+      "stars": 605,
+      "isNew": true,
+      "ghDesc": "MikoPBX — free open-source PBX for small business, built on Asterisk 22, PHP 8.4, and Phalcon 5. Deploy as ISO, Docker, LXC, or in the cloud."
+    },
+    {
+      "id": "o276",
+      "name": "Quantum",
+      "url": "https://github.com/rodyherrera/Quantum",
+      "description": "可 Hack 的 Vercel / Netlify 自托管替代",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "paas"
+      ],
+      "githubUrl": "https://github.com/rodyherrera/Quantum",
+      "cover": "https://opengraph.githubassets.com/1/rodyherrera/Quantum",
+      "createdAt": "2023-12-24",
+      "stars": 484,
+      "isNew": true,
+      "ghDesc": "🚀 Hackable & Self-hosted Open-Source alternative to Vercel, Heroku, Netlify, etc. All your applications, just in one place. Develop and deploy with your favorite tools, and enjoy continuous deployment with GitHub. "
+    },
+    {
+      "id": "o277",
+      "name": "picpeak",
+      "url": "https://github.com/PicPeak/picpeak",
+      "description": "摄影师与活动自托管相册",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "JavaScript",
+        "gallery"
+      ],
+      "githubUrl": "https://github.com/PicPeak/picpeak",
+      "cover": "https://opengraph.githubassets.com/1/PicPeak/picpeak",
+      "createdAt": "2025-07-15",
+      "stars": 396,
+      "isNew": true,
+      "ghDesc": "Open-source, self-hosted photo and video galleries for photographers and events, with client proofing, password protection, guest uploads, custom branding and Docker deployment."
+    },
+    {
+      "id": "o278",
+      "name": "mail",
+      "url": "https://github.com/mailxem/mail",
+      "description": "开源邮件营销与订阅推送平台",
+      "category": "内容分发 / 多平台发布",
+      "tags": [
+        "Go",
+        "newsletter"
+      ],
+      "githubUrl": "https://github.com/mailxem/mail",
+      "cover": "https://opengraph.githubassets.com/1/mailxem/mail",
+      "createdAt": "2025-08-01",
+      "stars": 48,
+      "isNew": true,
+      "ghDesc": "A thoughtful home for your email marketing. Open-source campaigns, automations, and APIs. Self-host with Docker Swarm."
+    },
+    {
+      "id": "o279",
+      "name": "content-engine",
+      "url": "https://github.com/iamasters-academy/content-engine",
+      "description": "端到端生成社交媒体内容的 Agent 技能",
+      "category": "内容分发 / 多平台发布",
+      "tags": [
+        "Python",
+        "content"
+      ],
+      "githubUrl": "https://github.com/iamasters-academy/content-engine",
+      "cover": "https://opengraph.githubassets.com/1/iamasters-academy/content-engine",
+      "createdAt": "2026-05-09",
+      "stars": 19,
+      "isNew": true,
+      "ghDesc": "Agentic Claude Code skill that creates social media content end-to-end: 5 channel-adapted pieces + AI-generated image (nano-banana-2) + auto-publish via Upload-Post. One conversation, zero n8n nodes."
+    },
+    {
+      "id": "o280",
+      "name": "yichen-skills",
+      "url": "https://github.com/mcncarl/yichen-skills",
+      "description": "研究、公众号文章、本地数据与转录的 14 个技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "chinese"
+      ],
+      "githubUrl": "https://github.com/mcncarl/yichen-skills",
+      "cover": "https://opengraph.githubassets.com/1/mcncarl/yichen-skills",
+      "createdAt": "2026-02-11",
+      "stars": 5562,
+      "isNew": true,
+      "ghDesc": "14 skills and one Codex plugin for research, WeChat articles, local data, transcription and publishing. For Claude Code, Codex and compatible agents. Personal non-commercial use."
+    },
+    {
+      "id": "o281",
+      "name": "Joindesk",
+      "url": "https://github.com/joindesk/Joindesk",
+      "description": "开源项目管理应用",
+      "category": "办公 / 协作 / 效率",
+      "tags": [
+        "Java",
+        "project-management"
+      ],
+      "githubUrl": "https://github.com/joindesk/Joindesk",
+      "cover": "https://opengraph.githubassets.com/1/joindesk/Joindesk",
+      "createdAt": "2021-06-06",
+      "stars": 82,
+      "isNew": true,
+      "ghDesc": "Open source Project Management application."
+    },
+    {
+      "id": "o282",
+      "name": "dobase",
+      "url": "https://github.com/smgdkngt/dobase",
+      "description": "自托管可安装工具的工作区",
+      "category": "办公 / 协作 / 效率",
+      "tags": [
+        "Ruby",
+        "workspace"
+      ],
+      "githubUrl": "https://github.com/smgdkngt/dobase",
+      "cover": "https://opengraph.githubassets.com/1/smgdkngt/dobase",
+      "createdAt": "2026-03-13",
+      "stars": 184,
+      "isNew": true,
+      "ghDesc": "Open-source, self-hosted workspace with installable tools. Mail, boards, docs, chat, todos, files, calendar, and video rooms. Deploy with ONCE, Kamal, or Docker."
+    },
+    {
+      "id": "o283",
+      "name": "halo",
+      "url": "https://github.com/whitecircle/halo",
+      "description": "开源 LLM 训练与微调框架",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Python",
+        "training"
+      ],
+      "githubUrl": "https://github.com/whitecircle/halo",
+      "cover": "https://opengraph.githubassets.com/1/whitecircle/halo",
+      "createdAt": "2026-08-26",
+      "stars": 2761,
+      "isNew": true,
+      "ghDesc": "Halo is an open-source framework built by White Circle for training large language and multimodal models"
+    },
+    {
+      "id": "o284",
+      "name": "mlxtop",
+      "url": "https://github.com/maximpri/mlxtop",
+      "description": "查看本地 LLM 性能的 Ollama / llama.cpp / vLLM 监控",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Rust",
+        "monitoring"
+      ],
+      "githubUrl": "https://github.com/maximpri/mlxtop",
+      "cover": "https://opengraph.githubassets.com/1/maximpri/mlxtop",
+      "createdAt": "2026-09-11",
+      "stars": 167,
+      "isNew": true,
+      "ghDesc": "See why your local LLM is slow: a top for Ollama, llama.cpp, vLLM, LM Studio, MLX and 12 more engines, with memory, paging, GPU and tokens/s"
+    },
+    {
+      "id": "o285",
+      "name": "bumblecore",
+      "url": "https://github.com/wxhcore/bumblecore",
+      "description": "从零构建的 LLM 训练框架，含自定义内核",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Python",
+        "training"
+      ],
+      "githubUrl": "https://github.com/wxhcore/bumblecore",
+      "cover": "https://opengraph.githubassets.com/1/wxhcore/bumblecore",
+      "createdAt": "2025-11-23",
+      "stars": 72,
+      "isNew": true,
+      "ghDesc": "An LLM training framework built from the ground up, featuring a custom BumbleBee architecture and end-to-end support for multiple open-source models across Pretraining → SFT → RLHF/DPO."
+    },
+    {
+      "id": "o286",
+      "name": "awesome-claude-code",
+      "url": "https://github.com/hesreallyhim/awesome-claude-code",
+      "description": "Claude Code 精选资源合集",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "awesome"
+      ],
+      "githubUrl": "https://github.com/hesreallyhim/awesome-claude-code",
+      "cover": "https://opengraph.githubassets.com/1/hesreallyhim/awesome-claude-code",
+      "createdAt": "2025-04-19",
+      "stars": 60502,
+      "isNew": true,
+      "ghDesc": "A hand-picked collection of the finest of resources for the most awesome of agents, Claude Code, the undisputed champion of coding companions, from the unstoppable team at Anthropic PBC (no affiliation). A delectable showcase of top tier skills, ambidextrous agents, scintillating status lines, top notch developer tooling, and also we have plugins"
+    },
+    {
+      "id": "o287",
+      "name": "claude-code-skills",
+      "url": "https://github.com/VoltAgent/claude-code-skills",
+      "description": "1000+ 官方与社区 Agent Skills 精选",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/VoltAgent/claude-code-skills",
+      "cover": "https://opengraph.githubassets.com/1/VoltAgent/claude-code-skills",
+      "createdAt": "2025-10-28",
+      "stars": 38442,
+      "isNew": true,
+      "ghDesc": "Claude Code skills: a curated collection of 1000+ agent skills from official dev teams and the community, compatible with Claude Code, Codex, Gemini CLI, Cursor, and more."
+    },
+    {
+      "id": "o288",
+      "name": "claude-seo",
+      "url": "https://github.com/AgriciDaniel/claude-seo",
+      "description": "30 子技能 + 20 子 Agent 的通用 SEO 技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "seo"
+      ],
+      "githubUrl": "https://github.com/AgriciDaniel/claude-seo",
+      "cover": "https://opengraph.githubassets.com/1/AgriciDaniel/claude-seo",
+      "createdAt": "2026-02-07",
+      "stars": 36510,
+      "isNew": true,
+      "ghDesc": "Universal SEO skill for Claude Code. 30 sub-skills + 20 sub-agents covering technical SEO, E-E-A-T, schema, GEO/AEO, agent readiness (Lighthouse Agentic Browsing, WebMCP, llms.txt), backlinks, local SEO, e-commerce, international SEO, Google APIs, and PDF/HTML/Excel reporting. 8 optional extensions for live SEO data."
+    },
+    {
+      "id": "o289",
+      "name": "claude-skills",
+      "url": "https://github.com/alirezarezvani/claude-skills",
+      "description": "410 个 Claude Code 技能与插件合集",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "agent-skills"
+      ],
+      "githubUrl": "https://github.com/alirezarezvani/claude-skills",
+      "cover": "https://opengraph.githubassets.com/1/alirezarezvani/claude-skills",
+      "createdAt": "2025-10-19",
+      "stars": 31524,
+      "isNew": true,
+      "ghDesc": "410 Claude Code skills & agent skills & plugins (120+ Agents, custom commands, 410+ skills, customizable references, scripts)for Claude Code, Codex, Gemini CLI, Cursor, and 8 more coding agents — engineering, marketing, product, compliance, C-level advisory, research, business operations, commercial & finance, and your daily productivity skills."
+    },
+    {
+      "id": "o290",
+      "name": "ai-guide",
+      "url": "https://github.com/liyupi/ai-guide",
+      "description": "程序员鱼皮的 AI 资源大全与 Vibe Coding 教程",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "awesome",
+        "chinese"
+      ],
+      "githubUrl": "https://github.com/liyupi/ai-guide",
+      "cover": "https://opengraph.githubassets.com/1/liyupi/ai-guide",
+      "createdAt": "2025-02-13",
+      "stars": 23121,
+      "isNew": true,
+      "ghDesc": "程序员鱼皮的 AI 资源大全 + Vibe Coding 零基础教程，分享 OpenClaw 保姆级教程、大模型玩法（DeepSeek / GPT / Gemini / Claude / GLM）、最新 AI 资讯、Prompt 提示词大全、AI 知识百科（Agent Skills / RAG / MCP / A2A）、AI 编程教程（Harness Engineering）、AI 工具用法（Cursor / Claude Code / TRAE / Codex / Copilot）、AI 开发框架教程（Spring AI / LangChain）、AI 产品变现指南，帮你快速掌握 AI 技术，走在时代前沿。本项目为开源文档 aiguide，已升级为鱼皮 AI 导航网站"
+    },
+    {
+      "id": "o291",
+      "name": "Auto-claude-code-research-in-sleep",
+      "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+      "description": "自主 ML 研究的轻量 Markdown 技能集",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "research"
+      ],
+      "githubUrl": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep",
+      "cover": "https://opengraph.githubassets.com/1/wanshuiyin/Auto-claude-code-research-in-sleep",
+      "createdAt": "2026-03-10",
+      "stars": 21159,
+      "isNew": true,
+      "ghDesc": "ARIS ⚔️ (Auto-Research-In-Sleep) — Lightweight Markdown-only skills for autonomous ML research: cross-model review loops, idea discovery, and experiment automation. No framework, no lock-in — works with Claude Code, Codex, OpenClaw, or any LLM agent."
+    },
+    {
+      "id": "o292",
+      "name": "stitch-skills",
+      "url": "https://github.com/google-labs-code/stitch-skills",
+      "description": "配合 Stitch MCP 使用的 Agent Skills 库",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "stitch"
+      ],
+      "githubUrl": "https://github.com/google-labs-code/stitch-skills",
+      "cover": "https://opengraph.githubassets.com/1/google-labs-code/stitch-skills",
+      "createdAt": "2026-01-16",
+      "stars": 18668,
+      "isNew": true,
+      "ghDesc": "A library of Agent Skills designed to work with the Stitch MCP server. Each skill follows the Agent Skills open standard, for compatibility with coding agents such as Antigravity, Gemini CLI, Claude Code, Cursor."
+    },
+    {
+      "id": "o293",
+      "name": "awesome-gamedev-agent-skills",
+      "url": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "description": "82 个游戏开发 Agent Skills",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "gamedev"
+      ],
+      "githubUrl": "https://github.com/gamedev-skills/awesome-gamedev-agent-skills",
+      "cover": "https://opengraph.githubassets.com/1/gamedev-skills/awesome-gamedev-agent-skills",
+      "createdAt": "2026-06-24",
+      "stars": 17120,
+      "isNew": true,
+      "ghDesc": "Game dev agent skills for Claude Code, Codex, Cursor and more. 82 game development skills for Godot, Unity, Unreal, Bevy, Phaser, three.js, Roblox and 5 more engines, with a router that picks what your project needs. Game Loop turns a rough idea into a playable game and refines it through playtests."
+    },
+    {
+      "id": "o294",
+      "name": "AI-Research-SKILLs",
+      "url": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "description": "面向 AI 研究与工程的开源技能库",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TeX",
+        "research"
+      ],
+      "githubUrl": "https://github.com/Orchestra-Research/AI-Research-SKILLs",
+      "cover": "https://opengraph.githubassets.com/1/Orchestra-Research/AI-Research-SKILLs",
+      "createdAt": "2025-11-03",
+      "stars": 15365,
+      "isNew": true,
+      "ghDesc": "Comprehensive open-source library of AI research and engineering skills for any AI model. Package the skills and your claude code/codex/gemini agent will be an AI research agent with full horsepower. Maintained by Orchestra Research."
+    },
+    {
+      "id": "o295",
+      "name": "Skills",
+      "url": "https://github.com/MengTo/Skills",
+      "description": "面向设计师与创作者的 Agent Skills",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "HTML",
+        "design"
+      ],
+      "githubUrl": "https://github.com/MengTo/Skills",
+      "cover": "https://opengraph.githubassets.com/1/MengTo/Skills",
+      "createdAt": "2026-02-03",
+      "stars": 12559,
+      "isNew": true,
+      "ghDesc": "Agent skills for designers and builders using Codex, Claude, Cursor, and other AI coding agents. At DesignCode, I teach courses on using AI tools to build apps and games."
+    },
+    {
+      "id": "o296",
+      "name": "claude-code-infrastructure-showcase",
+      "url": "https://github.com/diet103/claude-code-infrastructure-showcase",
+      "description": "技能自动激活、钩子与 Agent 的配置示例",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "hooks"
+      ],
+      "githubUrl": "https://github.com/diet103/claude-code-infrastructure-showcase",
+      "cover": "https://opengraph.githubassets.com/1/diet103/claude-code-infrastructure-showcase",
+      "createdAt": "2025-10-30",
+      "stars": 10055,
+      "isNew": true,
+      "ghDesc": "Examples of my Claude Code infrastructure with skill auto-activation, hooks, and agents"
+    },
+    {
+      "id": "o297",
+      "name": "blender-skills",
+      "url": "https://github.com/arjun988/blender-skills",
+      "description": "94 个 Blender 专项 Agent Skills",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "blender"
+      ],
+      "githubUrl": "https://github.com/arjun988/blender-skills",
+      "cover": "https://opengraph.githubassets.com/1/arjun988/blender-skills",
+      "createdAt": "2026-07-05",
+      "stars": 8971,
+      "isNew": true,
+      "ghDesc": "94 specialist Blender skills for Cursor, Claude Code, Kiro & Codex -> MCP-powered production pipeline from blockout to engine export."
+    },
+    {
+      "id": "o298",
+      "name": "geo-sleuth",
+      "url": "https://github.com/Oldcircle/geo-sleuth",
+      "description": "通过地图几何与天际线推断照片拍摄地的技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "geo"
+      ],
+      "githubUrl": "https://github.com/Oldcircle/geo-sleuth",
+      "cover": "https://opengraph.githubassets.com/1/Oldcircle/geo-sleuth",
+      "createdAt": "2026-09-18",
+      "stars": 8813,
+      "isNew": true,
+      "ghDesc": "An agent skill that finds where a photo was taken — OpenStreetMap geometry, elevation skylines, satellite imagery and street view — and shows its work. Works with Claude Code, Codex, Cursor, Gemini CLI, OpenCode and GitHub Copilot."
+    },
+    {
+      "id": "o299",
+      "name": "Product-Manager-Skills",
+      "url": "https://github.com/deanpeters/Product-Manager-Skills",
+      "description": "基于实战方法的产品管理技能框架",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "HTML",
+        "product-management"
+      ],
+      "githubUrl": "https://github.com/deanpeters/Product-Manager-Skills",
+      "cover": "https://opengraph.githubassets.com/1/deanpeters/Product-Manager-Skills",
+      "createdAt": "2026-02-05",
+      "stars": 8439,
+      "isNew": true,
+      "ghDesc": "Product Management skills framework built on battle-tested methods for Claude Code, Cowork, Codex, and AI agents."
+    },
+    {
+      "id": "o300",
+      "name": "shuohao-skills",
+      "url": "https://github.com/eternityspring/shuohao-skills",
+      "description": "AI 短剧制作技能集：拆角色、排大纲、写剧本、切分镜",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "short-drama"
+      ],
+      "githubUrl": "https://github.com/eternityspring/shuohao-skills",
+      "cover": "https://opengraph.githubassets.com/1/eternityspring/shuohao-skills",
+      "createdAt": "2026-08-06",
+      "stars": 7891,
+      "isNew": true,
+      "ghDesc": "AI 短剧制作的 skill 集合：拆角色、排大纲、出场景与道具设定、写剧本、切分镜 | Agent skills for AI short-drama production — character bibles, adaptation outlines, art bibles, screenplays, storyboards. Runs in Claude Code & codex."
+    },
+    {
+      "id": "o301",
+      "name": "claude-code-ultimate-guide",
+      "url": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+      "description": "Claude Code 全面指南：工作流、钩子、技能与 MCP",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "guide"
+      ],
+      "githubUrl": "https://github.com/FlorianBruniaux/claude-code-ultimate-guide",
+      "cover": "https://opengraph.githubassets.com/1/FlorianBruniaux/claude-code-ultimate-guide",
+      "createdAt": "2026-01-09",
+      "stars": 7751,
+      "isNew": true,
+      "ghDesc": "The most comprehensive Claude Code guide: agentic workflows, hooks, skills, MCP servers, quizzes, and production-ready templates. 430K+ lines."
+    },
+    {
+      "id": "o302",
+      "name": "everything-claude-code",
+      "url": "https://github.com/WorldFlowAI/everything-claude-code",
+      "description": "Claude Code 工具包：Agent、命令、技能、规则与钩子",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "toolkit"
+      ],
+      "githubUrl": "https://github.com/WorldFlowAI/everything-claude-code",
+      "cover": "https://opengraph.githubassets.com/1/WorldFlowAI/everything-claude-code",
+      "createdAt": "2026-01-23",
+      "stars": 7677,
+      "isNew": true,
+      "ghDesc": "Claude Code toolkit - agents, commands, skills, rules, and hooks for productive AI-assisted development"
+    },
+    {
+      "id": "o303",
+      "name": "asd-ste100-skill",
+      "url": "https://github.com/danyuchn/asd-ste100-skill",
+      "description": "把 ASD-STE100 技术英语规范改写成 Claude Code 技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "writing"
+      ],
+      "githubUrl": "https://github.com/danyuchn/asd-ste100-skill",
+      "cover": "https://opengraph.githubassets.com/1/danyuchn/asd-ste100-skill",
+      "createdAt": "2026-07-20",
+      "stars": 7613,
+      "isNew": true,
+      "ghDesc": "ASD-STE100 Simplified Technical English rules, repurposed as a Claude Code skill for rewriting ambiguous agent-facing English."
+    },
+    {
+      "id": "o304",
+      "name": "agent-skills",
+      "url": "https://github.com/tech-leads-club/agent-skills",
+      "description": "面向专业编程 Agent 的安全校验技能注册表",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "registry"
+      ],
+      "githubUrl": "https://github.com/tech-leads-club/agent-skills",
+      "cover": "https://opengraph.githubassets.com/1/tech-leads-club/agent-skills",
+      "createdAt": "2026-01-19",
+      "stars": 7303,
+      "isNew": true,
+      "ghDesc": "The secure, validated skill registry for professional AI coding agents. Extend Antigravity, Claude Code, Cursor, Copilot and more with absolute confidence."
+    },
+    {
+      "id": "o305",
+      "name": "avoid-ai-writing",
+      "url": "https://github.com/conorbronsdon/avoid-ai-writing",
+      "description": "审计并去除 AI 写作痕迹的技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "writing"
+      ],
+      "githubUrl": "https://github.com/conorbronsdon/avoid-ai-writing",
+      "cover": "https://opengraph.githubassets.com/1/conorbronsdon/avoid-ai-writing",
+      "createdAt": "2026-03-06",
+      "stars": 6856,
+      "isNew": true,
+      "ghDesc": "Skill that audits and rewrites content to remove AI writing patterns. Use it with your favorite agents including Claude Code, OpenClaw, Codex, and Hermes."
+    },
+    {
+      "id": "o306",
+      "name": "SwiftUI-Agent-Skill",
+      "url": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+      "description": "SwiftUI Agent Skill",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "swiftui"
+      ],
+      "githubUrl": "https://github.com/twostraws/SwiftUI-Agent-Skill",
+      "cover": "https://opengraph.githubassets.com/1/twostraws/SwiftUI-Agent-Skill",
+      "createdAt": "2026-03-05",
+      "stars": 6813,
+      "isNew": true,
+      "ghDesc": "SwiftUI agent skill for Claude Code, Codex, and other AI tools."
+    },
+    {
+      "id": "o307",
+      "name": "scroll-craft",
+      "url": "https://github.com/nateherkai/scroll-craft",
+      "description": "构建沉浸式滚动动效网页的技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "JavaScript",
+        "web-design"
+      ],
+      "githubUrl": "https://github.com/nateherkai/scroll-craft",
+      "cover": "https://opengraph.githubassets.com/1/nateherkai/scroll-craft",
+      "createdAt": "2026-08-22",
+      "stars": 6617,
+      "isNew": true,
+      "ghDesc": "An agent skill for building premium, immersive, scroll-driven websites. Works with Codex, Claude Code, and other coding agents. Also available as a Claude Code plugin."
+    },
+    {
+      "id": "o308",
+      "name": "drama-skills",
+      "url": "https://github.com/zenstory-ai/drama-skills",
+      "description": "AI 短剧与漫剧制作 Agent 技能包",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "drama"
+      ],
+      "githubUrl": "https://github.com/zenstory-ai/drama-skills",
+      "cover": "https://opengraph.githubassets.com/1/zenstory-ai/drama-skills",
+      "createdAt": "2026-07-16",
+      "stars": 6093,
+      "isNew": true,
+      "ghDesc": "AI 短剧与漫剧制作 Agent 技能包：小说改剧本、视觉设定、分镜、生图/生视频提示词与剪辑成片，适配 Claude Code / Codex 等 ｜ Agent skills for AI short dramas & motion comics"
+    },
+    {
+      "id": "o309",
+      "name": "excalidraw-diagram-skill",
+      "url": "https://github.com/coleam00/excalidraw-diagram-skill",
+      "description": "让编程 Agent 绘制 Excalidraw 图表的技能",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "diagram"
+      ],
+      "githubUrl": "https://github.com/coleam00/excalidraw-diagram-skill",
+      "cover": "https://opengraph.githubassets.com/1/coleam00/excalidraw-diagram-skill",
+      "createdAt": "2026-03-01",
+      "stars": 5472,
+      "isNew": true,
+      "ghDesc": "Skill to give Claude Code (and any coding agent) the ability to generate beautiful and practical Excalidraw diagrams."
     }
   ],
   "ossCategories": [
