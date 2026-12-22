@@ -31343,6 +31343,390 @@
         "SealedIn AI router",
         "sealedin.ai"
       ]
+    },
+    {
+      "id": "1512",
+      "name": "GemLatch",
+      "url": "https://github.com/DicSeek/gemlatch",
+      "description": "用 Gemini Web 承接等待与并行任务，为主 Agent 节省 80%-90% 配额，支持最多 8 个并行 worker 与官方 MCP，Rust 编写",
+      "category": "AI智能体",
+      "tags": [
+        "Rust",
+        "MCP",
+        "多Agent",
+        "配额优化"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "主Agent省配额",
+          "Gemini Web并行",
+          "MCP集成"
+        ]
+      }
+    },
+    {
+      "id": "1513",
+      "name": "sleepytoken",
+      "url": "https://github.com/erkamyaman/sleepytoken",
+      "description": "Rust 单二进制工具，在你睡眠时用掉剩余的 AI 订阅额度，自动从笔记与待办里挖出点子并让代理连夜做成项目，本地先脱敏再发送",
+      "category": "AI编程",
+      "tags": [
+        "Rust",
+        "自动化",
+        "代理",
+        "额度利用"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "夜间自动开发",
+          "笔记变项目",
+          "订阅额度利用"
+        ]
+      }
+    },
+    {
+      "id": "1514",
+      "name": "OpenSet LLM",
+      "url": "https://github.com/opensetlabs/openset-llm",
+      "description": "在普通 CPU 上做快速本地大模型推理，无需 GPU、8GB 内存即可运行，提供 OpenAI 兼容服务",
+      "category": "AI开发平台",
+      "tags": [
+        "本地推理",
+        "CPU",
+        "OpenAI兼容",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "纯CPU推理",
+          "本地OpenAI服务",
+          "低内存部署"
+        ]
+      }
+    },
+    {
+      "id": "1515",
+      "name": "Intelligent-Model-Router",
+      "url": "https://sherwinvishesh.github.io/Intelligent-Model-Router/",
+      "description": "在本地用轻量模型给每条提示词打分分类，再按难度路由到合适的 Claude 模型，避免简单任务付顶级模型价格，支持 Claude Code 与 OpenAI 兼容调用",
+      "category": "AI开发平台",
+      "tags": [
+        "模型路由",
+        "本地打分",
+        "降本",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "提示词分级路由",
+          "Claude降本",
+          "本地打分"
+        ]
+      }
+    },
+    {
+      "id": "1516",
+      "name": "MicMask",
+      "url": "https://micmask.taocrypt.com",
+      "description": "安卓端原生实时 AI 变声，无需 Root 或虚拟机，本地 RVC 推理、延迟约 300ms，开源免费",
+      "category": "AI音频",
+      "tags": [
+        "变声",
+        "RVC",
+        "端侧推理",
+        "安卓"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "实时变声",
+          "本地RVC",
+          "安卓免Root"
+        ]
+      }
+    },
+    {
+      "id": "1517",
+      "name": "Open Intelligent UI",
+      "url": "https://open-intelligent-ui.pages.dev",
+      "description": "无需组件目录的生成式 UI，模型直接基于 UI SDK 与 DESIGN.md 构建页面",
+      "category": "AI设计",
+      "tags": [
+        "生成式UI",
+        "前端",
+        "DesignMD",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "生成式页面",
+          "无组件目录",
+          "设计驱动"
+        ]
+      }
+    },
+    {
+      "id": "1518",
+      "name": "格知 AI 表格",
+      "url": "https://beiwocaishijia.github.io/gezhi-sheets/",
+      "description": "让表格听懂自然语言的本地 AI 表格助手，支持 GLM、Kimi、豆包、DeepSeek、Qwen 等多家模型",
+      "category": "AI办公",
+      "tags": [
+        "表格",
+        "本地模型",
+        "多模型",
+        "办公"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "自然语言操作表格",
+          "多模型切换",
+          "本地部署"
+        ]
+      }
+    },
+    {
+      "id": "1519",
+      "name": "Office Cursor",
+      "url": "https://github.com/genalyu/office-cursor",
+      "description": "在 macOS 上预览 AI 建议的 PowerPoint 与 Word 编辑，按 Tab 即可接受，Swift 编写",
+      "category": "AI办公",
+      "tags": [
+        "macOS",
+        "Office",
+        "Swift",
+        "编辑预览"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "PPT/Word编辑预览",
+          "Tab接受建议",
+          "macOS原生"
+        ]
+      }
+    },
+    {
+      "id": "1520",
+      "name": "PeakCut",
+      "url": "https://peakcut.live",
+      "description": "面向长视频与直播的 AI 自动切片工具，生成带字幕的 9:16 竖屏片段供 Shorts、Reels、TikTok 使用，支持自托管",
+      "category": "AI视频",
+      "tags": [
+        "视频切片",
+        "字幕",
+        "自托管",
+        "短视频"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "部分",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "长视频自动切片",
+          "竖屏字幕片段",
+          "自托管部署"
+        ]
+      }
+    },
+    {
+      "id": "1521",
+      "name": "Walzer",
+      "url": "https://dominikscholz.github.io/walzer/",
+      "description": "被称为「音频界的 three.js」，用几行 JavaScript 在实时编辑器里写歌，并可导出到任意应用播放",
+      "category": "AI音频",
+      "tags": [
+        "JavaScript",
+        "音乐编程",
+        "实时编辑",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "代码写歌",
+          "实时音频编辑",
+          "跨应用播放"
+        ]
+      }
+    },
+    {
+      "id": "1522",
+      "name": "Patchmind for Blender",
+      "url": "https://github.com/onuncapca1973/patchmind-free-api-for-blender",
+      "description": "免费的 Blender AI 局部编辑工具，只改你选中的区域：框选、点面或点选物体即可重绘贴图，不改动其余部分",
+      "category": "AI图像",
+      "tags": [
+        "Blender",
+        "局部重绘",
+        "贴图",
+        "3D"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Blender局部编辑",
+          "选区重贴图",
+          "3D资产"
+        ]
+      }
+    },
+    {
+      "id": "1523",
+      "name": "Freefall",
+      "url": "https://github.com/walidboulanouar/freefall",
+      "description": "模型无关的开源语音与屏幕桌面智能体，说出任务后流式捕获屏幕并规划鼠标键盘操作，内置安全确认闸门与本地语音处理，支持任意模型",
+      "category": "AI智能体",
+      "tags": [
+        "桌面智能体",
+        "语音",
+        "ComputerUse",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "语音驱动操作",
+          "屏幕理解",
+          "模型无关"
+        ]
+      }
+    },
+    {
+      "id": "1524",
+      "name": "All Uncensored AI",
+      "url": "https://github.com/51bodila/all-uncensored-ai",
+      "description": "一条命令检测设备硬件、从数百个本地模型中挑出跑得动的版本，自动安装调优 Ollama 并支持电脑与手机，全程离线私有",
+      "category": "AI开发平台",
+      "tags": [
+        "本地模型",
+        "Ollama",
+        "离线",
+        "隐私"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "本地未审查模型",
+          "硬件自动选型",
+          "离线安装"
+        ]
+      }
+    },
+    {
+      "id": "1525",
+      "name": "Sculta",
+      "url": "https://github.com/wrong-nebula/sculta",
+      "description": "约 1.2MB 的纯 Rust 无头 3D 建模引擎，为 AI Agent 替代无头 Blender，提供 B-rep 建模、声明式建模语言、CLI 与 MCP 服务",
+      "category": "AI开发平台",
+      "tags": [
+        "Rust",
+        "3D建模",
+        "MCP",
+        "Agent工具"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent 3D建模",
+          "无头Blender替代",
+          "MCP服务"
+        ]
+      }
+    },
+    {
+      "id": "1526",
+      "name": "mcpfs",
+      "url": "https://github.com/openai/mcpfs",
+      "description": "OpenAI 开源实验项目，把一个或多个 MCP 服务器挂载成只读文件系统，用 cat、ls 等普通 Unix 工具读取 resource 与 skill，并把工具当作带参数的 shell 命令运行",
+      "category": "AI开发平台",
+      "tags": [
+        "MCP",
+        "文件系统",
+        "Rust",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "MCP挂载为文件系统",
+          "Unix工具访问",
+          "FUSE/virtio-fs"
+        ]
+      }
+    },
+    {
+      "id": "1527",
+      "name": "Game-Anything",
+      "url": "https://github.com/HKUDS/Game-Anything",
+      "description": "港大团队开源，把想学的知识写进游戏胜负规则，在浏览器里边玩边学，同一套规则还能用来训练 AI 智能体",
+      "category": "AI设计",
+      "tags": [
+        "游戏化学习",
+        "JavaScript",
+        "智能体训练",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "知识变游戏",
+          "边玩边学",
+          "规则训练Agent"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -44308,6 +44692,318 @@
       "aliases": [
         "kty"
       ]
+    },
+    {
+      "id": "1528",
+      "name": "ARTEX",
+      "url": "https://github.com/BaaRai/ARTEX",
+      "description": "自托管的多 Agent 渗透测试系统，用 LLM 规划攻击路径，并把每个发现绑定到真实抓取的流量证据，Go 编写",
+      "category": "开发工具",
+      "tags": [
+        "Go",
+        "安全",
+        "多Agent",
+        "自托管"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "自动化渗透测试",
+          "攻击路径规划",
+          "流量证据绑定"
+        ]
+      }
+    },
+    {
+      "id": "1529",
+      "name": "Magpie",
+      "url": "https://github.com/yetone/magpie",
+      "description": "macOS 菜单栏中的统一 AI 工具入口，支持 Codex 搭配 DeepSeek、Claude Code 搭配 Kimi 等组合，集中访问不同编程 Agent 与模型",
+      "category": "开发工具",
+      "tags": [
+        "macOS",
+        "Go",
+        "模型入口",
+        "菜单栏"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "是",
+        "scenarios": [
+          "统一AI入口",
+          "多Agent组合",
+          "macOS菜单栏"
+        ]
+      }
+    },
+    {
+      "id": "1530",
+      "name": "ServerOS panel",
+      "url": "https://github.com/serveroshq/panel",
+      "description": "开源服务器管理面板，在一个界面里统一管理你已拥有的 Linux 服务器，PHP 编写，AGPL-3.0 许可",
+      "category": "开发工具",
+      "tags": [
+        "PHP",
+        "运维面板",
+        "自托管",
+        "Linux"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Linux服务器管理",
+          "自托管面板",
+          "多机统一"
+        ]
+      }
+    },
+    {
+      "id": "1531",
+      "name": "Clara",
+      "url": "https://github.com/sherwinvishesh/clara",
+      "description": "面向与编码 Agent 协作的软件团队的项目管理：看板就是仓库里的 Markdown，人用 CLI 与 Web 看板，Agent 用 MCP 访问",
+      "category": "开发工具",
+      "tags": [
+        "TypeScript",
+        "项目管理",
+        "MCP",
+        "Markdown"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "Agent协作看板",
+          "Markdown驱动",
+          "CLI+Web+MCP"
+        ]
+      }
+    },
+    {
+      "id": "1532",
+      "name": "Open Artifacts",
+      "url": "https://github.com/openartifactsai/open-artifacts",
+      "description": "Agent 与模型无关的开放 artifacts 方案，幻灯片、UI 设计、白板、表格、仪表盘、文档等全部以本地纯文件保存，可编辑、评论、导出",
+      "category": "开发工具",
+      "tags": [
+        "TypeScript",
+        "Artifacts",
+        "本地文件",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "模型无关产物",
+          "本地纯文件",
+          "多类型创作"
+        ]
+      }
+    },
+    {
+      "id": "1533",
+      "name": "apple/container",
+      "url": "https://github.com/apple/container",
+      "description": "Apple 官方工具，在 Mac 上用轻量虚拟机创建并运行 Linux 容器，Swift 编写并针对 Apple Silicon 优化",
+      "category": "开发工具",
+      "tags": [
+        "Swift",
+        "容器",
+        "AppleSilicon",
+        "虚拟化"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Mac本地容器",
+          "轻量VM隔离",
+          "Apple Silicon优化"
+        ]
+      }
+    },
+    {
+      "id": "1534",
+      "name": "CodeGraph",
+      "url": "https://github.com/colbymchenry/codegraph",
+      "description": "预索引的代码知识图谱，随代码变更自动同步，服务 Claude Code、Codex、Gemini、Cursor 等编程 Agent，全本地运行、更省 token 与工具调用",
+      "category": "开发工具",
+      "tags": [
+        "知识图谱",
+        "代码索引",
+        "本地",
+        "省Token"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "代码知识图谱",
+          "自动同步",
+          "本地省Token"
+        ]
+      }
+    },
+    {
+      "id": "1535",
+      "name": "Rattle",
+      "url": "https://github.com/anthropics/rattle",
+      "description": "Anthropic 开源研究预览，Apache-2.0 许可的依赖类型编程语言与验证工具链，Rust 编写",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "形式化验证",
+        "依赖类型",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "依赖类型语言",
+          "程序验证",
+          "研究工具链"
+        ]
+      }
+    },
+    {
+      "id": "1536",
+      "name": "ArcMD",
+      "url": "https://github.com/Ciao1019/ArcMD",
+      "description": "开源 Markdown 编辑器，主打 120Hz 流畅响应与 Arc 风格设计，本地写作，Go 编写",
+      "category": "开发工具",
+      "tags": [
+        "Go",
+        "Markdown",
+        "编辑器",
+        "桌面"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "本地Markdown写作",
+          "120Hz流畅",
+          "Arc风格"
+        ]
+      }
+    },
+    {
+      "id": "1537",
+      "name": "cpui",
+      "url": "https://github.com/DEEIX-AI/cpui",
+      "description": "用 Rust 编写、CPU 渲染的原生桌面应用框架，不依赖 GPU 即可构建跨平台 GUI",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "GUI",
+        "CPU渲染",
+        "跨平台"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "CPU渲染GUI",
+          "原生桌面应用",
+          "Rust框架"
+        ]
+      }
+    },
+    {
+      "id": "1538",
+      "name": "Atlas",
+      "url": "https://github.com/ariga/atlas",
+      "description": "声明式数据库 Schema 迁移工具，采用 schema-as-code 工作流，Go 编写",
+      "category": "开发工具",
+      "tags": [
+        "Go",
+        "数据库",
+        "Schema迁移",
+        "声明式"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "声明式Schema迁移",
+          "数据库版本管理",
+          "CI集成"
+        ]
+      }
+    },
+    {
+      "id": "1539",
+      "name": "jc",
+      "url": "https://github.com/kellyjonbrazil/jc",
+      "description": "命令行工具与 Python 库，把常见命令输出、文件与字符串转成 JSON/YAML/字典，便于管道给 jq 等工具处理",
+      "category": "开发工具",
+      "tags": [
+        "Python",
+        "JSON",
+        "CLI",
+        "数据转换"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "CLI输出转JSON",
+          "管道给jq",
+          "日志解析"
+        ]
+      }
+    },
+    {
+      "id": "1540",
+      "name": "Difftastic",
+      "url": "https://github.com/Wilfred/difftastic",
+      "description": "理解语法结构的结构化 diff 工具，按 AST 比较而非逐行文本，Rust 编写，让代码差异更易读",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "diff",
+        "结构化比较",
+        "Git"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "语法结构diff",
+          "代码审查",
+          "Git集成"
+        ]
+      }
     }
   ],
   "techCategories": [

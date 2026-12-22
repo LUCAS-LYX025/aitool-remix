@@ -849,6 +849,8 @@ ICON_GAPS: set[str] = {
     "Clockwise", "KillerPDF", "OpenPencil", "Pixlane", "Woodpecker CI",
     # v2.0.5 新增条目：这些域名只返回灰色字母占位块或无 favicon，走在线兜底。
     "Thine", "Better Analyst", "Craft Anything", "jq",
+    # v2.0.7 新增条目：icon.horse 只返回灰阶占位块或官网无 favicon，走在线兜底。
+    "Intelligent-Model-Router", "Walzer", "格知 AI 表格",
 }
 
 
