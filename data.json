@@ -51754,23 +51754,6 @@
       "localCover": "oss-covers/openclaw-openclaw.webp"
     },
     {
-      "id": "o46",
-      "name": "Moltbot",
-      "url": "https://github.com/moltbot/moltbot",
-      "description": "本地运行、真在电脑上干活的 AI 助手",
-      "category": "搭 AI Agent / 多智能体编排",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/166121640",
-      "githubUrl": "https://github.com/moltbot/moltbot",
-      "cover": "https://opengraph.githubassets.com/1/moltbot/moltbot",
-      "createdAt": "2025-11-24",
-      "stars": 396260,
-      "isNew": false,
-      "articleTitle": "不想把数据上云？我试了 Moltbot：一个能真在电脑上干活的本地 AI 助手",
-      "ghDesc": "The AI that really does things. Any OS. Any Platform. The lobster way. 🦞 ",
-      "localCover": "oss-covers/moltbot-moltbot.webp"
-    },
-    {
       "id": "o36",
       "name": "AgentEvolver",
       "url": "https://github.com/modelscope/AgentEvolver",
@@ -52853,22 +52836,6 @@
       "localCover": "oss-covers/yikart-AiToEarn.webp"
     },
     {
-      "id": "o93",
-      "name": "企业级代理网络评测",
-      "url": "https://thundergod-lyx.blog.csdn.net/article/details/166838846",
-      "description": "企业级代理服务商横向评测与采购指南",
-      "category": "代理网络 / 内网穿透 / 网络工具",
-      "tags": [],
-      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/166838846",
-      "githubUrl": "",
-      "cover": "",
-      "createdAt": "",
-      "stars": 0,
-      "isNew": false,
-      "articleTitle": "如何选择企业级代理网络？2026 Bright Data、Oxylabs 与主流服务商评测及采购指南",
-      "ghDesc": ""
-    },
-    {
       "id": "o97",
       "name": "aitool-remix",
       "url": "https://github.com/LUCAS-LYX025/aitool-remix",
@@ -53517,7 +53484,6 @@
     "浏览器 / 手机 / 电脑 自动化(RPA)",
     "自托管 / 部署 / 运维 / 文件服务",
     "内容分发 / 多平台发布",
-    "代理网络 / 内网穿透 / 网络工具",
     "办公 / 协作 / 效率",
     "模型训练 / 微调 / 本地推理",
     "Agent Skill / 提示词 / 代码审计",

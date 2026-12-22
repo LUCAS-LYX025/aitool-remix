@@ -666,8 +666,9 @@ def test_oss_search_and_link_cleanup():
     # 非项目条目已删除 113 -> 110；#237 再按 GitHub 仓库去重 110 -> 108；
     # OpenSpec + Superpowers 按用户选择拆成两条独立卡片，108 -> 109；
     # 2026-12-18 从 CSDN 分类页新增 5 个项目（Understand Anything 等），109 -> 114；
-    # 2026-12-21 再新增 4 个项目（CC Switch / OpenMontage / Omnigent / taste-skill），114 -> 118。
-    assert len(d["ossProjects"]) == 118
+    # 2026-12-21 再新增 4 个项目（CC Switch / OpenMontage / Omnigent / taste-skill），114 -> 118；
+    # 2026-12-22 删除重复改名项 o46(Moltbot→OpenClaw) 与非 GitHub 条目 o93，118 -> 116。
+    assert len(d["ossProjects"]) == 116
     for oid in ("o92", "o58", "o45", "o49", "o77"):
         assert oid not in projects
     # 同一仓库只允许一张卡片；被合并的第二篇解读收进 csdn2Url。
@@ -681,7 +682,7 @@ def test_oss_search_and_link_cleanup():
     expect = {
         "o98": "https://github.com/LUCAS-LYX025/qa-toolkit",
         "o97": "https://github.com/LUCAS-LYX025/aitool-remix",
-        "o46": "https://github.com/moltbot/moltbot",
+        "o34": "https://github.com/openclaw/openclaw",
         "o44": "https://github.com/anthropics/financial-services",
         "o22": "https://github.com/Fission-AI/OpenSpec",
     }
