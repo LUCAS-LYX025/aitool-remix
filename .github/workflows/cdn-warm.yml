@@ -17,9 +17,11 @@ jobs:
   warm:
     runs-on: ubuntu-latest
     steps:
+      # Do NOT set fetch-tags: here: on a tag push, checkout@v4 already fetches
+      # the event SHA into refs/tags/<tag>, and fetch-tags would fetch the same
+      # ref a second time and fail ("Cannot fetch both <sha> and refs/tags/...").
+      # check_cdn_version.py fetches the pinned tag itself when needed.
       - uses: actions/checkout@v4
-        with:
-          fetch-tags: true  # check_cdn_version.py verifies the pinned tag's static/ tree
 
       - name: Set up Python
         uses: actions/setup-python@v5
