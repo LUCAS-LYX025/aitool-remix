@@ -89,7 +89,7 @@ STATIC_BASE = "/app/static/"
 # IMPORTANT: CDN_VERSION must point to a tag whose ``static/`` tree matches
 # this checkout, otherwise newly added icons would 404 on the CDN. The
 # ``check_cdn_version.py`` build gate enforces this on every PR/CI run.
-CDN_VERSION = "v2.0.7"
+CDN_VERSION = "v2.0.8"
 CDN_REPO = "LUCAS-LYX025/aitool-remix"
 CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
