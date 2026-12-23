@@ -31727,6 +31727,582 @@
           "规则训练Agent"
         ]
       }
+    },
+    {
+      "id": "1541",
+      "name": "AI-Xue",
+      "url": "https://github.com/aporiafox/AI-Xue",
+      "description": "《AI学》免费可在线阅读的高中 AI 与大模型数学教材，Typst 排版配交互实验",
+      "category": "AI开发平台",
+      "tags": [
+        "教材",
+        "Typst",
+        "开源",
+        "数学"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "AI基础教育",
+          "LLM数学原理",
+          "交互实验"
+        ]
+      }
+    },
+    {
+      "id": "1542",
+      "name": "Robotics Antigravity Skills",
+      "url": "https://github.com/google-deepmind/robotics-antigravity-plugin",
+      "description": "DeepMind 开源机器人技能插件，覆盖仿真与真机的智能体机器人工作流",
+      "category": "AI智能体",
+      "tags": [
+        "DeepMind",
+        "机器人",
+        "技能包",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "机器人编排",
+          "仿真到真机",
+          "智能体技能"
+        ]
+      }
+    },
+    {
+      "id": "1543",
+      "name": "Grad",
+      "url": "https://github.com/Gradiated/grad",
+      "description": "开源模型后训练栈，让开发者训练、评估并交付任务专用模型",
+      "category": "AI开发平台",
+      "tags": [
+        "后训练",
+        "微调",
+        "评估",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "模型后训练",
+          "任务专用模型",
+          "训练评估"
+        ]
+      }
+    },
+    {
+      "id": "1544",
+      "name": "WorldAAKit",
+      "url": "https://github.com/MassLab-SII/WorldAAKit",
+      "description": "世界模型统一评测工具包，覆盖视觉理解、视频生成与交互能力",
+      "category": "AI视频",
+      "tags": [
+        "世界模型",
+        "评测",
+        "视频生成",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "世界模型评测",
+          "视频生成评估",
+          "视觉理解"
+        ]
+      }
+    },
+    {
+      "id": "1545",
+      "name": "MifBlender",
+      "url": "https://github.com/mifsopo1/MifBlender",
+      "description": "免费 Blender MCP 服务与插件，741 个类型化工具辅助 AI 建模、雕刻、绑定与动画",
+      "category": "AI设计",
+      "tags": [
+        "Blender",
+        "MCP",
+        "3D建模",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "AI三维建模",
+          "Blender自动化",
+          "MCP工具"
+        ]
+      }
+    },
+    {
+      "id": "1546",
+      "name": "MRNote",
+      "url": "https://github.com/XinaTian/MROffice",
+      "description": "最接近 Microsoft Office 的开源办公编辑器套件，MR Office 已并入 MRNote",
+      "category": "AI办公",
+      "tags": [
+        "办公套件",
+        "开源",
+        "文档编辑",
+        "兼容Office"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "开源办公",
+          "文档编辑",
+          "Office兼容"
+        ]
+      }
+    },
+    {
+      "id": "1547",
+      "name": "lowb",
+      "url": "https://github.com/xuliang2024/lowb",
+      "description": "AI 订阅卡网比价、自助小店行情与 API 中转站监控雷达，聚合 1400+ 站点报价",
+      "category": "AI搜索",
+      "tags": [
+        "比价",
+        "API中转",
+        "监控",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "订阅比价",
+          "中转站监控",
+          "行情聚合"
+        ]
+      }
+    },
+    {
+      "id": "1548",
+      "name": "Omega",
+      "url": "https://github.com/future-agi/omega",
+      "description": "面向长时运行、可自我改进自主智能体与智能体团队的开源框架，支持 MCP",
+      "category": "AI智能体",
+      "tags": [
+        "多智能体",
+        "自进化",
+        "MCP",
+        "TypeScript"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "长时自主运行",
+          "自我改进",
+          "智能体团队"
+        ]
+      }
+    },
+    {
+      "id": "1549",
+      "name": "fcode",
+      "url": "https://github.com/ftooling/fcode",
+      "description": "原生 Rust 编程智能体 harness，提供 CLI、TUI 与桌面端，支持 MCP、ACP 与 /swarm",
+      "category": "AI编程",
+      "tags": [
+        "Rust",
+        "harness",
+        "MCP",
+        "ACP"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "终端编程Agent",
+          "多前端界面",
+          "Swarm协作"
+        ]
+      }
+    },
+    {
+      "id": "1550",
+      "name": "DroidPod",
+      "url": "https://github.com/HyunSeob/droidpod",
+      "description": "一个 APK 把闲置安卓手机变成远程 MCP 服务器，无需电脑与 Root",
+      "category": "AI智能体",
+      "tags": [
+        "MCP",
+        "安卓",
+        "移动端",
+        "无障碍"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "手机变MCP服务器",
+          "移动端自动化",
+          "Computer Use"
+        ]
+      }
+    },
+    {
+      "id": "1551",
+      "name": "Mirabase",
+      "url": "https://github.com/mirabase/mirabase",
+      "description": "开源上下文系统，人与智能体共享带版本管理的文件与知识，附引用出处",
+      "category": "AI智能体",
+      "tags": [
+        "上下文工程",
+        "知识库",
+        "版本管理",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "共享上下文",
+          "带出处记忆",
+          "多智能体协作"
+        ]
+      }
+    },
+    {
+      "id": "1552",
+      "name": "DeskDive",
+      "url": "https://github.com/lymvista/DeskDive",
+      "description": "Rust 编写的开源桌面控制智能体，截图低于 6ms，兼容任意模型并提供 MCP 接口",
+      "category": "AI智能体",
+      "tags": [
+        "Rust",
+        "Computer Use",
+        "MCP",
+        "桌面控制"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "桌面自动化",
+          "低延迟截屏",
+          "接任意模型"
+        ]
+      }
+    },
+    {
+      "id": "1553",
+      "name": "ontology-anything",
+      "url": "https://github.com/gogoymh/ontology-anything",
+      "description": "把文本、PDF、Office、图片、音视频转成经过校验、带溯源信息的本体",
+      "category": "AI搜索",
+      "tags": [
+        "Rust",
+        "知识图谱",
+        "本体",
+        "RAG"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "部分",
+        "chinese": "否",
+        "scenarios": [
+          "知识本体抽取",
+          "可溯源RAG",
+          "多模态转结构化"
+        ]
+      }
+    },
+    {
+      "id": "1554",
+      "name": "owlr",
+      "url": "https://github.com/JJordan0C/owlr-ai",
+      "description": "在 VS Code 中按提示词分组实时回放 Claude Code 与 Codex 的每一处编辑",
+      "category": "AI编程",
+      "tags": [
+        "Rust",
+        "VS Code",
+        "可观测性",
+        "代码审查"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Agent编辑回放",
+          "改动审计",
+          "调试编程Agent"
+        ]
+      }
+    },
+    {
+      "id": "1555",
+      "name": "cinetic",
+      "url": "https://github.com/Leonxlnx/cinetic",
+      "description": "由编程智能体用代码导演电影级发布短片与动态设计，产出影片同时保留可编辑源码",
+      "category": "AI视频",
+      "tags": [
+        "动效设计",
+        "技能包",
+        "TypeScript",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "发布宣传片",
+          "动态设计",
+          "代码驱动视频"
+        ]
+      }
+    },
+    {
+      "id": "1556",
+      "name": "GNM",
+      "url": "https://github.com/google/GNM",
+      "description": "Google 开源的参数化人体模型与感知工具集，支持单张图像或单目视频转 3D 头部网格",
+      "category": "AI图像",
+      "tags": [
+        "Google",
+        "3D人体",
+        "参数化模型",
+        "感知"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "参数化人体建模",
+          "单图转3D",
+          "三维感知"
+        ]
+      }
+    },
+    {
+      "id": "1557",
+      "name": "VoiceStudio",
+      "url": "https://github.com/debpalash/VoiceStudio",
+      "description": "全本地开源 ElevenLabs 替代，声音克隆、配音、听写与有声书，覆盖 646 种语言",
+      "category": "AI音频",
+      "tags": [
+        "语音合成",
+        "声音克隆",
+        "本地运行",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "部分",
+        "scenarios": [
+          "本地语音克隆",
+          "视频配音",
+          "有声书制作"
+        ]
+      }
+    },
+    {
+      "id": "1558",
+      "name": "anarlog",
+      "url": "https://github.com/fastrepl/anarlog",
+      "description": "开源本地优先 AI 会议笔记，不派机器人入会，本地转写存 SQLite，Granola 替代",
+      "category": "AI办公",
+      "tags": [
+        "会议笔记",
+        "本地优先",
+        "Rust",
+        "转写"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "本地会议记录",
+          "语音转写",
+          "隐私笔记"
+        ]
+      }
+    },
+    {
+      "id": "1559",
+      "name": "Vibe-Trading",
+      "url": "https://github.com/HKUDS/Vibe-Trading",
+      "description": "自然语言驱动的金融研究与交易智能体，含回测引擎、Paper 账户与多智能体分工",
+      "category": "AI智能体",
+      "tags": [
+        "金融研究",
+        "量化回测",
+        "多智能体",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "对话式投研",
+          "策略回测",
+          "多Agent分工"
+        ]
+      }
+    },
+    {
+      "id": "1560",
+      "name": "Scenario Skills",
+      "url": "https://github.com/scenario-labs/skills",
+      "description": "让任意 AI 智能体产出图片、视频、音频与 3D 资产的 Agent Skills，含 DCC 与游戏引擎技能",
+      "category": "AI设计",
+      "tags": [
+        "Agent Skills",
+        "多模态",
+        "Blender",
+        "Unity"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "多模态资产生成",
+          "DCC自动化",
+          "角色一致性"
+        ]
+      }
+    },
+    {
+      "id": "1561",
+      "name": "ECC",
+      "url": "https://github.com/affaan-m/ECC",
+      "description": "AI 编程智能体工程操作系统，含 72 个 agent、329 个技能、记忆与安全扫描",
+      "category": "AI编程",
+      "tags": [
+        "harness",
+        "Agent Skills",
+        "安全扫描",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "编程Agent工作流",
+          "技能与记忆",
+          "AgentShield安全"
+        ]
+      }
+    },
+    {
+      "id": "1562",
+      "name": "jcode",
+      "url": "https://github.com/1jehuang/jcode",
+      "description": "Rust 高性能终端编程智能体，多 agent 共享后台 daemon 降低内存占用并协调文件冲突",
+      "category": "AI编程",
+      "tags": [
+        "Rust",
+        "多智能体",
+        "终端",
+        "daemon"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "多Agent并行开发",
+          "低内存会话",
+          "Swarm协作"
+        ]
+      }
+    },
+    {
+      "id": "1563",
+      "name": "Sakana Code",
+      "url": "https://github.com/SakanaAI/SakanaCode",
+      "description": "Sakana AI 开源的可扩展编程智能体，含 CLI 与桌面端，控制循环与工具集均可插件替换",
+      "category": "AI编程",
+      "tags": [
+        "Sakana AI",
+        "开源CLI",
+        "插件化",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "可扩展编程Agent",
+          "插件替换",
+          "模型编排"
+        ]
+      }
+    },
+    {
+      "id": "1564",
+      "name": "REA",
+      "url": "https://github.com/morluto/rea",
+      "description": "通过 MCP 把 Hopper、Ghidra、IDA 等分析引擎接给编程智能体，逆向分析应用与网站",
+      "category": "AI编程",
+      "tags": [
+        "逆向工程",
+        "MCP",
+        "Ghidra",
+        "IDA"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "AI逆向分析",
+          "反编译辅助",
+          "MCP接分析引擎"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -42898,6 +43474,54 @@
       "aliases": [
         "OCR Review"
       ]
+    },
+    {
+      "id": "1565",
+      "name": "smol-swarm",
+      "url": "https://github.com/huggingface/smol-swarm",
+      "description": "Hugging Face 开源的多智能体集群训练与评测配方，用开放权重模型协作",
+      "category": "AI训练模型",
+      "tags": [
+        "Hugging Face",
+        "多智能体",
+        "训练配方",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "多智能体训练",
+          "协作评测",
+          "开放权重"
+        ]
+      }
+    },
+    {
+      "id": "1577",
+      "name": "Transformers",
+      "url": "https://github.com/huggingface/transformers",
+      "description": "定义与训练 SOTA 机器学习模型的开源框架，覆盖文本、图像、音频与多模态",
+      "category": "AI训练模型",
+      "tags": [
+        "Hugging Face",
+        "深度学习",
+        "模型定义",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "模型定义与训练",
+          "预训练模型调用",
+          "多模态支持"
+        ]
+      }
     }
   ],
   "resourceCategories": [
@@ -45002,6 +45626,150 @@
           "语法结构diff",
           "代码审查",
           "Git集成"
+        ]
+      }
+    },
+    {
+      "id": "1566",
+      "name": "Verre",
+      "url": "https://github.com/EveningStudy/verre",
+      "description": "约 14MB 的 Rust 轻量原生客户端，统一直连 22 种编程 CLI，无 Electron 且零提示词注入",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "Tauri",
+        "多Agent客户端",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "统一编程CLI",
+          "轻量原生客户端",
+          "只读历史合并"
+        ]
+      }
+    },
+    {
+      "id": "1567",
+      "name": "rust-anything",
+      "url": "https://github.com/erkamyaman/rust-anything",
+      "description": "录制原程序在大量输入上的输出，逐块重写为 Rust 并回放对照验证，每步保真",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "代码迁移",
+        "回归验证",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "逐块重写Rust",
+          "输出对照验证",
+          "代码迁移"
+        ]
+      }
+    },
+    {
+      "id": "1568",
+      "name": "Tern",
+      "url": "https://github.com/stencil-hq/tern",
+      "description": "自研 Rust UI 栈的原生终端，不用 Electron，会话常驻 daemon 支持跨端 attach",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "终端",
+        "自研UI",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "原生终端",
+          "会话常驻",
+          "跨端Attach"
+        ]
+      }
+    },
+    {
+      "id": "1569",
+      "name": "Kerminal",
+      "url": "https://github.com/kongweiguang/Kerminal",
+      "description": "Rust + GPUI 原生桌面终端与远程运维工作台，SSH/SFTP/远程桌面/容器监控一体",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "GPUI",
+        "远程运维",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "SSH远程连接",
+          "文件传输",
+          "容器与监控运维"
+        ]
+      }
+    },
+    {
+      "id": "1570",
+      "name": "Magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "把稀疏 MoE 专家分布到 GPU、内存与 SSD 的开源本地推理引擎，附桌面与 CLI",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "本地推理",
+        "MoE",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "消费级设备跑大模型",
+          "分层专家存储",
+          "本地推理服务"
+        ]
+      }
+    },
+    {
+      "id": "1571",
+      "name": "uv",
+      "url": "https://github.com/astral-sh/uv",
+      "description": "Rust 编写的极速 Python 包与项目管理器，兼容 pip 与 pyproject，速度提升数十倍",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "Python",
+        "包管理",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Python依赖管理",
+          "虚拟环境",
+          "项目构建"
         ]
       }
     }
@@ -47651,6 +48419,54 @@
           "管理后台"
         ]
       }
+    },
+    {
+      "id": "1575",
+      "name": "Tailwind CSS",
+      "url": "https://github.com/tailwindlabs/tailwindcss",
+      "description": "实用类优先的 CSS 框架，快速构建现代响应式界面",
+      "category": "前端框架",
+      "tags": [
+        "CSS",
+        "原子化",
+        "响应式",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "实用类样式",
+          "响应式布局",
+          "设计系统"
+        ]
+      }
+    },
+    {
+      "id": "1576",
+      "name": "SST",
+      "url": "https://github.com/sst/sst",
+      "description": "在自有基础设施上构建与部署全栈应用的开源框架，整合 IaC 与运行时",
+      "category": "后端框架",
+      "tags": [
+        "全栈",
+        "IaC",
+        "TypeScript",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "全栈应用部署",
+          "自有云基础设施",
+          "前后端一体"
+        ]
+      }
     }
   ],
   "embeddedResources": [
@@ -49193,6 +50009,54 @@
           "合规追踪"
         ]
       }
+    },
+    {
+      "id": "1572",
+      "name": "OpenHack",
+      "url": "https://github.com/openhackai/OpenHack",
+      "description": "开源本地 AI 安全扫描工具，审查源码或对授权 Web 应用做渗透测试，结果存本地",
+      "category": "渗透测试",
+      "tags": [
+        "AI安全",
+        "渗透测试",
+        "本地运行",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "源码安全扫描",
+          "授权Web渗透",
+          "本地仪表板"
+        ]
+      }
+    },
+    {
+      "id": "1573",
+      "name": "garak",
+      "url": "https://github.com/NVIDIA/garak",
+      "description": "NVIDIA 开源 LLM 漏洞扫描器，190+ probe 覆盖幻觉、提示注入、越狱与数据外泄",
+      "category": "漏洞情报",
+      "tags": [
+        "NVIDIA",
+        "LLM安全",
+        "漏洞扫描",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "LLM漏洞探测",
+          "提示注入检测",
+          "红队评估"
+        ]
+      }
     }
   ],
   "secCategories": [
@@ -50194,6 +51058,30 @@
           "语音转写",
           "语音合成",
           "本地部署"
+        ]
+      }
+    },
+    {
+      "id": "1574",
+      "name": "LiteLLM",
+      "url": "https://github.com/BerriAI/litellm",
+      "description": "统一调用 100+ LLM API 的 AI 网关，Rust 内核配 Python SDK，OpenAI 格式兼容",
+      "category": "LLM应用开发",
+      "tags": [
+        "模型网关",
+        "Python",
+        "Rust",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "统一模型接口",
+          "多供应商网关",
+          "成本与限流"
         ]
       }
     }
