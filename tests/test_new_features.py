@@ -671,7 +671,8 @@ def test_oss_search_and_link_cleanup():
     # 2026-12-22 补充 76 个真实高星 GitHub 项目（无中文解读，按 13 类均衡归档），116 -> 192；
     # 2026-12-22 再补 108 个至 300 个，覆盖 13 类；
     # 2026-12-22 从 CSDN 专栏补录 4 个带中文解读的项目（andrej-karpathy-skills / claude-plugins-official / free-claude-code / OpenHarness），300 -> 304。
-    assert len(d["ossProjects"]) == 304
+    # 2026-12-24 再补 3 个 CSDN 新解读项目（CodeGraph / Knowledge Work Plugins / AI Engineering from Scratch），304 -> 307。
+    assert len(d["ossProjects"]) == 307
     for oid in ("o92", "o58", "o45", "o49", "o77"):
         assert oid not in projects
     # 同一仓库只允许一张卡片；被合并的第二篇解读收进 csdn2Url。
@@ -680,6 +681,7 @@ def test_oss_search_and_link_cleanup():
     assert not dup, f"同仓库重复卡片：{dup}"
     assert projects["o48"]["csdn2Url"].endswith("164367711")
     assert projects["o76"]["csdn2Url"].endswith("167490586")
+    assert projects["o114"]["csdn2Url"].endswith("167471739")
 
     # 5 个链接补齐，OpenSpec 带第二仓库入口。
     expect = {
