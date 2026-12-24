@@ -19,6 +19,7 @@ import functools
 import http.server
 import io
 import os
+import re
 import socketserver
 import subprocess
 import sys
@@ -398,6 +399,11 @@ def check_assets() -> int:
     return 0
 
 
+def _current_ui_version() -> str:
+    m = re.search(r'^CDN_VERSION\s*=\s*"([^"]+)"', (ROOT / "app.py").read_text(encoding="utf-8"), re.M)
+    return m.group(1) if m else "unknown"
+
+
 def write_manifest():
     """#145: snapshot the DOM contract so --check can detect UI redesigns."""
     import json
@@ -412,8 +418,8 @@ def write_manifest():
                       "devResources", "archResources", "opsResources", "embeddedResources",
                       "securityResources", "dataAiResources", "mobileNetworkResources")),
         # 录制时的 UI 版本锚点（信息字段，不参与 --check 的 DOM 契约比对）。
-        # UI 大改重录时同步更新这里，方便追溯素材对应哪版界面。
-        "ui_version": "v2.0.7",
+        # 跟随 app.py 的 CDN_VERSION，发版重录时自动对齐，避免手改漂移。
+        "ui_version": _current_ui_version(),
     }
     (SHOTS / ".manifest.json").write_text(
         json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
