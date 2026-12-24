@@ -32303,6 +32303,198 @@
           "MCP接分析引擎"
         ]
       }
+    },
+    {
+      "id": "1578",
+      "name": "NVIDIA NOCA",
+      "url": "https://github.com/NVIDIA/NOCA",
+      "description": "NVIDIA 开源的 computer-use Agent 框架，用 OpenShell 沙箱隔离桌面、浏览器与终端操作，OSWorld 2.1 登顶",
+      "category": "AI智能体",
+      "tags": [
+        "NVIDIA",
+        "computer-use",
+        "OpenShell沙箱",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "桌面自动化",
+          "浏览器操作",
+          "沙箱隔离Agent"
+        ]
+      }
+    },
+    {
+      "id": "1579",
+      "name": "Prime Agent",
+      "url": "https://github.com/PrimeIntellect-ai/prime-agent",
+      "description": "Prime Intellect 开源自我改进 RLM 编程 Agent，把上下文当变量、子 Agent 当函数调用，面向长时自主任务",
+      "category": "AI编程",
+      "tags": [
+        "Prime Intellect",
+        "RLM",
+        "自我改进",
+        "长时任务"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "自主编程",
+          "子Agent编排",
+          "长时任务"
+        ]
+      }
+    },
+    {
+      "id": "1580",
+      "name": "Cloudflare Computer",
+      "url": "https://github.com/cloudflare/computer",
+      "description": "Cloudflare 开源给 Agent 用的电脑环境：把持久文件系统放进 Durable Object 的 SQLite，提供容器、隔离 shell 与 Codemode 三种执行后端",
+      "category": "AI智能体",
+      "tags": [
+        "Cloudflare",
+        "Durable Object",
+        "Agent运行时",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Agent执行环境",
+          "持久化文件系统",
+          "隔离沙箱"
+        ]
+      }
+    },
+    {
+      "id": "1581",
+      "name": "LangBot",
+      "url": "https://github.com/langbot-app/LangBot",
+      "description": "Apache-2.0 多平台 IM Agent 平台，把 AI 接入微信、飞书、Discord、Slack 等聊天工具，支持 Workflow、Knowledge、Plugins",
+      "category": "AI智能体",
+      "tags": [
+        "IM机器人",
+        "微信/飞书",
+        "多平台",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "群聊Agent",
+          "多平台接入",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "1582",
+      "name": "Agent S",
+      "url": "https://github.com/simular-ai/Agent-S",
+      "description": "开源 SOTA computer-use Agent，直接在图形界面操作，支持全本地私密模式，Agent S3 在 OSWorld 上首次超过人类水平",
+      "category": "AI智能体",
+      "tags": [
+        "computer-use",
+        "GUI操作",
+        "OSWorld",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "桌面GUI自动化",
+          "本地私密模式",
+          "跨系统操作"
+        ]
+      }
+    },
+    {
+      "id": "1583",
+      "name": "OpenSky",
+      "url": "https://github.com/saadkamal/opensky",
+      "description": "OpenAI Skydive 的开源跨平台平替，用语音或文字操控 macOS、Windows、Linux 桌面，可接 ChatGPT、Gemini Live 或本地 Ollama+Whisper",
+      "category": "AI智能体",
+      "tags": [
+        "Skydive平替",
+        "语音控屏",
+        "跨平台",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "语音操控桌面",
+          "本地模型",
+          "跨平台Agent"
+        ]
+      }
+    },
+    {
+      "id": "1584",
+      "name": "Paperclip",
+      "url": "https://github.com/paperclipai/paperclip",
+      "description": "开源的「工作中管理 Agent」应用，把团队里的 AI Agent 当作可分配、可追踪的成员统一调度",
+      "category": "AI智能体",
+      "tags": [
+        "Agent管理",
+        "团队协作",
+        "开源",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Agent编排",
+          "团队工作流",
+          "自托管"
+        ]
+      }
+    },
+    {
+      "id": "1585",
+      "name": "cross-app-local-ai",
+      "url": "https://github.com/awslabs/cross-app-local-ai",
+      "description": "AWS Labs 开源的 macOS 本地改写、听写与朗读应用，默认离线运行，Apple Silicon 原生，8GB 内存起",
+      "category": "AI办公",
+      "tags": [
+        "AWS Labs",
+        "macOS本地",
+        "离线听写",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "本地改写",
+          "系统听写",
+          "离线朗读"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -43522,6 +43714,54 @@
           "多模态支持"
         ]
       }
+    },
+    {
+      "id": "1586",
+      "name": "Google Skills",
+      "url": "https://github.com/google/skills",
+      "description": "Google 官方 Agent Skills 合集，面向 Google Cloud、Gemini、BigQuery、GKE 等产品提供可复用技能",
+      "category": "Skill",
+      "tags": [
+        "Google官方",
+        "Agent Skills",
+        "Gemini",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Agent技能库",
+          "Google Cloud",
+          "技能复用"
+        ]
+      }
+    },
+    {
+      "id": "1587",
+      "name": "Strata",
+      "url": "https://github.com/Niko1221/Strata",
+      "description": "消费级硬件一键跑大模型的本地推理引擎，覆盖 Windows/Linux/Mac 与 Intel、AMD、NVIDIA、Apple 芯片，暴露兼容 API",
+      "category": "AI训练模型",
+      "tags": [
+        "本地推理",
+        "一键安装",
+        "全平台硬件",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "本地大模型",
+          "消费级显卡",
+          "兼容API"
+        ]
+      }
     }
   ],
   "resourceCategories": [
@@ -45770,6 +46010,78 @@
           "Python依赖管理",
           "虚拟环境",
           "项目构建"
+        ]
+      }
+    },
+    {
+      "id": "1594",
+      "name": "zword",
+      "url": "https://github.com/sai2fast/zword",
+      "description": "面向 AI Agent 的 Rust 二进制逆向引擎，秒级反编译完整二进制，每个回答都由原始字节支撑便于核验",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "逆向工程",
+        "反编译",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "二进制分析",
+          "AI逆向",
+          "反编译核验"
+        ]
+      }
+    },
+    {
+      "id": "1595",
+      "name": "Arke",
+      "url": "https://github.com/Koimsurai/Arke",
+      "description": "Rust + GPUI 打造的 Windows 极速文件资源管理器，主打流畅不卡顿的本地文件浏览体验",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "GPUI",
+        "文件管理器",
+        "AGPL-3.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Windows文件管理",
+          "高性能GUI",
+          "Rust桌面"
+        ]
+      }
+    },
+    {
+      "id": "1596",
+      "name": "Skill Validator",
+      "url": "https://github.com/skillland-io/skill-validator",
+      "description": "按规格、描述、结构、安全四域共 63 条规则给 SKILL.md 打分，每条引用官方原文，一条 npx 命令即可接入 CI",
+      "category": "开发工具",
+      "tags": [
+        "SKILL.md",
+        "校验器",
+        "CI门禁",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Agent技能校验",
+          "CI质量门禁",
+          "规范检查"
         ]
       }
     }
@@ -48467,6 +48779,30 @@
           "前后端一体"
         ]
       }
+    },
+    {
+      "id": "1593",
+      "name": "Rune",
+      "url": "https://github.com/anomalyco/rune",
+      "description": "原生 GPU 渲染的 Rust UI 框架，覆盖 macOS/Windows/Linux/iOS/Android/Web，自带渲染器、文本布局与弹簧动效，支持无头渲染供 Agent 操控",
+      "category": "前端框架",
+      "tags": [
+        "Rust",
+        "GPU渲染",
+        "跨平台UI",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "原生UI开发",
+          "跨平台GUI",
+          "Agent无头渲染"
+        ]
+      }
     }
   ],
   "embeddedResources": [
@@ -49070,6 +49406,30 @@
           "单片机与开发板",
           "技术选型",
           "工程实践"
+        ]
+      }
+    },
+    {
+      "id": "1597",
+      "name": "NoModem",
+      "url": "https://github.com/jonathanmuller/NoModem",
+      "description": "把 $5 的 ESP32-S3 Wi-Fi 无线电改造成软件定义 4G LTE，无需调制解调器芯片或物理 SIM 卡（SoftSIM），提供标准 UDP/TCP",
+      "category": "单片机与开发板",
+      "tags": [
+        "ESP32-S3",
+        "软件定义LTE",
+        "SoftSIM",
+        "AGPL-3.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "ESP32联网",
+          "SDR蜂窝通信",
+          "无SIM卡"
         ]
       }
     }
@@ -50055,6 +50415,126 @@
           "LLM漏洞探测",
           "提示注入检测",
           "红队评估"
+        ]
+      }
+    },
+    {
+      "id": "1588",
+      "name": "Strix",
+      "url": "https://github.com/usestrix/strix",
+      "description": "开源多 Agent AI 渗透测试工具，动态执行应用、验证漏洞并生成 PoC、修复建议与报告，支持接入 CI/CD",
+      "category": "渗透测试",
+      "tags": [
+        "AI渗透测试",
+        "多Agent",
+        "PoC生成",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "动态漏洞验证",
+          "CI/CD安全扫描",
+          "自动修复建议"
+        ]
+      }
+    },
+    {
+      "id": "1589",
+      "name": "Ocellus",
+      "url": "https://github.com/ccobcode/ocellus",
+      "description": "可私有化部署的 AI 渗透测试与代码审计平台，Go 编写、AGPL-3.0，用假设驱动与 Docker 沙箱让多 AI 角色分工完成黑盒与源码审计",
+      "category": "渗透测试",
+      "tags": [
+        "Go",
+        "私有化部署",
+        "假设驱动",
+        "AGPL-3.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "内网渗透",
+          "源码审计",
+          "Docker沙箱"
+        ]
+      }
+    },
+    {
+      "id": "1590",
+      "name": "secfoo",
+      "url": "https://github.com/secfoo-com/secfoo",
+      "description": "开源 AI 安全审查 CLI，复用本机已有的 Claude Code、Copilot、Codex 等执行 SAST、SCA、密钥扫描与威胁建模，为 CI 输出 SARIF",
+      "category": "安全加固",
+      "tags": [
+        "AI安全审查",
+        "SARIF",
+        "威胁建模",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "代码安全审查",
+          "CI安全门禁",
+          "STRIDE威胁建模"
+        ]
+      }
+    },
+    {
+      "id": "1591",
+      "name": "gh secure",
+      "url": "https://github.com/GitHubSecurityLab/gh-secure",
+      "description": "GitHub 安全实验室官方 CLI 扩展，两条命令为公开仓库补齐分支保护、私密漏洞报告、密钥扫描、Dependabot 与 CodeQL 五项安全基线",
+      "category": "安全加固",
+      "tags": [
+        "GitHub官方",
+        "CLI扩展",
+        "安全基线",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "仓库安全配置",
+          "一键加固",
+          "基线检查"
+        ]
+      }
+    },
+    {
+      "id": "1592",
+      "name": "agent-opfor",
+      "url": "https://github.com/KeyValueSoftwareSystems/agent-opfor",
+      "description": "面向 AI Agent 与 MCP 服务器的开源对抗模拟工具，内置 OWASP 套件并用 LLM 评判每次响应，支持 CLI、浏览器扩展与 MCP 接入",
+      "category": "渗透测试",
+      "tags": [
+        "对抗模拟",
+        "MCP安全",
+        "OWASP",
+        "AI-agent安全"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "Agent红队测试",
+          "MCP安全评估",
+          "OWASP测试"
         ]
       }
     }
