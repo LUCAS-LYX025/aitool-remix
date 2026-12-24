@@ -49394,7 +49394,8 @@ window.APP_DATA = {
       "isNew": false,
       "articleTitle": "AI 生成的页面总差点“高级感”？我用一份 Markdown 文件，让 AI 画出了 Linear 那个味儿",
       "ghDesc": "用 Markdown 设计规范让 AI 页面更有质感",
-      "localCover": "oss-covers/VoltAgent-awesome-design-md.webp"
+      "localCover": "oss-covers/VoltAgent-awesome-design-md.webp",
+      "csdn2Url": "https://thundergod-lyx.blog.csdn.net/article/details/167471739"
     },
     {
       "id": "o107",
@@ -53021,6 +53022,69 @@ window.APP_DATA = {
       "isNew": true,
       "articleTitle": "手搓 AI 代理太累？OpenHarness 把工具、记忆、权限一次配齐",
       "ghDesc": ""
+    },
+    {
+      "id": "o314",
+      "name": "CodeGraph",
+      "url": "https://github.com/colbymchenry/codegraph",
+      "description": "Rust 内核的本地代码语义图谱，预建索引供 AI 编码代理一次拿走上下文，工具调用少 88%、token 少 62%",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Rust",
+        "MCP",
+        "codegraph",
+        "MIT"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168557633",
+      "githubUrl": "https://github.com/colbymchenry/codegraph",
+      "cover": "https://opengraph.githubassets.com/1/colbymchenry/codegraph",
+      "createdAt": "2026-01-18",
+      "stars": 80956,
+      "isNew": true,
+      "articleTitle": "CodeGraph——别再让 AI 编码代理每次从零翻代码",
+      "ghDesc": "Pre-indexed code knowledge graph, auto syncs on code changes, for Claude Code, Codex, Gemini, Cursor — 100% local"
+    },
+    {
+      "id": "o315",
+      "name": "Knowledge Work Plugins",
+      "url": "https://github.com/anthropics/knowledge-work-plugins",
+      "description": "Anthropic 官方岗位插件库，用纯 Markdown/JSON 技能文件把 Claude 定制成销售、法务、财务等岗位专家",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "plugins",
+        "claude-code",
+        "skills"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168768777",
+      "githubUrl": "https://github.com/anthropics/knowledge-work-plugins",
+      "cover": "https://opengraph.githubassets.com/1/anthropics/knowledge-work-plugins",
+      "createdAt": "2026-01-23",
+      "stars": 38556,
+      "isNew": true,
+      "articleTitle": "同一个 Claude，为什么有人拿它做销售、有人拿它出财报？",
+      "ghDesc": "Open source repository of plugins primarily intended for knowledge workers to use in Claude Cowork"
+    },
+    {
+      "id": "o316",
+      "name": "AI Engineering from Scratch",
+      "url": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "description": "从零手写 AI 的开源课程：20 阶段 542 节课，亲手实现 Tokenizer、反向传播、注意力与 Agent 运行时",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Python",
+        "course",
+        "from-scratch",
+        "MIT"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/168657747",
+      "githubUrl": "https://github.com/rohitg00/ai-engineering-from-scratch",
+      "cover": "https://opengraph.githubassets.com/1/rohitg00/ai-engineering-from-scratch",
+      "createdAt": "2026-03-18",
+      "stars": 83997,
+      "isNew": true,
+      "articleTitle": "会调 API 却不懂原理？这套课带你从零手写 AI",
+      "ghDesc": "542 lessons. 20 phases. Implement model internals, retrieval pipelines, and agent runtimes from scratch"
     }
   ],
   "ossCategories": [

@@ -22,10 +22,10 @@
 
 `scripts/build_static_data.py` 在生成 `data.js` 时会同步输出：
 
-- `data.js.gz`（gzip，约 -84%，1MB → 163KB）
-- `data.js.br`（brotli，约 -88%，→ 124KB）
+- `data.js.gz`（gzip，约 -82%，1.6MB → 291KB）
+- `data.js.br`（brotli，约 -87%，1.6MB → 220KB）
 
-多数托管（Netlify / Cloudflare / Vercel / nginx `gzip on`）会自动开启压缩，无需手动配置；预压缩副本供不支持自动压缩的托管直接服务。验收口径：首屏 JS 传输 < 150KB。
+多数托管（Netlify / Cloudflare / Vercel / nginx `gzip on`）会自动开启压缩，无需手动配置；预压缩副本供不支持自动压缩的托管直接服务。验收口径：#112 定下的首屏 JS 传输 < 150KB 已随条目增长被突破（当前 br 约 220KB）；仍按 #112 的取舍不做按栏目分片，单文件预压缩即可满足，待确有必要时再分片。
 
 ## 离线缓存（#115，可选）
 
