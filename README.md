@@ -63,7 +63,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
 [![entries](https://img.shields.io/badge/entries-2010-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-1636-blue)](#图标)
+[![icons](https://img.shields.io/badge/local%20icons-1637-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -445,7 +445,7 @@ flowchart LR
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 1636 个图标文件、216 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 1637 个图标文件、217 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -765,8 +765,8 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 1636 个本地图标（png/svg/ico），另有 webp 品牌徽标
-│   ├── name_overrides.json     # 名称 → 图标文件名映射（216 条）
+├── icons/                      # 1637 个本地图标（png/svg/ico），另有 webp 品牌徽标
+│   ├── name_overrides.json     # 名称 → 图标文件名映射（217 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
 │   └── pure.py                 # 从 app.py 抽出的 47 个零副作用函数（文本/时间/评分等）
