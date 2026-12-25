@@ -32039,6 +32039,32 @@ window.APP_DATA = {
           "离线朗读"
         ]
       }
+    },
+    {
+      "id": "1598",
+      "name": "白日梦想家 Story",
+      "url": "https://hidaydream.com/",
+      "description": "中文 AI 文字角色扮演与互动小说续写：选书架剧本或自设人物世界，你写主角动作对白、AI 续写其他角色与剧情，带状态栏对得上前文；首页三本前 10 回免注册免费，自由续写需登录用轮数",
+      "category": "AI写作",
+      "tags": [
+        "互动小说",
+        "文字角色扮演",
+        "故事续写",
+        "中文",
+        "免注册试玩"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "互动小说",
+          "文字角色扮演",
+          "故事续写",
+          "自定义设定"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -56237,6 +56263,7 @@ window.APP_DATA = {
     "heyfriday-cn": "icons/heyfriday-cn.png",
     "heygen-com": "icons/heygen-com.ico",
     "heyvid-ai": "icons/heyvid-ai.png",
+    "hidaydream-com": "icons/hidaydream-com.png",
     "hiddendoor-co": "icons/hiddendoor-co.png",
     "higgsfield-com": "icons/higgsfield-com.ico",
     "highreach-ai": "icons/highreach-ai.png",
