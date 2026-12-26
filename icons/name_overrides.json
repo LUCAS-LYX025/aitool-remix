@@ -214,5 +214,6 @@
   "Qwen Code": "qwen-code",
   "smolagents": "smolagents",
   "Google Flow": "flow-google",
-  "LangGraph": "langgraph"
+  "LangGraph": "langgraph",
+  "MartLLM": "martllm-com"
 }

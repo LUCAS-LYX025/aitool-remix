@@ -34847,6 +34847,31 @@
       "category": "社区"
     },
     {
+      "id": "m26",
+      "name": "MartLLM",
+      "url": "https://martllm.com/docs/mcp",
+      "description": "多模型 API 网关的托管 MCP：一个接口调 1400+ 聊天、图像、视频、语音与音乐模型，端点同时兼容 OpenAI 与 Anthropic 格式；调用前先 quote 报价再执行，适合先控预算",
+      "tags": [
+        "MCP",
+        "模型网关",
+        "报价",
+        "图片生成",
+        "多模型"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "部分",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "模型调用",
+          "预算控制",
+          "媒体生成"
+        ]
+      },
+      "category": "社区"
+    },
+    {
       "id": "m7",
       "name": "MCP 导航站",
       "url": "https://mcpzone.org",

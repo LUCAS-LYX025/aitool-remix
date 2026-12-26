@@ -55663,7 +55663,8 @@ window.APP_DATA = {
     "Qwen Code": "icons/qwen-code.png",
     "smolagents": "icons/smolagents.png",
     "Google Flow": "icons/flow-google.png",
-    "LangGraph": "icons/langgraph.png"
+    "LangGraph": "icons/langgraph.png",
+    "MartLLM": "icons/martllm-com.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -56517,6 +56518,7 @@ window.APP_DATA = {
     "mapify-so": "icons/mapify-so.png",
     "marsx-dev": "icons/marsx-dev.svg",
     "martinfowler-com": "icons/martinfowler-com.png",
+    "martllm-com": "icons/martllm-com.png",
     "marvis-qq-com": "icons/marvis-qq-com.png",
     "mastergo-com": "icons/mastergo-com.png",
     "matrix-build": "icons/matrix-build.png",
