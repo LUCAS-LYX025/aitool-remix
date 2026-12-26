@@ -10,7 +10,7 @@
 
 # aitool-remix
 
-## 2010 个 AI 与技术资源，收进一个能筛、能搜、能对比的页面
+## 2018 个 AI 与技术资源，收进一个能筛、能搜、能对比的页面
 
 **收藏夹只是一堆链接；这里给每个条目补上用途说明、标签和结构化对比字段，让它从「书签备份」变成真正能用的索引。**
 
@@ -62,8 +62,8 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 
 [![Python](https://img.shields.io/badge/Python-3.9%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 [![Streamlit](https://img.shields.io/badge/Streamlit-1.37%2B-FF4B4B?logo=streamlit&logoColor=white)](https://streamlit.io/)
-[![entries](https://img.shields.io/badge/entries-2010-4CAF50)](#收录了什么)
-[![icons](https://img.shields.io/badge/local%20icons-1637-blue)](#图标)
+[![entries](https://img.shields.io/badge/entries-2018-4CAF50)](#收录了什么)
+[![icons](https://img.shields.io/badge/local%20icons-1645-blue)](#图标)
 [![tests](https://img.shields.io/badge/tests-pytest%20%2B%20jest-blue)](#测试)
 
 ---
@@ -72,7 +72,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 
 | | |
 | --- | --- |
-| **记住每个工具是干什么的** | 2010 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
+| **记住每个工具是干什么的** | 2018 个条目都带一句话用途、标签和分类，收藏夹里那串忘了含义的链接，在这里一眼就知道能用来干嘛 |
 | **同类工具直接横着比** | 勾选最多 3 个工具，按价格、开源、API、中文支持、适用场景拉出对比表，不用一个个点开试；一键导出 Markdown 发给同事 |
 | **给商业工具找开源平替** | 平替雷达把「ChatGPT ↔ 开源/免费替代」这类关系显式整理好，搜工具名或场景就能查 |
 | **AI 圈的动静集中看** | 前线快报聚合 12 个新闻源，实时头条 + 热度趋势 + 发布会倒计时，不用在十几个站点之间来回切 |
@@ -92,7 +92,7 @@ docker run --rm -p 8501:8501 ghcr.io/lucas-lyx025/aitool-remix:latest
 
 **每条链接都补上用途、标签和对比字段。**
 
-- 2010 个条目统一数据结构，带 `compare` 对比字段
+- 2018 个条目统一数据结构，带 `compare` 对比字段
 - 分类筛选 + 关键词搜索，找东西不用翻收藏夹
 - 产品更名 / 收购后的旧名也能搜到（`aliases`）
 - 场景配方跨栏目串联工具、步骤、Prompt 与验收清单
@@ -226,9 +226,9 @@ flowchart LR
 
 | 栏目 | 条目 | 分类数 | 说明 |
 | --- | --- | --- | --- |
-| AI 资源库 | 1586 | 17 | AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测（按 ai-bot.cn 的使用场景分类）+ AI提示指令 / AI训练模型 / MCP / OpenClaw / Skill |
-| 技术资源库 | 424 | 9 | 九大层面（测试工具 / 开发资源 / 架构设计 / 运维部署 / 嵌入式与硬件 / 安全与网络安全 / 数据与AI工程 / 移动端与网络通信 / 学习资源），每个层面下再按细分方向设子分类，侧栏可展开逐级筛选 |
-| **合计** | **2010** | — | 全部带 `compare` 对比字段（覆盖率 100%）；开源项目单列，不计入此合计 |
+| AI 资源库 | 1593 | 17 | AI写作 / AI图像 / AI视频 / AI办公 / AI智能体 / AI聊天助手 / AI编程 / AI设计 / AI音频 / AI搜索 / AI开发平台 / AI内容检测（按 ai-bot.cn 的使用场景分类）+ AI提示指令 / AI训练模型 / MCP / OpenClaw / Skill |
+| 技术资源库 | 425 | 9 | 九大层面（测试工具 / 开发资源 / 架构设计 / 运维部署 / 嵌入式与硬件 / 安全与网络安全 / 数据与AI工程 / 移动端与网络通信 / 学习资源），每个层面下再按细分方向设子分类，侧栏可展开逐级筛选 |
+| **合计** | **2018** | — | 全部带 `compare` 对比字段（覆盖率 100%）；开源项目单列，不计入此合计 |
 
 顶栏只留两个工具栏目：**AI资源库** 与 **技术资源库**。AI资源库 的分类口径参考 [ai-bot.cn](https://ai-bot.cn/) 按使用场景划分：写作、图像、视频、办公、智能体、聊天助手、编程、设计、音频、搜索、开发平台、内容检测；MCP（26 条）、Prompt（39 条，现名「AI提示指令」）、OpenClaw（23 条）、Skill（33 条）、AI训练模型（62 条）也收在这里。与 AI 不直接相关的开发工具（VS Code / Vite / Vercel / GitHub）、榜单与文献站、软件测试工具和学习网站，统一进「技术资源库」。老链接 `?tab=AI工具`、`?tab=软件测试`、`?tab=MCP`、`?tab=Prompt`、`?tab=Skill` 都会落到对应栏目，不会掉回首页。
 
@@ -445,7 +445,7 @@ flowchart LR
 
 两个前端共用同一条兜底链，逐级降级：
 
-1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 1637 个图标文件、217 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
+1. 本地图标（`icons/` + `icons/name_overrides.json`，现有 1645 个图标文件、225 条名称映射）：先按名称精确匹配，再按域名 slug 匹配
 2. 站点自身 favicon
 3. `icon.horse`（仅 Streamlit 版）
 4. DuckDuckGo favicon
@@ -455,7 +455,7 @@ flowchart LR
 
 图标文件本身也做了瘦身：少数站点给的「SVG」其实是内嵌 PNG 的壳（如 SpeedAI 曾是 149 KB 的 PNG 套 SVG），已把内嵌位图无损转成 WebP（ SpeedAI 149 KB → 24 KB），视觉逐像素比对零可见差异；`tests/test_data.py` 有守卫禁止再往 SVG 里塞 PNG base64。
 
-Streamlit Cloud 有时不服务 `/app/static/`，此时图标 / CSS / 字体统一降级到 jsDelivr 镜像。该镜像固定到版本 tag（`app.py` 的 `CDN_VERSION`，如 `v2.0.10`）而非移动的 `@main` 分支：tag 在 jsDelivr 上是 1 年不可变缓存，分支只有 12 小时，固定后每次发布不再触发全量图片回源（实测延迟从 0.7–2.7s 降到边缘命中）。**发版约定**：新增 / 删除 `static/` 文件后，必须先打出包含该 `static/` 树的新 tag，再把 `CDN_VERSION` 更新到该 tag；`scripts/check_cdn_version.py` 在每次 PR/CI 校验 tag 的 `static/` 树与当前代码一致，不一致直接失败，防止新图标在 CDN 上 404。
+Streamlit Cloud 有时不服务 `/app/static/`，此时图标 / CSS / 字体统一降级到 jsDelivr 镜像。该镜像固定到版本 tag（`app.py` 的 `CDN_VERSION`，如 `v2.0.11`）而非移动的 `@main` 分支：tag 在 jsDelivr 上是 1 年不可变缓存，分支只有 12 小时，固定后每次发布不再触发全量图片回源（实测延迟从 0.7–2.7s 降到边缘命中）。**发版约定**：新增 / 删除 `static/` 文件后，必须先打出包含该 `static/` 树的新 tag，再把 `CDN_VERSION` 更新到该 tag；`scripts/check_cdn_version.py` 在每次 PR/CI 校验 tag 的 `static/` 树与当前代码一致，不一致直接失败，防止新图标在 CDN 上 404。
 
 ## 与同类方式的区别
 
@@ -603,7 +603,7 @@ flowchart TB
 
 | 状态 | 事项 |
 | --- | --- |
-| ✅ 已完成 | 2010 个条目的结构化收录，2 个工具栏目（AI资源库 / 技术资源库）+ 方案中心 / 关于我们 + 前线快报 |
+| ✅ 已完成 | 2018 个条目的结构化收录，2 个工具栏目（AI资源库 / 技术资源库）+ 方案中心 / 关于我们 + 前线快报 |
 | ✅ 已完成 | 双端同源渲染，`data.js` 自动生成 + 一致性校验 |
 | ✅ 已完成 | 双端资源对比（含导出 Markdown）、前线快报、高星仓库精选、五级图标兜底链 |
 | ✅ 已完成 | 数据契约校验 + 外链巡检 + Python / JS 自动化测试 |
@@ -765,8 +765,8 @@ aitool-remix/
 ├── app.js                      # 静态版渲染逻辑
 ├── data.js                     # 静态版数据（由 scripts/build_static_data.py 生成）
 ├── styles.css                  # 静态版样式
-├── icons/                      # 1637 个本地图标（png/svg/ico），另有 webp 品牌徽标
-│   ├── name_overrides.json     # 名称 → 图标文件名映射（217 条）
+├── icons/                      # 1645 个本地图标（png/svg/ico），另有 webp 品牌徽标
+│   ├── name_overrides.json     # 名称 → 图标文件名映射（225 条）
 │   └── qa_toolkit_logo.webp     # QA Toolkit 徽标（工具集栏目引流用）
 ├── core/                       # 纯逻辑层：与 UI 框架无关的纯函数
 │   └── pure.py                 # 从 app.py 抽出的 47 个零副作用函数（文本/时间/评分等）
@@ -795,7 +795,8 @@ aitool-remix/
 │   ├── workflows/
 │   │   ├── ci.yml              # PR/push 门禁：数据契约 + 6 项构建校验 + pytest + jsdom + E2E
 │   │   ├── deploy-pages.yml    # main 更新后把静态门面发布到 GitHub Pages（方案 B）
-│   │   ├── keep-awake.yml      # 每 4 小时唤醒 Streamlit 应用，health 判活+失败告警
+│   │   ├── keep-awake.yml      # 每 4 小时唤醒 Streamlit 应用（主任务，等待 iframe 渲染）
+│   │   ├── keep-awake-backup.yml # 错峰 2 小时的保活冗余，防 GitHub 调度 startup_failure
 │   │   ├── codeql.yml          # Python + JS/TS 代码扫描
 │   │   ├── content-discovery.yml # 定时拉取新工具候选
 │   │   ├── news-refresh.yml    # 定时刷新前线快报种子
@@ -828,7 +829,7 @@ aitool-remix/
 
 **Streamlit 全功能版**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。带 `?tab=前线快报&standalone=1` 时进入专页模式（隐藏其它栏目、显示返回主站入口）。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建；国内访问该域名可能受限，快报与高星仓库在静态站也有对应页面。
 
-**防休眠**：Community Cloud 会在应用约 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 4 小时用真实浏览器（Playwright + Chromium）访问一次线上应用。判定状态用 `/~/+/_stcore/health` 端点：醒着返回 `200 + ok`，休眠返回 `400`（主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断）。落在休眠门时脚本会点掉「Yes, get this app back up!」按钮，并轮询 health 直到重新返回 ok（冷启动实测 2~5 分钟）——只有真正唤醒才算成功，否则 CI 标红报警，不会静默假成功。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
+**防休眠**：Community Cloud 会在应用约 12 小时无真实浏览器访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置两套错峰保活定时任务（[主任务](.github/workflows/keep-awake.yml) + [冗余任务](.github/workflows/keep-awake-backup.yml)），各 6 次/天、时间点交错，全天约每 2 小时一次用真实浏览器（Playwright + Chromium）访问线上应用——这样即使 GitHub Actions 定时调度在高峰期偶发 `startup_failure`（runner 未分配）或延迟，也能避免连续漏跑跨过 12 小时休眠阈值。脚本参考 qa-toolkit 的保活实现：打开应用、点掉「Yes, get this app back up!」休眠门，保持浏览器会话直到 `/~/+/` 应用 iframe 渲染出真实组件（最多 90 秒），确保 WebSocket 握手与闲置计时器重置；不再把成功绑死在 `/~/+/_stcore/health` 端点（该端点在授权/休眠态可能返回 303/400 造成误判，health 仅作辅助诊断输出）。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改两个 workflow 里的 `STREAMLIT_APP_URL` 即可。
 
 ## 测试
 

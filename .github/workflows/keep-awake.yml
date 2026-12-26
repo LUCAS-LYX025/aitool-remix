@@ -1,14 +1,17 @@
 name: Keep Streamlit App Awake
 
-# Community Cloud 在应用约 12 小时无真实访问后将其休眠。
-# 判定用 /~/+/_stcore/health：休眠时 HTTP 400 空 body，醒着时 200 + "ok"。
-# 主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断状态。
-# 只有真实浏览器会话（Playwright + Chromium）打开页面并点掉休眠门，
-# 才会启动 Python 容器、重置闲置计时器；裸 HTTP GET 做不到。
+# Community Cloud 在应用约 12 小时无真实浏览器访问后将其休眠。
+# 只有真实浏览器会话（Playwright + Chromium）打开页面、点掉休眠门、
+# 完成 WebSocket 握手并渲染出组件，才会启动 Python 容器并重置闲置计时器；
+# 裸 HTTP GET 只取到静态 HTML 外壳，做不到。
 #
-# 每 4 小时跑一次（6 次/天），远小于 12 小时阈值，并为 GitHub Actions
-# 调度延迟（公共仓库高峰期可能延迟甚至丢弃某些 run）留足余量。
-# 脚本必须等 health 真正返回 ok 才算成功，否则非零退出，CI 标红报警。
+# 参考 qa-toolkit 的保活实现：脚本不再把成功绑死在 /_stcore/health 端点，
+# 而是等待应用 iframe 渲染出真实组件，访问即视为一次有效保活，避免因
+# health 端点在授权/休眠态返回 303/400 而误报失败。
+#
+# GitHub Actions 定时调度在高峰期可能延迟甚至出现 startup_failure（runner
+# 未分配），因此本任务与 keep-awake-backup.yml 错峰双保险：两者各 6 次/天、
+# 时间点交错，全天约每 2 小时一次独立尝试，避免连续漏跑跨过 12 小时阈值。
 
 on:
   schedule:
@@ -23,7 +26,7 @@ concurrency:
 jobs:
   wake:
     runs-on: ubuntu-latest
-    timeout-minutes: 15        # 冷启动实测 2~5 分钟，脚本内部轮询上限 7 分钟
+    timeout-minutes: 10        # 冷启动实测 2~5 分钟，脚本内部上限 90 秒
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -39,14 +42,7 @@ jobs:
           pip install playwright
           playwright install --with-deps chromium
 
-      - name: Wake app and verify health
-        id: wake
+      - name: Visit app to keep it awake
         env:
           STREAMLIT_APP_URL: https://aitool-remix-lucas.streamlit.app/
         run: python .github/scripts/keep_awake.py
-
-      - name: Alert on failure
-        if: failure() && steps.wake.outcome == 'failure'
-        run: |
-          echo "::error::未能唤醒 Streamlit 应用，health 端点持续未返回 ok。"
-          echo "请检查 https://aitool-remix-lucas.streamlit.app/ 或手动重跑此工作流。"
