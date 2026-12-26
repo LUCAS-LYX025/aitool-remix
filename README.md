@@ -795,7 +795,8 @@ aitool-remix/
 │   ├── workflows/
 │   │   ├── ci.yml              # PR/push 门禁：数据契约 + 6 项构建校验 + pytest + jsdom + E2E
 │   │   ├── deploy-pages.yml    # main 更新后把静态门面发布到 GitHub Pages（方案 B）
-│   │   ├── keep-awake.yml      # 每 4 小时唤醒 Streamlit 应用，health 判活+失败告警
+│   │   ├── keep-awake.yml      # 每 4 小时唤醒 Streamlit 应用（主任务，等待 iframe 渲染）
+│   │   ├── keep-awake-backup.yml # 错峰 2 小时的保活冗余，防 GitHub 调度 startup_failure
 │   │   ├── codeql.yml          # Python + JS/TS 代码扫描
 │   │   ├── content-discovery.yml # 定时拉取新工具候选
 │   │   ├── news-refresh.yml    # 定时刷新前线快报种子
@@ -828,7 +829,7 @@ aitool-remix/
 
 **Streamlit 全功能版**：新建应用 → 选仓库和分支 → Main file path 填 `app.py` → 部署。带 `?tab=前线快报&standalone=1` 时进入专页模式（隐藏其它栏目、显示返回主站入口）。之后只改 `data.json` 或 `icons/` 也会自动触发重新构建；国内访问该域名可能受限，快报与高星仓库在静态站也有对应页面。
 
-**防休眠**：Community Cloud 会在应用约 12 小时无访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置 [keep-awake 定时任务](.github/workflows/keep-awake.yml)，每 4 小时用真实浏览器（Playwright + Chromium）访问一次线上应用。判定状态用 `/~/+/_stcore/health` 端点：醒着返回 `200 + ok`，休眠返回 `400`（主页 HTML 在两种状态下是同一份 JS 壳，不能用来判断）。落在休眠门时脚本会点掉「Yes, get this app back up!」按钮，并轮询 health 直到重新返回 ok（冷启动实测 2~5 分钟）——只有真正唤醒才算成功，否则 CI 标红报警，不会静默假成功。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改 workflow 里的 `STREAMLIT_APP_URL` 即可。
+**防休眠**：Community Cloud 会在应用约 12 小时无真实浏览器访问后将其休眠，访客首次打开会看到「唤醒」提示。仓库内置两套错峰保活定时任务（[主任务](.github/workflows/keep-awake.yml) + [冗余任务](.github/workflows/keep-awake-backup.yml)），各 6 次/天、时间点交错，全天约每 2 小时一次用真实浏览器（Playwright + Chromium）访问线上应用——这样即使 GitHub Actions 定时调度在高峰期偶发 `startup_failure`（runner 未分配）或延迟，也能避免连续漏跑跨过 12 小时休眠阈值。脚本参考 qa-toolkit 的保活实现：打开应用、点掉「Yes, get this app back up!」休眠门，保持浏览器会话直到 `/~/+/` 应用 iframe 渲染出真实组件（最多 90 秒），确保 WebSocket 握手与闲置计时器重置；不再把成功绑死在 `/~/+/_stcore/health` 端点（该端点在授权/休眠态可能返回 303/400 造成误判，health 仅作辅助诊断输出）。普通 HTTP GET 只取到静态 HTML 外壳、不会打开启动 Python 容器的 WebSocket，所以必须用真实浏览器会话才算一次有效唤醒。任务只访问应用自身 URL、不上传任何数据，可在 Actions 页面手动触发；换部署地址时改两个 workflow 里的 `STREAMLIT_APP_URL` 即可。
 
 ## 测试
 

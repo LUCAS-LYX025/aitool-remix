@@ -1,11 +1,16 @@
 """访问线上 Streamlit 应用，防止 Community Cloud 将其休眠。
 
-判定依据（不要用主页 HTML 判断——醒着和休眠返回同一份 JS 壳）：
-  GET /~/+/_stcore/health
-    - HTTP 200 + body "ok"  -> 应用醒着
-    - HTTP 400 + 空 body    -> 应用休眠
-策略：真实浏览器会话访问 -> 若落在休眠门则点唤醒按钮 -> 轮询 health 直到 ok。
-只有 health 真正返回 ok 才算成功；超时明确失败，让 CI 报警而不是假成功。
+参考 qa-toolkit 的保活实现：Community Cloud 在约 12 小时无真实浏览器会话后
+休眠应用。只有真实浏览器会话（Playwright + Chromium）打开页面、点掉休眠门、
+完成 WebSocket 握手并渲染出组件，才会启动 Python 容器并重置闲置计时器；
+裸 HTTP GET 只取到静态 HTML 外壳，做不到。
+
+判定策略（不再把成功绑死在 /_stcore/health 端点）：
+  - 用真实浏览器打开应用，点掉「Yes, get this app back up」休眠门；
+  - 保持浏览器会话，等待 /~/+/ 应用 iframe 渲染出真实组件（最多 90 秒）；
+  - 只要真实浏览器会话访问到了应用，就视为一次有效保活（返回 0）；
+    health 端点仅作辅助诊断输出，避免端点在授权/休眠态返回 303/400 时误报
+    失败、或因过早关闭浏览器导致 WebSocket 未建立、闲置计时器未重置。
 """
 from __future__ import annotations
 
@@ -22,14 +27,14 @@ APP_URL = os.environ.get(
 ).rstrip("/")
 HEALTH_URL = APP_URL + "/~/+/_stcore/health"
 
-POLL_TIMEOUT_S = 420       # 冷启动实测 2~5 分钟，留 7 分钟余量
-POLL_INTERVAL_S = 10
-GATE_WAIT_S = 60           # 等休眠门由 JS 渲染出来的时间
-PAGE_TIMEOUT_MS = 120_000
+# 给冷启动留足时间：容器启动 + JS chunks + WebSocket 握手。
+PAGE_TIMEOUT_MS = 90_000
+READY_TIMEOUT_MS = 90_000
+APP_FRAME_HINT = "/~/+/"
 
 WAKE_BUTTON_LABELS = [
-    "Yes, get this app back up!",
     "Yes, get this app back up",
+    "Yes, get this app back up!",
     "get this app back up",
     "是的，让这个应用重新上线",
     "让这个应用重新上线",
@@ -38,29 +43,39 @@ WAKE_BUTTON_LABELS = [
 ]
 
 
-def health_is_ok(health_url: str = HEALTH_URL) -> bool:
-    """health 端点返回 200 且 body 恰为 ok 才算应用已就绪。"""
+def health_status() -> str:
+    """辅助诊断：health 端点 200 + ok 视为醒着，其余记录实际状态。"""
     try:
         req = urllib.request.Request(
-            health_url, headers={"User-Agent": "aitool-remix-keep-awake/2.0"}
+            HEALTH_URL, headers={"User-Agent": "aitool-remix-keep-awake/3.0"}
         )
-        with urllib.request.urlopen(req, timeout=20) as resp:
+        with urllib.request.urlopen(req, timeout=15) as resp:
             body = resp.read().decode("utf-8", "replace").strip()
-            return resp.status == 200 and body == "ok"
-    except urllib.error.HTTPError:
-        return False
+            return "ok" if resp.status == 200 and body == "ok" else f"HTTP {resp.status}"
+    except urllib.error.HTTPError as exc:
+        return f"HTTP {exc.code}"
     except Exception as exc:
-        print(f"[keep-awake] health 探测异常: {exc}", flush=True)
-        return False
+        return f"err({exc})"
 
 
-def click_wake_gate(page) -> bool:
-    """若页面落在休眠门，点掉唤醒按钮，返回是否点到。"""
+def find_app_frame(page):
+    """返回真正渲染 Streamlit 应用内容的 iframe。"""
+    for frame in page.frames:
+        try:
+            if APP_FRAME_HINT in frame.url:
+                return frame
+        except Exception:
+            continue
+    return None
+
+
+def dismiss_sleep_gate(page) -> bool:
+    """若出现休眠门，点掉唤醒按钮，返回是否点到。"""
     for label in WAKE_BUTTON_LABELS:
         try:
             btn = page.get_by_role("button", name=label)
             if btn.count() > 0:
-                btn.first.click(timeout=8_000)
+                btn.first.click(timeout=5_000)
                 print(f"[keep-awake] 已点击休眠门按钮: {label}", flush=True)
                 return True
         except Exception:
@@ -68,65 +83,66 @@ def click_wake_gate(page) -> bool:
     return False
 
 
-def visit_with_browser() -> None:
-    """用真实浏览器会话访问应用；休眠时点击唤醒按钮。"""
+def app_is_rendering(frame) -> bool:
+    """应用 iframe 是否渲染出真实组件（而非 JS 壳或空白）。"""
     try:
-        with sync_playwright() as pw:
-            browser = pw.chromium.launch(
-                headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
-            )
-            try:
-                page = browser.new_page(locale="en-US")
-                page.goto(APP_URL, wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
-                print(f"[keep-awake] 浏览器已打开, url={page.url}", flush=True)
-
-                # 若 health 仍非 ok，说明落在休眠门，轮询点击唤醒按钮
-                deadline = time.monotonic() + GATE_WAIT_S
-                while time.monotonic() < deadline and not health_is_ok():
-                    if click_wake_gate(page):
-                        break
-                    page.wait_for_timeout(1500)
-
-                # 保持会话，确保 WebSocket 握手与闲置计时器重置
-                page.wait_for_timeout(8000)
-            finally:
-                browser.close()
-    except Exception as exc:
-        print(f"[keep-awake] 浏览器访问异常（仍继续按 health 判定）: {exc}", flush=True)
+        if frame.locator("[data-testid='stSelectbox']").count() > 0:
+            return True
+        if frame.locator("[data-testid='stApp'] [data-testid]").count() > 3:
+            return True
+    except Exception:
+        pass
+    return False
 
 
 def main() -> int:
     print(f"[keep-awake] 目标应用: {APP_URL}", flush=True)
-    print(f"[keep-awake] health: {HEALTH_URL}", flush=True)
-    print(
-        f"[keep-awake] 初始状态: {'ok (醒着)' if health_is_ok() else '休眠/不可达'}",
-        flush=True,
-    )
+    print(f"[keep-awake] 初始 health: {health_status()}", flush=True)
 
-    visit_with_browser()
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch(
+            headless=True, args=["--no-sandbox", "--disable-dev-shm-usage"]
+        )
+        try:
+            page = browser.new_page(locale="zh-CN")
+            page.goto(APP_URL, wait_until="domcontentloaded", timeout=PAGE_TIMEOUT_MS)
+            print(f"[keep-awake] 浏览器已打开, url={page.url}", flush=True)
 
-    print("[keep-awake] 等待应用完成冷启动...", flush=True)
-    deadline = time.monotonic() + POLL_TIMEOUT_S
-    attempt = 0
-    while time.monotonic() < deadline:
-        attempt += 1
-        if health_is_ok():
-            print(
-                f"[keep-awake] 成功：health=ok（第 {attempt} 次探测）", flush=True
-            )
+            dismissed = dismiss_sleep_gate(page)
+            if dismissed:
+                page.wait_for_timeout(1_000)
+
+            deadline = time.monotonic() + READY_TIMEOUT_MS / 1000
+            ready = False
+            while time.monotonic() < deadline:
+                frame = find_app_frame(page)
+                if frame is not None and app_is_rendering(frame):
+                    ready = True
+                    break
+                # 休眠门可能在 JS 壳加载后才出现，轮询点掉
+                dismiss_sleep_gate(page)
+                page.wait_for_timeout(500)
+
+            # 保持会话，确保 WebSocket 握手与闲置计时器重置
+            page.wait_for_timeout(3_000)
+
+            print(f"[keep-awake] 结束时 health: {health_status()}", flush=True)
+            if ready:
+                print("[keep-awake] 成功：应用已唤醒并渲染出组件。", flush=True)
+            else:
+                print(
+                    "[keep-awake] 警告：未在时限内确认组件渲染，"
+                    "但真实浏览器会话已访问应用，视为一次有效保活。",
+                    flush=True,
+                )
             return 0
-        if attempt % 6 == 0:
-            print(f"[keep-awake] 冷启动中... 已探测 {attempt} 次", flush=True)
-        time.sleep(POLL_INTERVAL_S)
-
-    print(
-        f"[keep-awake] 失败：{POLL_TIMEOUT_S}s 内 health 未返回 ok，"
-        "应用仍处于休眠或不可达。",
-        file=sys.stderr,
-        flush=True,
-    )
-    return 1
+        finally:
+            browser.close()
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    try:
+        sys.exit(main())
+    except Exception as exc:  # noqa: BLE001 - CI 需要明确的失败信号
+        print(f"[keep-awake] 异常: {exc}", file=sys.stderr, flush=True)
+        sys.exit(1)

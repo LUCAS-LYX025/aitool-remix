@@ -1,0 +1,40 @@
+name: Keep Streamlit App Awake (Backup)
+
+# 与 keep-awake.yml 错峰的保活冗余：GitHub Actions 定时调度在高峰期偶发
+# startup_failure（runner 未分配），单一定时任务可能连续漏跑跨过 Community
+# Cloud 的 12 小时休眠阈值。本任务用独立 cron、独立并发组，复用同一保活脚本，
+# 与主任务时间点交错，把全天有效唤醒间隔压到约 2 小时。
+
+on:
+  schedule:
+    # 每天 6 次：UTC 03,07,11,15,19,23 点的 :43 分（与主任务错开 2 小时）
+    - cron: "43 3,7,11,15,19,23 * * *"
+  workflow_dispatch: # 允许在 Actions 页面手动触发
+
+concurrency:
+  group: keep-awake-backup
+  cancel-in-progress: false
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Playwright with Chromium
+        run: |
+          python -m pip install --upgrade pip
+          pip install playwright
+          playwright install --with-deps chromium
+
+      - name: Visit app to keep it awake
+        env:
+          STREAMLIT_APP_URL: https://aitool-remix-lucas.streamlit.app/
+        run: python .github/scripts/keep_awake.py
