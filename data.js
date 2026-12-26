@@ -32065,6 +32065,156 @@ window.APP_DATA = {
           "自定义设定"
         ]
       }
+    },
+    {
+      "id": "1599",
+      "name": "I Code Easy（ICE）",
+      "url": "https://icodeeasy.ai/",
+      "description": "中文企业级多模型 API 网关：一把 Key 接入 125 个文本/图像/视频/音频/3D 模型，同一任务可对比单次费用，请求日志逐笔列出输入、输出与缓存用量，人民币预付余额按量扣费；面向 Claude/GPT/Gemini/GLM 工作流，支持会话优先原路与故障自动切换备用线路",
+      "category": "AI开发平台",
+      "tags": [
+        "API网关",
+        "多模型",
+        "按量计费",
+        "人民币",
+        "费用对比"
+      ],
+      "compare": {
+        "price": "按量付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "模型调用",
+          "费用对比",
+          "编程开发"
+        ]
+      }
+    },
+    {
+      "id": "1600",
+      "name": "YouArt",
+      "url": "https://youart.ai/",
+      "description": "面向创作者与创意团队的多模型 AI 创作平台，集图像、视频、音频生成与编辑于一体，支持 Agent 协作、可视化工作流与 MCP/API 接入，聚合 Seedance、Kling、Wan、GPT Image、Midjourney 等模型，适合电商与广告内容批量制作",
+      "category": "AI视频",
+      "tags": [
+        "多模型",
+        "AI视频",
+        "工作流",
+        "MCP",
+        "团队协作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "AI视频生成",
+          "电商内容",
+          "工作流"
+        ]
+      }
+    },
+    {
+      "id": "1601",
+      "name": "马良写作",
+      "url": "https://maliangwriter.com/",
+      "description": "专注长篇小说的 AI Agent 写作与工作流平台：内置云端长时间自主 Agent，提供总纲→卷纲→章纲三级大纲、每章自动更新故事档案防吃设定、深度文风提取与继承、逐段去 AI 味改写，内置 Gemini/Claude/GPT/DeepSeek 免配密钥",
+      "category": "AI写作",
+      "tags": [
+        "长篇小说",
+        "AI Agent",
+        "去AI味",
+        "故事档案",
+        "工作流"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "长篇小说",
+          "网文日更",
+          "文风继承"
+        ]
+      }
+    },
+    {
+      "id": "1602",
+      "name": "叁贰宝小说工坊",
+      "url": "https://www.32zi.com/sanerbao/",
+      "description": "AI 长篇小说创作工作台，把长篇拆成架构、大纲、正文、伏笔台账四层管理：三幕式情节架构、分卷章节大纲、流式断点续写、伏笔自动对账与跨章记忆，支持导出 DOCX/TXT，提供 MCP Server 并上架 WorkBuddy、千问办公连接器市场",
+      "category": "AI写作",
+      "tags": [
+        "长篇小说",
+        "伏笔台账",
+        "跨章记忆",
+        "MCP",
+        "连接器"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "长篇小说",
+          "网文日更",
+          "世界观构建"
+        ]
+      }
+    },
+    {
+      "id": "1604",
+      "name": "StarCut",
+      "url": "https://starcut.art/",
+      "description": "AI Agent 驱动的对话式智能视频剪辑工具：用自然语言描述成片效果，自动完成镜头挑选、裁剪、字幕、配乐与动效，生成可编辑多轨道时间线并支持多轮对话优化；面向电商广告、漫剧剧情提供专项剪辑，提供客户端",
+      "category": "AI视频",
+      "tags": [
+        "AI剪辑",
+        "对话式",
+        "多轨道时间线",
+        "电商广告",
+        "漫剧"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "视频剪辑",
+          "电商广告",
+          "短视频"
+        ]
+      }
+    },
+    {
+      "id": "1605",
+      "name": "TalentsAI",
+      "url": "https://www.talents-ai.com/",
+      "description": "原壤智能（Humanlaya）推出的专家级数据标注平台，汇聚金融、法律、医疗、IT 等 20 个领域专业人才，远程接单、按周结算为 AI 训练提供领域标注与出题评测数据，无需 AI 技术背景，上传简历即可入驻",
+      "category": "AI办公",
+      "tags": [
+        "数据标注",
+        "专家众包",
+        "AI训练数据",
+        "RLHF",
+        "远程兼职"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "数据标注",
+          "模型评测",
+          "AI训练数据"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -36792,6 +36942,31 @@ window.APP_DATA = {
           "兼容API"
         ]
       }
+    },
+    {
+      "id": "1603",
+      "name": "NextAI",
+      "url": "https://www.qinchengsoft.com/",
+      "description": "高精度企业 AI 知识库平台（NextAI-ThinkSuite RAG），支持私有化部署：12 种按行业文档切分策略、知识图谱与概念树、制度版本追溯与历史日期提问、点击引用回查原文位置，支持飞书/钉钉/企业微信接入与 MCP/API 开放",
+      "category": "AI训练模型",
+      "tags": [
+        "RAG",
+        "企业知识库",
+        "私有化部署",
+        "引用回查",
+        "MCP"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "企业知识库",
+          "文档问答",
+          "私有化部署"
+        ]
+      }
     }
   ],
   "techResources": [
@@ -39105,6 +39280,31 @@ window.APP_DATA = {
           "Agent技能校验",
           "CI质量门禁",
           "规范检查"
+        ]
+      }
+    },
+    {
+      "id": "1606",
+      "name": "ArkType",
+      "url": "https://github.com/arktypeio/arktype",
+      "description": "集合论预编译的 TypeScript 运行时校验器，类型即校验器、零代码生成，官方称中位性能比 Zod 4 快约 15 倍，可用于 API 入参校验与表单数据结构验证",
+      "category": "开发工具",
+      "tags": [
+        "TypeScript",
+        "数据校验",
+        "运行时",
+        "开源",
+        "高性能"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "数据校验",
+          "类型安全",
+          "API 入参"
         ]
       }
     }
@@ -55664,7 +55864,15 @@ window.APP_DATA = {
     "smolagents": "icons/smolagents.png",
     "Google Flow": "icons/flow-google.png",
     "LangGraph": "icons/langgraph.png",
-    "MartLLM": "icons/martllm-com.png"
+    "MartLLM": "icons/martllm-com.png",
+    "I Code Easy（ICE）": "icons/icodeeasy-ai.png",
+    "YouArt": "icons/youart-ai.png",
+    "马良写作": "icons/maliangwriter-com.png",
+    "叁贰宝小说工坊": "icons/32zi-com.png",
+    "NextAI": "icons/qinchengsoft-com.png",
+    "StarCut": "icons/starcut-art.png",
+    "TalentsAI": "icons/talents-ai-com.png",
+    "ArkType": "icons/arktype-io.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -55673,6 +55881,7 @@ window.APP_DATA = {
     "175-fun": "icons/175-fun.png",
     "1dppt-com": "icons/1dppt-com.png",
     "2dogppt-cgref-cn": "icons/2dogppt-cgref-cn.png",
+    "32zi-com": "icons/32zi-com.png",
     "360-com": "icons/360-com.ico",
     "36ma-com": "icons/36ma-com.png",
     "42plugin-com": "icons/42plugin-com.png",
@@ -55805,6 +56014,7 @@ window.APP_DATA = {
     "arc42-org": "icons/arc42-org.png",
     "arduino-cc": "icons/arduino-cc.png",
     "arena-ai": "icons/arena-ai.png",
+    "arktype-io": "icons/arktype-io.png",
     "art-aiseo-ai": "icons/art-aiseo-ai.png",
     "artarchstudio-cgaff-link": "icons/artarchstudio-cgaff-link.png",
     "artbreeder-com": "icons/artbreeder-com.png",
@@ -56306,6 +56516,7 @@ window.APP_DATA = {
     "icann-org": "icons/icann-org.png",
     "iceberg-apache-org": "icons/iceberg-apache-org.png",
     "icnpy-com": "icons/icnpy-com.ico",
+    "icodeeasy-ai": "icons/icodeeasy-ai.png",
     "icoloring-ai": "icons/icoloring-ai.ico",
     "icongen-io": "icons/icongen-io.png",
     "iconifyai-com": "icons/iconifyai-com.ico",
@@ -56512,6 +56723,7 @@ window.APP_DATA = {
     "makeavideo-studio": "icons/makeavideo-studio.png",
     "makefun-ai": "icons/makefun-ai.png",
     "maliang-mthreads-com": "icons/maliang-mthreads-com.png",
+    "maliangwriter-com": "icons/maliangwriter-com.png",
     "manus-im": "icons/manus-im.png",
     "manxiaoya-com": "icons/manxiaoya-com.png",
     "maomaochong-com": "icons/maomaochong-com.svg",
@@ -56811,6 +57023,7 @@ window.APP_DATA = {
     "qianwen-aliyun-com": "icons/qianwen-aliyun-com.ico",
     "qianwenai-com": "icons/qianwenai-com.png",
     "qiewenpaper-com": "icons/qiewenpaper-com.png",
+    "qinchengsoft-com": "icons/qinchengsoft-com.png",
     "qinyan-com": "icons/qinyan-com.svg",
     "qiyuai-net": "icons/qiyuai-net.png",
     "qmusespace-com": "icons/qmusespace-com.png",
@@ -56977,6 +57190,7 @@ window.APP_DATA = {
     "stablevideo-com": "icons/stablevideo-com.png",
     "stackoverflow-com": "icons/stackoverflow-com.ico",
     "stagehand-dev": "icons/stagehand-dev.png",
+    "starcut-art": "icons/starcut-art.png",
     "starrocks-com": "icons/starrocks-com.png",
     "starryai-com": "icons/starryai-com.png",
     "starship-rs": "icons/starship-rs.png",
@@ -57010,6 +57224,7 @@ window.APP_DATA = {
     "tabnine-com": "icons/tabnine-com.png",
     "tagomovie-bitaihub-com": "icons/tagomovie-bitaihub-com.png",
     "taishan-qq-com": "icons/taishan-qq-com.png",
+    "talents-ai-com": "icons/talents-ai-com.png",
     "tapnow-ai": "icons/tapnow-ai.png",
     "tapvid-ai": "icons/tapvid-ai.png",
     "tarkcloud-com": "icons/tarkcloud-com.png",
@@ -57257,6 +57472,7 @@ window.APP_DATA = {
     "yoco-me": "icons/yoco-me.png",
     "yodayo-com": "icons/yodayo-com.png",
     "you-com": "icons/you-com.png",
+    "youart-ai": "icons/youart-ai.png",
     "youmind-ai": "icons/youmind-ai.ico",
     "youmind-com": "icons/youmind-com.png",
     "youware-ai": "icons/youware-ai.png",
