@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 42">
+ <defs><mask id="orbit"><path fill="white" d="M0 0h48v42H0z"/><path d="M2 24C-1 40 40 24 46 10" stroke="black" stroke-width="8" fill="none"/></mask></defs>
+ <g fill="#205bef">
+  <circle mask="url(#orbit)" cx="23" cy="21" r="16.7"/>
+  <path d="M9 20Q1 29 10 27C22 25 40 16 42 11Q43 9 39 9C49 6 49 12 41 18C32 26 14 34 5 33Q-5 32 9 20Z"/>
+  <path d="M38 0q1 5 5.8 6-5 1-5.8 6-1-5-6-6 5-1 6-6"/>
+ </g>
+</svg>
