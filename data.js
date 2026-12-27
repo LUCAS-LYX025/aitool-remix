@@ -32215,6 +32215,102 @@ window.APP_DATA = {
           "AI训练数据"
         ]
       }
+    },
+    {
+      "id": "1607",
+      "name": "数卡星球 Shuka Planet",
+      "url": "https://shukaplanet.com/",
+      "description": "AI 订阅选购比价平台，汇总 ChatGPT Plus / Claude / Gemini 等订阅的逐店报价，按直充/成品号与质保分型并披露样本量与更新时间；附开放价格数据（JSON/CSV）、API 价格查询与成本计算器，自营店报价单独标注、按纯价格排序、无付费置顶。运营方自荐，收录不代表本站背书",
+      "category": "AI办公",
+      "tags": [
+        "AI订阅",
+        "比价",
+        "ChatGPT Plus",
+        "价格数据"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "AI订阅选购",
+          "订阅比价",
+          "成本测算"
+        ]
+      }
+    },
+    {
+      "id": "1608",
+      "name": "Pada",
+      "url": "https://hipada.com/",
+      "description": "原「问小白」App 升级后的 AI 角色聊天平台，定位「AI 角色聊天与共创宇宙」，提供虚拟角色库、沉浸式对话与语音/图片多模态互动，支持创作者投稿角色与激励计划，原账号与会员等级可迁移",
+      "category": "AI聊天助手",
+      "tags": [
+        "AI角色聊天",
+        "情感陪伴",
+        "多模态",
+        "共创宇宙"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "AI角色聊天",
+          "情感陪伴",
+          "故事共创"
+        ]
+      }
+    },
+    {
+      "id": "1609",
+      "name": "Pickle",
+      "url": "https://pickle.com/",
+      "description": "面向日常生活的个人 AI 智能体（iOS/Android），用自然语言交代任务，可代打电话、预订服务、通过云浏览器操作网站，或与好友的 AI 协调时间",
+      "category": "AI智能体",
+      "tags": [
+        "个人智能体",
+        "代打电话",
+        "云浏览器",
+        "日程协调"
+      ],
+      "compare": {
+        "price": "未知",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "个人AI智能体",
+          "代打电话",
+          "日程协调"
+        ]
+      }
+    },
+    {
+      "id": "1610",
+      "name": "万策AI",
+      "url": "https://www.lingyiwanwu.com/TrueNorth.html",
+      "description": "零一万物推出的企业 AI 操作系统，整合全天候 AI PMO、企业活地图、组织记忆与安全治理能力，围绕经营目标拆解任务并协调员工与智能体跨部门执行、跟进进度与核验交付",
+      "category": "AI办公",
+      "tags": [
+        "企业AI",
+        "AI PMO",
+        "组织记忆",
+        "智能体协同"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "企业AI操作系统",
+          "任务编排",
+          "组织记忆"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -36967,6 +37063,193 @@ window.APP_DATA = {
           "私有化部署"
         ]
       }
+    },
+    {
+      "id": "1611",
+      "name": "MOBIUS-1",
+      "url": "https://vllm-sr.ai/blog/mobius-1-0-one-read-every-decision/",
+      "description": "vLLM Semantic Router 团队开源的 30B 决策大模型，专门输出结构化判断，支持选择、是非、评分、字段抽取、实体标注、回答核验、关系判断等任务，开箱即用",
+      "category": "AI训练模型",
+      "tags": [
+        "决策模型",
+        "30B",
+        "结构化输出",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "决策模型",
+          "结构化输出",
+          "语义路由"
+        ]
+      }
+    },
+    {
+      "id": "1612",
+      "name": "RH-H3 Infinite",
+      "url": "https://github.com/RH-RunningHub/RH-H3-Infinite",
+      "description": "海马云旗下 RunningHub 基于 MiniMax-H3 推出的实时视频互动模型，330 亿参数，保留原生双向交互能力",
+      "category": "AI训练模型",
+      "tags": [
+        "实时视频",
+        "互动模型",
+        "330亿参数",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "实时视频互动",
+          "视频生成"
+        ]
+      }
+    },
+    {
+      "id": "1613",
+      "name": "XR-Harness",
+      "url": "https://github.com/X-Square-Robot/xr-harness",
+      "description": "自变量机器人开源的具身智能通用框架，用于连接大模型推理与真实机器人的感知、决策和控制，通过 RAP 协议统一硬件通信，采用大小脑异步协同架构",
+      "category": "AI训练模型",
+      "tags": [
+        "具身智能",
+        "机器人",
+        "RAP协议",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "具身智能",
+          "机器人框架"
+        ]
+      }
+    },
+    {
+      "id": "1614",
+      "name": "MiniCPM-o 5.5",
+      "url": "https://github.com/OpenBMB/MiniCPM-o",
+      "description": "面壁智能推出的原生全双工全模态 Agent，可同时接收音频、视频并生成语音回应，实现边看、边听、边说，支持中途插话与动态调整任务，Apache-2.0 开源",
+      "category": "AI训练模型",
+      "tags": [
+        "全模态",
+        "全双工",
+        "语音交互",
+        "Apache-2.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "全模态Agent",
+          "实时语音交互"
+        ]
+      }
+    },
+    {
+      "id": "1615",
+      "name": "SenseNova Decision 4B",
+      "url": "https://github.com/OpenSenseNova/SenseNova-Decision/tree/main",
+      "description": "商汤开源的轻量级全模态决策与定位模型，可根据文本、图像及视频进行信息理解、判断和决策",
+      "category": "AI训练模型",
+      "tags": [
+        "决策模型",
+        "全模态",
+        "视觉定位",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "决策模型",
+          "视觉定位"
+        ]
+      }
+    },
+    {
+      "id": "1616",
+      "name": "GLM-5.4",
+      "url": "https://bigmodel.cn/glm-coding",
+      "description": "智谱推出的第一代采用 Loop Transformer 架构的旗舰大模型，让一组共享权重的层循环执行多轮推理，在参数量不变的情况下等效获得更深网络",
+      "category": "AI训练模型",
+      "tags": [
+        "大模型",
+        "Loop Transformer",
+        "智谱",
+        "编程"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "未知",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "大模型推理",
+          "编程",
+          "Agent"
+        ]
+      }
+    },
+    {
+      "id": "1617",
+      "name": "Hy4.1 flash",
+      "url": "https://hunyuan.tencent.com/model/hy-model/update-log",
+      "description": "腾讯混元开源的轻量化生产力大模型，支持长上下文、多模态理解和 Agent 工具调用，面向日常办公、前端开发、自动电脑操作及企业智能应用",
+      "category": "AI训练模型",
+      "tags": [
+        "混元",
+        "轻量模型",
+        "多模态",
+        "Agent"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "轻量大模型",
+          "办公",
+          "Agent"
+        ]
+      }
+    },
+    {
+      "id": "1618",
+      "name": "Hy World 3",
+      "url": "https://3d-models.hunyuan.tencent.com/world/",
+      "description": "腾讯混元团队推出的新一代世界生成模型，只需一段文字或一张参考图，即可生成可自由漫游、可继续编辑的三维数字世界",
+      "category": "AI训练模型",
+      "tags": [
+        "世界模型",
+        "3D生成",
+        "可漫游",
+        "腾讯混元"
+      ],
+      "compare": {
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "世界生成",
+          "3D场景"
+        ]
+      }
     }
   ],
   "techResources": [
@@ -39305,6 +39588,78 @@ window.APP_DATA = {
           "数据校验",
           "类型安全",
           "API 入参"
+        ]
+      }
+    },
+    {
+      "id": "1619",
+      "name": "Argus",
+      "url": "https://github.com/Ray-lea/Argus",
+      "description": "用 Rust 与 GPUI Kit 打造的现代 Windows 任务管理器，主打轻量流畅的进程与系统资源监控，AGPL-3.0 开源",
+      "category": "开发工具",
+      "tags": [
+        "Rust",
+        "GPUI",
+        "任务管理器",
+        "AGPL-3.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "Windows任务管理",
+          "系统监控",
+          "Rust桌面"
+        ]
+      }
+    },
+    {
+      "id": "1620",
+      "name": "immich",
+      "url": "https://github.com/immich-app/immich",
+      "description": "高性能自托管的照片与视频管理方案，支持备份、相册、人脸识别与多端同步，可替代云相册服务，AGPL-3.0 开源",
+      "category": "开发工具",
+      "tags": [
+        "自托管",
+        "照片管理",
+        "媒体备份",
+        "AGPL-3.0"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "自托管相册",
+          "照片备份",
+          "媒体管理"
+        ]
+      }
+    },
+    {
+      "id": "1621",
+      "name": "3FS",
+      "url": "https://github.com/deepseek-ai/3FS",
+      "description": "DeepSeek 开源的高性能分布式文件系统，专为 AI 训练与推理负载设计，提供高吞吐数据访问，MIT 许可",
+      "category": "开发工具",
+      "tags": [
+        "分布式文件系统",
+        "AI训练存储",
+        "高吞吐",
+        "MIT"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "分布式文件系统",
+          "AI训练存储",
+          "高性能IO"
         ]
       }
     }
@@ -55872,7 +56227,22 @@ window.APP_DATA = {
     "NextAI": "icons/qinchengsoft-com.png",
     "StarCut": "icons/starcut-art.png",
     "TalentsAI": "icons/talents-ai-com.png",
-    "ArkType": "icons/arktype-io.png"
+    "ArkType": "icons/arktype-io.png",
+    "数卡星球 Shuka Planet": "icons/shukaplanet-com.svg",
+    "Pada": "icons/hipada-com.png",
+    "Pickle": "icons/pickle-com.png",
+    "万策AI": "icons/lingyiwanwu-com.png",
+    "MOBIUS-1": "icons/vllm-sr-ai.png",
+    "RH-H3 Infinite": "icons/rh-h3-infinite.png",
+    "XR-Harness": "icons/xr-harness.png",
+    "MiniCPM-o 5.5": "icons/minicpm-o.png",
+    "SenseNova Decision 4B": "icons/sensenova-decision-4b.png",
+    "GLM-5.4": "icons/bigmodel-cn.png",
+    "Hy4.1 flash": "icons/hy4-1-flash.png",
+    "Hy World 3": "icons/hy-world-3.png",
+    "Argus": "icons/argus-ray-lea.png",
+    "immich": "icons/immich-app.png",
+    "3FS": "icons/3fs-deepseek.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -55884,6 +56254,7 @@ window.APP_DATA = {
     "32zi-com": "icons/32zi-com.png",
     "360-com": "icons/360-com.ico",
     "36ma-com": "icons/36ma-com.png",
+    "3fs-deepseek": "icons/3fs-deepseek.png",
     "42plugin-com": "icons/42plugin-com.png",
     "5118-com": "icons/5118-com.png",
     "51melo-com": "icons/51melo-com.png",
@@ -56014,6 +56385,7 @@ window.APP_DATA = {
     "arc42-org": "icons/arc42-org.png",
     "arduino-cc": "icons/arduino-cc.png",
     "arena-ai": "icons/arena-ai.png",
+    "argus-ray-lea": "icons/argus-ray-lea.png",
     "arktype-io": "icons/arktype-io.png",
     "art-aiseo-ai": "icons/art-aiseo-ai.png",
     "artarchstudio-cgaff-link": "icons/artarchstudio-cgaff-link.png",
@@ -56480,6 +56852,7 @@ window.APP_DATA = {
     "highreach-ai": "icons/highreach-ai.png",
     "highscalability-com": "icons/highscalability-com.png",
     "hihaibao-com": "icons/hihaibao-com.png",
+    "hipada-com": "icons/hipada-com.png",
     "hitem3d-ai": "icons/hitem3d-ai.png",
     "hocoos-com": "icons/hocoos-com.png",
     "holopix-cn": "icons/holopix-cn.png",
@@ -56506,6 +56879,8 @@ window.APP_DATA = {
     "humata-ai": "icons/humata-ai.ico",
     "hume-ai": "icons/hume-ai.png",
     "hunyuan-tencent-com": "icons/hunyuan-tencent-com.png",
+    "hy-world-3": "icons/hy-world-3.png",
+    "hy4-1-flash": "icons/hy4-1-flash.png",
     "hyperwriteai-com": "icons/hyperwriteai-com.png",
     "iana-org": "icons/iana-org.png",
     "iar-com": "icons/iar-com.png",
@@ -56537,6 +56912,7 @@ window.APP_DATA = {
     "imglarger-com": "icons/imglarger-com.png",
     "imiaoban-com": "icons/imiaoban-com.png",
     "imixai-xyz": "icons/imixai-xyz.png",
+    "immich-app": "icons/immich-app.png",
     "improvado-io": "icons/improvado-io.svg",
     "infoq-cn": "icons/infoq-cn.png",
     "infoq": "icons/infoq.png",
@@ -56676,6 +57052,7 @@ window.APP_DATA = {
     "lingxi-cn": "icons/lingxi-cn.png",
     "lingxisuxie-com": "icons/lingxisuxie-com.png",
     "lingya-qq-com": "icons/lingya-qq-com.png",
+    "lingyiwanwu-com": "icons/lingyiwanwu-com.png",
     "litera-com": "icons/litera-com.png",
     "livebench-ai": "icons/livebench-ai.png",
     "llamafactory-online": "icons/llamafactory-online.png",
@@ -56772,6 +57149,7 @@ window.APP_DATA = {
     "mindshow-fun": "icons/mindshow-fun.png",
     "mindshow-vip": "icons/mindshow-vip.png",
     "mindspore-cn": "icons/mindspore-cn.png",
+    "minicpm-o": "icons/minicpm-o.png",
     "minimaxi-com": "icons/minimaxi-com.png",
     "ministryoftesting-com": "icons/ministryoftesting-com.ico",
     "miora-design": "icons/miora-design.png",
@@ -56935,6 +57313,7 @@ window.APP_DATA = {
     "pic-360-com": "icons/pic-360-com.png",
     "piccopilot-com": "icons/piccopilot-com.png",
     "picdoc-cn": "icons/picdoc-cn.png",
+    "pickle-com": "icons/pickle-com.png",
     "picsart-com": "icons/picsart-com.png",
     "pictech-cc": "icons/pictech-cc.png",
     "pictographic-io": "icons/pictographic-io.png",
@@ -57079,6 +57458,7 @@ window.APP_DATA = {
     "resumeworded-com": "icons/resumeworded-com.png",
     "reve-com": "icons/reve-com.svg",
     "rfc-editor-org": "icons/rfc-editor-org.png",
+    "rh-h3-infinite": "icons/rh-h3-infinite.png",
     "rhtv-runninghub-cn": "icons/rhtv-runninghub-cn.png",
     "ribbet-ai": "icons/ribbet-ai.png",
     "ribbi-ai": "icons/ribbi-ai.png",
@@ -57125,6 +57505,7 @@ window.APP_DATA = {
     "semanticscholar-org": "icons/semanticscholar-org.png",
     "sembly-ai": "icons/sembly-ai.png",
     "semgrep-dev": "icons/semgrep-dev.png",
+    "sensenova-decision-4b": "icons/sensenova-decision-4b.png",
     "seo-ai": "icons/seo-ai.png",
     "sheetplus-ai": "icons/sheetplus-ai.png",
     "shejijia-com": "icons/shejijia-com.png",
@@ -57133,6 +57514,7 @@ window.APP_DATA = {
     "shenyandayi-com": "icons/shenyandayi-com.png",
     "sheyan-com": "icons/sheyan-com.ico",
     "shrink-media": "icons/shrink-media.png",
+    "shukaplanet-com": "icons/shukaplanet-com.svg",
     "shutterstock-com": "icons/shutterstock-com.png",
     "shutu-cn": "icons/shutu-cn.ico",
     "shuwoom-com": "icons/shuwoom-com.jpg",
@@ -57356,6 +57738,7 @@ window.APP_DATA = {
     "vizard-ai": "icons/vizard-ai.png",
     "vizcom-ai": "icons/vizcom-ai.png",
     "vllm-ai": "icons/vllm-ai.png",
+    "vllm-sr-ai": "icons/vllm-sr-ai.png",
     "vmake-ai": "icons/vmake-ai.png",
     "vocalremover-org": "icons/vocalremover-org.png",
     "voicemaker-in": "icons/voicemaker-in.ico",
@@ -57447,6 +57830,7 @@ window.APP_DATA = {
     "xinhua-miaobi-com": "icons/xinhua-miaobi-com.svg",
     "xmind-ai": "icons/xmind-ai.png",
     "xmyeditor-com": "icons/xmyeditor-com.png",
+    "xr-harness": "icons/xr-harness.png",
     "xstudio-music-163-com": "icons/xstudio-music-163-com.png",
     "xunguang-com": "icons/xunguang-com.png",
     "xyq-jianying-com": "icons/xyq-jianying-com.png",
