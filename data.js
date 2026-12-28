@@ -32311,6 +32311,54 @@ window.APP_DATA = {
           "组织记忆"
         ]
       }
+    },
+    {
+      "id": "1611",
+      "name": "Sofia",
+      "url": "https://www.sofia-post.com/en",
+      "description": "根据商家照片起草适配不同社交平台的文案，可在 WhatsApp 中编辑并定时发布；需注册，提供免费与付费套餐",
+      "category": "AI写作",
+      "tags": [
+        "AI写作",
+        "社媒文案",
+        "定时发布",
+        "WhatsApp"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "未知",
+        "scenarios": [
+          "社媒文案",
+          "商家营销",
+          "定时发布"
+        ]
+      }
+    },
+    {
+      "id": "1612",
+      "name": "LobbyClip",
+      "url": "https://www.lobbyclip.com/",
+      "description": "上传朋友、情侣或宠物的两张照片，生成 Hotel Lobby 风格的双人短片，支持 1–15 秒、480p/720p 与 MP4 下载；按视频逐条收费，照片布局预览免费",
+      "category": "AI视频",
+      "tags": [
+        "AI视频",
+        "照片生成视频",
+        "双人短片",
+        "MP4"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "照片生成视频",
+          "双人短片",
+          "社交短视频"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -41092,6 +41140,30 @@ window.APP_DATA = {
           "混沌验证"
         ]
       }
+    },
+    {
+      "id": "tt60",
+      "name": "Prism",
+      "url": "https://thamaraiselvans2005.github.io/prism/",
+      "description": "检查 JSON 语言包缺失键与占位符变化的国际化回归测试工具，提供交互式布局示例，适合发版前验证多语言界面，不负责机器翻译",
+      "category": "国际化测试工具",
+      "tags": [
+        "国际化测试",
+        "回归测试",
+        "JSON 校验",
+        "CI"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "未知",
+        "scenarios": [
+          "多语言校验",
+          "发版前回归",
+          "CI 集成"
+        ]
+      }
     }
   ],
   "learningSites": [
@@ -47804,7 +47876,8 @@ window.APP_DATA = {
     "安全测试工具",
     "缺陷/用例管理工具",
     "移动端测试工具",
-    "AI测试专属工具"
+    "AI测试专属工具",
+    "国际化测试工具"
   ],
   "learningSitesCategories": [
     "社区交流",
@@ -57057,6 +57130,7 @@ window.APP_DATA = {
     "livebench-ai": "icons/livebench-ai.png",
     "llamafactory-online": "icons/llamafactory-online.png",
     "lmstudio-ai": "icons/lmstudio-ai.png",
+    "lobbyclip-com": "icons/lobbyclip-com.svg",
     "lobe-ai": "icons/lobe-ai.png",
     "lobsterai-youdao-com": "icons/lobsterai-youdao-com.png",
     "lockedinai-com": "icons/lockedinai-com.svg",
@@ -57545,6 +57619,7 @@ window.APP_DATA = {
     "snyk-io": "icons/snyk-io.png",
     "so-csdn-net": "icons/so-csdn-net.png",
     "soapui-org": "icons/soapui-org.png",
+    "sofia-post-com": "icons/sofia-post-com.png",
     "softwaretestinghelp-com": "icons/softwaretestinghelp-com.png",
     "soloist-ai": "icons/soloist-ai.png",
     "sonauto-ai": "icons/sonauto-ai.ico",
@@ -57644,6 +57719,7 @@ window.APP_DATA = {
     "texttospeech-im": "icons/texttospeech-im.ico",
     "texttovideo-com": "icons/texttovideo-com.ico",
     "tezign-com": "icons/tezign-com.png",
+    "thamaraiselvans2005-github-io": "icons/thamaraiselvans2005-github-io.png",
     "thehive-ai": "icons/thehive-ai.png",
     "thisbeachdoesnotexist-com": "icons/thisbeachdoesnotexist-com.ico",
     "thispersondoesnotexist-com": "icons/thispersondoesnotexist-com.png",

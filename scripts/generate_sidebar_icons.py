@@ -138,6 +138,7 @@ CATEGORY_ICONS: dict[str, str] = {
     "缺陷/用例管理工具": "clipboard",
     "移动端测试工具": "phone",
     "AI测试专属工具": "flask",
+    "国际化测试工具": "globe",
     "官方权威": "badge",
     "中文精选": "book",
     "技能开发与进阶": "gear",

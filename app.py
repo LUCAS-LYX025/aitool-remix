@@ -89,7 +89,7 @@ STATIC_BASE = "/app/static/"
 # IMPORTANT: CDN_VERSION must point to a tag whose ``static/`` tree matches
 # this checkout, otherwise newly added icons would 404 on the CDN. The
 # ``check_cdn_version.py`` build gate enforces this on every PR/CI run.
-CDN_VERSION = "v2.0.12"
+CDN_VERSION = "v2.0.13"
 CDN_REPO = "LUCAS-LYX025/aitool-remix"
 CDN_BASE = f"https://cdn.jsdelivr.net/gh/{CDN_REPO}@{CDN_VERSION}/static/"
 ICON_NAME_MAP_PATH = ICON_DIR / "name_overrides.json"
@@ -7558,6 +7558,7 @@ CATEGORY_ICON_SLUGS = {
     "缺陷/用例管理工具": "clipboard",
     "移动端测试工具": "phone",
     "AI测试专属工具": "flask",
+    "国际化测试工具": "globe",
     "社区交流": "chat",
     "课程平台": "cap",
     "资讯知识库": "news",
