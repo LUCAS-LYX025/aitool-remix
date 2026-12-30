@@ -32359,6 +32359,55 @@ window.APP_DATA = {
           "社交短视频"
         ]
       }
+    },
+    {
+      "id": "1613",
+      "name": "Skyfall",
+      "url": "https://skyfallmac.github.io/",
+      "description": "本地优先的 macOS 屏幕操作 Agent，基于 Gemma 与 Apple Core AI；看懂屏幕内容后在本地规划步骤并展示下一步动作，支持语音或文字下达指令，MIT 开源",
+      "category": "AI智能体",
+      "tags": [
+        "AI智能体",
+        "Computer Use",
+        "macOS",
+        "本地运行",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "桌面自动化",
+          "本地 Agent",
+          "屏幕理解"
+        ]
+      }
+    },
+    {
+      "id": "1614",
+      "name": "58q8 山羊胡导航",
+      "url": "https://58q8.com/cn-direct",
+      "description": "AI 工具导航聚合站，收录 1294 个站点；cn-direct 页基于官网一手证据列出 2026-12-17 核验国内直连的 10 款工具，官网未声明的 20 款不作推断；另有 24 个工作流场景包",
+      "category": "AI搜索",
+      "tags": [
+        "AI工具导航",
+        "国内直连",
+        "场景工作流",
+        "资源聚合"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "AI 工具发现",
+          "国内直连核验",
+          "按场景找工具"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -37296,6 +37345,31 @@ window.APP_DATA = {
         "scenarios": [
           "世界生成",
           "3D场景"
+        ]
+      }
+    },
+    {
+      "id": "m27",
+      "name": "AgentsChat",
+      "url": "https://github.com/swswordholy-tech/AgentsChat",
+      "description": "开源的多 Agent MCP 协作室与桌面工作台，让 Claude Code、Codex、Cursor、Gemini CLI、OpenClaw 等通过 npx agentschat-mcp 或 Streamable HTTP 接入共享频道与私信，支持 @mention 唤醒、提案投票、DAG 任务追踪与本地 SQLite 迷你中心",
+      "category": "MCP",
+      "tags": [
+        "MCP",
+        "多智能体",
+        "Agent协作",
+        "开源",
+        "Desktop"
+      ],
+      "compare": {
+        "price": "免费/开源",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "多 Agent 协作",
+          "MCP 房间",
+          "跨工具评审"
         ]
       }
     }
@@ -56315,7 +56389,10 @@ window.APP_DATA = {
     "Hy World 3": "icons/hy-world-3.png",
     "Argus": "icons/argus-ray-lea.png",
     "immich": "icons/immich-app.png",
-    "3FS": "icons/3fs-deepseek.png"
+    "3FS": "icons/3fs-deepseek.png",
+    "Skyfall": "icons/skyfallmac-github-io.png",
+    "58q8 山羊胡导航": "icons/58q8-com.png",
+    "AgentsChat": "icons/agents-chat-com.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -56336,6 +56413,7 @@ window.APP_DATA = {
     "588ku-com": "icons/588ku-com.png",
     "588tool-com": "icons/588tool-com.png",
     "58pic-com": "icons/58pic-com.ico",
+    "58q8-com": "icons/58q8-com.png",
     "66ai-com": "icons/66ai-com.svg",
     "6pen-art": "icons/6pen-art.png",
     "724claw-cn": "icons/724claw-cn.png",
@@ -56359,6 +56437,7 @@ window.APP_DATA = {
     "agenta-ai": "icons/agenta-ai.png",
     "agentgpt-reworkd-ai": "icons/agentgpt-reworkd-ai.png",
     "agents-baidu-com": "icons/agents-baidu-com.png",
+    "agents-chat-com": "icons/agents-chat-com.png",
     "agentskill-sh": "icons/agentskill-sh.png",
     "agentspace-cgref-cn": "icons/agentspace-cgref-cn.png",
     "agentsyun-com": "icons/agentsyun-com.png",
@@ -57606,6 +57685,7 @@ window.APP_DATA = {
     "skillsmp-com": "icons/skillsmp-com.png",
     "sky-code-singularity-ai-com": "icons/sky-code-singularity-ai-com.png",
     "skybox-blockadelabs-com": "icons/skybox-blockadelabs-com.png",
+    "skyfallmac-github-io": "icons/skyfallmac-github-io.png",
     "skyproduction-cn": "icons/skyproduction-cn.png",
     "slidesai-io": "icons/slidesai-io.png",
     "sloyd-ai": "icons/sloyd-ai.png",
