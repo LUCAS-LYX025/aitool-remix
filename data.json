@@ -58952,6 +58952,90 @@
       "isNew": true,
       "articleTitle": "会调 API 却不懂原理？这套课带你从零手写 AI",
       "ghDesc": "542 lessons. 20 phases. Implement model internals, retrieval pipelines, and agent runtimes from scratch"
+    },
+    {
+      "id": "o317",
+      "name": "FreeDomain",
+      "url": "https://github.com/DigitalPlatDev/FreeDomain",
+      "description": "DigitalPlat 基金会开源的免费子域名平台，用 NS 委派把解析权交给 Cloudflare 等第三方 DNS，附完整 DNS 学习教材；AGPL-3.0",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "Markdown",
+        "DNS",
+        "免费域名",
+        "AGPL-3.0"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/169844301",
+      "githubUrl": "https://github.com/DigitalPlatDev/FreeDomain",
+      "cover": "https://opengraph.githubassets.com/1/DigitalPlatDev/FreeDomain",
+      "createdAt": "2024-05-30",
+      "stars": 212993,
+      "isNew": true,
+      "articleTitle": "FreeDomain 实测：免费子域名的委派模型与 Cloudflare 接管流程",
+      "ghDesc": "Free domain registration and practical DNS learning resources for everyone."
+    },
+    {
+      "id": "o318",
+      "name": "tiktoken",
+      "url": "https://github.com/openai/tiktoken",
+      "description": "OpenAI 官方 BPE 分词器，Python 接口加 Rust 核心，发请求前精确估算 token 数与成本、按预算裁剪对话历史",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Python",
+        "Rust",
+        "tokenizer",
+        "MIT"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/169929834",
+      "githubUrl": "https://github.com/openai/tiktoken",
+      "cover": "https://opengraph.githubassets.com/1/openai/tiktoken",
+      "createdAt": "2022-12-01",
+      "stars": 19954,
+      "isNew": true,
+      "articleTitle": "调 GPT 接口老超限？用 tiktoken 先把 token 算清楚",
+      "ghDesc": "tiktoken is a fast BPE tokeniser for use with OpenAI's models."
+    },
+    {
+      "id": "o319",
+      "name": "stop-slop",
+      "url": "https://github.com/hardikpandya/stop-slop",
+      "description": "纯 Markdown 的 Agent Skill，用 8 条规则与五维评分量表在写作阶段剔除套路化「AI 味」，兼容 Claude Code / Projects 与 API",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Skill",
+        "AI写作",
+        "去AI味",
+        "MIT"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/169841798",
+      "githubUrl": "https://github.com/hardikpandya/stop-slop",
+      "cover": "https://opengraph.githubassets.com/1/hardikpandya/stop-slop",
+      "createdAt": "2026-01-11",
+      "stars": 19899,
+      "isNew": true,
+      "articleTitle": "AI 写的东西总有一股“味儿“？用 stop-slop 给文章去去油",
+      "ghDesc": "A skill file for removing AI tells from prose"
+    },
+    {
+      "id": "o320",
+      "name": "OpenMed",
+      "url": "https://github.com/maziyarpanahi/openmed",
+      "description": "本地优先的医疗 NLP SDK，用编码器模型做临床 NER 与 HIPAA PII 脱敏，2200+ 医学模型、35 种语言，Python/MLX/Android/浏览器全离线运行",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Python",
+        "医疗NLP",
+        "NER",
+        "Apache-2.0"
+      ],
+      "csdnUrl": "https://thundergod-lyx.blog.csdn.net/article/details/170032474",
+      "githubUrl": "https://github.com/maziyarpanahi/openmed",
+      "cover": "https://opengraph.githubassets.com/1/maziyarpanahi/openmed",
+      "createdAt": "2025-10-04",
+      "stars": 6355,
+      "isNew": true,
+      "articleTitle": "病历数据不敢上云？OpenMed 把医疗 NER 和 PII 脱敏全留在本地",
+      "ghDesc": "Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK."
     }
   ],
   "ossCategories": [
