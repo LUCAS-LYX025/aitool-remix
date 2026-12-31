@@ -37372,6 +37372,30 @@ window.APP_DATA = {
           "跨工具评审"
         ]
       }
+    },
+    {
+      "id": "m28",
+      "name": "Altworthy MCP",
+      "url": "https://altworthy.com/agents",
+      "description": "托管的 MCP 目录服务，在 Claude Code、Codex 等客户端中查找大型科技公司应用的替代品：一次最多对比 4 款产品，覆盖 Matomo、OpenPanel、Countly 等，含运营公司、价格、许可证与带查证日期的来源；10 个查询工具免费无账号，每用户/IP 每天 1,000 产品上限，服务已入选 MCP 官方注册表",
+      "category": "MCP",
+      "tags": [
+        "MCP",
+        "替代品对比",
+        "软件所有权",
+        "免费"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "替代品对比",
+          "所有权核查",
+          "选型决策"
+        ]
+      }
     }
   ],
   "techResources": [
@@ -56476,7 +56500,8 @@ window.APP_DATA = {
     "3FS": "icons/3fs-deepseek.png",
     "Skyfall": "icons/skyfallmac-github-io.png",
     "58q8 山羊胡导航": "icons/58q8-com.png",
-    "AgentsChat": "icons/agents-chat-com.png"
+    "AgentsChat": "icons/agents-chat-com.png",
+    "Altworthy MCP": "icons/altworthy-com.svg"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -56592,6 +56617,7 @@ window.APP_DATA = {
     "alphavow-com": "icons/alphavow-com.png",
     "altered-ai": "icons/altered-ai.png",
     "altium-com": "icons/altium-com.png",
+    "altworthy-com": "icons/altworthy-com.svg",
     "aminer-cn": "icons/aminer-cn.ico",
     "amymind-com": "icons/amymind-com.png",
     "anakin-ai": "icons/anakin-ai.png",
