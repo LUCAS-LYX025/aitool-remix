@@ -1630,12 +1630,12 @@ test('#OSS: 开源项目探索搜索框过滤、计数与分类叠加', async ()
   const input = document.querySelector('[data-oss-search]');
   assert.ok(input, 'OSS tab should render a search box');
   const count = () => document.querySelector('[data-oss-count]').textContent;
-  assert.match(count(), /307 \/ 307/, 'baseline should show 307 projects (12 CSDN projects across three batches)');
+  assert.match(count(), /311 \/ 311/, 'baseline should show 311 projects (16 CSDN projects across four batches)');
 
   input.value = 'qa-toolkit';
   input.dispatchEvent(new window.Event('input', { bubbles: true }));
   await sleep(250);
-  assert.match(count(), /1 \/ 307/, 'URL keyword should match QA Toolkit');
+  assert.match(count(), /1 \/ 311/, 'URL keyword should match QA Toolkit');
   assert.strictEqual(document.querySelectorAll('.oss-card').length, 1);
   assert.ok(document.querySelector('[data-oss-search]'), 'search input survives re-render');
 
@@ -1644,7 +1644,7 @@ test('#OSS: 开源项目探索搜索框过滤、计数与分类叠加', async ()
     .find((b) => b.getAttribute('data-oss-cat') === '硬件 / 创意 DIY');
   chip.dispatchEvent(new window.MouseEvent('click', { bubbles: true }));
   await sleep(50);
-  assert.match(count(), /0 \/ 307/, 'category + keyword should intersect');
+  assert.match(count(), /0 \/ 311/, 'category + keyword should intersect');
 
   dom.window.close();
 });
@@ -1775,9 +1775,9 @@ test('#237: 同仓库去重与第二篇解读角标', () => {
   const d = dom.window.APP_DATA;
   const urls = d.ossProjects.map((p) => p.githubUrl || '');
   assert.strictEqual(new Set(urls).size, urls.length, '同一 GitHub 仓库只允许一张卡片');
-  assert.strictEqual(d.ossProjects.length, 307);
+  assert.strictEqual(d.ossProjects.length, 311);
   assert.ok(document.querySelector('a.oss-badge-link'), '第二篇解读应渲染成角标链接');
-  assert.strictEqual(document.querySelectorAll('.oss-card').length, 307);
+  assert.strictEqual(document.querySelectorAll('.oss-card').length, 311);
   dom.window.close();
 });
 

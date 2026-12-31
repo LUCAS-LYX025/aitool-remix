@@ -672,7 +672,8 @@ def test_oss_search_and_link_cleanup():
     # 2026-12-22 再补 108 个至 300 个，覆盖 13 类；
     # 2026-12-22 从 CSDN 专栏补录 4 个带中文解读的项目（andrej-karpathy-skills / claude-plugins-official / free-claude-code / OpenHarness），300 -> 304。
     # 2026-12-24 再补 3 个 CSDN 新解读项目（CodeGraph / Knowledge Work Plugins / AI Engineering from Scratch），304 -> 307。
-    assert len(d["ossProjects"]) == 307
+    # 2026-12-31 从 CSDN 专栏补录 4 个新解读项目（FreeDomain / tiktoken / stop-slop / OpenMed），307 -> 311。
+    assert len(d["ossProjects"]) == 311
     for oid in ("o92", "o58", "o45", "o49", "o77"):
         assert oid not in projects
     # 同一仓库只允许一张卡片；被合并的第二篇解读收进 csdn2Url。
