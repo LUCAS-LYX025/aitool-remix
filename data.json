@@ -32889,6 +32889,174 @@
           "字幕读取"
         ]
       }
+    },
+    {
+      "id": "1616",
+      "name": "豆包工作 AI 同事",
+      "url": "https://coworker.doubao.com/",
+      "description": "豆包工作推出的团队智能体，经企业审批后“入职”飞书并进入企业通讯录，拥有独立身份与权限：群里 @ 它派活、受邀参会实时查项目进度、会后更新表格与待办、通过连接器/MCP 或 Computer Use 操作业务系统，纠正过的规则可沉淀为团队 Skill 复用；14 天免费试用。",
+      "category": "AI智能体",
+      "tags": [
+        "智能体",
+        "AI同事",
+        "飞书",
+        "团队协作"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "团队协作",
+          "会议跟进",
+          "业务流程自动化"
+        ]
+      }
+    },
+    {
+      "id": "1617",
+      "name": "Seedream 5.5",
+      "url": "https://seed.bytedance.com/zh/seedream5_5",
+      "description": "字节 Seed 团队图像创作模型，支持最多 100 轮多轮编辑且非编辑区域像素级保持，原生 RGBA 透明素材直出，透明艺术字与角色素材可跨场景复用，密集小字严重崩坏率降至 0.4%；已接入即梦、豆包、豆包工作与火山方舟。",
+      "category": "AI图像",
+      "tags": [
+        "图像生成",
+        "多轮编辑",
+        "透明素材",
+        "字节跳动"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "多轮改图",
+          "透明素材",
+          "电商海报"
+        ]
+      }
+    },
+    {
+      "id": "1618",
+      "name": "Draftender",
+      "url": "https://draftender.com",
+      "description": "私有化部署的 AI 招投标响应工作台：AI 先研判招标需求，再起草并推进为可提交的投标书，每条要求有覆盖、每个事实可溯源、每一步由人确认，数据不出外网，适合政企与涉密团队。",
+      "category": "AI写作",
+      "tags": [
+        "招投标",
+        "标书写作",
+        "私有化部署",
+        "企业办公"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "是",
+        "scenarios": [
+          "标书撰写",
+          "招标需求研判",
+          "合规审核"
+        ]
+      }
+    },
+    {
+      "id": "1619",
+      "name": "Recut",
+      "url": "https://tryrecut.com",
+      "description": "一个 Agent 统一调度图像、视频、音频与 3D 多模型的创意工作台：描述目标并附上素材，自动拆解步骤、在 fal / Replicate / ElevenLabs 等模型目录中选型，每步先显示成本，所有版本保存在时间线上；$10/月起，含 7 天试用。",
+      "category": "AI智能体",
+      "tags": [
+        "创意Agent",
+        "多模型调度",
+        "图像视频",
+        "3D"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "多模态创作",
+          "模型对比",
+          "营销素材"
+        ]
+      }
+    },
+    {
+      "id": "1620",
+      "name": "AI-Primed",
+      "url": "https://ai-primed.com",
+      "description": "检测网站能否被 AI 助手读取的 AI 可见度审计工具，约 15 秒给出 0-100 分与问题清单：检查爬虫访问、结构化数据、内容可读性与企业信息，生成修复草稿并支持定时复扫，可接入 Shopify、WordPress、Webflow 与 Cloudflare。",
+      "category": "AI搜索",
+      "tags": [
+        "GEO",
+        "AI可见度",
+        "网站审计",
+        "SEO"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "AI可见度审计",
+          "网站优化",
+          "GEO"
+        ]
+      }
+    },
+    {
+      "id": "1621",
+      "name": "ViralDrop AI",
+      "url": "https://viraldrop.ai",
+      "description": "短视频爆款拆解工具：粘贴 TikTok、Reels 或 YouTube Shorts 链接，即可对比账号均值、拆解镜头并给钩子打分，再改写成适配自己产品的脚本；支持竞品追踪、千条视频趋势研究、转写与分镜 Studio，并可经 MCP 接入 Claude / ChatGPT。",
+      "category": "AI视频",
+      "tags": [
+        "短视频",
+        "爆款分析",
+        "脚本改写",
+        "MCP"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "短视频拆解",
+          "脚本仿写",
+          "竞品追踪"
+        ]
+      }
+    },
+    {
+      "id": "1622",
+      "name": "SoinMate 企业版",
+      "url": "https://www.sointech.com.cn/products/soinmate-enterprise",
+      "description": "索云科技面向组织级应用的智能办公平台，统一承载会议协同、文档处理、数据分析与知识检索，智能体在角色权限与组织规范内执行任务、操作全程留痕，数据可管可控，支持私有化部署。",
+      "category": "AI办公",
+      "tags": [
+        "企业办公",
+        "会议协同",
+        "知识检索",
+        "私有化部署"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "会议纪要",
+          "文档处理",
+          "知识检索"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -59157,6 +59325,291 @@
       "isNew": true,
       "articleTitle": "病历数据不敢上云？OpenMed 把医疗 NER 和 PII 脱敏全留在本地",
       "ghDesc": "Local-first healthcare AI: clinical NER and HIPAA PII de-identification on hardware you control. 2,200+ medical models, 35 model-backed PII languages, and Python, MLX, Android and browser runtimes. Apache-2.0 SDK."
+    },
+    {
+      "id": "o321",
+      "name": "dsh-Go",
+      "url": "https://github.com/ccch1mneyyy/dsh-Go",
+      "description": "把 DeepSeek Harness、Claude Code、Codex、Antigravity 等编程 Agent 装进口袋的 Android 客户端，手机本机直接运行或远程遥控电脑上的 Agent 会话",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "Dart",
+        "Android",
+        "编程Agent",
+        "AGPL-3.0"
+      ],
+      "githubUrl": "https://github.com/ccch1mneyyy/dsh-Go",
+      "cover": "https://opengraph.githubassets.com/1/ccch1mneyyy/dsh-Go",
+      "createdAt": "2026-10-25",
+      "stars": 89563,
+      "isNew": true,
+      "ghDesc": "dsh-go — DeepSeek Harness Claude Code Codex Antigravity等Agent装进口袋：手机本机运行，也能遥控你的电脑。"
+    },
+    {
+      "id": "o322",
+      "name": "Cursor Plugins",
+      "url": "https://github.com/cursor/plugins",
+      "description": "Cursor 官方插件规范与官方插件集，定义插件清单、技能与工具接入方式，让团队把内部流程封装成可复用的 Cursor Agent 能力",
+      "category": "写代码 / AI 编程助手",
+      "tags": [
+        "TypeScript",
+        "Cursor",
+        "插件",
+        "官方"
+      ],
+      "githubUrl": "https://github.com/cursor/plugins",
+      "cover": "https://opengraph.githubassets.com/1/cursor/plugins",
+      "createdAt": "2026-01-23",
+      "stars": 34690,
+      "isNew": true,
+      "ghDesc": "Cursor plugin specification and official plugins"
+    },
+    {
+      "id": "o323",
+      "name": "Impeccable",
+      "url": "https://github.com/pbakaus/impeccable",
+      "description": "给编程 Agent 的设计词汇表：用 polish、bolder、critique、audit 等技能调校生成 UI，在 AI 味界面发布前先抓出问题",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Rust",
+        "Agent Skill",
+        "UI设计",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/pbakaus/impeccable",
+      "cover": "https://opengraph.githubassets.com/1/pbakaus/impeccable",
+      "createdAt": "2025-11-16",
+      "stars": 135299,
+      "isNew": true,
+      "ghDesc": "The design vocabulary for your coding agent. Steer with polish and bolder, review with critique and audit, catch AI slop before it ships."
+    },
+    {
+      "id": "o324",
+      "name": "OpenUI",
+      "url": "https://github.com/thesysdev/openui",
+      "description": "生成式 UI 开放标准，定义一套流式紧凑语言 OpenUI Lang，可渲染为 React、Vue、Svelte、SwiftUI 以及 Slack / Teams 原生卡片",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "TypeScript",
+        "Generative UI",
+        "Agent",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/thesysdev/openui",
+      "cover": "https://opengraph.githubassets.com/1/thesysdev/openui",
+      "createdAt": "2024-12-02",
+      "stars": 29540,
+      "isNew": true,
+      "ghDesc": "The Open Standard for Generative UI"
+    },
+    {
+      "id": "o325",
+      "name": "REA",
+      "url": "https://github.com/morluto/rea",
+      "description": "让 Agent 通过 MCP 与 CLI 逆向分析应用行为到原生二进制，并为每条结论给出证据解释，可用于安全审计与遗留系统理解",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "逆向工程",
+        "MCP",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/morluto/rea",
+      "cover": "https://opengraph.githubassets.com/1/morluto/rea",
+      "createdAt": "2026-04-14",
+      "stars": 520149,
+      "isNew": true,
+      "ghDesc": "Reverse engineer anything, Reimagine everything. RE anything from app behavior down to native binaries."
+    },
+    {
+      "id": "o326",
+      "name": "Hindsight",
+      "url": "https://github.com/hindsightai/hindsight",
+      "description": "会学习的 Agent 记忆系统，用仿生四层记忆做 retain / recall / reflect，让 Agent 跨会话积累并更新经验",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Python",
+        "Agent记忆",
+        "RAG",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/hindsightai/hindsight",
+      "cover": "https://opengraph.githubassets.com/1/hindsightai/hindsight",
+      "createdAt": "2025-10-30",
+      "stars": 79258,
+      "isNew": true,
+      "ghDesc": "Hindsight: Agent Memory That Learns"
+    },
+    {
+      "id": "o327",
+      "name": "last30days-skill",
+      "url": "https://github.com/mvanhorn/last30days-skill",
+      "description": "Agent 技能：检索 Reddit、X、YouTube、TikTok、Hacker News、Polymarket 等 15+ 来源近 30 天讨论，打分去噪后汇总成带引用的简报",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Python",
+        "Agent Skill",
+        "舆情搜索",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/mvanhorn/last30days-skill",
+      "cover": "https://opengraph.githubassets.com/1/mvanhorn/last30days-skill",
+      "createdAt": "2026-01-23",
+      "stars": 89432,
+      "isNew": true,
+      "ghDesc": "The #1 agentic social search engine. AI agent skill that researches any topic across Reddit, X, YouTube, TikTok, HN, Polymarket & 15+ sources."
+    },
+    {
+      "id": "o328",
+      "name": "Humanizer",
+      "url": "https://github.com/blader/humanizer",
+      "description": "Agent 技能，移除文本中的 AI 生成痕迹，让写作读起来更像真人，支持 Claude Code、Codex、Cursor 等编码代理",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "Agent Skill",
+        "写作",
+        "去AI味",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/blader/humanizer",
+      "cover": "https://opengraph.githubassets.com/1/blader/humanizer",
+      "createdAt": "2026-01-18",
+      "stars": 86672,
+      "isNew": true,
+      "ghDesc": "Agent skill that removes signs of AI-generated writing from text"
+    },
+    {
+      "id": "o329",
+      "name": "Toonflow",
+      "url": "https://github.com/HBAI-Ltd/Toonflow-app",
+      "description": "开源 AI 短剧与漫剧创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像与视频生成，无限画布 + Agent + 可视化工作流，支持本地部署与 MCP 扩展",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "TypeScript",
+        "AI短剧",
+        "漫剧",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/HBAI-Ltd/Toonflow-app",
+      "cover": "https://opengraph.githubassets.com/1/HBAI-Ltd/Toonflow-app",
+      "createdAt": "2026-01-29",
+      "stars": 26127,
+      "isNew": true,
+      "ghDesc": "短剧、漫剧制作工具 Toonflow：开源 AI 视频创作平台，集成剧本创作、智能分镜、角色与场景资产管理、图像生成和视频生成。融合无限画布、AI Agent 与可视化工作流，支持本地部署、自选模型、跨平台客户端、MCP 与插件扩展。"
+    },
+    {
+      "id": "o330",
+      "name": "VoxCPM",
+      "url": "https://github.com/OpenBMB/VoxCPM",
+      "description": "面壁智能开源的无分词器 TTS 模型 VoxCPM2，支持多语言语音生成、创意音色设计与高保真声音克隆",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "TTS",
+        "语音克隆",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/OpenBMB/VoxCPM",
+      "cover": "https://opengraph.githubassets.com/1/OpenBMB/VoxCPM",
+      "createdAt": "2025-09-16",
+      "stars": 47359,
+      "isNew": true,
+      "ghDesc": "VoxCPM2: Tokenizer-Free TTS for Multilingual Speech Generation, Creative Voice Design, and True-to-Life Cloning"
+    },
+    {
+      "id": "o331",
+      "name": "AutoClip",
+      "url": "https://github.com/zhouxiaoka/autoclip",
+      "description": "开源自托管版 OpusClip：粘贴一个链接，把播客、访谈、课程等长视频自动剪成短视频，并生成字幕、封面与发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts，附 MCP server",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "视频剪辑",
+        "短视频",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/zhouxiaoka/autoclip",
+      "cover": "https://opengraph.githubassets.com/1/zhouxiaoka/autoclip",
+      "createdAt": "2025-07-08",
+      "stars": 25883,
+      "isNew": true,
+      "ghDesc": "AutoClip｜The open-source OpusClip alternative — local-first AI clipping & MCP server, zero subscriptions. 一个链接，一键出片。开源 AI 视频剪辑桌面工具，将播客、访谈、课程等长视频自动剪成短视频，生成字幕、封面和发布文案，适配抖音、小红书、TikTok、Reels 与 YouTube Shorts。"
+    },
+    {
+      "id": "o332",
+      "name": "llmfit",
+      "url": "https://github.com/AlexsJones/llmfit",
+      "description": "一条命令找出本机硬件能跑哪些大模型与推理服务商，覆盖数百个模型与 GGUF / MLX / Unsloth 等运行时",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Rust",
+        "本地推理",
+        "硬件适配",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/AlexsJones/llmfit",
+      "cover": "https://opengraph.githubassets.com/1/AlexsJones/llmfit",
+      "createdAt": "2026-02-15",
+      "stars": 42651,
+      "isNew": true,
+      "ghDesc": "Hundreds of models & providers. One command to find what runs on your hardware."
+    },
+    {
+      "id": "o333",
+      "name": "Blender MCP",
+      "url": "https://github.com/ahujasid/mcp-for-blender",
+      "description": "社区开源的 Blender MCP 插件，让任意 LLM 通过 MCP 协议控制 Blender 完成 3D 建模、场景搭建与渲染",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "Blender",
+        "MCP",
+        "GPL-3.0"
+      ],
+      "githubUrl": "https://github.com/ahujasid/mcp-for-blender",
+      "cover": "https://opengraph.githubassets.com/1/ahujasid/mcp-for-blender",
+      "createdAt": "2025-03-07",
+      "stars": 43207,
+      "isNew": true,
+      "ghDesc": "Community plugin to control Blender 3D with any LLM of your choice. Not affiliated with the official Blender Foundation."
+    },
+    {
+      "id": "o334",
+      "name": "Project NOMAD",
+      "url": "https://github.com/Crosstalk-Solutions/project-nomad",
+      "description": "离线优先的知识与教育服务器：把维基百科、数千本书、课程、地图和可选本地 AI 装进一块硬盘，在自有硬件上自托管运行，无需联网",
+      "category": "自托管 / 部署 / 运维 / 文件服务",
+      "tags": [
+        "TypeScript",
+        "离线知识库",
+        "自托管",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/Crosstalk-Solutions/project-nomad",
+      "cover": "https://opengraph.githubassets.com/1/Crosstalk-Solutions/project-nomad",
+      "createdAt": "2025-06-24",
+      "stars": 46547,
+      "isNew": true,
+      "ghDesc": "Project NOMAD is an offline-first knowledge and education server. Wikipedia, thousands of books, courses, maps, and optional local AI, all running on hardware you own with no internet required."
+    },
+    {
+      "id": "o335",
+      "name": "Wan2.2",
+      "url": "https://github.com/Wan-Video/Wan2.2",
+      "description": "开源大规模视频生成模型系列，支持文生视频、图生视频、语音生视频与角色动画",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "Python",
+        "视频生成",
+        "开源模型",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/Wan-Video/Wan2.2",
+      "cover": "https://opengraph.githubassets.com/1/Wan-Video/Wan2.2",
+      "createdAt": "2025-07-28",
+      "stars": 21997,
+      "isNew": true,
+      "ghDesc": "Wan: Open and Advanced Large-Scale Video Generative Models"
     }
   ],
   "ossCategories": [
