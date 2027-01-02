@@ -32408,6 +32408,31 @@ window.APP_DATA = {
           "按场景找工具"
         ]
       }
+    },
+    {
+      "id": "1615",
+      "name": "OmniGet",
+      "url": "https://getomniget.com/zh",
+      "description": "免费开源（GPL-3.0）的桌面下载器，Rust 编写，覆盖 Windows/macOS/Linux（x86_64）：粘贴链接即可保存视频、音频、图集、种子与直链文件，支持 1000+ 网站（yt-dlp / gallery-dl）；内置本地 MCP 服务器，Claude Code、Codex、Cursor 等智能体经授权后可查询视频信息、读取字幕并管理下载，无需注册、无广告",
+      "category": "AI智能体",
+      "tags": [
+        "下载器",
+        "MCP",
+        "开源",
+        "桌面工具",
+        "yt-dlp"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "媒体下载",
+          "Agent 下载管理",
+          "字幕读取"
+        ]
+      }
     }
   ],
   "aiResources": [
@@ -37394,6 +37419,30 @@ window.APP_DATA = {
           "替代品对比",
           "所有权核查",
           "选型决策"
+        ]
+      }
+    },
+    {
+      "id": "m29",
+      "name": "Leadsets",
+      "url": "https://www.leadsets.ai/",
+      "description": "托管的远程 MCP 服务器，为 Claude、ChatGPT、Cursor 等 AI 客户端提供 B2B 获客数据：搜索 2.5 亿+ 个人与 8,000 万+ 企业记录、补充联系人与公司信息、验证工作邮箱，另支持网页抓取与 REST API，数据每月更新；远程 Streamable HTTP 接入（OAuth 或 API Key），免费档含 1,000 次信息补充与 100 条搜索记录，付费每月 $29 起",
+      "category": "MCP",
+      "tags": [
+        "MCP",
+        "B2B获客",
+        "联系人补充",
+        "邮箱验证"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "B2B 获客",
+          "联系人补全",
+          "邮箱验证"
         ]
       }
     }
@@ -56501,7 +56550,9 @@ window.APP_DATA = {
     "Skyfall": "icons/skyfallmac-github-io.png",
     "58q8 山羊胡导航": "icons/58q8-com.png",
     "AgentsChat": "icons/agents-chat-com.png",
-    "Altworthy MCP": "icons/altworthy-com.svg"
+    "Altworthy MCP": "icons/altworthy-com.svg",
+    "Leadsets": "icons/leadsets-ai.svg",
+    "OmniGet": "icons/omniget-com.png"
   },
   "iconByStem": {
     "01agent-cgref-cn": "icons/01agent-cgref-cn.png",
@@ -57283,6 +57334,7 @@ window.APP_DATA = {
     "larkagent-cn": "icons/larkagent-cn.png",
     "larksuite-com": "icons/larksuite-com.ico",
     "lceda-cn": "icons/lceda-cn.png",
+    "leadsets-ai": "icons/leadsets-ai.svg",
     "learn-microsoft-com": "icons/learn-microsoft-com.png",
     "learningprompt-wiki": "icons/learningprompt-wiki.ico",
     "learnprompting-org": "icons/learnprompting-org.png",
@@ -57506,6 +57558,7 @@ window.APP_DATA = {
     "oiiyao-com": "icons/oiiyao-com.png",
     "ojo-art": "icons/ojo-art.png",
     "ollama-com": "icons/ollama-com.png",
+    "omniget-com": "icons/omniget-com.png",
     "omnirush-ai": "icons/omnirush-ai.png",
     "omp-sh": "icons/omp-sh.png",
     "onestory-art": "icons/onestory-art.ico",
