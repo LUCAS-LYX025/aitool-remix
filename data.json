@@ -33057,6 +33057,172 @@
           "知识检索"
         ]
       }
+    },
+    {
+      "id": "1623",
+      "name": "Claude Duet",
+      "url": "https://claude.com/duet",
+      "description": "Anthropic 面向专业人士的主动式 AI 智能体：不等提问就主动推进工作，每天早上发来当日简报与优先级，白天每隔几小时检查邮箱、日历等已连接应用并跟进沉寂线程，可交付研究简报、财务模型、幻灯片或仪表板；自带云端浏览器，涉及付款、签署、删除等操作前先征得确认，支持 iOS、Android、Mac 与网页。",
+      "category": "AI智能体",
+      "tags": [
+        "AI智能体",
+        "主动执行",
+        "办公",
+        "Anthropic"
+      ],
+      "compare": {
+        "price": "付费",
+        "openSource": "否",
+        "api": "否",
+        "chinese": "否",
+        "scenarios": [
+          "每日简报",
+          "邮件与日程跟进",
+          "文档与幻灯片"
+        ]
+      }
+    },
+    {
+      "id": "1624",
+      "name": "Skope",
+      "url": "https://skope.fyi",
+      "description": "给 AI 编程 Agent 补上设计品味的灵感库：收录 4,000+ 网站、App UI、交互、海报、品牌等经人工审核的设计参考，浏览与搜索免费；通过 MCP 让 Claude Code、Codex、Cursor 等在动手前先搜真实案例，打开设计查看配色、字体与设计思路，再据此生成页面。",
+      "category": "AI设计",
+      "tags": [
+        "设计灵感",
+        "MCP",
+        "UI",
+        "开发Agent"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "找设计参考",
+          "提升 AI 生成 UI 质感",
+          "配色与字体参考"
+        ]
+      }
+    },
+    {
+      "id": "1625",
+      "name": "Lusor",
+      "url": "https://lusor.ai",
+      "description": "让 AI Agent 像人一样操作真实 iPhone / Android 的手机基础设施：连接自己的手机或租用云端真机，可点击、输入、滑动、读取屏幕，把 App 内容抓成 Markdown / JSON；支持 Claude、Codex、Cursor 等通过 MCP 接入，另有 API/SDK、App Skills 与付款前审批；自有手机每月 1,000 credits 免费。",
+      "category": "AI智能体",
+      "tags": [
+        "手机Agent",
+        "云手机",
+        "MCP",
+        "移动自动化"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "是",
+        "chinese": "否",
+        "scenarios": [
+          "手机端自动化",
+          "App 数据抓取",
+          "移动端测试"
+        ]
+      }
+    },
+    {
+      "id": "1626",
+      "name": "TraceSlice",
+      "url": "https://traceslice.com",
+      "description": "AI 智能体的观测、评测与实验平台：采集每次调用的完整轨迹（模型调用、工具执行、知识检索、Token 与成本），用 LLM 评测器自动打分并接人工标注队列，再用数据集跑实验，逐条对比换提示词或模型前后的差异；兼容 OpenTelemetry，免费版每月可写 10 万条 Span，支持 BYOC 与私有化部署。",
+      "category": "AI开发平台",
+      "tags": [
+        "可观测性",
+        "LLM评测",
+        "实验对比",
+        "OpenTelemetry"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "否",
+        "api": "是",
+        "chinese": "是",
+        "scenarios": [
+          "Agent 链路观测",
+          "提示词实验",
+          "线上评测"
+        ]
+      }
+    },
+    {
+      "id": "1627",
+      "name": "Skribly Agent",
+      "url": "https://skribly.pl/apps/skribly-agent",
+      "description": "把 Claude Code、Codex、Cursor Agent、Gemini CLI 等编码 Agent 并排放进同一桌面窗口的本地工作台：Agent 使用你自己的登录态，任务以文件形式保存，支持 macOS、Windows、Linux，无需账号；同属开源的 Skribly 生态，可与周边 skills、MCP、追踪工具配合。",
+      "category": "AI编程",
+      "tags": [
+        "编程Agent",
+        "桌面应用",
+        "多Agent",
+        "开源"
+      ],
+      "compare": {
+        "price": "免费",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "多 Agent 并排协作",
+          "本地编码工作台"
+        ]
+      }
+    },
+    {
+      "id": "1628",
+      "name": "AgentDoctor",
+      "url": "https://agentsdoctor.com",
+      "description": "专治 Agent 不听话的 AI 工作流诊断工具：面向 AI 实践者定位 Skill / Agent 在真实项目里不按预期运行的原因，帮助诊断、修复和迁移 Skill 与 Agent 工作流。",
+      "category": "AI开发平台",
+      "tags": [
+        "Agent诊断",
+        "Skill修复",
+        "工作流迁移"
+      ],
+      "compare": {
+        "price": "未知",
+        "openSource": "未知",
+        "api": "未知",
+        "chinese": "是",
+        "scenarios": [
+          "排查 Agent 失效",
+          "修复 Skill",
+          "工作流迁移"
+        ]
+      }
+    },
+    {
+      "id": "1629",
+      "name": "MindMirror",
+      "url": "https://mindmirror.app",
+      "description": "第二大脑式笔记与文件助手：把想法、笔记与文件随手丢进去，不用文件夹和标签，提问时自动找回来，并把相关内容连成 Synapses 每天浮现新关联；支持网页、iOS、Chrome 扩展与桌面端，免费版永久可用，付费 $3.99/月。",
+      "category": "AI办公",
+      "tags": [
+        "第二大脑",
+        "笔记",
+        "知识管理",
+        "AI助手"
+      ],
+      "compare": {
+        "price": "免费+付费",
+        "openSource": "是",
+        "api": "未知",
+        "chinese": "否",
+        "scenarios": [
+          "灵感收集",
+          "知识检索",
+          "笔记关联"
+        ]
+      }
     }
   ],
   "aiCategories": [
@@ -59610,6 +59776,291 @@
       "stars": 21997,
       "isNew": true,
       "ghDesc": "Wan: Open and Advanced Large-Scale Video Generative Models"
+    },
+    {
+      "id": "o336",
+      "name": "Pagekin 书童",
+      "url": "https://github.com/EthanYoQ/Pagekin",
+      "description": "免费开源的 AI 长篇小说写作软件：用章节蓝图、人物时间线与伏笔追踪推进连载，支持续写、审稿与修稿；作品保存在本机，可接入云端或本地模型，提供 Windows 与 macOS 客户端",
+      "category": "文档 / PDF / 笔记整理",
+      "tags": [
+        "TypeScript",
+        "AI写作",
+        "小说创作",
+        "GPL-3.0"
+      ],
+      "githubUrl": "https://github.com/EthanYoQ/Pagekin",
+      "cover": "https://opengraph.githubassets.com/1/EthanYoQ/Pagekin",
+      "createdAt": "2026-06-20",
+      "stars": 4219,
+      "isNew": true,
+      "ghDesc": "书童 Pagekin，免费 AI 小说写作软件，适合长篇小说和网文写作。Free, open-source AI novel writing software for Windows and macOS."
+    },
+    {
+      "id": "o337",
+      "name": "Stem Fission",
+      "url": "https://github.com/facebookresearch/stem-fission",
+      "description": "Meta FAIR 开源的音频源分离模型：把一首歌拆成人声、鼓、贝斯与其他乐器，在 MUSDB18-HQ 上刷新 SOTA，盲听质量接近原始分轨；提供大模型、适合端侧的 v1-Small 与去混响模型，附命令行工具与推理代码",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "Python",
+        "音频分离",
+        "音乐",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/facebookresearch/stem-fission",
+      "cover": "https://opengraph.githubassets.com/1/facebookresearch/stem-fission",
+      "createdAt": "2026-12-23",
+      "stars": 1275,
+      "isNew": true,
+      "ghDesc": "Stem Fission is a state of the art audio source separation model. It takes a song as input, and splits it into vocals, bass, drums, and other instruments."
+    },
+    {
+      "id": "o338",
+      "name": "Bloodmotion",
+      "url": "https://github.com/bikinmotion/bloodmotion",
+      "description": "不启动浏览器的 HTML→视频渲染器：用纯 CSS / SVG / canvas / WebGL / GSAP 写动画页面，直接渲染为 MP4、WebM、MOV、GIF，最高 4K，适合把网页当分镜做动态图形与短视频",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "HTML",
+        "视频渲染",
+        "动态图形",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/bikinmotion/bloodmotion",
+      "cover": "https://opengraph.githubassets.com/1/bikinmotion/bloodmotion",
+      "createdAt": "2026-12-26",
+      "stars": 613,
+      "isNew": true,
+      "ghDesc": "Hyperframes alternative, written in blood language, HTML to video engine, without a browser"
+    },
+    {
+      "id": "o339",
+      "name": "Bloodshot",
+      "url": "https://github.com/anomalyco/bloodshot",
+      "description": "用 Blood 语言写的代码优先电影工作室：建模、渲染、合成、剪辑与声音走一条确定性管线，用代码而非时间线完成成片",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "C",
+        "视频制作",
+        "渲染管线",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/anomalyco/bloodshot",
+      "cover": "https://opengraph.githubassets.com/1/anomalyco/bloodshot",
+      "createdAt": "2026-12-25",
+      "stars": 9476,
+      "isNew": true,
+      "ghDesc": "A code-first film studio written in Blood"
+    },
+    {
+      "id": "o340",
+      "name": "Basalt",
+      "url": "https://github.com/jesdga95/basalt",
+      "description": "面向 NVIDIA Blackwell 的本地推理引擎：专注多专家（MoE）模型与 CUDA 内核优化，让大模型在自家 Blackwell 显卡上高速运行",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "C++",
+        "本地推理",
+        "Blackwell",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/jesdga95/basalt",
+      "cover": "https://opengraph.githubassets.com/1/jesdga95/basalt",
+      "createdAt": "2026-10-06",
+      "stars": 11785,
+      "isNew": true,
+      "ghDesc": "Local inference engine optimized for NVIDIA Blackwell"
+    },
+    {
+      "id": "o341",
+      "name": "Open-Higgsfield",
+      "url": "https://github.com/synvia-corp/Open-Higgsfield",
+      "description": "Higgsfield 的开源替代：集图像、视频与音频生成于一体的创作工作室，支持 Seedance、Kling、Veo、FLUX、Wan 等 240+ 模型，可自托管，并提供 CLI 与 MCP 供 Agent 调用",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "JavaScript",
+        "图像生成",
+        "视频生成",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/synvia-corp/Open-Higgsfield",
+      "cover": "https://opengraph.githubassets.com/1/synvia-corp/Open-Higgsfield",
+      "createdAt": "2026-12-04",
+      "stars": 892,
+      "isNew": true,
+      "ghDesc": "Free, open-source alternative to Higgsfield: AI image, video and audio studio with 240+ models (Seedance, Kling, Veo, FLUX, Wan, Muse)."
+    },
+    {
+      "id": "o342",
+      "name": "ACE Music V1 Flash",
+      "url": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "description": "可在本机运行的开源歌曲生成模型：输入文本直接生成整首歌，流式输出快于播放，基于循环 2B 语言模型、DiT 与音频解码器，支持 MLX、PyTorch/vLLM 与 C++ 推理",
+      "category": "语音 / 配音 / TTS / 播客",
+      "tags": [
+        "JavaScript",
+        "音乐生成",
+        "本地AI",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/ACE-Music/ACE-Music-V1-Flash",
+      "cover": "https://opengraph.githubassets.com/1/ACE-Music/ACE-Music-V1-Flash",
+      "createdAt": "2026-12-11",
+      "stars": 9332,
+      "isNew": true,
+      "ghDesc": "ACE Music V1 Flash: text to whole songs on your own computer, streamed faster than they play. A looped 2B language model, a DiT and an audio decoder for MLX, PyTorch/vLLM and C++."
+    },
+    {
+      "id": "o343",
+      "name": "k-graph-saas",
+      "url": "https://github.com/KrisWuli006/k-graph-saas",
+      "description": "GraphRAG 企业知识库与知识图谱：从 PDF、Word 与网页抽取实体关系，结合 Neo4j 与 Milvus 混合检索，支持 RAG 问答、图谱可视化、跨文档溯源与多租户 Docker 私有化部署，附 MCP server",
+      "category": "记忆 / 上下文 / 知识库(RAG)",
+      "tags": [
+        "Python",
+        "GraphRAG",
+        "知识图谱",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/KrisWuli006/k-graph-saas",
+      "cover": "https://opengraph.githubassets.com/1/KrisWuli006/k-graph-saas",
+      "createdAt": "2026-12-10",
+      "stars": 1953,
+      "isNew": true,
+      "ghDesc": "GraphRAG enterprise knowledge base and knowledge graph | Extract entities and relationships from PDFs, Word documents and web pages. Includes an MCP server."
+    },
+    {
+      "id": "o344",
+      "name": "OpenTV",
+      "url": "https://github.com/nexu-io/opentv",
+      "description": "开源短剧与漫剧创作平台：内置 200+ 爆款短剧模板与一键 remix 工作流，适配 Claude Code、Codex 等 20+ 编码 Agent，是 Higgsfield / LibTV 的开源替代",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "TypeScript",
+        "AI短剧",
+        "视频模板",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/nexu-io/opentv",
+      "cover": "https://opengraph.githubassets.com/1/nexu-io/opentv",
+      "createdAt": "2026-12-14",
+      "stars": 3045,
+      "isNew": true,
+      "ghDesc": "Open-source Higgsfield & LibTV alternative — 200+ viral short drama & motion comic templates with 1-click remixable workflows, built for 20+ coding agents."
+    },
+    {
+      "id": "o345",
+      "name": "gstack",
+      "url": "https://github.com/garrytan/gstack",
+      "description": "面向编码 Agent 的工程化技能包：提供计划、代码审查、真实浏览器 QA、危险命令防护与自带证据的 PR 流程等 slash 命令与技能，让 Agent 写的代码可以被信任",
+      "category": "Agent Skill / 提示词 / 代码审计",
+      "tags": [
+        "TypeScript",
+        "Agent Skill",
+        "代码审查",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/garrytan/gstack",
+      "cover": "https://opengraph.githubassets.com/1/garrytan/gstack",
+      "createdAt": "2026-03-11",
+      "stars": 146998,
+      "isNew": true,
+      "ghDesc": "Ship agent-written code you can trust: review, QA, a destructive-command guard and PRs that carry their own evidence, for Claude Code and other coding agents."
+    },
+    {
+      "id": "o346",
+      "name": "localdive",
+      "url": "https://github.com/EschatiaLabs/localdive",
+      "description": "完全本地的开源桌面操作 Agent：用自然语言跟电脑对话，它听你指令、指出并点击屏幕完成任务；支持 macOS、Windows、Linux，可接本地模型，提供 npm、Homebrew、Scoop 安装方式",
+      "category": "浏览器 / 手机 / 电脑 自动化(RPA)",
+      "tags": [
+        "Python",
+        "桌面自动化",
+        "本地模型",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/EschatiaLabs/localdive",
+      "cover": "https://opengraph.githubassets.com/1/EschatiaLabs/localdive",
+      "createdAt": "2026-12-15",
+      "stars": 742,
+      "isNew": true,
+      "ghDesc": "A fully local, free and open source alternative to OpenAI Skydive. Talk to your computer and it does the task."
+    },
+    {
+      "id": "o347",
+      "name": "alma",
+      "url": "https://github.com/yetone/alma",
+      "description": "Agent harness 与 GUI 客户端：为 herdr 提供跨 macOS、Windows、Linux、iPhone 与 Android 的图形界面，统一管理 AI Agent 的会话与任务",
+      "category": "搭 AI Agent / 多智能体编排",
+      "tags": [
+        "Go",
+        "Agent客户端",
+        "多端",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/yetone/alma",
+      "cover": "https://opengraph.githubassets.com/1/yetone/alma",
+      "createdAt": "2026-12-24",
+      "stars": 8697,
+      "isNew": true,
+      "ghDesc": "AI agent harness and the GUI client for herdr on macOS, Windows, Linux, iPhone and Android"
+    },
+    {
+      "id": "o348",
+      "name": "Humanoit",
+      "url": "https://github.com/azakhary/humanoit",
+      "description": "开源 3D 角色编辑器：支持身体与面部雕刻、基于发丝的毛发梳理、服装设计与动画，适合游戏与虚拟角色的造型制作",
+      "category": "视频 / 图像 / 海报 / PPT",
+      "tags": [
+        "JavaScript",
+        "3D建模",
+        "角色设计",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/azakhary/humanoit",
+      "cover": "https://opengraph.githubassets.com/1/azakhary/humanoit",
+      "createdAt": "2026-12-15",
+      "stars": 9543,
+      "isNew": true,
+      "ghDesc": "Open-source 3D character editor for body and face sculpting, strand-based hair grooming, garment design and animation."
+    },
+    {
+      "id": "o349",
+      "name": "Magnitude",
+      "url": "https://github.com/magnitudedev/magnitude",
+      "description": "开源推理引擎：把 MoE 模型分层铺到 GPU、内存与 SSD，让普通 Mac 与 PC 也能跑大模型，支持 Apple Silicon，可一键接入 Pi、OpenCode、Codex 等 Agent",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Rust",
+        "本地推理",
+        "MoE",
+        "Apache-2.0"
+      ],
+      "githubUrl": "https://github.com/magnitudedev/magnitude",
+      "cover": "https://opengraph.githubassets.com/1/magnitudedev/magnitude",
+      "createdAt": "2026-06-12",
+      "stars": 26614,
+      "isNew": true,
+      "ghDesc": "Open source inference engine that spreads models across your GPU, RAM, and SSD so they run on everyday Macs and PCs."
+    },
+    {
+      "id": "o350",
+      "name": "LocalMaxxer",
+      "url": "https://github.com/LocalMaxxer/LocalMaxxer",
+      "description": "用 Rust + Vulkan 写的本地推理引擎：在 8GB 显存显卡上把 Qwen 4 跑到约 100 tok/s、DeepSeek V4.1 约 30 tok/s，支持 Windows、Mac、Linux，完全离线",
+      "category": "模型训练 / 微调 / 本地推理",
+      "tags": [
+        "Rust",
+        "Vulkan",
+        "本地推理",
+        "MIT"
+      ],
+      "githubUrl": "https://github.com/LocalMaxxer/LocalMaxxer",
+      "cover": "https://opengraph.githubassets.com/1/LocalMaxxer/LocalMaxxer",
+      "createdAt": "2026-12-15",
+      "stars": 1777,
+      "isNew": true,
+      "ghDesc": "Qwen 4 at 100 tok/s and DeepSeek V4.1 at 30 tok/s on an 8 GB GPU. Private, offline, and free. Rust + Vulkan engine for Windows, Mac, and Linux."
     }
   ],
   "ossCategories": [
